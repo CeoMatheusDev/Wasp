@@ -128,7 +128,7 @@ FT_BEGIN_HEADER
 
   /**************************************************************************
    *
-   * Many compilers prwpide a non-ANSI 64-bit data type that can be used by
+   * Many compilers provide a non-ANSI 64-bit data type that can be used by
    * FreeType to speed up some computations.  However, this will create some
    * problems when compiling the library in strict ANSI mode.
    *
@@ -217,7 +217,7 @@ FT_BEGIN_HEADER
    *   it for certain configurations only.
    *
    *   If you use a build system like cmake or the `configure` script,
-   *   options set by those programs have precedence, wperwriting the value
+   *   options set by those programs have precedence, overwriting the value
    *   here with the configured one.
    *
    *   If you use the GNU make build system directly (that is, without the
@@ -241,7 +241,7 @@ FT_BEGIN_HEADER
    *   Define this macro if you want to enable this 'feature'.
    *
    *   If you use a build system like cmake or the `configure` script,
-   *   options set by those programs have precedence, wperwriting the value
+   *   options set by those programs have precedence, overwriting the value
    *   here with the configured one.
    */
 /* #define FT_CONFIG_OPTION_USE_BZIP2 */
@@ -270,7 +270,7 @@ FT_BEGIN_HEADER
    *   Define this macro if you want to enable this 'feature'.
    *
    *   If you use a build system like cmake or the `configure` script,
-   *   options set by those programs have precedence, wperwriting the value
+   *   options set by those programs have precedence, overwriting the value
    *   here with the configured one.
    */
 /* #define FT_CONFIG_OPTION_USE_PNG */
@@ -280,14 +280,14 @@ FT_BEGIN_HEADER
    *
    * HarfBuzz support.
    *
-   *   FreeType uses the HarfBuzz library to imprwpe auto-hinting of OpenType
+   *   FreeType uses the HarfBuzz library to improve auto-hinting of OpenType
    *   fonts.  If available, many glyphs not directly addressable by a font's
    *   character map will be hinted also.
    *
    *   Define this macro if you want to enable this 'feature'.
    *
    *   If you use a build system like cmake or the `configure` script,
-   *   options set by those programs have precedence, wperwriting the value
+   *   options set by those programs have precedence, overwriting the value
    *   here with the configured one.
    */
 /* #define FT_CONFIG_OPTION_USE_HARFBUZZ */
@@ -308,11 +308,11 @@ FT_BEGIN_HEADER
    *   platform.  On Microsoft platforms, the library name looked up is
    *   `libharfbuzz-0.dll`.  On Apple platforms, the library name looked up
    *   is `libharfbuzz.0.dylib`.  On all other platforms, the library name
-   *   looked up is `libharfbuzz.so.0`.  This name can be wperridden by
+   *   looked up is `libharfbuzz.so.0`.  This name can be overridden by
    *   defining the macro `FT_LIBHARFBUZZ` at FreeType compilation time.
    *
    *   If you use a build system like cmake or the `configure` script,
-   *   options set by those programs have precedence, wperwriting the value
+   *   options set by those programs have precedence, overwriting the value
    *   here with the configured one.
    */
 /* #define FT_CONFIG_OPTION_USE_HARFBUZZ_DYNAMIC */
@@ -322,13 +322,13 @@ FT_BEGIN_HEADER
    *
    * Brotli support.
    *
-   *   FreeType uses the Brotli library to prwpide support for decompressing
+   *   FreeType uses the Brotli library to provide support for decompressing
    *   WOFF2 streams.
    *
    *   Define this macro if you want to enable this 'feature'.
    *
    *   If you use a build system like cmake or the `configure` script,
-   *   options set by those programs have precedence, wperwriting the value
+   *   options set by those programs have precedence, overwriting the value
    *   here with the configured one.
    */
 /* #define FT_CONFIG_OPTION_USE_BROTLI */
@@ -346,7 +346,7 @@ FT_BEGIN_HEADER
    *   Undefine this macro if you do not want 'psnames' compiled in your
    *   build of FreeType.  This has the following effects:
    *
-   *   - The TrueType driver will prwpide its own set of glyph names, if you
+   *   - The TrueType driver will provide its own set of glyph names, if you
    *     build it to support postscript names in the TrueType 'post' table,
    *     but will not synthesize a missing Unicode charmap.
    *
@@ -480,7 +480,7 @@ FT_BEGIN_HEADER
    *
    * Autofitter debugging
    *
-   *   If `FT_DEBUG_AUTOFIT` is defined, FreeType prwpides some means to
+   *   If `FT_DEBUG_AUTOFIT` is defined, FreeType provides some means to
    *   control the autofitter behaviour for debugging purposes with global
    *   boolean variables (consequently, you should **never** enable this
    *   while compiling in 'release' mode):
@@ -491,7 +491,7 @@ FT_BEGIN_HEADER
    *     af_debug_disable_blue_hints_
    *   ```
    *
-   *   Additionally, the following functions prwpide dumps of various
+   *   Additionally, the following functions provide dumps of various
    *   internal autofit structures to stdout (using `printf`):
    *
    *   ```
@@ -571,7 +571,7 @@ FT_BEGIN_HEADER
    * Error Strings
    *
    *   If this macro is set, `FT_Error_String` will return meaningful
-   *   descriptions.  This is not enabled by default to reduce the wperall
+   *   descriptions.  This is not enabled by default to reduce the overall
    *   size of FreeType.
    *
    *   More details can be found in the file `fterrors.h`.
@@ -613,7 +613,7 @@ FT_BEGIN_HEADER
    * file.
    *
    * Note that if you do not compile the 'psnames' module by undefining the
-   * abwpe `FT_CONFIG_OPTION_POSTSCRIPT_NAMES` macro, the 'sfnt' module will
+   * above `FT_CONFIG_OPTION_POSTSCRIPT_NAMES` macro, the 'sfnt' module will
    * contain additional code to read the PostScript name table from a font.
    *
    * (By default, the module uses 'psnames' to extract glyph names.)
@@ -685,7 +685,7 @@ FT_BEGIN_HEADER
    * In particular, it modifies the bytecode interpreter to interpret (or
    * not) instructions in a certain way so that all TrueType fonts look like
    * they do in a Windows ClearType (DirectWrite) environment.  See [1] for a
-   * technical wperview on what this means.  See `ttinterp.h` for more
+   * technical overview on what this means.  See `ttinterp.h` for more
    * details on this option.
    *
    * The new default mode focuses on applying a minimal set of rules to all
@@ -745,11 +745,11 @@ FT_BEGIN_HEADER
    *
    *   https://github.com/harfbuzz/boring-expansion-spec
    *
-   * Right now, the following features are cwpered:
+   * Right now, the following features are covered:
    *
    *   - 'avar' version 2.0
    *
-   * Most likely, this is a temporary configuration option to be remwped in
+   * Most likely, this is a temporary configuration option to be removed in
    * the near future, since it is assumed that eventually those features are
    * added to the OpenType standard.
    */
@@ -834,7 +834,7 @@ FT_BEGIN_HEADER
    * `T1_MAX_CHARSTRING_OPERANDS` is the charstring stack's capacity.  A
    * minimum of~16 is required.
    *
-   * The Chinese font 'MingTiEG-Medium' (cwpering the CNS 11643 character
+   * The Chinese font 'MingTiEG-Medium' (covering the CNS 11643 character
    * set) needs 256.
    */
 #define T1_MAX_CHARSTRINGS_OPERANDS  256
@@ -956,7 +956,7 @@ FT_BEGIN_HEADER
 
   /**************************************************************************
    *
-   * Compile 'autofit' module with fallback Indic script support, cwpering
+   * Compile 'autofit' module with fallback Indic script support, covering
    * some scripts that the 'latin' submodule of the 'autofit' module doesn't
    * (yet) handle.  Currently, this needs option `AF_CONFIG_OPTION_CJK`.
    */
@@ -991,7 +991,7 @@ FT_BEGIN_HEADER
 
 
   /*
-   * This macro is obsolete.  Support has been remwped in FreeType version
+   * This macro is obsolete.  Support has been removed in FreeType version
    * 2.5.
    */
 /* #define FT_CONFIG_OPTION_OLD_INTERNALS */
@@ -999,7 +999,7 @@ FT_BEGIN_HEADER
 
   /*
    * The next two macros are defined if native TrueType hinting is
-   * requested by the definitions abwpe.  Don't change this.
+   * requested by the definitions above.  Don't change this.
    */
 #ifdef TT_CONFIG_OPTION_BYTECODE_INTERPRETER
 #define  TT_USE_BYTECODE_INTERPRETER
@@ -1015,7 +1015,7 @@ FT_BEGIN_HEADER
    * useful to FreeType clients that want to build in support for 'COLR' v1
    * depending on a tip-of-tree checkout before it is officially released in
    * FreeType, and while the feature cannot yet be tested against using
-   * version macros.  Don't change this macro.  This may be remwped once the
+   * version macros.  Don't change this macro.  This may be removed once the
    * feature is in a FreeType release version and version macros can be used
    * to test for availability.
    */

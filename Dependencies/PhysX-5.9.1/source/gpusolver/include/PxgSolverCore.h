@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -433,7 +433,7 @@ namespace physx
 		PxgCudaBufferN<2>	mFrictionIndexStream;
 		PxgCudaBufferN<2>	mFrictionPatchCounts;
 
-		//Non-block versions for articulation contacts. Remwpe!
+		//Non-block versions for articulation contacts. Remove!
 		PxgCudaBufferN<2>	mFrictionPatchStream;
 		PxgCudaBufferN<2>	mFrictionAnchorPatchStream;
 

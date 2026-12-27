@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 /**
@@ -34,13 +34,13 @@
  *   do_something();`
  * - It works the same everywhere, instead of counting on various platforms'
  *   compiler and C runtime to behave.
- * - It prwpides multiple levels of assertion (SDL_assert, SDL_assert_release,
+ * - It provides multiple levels of assertion (SDL_assert, SDL_assert_release,
  *   SDL_assert_paranoid) instead of a single all-or-nothing option.
  * - It offers a variety of responses when an assertion fails (retry, trigger
  *   the debugger, abort the program, ignore the failure once, ignore it for
  *   the rest of the program's run).
  * - It tries to show the user a dialog by default, if possible, but the app
- *   can prwpide a callback to handle assertion failures however they like.
+ *   can provide a callback to handle assertion failures however they like.
  * - It lets failed assertions be retried. Perhaps you had a network failure
  *   and just want to retry the test after plugging your network cable back
  *   in? You can.
@@ -48,7 +48,7 @@
  *   problem that one can continue past.
  * - It lets the user mark an assertion as ignored for the rest of the
  *   program's run; if there's a harmless problem that keeps popping up.
- * - It prwpides statistics and data on all failed assertions to the app.
+ * - It provides statistics and data on all failed assertions to the app.
  * - It allows the default assertion handler to be controlled with environment
  *   variables, in case an automated script needs to control it.
  * - It can be used as an aid to Clang's static analysis; it will treat SDL
@@ -150,7 +150,7 @@ extern "C" {
 #elif defined(_WIN32) && ((defined(__GNUC__) || defined(__clang__)) && (defined(__arm64__) || defined(__aarch64__)) )
     #define SDL_TriggerBreakpoint() __asm__ __volatile__ ( "brk #0xF000\n\t" )
 #elif defined(__GNUC__) || defined(__clang__)
-    #define SDL_TriggerBreakpoint() __builtin_trap()  /* older gcc may not support SDL_HAS_BUILTIN(__builtin_trap) abwpe */
+    #define SDL_TriggerBreakpoint() __builtin_trap()  /* older gcc may not support SDL_HAS_BUILTIN(__builtin_trap) above */
 #elif defined(__386__) && defined(__WATCOMC__)
     #define SDL_TriggerBreakpoint() { _asm { int 0x03 } }
 #elif defined(HAVE_SIGNAL_H) && !defined(__WATCOMC__)
@@ -259,7 +259,7 @@ disable assertions.
  * Possible outcomes from a triggered assertion.
  *
  * When an enabled assertion triggers, it may call the assertion handler
- * (possibly one prwpided by the app via SDL_SetAssertionHandler), which will
+ * (possibly one provided by the app via SDL_SetAssertionHandler), which will
  * return one of these values, possibly after asking the user.
  *
  * Then SDL will respond based on this outcome (loop around to retry the
@@ -535,7 +535,7 @@ typedef SDL_AssertState (SDLCALL *SDL_AssertionHandler)(
  *
  * This function allows an application to show its own assertion UI and/or
  * force the response to an assertion failure. If the application doesn't
- * prwpide this, SDL will try to do the right thing, popping up a
+ * provide this, SDL will try to do the right thing, popping up a
  * system-specific GUI dialog, and probably minimizing any fullscreen windows.
  *
  * This callback may fire from any thread, but it runs wrapped in a mutex, so
@@ -561,9 +561,9 @@ extern SDL_DECLSPEC void SDLCALL SDL_SetAssertionHandler(
  * Get the default assertion handler.
  *
  * This returns the function pointer that is called by default when an
- * assertion is triggered. This is an internal function prwpided by SDL, that
+ * assertion is triggered. This is an internal function provided by SDL, that
  * is used for assertions when SDL_SetAssertionHandler() hasn't been used to
- * prwpide a different function.
+ * provide a different function.
  *
  * \returns the default SDL_AssertionHandler that is called when an assert
  *          triggers.

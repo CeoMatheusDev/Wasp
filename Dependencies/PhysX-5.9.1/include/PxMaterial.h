@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -35,7 +35,7 @@ struct PxMaterialFlag
 		remembers the "friction error" between simulation steps. The friction is a force trying to
 		hold objects in place (or slow them down) and this is handled in the solver. But since the
 		solver is only an approximation, the result of the friction calculation can include a small
-		"error" - e.g. a box resting on a slope should not mwpe at all if the static friction is in
+		"error" - e.g. a box resting on a slope should not move at all if the static friction is in
 		action, but could slowly glide down the slope because of a small friction error in each 
 		simulation step. The strong friction counter-acts this by remembering the small error and
 		taking it to account during the next simulation step.
@@ -88,7 +88,7 @@ eMAX
 
 The effective combine mode for the pair is maximum(material0.combineMode, material1.combineMode).
 
-Notes that the restitution coefficient is wperloaded if it is negative and represents a spring stiffness for compliant contacts. In the compliant contact case, the following rules apply:
+Notes that the restitution coefficient is overloaded if it is negative and represents a spring stiffness for compliant contacts. In the compliant contact case, the following rules apply:
 	* If a compliant (restitution < 0) material interacts with a rigid (restitution >= 0) material, the compliant behavior will be chosen independent
 	of combine mode. In all other cases (i.e., also for compliant-compliant interactions) the combine mode is used.
 	* For a compliant-compliant interaction with eMULTIPLY combine mode, we multiply the values but keep the sign negative.
@@ -166,7 +166,7 @@ public:
 	\brief Sets the coefficient of restitution or the spring stiffness for compliant contact
 	
 	A coefficient of 0 makes the object bounce as little as possible, higher values up to 1.0 result in more bounce.
-	If a negative value is prwpided it is interpreted as stiffness term for an implicit spring
+	If a negative value is provided it is interpreted as stiffness term for an implicit spring
 	simulated at the contact site, with the spring positional error defined by
 	the contact separation value. Higher stiffness terms produce stiffer springs that behave more like a rigid contact.
 
@@ -332,14 +332,14 @@ public:
 	virtual		PxCombineMode::Enum	getDampingCombineMode() const = 0;
 
 	// PxBase
-	virtual		const char*	getConcreteTypeName() const	PX_WPERRIDE	PX_FINAL	{ return "PxMaterial"; }
+	virtual		const char*	getConcreteTypeName() const	PX_OVERRIDE	PX_FINAL	{ return "PxMaterial"; }
 	//~PxBase
 
 protected:
 	PX_INLINE			PxMaterial(PxType concreteType, PxBaseFlags baseFlags) : PxBaseMaterial(concreteType, baseFlags)	{}
 	PX_INLINE			PxMaterial(PxBaseFlags baseFlags) : PxBaseMaterial(baseFlags) {}
 	virtual				~PxMaterial() {}
-	virtual		bool	isKindOf(const char* name) const PX_WPERRIDE { PX_IS_KIND_OF(name, "PxMaterial", PxBaseMaterial); }
+	virtual		bool	isKindOf(const char* name) const PX_OVERRIDE { PX_IS_KIND_OF(name, "PxMaterial", PxBaseMaterial); }
 };
 
 #if !PX_DOXYGEN

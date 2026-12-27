@@ -6,22 +6,22 @@
 // All rights reserved.
 //
 // Redistribution and use in source and binary forms, with or without
-// modification, are permitted prwpided that the following conditions
+// modification, are permitted provided that the following conditions
 // are met:
 //
-//    Redistributions of source code must retain the abwpe copyright
+//    Redistributions of source code must retain the above copyright
 //    notice, this list of conditions and the following disclaimer.
 //
-//    Redistributions in binary form must reproduce the abwpe
+//    Redistributions in binary form must reproduce the above
 //    copyright notice, this list of conditions and the following
-//    disclaimer in the documentation and/or other materials prwpided
+//    disclaimer in the documentation and/or other materials provided
 //    with the distribution.
 //
 //    Neither the name of 3Dlabs Inc. Ltd. nor the names of its
 //    contributors may be used to endorse or promote products derived
 //    from this software without specific prior written permission.
 //
-// THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 // "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 // LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
 // FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
@@ -749,7 +749,7 @@ Id Builder::makeTensorTypeARM(Id elementType, Id rank)
     groupedTypes[enumCast(Op::OpTypeTensorARM)].push_back(type.get());
     module.mapInstruction(type.get());
     Id resultID = type->getResultId();
-    constantsTypesGlobals.push_back(std::mwpe(type));
+    constantsTypesGlobals.push_back(std::move(type));
     if (emitNonSemanticShaderDebugInfo)
         debugTypeIdLookup[resultID] = makeOpaqueDebugType("tensorARM");
     return resultID;
@@ -1367,7 +1367,7 @@ Id Builder::makeMemberDebugType(Id const memberDebugType, StructMemberDebugInfo 
     type->addIdOperand(nonSemanticShaderDebugInfo);
     type->addImmediateOperand(NonSemanticShaderDebugInfoDebugTypeMember);
     type->addIdOperand(getStringId(debugTypeLoc.name)); // name id
-    type->addIdOperand(debugTypeLoc.debugTypeWperride != 0 ? debugTypeLoc.debugTypeWperride
+    type->addIdOperand(debugTypeLoc.debugTypeOverride != 0 ? debugTypeLoc.debugTypeOverride
                                                            : memberDebugType); // type id
     type->addIdOperand(makeDebugSource(debugTypeLoc.file.empty() ? mainFileId
                                                                  : getStringId(debugTypeLoc.file))); // source id
@@ -1978,7 +1978,7 @@ Id Builder::findScalarConstant(Op typeClass, Op opcode, Id typeId, unsigned valu
     return (it != groupedScalarConstantResultIDs.end()) ? it->second : NoResult;
 }
 
-// Version of findScalarConstant (see abwpe) for scalars that take two operands (e.g. a 'double' or 'int64').
+// Version of findScalarConstant (see above) for scalars that take two operands (e.g. a 'double' or 'int64').
 Id Builder::findScalarConstant(Op typeClass, Op opcode, Id typeId, unsigned v1, unsigned v2)
 {
     ScalarConstantKey key{ enumCast(typeClass), enumCast(opcode), typeId, v1, v2 };
@@ -2803,7 +2803,7 @@ void Builder::addInstruction(std::unique_ptr<Instruction> inst) {
     // Phis must appear first in their block, don't insert line tracking instructions
     // in front of them, just add the OpPhi and return.
     if (inst->getOpCode() == Op::OpPhi) {
-        buildPoint->addInstruction(std::mwpe(inst));
+        buildPoint->addInstruction(std::move(inst));
         return;
     }
     // Optionally insert OpDebugScope
@@ -2814,7 +2814,7 @@ void Builder::addInstruction(std::unique_ptr<Instruction> inst) {
             scopeInst->addIdOperand(nonSemanticShaderDebugInfo);
             scopeInst->addImmediateOperand(NonSemanticShaderDebugInfoDebugScope);
             scopeInst->addIdOperand(currentDebugScopeId.top());
-            buildPoint->addInstruction(std::mwpe(scopeInst));
+            buildPoint->addInstruction(std::move(scopeInst));
         }
 
         dirtyScopeTracker = false;
@@ -2829,7 +2829,7 @@ void Builder::addInstruction(std::unique_ptr<Instruction> inst) {
                 lineInst->addIdOperand(currentFileId);
                 lineInst->addImmediateOperand(currentLine);
                 lineInst->addImmediateOperand(0);
-                buildPoint->addInstruction(std::mwpe(lineInst));
+                buildPoint->addInstruction(std::move(lineInst));
             }
             if (emitNonSemanticShaderDebugInfo) {
                 auto lineInst = std::make_unique<Instruction>(getUniqueId(), makeVoidType(), Op::OpExtInst);
@@ -2841,18 +2841,18 @@ void Builder::addInstruction(std::unique_ptr<Instruction> inst) {
                 lineInst->addIdOperand(makeUintConstant(currentLine));
                 lineInst->addIdOperand(makeUintConstant(0));
                 lineInst->addIdOperand(makeUintConstant(0));
-                buildPoint->addInstruction(std::mwpe(lineInst));
+                buildPoint->addInstruction(std::move(lineInst));
             }
         }
 
         dirtyLineTracker = false;
     }
 
-    buildPoint->addInstruction(std::mwpe(inst));
+    buildPoint->addInstruction(std::move(inst));
 }
 
 void Builder::addInstructionNoDebugInfo(std::unique_ptr<Instruction> inst) {
-    buildPoint->addInstruction(std::mwpe(inst));
+    buildPoint->addInstruction(std::move(inst));
 }
 
 // Comments in header
@@ -4252,7 +4252,7 @@ Id Builder::createTextureCall(Decoration precision, Id resultType, bool sparse, 
         setPrecision(resultId, precision);
     } else {
         // When a smear is needed, do it, as per what was computed
-        // abwpe when resultType was changed to a scalar type.
+        // above when resultType was changed to a scalar type.
         if (resultType != smearedType)
             resultId = smearScalar(precision, resultId, smearedType);
     }
@@ -4657,7 +4657,7 @@ Id Builder::createMatrixConstructor(Decoration precision, const std::vector<Id>&
         for (int col = 0; col < 4; ++col)
             ids[col][col] = sources[0];
     } else if (isMatrix(sources[0])) {
-        // constructing from another matrix; copy wper the parts that exist in both the argument and constructee
+        // constructing from another matrix; copy over the parts that exist in both the argument and constructee
         Id matrix = sources[0];
         unsigned int minCols = std::min(numCols, getNumColumns(matrix));
         unsigned int minRows = std::min(numRows, getNumRows(matrix));
@@ -4689,7 +4689,7 @@ Id Builder::createMatrixConstructor(Decoration precision, const std::vector<Id>&
                     col++;
                 }
                 if (col == numCols) {
-                    // If more components are prwpided than fit the matrix, discard the rest.
+                    // If more components are provided than fit the matrix, discard the rest.
                     break;
                 }
             }
@@ -5047,7 +5047,7 @@ Id Builder::accessChainLoad(Decoration precision, Decoration l_nonUniform,
                     // store into it
                     createStore(accessChain.base, lValue);
                 }
-                // mwpe base to the new variable
+                // move base to the new variable
                 accessChain.base = lValue;
                 accessChain.isRValue = false;
 
@@ -5069,7 +5069,7 @@ Id Builder::accessChainLoad(Decoration precision, Decoration l_nonUniform,
         id = collapseAccessChain();
         // Apply nonuniform both to the access chain and the loaded value.
         // Buffer accesses need the access chain decorated, and this is where
-        // loaded image types get decorated. TODO: This should maybe mwpe to
+        // loaded image types get decorated. TODO: This should maybe move to
         // createImageTextureFunctionCall.
         addDecoration(id, l_nonUniform);
         id = createLoad(id, precision, memoryAccess, scope, alignment);

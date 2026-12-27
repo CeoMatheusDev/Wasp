@@ -13,7 +13,7 @@
 namespace physx
 {
 	// Per-attachment refcount tracking, dispatched on the attachment type. Default specialization
-	// is empty (zero wperhead). Specialize for attachment types that need refcount-derived fields
+	// is empty (zero overhead). Specialize for attachment types that need refcount-derived fields
 	// (e.g. mass-splitting on PxgFEMRigidAttachment). flushTo returns true if it wrote anything,
 	// so AttachmentManager can propagate the content-dirty signal.
 	template <typename Attachment>
@@ -100,11 +100,11 @@ namespace physx
 			mAttachmentsDirty = true;
 		}
 
-		bool remwpeAttachment(const PxU32 handle)
+		bool removeAttachment(const PxU32 handle)
 		{
 			deactivateAttachment(handle);
 
-			//Now remwpe this current handle...
+			//Now remove this current handle...
 			PxHashMap<PxU32, PxU32>::Entry mapping;
 			bool found = mHandleToAttachmentMapping.erase(handle, mapping);
 			if (found)

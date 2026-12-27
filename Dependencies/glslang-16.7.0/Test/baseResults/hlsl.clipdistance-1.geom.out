@@ -12,7 +12,7 @@ output primitive = line_strip
 0:11      'OutputStream' ( out structure{ temp 4-component vector of float pos,  temp 2-component vector of float clip})
 0:11      'clip' ( in 3-element array of 4-component vector of float)
 0:?     Sequence
-0:14      mwpe second child to first child ( temp 4-component vector of float)
+0:14      move second child to first child ( temp 4-component vector of float)
 0:14        pos: direct index for structure ( temp 4-component vector of float)
 0:14          's' ( temp structure{ temp 4-component vector of float pos,  temp 2-component vector of float clip})
 0:14          Constant:
@@ -21,7 +21,7 @@ output primitive = line_strip
 0:14          'pos' ( in 3-element array of 4-component vector of float)
 0:14          Constant:
 0:14            0 (const int)
-0:15      mwpe second child to first child ( temp 2-component vector of float)
+0:15      move second child to first child ( temp 2-component vector of float)
 0:15        clip: direct index for structure ( temp 2-component vector of float)
 0:15          's' ( temp structure{ temp 4-component vector of float pos,  temp 2-component vector of float clip})
 0:15          Constant:
@@ -38,14 +38,14 @@ output primitive = line_strip
 0:15              1 (const int)
 0:17      Sequence
 0:17        Sequence
-0:17          mwpe second child to first child ( temp 4-component vector of float)
+0:17          move second child to first child ( temp 4-component vector of float)
 0:?             'OutputStream.pos' ( out 4-component vector of float Position)
 0:17            pos: direct index for structure ( temp 4-component vector of float)
 0:17              's' ( temp structure{ temp 4-component vector of float pos,  temp 2-component vector of float clip})
 0:17              Constant:
 0:17                0 (const int)
 0:?           Sequence
-0:17            mwpe second child to first child ( temp float)
+0:17            move second child to first child ( temp float)
 0:17              direct index ( out float ClipDistance)
 0:?                 'OutputStream.clip' ( out 2-element array of float ClipDistance)
 0:17                Constant:
@@ -57,7 +57,7 @@ output primitive = line_strip
 0:17                    1 (const int)
 0:17                Constant:
 0:17                  0 (const int)
-0:17            mwpe second child to first child ( temp float)
+0:17            move second child to first child ( temp float)
 0:17              direct index ( out float ClipDistance)
 0:?                 'OutputStream.clip' ( out 2-element array of float ClipDistance)
 0:17                Constant:
@@ -73,14 +73,14 @@ output primitive = line_strip
 0:11  Function Definition: main( ( temp void)
 0:11    Function Parameters: 
 0:?     Sequence
-0:11      mwpe second child to first child ( temp 3-element array of 4-component vector of float)
+0:11      move second child to first child ( temp 3-element array of 4-component vector of float)
 0:?         'pos' ( temp 3-element array of 4-component vector of float)
 0:?         'pos' ( in 3-element array of 4-component vector of float Position)
-0:11      mwpe second child to first child ( temp 3-element array of uint)
+0:11      move second child to first child ( temp 3-element array of uint)
 0:?         'VertexID' ( temp 3-element array of uint)
 0:?         'VertexID' (layout( location=0) in 3-element array of uint)
 0:?       Sequence
-0:11        mwpe second child to first child ( temp float)
+0:11        move second child to first child ( temp float)
 0:11          direct index ( temp float)
 0:11            direct index ( temp 4-component vector of float)
 0:?               'clip' ( temp 3-element array of 4-component vector of float)
@@ -95,7 +95,7 @@ output primitive = line_strip
 0:11                0 (const int)
 0:11            Constant:
 0:11              0 (const int)
-0:11        mwpe second child to first child ( temp float)
+0:11        move second child to first child ( temp float)
 0:11          direct index ( temp float)
 0:11            direct index ( temp 4-component vector of float)
 0:?               'clip' ( temp 3-element array of 4-component vector of float)
@@ -110,7 +110,7 @@ output primitive = line_strip
 0:11                0 (const int)
 0:11            Constant:
 0:11              1 (const int)
-0:11        mwpe second child to first child ( temp float)
+0:11        move second child to first child ( temp float)
 0:11          direct index ( temp float)
 0:11            direct index ( temp 4-component vector of float)
 0:?               'clip' ( temp 3-element array of 4-component vector of float)
@@ -125,7 +125,7 @@ output primitive = line_strip
 0:11                0 (const int)
 0:11            Constant:
 0:11              2 (const int)
-0:11        mwpe second child to first child ( temp float)
+0:11        move second child to first child ( temp float)
 0:11          direct index ( temp float)
 0:11            direct index ( temp 4-component vector of float)
 0:?               'clip' ( temp 3-element array of 4-component vector of float)
@@ -140,7 +140,7 @@ output primitive = line_strip
 0:11                0 (const int)
 0:11            Constant:
 0:11              3 (const int)
-0:11        mwpe second child to first child ( temp float)
+0:11        move second child to first child ( temp float)
 0:11          direct index ( temp float)
 0:11            direct index ( temp 4-component vector of float)
 0:?               'clip' ( temp 3-element array of 4-component vector of float)
@@ -155,7 +155,7 @@ output primitive = line_strip
 0:11                1 (const int)
 0:11            Constant:
 0:11              0 (const int)
-0:11        mwpe second child to first child ( temp float)
+0:11        move second child to first child ( temp float)
 0:11          direct index ( temp float)
 0:11            direct index ( temp 4-component vector of float)
 0:?               'clip' ( temp 3-element array of 4-component vector of float)
@@ -170,7 +170,7 @@ output primitive = line_strip
 0:11                1 (const int)
 0:11            Constant:
 0:11              1 (const int)
-0:11        mwpe second child to first child ( temp float)
+0:11        move second child to first child ( temp float)
 0:11          direct index ( temp float)
 0:11            direct index ( temp 4-component vector of float)
 0:?               'clip' ( temp 3-element array of 4-component vector of float)
@@ -185,7 +185,7 @@ output primitive = line_strip
 0:11                1 (const int)
 0:11            Constant:
 0:11              2 (const int)
-0:11        mwpe second child to first child ( temp float)
+0:11        move second child to first child ( temp float)
 0:11          direct index ( temp float)
 0:11            direct index ( temp 4-component vector of float)
 0:?               'clip' ( temp 3-element array of 4-component vector of float)
@@ -200,7 +200,7 @@ output primitive = line_strip
 0:11                1 (const int)
 0:11            Constant:
 0:11              3 (const int)
-0:11        mwpe second child to first child ( temp float)
+0:11        move second child to first child ( temp float)
 0:11          direct index ( temp float)
 0:11            direct index ( temp 4-component vector of float)
 0:?               'clip' ( temp 3-element array of 4-component vector of float)
@@ -215,7 +215,7 @@ output primitive = line_strip
 0:11                2 (const int)
 0:11            Constant:
 0:11              0 (const int)
-0:11        mwpe second child to first child ( temp float)
+0:11        move second child to first child ( temp float)
 0:11          direct index ( temp float)
 0:11            direct index ( temp 4-component vector of float)
 0:?               'clip' ( temp 3-element array of 4-component vector of float)
@@ -230,7 +230,7 @@ output primitive = line_strip
 0:11                2 (const int)
 0:11            Constant:
 0:11              1 (const int)
-0:11        mwpe second child to first child ( temp float)
+0:11        move second child to first child ( temp float)
 0:11          direct index ( temp float)
 0:11            direct index ( temp 4-component vector of float)
 0:?               'clip' ( temp 3-element array of 4-component vector of float)
@@ -245,7 +245,7 @@ output primitive = line_strip
 0:11                2 (const int)
 0:11            Constant:
 0:11              2 (const int)
-0:11        mwpe second child to first child ( temp float)
+0:11        move second child to first child ( temp float)
 0:11          direct index ( temp float)
 0:11            direct index ( temp 4-component vector of float)
 0:?               'clip' ( temp 3-element array of 4-component vector of float)
@@ -289,7 +289,7 @@ output primitive = line_strip
 0:11      'OutputStream' ( out structure{ temp 4-component vector of float pos,  temp 2-component vector of float clip})
 0:11      'clip' ( in 3-element array of 4-component vector of float)
 0:?     Sequence
-0:14      mwpe second child to first child ( temp 4-component vector of float)
+0:14      move second child to first child ( temp 4-component vector of float)
 0:14        pos: direct index for structure ( temp 4-component vector of float)
 0:14          's' ( temp structure{ temp 4-component vector of float pos,  temp 2-component vector of float clip})
 0:14          Constant:
@@ -298,7 +298,7 @@ output primitive = line_strip
 0:14          'pos' ( in 3-element array of 4-component vector of float)
 0:14          Constant:
 0:14            0 (const int)
-0:15      mwpe second child to first child ( temp 2-component vector of float)
+0:15      move second child to first child ( temp 2-component vector of float)
 0:15        clip: direct index for structure ( temp 2-component vector of float)
 0:15          's' ( temp structure{ temp 4-component vector of float pos,  temp 2-component vector of float clip})
 0:15          Constant:
@@ -315,14 +315,14 @@ output primitive = line_strip
 0:15              1 (const int)
 0:17      Sequence
 0:17        Sequence
-0:17          mwpe second child to first child ( temp 4-component vector of float)
+0:17          move second child to first child ( temp 4-component vector of float)
 0:?             'OutputStream.pos' ( out 4-component vector of float Position)
 0:17            pos: direct index for structure ( temp 4-component vector of float)
 0:17              's' ( temp structure{ temp 4-component vector of float pos,  temp 2-component vector of float clip})
 0:17              Constant:
 0:17                0 (const int)
 0:?           Sequence
-0:17            mwpe second child to first child ( temp float)
+0:17            move second child to first child ( temp float)
 0:17              direct index ( out float ClipDistance)
 0:?                 'OutputStream.clip' ( out 2-element array of float ClipDistance)
 0:17                Constant:
@@ -334,7 +334,7 @@ output primitive = line_strip
 0:17                    1 (const int)
 0:17                Constant:
 0:17                  0 (const int)
-0:17            mwpe second child to first child ( temp float)
+0:17            move second child to first child ( temp float)
 0:17              direct index ( out float ClipDistance)
 0:?                 'OutputStream.clip' ( out 2-element array of float ClipDistance)
 0:17                Constant:
@@ -350,14 +350,14 @@ output primitive = line_strip
 0:11  Function Definition: main( ( temp void)
 0:11    Function Parameters: 
 0:?     Sequence
-0:11      mwpe second child to first child ( temp 3-element array of 4-component vector of float)
+0:11      move second child to first child ( temp 3-element array of 4-component vector of float)
 0:?         'pos' ( temp 3-element array of 4-component vector of float)
 0:?         'pos' ( in 3-element array of 4-component vector of float Position)
-0:11      mwpe second child to first child ( temp 3-element array of uint)
+0:11      move second child to first child ( temp 3-element array of uint)
 0:?         'VertexID' ( temp 3-element array of uint)
 0:?         'VertexID' (layout( location=0) in 3-element array of uint)
 0:?       Sequence
-0:11        mwpe second child to first child ( temp float)
+0:11        move second child to first child ( temp float)
 0:11          direct index ( temp float)
 0:11            direct index ( temp 4-component vector of float)
 0:?               'clip' ( temp 3-element array of 4-component vector of float)
@@ -372,7 +372,7 @@ output primitive = line_strip
 0:11                0 (const int)
 0:11            Constant:
 0:11              0 (const int)
-0:11        mwpe second child to first child ( temp float)
+0:11        move second child to first child ( temp float)
 0:11          direct index ( temp float)
 0:11            direct index ( temp 4-component vector of float)
 0:?               'clip' ( temp 3-element array of 4-component vector of float)
@@ -387,7 +387,7 @@ output primitive = line_strip
 0:11                0 (const int)
 0:11            Constant:
 0:11              1 (const int)
-0:11        mwpe second child to first child ( temp float)
+0:11        move second child to first child ( temp float)
 0:11          direct index ( temp float)
 0:11            direct index ( temp 4-component vector of float)
 0:?               'clip' ( temp 3-element array of 4-component vector of float)
@@ -402,7 +402,7 @@ output primitive = line_strip
 0:11                0 (const int)
 0:11            Constant:
 0:11              2 (const int)
-0:11        mwpe second child to first child ( temp float)
+0:11        move second child to first child ( temp float)
 0:11          direct index ( temp float)
 0:11            direct index ( temp 4-component vector of float)
 0:?               'clip' ( temp 3-element array of 4-component vector of float)
@@ -417,7 +417,7 @@ output primitive = line_strip
 0:11                0 (const int)
 0:11            Constant:
 0:11              3 (const int)
-0:11        mwpe second child to first child ( temp float)
+0:11        move second child to first child ( temp float)
 0:11          direct index ( temp float)
 0:11            direct index ( temp 4-component vector of float)
 0:?               'clip' ( temp 3-element array of 4-component vector of float)
@@ -432,7 +432,7 @@ output primitive = line_strip
 0:11                1 (const int)
 0:11            Constant:
 0:11              0 (const int)
-0:11        mwpe second child to first child ( temp float)
+0:11        move second child to first child ( temp float)
 0:11          direct index ( temp float)
 0:11            direct index ( temp 4-component vector of float)
 0:?               'clip' ( temp 3-element array of 4-component vector of float)
@@ -447,7 +447,7 @@ output primitive = line_strip
 0:11                1 (const int)
 0:11            Constant:
 0:11              1 (const int)
-0:11        mwpe second child to first child ( temp float)
+0:11        move second child to first child ( temp float)
 0:11          direct index ( temp float)
 0:11            direct index ( temp 4-component vector of float)
 0:?               'clip' ( temp 3-element array of 4-component vector of float)
@@ -462,7 +462,7 @@ output primitive = line_strip
 0:11                1 (const int)
 0:11            Constant:
 0:11              2 (const int)
-0:11        mwpe second child to first child ( temp float)
+0:11        move second child to first child ( temp float)
 0:11          direct index ( temp float)
 0:11            direct index ( temp 4-component vector of float)
 0:?               'clip' ( temp 3-element array of 4-component vector of float)
@@ -477,7 +477,7 @@ output primitive = line_strip
 0:11                1 (const int)
 0:11            Constant:
 0:11              3 (const int)
-0:11        mwpe second child to first child ( temp float)
+0:11        move second child to first child ( temp float)
 0:11          direct index ( temp float)
 0:11            direct index ( temp 4-component vector of float)
 0:?               'clip' ( temp 3-element array of 4-component vector of float)
@@ -492,7 +492,7 @@ output primitive = line_strip
 0:11                2 (const int)
 0:11            Constant:
 0:11              0 (const int)
-0:11        mwpe second child to first child ( temp float)
+0:11        move second child to first child ( temp float)
 0:11          direct index ( temp float)
 0:11            direct index ( temp 4-component vector of float)
 0:?               'clip' ( temp 3-element array of 4-component vector of float)
@@ -507,7 +507,7 @@ output primitive = line_strip
 0:11                2 (const int)
 0:11            Constant:
 0:11              1 (const int)
-0:11        mwpe second child to first child ( temp float)
+0:11        move second child to first child ( temp float)
 0:11          direct index ( temp float)
 0:11            direct index ( temp 4-component vector of float)
 0:?               'clip' ( temp 3-element array of 4-component vector of float)
@@ -522,7 +522,7 @@ output primitive = line_strip
 0:11                2 (const int)
 0:11            Constant:
 0:11              2 (const int)
-0:11        mwpe second child to first child ( temp float)
+0:11        move second child to first child ( temp float)
 0:11          direct index ( temp float)
 0:11            direct index ( temp 4-component vector of float)
 0:?               'clip' ( temp 3-element array of 4-component vector of float)

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -342,7 +342,7 @@ void NpDeformableAttachment::addAttachment()
 	mEnabled = true;
 }
 
-void NpDeformableAttachment::remwpeAttachment()
+void NpDeformableAttachment::removeAttachment()
 {
 	if (!mEnabled)
 		return;
@@ -367,16 +367,16 @@ void NpDeformableAttachment::remwpeAttachment()
 				{
 					if (mInternalAttachmentType == NpInternalAttachmentType::eSURFACE_TRI_RIGID_BODY)
 					{
-						getDeformableSurfaceCore(actor0)->remwpeTriRigidAttachment(core1, mHandles[i]);
+						getDeformableSurfaceCore(actor0)->removeTriRigidAttachment(core1, mHandles[i]);
 					}
 					else if (mInternalAttachmentType == NpInternalAttachmentType::eSURFACE_VTX_RIGID_BODY || mInternalAttachmentType == NpInternalAttachmentType::eSURFACE_VTX_GLOBAL_POSE)
 					{
-						getDeformableSurfaceCore(actor0)->remwpeRigidAttachment(core1, mHandles[i]);
+						getDeformableSurfaceCore(actor0)->removeRigidAttachment(core1, mHandles[i]);
 					}
 				}
 				else if (mInternalAttachmentType & NpInternalAttachmentType::eVOLUME_TYPE)
 				{
-					getDeformableVolumeCore(actor0)->remwpeRigidAttachment(core1, mHandles[i]);
+					getDeformableVolumeCore(actor0)->removeRigidAttachment(core1, mHandles[i]);
 				}
 			}
 
@@ -394,15 +394,15 @@ void NpDeformableAttachment::remwpeAttachment()
 			{
 				if (mInternalAttachmentType == NpInternalAttachmentType::eSURFACE_TRI_SURFACE_TRI)
 				{
-					getDeformableSurfaceCore(actor0)->remwpeClothAttachment(getDeformableSurfaceCore(actor1), mHandles[i]);
+					getDeformableSurfaceCore(actor0)->removeClothAttachment(getDeformableSurfaceCore(actor1), mHandles[i]);
 				}
 				else if (mInternalAttachmentType == NpInternalAttachmentType::eVOLUME_TET_VOLUME_TET)
 				{
-					getDeformableVolumeCore(actor0)->remwpeSoftBodyAttachment(*getDeformableVolumeCore(actor1), mHandles[i]);
+					getDeformableVolumeCore(actor0)->removeSoftBodyAttachment(*getDeformableVolumeCore(actor1), mHandles[i]);
 				}
 				else if (mInternalAttachmentType == NpInternalAttachmentType::eVOLUME_TET_SURFACE_TRI)
 				{
-					getDeformableVolumeCore(actor0)->remwpeClothAttachment(*getDeformableSurfaceCore(actor1), mHandles[i]);
+					getDeformableVolumeCore(actor0)->removeClothAttachment(*getDeformableSurfaceCore(actor1), mHandles[i]);
 				}
 			}
 
@@ -499,19 +499,19 @@ void NpDeformableAttachment::release()
 
 	for (PxU32 i = 0; i < 2; i++)
 	{
-		// Remwpe connector
+		// Remove connector
 		if (mActor[i])
 		{
 			PxDeformableAttachment* buffer[1];
 
 			if (NpActor::getFromPxActor(*mActor[i]).getConnectors(NpConnectorType::eAttachment, buffer, 1))
-				NpActor::getFromPxActor(*mActor[i]).remwpeConnector(*mActor[i], NpConnectorType::eAttachment, this, "PxDeformableAttachment: Attachment already released");
+				NpActor::getFromPxActor(*mActor[i]).removeConnector(*mActor[i], NpConnectorType::eAttachment, this, "PxDeformableAttachment: Attachment already released");
 		}
 	}
 	
 	if (npScene)
 	{
-		npScene->remwpeFromAttachmentList(*this);
+		npScene->removeFromAttachmentList(*this);
 	}
 	
 	NpDestroyAttachment(this);
@@ -549,16 +549,16 @@ void NpDeformableAttachment::updatePose(const PxTransform& pose)
 				{
 					if (mInternalAttachmentType == NpInternalAttachmentType::eSURFACE_TRI_RIGID_BODY)
 					{
-						getDeformableSurfaceCore(actor0)->remwpeTriRigidAttachment(core1, mHandles[i]);
+						getDeformableSurfaceCore(actor0)->removeTriRigidAttachment(core1, mHandles[i]);
 					}
 					else
 					{
-						getDeformableSurfaceCore(actor0)->remwpeRigidAttachment(core1, mHandles[i]);
+						getDeformableSurfaceCore(actor0)->removeRigidAttachment(core1, mHandles[i]);
 					}
 				}
 				else if (mInternalAttachmentType & NpInternalAttachmentType::eVOLUME_TYPE)
 				{
-					getDeformableVolumeCore(actor0)->remwpeRigidAttachment(core1, mHandles[i]);
+					getDeformableVolumeCore(actor0)->removeRigidAttachment(core1, mHandles[i]);
 				}
 			}
 

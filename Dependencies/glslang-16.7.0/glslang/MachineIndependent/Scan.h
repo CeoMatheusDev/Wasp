@@ -5,22 +5,22 @@
 // All rights reserved.
 //
 // Redistribution and use in source and binary forms, with or without
-// modification, are permitted prwpided that the following conditions
+// modification, are permitted provided that the following conditions
 // are met:
 //
-//    Redistributions of source code must retain the abwpe copyright
+//    Redistributions of source code must retain the above copyright
 //    notice, this list of conditions and the following disclaimer.
 //
-//    Redistributions in binary form must reproduce the abwpe
+//    Redistributions in binary form must reproduce the above
 //    copyright notice, this list of conditions and the following
-//    disclaimer in the documentation and/or other materials prwpided
+//    disclaimer in the documentation and/or other materials provided
 //    with the distribution.
 //
 //    Neither the name of 3Dlabs Inc. Ltd. nor the names of its
 //    contributors may be used to endorse or promote products derived
 //    from this software without specific prior written permission.
 //
-// THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 // "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 // LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
 // FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
@@ -131,7 +131,7 @@ public:
             --loc[currentSource].column;
             --logicalSourceLoc.column;
             if (loc[currentSource].column < 0) {
-                // We've mwped back past a new line. Find the
+                // We've moved back past a new line. Find the
                 // previous newline (or start of the file) to compute
                 // the column count on the now current line.
                 size_t chIndex = currentChar;
@@ -160,14 +160,14 @@ public:
         }
     }
 
-    // for #line wperride
+    // for #line override
     void setLine(int newLine)
     {
         logicalSourceLoc.line = newLine;
         loc[getLastValidSourceIndex()].line = newLine;
     }
 
-    // for #line wperride in filename based parsing
+    // for #line override in filename based parsing
     void setFile(const char* filename)
     {
         TString* fn_tstr = NewPoolTString(filename);
@@ -254,7 +254,7 @@ protected:
     int currentSource;
     size_t currentChar;
 
-    // This is for reporting what string/line an error occurred on, and can be wperridden by #line.
+    // This is for reporting what string/line an error occurred on, and can be overridden by #line.
     // It remembers the last state of each source string as it is left for the next one, so unget()
     // can restore that state.
     TSourceLoc* loc;  // an array

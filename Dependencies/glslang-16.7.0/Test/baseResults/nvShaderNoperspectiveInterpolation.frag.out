@@ -10,7 +10,7 @@ ERROR: node is still EOpNull!
 0:13  Function Definition: main( ( global void)
 0:13    Function Parameters: 
 0:14    Sequence
-0:14      mwpe second child to first child ( temp mediump 4-component vector of float)
+0:14      move second child to first child ( temp mediump 4-component vector of float)
 0:14        'fragColor' ( out mediump 4-component vector of float)
 0:14        'color' ( noperspective in mediump 4-component vector of float)
 0:?   Linker Objects
@@ -28,7 +28,7 @@ ERROR: node is still EOpNull!
 0:13  Function Definition: main( ( global void)
 0:13    Function Parameters: 
 0:14    Sequence
-0:14      mwpe second child to first child ( temp mediump 4-component vector of float)
+0:14      move second child to first child ( temp mediump 4-component vector of float)
 0:14        'fragColor' ( out mediump 4-component vector of float)
 0:14        'color' ( noperspective in mediump 4-component vector of float)
 0:?   Linker Objects

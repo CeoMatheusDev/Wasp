@@ -6,7 +6,7 @@ local_size = (128, 1, 1)
 0:20    Function Parameters: 
 0:20      'id' ( in uint)
 0:?     Sequence
-0:21      mwpe second child to first child ( temp structure{ temp uint a,  temp uint b,  temp uint c})
+0:21      move second child to first child ( temp structure{ temp uint a,  temp uint b,  temp uint c})
 0:21        direct index ( temp structure{ temp uint a,  temp uint b,  temp uint c})
 0:21          's' ( shared 128-element array of structure{ temp uint a,  temp uint b,  temp uint c})
 0:21          Constant:
@@ -16,7 +16,7 @@ local_size = (128, 1, 1)
 0:21          2 (const uint)
 0:21          3 (const uint)
 0:22      Sequence
-0:22        mwpe second child to first child ( temp uint)
+0:22        move second child to first child ( temp uint)
 0:22          'count' ( temp uint)
 0:22          count: direct index for structure ( temp uint)
 0:22            direct index (layout( row_major std430) buffer structure{ temp uint count,  temp unsized 1-element array of structure{ temp uint a,  temp uint b,  temp uint c} data})
@@ -29,7 +29,7 @@ local_size = (128, 1, 1)
 0:22            Constant:
 0:22              0 (const int)
 0:23      Sequence
-0:23        mwpe second child to first child ( temp structure{ temp uint a,  temp uint b,  temp uint c})
+0:23        move second child to first child ( temp structure{ temp uint a,  temp uint b,  temp uint c})
 0:23          'ms' ( temp structure{ temp uint a,  temp uint b,  temp uint c})
 0:23          Test condition and select ( temp structure{ temp uint a,  temp uint b,  temp uint c}): no shortcircuit
 0:23            Condition
@@ -103,7 +103,7 @@ local_size = (128, 1, 1)
 0:20  Function Definition: main( ( temp void)
 0:20    Function Parameters: 
 0:?     Sequence
-0:20      mwpe second child to first child ( temp uint)
+0:20      move second child to first child ( temp uint)
 0:?         'id' ( temp uint)
 0:?         'id' ( in uint LocalInvocationIndex)
 0:20      Function Call: @main(u1; ( temp void)
@@ -129,7 +129,7 @@ local_size = (128, 1, 1)
 0:20    Function Parameters: 
 0:20      'id' ( in uint)
 0:?     Sequence
-0:21      mwpe second child to first child ( temp structure{ temp uint a,  temp uint b,  temp uint c})
+0:21      move second child to first child ( temp structure{ temp uint a,  temp uint b,  temp uint c})
 0:21        direct index ( temp structure{ temp uint a,  temp uint b,  temp uint c})
 0:21          's' ( shared 128-element array of structure{ temp uint a,  temp uint b,  temp uint c})
 0:21          Constant:
@@ -139,7 +139,7 @@ local_size = (128, 1, 1)
 0:21          2 (const uint)
 0:21          3 (const uint)
 0:22      Sequence
-0:22        mwpe second child to first child ( temp uint)
+0:22        move second child to first child ( temp uint)
 0:22          'count' ( temp uint)
 0:22          count: direct index for structure ( temp uint)
 0:22            direct index (layout( row_major std430) buffer structure{ temp uint count,  temp unsized 1-element array of structure{ temp uint a,  temp uint b,  temp uint c} data})
@@ -152,7 +152,7 @@ local_size = (128, 1, 1)
 0:22            Constant:
 0:22              0 (const int)
 0:23      Sequence
-0:23        mwpe second child to first child ( temp structure{ temp uint a,  temp uint b,  temp uint c})
+0:23        move second child to first child ( temp structure{ temp uint a,  temp uint b,  temp uint c})
 0:23          'ms' ( temp structure{ temp uint a,  temp uint b,  temp uint c})
 0:23          Test condition and select ( temp structure{ temp uint a,  temp uint b,  temp uint c}): no shortcircuit
 0:23            Condition
@@ -226,7 +226,7 @@ local_size = (128, 1, 1)
 0:20  Function Definition: main( ( temp void)
 0:20    Function Parameters: 
 0:?     Sequence
-0:20      mwpe second child to first child ( temp uint)
+0:20      move second child to first child ( temp uint)
 0:?         'id' ( temp uint)
 0:?         'id' ( in uint LocalInvocationIndex)
 0:20      Function Call: @main(u1; ( temp void)

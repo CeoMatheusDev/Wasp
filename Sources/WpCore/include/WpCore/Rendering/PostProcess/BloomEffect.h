@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -46,7 +46,7 @@ namespace WpCore::Rendering::PostProcess
 		* If the effect is not applicable, it will be skipped by the post processing render pass
 		* @param p_settings
 		*/
-		virtual bool IsApplicable(const EffectSettings& p_settings) const wperride;
+		virtual bool IsApplicable(const EffectSettings& p_settings) const override;
 
 		/**
 		* Render the bloom effect
@@ -61,7 +61,7 @@ namespace WpCore::Rendering::PostProcess
 			WpRendering::Graphics::Framebuffer& p_src,
 			WpRendering::Graphics::Framebuffer& p_dst,
 			const EffectSettings& p_settings
-		) wperride;
+		) override;
 
 	private:
 		std::array<WpRendering::Graphics::Framebuffer, BloomConstants::kMaxPassCount> m_bloomSamplingBuffers;

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -82,7 +82,7 @@ namespace physx
 				}
 				else
 				{
-					//ideally we would mwpe this part to ScShapeCore but we don't yet have a MaterialManager available there.
+					//ideally we would move this part to ScShapeCore but we don't yet have a MaterialManager available there.
 					const PxU16 index = static_cast<NpMaterial*>(pxMaterial)->mMaterial.mMaterialIndex;
 					context.registerReference(base, PX_SERIAL_REF_KIND_MATERIAL_IDX, size_t(index));
 				}

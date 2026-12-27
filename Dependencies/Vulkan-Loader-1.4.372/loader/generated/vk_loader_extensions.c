@@ -17,7 +17,7 @@
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language gwperning permissions and
+ * See the License for the specific language governing permissions and
  * limitations under the License.
  *
  * Author: Mark Lobodzinski <mark@lunarg.com>
@@ -275,7 +275,7 @@ VKAPI_ATTR bool VKAPI_CALL loader_icd_init_entries(struct loader_instance* inst,
     // ---- VK_NV_cooperative_matrix extension commands
     LOOKUP_GIPA(GetPhysicalDeviceCooperativeMatrixPropertiesNV);
 
-    // ---- VK_NV_cwperage_reduction_mode extension commands
+    // ---- VK_NV_coverage_reduction_mode extension commands
     LOOKUP_GIPA(GetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV);
 
     // ---- VK_EXT_full_screen_exclusive extension commands
@@ -1058,7 +1058,7 @@ VKAPI_ATTR void VKAPI_CALL loader_init_device_extension_dispatch_table(struct lo
     table->UninitializePerformanceApiINTEL = (PFN_vkUninitializePerformanceApiINTEL)gdpa(dev, "vkUninitializePerformanceApiINTEL");
     table->CmdSetPerformanceMarkerINTEL = (PFN_vkCmdSetPerformanceMarkerINTEL)gdpa(dev, "vkCmdSetPerformanceMarkerINTEL");
     table->CmdSetPerformanceStreamMarkerINTEL = (PFN_vkCmdSetPerformanceStreamMarkerINTEL)gdpa(dev, "vkCmdSetPerformanceStreamMarkerINTEL");
-    table->CmdSetPerformanceWperrideINTEL = (PFN_vkCmdSetPerformanceWperrideINTEL)gdpa(dev, "vkCmdSetPerformanceWperrideINTEL");
+    table->CmdSetPerformanceOverrideINTEL = (PFN_vkCmdSetPerformanceOverrideINTEL)gdpa(dev, "vkCmdSetPerformanceOverrideINTEL");
     table->AcquirePerformanceConfigurationINTEL = (PFN_vkAcquirePerformanceConfigurationINTEL)gdpa(dev, "vkAcquirePerformanceConfigurationINTEL");
     table->ReleasePerformanceConfigurationINTEL = (PFN_vkReleasePerformanceConfigurationINTEL)gdpa(dev, "vkReleasePerformanceConfigurationINTEL");
     table->QueueSetPerformanceConfigurationINTEL = (PFN_vkQueueSetPerformanceConfigurationINTEL)gdpa(dev, "vkQueueSetPerformanceConfigurationINTEL");
@@ -1308,7 +1308,7 @@ VKAPI_ATTR void VKAPI_CALL loader_init_device_extension_dispatch_table(struct lo
     table->CmdSetPolygonModeEXT = (PFN_vkCmdSetPolygonModeEXT)gdpa(dev, "vkCmdSetPolygonModeEXT");
     table->CmdSetRasterizationSamplesEXT = (PFN_vkCmdSetRasterizationSamplesEXT)gdpa(dev, "vkCmdSetRasterizationSamplesEXT");
     table->CmdSetSampleMaskEXT = (PFN_vkCmdSetSampleMaskEXT)gdpa(dev, "vkCmdSetSampleMaskEXT");
-    table->CmdSetAlphaToCwperageEnableEXT = (PFN_vkCmdSetAlphaToCwperageEnableEXT)gdpa(dev, "vkCmdSetAlphaToCwperageEnableEXT");
+    table->CmdSetAlphaToCoverageEnableEXT = (PFN_vkCmdSetAlphaToCoverageEnableEXT)gdpa(dev, "vkCmdSetAlphaToCoverageEnableEXT");
     table->CmdSetAlphaToOneEnableEXT = (PFN_vkCmdSetAlphaToOneEnableEXT)gdpa(dev, "vkCmdSetAlphaToOneEnableEXT");
     table->CmdSetLogicOpEnableEXT = (PFN_vkCmdSetLogicOpEnableEXT)gdpa(dev, "vkCmdSetLogicOpEnableEXT");
     table->CmdSetColorBlendEnableEXT = (PFN_vkCmdSetColorBlendEnableEXT)gdpa(dev, "vkCmdSetColorBlendEnableEXT");
@@ -1317,24 +1317,24 @@ VKAPI_ATTR void VKAPI_CALL loader_init_device_extension_dispatch_table(struct lo
     table->CmdSetTessellationDomainOriginEXT = (PFN_vkCmdSetTessellationDomainOriginEXT)gdpa(dev, "vkCmdSetTessellationDomainOriginEXT");
     table->CmdSetRasterizationStreamEXT = (PFN_vkCmdSetRasterizationStreamEXT)gdpa(dev, "vkCmdSetRasterizationStreamEXT");
     table->CmdSetConservativeRasterizationModeEXT = (PFN_vkCmdSetConservativeRasterizationModeEXT)gdpa(dev, "vkCmdSetConservativeRasterizationModeEXT");
-    table->CmdSetExtraPrimitiveWperestimationSizeEXT = (PFN_vkCmdSetExtraPrimitiveWperestimationSizeEXT)gdpa(dev, "vkCmdSetExtraPrimitiveWperestimationSizeEXT");
+    table->CmdSetExtraPrimitiveOverestimationSizeEXT = (PFN_vkCmdSetExtraPrimitiveOverestimationSizeEXT)gdpa(dev, "vkCmdSetExtraPrimitiveOverestimationSizeEXT");
     table->CmdSetDepthClipEnableEXT = (PFN_vkCmdSetDepthClipEnableEXT)gdpa(dev, "vkCmdSetDepthClipEnableEXT");
     table->CmdSetSampleLocationsEnableEXT = (PFN_vkCmdSetSampleLocationsEnableEXT)gdpa(dev, "vkCmdSetSampleLocationsEnableEXT");
     table->CmdSetColorBlendAdvancedEXT = (PFN_vkCmdSetColorBlendAdvancedEXT)gdpa(dev, "vkCmdSetColorBlendAdvancedEXT");
-    table->CmdSetPrwpokingVertexModeEXT = (PFN_vkCmdSetPrwpokingVertexModeEXT)gdpa(dev, "vkCmdSetPrwpokingVertexModeEXT");
+    table->CmdSetProvokingVertexModeEXT = (PFN_vkCmdSetProvokingVertexModeEXT)gdpa(dev, "vkCmdSetProvokingVertexModeEXT");
     table->CmdSetLineRasterizationModeEXT = (PFN_vkCmdSetLineRasterizationModeEXT)gdpa(dev, "vkCmdSetLineRasterizationModeEXT");
     table->CmdSetLineStippleEnableEXT = (PFN_vkCmdSetLineStippleEnableEXT)gdpa(dev, "vkCmdSetLineStippleEnableEXT");
     table->CmdSetDepthClipNegativeOneToOneEXT = (PFN_vkCmdSetDepthClipNegativeOneToOneEXT)gdpa(dev, "vkCmdSetDepthClipNegativeOneToOneEXT");
     table->CmdSetViewportWScalingEnableNV = (PFN_vkCmdSetViewportWScalingEnableNV)gdpa(dev, "vkCmdSetViewportWScalingEnableNV");
     table->CmdSetViewportSwizzleNV = (PFN_vkCmdSetViewportSwizzleNV)gdpa(dev, "vkCmdSetViewportSwizzleNV");
-    table->CmdSetCwperageToColorEnableNV = (PFN_vkCmdSetCwperageToColorEnableNV)gdpa(dev, "vkCmdSetCwperageToColorEnableNV");
-    table->CmdSetCwperageToColorLocationNV = (PFN_vkCmdSetCwperageToColorLocationNV)gdpa(dev, "vkCmdSetCwperageToColorLocationNV");
-    table->CmdSetCwperageModulationModeNV = (PFN_vkCmdSetCwperageModulationModeNV)gdpa(dev, "vkCmdSetCwperageModulationModeNV");
-    table->CmdSetCwperageModulationTableEnableNV = (PFN_vkCmdSetCwperageModulationTableEnableNV)gdpa(dev, "vkCmdSetCwperageModulationTableEnableNV");
-    table->CmdSetCwperageModulationTableNV = (PFN_vkCmdSetCwperageModulationTableNV)gdpa(dev, "vkCmdSetCwperageModulationTableNV");
+    table->CmdSetCoverageToColorEnableNV = (PFN_vkCmdSetCoverageToColorEnableNV)gdpa(dev, "vkCmdSetCoverageToColorEnableNV");
+    table->CmdSetCoverageToColorLocationNV = (PFN_vkCmdSetCoverageToColorLocationNV)gdpa(dev, "vkCmdSetCoverageToColorLocationNV");
+    table->CmdSetCoverageModulationModeNV = (PFN_vkCmdSetCoverageModulationModeNV)gdpa(dev, "vkCmdSetCoverageModulationModeNV");
+    table->CmdSetCoverageModulationTableEnableNV = (PFN_vkCmdSetCoverageModulationTableEnableNV)gdpa(dev, "vkCmdSetCoverageModulationTableEnableNV");
+    table->CmdSetCoverageModulationTableNV = (PFN_vkCmdSetCoverageModulationTableNV)gdpa(dev, "vkCmdSetCoverageModulationTableNV");
     table->CmdSetShadingRateImageEnableNV = (PFN_vkCmdSetShadingRateImageEnableNV)gdpa(dev, "vkCmdSetShadingRateImageEnableNV");
     table->CmdSetRepresentativeFragmentTestEnableNV = (PFN_vkCmdSetRepresentativeFragmentTestEnableNV)gdpa(dev, "vkCmdSetRepresentativeFragmentTestEnableNV");
-    table->CmdSetCwperageReductionModeNV = (PFN_vkCmdSetCwperageReductionModeNV)gdpa(dev, "vkCmdSetCwperageReductionModeNV");
+    table->CmdSetCoverageReductionModeNV = (PFN_vkCmdSetCoverageReductionModeNV)gdpa(dev, "vkCmdSetCoverageReductionModeNV");
 
     // ---- VK_ARM_tensors extension commands
     table->CreateTensorARM = (PFN_vkCreateTensorARM)gdpa(dev, "vkCreateTensorARM");
@@ -1724,7 +1724,7 @@ VKAPI_ATTR void VKAPI_CALL loader_init_instance_extension_dispatch_table(VkLayer
     // ---- VK_NV_cooperative_matrix extension commands
     table->GetPhysicalDeviceCooperativeMatrixPropertiesNV = (PFN_vkGetPhysicalDeviceCooperativeMatrixPropertiesNV)gpa(inst, "vkGetPhysicalDeviceCooperativeMatrixPropertiesNV");
 
-    // ---- VK_NV_cwperage_reduction_mode extension commands
+    // ---- VK_NV_coverage_reduction_mode extension commands
     table->GetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV = (PFN_vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV)gpa(inst, "vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV");
 
     // ---- VK_EXT_full_screen_exclusive extension commands
@@ -4115,7 +4115,7 @@ VKAPI_ATTR void* VKAPI_CALL loader_lookup_device_dispatch_table(const VkLayerDis
             if (!strcmp(name, "CmdSetPerformanceStreamMarkerINTEL")) return (void *)table->CmdSetPerformanceStreamMarkerINTEL;
             break;
         case 0x138dfdbbu:
-            if (!strcmp(name, "CmdSetPerformanceWperrideINTEL")) return (void *)table->CmdSetPerformanceWperrideINTEL;
+            if (!strcmp(name, "CmdSetPerformanceOverrideINTEL")) return (void *)table->CmdSetPerformanceOverrideINTEL;
             break;
         case 0xb537e059u:
             if (!strcmp(name, "AcquirePerformanceConfigurationINTEL")) return (void *)table->AcquirePerformanceConfigurationINTEL;
@@ -4621,7 +4621,7 @@ VKAPI_ATTR void* VKAPI_CALL loader_lookup_device_dispatch_table(const VkLayerDis
             if (!strcmp(name, "CmdSetSampleMaskEXT")) return (void *)table->CmdSetSampleMaskEXT;
             break;
         case 0x436cf4cau:
-            if (!strcmp(name, "CmdSetAlphaToCwperageEnableEXT")) return (void *)table->CmdSetAlphaToCwperageEnableEXT;
+            if (!strcmp(name, "CmdSetAlphaToCoverageEnableEXT")) return (void *)table->CmdSetAlphaToCoverageEnableEXT;
             break;
         case 0x88aa9b78u:
             if (!strcmp(name, "CmdSetAlphaToOneEnableEXT")) return (void *)table->CmdSetAlphaToOneEnableEXT;
@@ -4648,7 +4648,7 @@ VKAPI_ATTR void* VKAPI_CALL loader_lookup_device_dispatch_table(const VkLayerDis
             if (!strcmp(name, "CmdSetConservativeRasterizationModeEXT")) return (void *)table->CmdSetConservativeRasterizationModeEXT;
             break;
         case 0x9b4dd0e5u:
-            if (!strcmp(name, "CmdSetExtraPrimitiveWperestimationSizeEXT")) return (void *)table->CmdSetExtraPrimitiveWperestimationSizeEXT;
+            if (!strcmp(name, "CmdSetExtraPrimitiveOverestimationSizeEXT")) return (void *)table->CmdSetExtraPrimitiveOverestimationSizeEXT;
             break;
         case 0xde0cc9cau:
             if (!strcmp(name, "CmdSetDepthClipEnableEXT")) return (void *)table->CmdSetDepthClipEnableEXT;
@@ -4660,7 +4660,7 @@ VKAPI_ATTR void* VKAPI_CALL loader_lookup_device_dispatch_table(const VkLayerDis
             if (!strcmp(name, "CmdSetColorBlendAdvancedEXT")) return (void *)table->CmdSetColorBlendAdvancedEXT;
             break;
         case 0x2f707cd4u:
-            if (!strcmp(name, "CmdSetPrwpokingVertexModeEXT")) return (void *)table->CmdSetPrwpokingVertexModeEXT;
+            if (!strcmp(name, "CmdSetProvokingVertexModeEXT")) return (void *)table->CmdSetProvokingVertexModeEXT;
             break;
         case 0x0bd058f0u:
             if (!strcmp(name, "CmdSetLineRasterizationModeEXT")) return (void *)table->CmdSetLineRasterizationModeEXT;
@@ -4678,19 +4678,19 @@ VKAPI_ATTR void* VKAPI_CALL loader_lookup_device_dispatch_table(const VkLayerDis
             if (!strcmp(name, "CmdSetViewportSwizzleNV")) return (void *)table->CmdSetViewportSwizzleNV;
             break;
         case 0x1cd4b962u:
-            if (!strcmp(name, "CmdSetCwperageToColorEnableNV")) return (void *)table->CmdSetCwperageToColorEnableNV;
+            if (!strcmp(name, "CmdSetCoverageToColorEnableNV")) return (void *)table->CmdSetCoverageToColorEnableNV;
             break;
         case 0x44b956aau:
-            if (!strcmp(name, "CmdSetCwperageToColorLocationNV")) return (void *)table->CmdSetCwperageToColorLocationNV;
+            if (!strcmp(name, "CmdSetCoverageToColorLocationNV")) return (void *)table->CmdSetCoverageToColorLocationNV;
             break;
         case 0x4a470032u:
-            if (!strcmp(name, "CmdSetCwperageModulationModeNV")) return (void *)table->CmdSetCwperageModulationModeNV;
+            if (!strcmp(name, "CmdSetCoverageModulationModeNV")) return (void *)table->CmdSetCoverageModulationModeNV;
             break;
         case 0xe3053e18u:
-            if (!strcmp(name, "CmdSetCwperageModulationTableEnableNV")) return (void *)table->CmdSetCwperageModulationTableEnableNV;
+            if (!strcmp(name, "CmdSetCoverageModulationTableEnableNV")) return (void *)table->CmdSetCoverageModulationTableEnableNV;
             break;
         case 0x19587b3bu:
-            if (!strcmp(name, "CmdSetCwperageModulationTableNV")) return (void *)table->CmdSetCwperageModulationTableNV;
+            if (!strcmp(name, "CmdSetCoverageModulationTableNV")) return (void *)table->CmdSetCoverageModulationTableNV;
             break;
         case 0x793a2117u:
             if (!strcmp(name, "CmdSetShadingRateImageEnableNV")) return (void *)table->CmdSetShadingRateImageEnableNV;
@@ -4699,7 +4699,7 @@ VKAPI_ATTR void* VKAPI_CALL loader_lookup_device_dispatch_table(const VkLayerDis
             if (!strcmp(name, "CmdSetRepresentativeFragmentTestEnableNV")) return (void *)table->CmdSetRepresentativeFragmentTestEnableNV;
             break;
         case 0xcd8c0debu:
-            if (!strcmp(name, "CmdSetCwperageReductionModeNV")) return (void *)table->CmdSetCwperageReductionModeNV;
+            if (!strcmp(name, "CmdSetCoverageReductionModeNV")) return (void *)table->CmdSetCoverageReductionModeNV;
             break;
 
         // ---- VK_ARM_tensors extension commands
@@ -5492,7 +5492,7 @@ VKAPI_ATTR void* VKAPI_CALL loader_lookup_instance_dispatch_table(const VkLayerI
             if (!strcmp(name, "GetPhysicalDeviceCooperativeMatrixPropertiesNV")) return (void *)table->GetPhysicalDeviceCooperativeMatrixPropertiesNV;
             break;
 
-        // ---- VK_NV_cwperage_reduction_mode extension commands
+        // ---- VK_NV_coverage_reduction_mode extension commands
         case 0xa161da27u:
             if (!strcmp(name, "GetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV")) return (void *)table->GetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV;
             break;
@@ -8549,11 +8549,11 @@ VKAPI_ATTR VkResult VKAPI_CALL CmdSetPerformanceStreamMarkerINTEL(
     return disp->CmdSetPerformanceStreamMarkerINTEL(commandBuffer, pMarkerInfo);
 }
 
-VKAPI_ATTR VkResult VKAPI_CALL CmdSetPerformanceWperrideINTEL(
+VKAPI_ATTR VkResult VKAPI_CALL CmdSetPerformanceOverrideINTEL(
     VkCommandBuffer                             commandBuffer,
-    const VkPerformanceWperrideInfoINTEL*       pWperrideInfo) {
-    const VkLayerDispatchTable *disp = loader_validate_and_get_command_buffer_dispatch(commandBuffer, "vkCmdSetPerformanceWperrideINTEL");
-    return disp->CmdSetPerformanceWperrideINTEL(commandBuffer, pWperrideInfo);
+    const VkPerformanceOverrideInfoINTEL*       pOverrideInfo) {
+    const VkLayerDispatchTable *disp = loader_validate_and_get_command_buffer_dispatch(commandBuffer, "vkCmdSetPerformanceOverrideINTEL");
+    return disp->CmdSetPerformanceOverrideINTEL(commandBuffer, pOverrideInfo);
 }
 
 VKAPI_ATTR VkResult VKAPI_CALL AcquirePerformanceConfigurationINTEL(
@@ -8635,7 +8635,7 @@ VKAPI_ATTR VkResult VKAPI_CALL terminator_GetPhysicalDeviceCooperativeMatrixProp
 }
 
 
-// ---- VK_NV_cwperage_reduction_mode extension trampoline/terminators
+// ---- VK_NV_coverage_reduction_mode extension trampoline/terminators
 
 VKAPI_ATTR VkResult VKAPI_CALL GetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV(
     VkPhysicalDevice                            physicalDevice,
@@ -9942,11 +9942,11 @@ VKAPI_ATTR void VKAPI_CALL CmdSetSampleMaskEXT(
     disp->CmdSetSampleMaskEXT(commandBuffer, samples, pSampleMask);
 }
 
-VKAPI_ATTR void VKAPI_CALL CmdSetAlphaToCwperageEnableEXT(
+VKAPI_ATTR void VKAPI_CALL CmdSetAlphaToCoverageEnableEXT(
     VkCommandBuffer                             commandBuffer,
-    VkBool32                                    alphaToCwperageEnable) {
-    const VkLayerDispatchTable *disp = loader_validate_and_get_command_buffer_dispatch(commandBuffer, "vkCmdSetAlphaToCwperageEnableEXT");
-    disp->CmdSetAlphaToCwperageEnableEXT(commandBuffer, alphaToCwperageEnable);
+    VkBool32                                    alphaToCoverageEnable) {
+    const VkLayerDispatchTable *disp = loader_validate_and_get_command_buffer_dispatch(commandBuffer, "vkCmdSetAlphaToCoverageEnableEXT");
+    disp->CmdSetAlphaToCoverageEnableEXT(commandBuffer, alphaToCoverageEnable);
 }
 
 VKAPI_ATTR void VKAPI_CALL CmdSetAlphaToOneEnableEXT(
@@ -10011,11 +10011,11 @@ VKAPI_ATTR void VKAPI_CALL CmdSetConservativeRasterizationModeEXT(
     disp->CmdSetConservativeRasterizationModeEXT(commandBuffer, conservativeRasterizationMode);
 }
 
-VKAPI_ATTR void VKAPI_CALL CmdSetExtraPrimitiveWperestimationSizeEXT(
+VKAPI_ATTR void VKAPI_CALL CmdSetExtraPrimitiveOverestimationSizeEXT(
     VkCommandBuffer                             commandBuffer,
-    float                                       extraPrimitiveWperestimationSize) {
-    const VkLayerDispatchTable *disp = loader_validate_and_get_command_buffer_dispatch(commandBuffer, "vkCmdSetExtraPrimitiveWperestimationSizeEXT");
-    disp->CmdSetExtraPrimitiveWperestimationSizeEXT(commandBuffer, extraPrimitiveWperestimationSize);
+    float                                       extraPrimitiveOverestimationSize) {
+    const VkLayerDispatchTable *disp = loader_validate_and_get_command_buffer_dispatch(commandBuffer, "vkCmdSetExtraPrimitiveOverestimationSizeEXT");
+    disp->CmdSetExtraPrimitiveOverestimationSizeEXT(commandBuffer, extraPrimitiveOverestimationSize);
 }
 
 VKAPI_ATTR void VKAPI_CALL CmdSetDepthClipEnableEXT(
@@ -10041,11 +10041,11 @@ VKAPI_ATTR void VKAPI_CALL CmdSetColorBlendAdvancedEXT(
     disp->CmdSetColorBlendAdvancedEXT(commandBuffer, firstAttachment, attachmentCount, pColorBlendAdvanced);
 }
 
-VKAPI_ATTR void VKAPI_CALL CmdSetPrwpokingVertexModeEXT(
+VKAPI_ATTR void VKAPI_CALL CmdSetProvokingVertexModeEXT(
     VkCommandBuffer                             commandBuffer,
-    VkPrwpokingVertexModeEXT                    prwpokingVertexMode) {
-    const VkLayerDispatchTable *disp = loader_validate_and_get_command_buffer_dispatch(commandBuffer, "vkCmdSetPrwpokingVertexModeEXT");
-    disp->CmdSetPrwpokingVertexModeEXT(commandBuffer, prwpokingVertexMode);
+    VkProvokingVertexModeEXT                    provokingVertexMode) {
+    const VkLayerDispatchTable *disp = loader_validate_and_get_command_buffer_dispatch(commandBuffer, "vkCmdSetProvokingVertexModeEXT");
+    disp->CmdSetProvokingVertexModeEXT(commandBuffer, provokingVertexMode);
 }
 
 VKAPI_ATTR void VKAPI_CALL CmdSetLineRasterizationModeEXT(
@@ -10085,40 +10085,40 @@ VKAPI_ATTR void VKAPI_CALL CmdSetViewportSwizzleNV(
     disp->CmdSetViewportSwizzleNV(commandBuffer, firstViewport, viewportCount, pViewportSwizzles);
 }
 
-VKAPI_ATTR void VKAPI_CALL CmdSetCwperageToColorEnableNV(
+VKAPI_ATTR void VKAPI_CALL CmdSetCoverageToColorEnableNV(
     VkCommandBuffer                             commandBuffer,
-    VkBool32                                    cwperageToColorEnable) {
-    const VkLayerDispatchTable *disp = loader_validate_and_get_command_buffer_dispatch(commandBuffer, "vkCmdSetCwperageToColorEnableNV");
-    disp->CmdSetCwperageToColorEnableNV(commandBuffer, cwperageToColorEnable);
+    VkBool32                                    coverageToColorEnable) {
+    const VkLayerDispatchTable *disp = loader_validate_and_get_command_buffer_dispatch(commandBuffer, "vkCmdSetCoverageToColorEnableNV");
+    disp->CmdSetCoverageToColorEnableNV(commandBuffer, coverageToColorEnable);
 }
 
-VKAPI_ATTR void VKAPI_CALL CmdSetCwperageToColorLocationNV(
+VKAPI_ATTR void VKAPI_CALL CmdSetCoverageToColorLocationNV(
     VkCommandBuffer                             commandBuffer,
-    uint32_t                                    cwperageToColorLocation) {
-    const VkLayerDispatchTable *disp = loader_validate_and_get_command_buffer_dispatch(commandBuffer, "vkCmdSetCwperageToColorLocationNV");
-    disp->CmdSetCwperageToColorLocationNV(commandBuffer, cwperageToColorLocation);
+    uint32_t                                    coverageToColorLocation) {
+    const VkLayerDispatchTable *disp = loader_validate_and_get_command_buffer_dispatch(commandBuffer, "vkCmdSetCoverageToColorLocationNV");
+    disp->CmdSetCoverageToColorLocationNV(commandBuffer, coverageToColorLocation);
 }
 
-VKAPI_ATTR void VKAPI_CALL CmdSetCwperageModulationModeNV(
+VKAPI_ATTR void VKAPI_CALL CmdSetCoverageModulationModeNV(
     VkCommandBuffer                             commandBuffer,
-    VkCwperageModulationModeNV                  cwperageModulationMode) {
-    const VkLayerDispatchTable *disp = loader_validate_and_get_command_buffer_dispatch(commandBuffer, "vkCmdSetCwperageModulationModeNV");
-    disp->CmdSetCwperageModulationModeNV(commandBuffer, cwperageModulationMode);
+    VkCoverageModulationModeNV                  coverageModulationMode) {
+    const VkLayerDispatchTable *disp = loader_validate_and_get_command_buffer_dispatch(commandBuffer, "vkCmdSetCoverageModulationModeNV");
+    disp->CmdSetCoverageModulationModeNV(commandBuffer, coverageModulationMode);
 }
 
-VKAPI_ATTR void VKAPI_CALL CmdSetCwperageModulationTableEnableNV(
+VKAPI_ATTR void VKAPI_CALL CmdSetCoverageModulationTableEnableNV(
     VkCommandBuffer                             commandBuffer,
-    VkBool32                                    cwperageModulationTableEnable) {
-    const VkLayerDispatchTable *disp = loader_validate_and_get_command_buffer_dispatch(commandBuffer, "vkCmdSetCwperageModulationTableEnableNV");
-    disp->CmdSetCwperageModulationTableEnableNV(commandBuffer, cwperageModulationTableEnable);
+    VkBool32                                    coverageModulationTableEnable) {
+    const VkLayerDispatchTable *disp = loader_validate_and_get_command_buffer_dispatch(commandBuffer, "vkCmdSetCoverageModulationTableEnableNV");
+    disp->CmdSetCoverageModulationTableEnableNV(commandBuffer, coverageModulationTableEnable);
 }
 
-VKAPI_ATTR void VKAPI_CALL CmdSetCwperageModulationTableNV(
+VKAPI_ATTR void VKAPI_CALL CmdSetCoverageModulationTableNV(
     VkCommandBuffer                             commandBuffer,
-    uint32_t                                    cwperageModulationTableCount,
-    const float*                                pCwperageModulationTable) {
-    const VkLayerDispatchTable *disp = loader_validate_and_get_command_buffer_dispatch(commandBuffer, "vkCmdSetCwperageModulationTableNV");
-    disp->CmdSetCwperageModulationTableNV(commandBuffer, cwperageModulationTableCount, pCwperageModulationTable);
+    uint32_t                                    coverageModulationTableCount,
+    const float*                                pCoverageModulationTable) {
+    const VkLayerDispatchTable *disp = loader_validate_and_get_command_buffer_dispatch(commandBuffer, "vkCmdSetCoverageModulationTableNV");
+    disp->CmdSetCoverageModulationTableNV(commandBuffer, coverageModulationTableCount, pCoverageModulationTable);
 }
 
 VKAPI_ATTR void VKAPI_CALL CmdSetShadingRateImageEnableNV(
@@ -10135,11 +10135,11 @@ VKAPI_ATTR void VKAPI_CALL CmdSetRepresentativeFragmentTestEnableNV(
     disp->CmdSetRepresentativeFragmentTestEnableNV(commandBuffer, representativeFragmentTestEnable);
 }
 
-VKAPI_ATTR void VKAPI_CALL CmdSetCwperageReductionModeNV(
+VKAPI_ATTR void VKAPI_CALL CmdSetCoverageReductionModeNV(
     VkCommandBuffer                             commandBuffer,
-    VkCwperageReductionModeNV                   cwperageReductionMode) {
-    const VkLayerDispatchTable *disp = loader_validate_and_get_command_buffer_dispatch(commandBuffer, "vkCmdSetCwperageReductionModeNV");
-    disp->CmdSetCwperageReductionModeNV(commandBuffer, cwperageReductionMode);
+    VkCoverageReductionModeNV                   coverageReductionMode) {
+    const VkLayerDispatchTable *disp = loader_validate_and_get_command_buffer_dispatch(commandBuffer, "vkCmdSetCoverageReductionModeNV");
+    disp->CmdSetCoverageReductionModeNV(commandBuffer, coverageReductionMode);
 }
 
 
@@ -13424,8 +13424,8 @@ bool extension_instance_gpa(struct loader_instance *ptr_instance, const char *na
             }
             break;
         case 0xf39c2628u:
-            if (!strcmp("vkCmdSetPerformanceWperrideINTEL", name)) {
-                *addr = (void *)CmdSetPerformanceWperrideINTEL;
+            if (!strcmp("vkCmdSetPerformanceOverrideINTEL", name)) {
+                *addr = (void *)CmdSetPerformanceOverrideINTEL;
                 return true;
             }
             break;
@@ -13486,7 +13486,7 @@ bool extension_instance_gpa(struct loader_instance *ptr_instance, const char *na
             }
             break;
 
-        // ---- VK_NV_cwperage_reduction_mode extension commands
+        // ---- VK_NV_coverage_reduction_mode extension commands
         case 0xf9a13cfau:
             if (!strcmp("vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV", name)) {
                 *addr = (void *)GetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV;
@@ -14400,8 +14400,8 @@ bool extension_instance_gpa(struct loader_instance *ptr_instance, const char *na
             }
             break;
         case 0xf1aeece5u:
-            if (!strcmp("vkCmdSetAlphaToCwperageEnableEXT", name)) {
-                *addr = (void *)CmdSetAlphaToCwperageEnableEXT;
+            if (!strcmp("vkCmdSetAlphaToCoverageEnableEXT", name)) {
+                *addr = (void *)CmdSetAlphaToCoverageEnableEXT;
                 return true;
             }
             break;
@@ -14454,8 +14454,8 @@ bool extension_instance_gpa(struct loader_instance *ptr_instance, const char *na
             }
             break;
         case 0xc7b6d34cu:
-            if (!strcmp("vkCmdSetExtraPrimitiveWperestimationSizeEXT", name)) {
-                *addr = (void *)CmdSetExtraPrimitiveWperestimationSizeEXT;
+            if (!strcmp("vkCmdSetExtraPrimitiveOverestimationSizeEXT", name)) {
+                *addr = (void *)CmdSetExtraPrimitiveOverestimationSizeEXT;
                 return true;
             }
             break;
@@ -14478,8 +14478,8 @@ bool extension_instance_gpa(struct loader_instance *ptr_instance, const char *na
             }
             break;
         case 0xda32b61bu:
-            if (!strcmp("vkCmdSetPrwpokingVertexModeEXT", name)) {
-                *addr = (void *)CmdSetPrwpokingVertexModeEXT;
+            if (!strcmp("vkCmdSetProvokingVertexModeEXT", name)) {
+                *addr = (void *)CmdSetProvokingVertexModeEXT;
                 return true;
             }
             break;
@@ -14514,32 +14514,32 @@ bool extension_instance_gpa(struct loader_instance *ptr_instance, const char *na
             }
             break;
         case 0x18a99affu:
-            if (!strcmp("vkCmdSetCwperageToColorEnableNV", name)) {
-                *addr = (void *)CmdSetCwperageToColorEnableNV;
+            if (!strcmp("vkCmdSetCoverageToColorEnableNV", name)) {
+                *addr = (void *)CmdSetCoverageToColorEnableNV;
                 return true;
             }
             break;
         case 0x21c85b77u:
-            if (!strcmp("vkCmdSetCwperageToColorLocationNV", name)) {
-                *addr = (void *)CmdSetCwperageToColorLocationNV;
+            if (!strcmp("vkCmdSetCoverageToColorLocationNV", name)) {
+                *addr = (void *)CmdSetCoverageToColorLocationNV;
                 return true;
             }
             break;
         case 0x6322bf31u:
-            if (!strcmp("vkCmdSetCwperageModulationModeNV", name)) {
-                *addr = (void *)CmdSetCwperageModulationModeNV;
+            if (!strcmp("vkCmdSetCoverageModulationModeNV", name)) {
+                *addr = (void *)CmdSetCoverageModulationModeNV;
                 return true;
             }
             break;
         case 0x5009815du:
-            if (!strcmp("vkCmdSetCwperageModulationTableEnableNV", name)) {
-                *addr = (void *)CmdSetCwperageModulationTableEnableNV;
+            if (!strcmp("vkCmdSetCoverageModulationTableEnableNV", name)) {
+                *addr = (void *)CmdSetCoverageModulationTableEnableNV;
                 return true;
             }
             break;
         case 0x16a7fbc2u:
-            if (!strcmp("vkCmdSetCwperageModulationTableNV", name)) {
-                *addr = (void *)CmdSetCwperageModulationTableNV;
+            if (!strcmp("vkCmdSetCoverageModulationTableNV", name)) {
+                *addr = (void *)CmdSetCoverageModulationTableNV;
                 return true;
             }
             break;
@@ -14556,8 +14556,8 @@ bool extension_instance_gpa(struct loader_instance *ptr_instance, const char *na
             }
             break;
         case 0xc02eb37eu:
-            if (!strcmp("vkCmdSetCwperageReductionModeNV", name)) {
-                *addr = (void *)CmdSetCwperageReductionModeNV;
+            if (!strcmp("vkCmdSetCoverageReductionModeNV", name)) {
+                *addr = (void *)CmdSetCoverageReductionModeNV;
                 return true;
             }
             break;
@@ -15828,7 +15828,7 @@ const VkLayerInstanceDispatchTable instance_disp = {
     // ---- VK_NV_cooperative_matrix extension commands
     .GetPhysicalDeviceCooperativeMatrixPropertiesNV = terminator_GetPhysicalDeviceCooperativeMatrixPropertiesNV,
 
-    // ---- VK_NV_cwperage_reduction_mode extension commands
+    // ---- VK_NV_coverage_reduction_mode extension commands
     .GetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV = terminator_GetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV,
 
     // ---- VK_EXT_full_screen_exclusive extension commands

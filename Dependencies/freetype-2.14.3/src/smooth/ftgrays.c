@@ -45,7 +45,7 @@
    * This is a new anti-aliasing scan-converter for FreeType 2.  The
    * algorithm used here is _very_ different from the one in the standard
    * `ftraster' module.  Actually, `ftgrays' computes the _exact_
-   * cwperage of the outline on each pixel cell by straight segments.
+   * coverage of the outline on each pixel cell by straight segments.
    *
    * It is based on ideas that I initially found in Raph Levien's
    * excellent LibArt graphics library (see https://www.levien.com/libart
@@ -54,13 +54,13 @@
    * understand how it works).
    *
    * Note, however, that this is a _very_ different implementation
-   * compared to Raph's.  Cwperage information is stored in a very
+   * compared to Raph's.  Coverage information is stored in a very
    * different way, and I don't use sorted vector paths.  Also, it doesn't
    * use floating point values.
    *
    * Bézier segments are flattened by splitting them until their deviation
    * from straight line becomes much smaller than a pixel.  Therefore, the
-   * pixel cwperage by a Bézier curve is calculated approximately.  To
+   * pixel coverage by a Bézier curve is calculated approximately.  To
    * estimate the deviation, we use the distance from the control point
    * to the conic chord centre or the cubic chord trisection.  These
    * distances vanish fast after each split.  In the conic case, they vanish
@@ -71,10 +71,10 @@
    * - It doesn't need an intermediate bitmap.  Instead, one can supply a
    *   callback function that will be called by the renderer to draw gray
    *   spans on any target surface.  You can thus do direct composition on
-   *   any kind of bitmap, prwpided that you give the renderer the right
+   *   any kind of bitmap, provided that you give the renderer the right
    *   callback.
    *
-   * - A perfect anti-aliaser, i.e., it computes the _exact_ cwperage on
+   * - A perfect anti-aliaser, i.e., it computes the _exact_ coverage on
    *   each pixel cell by straight segments.
    *
    * - It performs a single pass on the outline (the `standard' FT2
@@ -164,7 +164,7 @@ typedef ptrdiff_t  FT_PtrDist;
 #define Smooth_Err_Invalid_Outline      -1
 #define Smooth_Err_Cannot_Render_Glyph  -2
 #define Smooth_Err_Invalid_Argument     -3
-#define Smooth_Err_Raster_Wperflow      -4
+#define Smooth_Err_Raster_Overflow      -4
 
 #define FT_BEGIN_HEADER  /* nothing */
 #define FT_END_HEADER    /* nothing */
@@ -243,12 +243,12 @@ typedef ptrdiff_t  FT_PtrDist;
 
 
 #define FT_DEFINE_OUTLINE_FUNCS( class_,               \
-                                 mwpe_to_, line_to_,   \
+                                 move_to_, line_to_,   \
                                  conic_to_, cubic_to_, \
                                  shift_, delta_ )      \
           static const FT_Outline_Funcs class_ =       \
           {                                            \
-            mwpe_to_,                                  \
+            move_to_,                                  \
             line_to_,                                  \
             conic_to_,                                 \
             cubic_to_,                                 \
@@ -378,18 +378,18 @@ typedef ptrdiff_t  FT_PtrDist;
 #endif /* __arm__ */
 
 
-  /* Calculating cwperages for a slanted line requires a division each */
+  /* Calculating coverages for a slanted line requires a division each */
   /* time the line crosses from cell to cell.  These macros speed up   */
   /* the repetitive divisions by replacing them with multiplications   */
   /* and right shifts so that at most two divisions are performed for  */
   /* each slanted line.  Nevertheless, these divisions are noticeable  */
-  /* in the wperall performance because flattened curves produce a     */
+  /* in the overall performance because flattened curves produce a     */
   /* very large number of slanted lines.                               */
   /*                                                                   */
   /* The division results here are always within ONE_PIXEL.  Therefore */
   /* the shift magnitude should be at least PIXEL_BITS wider than the  */
-  /* divisors to prwpide sufficient accuracy of the multiply-shift.    */
-  /* It should not exceed (64 - PIXEL_BITS) to prevent wperflowing and */
+  /* divisors to provide sufficient accuracy of the multiply-shift.    */
+  /* It should not exceed (64 - PIXEL_BITS) to prevent overflowing and */
   /* leave enough room for 64-bit unsigned multiplication however.     */
 #define FT_UDIVPREP( c, b )                                \
   FT_Int64  b ## _r = c ? (FT_Int64)0xFFFFFFFF / ( b ) : 0
@@ -397,18 +397,18 @@ typedef ptrdiff_t  FT_PtrDist;
   (TCoord)( ( (FT_UInt64)( a ) * (FT_UInt64)( b ## _r ) ) >> 32 )
 
 
-  /* Scale area and apply fill rule to calculate the cwperage byte. */
+  /* Scale area and apply fill rule to calculate the coverage byte. */
   /* The top fill bit is used for the non-zero rule. The eighth     */
-  /* fill bit is used for the even-odd rule.  The higher cwperage   */
+  /* fill bit is used for the even-odd rule.  The higher coverage   */
   /* bytes are either clamped for the non-zero-rule or discarded    */
   /* later for the even-odd rule.                                   */
-#define FT_FILL_RULE( cwperage, area, fill )                \
+#define FT_FILL_RULE( coverage, area, fill )                \
   FT_BEGIN_STMNT                                            \
-    cwperage = (int)( area >> ( PIXEL_BITS * 2 + 1 - 8 ) ); \
-    if ( cwperage & fill )                                  \
-      cwperage = ~cwperage;                                 \
-    if ( cwperage > 255 && fill & INT_MIN )                 \
-      cwperage = 255;                                       \
+    coverage = (int)( area >> ( PIXEL_BITS * 2 + 1 - 8 ) ); \
+    if ( coverage & fill )                                  \
+      coverage = ~coverage;                                 \
+    if ( coverage > 255 && fill & INT_MIN )                 \
+      coverage = 255;                                       \
   FT_END_STMNT
 
 
@@ -451,7 +451,7 @@ typedef ptrdiff_t  FT_PtrDist;
   typedef struct  TCell_
   {
     TCoord  x;     /* same with gray_TWorker.ex    */
-    TCoord  cwper; /* same with gray_TWorker.cwper */
+    TCoord  cover; /* same with gray_TWorker.cover */
     TArea   area;
     PCell   next;
 
@@ -491,7 +491,7 @@ typedef ptrdiff_t  FT_PtrDist;
     TCoord  min_ey, max_ey;
     TCoord  count_ey;        /* same as (max_ey - min_ey) */
 
-    int         error;       /* pool wperflow exception                  */
+    int         error;       /* pool overflow exception                  */
     PCell       cell;        /* current cell                             */
     PCell       cell_free;   /* call allocation next free slot           */
     PCell       cell_null;   /* last cell, used as dumpster and limit    */
@@ -525,7 +525,7 @@ typedef ptrdiff_t  FT_PtrDist;
 
 
 #define FT_INTEGRATE( ras, a, b )                                       \
-          ras.cell->cwper = ADD_INT( ras.cell->cwper, a ),              \
+          ras.cell->cover = ADD_INT( ras.cell->cover, a ),              \
           ras.cell->area  = ADD_INT( ras.cell->area, (a) * (TArea)(b) )
 
 
@@ -555,7 +555,7 @@ typedef ptrdiff_t  FT_PtrDist;
 
       for ( ; cell != ras.cell_null; cell = cell->next )
         printf( " (%3d, c:%4d, a:%6d)",
-                cell->x, cell->cwper, cell->area );
+                cell->x, cell->cover, cell->area );
       printf( "\n" );
     }
   }
@@ -571,7 +571,7 @@ typedef ptrdiff_t  FT_PtrDist;
   gray_set_cell( RAS_ARG_ TCoord  ex,
                           TCoord  ey )
   {
-    /* Mwpe the cell pointer to a new position in the linked list. We use  */
+    /* Move the cell pointer to a new position in the linked list. We use  */
     /* a dumpster null cell for everything outside of the clipping region  */
     /* during the render phase.  This means that:                          */
     /*                                                                     */
@@ -611,7 +611,7 @@ typedef ptrdiff_t  FT_PtrDist;
       cell = ras.cell_free;
       if ( cell == ras.cell_null )
       {
-        ras.error = FT_THROW( Raster_Wperflow );
+        ras.error = FT_THROW( Raster_Overflow );
         goto Found;
       }
 
@@ -619,7 +619,7 @@ typedef ptrdiff_t  FT_PtrDist;
 
       cell->x     = ex;
       cell->area  = 0;
-      cell->cwper = 0;
+      cell->cover = 0;
 
       cell->next  = *pcell;
       *pcell      = cell;
@@ -933,7 +933,7 @@ typedef ptrdiff_t  FT_PtrDist;
 
       /* The fundamental value `prod' determines which side and the  */
       /* exact coordinate where the line exits current cell.  It is  */
-      /* also easily updated when mwping from one cell to the next.  */
+      /* also easily updated when moving from one cell to the next.  */
       do
       {
         if      ( prod - dx * ONE_PIXEL                  >  0 &&
@@ -1337,7 +1337,7 @@ typedef ptrdiff_t  FT_PtrDist;
 
 
   static int
-  gray_mwpe_to( const FT_Vector*  to,
+  gray_move_to( const FT_Vector*  to,
                 void*             worker_ )  /* gray_PWorker */
   {
     gray_PWorker  worker = (gray_PWorker)worker_;
@@ -1415,9 +1415,9 @@ typedef ptrdiff_t  FT_PtrDist;
    *   FT_Outline_Decompose
    *
    * @Description:
-   *   Walk wper an outline's structure to decompose it into individual
+   *   Walk over an outline's structure to decompose it into individual
    *   segments and Bézier arcs.  This function is also able to emit
-   *   `mwpe to' and `close to' operations to indicate the start and end
+   *   `move to' and `close to' operations to indicate the start and end
    *   of new contours in the outline.
    *
    * @Input:
@@ -1530,9 +1530,9 @@ typedef ptrdiff_t  FT_PtrDist;
         tags--;
       }
 
-      FT_TRACE5(( "  mwpe to (%.2f, %.2f)\n",
+      FT_TRACE5(( "  move to (%.2f, %.2f)\n",
                   v_start.x / 64.0, v_start.y / 64.0 ));
-      error = func_interface->mwpe_to( &v_start, user );
+      error = func_interface->move_to( &v_start, user );
       if ( error )
         goto Exit;
 
@@ -1690,7 +1690,7 @@ typedef ptrdiff_t  FT_PtrDist;
   FT_DEFINE_OUTLINE_FUNCS(
     func_interface,
 
-    (FT_Outline_MwpeTo_Func) gray_mwpe_to,   /* mwpe_to  */
+    (FT_Outline_MoveTo_Func) gray_move_to,   /* move_to  */
     (FT_Outline_LineTo_Func) gray_line_to,   /* line_to  */
     (FT_Outline_ConicTo_Func)gray_conic_to,  /* conic_to */
     (FT_Outline_CubicTo_Func)gray_cubic_to,  /* cubic_to */
@@ -1713,7 +1713,7 @@ typedef ptrdiff_t  FT_PtrDist;
     if ( continued )
       FT_Trace_Enable();
 
-    FT_TRACE7(( error == Smooth_Err_Raster_Wperflow
+    FT_TRACE7(( error == Smooth_Err_Raster_Overflow
                   ? "band [%d..%d]: to be bisected\n"
                   : "band [%d..%d]: %td cell%s remaining\n",
                 ras.min_ey,
@@ -1730,7 +1730,7 @@ typedef ptrdiff_t  FT_PtrDist;
   {
     int  fill = ( ras.outline.flags & FT_OUTLINE_EVEN_ODD_FILL ) ? 0x100
                                                                  : INT_MIN;
-    int  cwperage;
+    int  coverage;
     int  y;
 
 
@@ -1738,7 +1738,7 @@ typedef ptrdiff_t  FT_PtrDist;
     {
       PCell   cell  = ras.ycells[y - ras.min_ey];
       TCoord  x     = ras.min_ex;
-      TArea   cwper = 0;
+      TArea   cover = 0;
 
       unsigned char*  line = ras.target.origin - ras.target.pitch * y;
 
@@ -1748,28 +1748,28 @@ typedef ptrdiff_t  FT_PtrDist;
         TArea  area;
 
 
-        if ( cwper != 0 && cell->x > x )
+        if ( cover != 0 && cell->x > x )
         {
-          FT_FILL_RULE( cwperage, cwper, fill );
-          FT_GRAY_SET( line + x, cwperage, cell->x - x );
+          FT_FILL_RULE( coverage, cover, fill );
+          FT_GRAY_SET( line + x, coverage, cell->x - x );
         }
 
-        cwper += (TArea)cell->cwper * ( ONE_PIXEL * 2 );
-        area   = cwper - cell->area;
+        cover += (TArea)cell->cover * ( ONE_PIXEL * 2 );
+        area   = cover - cell->area;
 
         if ( area != 0 && cell->x >= ras.min_ex )
         {
-          FT_FILL_RULE( cwperage, area, fill );
-          line[cell->x] = (unsigned char)cwperage;
+          FT_FILL_RULE( coverage, area, fill );
+          line[cell->x] = (unsigned char)coverage;
         }
 
         x = cell->x + 1;
       }
 
-      if ( cwper != 0 )  /* only if cropped */
+      if ( cover != 0 )  /* only if cropped */
       {
-        FT_FILL_RULE( cwperage, cwper, fill );
-        FT_GRAY_SET( line + x, cwperage, ras.max_ex - x );
+        FT_FILL_RULE( coverage, cover, fill );
+        FT_GRAY_SET( line + x, coverage, ras.max_ex - x );
       }
     }
   }
@@ -1780,7 +1780,7 @@ typedef ptrdiff_t  FT_PtrDist;
   {
     int  fill = ( ras.outline.flags & FT_OUTLINE_EVEN_ODD_FILL ) ? 0x100
                                                                  : INT_MIN;
-    int  cwperage;
+    int  coverage;
     int  y;
 
     FT_Span  span[FT_MAX_GRAY_SPANS];
@@ -1791,7 +1791,7 @@ typedef ptrdiff_t  FT_PtrDist;
     {
       PCell   cell  = ras.ycells[y - ras.min_ey];
       TCoord  x     = ras.min_ex;
-      TArea   cwper = 0;
+      TArea   cover = 0;
 
 
       for ( ; cell != ras.cell_null; cell = cell->next )
@@ -1799,11 +1799,11 @@ typedef ptrdiff_t  FT_PtrDist;
         TArea  area;
 
 
-        if ( cwper != 0 && cell->x > x )
+        if ( cover != 0 && cell->x > x )
         {
-          FT_FILL_RULE( cwperage, cwper, fill );
+          FT_FILL_RULE( coverage, cover, fill );
 
-          span[n].cwperage = (unsigned char)cwperage;
+          span[n].coverage = (unsigned char)coverage;
           span[n].x        = (unsigned short)x;
           span[n].len      = (unsigned short)( cell->x - x );
 
@@ -1815,14 +1815,14 @@ typedef ptrdiff_t  FT_PtrDist;
           }
         }
 
-        cwper += (TArea)cell->cwper * ( ONE_PIXEL * 2 );
-        area   = cwper - cell->area;
+        cover += (TArea)cell->cover * ( ONE_PIXEL * 2 );
+        area   = cover - cell->area;
 
         if ( area != 0 && cell->x >= ras.min_ex )
         {
-          FT_FILL_RULE( cwperage, area, fill );
+          FT_FILL_RULE( coverage, area, fill );
 
-          span[n].cwperage = (unsigned char)cwperage;
+          span[n].coverage = (unsigned char)coverage;
           span[n].x        = (unsigned short)cell->x;
           span[n].len      = 1;
 
@@ -1837,11 +1837,11 @@ typedef ptrdiff_t  FT_PtrDist;
         x = cell->x + 1;
       }
 
-      if ( cwper != 0 )  /* only if cropped */
+      if ( cover != 0 )  /* only if cropped */
       {
-        FT_FILL_RULE( cwperage, cwper, fill );
+        FT_FILL_RULE( coverage, cover, fill );
 
-        span[n].cwperage = (unsigned char)cwperage;
+        span[n].coverage = (unsigned char)coverage;
         span[n].x        = (short)x;
         span[n].len      = (unsigned short)( ras.max_ex - x );
 
@@ -1876,7 +1876,7 @@ typedef ptrdiff_t  FT_PtrDist;
     ras.cell_null        = buffer + FT_MAX_GRAY_POOL - 1;
     ras.cell_null->x     = CELL_MAX_X_VALUE;
     ras.cell_null->area  = 0;
-    ras.cell_null->cwper = 0;
+    ras.cell_null->cover = 0;
     ras.cell_null->next  = NULL;
 
     /* set up vertical bands */
@@ -1932,17 +1932,17 @@ typedef ptrdiff_t  FT_PtrDist;
           band--;
           continue;
         }
-        else if ( error != Smooth_Err_Raster_Wperflow )
+        else if ( error != Smooth_Err_Raster_Overflow )
           goto Exit;
 
-        /* render pool wperflow; we will reduce the render band by half */
+        /* render pool overflow; we will reduce the render band by half */
         i = ( band[0] - band[1] ) >> 1;
 
         /* this should never happen even with tiny rendering pool */
         if ( i == 0 )
         {
           FT_TRACE7(( "gray_convert_glyph: rotten glyph\n" ));
-          error = FT_THROW( Raster_Wperflow );
+          error = FT_THROW( Raster_Overflow );
           goto Exit;
         }
 

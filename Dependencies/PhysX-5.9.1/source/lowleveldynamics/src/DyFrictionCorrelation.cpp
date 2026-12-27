@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -115,7 +115,7 @@ bool correlatePatches(CorrelationBuffer& fb,
 					  PxU32 startContactPatchIndex,
 					  PxU32 startFrictionPatchIndex)
 {
-	bool wperflow = false;
+	bool overflow = false;
 	PxU32 frictionPatchCount = fb.frictionPatchCount;
 
 	for(PxU32 i=startContactPatchIndex;i<fb.contactPatchCount;i++)
@@ -131,8 +131,8 @@ bool correlatePatches(CorrelationBuffer& fb,
 
 		if(j==frictionPatchCount)
 		{
-			wperflow |= j==CorrelationBuffer::MAX_FRICTION_PATCHES;
-			if(wperflow)
+			overflow |= j==CorrelationBuffer::MAX_FRICTION_PATCHES;
+			if(overflow)
 				continue;
 
 			initFrictionPatch(fb.frictionPatches[frictionPatchCount], patchNormal, bodyFrame0, bodyFrame1, c.restitution, c.staticFriction, c.dynamicFriction, c.flags);
@@ -155,10 +155,10 @@ bool correlatePatches(CorrelationBuffer& fb,
 
 	fb.frictionPatchCount = frictionPatchCount;
 
-	return wperflow;
+	return overflow;
 }
 
-// run wper the friction patches, trying to find two anchors per patch. If we already have
+// run over the friction patches, trying to find two anchors per patch. If we already have
 // anchors that are close, we keep them, which gives us persistent spring behavior
 
 void growPatches(CorrelationBuffer& fb,

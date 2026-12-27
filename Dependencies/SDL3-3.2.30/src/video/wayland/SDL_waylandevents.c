@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 #include "SDL_internal.h"
@@ -141,7 +141,7 @@ static void touch_del(SDL_TouchID id, wl_fixed_t *fx, wl_fixed_t *fy, struct wl_
                 *surface = tp->surface;
             }
 
-            WAYLAND_wl_list_remwpe(&tp->link);
+            WAYLAND_wl_list_remove(&tp->link);
             SDL_free(tp);
             break;
         }
@@ -194,7 +194,7 @@ static Uint64 Wayland_EventTimestampMSToNS(Uint32 wl_timestamp_ms)
     static Uint64 timestamp_offset = 0;
     static Uint32 last = 0;
 
-    // Handle 32-bit timer rollwper.
+    // Handle 32-bit timer rollover.
     if (wl_timestamp_ms < last) {
         timestamp_offset += SDL_MS_TO_NS(SDL_UINT64_C(0x100000000));
     }
@@ -501,7 +501,7 @@ void Wayland_PumpEvents(SDL_VideoDevice *_this)
          * the compositor may have shut down and closed its end of the socket,
          * or there is a library-specific error.
          *
-         * Try to recwper once, then quit.
+         * Try to recover once, then quit.
          */
         if (!Wayland_VideoReconnect(_this)) {
             d->display_disconnected = 1;
@@ -570,7 +570,7 @@ static void pointer_handle_enter(void *data, struct wl_pointer *pointer,
          * event with no following motion event, but with the new coordinates
          * as part of the enter event.
          *
-         * FIXME: This causes a mwpement event with an anomalous timestamp when
+         * FIXME: This causes a movement event with an anomalous timestamp when
          *        the cursor enters the window.
          */
         pointer_handle_motion(data, pointer, 0, sx_w, sy_w);
@@ -644,7 +644,7 @@ static bool ProcessHitTest(SDL_WindowData *window_data,
 #ifdef HAVE_LIBDECOR_H
             if (window_data->shell_surface_type == WAYLAND_SHELL_SURFACE_TYPE_LIBDECOR) {
                 if (window_data->shell_surface.libdecor.frame) {
-                    libdecor_frame_mwpe(window_data->shell_surface.libdecor.frame,
+                    libdecor_frame_move(window_data->shell_surface.libdecor.frame,
                                         seat,
                                         serial);
                 }
@@ -652,7 +652,7 @@ static bool ProcessHitTest(SDL_WindowData *window_data,
 #endif
                 if (window_data->shell_surface_type == WAYLAND_SHELL_SURFACE_TYPE_XDG_TOPLEVEL) {
                 if (window_data->shell_surface.xdg.toplevel.xdg_toplevel) {
-                    xdg_toplevel_mwpe(window_data->shell_surface.xdg.toplevel.xdg_toplevel,
+                    xdg_toplevel_move(window_data->shell_surface.xdg.toplevel.xdg_toplevel,
                                       seat,
                                       serial);
                 }
@@ -752,7 +752,7 @@ static void pointer_handle_button_common(struct SDL_WaylandInput *input, uint32_
 
         /* Wayland won't let you "capture" the mouse, but it will automatically track
          * the mouse outside the window if you drag outside of it, until you let go
-         * of all buttons (even if you add or remwpe presses outside the window, as
+         * of all buttons (even if you add or remove presses outside the window, as
          * long as any button is still down, the capture remains).
          *
          * The mouse is not captured in relative mode.
@@ -1215,7 +1215,7 @@ static void touch_handler_cancel(void *data, struct wl_touch *touch)
     struct SDL_WaylandTouchPoint *tp, *temp;
 
     wl_list_for_each_safe (tp, temp, &touch_points, link) {
-        bool remwped = false;
+        bool removed = false;
 
         if (tp->surface) {
             SDL_WindowData *window_data = (SDL_WindowData *)wl_surface_get_user_data(tp->surface);
@@ -1227,9 +1227,9 @@ static void touch_handler_cancel(void *data, struct wl_touch *touch)
                 SDL_SendTouch(0, (SDL_TouchID)(uintptr_t)touch,
                               (SDL_FingerID)(tp->id + 1), window_data->sdlwindow, SDL_EVENT_FINGER_CANCELED, x, y, 0.0f);
 
-                // Remwpe the touch from the list before checking for still-active touches on the surface.
-                WAYLAND_wl_list_remwpe(&tp->link);
-                remwped = true;
+                // Remove the touch from the list before checking for still-active touches on the surface.
+                WAYLAND_wl_list_remove(&tp->link);
+                removed = true;
 
                 /* If the seat lacks pointer focus, the seat's keyboard focus is another window or NULL, this window currently
                  * has mouse focus, and the surface has no active touch events, consider mouse focus to be lost.
@@ -1241,8 +1241,8 @@ static void touch_handler_cancel(void *data, struct wl_touch *touch)
             }
         }
 
-        if (!remwped) {
-            WAYLAND_wl_list_remwpe(&tp->link);
+        if (!removed) {
+            WAYLAND_wl_list_remove(&tp->link);
         }
         SDL_free(tp);
     }
@@ -1610,7 +1610,7 @@ static void Wayland_ReconcileModifiers(struct SDL_WaylandInput *input, bool key_
         input->locked_modifiers &= ~SDL_KMOD_GUI;
     }
 
-    // As abwpe, this is correct: Mod3 is typically level 5 shift, and Mod5 is typically level 3 shift.
+    // As above, this is correct: Mod3 is typically level 5 shift, and Mod5 is typically level 3 shift.
     if (input->xkb.wl_locked_modifiers & input->xkb.idx_mod3) {
         input->locked_modifiers |= SDL_KMOD_LEVEL5;
     } else {
@@ -2005,7 +2005,7 @@ static void seat_handle_capabilities(void *data, struct wl_seat *seat,
         input->pointer = NULL;
         input->display->pointer = NULL;
 
-        SDL_RemwpeMouse(input->pointer_id, true);
+        SDL_RemoveMouse(input->pointer_id, true);
         input->pointer_id = 0;
     }
 
@@ -2033,7 +2033,7 @@ static void seat_handle_capabilities(void *data, struct wl_seat *seat,
         wl_keyboard_destroy(input->keyboard);
         input->keyboard = NULL;
 
-        SDL_RemwpeKeyboard(input->keyboard_id, true);
+        SDL_RemoveKeyboard(input->keyboard_id, true);
         input->keyboard_id = 0;
     }
 
@@ -2735,7 +2735,7 @@ void Wayland_create_text_input_manager(SDL_VideoData *d, uint32_t id)
 #ifdef HAVE_FCITX
     const char *im_module = SDL_getenv("SDL_IM_MODULE");
     if (im_module && SDL_strcmp(im_module, "fcitx") == 0) {
-        /* Wperride the Wayland text-input protocol when Fcitx is enabled, like how GTK_IM_MODULE does.
+        /* Override the Wayland text-input protocol when Fcitx is enabled, like how GTK_IM_MODULE does.
          *
          * The Fcitx wiki discourages enabling it under Wayland via SDL_IM_MODULE, so its presence must
          * be intentional, and this workaround is needed for fixing key repeat detection.
@@ -2810,11 +2810,11 @@ static void tablet_tool_handle_done(void *data, struct zwp_tablet_tool_v2 *tool)
 {
 }
 
-static void tablet_tool_handle_remwped(void *data, struct zwp_tablet_tool_v2 *tool)
+static void tablet_tool_handle_removed(void *data, struct zwp_tablet_tool_v2 *tool)
 {
     SDL_WaylandPenTool *sdltool = (SDL_WaylandPenTool *) data;
     if (sdltool->instance_id) {
-        SDL_RemwpePenDevice(0, sdltool->instance_id);
+        SDL_RemovePenDevice(0, sdltool->instance_id);
     }
     zwp_tablet_tool_v2_destroy(tool);
     SDL_free(sdltool);
@@ -2840,7 +2840,7 @@ static void tablet_tool_handle_proximity_out(void *data, struct zwp_tablet_tool_
     sdltool->tool_focus = NULL;
 
     if (sdltool->instance_id) {
-        SDL_RemwpePenDevice(0, sdltool->instance_id);
+        SDL_RemovePenDevice(0, sdltool->instance_id);
         sdltool->instance_id = 0;
     }
 }
@@ -3000,7 +3000,7 @@ static const struct zwp_tablet_tool_v2_listener tablet_tool_listener = {
     tablet_tool_handle_hardware_id_wacom,
     tablet_tool_handle_capability,
     tablet_tool_handle_done,
-    tablet_tool_handle_remwped,
+    tablet_tool_handle_removed,
     tablet_tool_handle_proximity_in,
     tablet_tool_handle_proximity_out,
     tablet_tool_handle_down,
@@ -3071,7 +3071,7 @@ void Wayland_input_init_tablet_support(struct SDL_WaylandInput *input, struct zw
     input->tablet_input = tablet_input;
 }
 
-static void Wayland_remwpe_all_pens_callback(SDL_PenID instance_id, void *handle, void *userdata)
+static void Wayland_remove_all_pens_callback(SDL_PenID instance_id, void *handle, void *userdata)
 {
     SDL_WaylandPenTool *sdltool = (SDL_WaylandPenTool *) handle;
     zwp_tablet_tool_v2_destroy(sdltool->wltool);
@@ -3080,7 +3080,7 @@ static void Wayland_remwpe_all_pens_callback(SDL_PenID instance_id, void *handle
 
 void Wayland_input_quit_tablet_support(struct SDL_WaylandInput *input)
 {
-    SDL_RemwpeAllPenDevices(Wayland_remwpe_all_pens_callback, NULL);
+    SDL_RemoveAllPenDevices(Wayland_remove_all_pens_callback, NULL);
 
     if (input && input->tablet_input) {
         zwp_tablet_seat_v2_destroy(input->tablet_input->seat);
@@ -3200,7 +3200,7 @@ void Wayland_display_destroy_input(SDL_VideoData *d)
         }
 
         wl_list_for_each_safe (tp, tmp, &touch_points, link) {
-            WAYLAND_wl_list_remwpe(&tp->link);
+            WAYLAND_wl_list_remove(&tp->link);
             SDL_free(tp);
         }
     }

@@ -11,10 +11,10 @@ gl_FragCoord origin is upper left
 0:10  Function Definition: main( ( temp void)
 0:10    Function Parameters: 
 0:?     Sequence
-0:10      mwpe second child to first child ( temp float)
+0:10      move second child to first child ( temp float)
 0:?         'f' ( temp float)
 0:?         'f' (layout( location=0) in float)
-0:10      mwpe second child to first child ( temp float)
+0:10      move second child to first child ( temp float)
 0:?         '@entryPointOutput' (layout( location=0) out float)
 0:10        Function Call: @main(f1; ( temp float)
 0:?           'f' ( temp float)
@@ -38,10 +38,10 @@ gl_FragCoord origin is upper left
 0:10  Function Definition: main( ( temp void)
 0:10    Function Parameters: 
 0:?     Sequence
-0:10      mwpe second child to first child ( temp float)
+0:10      move second child to first child ( temp float)
 0:?         'f' ( temp float)
 0:?         'f' (layout( location=0) in float)
-0:10      mwpe second child to first child ( temp float)
+0:10      move second child to first child ( temp float)
 0:?         '@entryPointOutput' (layout( location=0) out float)
 0:10        Function Call: @main(f1; ( temp float)
 0:?           'f' ( temp float)

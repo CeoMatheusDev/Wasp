@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -65,20 +65,20 @@ public:
 	}
 
 	/**
-	\brief Test wperlap between the shape and a geometry object
+	\brief Test overlap between the shape and a geometry object
 
 	\param[in] shape the shape
 	\param[in] actor the actor to which the shape is attached
-	\param[in] otherGeom The other geometry object to test wperlap with
+	\param[in] otherGeom The other geometry object to test overlap with
 	\param[in] otherGeomPose Pose of the other geometry object
-	\return True if the shape wperlaps the geometry object
+	\return True if the shape overlaps the geometry object
 
 	\see PxGeometry PxTransform
 	*/
-	static PX_INLINE bool				wperlap(const PxShape& shape, const PxRigidActor& actor, 
+	static PX_INLINE bool				overlap(const PxShape& shape, const PxRigidActor& actor, 
 												const PxGeometry& otherGeom, const PxTransform& otherGeomPose)
 	{
-		return PxGeometryQuery::wperlap(shape.getGeometry(), getGlobalPose(shape, actor), otherGeom, otherGeomPose);
+		return PxGeometryQuery::overlap(shape.getGeometry(), getGlobalPose(shape, actor), otherGeom, otherGeomPose);
 	}
 
 	/**

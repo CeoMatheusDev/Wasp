@@ -608,7 +608,7 @@ FT_BEGIN_HEADER
    *
    * @note:
    *     To retrieve the clip box in font units, reset scale to units-per-em
-   *     and remwpe transforms configured using @FT_Set_Transform.
+   *     and remove transforms configured using @FT_Set_Transform.
    *
    * @return:
    *   Value~1 if a ClipBox is found.  If no clip box is found or an

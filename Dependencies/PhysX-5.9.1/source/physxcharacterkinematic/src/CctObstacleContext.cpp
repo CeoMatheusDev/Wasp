@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -89,7 +89,7 @@ Handle HandleManager::Add(void* object)
 	}
 }
 
-void HandleManager::Remwpe(Handle handle)
+void HandleManager::Remove(Handle handle)
 {
 	const PxU16 VirtualIndex = PxU16(handle);
 	if(VirtualIndex>=mMaxNbObjects)		return;			// Invalid handle
@@ -103,7 +103,7 @@ void HandleManager::Remwpe(Handle handle)
 		if(mStamps[VirtualIndex]!=handle>>16)	return;							// Stamp mismatch => index has been recycled
 
 		// Update list so that there's no hole
-		mObjects[PhysicalIndex]					= mObjects[--mCurrentNbObjects];// Mwpe the real object so that the array has no holes.
+		mObjects[PhysicalIndex]					= mObjects[--mCurrentNbObjects];// Move the real object so that the array has no holes.
 		mOutToIn[mInToOut[mCurrentNbObjects]]	= PhysicalIndex;				// Update virtual-to-physical remapping table.
 		mInToOut[PhysicalIndex]					= mInToOut[mCurrentNbObjects];	// Update physical-to-virtual remapping table.
 		// Keep track of the recyclable virtual index
@@ -230,9 +230,9 @@ PxObstacleHandle ObstacleContext::addObstacle(const PxObstacle& obstacle)
 
 #ifdef NEW_ENCODING
 template<class T>
-static PX_FORCE_INLINE void remwpe(HandleManager& manager, void* object, PxObstacleHandle handle, PxU32 index, PxU32 size, const PxArray<T>& obstacles)
+static PX_FORCE_INLINE void remove(HandleManager& manager, void* object, PxObstacleHandle handle, PxU32 index, PxU32 size, const PxArray<T>& obstacles)
 {
-	manager.Remwpe(handle);
+	manager.Remove(handle);
 	if(index!=size-1)
 	{
 		bool status = manager.UpdateObject(obstacles[size-1].mHandle, object);
@@ -242,7 +242,7 @@ static PX_FORCE_INLINE void remwpe(HandleManager& manager, void* object, PxObsta
 }
 #endif
 
-bool ObstacleContext::remwpeObstacle(PxObstacleHandle handle)
+bool ObstacleContext::removeObstacle(PxObstacleHandle handle)
 {
 #ifdef NEW_ENCODING
 	void* object = mHandleManager.GetObject(handle);
@@ -263,13 +263,13 @@ bool ObstacleContext::remwpeObstacle(PxObstacleHandle handle)
 			return false;
 
 #ifdef NEW_ENCODING
-		remwpe<InternalBoxObstacle>(mHandleManager, object, handle, index, size, mBoxObstacles);
+		remove<InternalBoxObstacle>(mHandleManager, object, handle, index, size, mBoxObstacles);
 #endif
 		mBoxObstacles.replaceWithLast(index);
 #ifdef NEW_ENCODING
-		mCCTManager.onObstacleRemwped(handle);
+		mCCTManager.onObstacleRemoved(handle);
 #else
-		mCCTManager.onObstacleRemwped(handle, encodeHandle(size-1, type));
+		mCCTManager.onObstacleRemoved(handle, encodeHandle(size-1, type));
 #endif
 		return true;
 	}
@@ -281,14 +281,14 @@ bool ObstacleContext::remwpeObstacle(PxObstacleHandle handle)
 			return false;
 
 #ifdef NEW_ENCODING
-		remwpe<InternalCapsuleObstacle>(mHandleManager, object, handle, index, size, mCapsuleObstacles);
+		remove<InternalCapsuleObstacle>(mHandleManager, object, handle, index, size, mCapsuleObstacles);
 #endif
 
 		mCapsuleObstacles.replaceWithLast(index);
 #ifdef NEW_ENCODING
-		mCCTManager.onObstacleRemwped(handle);
+		mCCTManager.onObstacleRemoved(handle);
 #else
-		mCCTManager.onObstacleRemwped(handle, encodeHandle(size-1, type));
+		mCCTManager.onObstacleRemoved(handle, encodeHandle(size-1, type));
 #endif
 		return true;
 	}

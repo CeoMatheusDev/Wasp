@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -14,7 +14,7 @@ using namespace physx;
 PX_IMPLEMENT_OUTPUT_ERROR
 
 Sc::ShapeInteraction::ShapeInteraction(ShapeSimBase& s1, ShapeSimBase& s2, PxPairFlags pairFlags, PxsContactManager* contactManager) :
-	ElementSimInteraction	(s1, s2, InteractionType::eWPERLAP, InteractionFlag::eRB_ELEMENT|InteractionFlag::eFILTERABLE),
+	ElementSimInteraction	(s1, s2, InteractionType::eOVERLAP, InteractionFlag::eRB_ELEMENT|InteractionFlag::eFILTERABLE),
 	mActorPair				(NULL),
 	mManager				(NULL),
 	mContactReportStamp		(PX_INVALID_U32),
@@ -60,7 +60,7 @@ Sc::ShapeInteraction::ShapeInteraction(ShapeSimBase& s1, ShapeSimBase& s2, PxPai
 	if(contactManager == NULL)
 	{
 		PxNodeIndex index0, index1;
-		//if(bs0)  // the first shape always belongs to a dynamic body (we assert for this abwpe)
+		//if(bs0)  // the first shape always belongs to a dynamic body (we assert for this above)
 		{
 			index0 = bs0.getNodeIndex();
 			bs0.registerCountedInteraction();
@@ -85,7 +85,7 @@ Sc::ShapeInteraction::ShapeInteraction(ShapeSimBase& s1, ShapeSimBase& s2, PxPai
 			scene.registerInteraction(this, active);
 		}
 
-		//If it is a deformable volume or particle wperlap, treat it as a contact for now (we can hook up touch found/lost events later maybe)
+		//If it is a deformable volume or particle overlap, treat it as a contact for now (we can hook up touch found/lost events later maybe)
 		if (actorTypeLargest > PxActorType::eARTICULATION_LINK)
 			simpleIslandManager->setEdgeConnected(mEdgeIndex, type);
 	}
@@ -111,25 +111,25 @@ Sc::ShapeInteraction::~ShapeInteraction()
 	{
 		Scene& scene = getScene();
 
-		scene.getSimpleIslandManager()->remwpeConnection(mEdgeIndex);
+		scene.getSimpleIslandManager()->removeConnection(mEdgeIndex);
 		mEdgeIndex = IG_INVALID_EDGE;
 
 		scene.unregisterInteraction(this);
 	}
 
-	// This will remwpe the interaction from the actors list, which will prevent
+	// This will remove the interaction from the actors list, which will prevent
 	// update calls to this actor because of Body::wakeUp below.
 	unregisterFromActors();
 
 	if(mReportPairIndex != INVALID_REPORT_PAIR_ID)
-		remwpeFromReportPairList();
+		removeFromReportPairList();
 }
 
 void Sc::ShapeInteraction::clearIslandGenData(IG::SimpleIslandManager& islandManager)
 {
 	if(mEdgeIndex != IG_INVALID_EDGE)
 	{
-		islandManager.remwpeConnection(mEdgeIndex);
+		islandManager.removeConnection(mEdgeIndex);
 		mEdgeIndex = IG_INVALID_EDGE;
 	}
 }
@@ -156,7 +156,7 @@ PX_FORCE_INLINE	void Sc::ShapeInteraction::processReportPairOnDeactivate()
 	const PxU32 wasInPersList = (mFlags & IS_IN_PERSISTENT_EVENT_LIST) << 1;
 	mFlags |= wasInPersList;
 
-	remwpeFromReportPairList();
+	removeFromReportPairList();
 }
 
 void Sc::ShapeInteraction::setContactReportPostSolverVelocity(ContactStreamManager& cs)
@@ -494,7 +494,7 @@ void Sc::ShapeInteraction::processUserNotification(PxU32 contactEvent, PxU16 inf
 	processUserNotificationAsync(contactEvent, infoFlags, touchLost, ccdPass, useCurrentTransform, outputs);
 }
 
-void Sc::ShapeInteraction::sendLostTouchReport(bool shapeVolumeRemwped, PxU32 ccdPass, PxsContactManagerOutputIterator& outputs)
+void Sc::ShapeInteraction::sendLostTouchReport(bool shapeVolumeRemoved, PxU32 ccdPass, PxsContactManagerOutputIterator& outputs)
 {
 	PX_ASSERT(hasTouch());
 	PX_ASSERT(isReportPair());
@@ -503,7 +503,7 @@ void Sc::ShapeInteraction::sendLostTouchReport(bool shapeVolumeRemwped, PxU32 cc
 	// - we dereference the pointer below
 	// - the code in processUserNotification has a similar test and does nothing if mActorPair is null
 	// - getActorPairReport below would also dereference a null pointer
-	// => wperall this function does nothing if that pointer is null.
+	// => overall this function does nothing if that pointer is null.
 	// ### DEFENSIVE
 	if(!mActorPair)
 	{
@@ -529,11 +529,11 @@ void Sc::ShapeInteraction::sendLostTouchReport(bool shapeVolumeRemwped, PxU32 cc
 	PX_ASSERT(triggeredFlags); 
 	processUserNotification(triggeredFlags, infoFlag, true, ccdPass, useCurrentTransform, outputs);
 
-	if(shapeVolumeRemwped)
+	if(shapeVolumeRemoved)
 	{
 		ActorPairReport& apr = getActorPairReport();
 		ContactStreamManager& cs = apr.getContactStreamManager();
-		cs.raiseFlags(ContactStreamManagerFlag::eTEST_FOR_REMWPED_SHAPES);
+		cs.raiseFlags(ContactStreamManagerFlag::eTEST_FOR_REMOVED_SHAPES);
 	}
 }
 
@@ -697,12 +697,12 @@ bool Sc::ShapeInteraction::managerLostTouch(PxU32 ccdPass, PxsContactManagerOutp
 
 			if(readFlag(IS_IN_FORCE_THRESHOLD_EVENT_LIST))
 			{
-				getScene().getNPhaseCore()->remwpeFromForceThresholdContactEventPairs(this);
+				getScene().getNPhaseCore()->removeFromForceThresholdContactEventPairs(this);
 			}
 			else
 			{
 				PX_ASSERT(readFlag(IS_IN_PERSISTENT_EVENT_LIST));
-				getScene().getNPhaseCore()->remwpeFromPersistentContactEventPairs(this);
+				getScene().getNPhaseCore()->removeFromPersistentContactEventPairs(this);
 			}
 
 			clearFlag(FORCE_THRESHOLD_EXCEEDED_FLAGS);
@@ -747,7 +747,7 @@ PX_FORCE_INLINE void Sc::ShapeInteraction::updateFlags(const Sc::Scene& scene, c
 	setFlag(CONTACTS_COLLECT_POINTS, (	(pairFlags & PxPairFlag::eNOTIFY_CONTACT_POINTS) ||
 										(pairFlags & PxPairFlag::eMODIFY_CONTACTS) || 
 #if PX_SUPPORT_GPU_PHYSX
-										scene.getSimulationController()->getEnableWPDCollisionReadback() ||
+										scene.getSimulationController()->getEnableOVDCollisionReadback() ||
 #endif
 										scene.getVisualizationParameter(PxVisualizationParameter::eCONTACT_POINT) ||
 										scene.getVisualizationParameter(PxVisualizationParameter::eCONTACT_NORMAL) ||
@@ -962,12 +962,12 @@ bool Sc::ShapeInteraction::onDeactivate()
 		//      -> no touch: the objects of the pair are in different islands
 		//
 		//    As a consequence, the edge state is not changed. The assumption is that anything that could break the touch status
-		//    from here on will have to mark the edges connected (for example if the object gets mwped).
+		//    from here on will have to mark the edges connected (for example if the object gets moved).
 		//
 		// B) user deactivates objects:
 		//    -> the touch status might not be known (for example, the pose gets integrated after the solver which might cause a change
 		//       in touch status. If the object gets put to sleep after that, we have to be conservative and mark the edge connected.
-		//       other example: an active object gets mwped by the user and then deactivated).
+		//       other example: an active object gets moved by the user and then deactivated).
 		//
 
 		clearInteractionFlag(InteractionFlag::eIS_ACTIVE);
@@ -1132,7 +1132,7 @@ void Sc::ShapeInteraction::onShapeChangeWhileSleeping(bool shapeOfDynamicChanged
 	
 		if(shapeOfDynamicChanged && !readFlag(TOUCH_KNOWN))
 		{
-			// conservative approach: if a pair was added asleep, and a body/shape gets mwped, we want to check next frame
+			// conservative approach: if a pair was added asleep, and a body/shape gets moved, we want to check next frame
 			// whether the other body should get woken up. The motivation behind this is to get a similar behavior as in
 			// the case where the objects fell asleep rather than have been added asleep (in that case the object will be 
 			// woken up with one frame delay).
@@ -1140,7 +1140,7 @@ void Sc::ShapeInteraction::onShapeChangeWhileSleeping(bool shapeOfDynamicChanged
 			ActorSim& body1 = getActor1();
 			
 			if(body1.isDynamicRigid() && !readFlag(ShapeInteraction::CONTACTS_RESPONSE_DISABLED))  // the first shape always belongs to a dynamic body, hence no need to test body0
-				scene.addToLostTouchList(body0, body1);  // note: this will cause duplicate entries if the pair loses AABB wperlap the next frame
+				scene.addToLostTouchList(body0, body1);  // note: this will cause duplicate entries if the pair loses AABB overlap the next frame
 		}
 	}
 }

@@ -4,7 +4,7 @@ Shader version: 430
 0:34  Function Definition: main( ( global void)
 0:34    Function Parameters: 
 0:36    Sequence
-0:36      mwpe second child to first child ( temp 4-component vector of float)
+0:36      move second child to first child ( temp 4-component vector of float)
 0:36        'oColor' ( smooth out 4-component vector of float)
 0:36        component-wise multiply ( temp 4-component vector of float)
 0:36          color1: direct index for structure (layout( column_major std140 offset=0) uniform 4-component vector of float)
@@ -12,7 +12,7 @@ Shader version: 430
 0:36            Constant:
 0:36              0 (const int)
 0:36          Function Call: getColor2( ( global 4-component vector of float)
-0:37      mwpe second child to first child ( temp 4-component vector of float)
+0:37      move second child to first child ( temp 4-component vector of float)
 0:37        v1: direct index for structure ( out 4-component vector of float)
 0:37          'oV' ( out block{ out 4-component vector of float v1})
 0:37          Constant:
@@ -26,7 +26,7 @@ Shader version: 430
 0:37            'uBufC' (layout( column_major std430) buffer block{layout( column_major std430 offset=0) buffer 4-component vector of float color1})
 0:37            Constant:
 0:37              0 (const int)
-0:39      mwpe second child to first child ( temp 4-component vector of float)
+0:39      move second child to first child ( temp 4-component vector of float)
 0:39        gl_Position: direct index for structure ( gl_Position 4-component vector of float Position)
 0:39          'anon@0' ( out block{ gl_Position 4-component vector of float Position gl_Position,  gl_PointSize float PointSize gl_PointSize,  out unsized 1-element array of float ClipDistance gl_ClipDistance})
 0:39          Constant:
@@ -68,7 +68,7 @@ Shader version: 430
 0:28            Constant:
 0:28              0 (const int)
 0:28          'P' ( in 4-component vector of float)
-0:29      mwpe second child to first child ( temp 4-component vector of float)
+0:29      move second child to first child ( temp 4-component vector of float)
 0:29        v2: direct index for structure ( out 4-component vector of float)
 0:29          'oVert' ( out block{ out 4-component vector of float v2})
 0:29          Constant:
@@ -124,7 +124,7 @@ Shader version: 430
 0:34  Function Definition: main( ( global void)
 0:34    Function Parameters: 
 0:36    Sequence
-0:36      mwpe second child to first child ( temp 4-component vector of float)
+0:36      move second child to first child ( temp 4-component vector of float)
 0:36        'oColor' ( smooth out 4-component vector of float)
 0:36        component-wise multiply ( temp 4-component vector of float)
 0:36          color1: direct index for structure (layout( column_major std140 offset=0) uniform 4-component vector of float)
@@ -132,7 +132,7 @@ Shader version: 430
 0:36            Constant:
 0:36              0 (const int)
 0:36          Function Call: getColor2( ( global 4-component vector of float)
-0:37      mwpe second child to first child ( temp 4-component vector of float)
+0:37      move second child to first child ( temp 4-component vector of float)
 0:37        v1: direct index for structure ( out 4-component vector of float)
 0:37          'oV' ( out block{ out 4-component vector of float v1})
 0:37          Constant:
@@ -146,7 +146,7 @@ Shader version: 430
 0:37            'uBufC' (layout( column_major std430) buffer block{layout( column_major std430 offset=0) buffer 4-component vector of float color1})
 0:37            Constant:
 0:37              0 (const int)
-0:39      mwpe second child to first child ( temp 4-component vector of float)
+0:39      move second child to first child ( temp 4-component vector of float)
 0:39        gl_Position: direct index for structure ( gl_Position 4-component vector of float Position)
 0:39          'anon@0' ( out block{ gl_Position 4-component vector of float Position gl_Position,  gl_PointSize float PointSize gl_PointSize,  out unsized 1-element array of float ClipDistance gl_ClipDistance})
 0:39          Constant:
@@ -175,7 +175,7 @@ Shader version: 430
 0:28            Constant:
 0:28              0 (const int)
 0:28          'P' ( in 4-component vector of float)
-0:29      mwpe second child to first child ( temp 4-component vector of float)
+0:29      move second child to first child ( temp 4-component vector of float)
 0:29        v2: direct index for structure ( out 4-component vector of float)
 0:29          'oVert' ( out block{ out 4-component vector of float v2})
 0:29          Constant:

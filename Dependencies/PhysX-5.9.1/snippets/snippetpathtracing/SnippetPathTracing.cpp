@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -101,10 +101,10 @@ namespace
 	};
 
 	// PT: helper to avoid recomputing the same things for each ray
-	class RayPrwpider
+	class RayProvider
 	{
 		public:
-											RayPrwpider(float screenWidth, float screenHeight, float fwp, const PxVec3& camDir);
+											RayProvider(float screenWidth, float screenHeight, float fov, const PxVec3& camDir);
 
 			PX_FORCE_INLINE	PxVec3			computeWorldRayF(float xs, float ys)	const;
 
@@ -112,22 +112,22 @@ namespace
 							const PxVec3	mCamDir;
 							float			mWidth;
 							float			mHeight;
-							float			mOneWperWidth;
-							float			mOneWperHeight;
+							float			mOneOverWidth;
+							float			mOneOverHeight;
 							float			mHTan;
 							float			mVTan;
 
-			PX_NOCOPY(RayPrwpider)
+			PX_NOCOPY(RayProvider)
 	};
 
-RayPrwpider::RayPrwpider(float screenWidth, float screenHeight, float fwp, const PxVec3& camDir) :
+RayProvider::RayProvider(float screenWidth, float screenHeight, float fov, const PxVec3& camDir) :
 	mCamDir			(camDir),
 	mWidth			(screenWidth*0.5f),
 	mHeight			(screenHeight*0.5f),
-	mOneWperWidth	(2.0f/screenWidth),
-	mOneWperHeight	(2.0f/screenHeight)
+	mOneOverWidth	(2.0f/screenWidth),
+	mOneOverHeight	(2.0f/screenHeight)
 {
-	const float HTan = tanf(0.25f * fabsf(PxDegToRad(fwp * 2.0f)));
+	const float HTan = tanf(0.25f * fabsf(PxDegToRad(fov * 2.0f)));
 	mHTan	= HTan;
 	mVTan	= HTan*(screenWidth/screenHeight);
 
@@ -137,10 +137,10 @@ RayPrwpider::RayPrwpider(float screenWidth, float screenHeight, float fwp, const
 	mInvView = PxMat33(-right, up, mCamDir);
 }
 
-PX_FORCE_INLINE	PxVec3 RayPrwpider::computeWorldRayF(float xs, float ys) const
+PX_FORCE_INLINE	PxVec3 RayProvider::computeWorldRayF(float xs, float ys) const
 {
-	const float u = (xs - mWidth)*mOneWperWidth;
-	const float v = -(ys - mHeight)*mOneWperHeight;
+	const float u = (xs - mWidth)*mOneOverWidth;
+	const float v = -(ys - mHeight)*mOneOverHeight;
 
 	const PxVec3 CamRay(mVTan*u, mHTan*v, 1.0f);
 
@@ -165,7 +165,7 @@ PX_FORCE_INLINE	PxVec3 RayPrwpider::computeWorldRayF(float xs, float ys) const
 			bool				shadowRay(const PxVec3& origin, const PxVec3& unitDir, float maxDist, const CustomObject* filtered)		const;
 #endif
 			bool				scatter(const Ray& r, const CustomHit& hit, PxVec3& attenuation, Ray& scattered, PxVec3& outLightE, PxU32& state)	const;
-			PxU32				traceKernel(PxVec3* dest, const PxVec3& camPos, const RayPrwpider& rp, float fScreenWidth, float fScreenHeight, PxU32 seed, PxU32 offseti, PxU32 offsetj)	const;
+			PxU32				traceKernel(PxVec3* dest, const PxVec3& camPos, const RayProvider& rp, float fScreenWidth, float fScreenHeight, PxU32 seed, PxU32 offseti, PxU32 offsetj)	const;
 
 			PxArray<CustomObject>	mObjects;
 			PxArray<PxU32>		mEmissiveObjects;	// Indices of emissive objects
@@ -354,7 +354,7 @@ struct TracerThread
 	SnippetUtils::Sync*		mWorkDoneSyncHandle;
 
 	const CustomScene*		mScene;
-	const RayPrwpider*		mRayPrwpider;
+	const RayProvider*		mRayProvider;
 	PxVec3*					mDest;
 	PxVec3					mCamPos;
 	float					mScreenWidth;
@@ -364,10 +364,10 @@ struct TracerThread
 	PxU32					mRndState;
 	bool					mActive;
 
-	void					Setup(const CustomScene* scene, const RayPrwpider* rp, PxVec3* dest, const PxVec3& camPos, float width, float height, PxU32 offsetX, PxU32 offsetY)
+	void					Setup(const CustomScene* scene, const RayProvider* rp, PxVec3* dest, const PxVec3& camPos, float width, float height, PxU32 offsetX, PxU32 offsetY)
 	{
 		mScene = scene;
-		mRayPrwpider = rp;
+		mRayProvider = rp;
 		mDest = dest;
 		mCamPos = camPos;
 		mScreenWidth = width;
@@ -379,7 +379,7 @@ struct TracerThread
 	void					Run()
 	{
 		if(mActive)
-			mRndState = mScene->traceKernel(mDest, mCamPos, *mRayPrwpider, mScreenWidth, mScreenHeight, mRndState, mOffsetX, mOffsetY);
+			mRndState = mScene->traceKernel(mDest, mCamPos, *mRayProvider, mScreenWidth, mScreenHeight, mRndState, mOffsetX, mOffsetY);
 	}
 };
 const PxU32		gNumThreads = 16;
@@ -586,7 +586,7 @@ static float gExposure = 0.5f;
 static const float gRayPosNormalNudge = 0.01f;
 static const PxU32 gMaxNbBounces = 8;
 static const PxU32 gNbSamplesPerPixel = 1;
-static const float gOneWperNbSamples = 1.0f / float(gNbSamplesPerPixel);
+static const float gOneOverNbSamples = 1.0f / float(gNbSamplesPerPixel);
 #define DO_LIGHT_SAMPLING	1
 #define ANTIALIASING
 
@@ -768,7 +768,7 @@ PxVec3 CustomScene::trace2(const Ray& ray, PxU32& rngState, PxU32 depth, bool do
 	else return sky(ray.mDir)*gSkyCoeff;
 }
 
-PxU32 CustomScene::traceKernel(PxVec3* dest, const PxVec3& camPos, const RayPrwpider& rp, float fScreenWidth, float fScreenHeight, PxU32 seed, PxU32 offseti, PxU32 offsetj) const
+PxU32 CustomScene::traceKernel(PxVec3* dest, const PxVec3& camPos, const RayProvider& rp, float fScreenWidth, float fScreenHeight, PxU32 seed, PxU32 offseti, PxU32 offsetj) const
 {
 #if OPTIM_SKIP_INTERNAL_SIMD_GUARD
 	PX_SIMD_GUARD
@@ -806,7 +806,7 @@ PxU32 CustomScene::traceKernel(PxVec3* dest, const PxVec3& camPos, const RayPrwp
 				r.mDir = dir;
 				color += trace2(r, rngState, 0);
 			}
-			*dest++ = color * gOneWperNbSamples;
+			*dest++ = color * gOneOverNbSamples;
 		}
 
 		dest += (RAYTRACING_RENDER_HEIGHT/4)*3;
@@ -871,7 +871,7 @@ void CustomScene::render() const
 	const DWORD tgt = timeGetTime();
 	const DWORD64 time0 = __rdtsc();
 #endif
-	const RayPrwpider rp(float(screenWidth), float(screenHeight), 60.0f, camDir);
+	const RayProvider rp(float(screenWidth), float(screenHeight), 60.0f, camDir);
 
 	PxVec3* buffer = gCurrentPixels;
 
@@ -927,7 +927,7 @@ void CustomScene::render() const
 					r.mDir = dir;
 					color += trace2(r, rngState, 0);
 				}
-				*buffer++ = color * gOneWperNbSamples;
+				*buffer++ = color * gOneOverNbSamples;
 			}
 		}
 	}

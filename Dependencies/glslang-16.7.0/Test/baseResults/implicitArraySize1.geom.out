@@ -9,7 +9,7 @@ output primitive = line_strip
 0:11    Function Parameters: 
 0:12    Sequence
 0:12      Function Call: f( ( global void)
-0:13      mwpe second child to first child ( temp float)
+0:13      move second child to first child ( temp float)
 0:13        direct index (layout( stream=0) temp float)
 0:13          'o' (layout( stream=0) out 3-element array of float)
 0:13          Constant:
@@ -35,7 +35,7 @@ output primitive = none
 0:6  Function Definition: f( ( global void)
 0:6    Function Parameters: 
 0:7    Sequence
-0:7      mwpe second child to first child ( temp float)
+0:7      move second child to first child ( temp float)
 0:7        direct index (layout( stream=0) temp float)
 0:7          'o' (layout( stream=0) out unsized 2-element array of float)
 0:7          Constant:
@@ -66,7 +66,7 @@ output primitive = line_strip
 0:11    Function Parameters: 
 0:12    Sequence
 0:12      Function Call: f( ( global void)
-0:13      mwpe second child to first child ( temp float)
+0:13      move second child to first child ( temp float)
 0:13        direct index (layout( stream=0) temp float)
 0:13          'o' (layout( stream=0) out 3-element array of float)
 0:13          Constant:
@@ -81,7 +81,7 @@ output primitive = line_strip
 0:6  Function Definition: f( ( global void)
 0:6    Function Parameters: 
 0:7    Sequence
-0:7      mwpe second child to first child ( temp float)
+0:7      move second child to first child ( temp float)
 0:7        direct index (layout( stream=0) temp float)
 0:7          'o' (layout( stream=0) out unsized 2-element array of float)
 0:7          Constant:

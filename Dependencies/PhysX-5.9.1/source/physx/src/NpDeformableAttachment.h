@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -28,15 +28,15 @@ public:
 					NpDeformableAttachment(const PxDeformableAttachmentData& data, const AttachmentInfo& info);
 	virtual			~NpDeformableAttachment();
 
-	virtual void	getActors(PxActor*& actor0, PxActor*& actor1) const PX_WPERRIDE;
+	virtual void	getActors(PxActor*& actor0, PxActor*& actor1) const PX_OVERRIDE;
 
-	virtual void	updatePose(const PxTransform& pose) PX_WPERRIDE;
+	virtual void	updatePose(const PxTransform& pose) PX_OVERRIDE;
 
-	virtual void	release() PX_WPERRIDE;
+	virtual void	release() PX_OVERRIDE;
 
 	NpScene*		getSceneFromActors();
 	void			addAttachment();
-	void			remwpeAttachment();
+	void			removeAttachment();
 
 	static	bool	parseAttachment(const PxDeformableAttachmentData& data, AttachmentInfo& info);
 

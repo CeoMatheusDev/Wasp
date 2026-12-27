@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -101,13 +101,13 @@ public:
 	virtual								~DynamicsContext() {}
 
 	// Context
-	virtual	void						destroy()	PX_WPERRIDE;
+	virtual	void						destroy()	PX_OVERRIDE;
 	virtual void						update(	Cm::FlushPool& flushPool, PxBaseTask* continuation, PxBaseTask* postPartitioningTask, PxBaseTask* lostTouchTask,
 												PxvNphaseImplementationContext* nPhase, PxU32 maxPatchesPerCM, PxU32 maxArticulationLinks,
-												PxReal dt, const PxVec3& gravity, Cm::PinnableBitMap& changedHandleMap)	PX_WPERRIDE;
-	virtual void						mergeResults()	PX_WPERRIDE;
-	virtual void						setSimulationController(PxsSimulationController* simulationController )	PX_WPERRIDE	{ mSimulationController = simulationController; }
-	virtual PxSolverType::Enum			getSolverType()	const	PX_WPERRIDE	{ return PxSolverType::ePGS;	}
+												PxReal dt, const PxVec3& gravity, Cm::PinnableBitMap& changedHandleMap)	PX_OVERRIDE;
+	virtual void						mergeResults()	PX_OVERRIDE;
+	virtual void						setSimulationController(PxsSimulationController* simulationController )	PX_OVERRIDE	{ mSimulationController = simulationController; }
+	virtual PxSolverType::Enum			getSolverType()	const	PX_OVERRIDE	{ return PxSolverType::ePGS;	}
 	//~Context
 
 					void				updatePostKinematic(IG::SimpleIslandManager& simpleIslandManager, PxBaseTask* continuation, PxBaseTask* lostTouchTask, PxU32 maxLinks);

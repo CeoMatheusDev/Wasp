@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -99,7 +99,7 @@ struct MemoryBufferBase : public PxOutputStream, public PxInputStream
 		mWriteOffset = mReadOffset = 0;
 	}
 
-	virtual PxU64 read(void* dest, PxU64 count) PX_WPERRIDE
+	virtual PxU64 read(void* dest, PxU64 count) PX_OVERRIDE
 	{
 		bool fits = ( mReadOffset + count ) <= mWriteOffset;
 		PX_ASSERT( fits );
@@ -129,7 +129,7 @@ struct MemoryBufferBase : public PxOutputStream, public PxInputStream
 		}
 	}
 
-	virtual PxU64 write(const void* src, PxU64 count) PX_WPERRIDE
+	virtual PxU64 write(const void* src, PxU64 count) PX_OVERRIDE
 	{
 		checkCapacity( mWriteOffset + count );
 		PxMemCopy( mBuffer + mWriteOffset, src, count );

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -16,7 +16,7 @@
 // Versions so far : (major, minor, patch), top one is newest
 //
 // [0, 4,  0]
-//   add new eRECORD_MESSAGE command to record messages in the WPD stream.
+//   add new eRECORD_MESSAGE command to record messages in the OVD stream.
 // [0, 3,  0]
 //   writes/read out the base class handle in the class registration call
 //   backwards compatible with [0, 2, 0] and [0, 1, 42]

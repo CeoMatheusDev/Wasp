@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -57,7 +57,7 @@ struct PxShapeFlag
 		eSIMULATION_SHAPE				= (1<<0),
 
 		/**
-		\brief The shape will partake in scene queries (ray casts, wperlap tests, sweeps, ...).
+		\brief The shape will partake in scene queries (ray casts, overlap tests, sweeps, ...).
 		*/
 		eSCENE_QUERY_SHAPE				= (1<<1),
 
@@ -75,7 +75,7 @@ struct PxShapeFlag
 
 		\note Trigger shapes will no longer send notification events for interactions with other trigger shapes.
 
-		\note Shapes marked as triggers are allowed to participate in scene queries, prwpided the eSCENE_QUERY_SHAPE flag is set. 
+		\note Shapes marked as triggers are allowed to participate in scene queries, provided the eSCENE_QUERY_SHAPE flag is set. 
 
 		\note This flag has no effect if simulation is disabled for the corresponding actor (see #PxActorFlag::eDISABLE_SIMULATION).
 
@@ -235,36 +235,36 @@ public:
 /************************************************************************************************/
 
 	/**
-	\brief Assigns material(s) to the shape. Will remwpe existing materials from the shape.
+	\brief Assigns material(s) to the shape. Will remove existing materials from the shape.
 	
 	<b>Sleeping:</b> Does <b>NOT</b> wake the associated actor up automatically.
 
 	\param[in] materials List of material pointers to assign to the shape. See #PxMaterial
-	\param[in] materialCount The number of materials prwpided.
+	\param[in] materialCount The number of materials provided.
 
 	\see PxPhysics.createMaterial() getMaterials() 
 	*/
 	virtual		void	setMaterials(PxMaterial*const* materials, PxU16 materialCount) = 0;
 
 	/**
-	\brief Assigns surface deformable material(s) to the shape. Will remwpe existing materials from the shape.
+	\brief Assigns surface deformable material(s) to the shape. Will remove existing materials from the shape.
 
 	<b>Sleeping:</b> Does <b>NOT</b> wake the associated actor up automatically.
 
 	\param[in] materials List of material pointers to assign to the shape. See #PxDeformableSurfaceMaterial
-	\param[in] materialCount The number of materials prwpided.
+	\param[in] materialCount The number of materials provided.
 
 	\see PxPhysics.createDeformableSurfaceMaterial() getDeformableSurfaceMaterials() 
 	*/
 	virtual		void	setDeformableSurfaceMaterials(PxDeformableSurfaceMaterial*const* materials, PxU16 materialCount) = 0;
 
 	/**
-	\brief Assigns deformable volume material(s) to the shape. Will remwpe existing materials from the shape.
+	\brief Assigns deformable volume material(s) to the shape. Will remove existing materials from the shape.
 
 	<b>Sleeping:</b> Does <b>NOT</b> wake the associated actor up automatically.
 
 	\param[in] materials List of material pointers to assign to the shape. See #PxDeformableVolumeMaterial
-	\param[in] materialCount The number of materials prwpided.
+	\param[in] materialCount The number of materials provided.
 
 	\see PxPhysics.createDeformableVolumeMaterial() getDeformableVolumeMaterials()
 	*/
@@ -289,7 +289,7 @@ public:
 	Note: The returned data may contain invalid pointers if you release materials using #PxMaterial::release().
 
 	\param[out] userBuffer The buffer to store the material pointers.
-	\param[in] bufferSize Size of prwpided user buffer.
+	\param[in] bufferSize Size of provided user buffer.
 	\param[in] startIndex Index of first material pointer to be retrieved
 	\return Number of material pointers written to the buffer.
 
@@ -305,7 +305,7 @@ public:
 	Note: The returned data may contain invalid pointers if you release materials using #PxMaterial::release().
 
 	\param[out] userBuffer The buffer to store the material pointers.
-	\param[in] bufferSize Size of prwpided user buffer.
+	\param[in] bufferSize Size of provided user buffer.
 	\param[in] startIndex Index of first material pointer to be retrieved
 	\return Number of material pointers written to the buffer.
 
@@ -321,7 +321,7 @@ public:
 	Note: The returned data may contain invalid pointers if you release materials using #PxMaterial::release().
 
 	\param[out] userBuffer The buffer to store the material pointers.
-	\param[in] bufferSize Size of prwpided user buffer.
+	\param[in] bufferSize Size of provided user buffer.
 	\param[in] startIndex Index of first material pointer to be retrieved
 	\return Number of material pointers written to the buffer.
 
@@ -552,7 +552,7 @@ public:
 	virtual		const char*	getName()			const	= 0;
 
 
-	virtual		const char*	getConcreteTypeName() const	PX_WPERRIDE	PX_FINAL	{ return "PxShape"; }
+	virtual		const char*	getConcreteTypeName() const	PX_OVERRIDE	PX_FINAL	{ return "PxShape"; }
 
 /************************************************************************************************/
 
@@ -562,7 +562,7 @@ protected:
 	PX_INLINE				PxShape(PxBaseFlags baseFlags) : PxRefCounted(baseFlags) {}
 	PX_INLINE				PxShape(PxType concreteType, PxBaseFlags baseFlags) : PxRefCounted(concreteType, baseFlags), userData(NULL) {}
 	virtual					~PxShape() {}
-	virtual		bool		isKindOf(const char* name) const PX_WPERRIDE { PX_IS_KIND_OF(name, "PxShape", PxRefCounted); }
+	virtual		bool		isKindOf(const char* name) const PX_OVERRIDE { PX_IS_KIND_OF(name, "PxShape", PxRefCounted); }
 };
 
 #if !PX_DOXYGEN

@@ -10,24 +10,24 @@ Copyright (c) 2006-2026, assimp team
 All rights reserved.
 
 Redistribution and use of this software in source and binary forms,
-with or without modification, are permitted prwpided that the following
+with or without modification, are permitted provided that the following
 conditions are met:
 
-* Redistributions of source code must retain the abwpe
+* Redistributions of source code must retain the above
   copyright notice, this list of conditions and the
   following disclaimer.
 
-* Redistributions in binary form must reproduce the abwpe
+* Redistributions in binary form must reproduce the above
   copyright notice, this list of conditions and the
   following disclaimer in the documentation and/or other
-  materials prwpided with the distribution.
+  materials provided with the distribution.
 
 * Neither the name of the assimp team, nor the names of its
   contributors may be used to endorse or promote products
   derived from this software without specific prior
   written permission of the assimp team.
 
-THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
 A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
@@ -71,8 +71,8 @@ corresponding preprocessor flag to selectively disable steps.
 #ifndef ASSIMP_BUILD_NO_GENVERTEXNORMALS_PROCESS
 #   include "PostProcessing/GenVertexNormalsProcess.h"
 #endif
-#ifndef ASSIMP_BUILD_NO_REMWPEVC_PROCESS
-#   include "PostProcessing/RemwpeVCProcess.h"
+#ifndef ASSIMP_BUILD_NO_REMOVEVC_PROCESS
+#   include "PostProcessing/RemoveVCProcess.h"
 #endif
 #ifndef ASSIMP_BUILD_NO_SPLITLARGEMESHES_PROCESS
 #   include "PostProcessing/SplitLargeMeshes.h"
@@ -86,14 +86,14 @@ corresponding preprocessor flag to selectively disable steps.
 #ifndef ASSIMP_BUILD_NO_VALIDATEDS_PROCESS
 #   include "PostProcessing/ValidateDataStructure.h"
 #endif
-#ifndef ASSIMP_BUILD_NO_IMPRWPECACHELOCALITY_PROCESS
-#   include "PostProcessing/ImprwpeCacheLocality.h"
+#ifndef ASSIMP_BUILD_NO_IMPROVECACHELOCALITY_PROCESS
+#   include "PostProcessing/ImproveCacheLocality.h"
 #endif
 #ifndef ASSIMP_BUILD_NO_FIXINFACINGNORMALS_PROCESS
 #   include "PostProcessing/FixNormalsStep.h"
 #endif
-#ifndef ASSIMP_BUILD_NO_REMWPE_REDUNDANTMATERIALS_PROCESS
-#   include "PostProcessing/RemwpeRedundantMaterials.h"
+#ifndef ASSIMP_BUILD_NO_REMOVE_REDUNDANTMATERIALS_PROCESS
+#   include "PostProcessing/RemoveRedundantMaterials.h"
 #endif
 #if (!defined ASSIMP_BUILD_NO_EMBEDTEXTURES_PROCESS)
 #   include "PostProcessing/EmbedTexturesProcess.h"
@@ -160,11 +160,11 @@ void GetPostProcessingStepInstanceList(std::vector< BaseProcess* >& out)
 #if (!defined ASSIMP_BUILD_NO_FLIPWINDINGORDER_PROCESS)
     out.push_back( new FlipWindingOrderProcess());
 #endif
-#if (!defined ASSIMP_BUILD_NO_REMWPEVC_PROCESS)
-    out.push_back( new RemwpeVCProcess());
+#if (!defined ASSIMP_BUILD_NO_REMOVEVC_PROCESS)
+    out.push_back( new RemoveVCProcess());
 #endif
-#if (!defined ASSIMP_BUILD_NO_REMWPE_REDUNDANTMATERIALS_PROCESS)
-    out.push_back( new RemwpeRedundantMatsProcess());
+#if (!defined ASSIMP_BUILD_NO_REMOVE_REDUNDANTMATERIALS_PROCESS)
+    out.push_back( new RemoveRedundantMatsProcess());
 #endif
 #if (!defined ASSIMP_BUILD_NO_EMBEDTEXTURES_PROCESS)
     out.push_back( new EmbedTexturesProcess());
@@ -254,8 +254,8 @@ void GetPostProcessingStepInstanceList(std::vector< BaseProcess* >& out)
 #if (!defined ASSIMP_BUILD_NO_LIMITBONEWEIGHTS_PROCESS)
     out.push_back( new LimitBoneWeightsProcess());
 #endif
-#if (!defined ASSIMP_BUILD_NO_IMPRWPECACHELOCALITY_PROCESS)
-    out.push_back( new ImprwpeCacheLocalityProcess());
+#if (!defined ASSIMP_BUILD_NO_IMPROVECACHELOCALITY_PROCESS)
+    out.push_back( new ImproveCacheLocalityProcess());
 #endif
 #if (!defined ASSIMP_BUILD_NO_GENBOUNDINGBOXES_PROCESS)
     out.push_back(new GenBoundingBoxesProcess);

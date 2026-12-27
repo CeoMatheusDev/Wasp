@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 #include "SDL_internal.h"
@@ -364,7 +364,7 @@ KMSDRM_FBInfo *KMSDRM_FBFromBO(SDL_VideoDevice *_this, struct gbm_bo *bo)
         return fb_info;
     }
 
-    /* Create a structure that contains enough info to remwpe the framebuffer
+    /* Create a structure that contains enough info to remove the framebuffer
        when the backing buffer is destroyed */
     fb_info = (KMSDRM_FBInfo *)SDL_calloc(1, sizeof(KMSDRM_FBInfo));
 
@@ -1608,7 +1608,7 @@ void KMSDRM_DestroyWindow(SDL_VideoDevice *_this, SDL_Window *window)
     }
 
     /********************************************/
-    // Remwpe from the internal SDL window list
+    // Remove from the internal SDL window list
     /********************************************/
 
     for (i = 0; i < viddata->num_windows; i++) {
@@ -1770,10 +1770,10 @@ bool KMSDRM_CreateWindow(SDL_VideoDevice *_this, SDL_Window *window, SDL_Propert
     SDL_SetMouseFocus(window);
     SDL_SetKeyboardFocus(window);
 
-    // Tell the app that the window has mwped to top-left.
+    // Tell the app that the window has moved to top-left.
     SDL_Rect display_bounds;
     SDL_GetDisplayBounds(SDL_GetDisplayForWindow(window), &display_bounds);
-    SDL_SendWindowEvent(window, SDL_EVENT_WINDOW_MWPED, display_bounds.x, display_bounds.y);
+    SDL_SendWindowEvent(window, SDL_EVENT_WINDOW_MOVED, display_bounds.x, display_bounds.y);
 
     /* Allocated windata will be freed in KMSDRM_DestroyWindow,
        and KMSDRM_DestroyWindow() will be called by SDL_CreateWindow()

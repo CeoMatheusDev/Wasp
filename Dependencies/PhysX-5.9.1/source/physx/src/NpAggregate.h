@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -30,19 +30,19 @@ public:
 		virtual									~NpAggregate();
 
 		// PxAggregate
-		virtual			void					release()	PX_WPERRIDE PX_FINAL;
-		virtual			bool					addActor(PxActor&, const PxBVH*)	PX_WPERRIDE PX_FINAL;
-		virtual			bool					remwpeActor(PxActor&)	PX_WPERRIDE PX_FINAL;
-		virtual			bool					addArticulation(PxArticulationReducedCoordinate&)	PX_WPERRIDE PX_FINAL;
-		virtual			bool					remwpeArticulation(PxArticulationReducedCoordinate&)	PX_WPERRIDE PX_FINAL;
-		virtual			PxU32					getNbActors() const	PX_WPERRIDE PX_FINAL;
-		virtual			PxU32					getMaxNbActors() const	PX_WPERRIDE PX_FINAL;
-		virtual			PxU32					getMaxNbShapes() const	PX_WPERRIDE PX_FINAL;
-		virtual			PxU32					getActors(PxActor** userBuffer, PxU32 bufferSize, PxU32 startIndex) const	PX_WPERRIDE PX_FINAL;
-		virtual			PxScene*				getScene()	PX_WPERRIDE PX_FINAL;
-		virtual			bool					getSelfCollision()	const	PX_WPERRIDE PX_FINAL;
-		virtual			bool					setEnvironmentID(PxU32 envID)	PX_WPERRIDE PX_FINAL;
-		virtual			PxU32					getEnvironmentID()		const	PX_WPERRIDE PX_FINAL;
+		virtual			void					release()	PX_OVERRIDE PX_FINAL;
+		virtual			bool					addActor(PxActor&, const PxBVH*)	PX_OVERRIDE PX_FINAL;
+		virtual			bool					removeActor(PxActor&)	PX_OVERRIDE PX_FINAL;
+		virtual			bool					addArticulation(PxArticulationReducedCoordinate&)	PX_OVERRIDE PX_FINAL;
+		virtual			bool					removeArticulation(PxArticulationReducedCoordinate&)	PX_OVERRIDE PX_FINAL;
+		virtual			PxU32					getNbActors() const	PX_OVERRIDE PX_FINAL;
+		virtual			PxU32					getMaxNbActors() const	PX_OVERRIDE PX_FINAL;
+		virtual			PxU32					getMaxNbShapes() const	PX_OVERRIDE PX_FINAL;
+		virtual			PxU32					getActors(PxActor** userBuffer, PxU32 bufferSize, PxU32 startIndex) const	PX_OVERRIDE PX_FINAL;
+		virtual			PxScene*				getScene()	PX_OVERRIDE PX_FINAL;
+		virtual			bool					getSelfCollision()	const	PX_OVERRIDE PX_FINAL;
+		virtual			bool					setEnvironmentID(PxU32 envID)	PX_OVERRIDE PX_FINAL;
+		virtual			PxU32					getEnvironmentID()		const	PX_OVERRIDE PX_FINAL;
 		//~PxAggregate
 
 		PX_FORCE_INLINE	PxU32					getMaxNbShapesFast()	const	{ return mMaxNbShapes;	}
@@ -55,9 +55,9 @@ public:
 		PX_FORCE_INLINE	PxAggregateFilterHint	getFilterHint()			const	{ return mFilterHint;	}
 		PX_FORCE_INLINE	PxU32					getEnvID()				const	{ return mEnvID;		}
 
-						void					scRemwpeActor(NpActor& actor, bool reinsert);
-						bool					remwpeActorAndReinsert(PxActor& actor, bool reinsert);
-						bool					remwpeArticulationAndReinsert(PxArticulationReducedCoordinate& art, bool reinsert);
+						void					scRemoveActor(NpActor& actor, bool reinsert);
+						bool					removeActorAndReinsert(PxActor& actor, bool reinsert);
+						bool					removeArticulationAndReinsert(PxArticulationReducedCoordinate& art, bool reinsert);
 						void					addToScene(NpScene& scene);
 
 						void					incShapeCount();
@@ -73,7 +73,7 @@ private:
 						PxActor**				mActors;
 
 						void					scAddActor(NpActor&);
-						void					remwpeAndReinsert(PxActor& actor, bool reinsert);
+						void					removeAndReinsert(PxActor& actor, bool reinsert);
 						void					addActorInternal(PxActor& actor, NpScene& s, const PxBVH* bvh);
 };
 

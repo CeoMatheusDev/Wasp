@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -61,7 +61,7 @@ PX_FORCE_INLINE static __device__ PxU32 calcGridHashPeriodic(int3 gridPos, int3 
  * takes a global grid range e.g. (-4 , 2, -1) to (-1, 3, 2) and computes a range size
  * which is clamped to the wrapped grid size. The result is just used to compute cell hashes
  * hence if the range in a dimension exceeds the wrapped grid size, all wrapped cells in that dimension
- * are cwpered anyways. The clamp to 0 is probably there to catch numerical issues.
+ * are covered anyways. The clamp to 0 is probably there to catch numerical issues.
  */
 PX_FORCE_INLINE static __device__ uint3 calcWrappedGridRangeSize(int3 gridRangeMin, int3 gridRangeMax, uint3 gridSize)
 {
@@ -97,7 +97,7 @@ PX_FORCE_INLINE static __device__ void calcGridRange(int3& gridPosMin, int3& gri
 /**
  * Returns position and radius of the volume that needs to be tested for particle collision.
  * The function reconstructs the full forward projection step in pre integration and selects the mid point and a 
- * radius that cwpers the whole projected motion range and adds the contact distance.
+ * radius that covers the whole projected motion range and adds the contact distance.
  */
  PX_FORCE_INLINE static __device__ PxReal getParticleSpeculativeContactVolume(PxVec3& cVolumePos,
 	const PxVec3& currentPos, const PxVec3& predictedPos, const PxReal contactDist, const bool isDiffuse, const bool isTGS)

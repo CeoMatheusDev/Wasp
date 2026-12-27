@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -20,10 +20,10 @@ static bool intersectRaySphere(const PxVec3& rayOrigin, const PxVec3& rayDir, co
 	if(discriminant < 0.0f)
 		return false;
 
-	const float OneWper2A = 1.0f / (2.0f * a);
+	const float OneOver2A = 1.0f / (2.0f * a);
 	const float sqrtDet = sqrtf(discriminant);
-	tmin = (-b - sqrtDet) * OneWper2A;
-	tmax = (-b + sqrtDet) * OneWper2A;
+	tmin = (-b - sqrtDet) * OneOver2A;
+	tmax = (-b + sqrtDet) * OneOver2A;
 	if(tmin > tmax)
 		PxSwap(tmin, tmax);
 
@@ -41,9 +41,9 @@ PxU32 Gu::intersectRayCapsuleInternal(const PxVec3& rayOrigin, const PxVec3& ray
 	const float AB_dot_AO = AB.dot(AO);
 	const float AB_dot_AB = AB.dot(AB);
 	
-	const float OneWperABDotAB = AB_dot_AB!=0.0f ? 1.0f / AB_dot_AB : 0.0f;
-	const float m = AB_dot_d * OneWperABDotAB;
-	const float n = AB_dot_AO * OneWperABDotAB;
+	const float OneOverABDotAB = AB_dot_AB!=0.0f ? 1.0f / AB_dot_AB : 0.0f;
+	const float m = AB_dot_d * OneOverABDotAB;
+	const float n = AB_dot_AO * OneOverABDotAB;
 
 	const PxVec3 Q = rayDir - (AB * m);
 	const PxVec3 R = AO - (AB * n);
@@ -67,11 +67,11 @@ PxU32 Gu::intersectRayCapsuleInternal(const PxVec3& rayOrigin, const PxVec3& ray
 	if(discriminant < 0.0f)
 		return 0;
 
-	const float OneWper2A = 1.0f / (2.0f * a);
+	const float OneOver2A = 1.0f / (2.0f * a);
 	const float sqrtDet = sqrtf(discriminant);
 
-	float tmin = (-b - sqrtDet) * OneWper2A;
-	float tmax = (-b + sqrtDet) * OneWper2A;
+	float tmin = (-b - sqrtDet) * OneOver2A;
+	float tmax = (-b + sqrtDet) * OneOver2A;
 	if(tmin > tmax)
 		PxSwap(tmin, tmax);
 

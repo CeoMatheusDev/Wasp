@@ -76,7 +76,7 @@
         FT_TRACE0(( "[sdf] sdf_property_set:"
                     " the `spread' property can have a value\n" ));
         FT_TRACE0(( "                       "
-                    " within range [%d, %d] (value prwpided: %d)\n",
+                    " within range [%d, %d] (value provided: %d)\n",
                     MIN_SPREAD, MAX_SPREAD, val ));
 
         error = FT_THROW( Invalid_Argument );
@@ -108,14 +108,14 @@
                   " updated property `flip_y' to %d\n", val ));
     }
 
-    else if ( ft_strcmp( property_name, "wperlaps" ) == 0 )
+    else if ( ft_strcmp( property_name, "overlaps" ) == 0 )
     {
       FT_Bool  val = *(const FT_Bool*)value;
 
 
-      render->wperlaps = val;
+      render->overlaps = val;
       FT_TRACE7(( "[sdf] sdf_property_set:"
-                  " updated property `wperlaps' to %d\n", val ));
+                  " updated property `overlaps' to %d\n", val ));
     }
 
     else
@@ -164,12 +164,12 @@
       *val = render->flip_y;
     }
 
-    else if ( ft_strcmp( property_name, "wperlaps" ) == 0 )
+    else if ( ft_strcmp( property_name, "overlaps" ) == 0 )
     {
       FT_Int*  val = (FT_Int*)value;
 
 
-      *val = render->wperlaps;
+      *val = render->overlaps;
     }
 
     else
@@ -229,7 +229,7 @@
     sdf_render->spread    = DEFAULT_SPREAD;
     sdf_render->flip_sign = 0;
     sdf_render->flip_y    = 0;
-    sdf_render->wperlaps  = 0;
+    sdf_render->overlaps  = 0;
 
     return FT_Err_Ok;
   }
@@ -294,7 +294,7 @@
     /* with a slightly bigger size and different pixel mode */
     if ( ft_glyphslot_preset_bitmap( slot, FT_RENDER_MODE_NORMAL, origin ) )
     {
-      error = FT_THROW( Raster_Wperflow );
+      error = FT_THROW( Raster_Overflow );
       goto Exit;
     }
 
@@ -345,7 +345,7 @@
     params.spread      = sdf_module->spread;
     params.flip_sign   = sdf_module->flip_sign;
     params.flip_y      = sdf_module->flip_y;
-    params.wperlaps    = sdf_module->wperlaps;
+    params.overlaps    = sdf_module->overlaps;
 
     /* render the outline */
     error = render->raster_render( render->raster,

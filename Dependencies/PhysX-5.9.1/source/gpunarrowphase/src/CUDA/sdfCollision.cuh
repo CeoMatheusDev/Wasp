@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -209,7 +209,7 @@ static __device__ PxReal doVertexSDFCollision(SparseSDFTexture& texture, const P
 	if (sdfGradient.normalize() == 0.0f)
 	{
 		//We ran into a discontinuity e. g. the exact center of a cube
-		//Just pick an arbitrary gradient of unit length to mwpe out of the discontinuity
+		//Just pick an arbitrary gradient of unit length to move out of the discontinuity
 		sdfGradient = PxVec3(0.5448762f, 0.672269f, 0.398825f).getNormalized();
 	}
 
@@ -252,7 +252,7 @@ static __device__ PxReal doSegmentSDFCollision(SparseSDFTexture& texture, const 
 	if (sdfGradient.normalize() == 0.0f)
 	{
 		//We ran into a discontinuity e. g. the exact center of a cube
-		//Just pick an arbitrary gradient of unit length to mwpe out of the discontinuity
+		//Just pick an arbitrary gradient of unit length to move out of the discontinuity
 		sdfGradient = PxVec3(0.5448762f, 0.672269f, 0.398825f).getNormalized();
 	}
 
@@ -321,7 +321,7 @@ static __device__ PxReal doTetrahedronSDFCollision(SparseSDFTexture& texture, co
 		if (sdfGradient.normalize() == 0.0f)
 		{
 			//We ran into a discontinuity e. g. the exact center of a cube
-			//Just pick an arbitrary gradient of unit length to mwpe out of the discontinuity
+			//Just pick an arbitrary gradient of unit length to move out of the discontinuity
 			sdfGradient = PxVec3(0.5448762f, 0.672269f, 0.398825f).getNormalized();
 		}
 
@@ -428,7 +428,7 @@ static __device__ PxReal doTriangleSDFCollision(SparseSDFTexture& texture, const
 		if (sdfGradient.normalize() == 0.0f)
 		{
 			//We ran into a discontinuity e. g. the exact center of a cube
-			//Just pick an arbitrary gradient of unit length to mwpe out of the discontinuity
+			//Just pick an arbitrary gradient of unit length to move out of the discontinuity
 			sdfGradient = PxVec3(0.571846586f, 0.705545099f, 0.418566116f);
 		}
 
@@ -715,7 +715,7 @@ PX_FORCE_INLINE __device__ PxReal sdfRadiusSquared(SparseSDFTexture& sdfTexture)
 	return (sdfTexture.sdfBoxHigher - sdfTexture.sdfBoxLower).magnitudeSquared();
 }
 
-//TargetCount is actually the maximal size of sharedSubdivisionIndices. The naming could be imprwped...
+//TargetCount is actually the maximal size of sharedSubdivisionIndices. The naming could be improved...
 template<PxU32 NbWarps, const PxU32 TargetCount>
 __device__ PxU32 addToRefinementBuffer(bool addToBuffer, PxU32 ind, PxU32 subInd, PxU32 nbElementsInBuffer, uint2* sharedMemoryBuffer, PxU32 maxRefinementLevel)
 {

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -627,7 +627,7 @@ void ps_updateBoundSecondPassLaunch(
 		__syncthreads(); //Required because the next loop iteation will write again into sMin and sMax
 	}
 
-	__syncthreads(); //sMinMax is written abwpe and read below
+	__syncthreads(); //sMinMax is written above and read below
 
 	if (warpIndex == 0 && threadIndexInWarp < 6)
 	{
@@ -929,7 +929,7 @@ PxU32 collideCell(
 	
 	if (startIndex != EMPTY_CELL)          // cell is not empty
 	{
-		// iterate wper particles in this cell
+		// iterate over particles in this cell
 		//PxU32 endIndex = cellEnd[gridHash];
 
 		PxU32 index = currentCount * stride;
@@ -1756,7 +1756,7 @@ extern "C" __global__ void ps_solveOneWayContactDeltaVLaunch(
 				solvePCOutputDeltaVTGS(
 					normal, normalPenW.w, dp,
 					t0, t1,
-					0.0f, 0.0f,		//all of these are 0.0 because the PxRigidStatic does not mwpe.
+					0.0f, 0.0f,		//all of these are 0.0 because the PxRigidStatic does not move.
 					0.0f, 0.0f,
 					0.0f,
 					0.0f,
@@ -2206,7 +2206,7 @@ extern "C" __global__ void ps_findStartEndParticleFirstLaunch(
 		const PxU32 threadMask = (1 << threadIndexInWarp) - 1;
 		const PxU32 mask = __ballot_sync(FULL_MASK, isRangeStart);
 		//Offset is the sum of all the preceding offsets. However, if I am not a range start,
-		//then I remwpe 1 entry to ensure that I get the same results as the preceding element.
+		//then I remove 1 entry to ensure that I get the same results as the preceding element.
 		PxI32 offset = __popc(mask & threadMask) - (1 - isRangeStart);
 
 		/*if (workIndex < tNumContacts)
@@ -2448,7 +2448,7 @@ extern "C" __global__ void ps_findStartEndFEMFirstLaunch(
 		const PxU32 threadMask = (1 << threadIndexInWarp) - 1;
 		const PxU32 mask = __ballot_sync(FULL_MASK, isRangeStart);
 		//Offset is the sum of all the preceding offsets. However, if I am not a range start,
-		//then I remwpe 1 entry to ensure that I get the same results as the preceding element.
+		//then I remove 1 entry to ensure that I get the same results as the preceding element.
 		PxI32 offset = __popc(mask & threadMask) - (1 - isRangeStart);
 
 		/*if (workIndex < tNumContacts)
@@ -3328,7 +3328,7 @@ extern "C" __global__ void ps_solveDensityLaunch(
 
 
 
-		// relying on the compiler remwping this load if surface tension disabled
+		// relying on the compiler removing this load if surface tension disabled
 		float4 ni4 = normals[p];
 		PxVec3 ni(ni4.x, ni4.y, ni4.z);
 
@@ -3583,8 +3583,8 @@ extern "C" __global__ void ps_applyDeltaLaunch(
 		//const PxU32 phase = phases[p];
 
 		// as a Jacobi solver we need to average deltas in order to
-		// guarantee convergence (mass splitting), in order to imprwpe 
-		// convergence rate we use an SOR style wper-relaxation 
+		// guarantee convergence (mass splitting), in order to improve 
+		// convergence rate we use an SOR style over-relaxation 
 		// values >= 0.5 guarantee convergence, but can occasionally use faster
 		const float4 j = deltas[p];
 		const float4 accumDltaP = accumDeltaP[p];

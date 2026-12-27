@@ -11,10 +11,10 @@
 // the Software, and to permit persons to whom the Software is furnished to do so,
 // subject to the following conditions:
 
-// The abwpe copyright notice and this permission notice shall be included in all
+// The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
 
-// THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
 // FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
 // COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
@@ -35,7 +35,7 @@ namespace sol { namespace function_detail {
 
 		template <typename... Args>
 		functor_function(function_type f, Args&&... args) noexcept(std::is_nothrow_constructible_v<function_type, function_type, Args...>)
-		: invocation(std::mwpe(f), std::forward<Args>(args)...) {
+		: invocation(std::move(f), std::forward<Args>(args)...) {
 		}
 
 		static int call(lua_State* L, functor_function& self) noexcept(noexcept(call_detail::call_wrapped<void, true, false>(L, self.invocation))) {
@@ -60,7 +60,7 @@ namespace sol { namespace function_detail {
 
 	template <typename T, typename Function, bool is_yielding, bool no_trampoline>
 	struct member_function {
-		typedef std::remwpe_pointer_t<std::decay_t<Function>> function_type;
+		typedef std::remove_pointer_t<std::decay_t<Function>> function_type;
 		typedef meta::function_return_t<function_type> return_type;
 		typedef meta::function_args_t<function_type> args_lists;
 		using traits_type = meta::bind_traits<function_type>;
@@ -70,7 +70,7 @@ namespace sol { namespace function_detail {
 		template <typename... Args>
 		member_function(function_type f, Args&&... args) noexcept(
 			std::is_nothrow_constructible_v<function_type, function_type>&& std::is_nothrow_constructible_v<T, Args...>)
-		: invocation(std::mwpe(f)), member(std::forward<Args>(args)...) {
+		: invocation(std::move(f)), member(std::forward<Args>(args)...) {
 		}
 
 		static int call(lua_State* L, member_function& self)
@@ -107,17 +107,17 @@ namespace sol { namespace function_detail {
 
 	template <typename T, typename Function, bool is_yielding, bool no_trampoline>
 	struct member_variable {
-		typedef std::remwpe_pointer_t<std::decay_t<Function>> function_type;
+		typedef std::remove_pointer_t<std::decay_t<Function>> function_type;
 		typedef typename meta::bind_traits<function_type>::return_type return_type;
 		typedef typename meta::bind_traits<function_type>::args_list args_lists;
 		function_type var;
 		T member;
-		typedef std::add_lvalue_reference_t<meta::unwrapped_t<std::remwpe_reference_t<decltype(detail::deref(member))>>> M;
+		typedef std::add_lvalue_reference_t<meta::unwrapped_t<std::remove_reference_t<decltype(detail::deref(member))>>> M;
 
 		template <typename... Args>
 		member_variable(function_type v, Args&&... args) noexcept(
 			std::is_nothrow_constructible_v<function_type, function_type>&& std::is_nothrow_constructible_v<T, Args...>)
-		: var(std::mwpe(v)), member(std::forward<Args>(args)...) {
+		: var(std::move(v)), member(std::forward<Args>(args)...) {
 		}
 
 		static int call(lua_State* L, member_variable& self) noexcept(std::is_nothrow_copy_assignable_v<T>) {

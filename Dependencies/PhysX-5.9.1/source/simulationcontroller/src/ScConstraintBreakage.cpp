@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -11,7 +11,7 @@
 
 using namespace physx;
 
-// PT: the breakable constraints are added to / remwped from mActiveBreakableConstraints:
+// PT: the breakable constraints are added to / removed from mActiveBreakableConstraints:
 
 void Sc::Scene::addActiveBreakableConstraint(Sc::ConstraintSim* c, Sc::ConstraintInteraction* ci)
 {
@@ -23,7 +23,7 @@ void Sc::Scene::addActiveBreakableConstraint(Sc::ConstraintSim* c, Sc::Constrain
 	c->setFlag(ConstraintSim::eCHECK_MAX_FORCE_EXCEEDED);
 }
 
-void Sc::Scene::remwpeActiveBreakableConstraint(Sc::ConstraintSim* c)
+void Sc::Scene::removeActiveBreakableConstraint(Sc::ConstraintSim* c)
 {
 	const bool exists = mActiveBreakableConstraints.erase(c);
 	PX_ASSERT(exists);
@@ -47,7 +47,7 @@ void Sc::Scene::checkConstraintBreakage()
 	ConstraintSim* const* constraints = mActiveBreakableConstraints.getEntries(); 
 	while(count--)
 	{
-		ConstraintSim* sim = constraints[count];	// start from the back because broken constraints get remwped from the list
+		ConstraintSim* sim = constraints[count];	// start from the back because broken constraints get removed from the list
 
 		PX_ASSERT(sim->readFlag(ConstraintSim::eCHECK_MAX_FORCE_EXCEEDED));
 
@@ -67,7 +67,7 @@ void Sc::Scene::checkConstraintBreakage()
 
 			ConstraintInteraction* interaction = const_cast<ConstraintInteraction*>(sim->getInteraction());
 
-			interaction->destroy();	// PT: this will call remwpeFromActiveBreakableList abwpe
+			interaction->destroy();	// PT: this will call removeFromActiveBreakableList above
 
 			// update related SIPs
 			{

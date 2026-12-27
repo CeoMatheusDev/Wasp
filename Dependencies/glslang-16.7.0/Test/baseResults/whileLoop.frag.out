@@ -5,7 +5,7 @@ Shader version: 110
 0:7    Function Parameters: 
 0:9    Sequence
 0:9      Sequence
-0:9        mwpe second child to first child ( temp 4-component vector of float)
+0:9        move second child to first child ( temp 4-component vector of float)
 0:9          'color' ( temp 4-component vector of float)
 0:9          'BaseColor' ( smooth in 4-component vector of float)
 0:11      Loop with condition tested first
@@ -23,7 +23,7 @@ Shader version: 110
 0:12            'bigColor' ( uniform 4-component vector of float)
 0:15      Loop with condition tested first
 0:15        Loop Condition
-0:15        mwpe second child to first child ( temp bool)
+0:15        move second child to first child ( temp bool)
 0:15          'test' ( temp bool)
 0:15          Compare Less Than ( temp bool)
 0:15            direct index ( temp float)
@@ -36,7 +36,7 @@ Shader version: 110
 0:16          add second child into first child ( temp 4-component vector of float)
 0:16            'color' ( temp 4-component vector of float)
 0:16            'bigColor' ( uniform 4-component vector of float)
-0:19      mwpe second child to first child ( temp 4-component vector of float)
+0:19      move second child to first child ( temp 4-component vector of float)
 0:19        'gl_FragColor' ( fragColor 4-component vector of float FragColor)
 0:19        'color' ( temp 4-component vector of float)
 0:?   Linker Objects
@@ -54,7 +54,7 @@ Shader version: 110
 0:7    Function Parameters: 
 0:9    Sequence
 0:9      Sequence
-0:9        mwpe second child to first child ( temp 4-component vector of float)
+0:9        move second child to first child ( temp 4-component vector of float)
 0:9          'color' ( temp 4-component vector of float)
 0:9          'BaseColor' ( smooth in 4-component vector of float)
 0:11      Loop with condition tested first
@@ -72,7 +72,7 @@ Shader version: 110
 0:12            'bigColor' ( uniform 4-component vector of float)
 0:15      Loop with condition tested first
 0:15        Loop Condition
-0:15        mwpe second child to first child ( temp bool)
+0:15        move second child to first child ( temp bool)
 0:15          'test' ( temp bool)
 0:15          Compare Less Than ( temp bool)
 0:15            direct index ( temp float)
@@ -85,7 +85,7 @@ Shader version: 110
 0:16          add second child into first child ( temp 4-component vector of float)
 0:16            'color' ( temp 4-component vector of float)
 0:16            'bigColor' ( uniform 4-component vector of float)
-0:19      mwpe second child to first child ( temp 4-component vector of float)
+0:19      move second child to first child ( temp 4-component vector of float)
 0:19        'gl_FragColor' ( fragColor 4-component vector of float FragColor)
 0:19        'color' ( temp 4-component vector of float)
 0:?   Linker Objects

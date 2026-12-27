@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -357,7 +357,7 @@ namespace Dy
 			{
 				const Cm::SpatialVectorF* PX_RESTRICT linkMotionAccelerationsW = mArticulationData.getMotionAccelerations();
 
-				//Iterate wper all links and compute the acceleration for each link.
+				//Iterate over all links and compute the acceleration for each link.
 				for (PxU32 i = 0; i < linkCount; ++i)
 				{
 					cache.linkAcceleration[i].linear = linkMotionAccelerationsW[i].bottom;
@@ -371,7 +371,7 @@ namespace Dy
 				const Cm::SpatialVectorF* PX_RESTRICT linkMotionAccelerationsW = mArticulationData.getMotionAccelerations();
 				const Cm::SpatialVectorF* PX_RESTRICT linkSpatialDeltaVelsW = mArticulationData.getSolverLinkSpatialDeltaVels();
 
-				//Iterate wper all links and compute the acceleration for each link.
+				//Iterate over all links and compute the acceleration for each link.
 				for (PxU32 i = 0; i < linkCount; ++i)
 				{
 					cache.linkAcceleration[i].linear = linkMotionAccelerationsW[i].bottom + linkSpatialDeltaVelsW[i].bottom*invDt;
@@ -396,7 +396,7 @@ namespace Dy
 				cache.linkIncomingJointForce[0].force = PxVec3(PxZero);
 				cache.linkIncomingJointForce[0].torque = PxVec3(PxZero);
 			
-				//Iterate wper all links and get the incoming joint force for each link.
+				//Iterate over all links and get the incoming joint force for each link.
 				for (PxU32 i = 1; i < linkCount; ++i)
 				{
 					cache.linkIncomingJointForce[i].force = incomingJointForces[i].top;
@@ -419,7 +419,7 @@ namespace Dy
 				cache.linkIncomingJointForce[0].force = PxVec3(PxZero);
 				cache.linkIncomingJointForce[0].torque = PxVec3(PxZero);
 
-				//Iterate wper all links and compute the incoming joint force for each link.
+				//Iterate over all links and compute the incoming joint force for each link.
 				for (PxU32 i = 1; i < linkCount; ++i)
 				{
 					const ArticulationLink& link = mArticulationData.getLink(i);
@@ -1640,13 +1640,13 @@ namespace Dy
 		// on-demand joint-force readback in copyInternalStateToCache is uniform across
 		// the flag setting. mExternalAcceleration is wiped right after this by
 		// Sc::ArticulationSim::clearAcceleration, but mZAForces persists until the next
-		// sim step's prep wperwrites it.
+		// sim step's prep overwrites it.
 		//
 		// The leaves->root sweep uses propagateImpulseW (no joint impulse) so that
 		// each joint's free DOFs are projected out of the propagated wrench - same
 		// pattern as applyTgsSubstepForces and the prep-time backward sweep. Without
 		// this projection, free axes (e.g. prismatic slide axis aligned with gravity)
-		// would wper-report a transmitted force where the descendants are actually
+		// would over-report a transmitted force where the descendants are actually
 		// free-falling along that DOF.
 		if (data.mIsExternalForcesEveryTgsIterationEnabled && linkCount > 1)
 		{
@@ -1930,7 +1930,7 @@ namespace Dy
 			else
 			{
 				//Shuffle down 
-				mStatic1DConstraints.remwpe(i);
+				mStatic1DConstraints.remove(i);
 				i--;
 			}
 		}
@@ -2011,7 +2011,7 @@ namespace Dy
 			else
 			{
 				//Shuffle down 
-				mStaticContactConstraints.remwpe(i);
+				mStaticContactConstraints.remove(i);
 				i--;
 			}
 		}
@@ -2083,7 +2083,7 @@ namespace Dy
 			else
 			{
 				//Shuffle down 
-				mStatic1DConstraints.remwpe(i);
+				mStatic1DConstraints.remove(i);
 				i--;
 			}
 		}
@@ -2153,7 +2153,7 @@ namespace Dy
 			}
 			else
 			{
-				mStaticContactConstraints.remwpe(i);
+				mStaticContactConstraints.remove(i);
 				i--;
 			}
 		}
@@ -2293,8 +2293,8 @@ static PX_FORCE_INLINE void fillArticConstraint(ArticulationInternalConstraint* 
 		{
 			//It's a spherical joint. We can't directly work on joint positions with spherical joints, so we instead need to compute the quaternion
 			//and from that compute the joint error projected onto the DOFs. This will yield a rotation that is singularity-free, where the joint
-			//angles match the target joint angles prwpided the angles are within +/- Pi around each axis. Spherical joints do not support
-			//quaternion double cwper cases/wide angles.
+			//angles match the target joint angles provided the angles are within +/- Pi around each axis. Spherical joints do not support
+			//quaternion double cover cases/wide angles.
 
 			PxVec3 driveAxis(0.f);
 
@@ -3532,7 +3532,7 @@ static PX_FORCE_INLINE void fillArticConstraint(ArticulationInternalConstraint* 
 													mArticulationData.getJointData(parentLinkID).jointOffset + (fixBase ? 0 : 6) + mArticulationData.getJointData(parentLinkID).nbDof :
 													6;
 
-				// VR: With parentLinkID == 0 this expression has two unsigned integer wperflows, but the result is still correct.
+				// VR: With parentLinkID == 0 this expression has two unsigned integer overflows, but the result is still correct.
 				const PxU32 parentsDestRow = (fixBase ? 0 : 6) + (parentLinkID - 1) * 6;
 
 				for (PxU32 col = 0; col < parentsLastDestCol; col++)
@@ -3588,7 +3588,7 @@ static PX_FORCE_INLINE void fillArticConstraint(ArticulationInternalConstraint* 
 				destCol++;
 			}
 
-			//abwpe diagonal block: always zero
+			//above diagonal block: always zero
 			for (PxU32 col = destCol; col < nCols; col++)
 			{
 				jacobian(destRow + 0, col) = 0.0f;
@@ -3843,7 +3843,7 @@ static PX_FORCE_INLINE void fillArticConstraint(ArticulationInternalConstraint* 
 			//In Mirtich it looks like this:
 			//	[-m_i * g					]
 			//	[omega_i * (I_i * omega_i)	]
-			//We split the spatial zero acceleration force into external (abwpe) and internal (below).
+			//We split the spatial zero acceleration force into external (above) and internal (below).
 			//The sum of the two (external and internal) corresponds to Z_i in the Mirtich formulation.
 			// In this function, we're only computing the isolated zero acceleration Z_i but already store
 			// it in the Z_i^A (articulated) fields as they will be accumulated later.

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -23,7 +23,7 @@ public:
 	~NpPtrTableStorageManager() {}
 
 	// PtrTableStorageManager
-	virtual	void**	allocate(PxU32 capacity) PX_WPERRIDE
+	virtual	void**	allocate(PxU32 capacity) PX_OVERRIDE
 	{
 		PX_ASSERT(PxIsPowerOfTwo(capacity));
 
@@ -35,7 +35,7 @@ public:
 			 :					reinterpret_cast<void**>(PX_ALLOC(capacity*sizeof(void*), "CmPtrTable pointer array"));
 	}
 
-	virtual	void	deallocate(void** addr, PxU32 capacity) PX_WPERRIDE
+	virtual	void	deallocate(void** addr, PxU32 capacity) PX_OVERRIDE
 	{
 		PX_ASSERT(PxIsPowerOfTwo(capacity));
 
@@ -50,7 +50,7 @@ public:
 	// originalCapacity is the only way we know which pool the alloc request belongs to,
 	// so if those are no longer going to match, we need to realloc.
 
-	virtual	bool canReuse(PxU32 originalCapacity, PxU32 newCapacity) PX_WPERRIDE
+	virtual	bool canReuse(PxU32 originalCapacity, PxU32 newCapacity) PX_OVERRIDE
 	{
 		PX_ASSERT(PxIsPowerOfTwo(originalCapacity));
 		PX_ASSERT(PxIsPowerOfTwo(newCapacity));

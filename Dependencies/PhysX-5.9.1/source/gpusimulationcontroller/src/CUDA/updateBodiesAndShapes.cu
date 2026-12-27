@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -863,7 +863,7 @@ extern "C" __global__ void updateArticulationsLaunch(const PxgUpdateArticulation
 			__syncwarp();
 		}
 
-		// AD this should theoretically also be cwpered by the direct API if - it's state but it cannot be set/get from direct-GPU API yet.
+		// AD this should theoretically also be covered by the direct API if - it's state but it cannot be set/get from direct-GPU API yet.
 		if (flags & Dy::ArticulationDirtyFlag::eDIRTY_WAKECOUNTER)
 		{
 			//read link body2World
@@ -922,7 +922,7 @@ extern "C" __global__ void updateBodyExternalVelocitiesLaunch(const PxgUpdatedBo
 	}
 }
 
-//one warp read one PxgD6JointData. This kernel updates the newly added joints/remwped joints
+//one warp read one PxgD6JointData. This kernel updates the newly added joints/removed joints
 extern "C" __global__ void updateJointsLaunch(const PxgUpdatedJointsDesc* jointDesc)
 {
 	if (blockIdx.y == 0)
@@ -1056,7 +1056,7 @@ extern "C" __global__ void computeRigidBodyAccelerations(
 	const PxgBodySim* PX_RESTRICT bodySimBufferDeviceData,
 	const PxgBodySimVelocities* PX_RESTRICT prevVelocities,
 	const PxU32 nbElements,
-	const float oneWperDt
+	const float oneOverDt
 )
 {
 	const PxU32 index = threadIdx.x + blockDim.x * blockIdx.x;
@@ -1069,13 +1069,13 @@ extern "C" __global__ void computeRigidBodyAccelerations(
 		// Linear Acceleration
 		const float4 linVel = bodySim.linearVelocityXYZ_inverseMassW;
 		const float4 deltaLinVel = linVel - prev.linearVelocity;
-		const float4 linAccel = deltaLinVel * oneWperDt;
+		const float4 linAccel = deltaLinVel * oneOverDt;
 		accelerations[index].linear = PxLoad3(linAccel);
 
 		// Angular Acceleration
 		const float4 angVel = bodySim.angularVelocityXYZ_maxPenBiasW;
 		const float4 deltaAngVel = angVel - prev.angularVelocity;
-		const float4 angAccel = deltaAngVel * oneWperDt;
+		const float4 angAccel = deltaAngVel * oneOverDt;
 		accelerations[index].angular = PxLoad3(angAccel);
 	}
 }
@@ -1302,7 +1302,7 @@ static PX_FORCE_INLINE __device__  void getD6JointForceOrTorque(
 	const PxD6JointGPUIndex* PX_RESTRICT gpuIndices,
 	PxU32 nbElements,
 	const PxgConstraintWriteback* PX_RESTRICT constraintWriteBackBuffer,
-	PxF32 oneWperDt,
+	PxF32 oneOverDt,
 	const PxgConstraintIdMapEntry* PX_RESTRICT constraintIdMap,
 	PxU32 constraintIdMapSize)
 {
@@ -1318,19 +1318,19 @@ static PX_FORCE_INLINE __device__  void getD6JointForceOrTorque(
 			const PxgConstraintWriteback& constraintWriteBack = constraintWriteBackBuffer[index];
 
 			if (tExtractOperation == gExtractForce)
-				data[globalThreadIndex] = PxLoad3(constraintWriteBack.linearImpulse_broken) * oneWperDt;
+				data[globalThreadIndex] = PxLoad3(constraintWriteBack.linearImpulse_broken) * oneOverDt;
 			else
-				data[globalThreadIndex] = PxLoad3(constraintWriteBack.angularImpulse) * oneWperDt;
+				data[globalThreadIndex] = PxLoad3(constraintWriteBack.angularImpulse) * oneOverDt;
 		}
 		else
 		{
 			assert(index < constraintIdMapSize);
-			// with correct usage the abwpe should always hold but a user might, for example, add
+			// with correct usage the above should always hold but a user might, for example, add
 			// joints and directly get some parameter via direct GPU API without simulating first.
 
 			// the joint might be inactive/sleeping (note that at the time of writing this, joints could not
 			// go to sleep with direct GPU API enabled since the sleep state of rigid bodies did not get sent
-			// back to the host). Nonetheless, this case is cwpered here already and the only valid scenario
+			// back to the host). Nonetheless, this case is covered here already and the only valid scenario
 			// to reach the else-statement.
 
 			data[globalThreadIndex] = PxVec3(0.0f);
@@ -1343,7 +1343,7 @@ extern "C" __global__ void getD6JointForces(
 	const PxD6JointGPUIndex* PX_RESTRICT gpuIndices,
 	PxU32 nbElements,
 	const PxgConstraintWriteback* PX_RESTRICT constraintWriteBackBuffer,
-	PxF32 oneWperDt,
+	PxF32 oneOverDt,
 	const PxgConstraintIdMapEntry* PX_RESTRICT constraintIdMap,
 	PxU32 constraintIdMapSize
 )
@@ -1353,7 +1353,7 @@ extern "C" __global__ void getD6JointForces(
 	getD6JointForceOrTorque<gExtractForce>(
 		globalThreadIndex,
 		data, gpuIndices, nbElements,
-		constraintWriteBackBuffer, oneWperDt, 
+		constraintWriteBackBuffer, oneOverDt, 
 		constraintIdMap, constraintIdMapSize);
 }
 
@@ -1362,7 +1362,7 @@ extern "C" __global__ void getD6JointTorques(
 	const PxD6JointGPUIndex* PX_RESTRICT gpuIndices,
 	PxU32 nbElements,
 	const PxgConstraintWriteback* PX_RESTRICT constraintWriteBackBuffer,
-	PxF32 oneWperDt,
+	PxF32 oneOverDt,
 	const PxgConstraintIdMapEntry* PX_RESTRICT constraintIdMap,
 	PxU32 constraintIdMapSize
 )
@@ -1372,7 +1372,7 @@ extern "C" __global__ void getD6JointTorques(
 	getD6JointForceOrTorque<gExtractTorque>(
 		globalThreadIndex,
 		data, gpuIndices, nbElements,
-		constraintWriteBackBuffer, oneWperDt, 
+		constraintWriteBackBuffer, oneOverDt, 
 		constraintIdMap, constraintIdMapSize);
 }
 

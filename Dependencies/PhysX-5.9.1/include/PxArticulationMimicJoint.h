@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -31,9 +31,9 @@ public:
 	\brief Releases the mimic joint.
 
 	\note Releasing a mimic joint is not allowed while the articulation is in a scene. In order to
-	release a mimic joint, remwpe and then re-add the articulation to the scene.
+	release a mimic joint, remove and then re-add the articulation to the scene.
 	*/
-	virtual void release() PX_WPERRIDE = 0;
+	virtual void release() PX_OVERRIDE = 0;
 
 	/**
 	\brief Returns the articulation that this mimic joint is part of.
@@ -125,7 +125,7 @@ public:
 
 	\return The string name.
 	*/
-	virtual	const char*						getConcreteTypeName() const	PX_WPERRIDE	PX_FINAL	{ return "PxArticulationMimicJoint"; }
+	virtual	const char*						getConcreteTypeName() const	PX_OVERRIDE	PX_FINAL	{ return "PxArticulationMimicJoint"; }
 
 	virtual									~PxArticulationMimicJoint() {}
 

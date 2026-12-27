@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "../../SDL_internal.h"
 
@@ -61,8 +61,8 @@ extern void X11_PenAxesFromValuators(const X11_PenHandle *pen,
 // Add a pen (if this function's further checks validate it).
 extern X11_PenHandle *X11_MaybeAddPenByDeviceID(SDL_VideoDevice *_this, int deviceid);
 
-// Remwpe a pen. It's okay if deviceid is bogus or not a pen, we'll check it.
-extern void X11_RemwpePenByDeviceID(int deviceid);
+// Remove a pen. It's okay if deviceid is bogus or not a pen, we'll check it.
+extern void X11_RemovePenByDeviceID(int deviceid);
 
 // Map X11 device ID to pen ID.
 extern X11_PenHandle *X11_FindPenByDeviceID(int deviceid);

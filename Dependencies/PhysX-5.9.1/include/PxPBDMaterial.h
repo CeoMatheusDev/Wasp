@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -280,13 +280,13 @@ namespace physx
 		*/
 		virtual		PxReal	getParticleAdhesionScale() const = 0;
 
-		virtual		const char*		getConcreteTypeName() const	PX_WPERRIDE	PX_FINAL	{ return "PxPBDMaterial"; }
+		virtual		const char*		getConcreteTypeName() const	PX_OVERRIDE	PX_FINAL	{ return "PxPBDMaterial"; }
 
 	protected:
 		PX_INLINE			PxPBDMaterial(PxType concreteType, PxBaseFlags baseFlags) : PxBaseMaterial(concreteType, baseFlags) {}
 		PX_INLINE			PxPBDMaterial(PxBaseFlags baseFlags) : PxBaseMaterial(baseFlags) {}
 		virtual				~PxPBDMaterial() {}
-		virtual		bool	isKindOf(const char* name) const PX_WPERRIDE { PX_IS_KIND_OF(name, "PxPBDMaterial", PxBaseMaterial); }
+		virtual		bool	isKindOf(const char* name) const PX_OVERRIDE { PX_IS_KIND_OF(name, "PxPBDMaterial", PxBaseMaterial); }
 	};
 #if !PX_DOXYGEN
 } // namespace physx

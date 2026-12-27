@@ -28,7 +28,7 @@ IF(NOT CMAKE_CROSSCOMPILING AND (TARGET_BUILD_PLATFORM STREQUAL "windows" OR TAR
 		# Will enable building CUDA files ( .cu )
 		ENABLE_LANGUAGE(CUDA)
 		# The FIND_PACKAGE(CUDAToolkit) makes it easier if you have CUDA language enabled to link to
-		# CTK libraries by prwpiding nice targets like CUDA::cudart
+		# CTK libraries by providing nice targets like CUDA::cudart
 		FIND_PACKAGE(CUDAToolkit REQUIRED)
 
 		# We need to set CMAKE_CUDA_ARCHITECTURES with a default value

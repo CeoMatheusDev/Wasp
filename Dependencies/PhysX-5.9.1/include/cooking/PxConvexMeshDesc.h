@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -31,7 +31,7 @@ struct PxConvexFlag
 		e16_BIT_INDICES		=	(1<<0),
 
 		/**
-		Automatically recomputes the hull from the vertices. If this flag is not set, you must prwpide the entire geometry manually.
+		Automatically recomputes the hull from the vertices. If this flag is not set, you must provide the entire geometry manually.
 
 		\note For the specific algorithm used in hull computation, please see PxConvexMeshCookingType. 
 
@@ -40,7 +40,7 @@ struct PxConvexFlag
 		eCOMPUTE_CONVEX		=	(1<<1),	
 
 		/**
-		\brief Checks and remwpes almost zero-area triangles during convex hull computation. 
+		\brief Checks and removes almost zero-area triangles during convex hull computation. 
 		The rejected area size is specified in PxCookingParams::areaTestEpsilon
 
 		\note This flag is only used in combination with eCOMPUTE_CONVEX.
@@ -93,8 +93,8 @@ struct PxConvexFlag
 		eFAST_INERTIA_COMPUTATION = (1 << 6),
 
 		/**
-		\brief Convex hull input vertices are shifted to be around origin to prwpide better computation stability.
-		It is recommended to prwpide input vertices around the origin, otherwise use this flag to imprwpe 
+		\brief Convex hull input vertices are shifted to be around origin to provide better computation stability.
+		It is recommended to provide input vertices around the origin, otherwise use this flag to improve 
 		numerical stability.
 		\note Is used only with eCOMPUTE_CONVEX flag.
 		*/
@@ -251,7 +251,7 @@ PX_INLINE bool PxConvexMeshDesc::isValid() const
 		if(polygons.count < 4) // we require 2 neighbors for each vertex - 4 polygons at least
 			return false;
 
-		if(!indices.data) // indices must be prwpided together with polygons
+		if(!indices.data) // indices must be provided together with polygons
 			return false;
 
 		PxU32 limit = (flags & PxConvexFlag::e16_BIT_INDICES) ? sizeof(PxU16) : sizeof(PxU32);
@@ -267,7 +267,7 @@ PX_INLINE bool PxConvexMeshDesc::isValid() const
 		// We can compute the hull from the vertices
 		if(!(flags & PxConvexFlag::eCOMPUTE_CONVEX))
 			return false;	// If the mesh is convex and we're not allowed to compute the hull,
-							// you have to prwpide it completely (geometry & topology).
+							// you have to provide it completely (geometry & topology).
 	}
 
 	if((flags & PxConvexFlag::ePLANE_SHIFTING) &&  vertexLimit < 4)

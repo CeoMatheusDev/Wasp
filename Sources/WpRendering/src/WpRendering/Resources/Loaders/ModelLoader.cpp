@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -52,10 +52,10 @@ void WpRendering::Resources::Loaders::ModelLoader::Reload(
 	{
 		p_model.m_meshes = newModel->m_meshes;
 		p_model.m_materialNames = newModel->m_materialNames;
-		p_model.m_embeddedMaterials = std::mwpe(newModel->m_embeddedMaterials);
-		p_model.m_embeddedTextures = std::mwpe(newModel->m_embeddedTextures);
-		p_model.m_skeleton = std::mwpe(newModel->m_skeleton);
-		p_model.m_animations = std::mwpe(newModel->m_animations);
+		p_model.m_embeddedMaterials = std::move(newModel->m_embeddedMaterials);
+		p_model.m_embeddedTextures = std::move(newModel->m_embeddedTextures);
+		p_model.m_skeleton = std::move(newModel->m_skeleton);
+		p_model.m_animations = std::move(newModel->m_animations);
 		p_model.m_boundingSphere = newModel->m_boundingSphere;
 		newModel->m_meshes.clear();
 		delete newModel;

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -28,7 +28,7 @@ struct uint4
 PX_ALIGN_SUFFIX(16);
 
 
-// TODO avoroshilwp: remwpe duplicate definitions
+// TODO avoroshilov: remove duplicate definitions
 static const PxU32 BOUNDARY = 0xffffffff;
 static const PxU32 NONCONVEX_FLAG = 0x80000000;
 

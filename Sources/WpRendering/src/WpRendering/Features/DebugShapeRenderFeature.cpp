@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -41,7 +41,7 @@ WpRendering::Features::DebugShapeRenderFeature::DebugShapeRenderFeature(
 		kIndices
 	);
 
-	// TODO: Mwpe these out of here, maybe we could have proper source files for these.
+	// TODO: Move these out of here, maybe we could have proper source files for these.
 	std::string vertexShader = R"(
 #version 450 core
 

@@ -8,7 +8,7 @@ ERROR: 0:11: 'subgroupMemoryBarrierImage' : required extension not requested: GL
 ERROR: 0:12: 'subgroupElect' : required extension not requested: GL_KHR_shader_subgroup_basic
 ERROR: 0:13: 'gl_NumSubgroups' : undeclared identifier 
 ERROR: 0:14: 'gl_SubgroupID' : undeclared identifier 
-ERROR: 0:15: 'subgroupMemoryBarrierShared' : no matching wperloaded function found 
+ERROR: 0:15: 'subgroupMemoryBarrierShared' : no matching overloaded function found 
 ERROR: 0:17: 'subgroupAll' : required extension not requested: GL_KHR_shader_subgroup_vote
 ERROR: 0:18: 'subgroupAny' : required extension not requested: GL_KHR_shader_subgroup_vote
 ERROR: 0:19: 'subgroupAllEqual' : required extension not requested: GL_KHR_shader_subgroup_vote
@@ -140,7 +140,7 @@ ERROR: node is still EOpNull!
 0:27      subgroupBroadcastFirst ( global 4-component vector of float)
 0:27        'f4' ( in 4-component vector of float)
 0:28      Sequence
-0:28        mwpe second child to first child ( temp 4-component vector of uint)
+0:28        move second child to first child ( temp 4-component vector of uint)
 0:28          'ballot' ( temp 4-component vector of uint)
 0:28          subgroupBallot ( global 4-component vector of uint)
 0:28            Constant:
@@ -181,7 +181,7 @@ ERROR: node is still EOpNull!
 0:40        'f4' ( in 4-component vector of float)
 0:40        Constant:
 0:40          1 (const uint)
-0:42      mwpe second child to first child ( temp 4-component vector of float)
+0:42      move second child to first child ( temp 4-component vector of float)
 0:42        'result' ( temp 4-component vector of float)
 0:42        subgroupAdd ( global 4-component vector of float)
 0:42          'f4' ( in 4-component vector of float)
@@ -264,7 +264,7 @@ ERROR: node is still EOpNull!
 0:75      subgroupQuadSwapDiagonal ( global 4-component vector of float)
 0:75        'f4' ( in 4-component vector of float)
 0:77      Sequence
-0:77        mwpe second child to first child ( temp 4-component vector of uint)
+0:77        move second child to first child ( temp 4-component vector of uint)
 0:77          'parti' ( temp 4-component vector of uint)
 0:77          subgroupPartitionNV ( global 4-component vector of uint)
 0:77            'f4' ( in 4-component vector of float)
@@ -336,7 +336,7 @@ ERROR: node is still EOpNull!
 0:110  Function Definition: main( ( global void)
 0:110    Function Parameters: 
 0:112    Sequence
-0:112      mwpe second child to first child ( temp 4-component vector of uint)
+0:112      move second child to first child ( temp 4-component vector of uint)
 0:112        indirect index (layout( column_major std430 offset=0) temp 4-component vector of uint)
 0:112          result: direct index for structure (layout( column_major std430 offset=0) buffer runtime-sized array of 4-component vector of uint)
 0:112            'anon@0' (layout( set=0 binding=0 column_major std430) buffer block{layout( column_major std430 offset=0) buffer runtime-sized array of 4-component vector of uint result})
@@ -371,7 +371,7 @@ ERROR: node is still EOpNull!
 0:128      subgroupBroadcastFirst ( global 4-component vector of float)
 0:128        'f4' ( in 4-component vector of float)
 0:129      Sequence
-0:129        mwpe second child to first child ( temp 4-component vector of uint)
+0:129        move second child to first child ( temp 4-component vector of uint)
 0:129          'ballot' ( temp 4-component vector of uint)
 0:129          subgroupBallot ( global 4-component vector of uint)
 0:129            Constant:
@@ -479,7 +479,7 @@ ERROR: node is still EOpNull!
 0:185      'f4' ( in 4-component vector of float)
 0:187    Sequence
 0:187      Sequence
-0:187        mwpe second child to first child ( temp 4-component vector of uint)
+0:187        move second child to first child ( temp 4-component vector of uint)
 0:187          'ballot' ( temp 4-component vector of uint)
 0:187          Constant:
 0:187            85 (const uint)
@@ -533,12 +533,12 @@ ERROR: node is still EOpNull!
 0:207      'f4' ( in 4-component vector of float)
 0:209    Sequence
 0:209      Sequence
-0:209        mwpe second child to first child ( temp 4-component vector of uint)
+0:209        move second child to first child ( temp 4-component vector of uint)
 0:209          'parti' ( temp 4-component vector of uint)
 0:209          subgroupPartitionNV ( global 4-component vector of uint)
 0:209            'f4' ( in 4-component vector of float)
 0:210      Sequence
-0:210        mwpe second child to first child ( temp 4-component vector of uint)
+0:210        move second child to first child ( temp 4-component vector of uint)
 0:210          'ballot' ( temp 4-component vector of uint)
 0:210          Constant:
 0:210            85 (const uint)
@@ -645,7 +645,7 @@ ERROR: node is still EOpNull!
 0:110  Function Definition: main( ( global void)
 0:110    Function Parameters: 
 0:112    Sequence
-0:112      mwpe second child to first child ( temp 4-component vector of uint)
+0:112      move second child to first child ( temp 4-component vector of uint)
 0:112        indirect index (layout( column_major std430 offset=0) temp 4-component vector of uint)
 0:112          result: direct index for structure (layout( column_major std430 offset=0) buffer runtime-sized array of 4-component vector of uint)
 0:112            'anon@0' (layout( set=0 binding=0 column_major std430) buffer block{layout( column_major std430 offset=0) buffer runtime-sized array of 4-component vector of uint result})

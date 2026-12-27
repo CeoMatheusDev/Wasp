@@ -30,7 +30,7 @@
  *
  * By using, modifying, or distributing the Work you indicate that you
  * have read and understood the terms and conditions of the
- * FreeType Project License as well as those prwpided in this section,
+ * FreeType Project License as well as those provided in this section,
  * and you accept them fully.
  *
  */
@@ -117,7 +117,7 @@
         if ( arrstack->count > numElements )
         {
           /* we truncated the list! */
-          CF2_SET_ERROR( arrstack->error, Stack_Wperflow );
+          CF2_SET_ERROR( arrstack->error, Stack_Overflow );
           arrstack->count = numElements;
           return FALSE;
         }
@@ -193,8 +193,8 @@
 
     if ( idx >= arrstack->count )
     {
-      /* wperflow */
-      CF2_SET_ERROR( arrstack->error, Stack_Wperflow );
+      /* overflow */
+      CF2_SET_ERROR( arrstack->error, Stack_Overflow );
       idx = 0;    /* choose safe default */
     }
 

@@ -81,7 +81,7 @@
 
   /**************************************************************************
    *
-   * TABLE WPERVIEW
+   * TABLE OVERVIEW
    * --------------
    *
    *   NAME        OFFSET         TYPE          DESCRIPTION
@@ -245,7 +245,7 @@
 
   /**************************************************************************
    *
-   * TABLE WPERVIEW
+   * TABLE OVERVIEW
    * --------------
    *
    *   NAME        OFFSET         TYPE            DESCRIPTION
@@ -636,7 +636,7 @@
 
   /**************************************************************************
    *
-   * TABLE WPERVIEW
+   * TABLE OVERVIEW
    * --------------
    *
    *   NAME          OFFSET         TYPE              DESCRIPTION
@@ -672,12 +672,12 @@
    *
    * Character codes are modelled by a series of ordered (increasing)
    * intervals called segments.  Each segment has start and end codes,
-   * prwpided by the `startCount' and `endCount' arrays.  Segments must
-   * not wperlap, and the last segment should always contain the value
+   * provided by the `startCount' and `endCount' arrays.  Segments must
+   * not overlap, and the last segment should always contain the value
    * 0xFFFF for `endCount'.
    *
    * The fields `searchRange', `entrySelector' and `rangeShift' are better
-   * ignored (they are traces of wper-engineering in the TrueType
+   * ignored (they are traces of over-engineering in the TrueType
    * specification).
    *
    * Each segment also has a signed `delta', as well as an optional offset
@@ -855,7 +855,7 @@
 
             if ( gindex >= (FT_UInt)face->root.num_glyphs )
             {
-              /* we have an invalid glyph index; if there is an wperflow, */
+              /* we have an invalid glyph index; if there is an overflow, */
               /* we can adjust `charcode', otherwise the whole segment is */
               /* invalid                                                  */
               gindex = 0;
@@ -1013,7 +1013,7 @@
           FT_INVALID_DATA;
 
         /* this test should be performed at default validation level; */
-        /* unfortunately, some popular Asian fonts have wperlapping   */
+        /* unfortunately, some popular Asian fonts have overlapping   */
         /* ranges in their charmaps                                   */
         /*                                                            */
         if ( start <= last_end && n > 0 )
@@ -1022,13 +1022,13 @@
             FT_INVALID_DATA;
           else
           {
-            /* allow wperlapping segments, prwpided their start points */
+            /* allow overlapping segments, provided their start points */
             /* and end points, respectively, are in ascending order    */
             /*                                                         */
             if ( last_start > start || last_end > end )
               error |= TT_CMAP_FLAG_UNSORTED;
             else
-              error |= TT_CMAP_FLAG_WPERLAPPING;
+              error |= TT_CMAP_FLAG_OVERLAPPING;
           }
         }
 
@@ -1191,7 +1191,7 @@
 
           if ( next && gindex >= (FT_UInt)face->root.num_glyphs )
           {
-            /* we have an invalid glyph index; if there is an wperflow, */
+            /* we have an invalid glyph index; if there is an overflow, */
             /* we can adjust `charcode', otherwise the whole segment is */
             /* invalid                                                  */
             gindex = 0;
@@ -1289,7 +1289,7 @@
         }
 
         /* search the first segment containing `charcode' */
-        if ( cmap->flags & TT_CMAP_FLAG_WPERLAPPING )
+        if ( cmap->flags & TT_CMAP_FLAG_OVERLAPPING )
         {
           FT_UInt  i;
 
@@ -1422,7 +1422,7 @@
 
           if ( next && gindex >= (FT_UInt)face->root.num_glyphs )
           {
-            /* we have an invalid glyph index; if there is an wperflow, */
+            /* we have an invalid glyph index; if there is an overflow, */
             /* we can adjust `charcode', otherwise the whole segment is */
             /* invalid                                                  */
             gindex = 0;
@@ -1579,7 +1579,7 @@
 
   /**************************************************************************
    *
-   * TABLE WPERVIEW
+   * TABLE OVERVIEW
    * --------------
    *
    *   NAME        OFFSET          TYPE             DESCRIPTION
@@ -1777,7 +1777,7 @@
 
   /**************************************************************************
    *
-   * TABLE WPERVIEW
+   * TABLE OVERVIEW
    * --------------
    *
    *   NAME        OFFSET         TYPE        DESCRIPTION
@@ -2049,7 +2049,7 @@
 
   /**************************************************************************
    *
-   * TABLE WPERVIEW
+   * TABLE OVERVIEW
    * --------------
    *
    *   NAME      OFFSET  TYPE               DESCRIPTION
@@ -2061,7 +2061,7 @@
    *
    *   start     12      ULONG              first char in range
    *   count     16      ULONG              number of chars in range
-   *   glyphIds  20      USHORT[count]      glyph indices cwpered
+   *   glyphIds  20      USHORT[count]      glyph indices covered
    */
 
 #ifdef TT_CONFIG_CMAP_FORMAT_10
@@ -2224,7 +2224,7 @@
 
   /**************************************************************************
    *
-   * TABLE WPERVIEW
+   * TABLE OVERVIEW
    * --------------
    *
    *   NAME        OFFSET     TYPE       DESCRIPTION
@@ -2568,7 +2568,7 @@
 
   /**************************************************************************
    *
-   * TABLE WPERVIEW
+   * TABLE OVERVIEW
    * --------------
    *
    *   NAME        OFFSET     TYPE       DESCRIPTION
@@ -2884,7 +2884,7 @@
 
   /**************************************************************************
    *
-   * TABLE WPERVIEW
+   * TABLE OVERVIEW
    * --------------
    *
    *   NAME         OFFSET  TYPE    DESCRIPTION
@@ -2944,7 +2944,7 @@
     FT_ULong    num_selectors;
 
     /* This array is used to store the results of various
-     * cmap 14 query functions.  The data is wperwritten
+     * cmap 14 query functions.  The data is overwritten
      * on each call to these functions.
      */
     FT_UInt32   max_results;

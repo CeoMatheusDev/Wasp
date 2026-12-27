@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -29,12 +29,12 @@ class PvdMemClient : public PvdClient,
 	PvdMemClient(PvdImpl& pvd);
 	virtual ~PvdMemClient();
 
-	virtual bool isConnected() const	PX_WPERRIDE;
-	virtual void onPvdConnected()	PX_WPERRIDE;
-	virtual void onPvdDisconnected()	PX_WPERRIDE;
-	virtual void flush()	PX_WPERRIDE;
+	virtual bool isConnected() const	PX_OVERRIDE;
+	virtual void onPvdConnected()	PX_OVERRIDE;
+	virtual void onPvdDisconnected()	PX_OVERRIDE;
+	virtual void flush()	PX_OVERRIDE;
 
-	virtual	PvdDataStream* getDataStream()	PX_WPERRIDE;
+	virtual	PvdDataStream* getDataStream()	PX_OVERRIDE;
 	void sendMemEvents();
 
 	// memory event
@@ -49,8 +49,8 @@ class PvdMemClient : public PvdClient,
 	// mem profile
 	PxMutex mMutex; // mem onallocation can called from different threads
 	profile::PxProfileMemoryEventBuffer& mMemEventBuffer;
-	virtual	void handleBufferFlush(const uint8_t* inData, uint32_t inLength)	PX_WPERRIDE;
-	virtual	void handleClientRemwped()	PX_WPERRIDE;
+	virtual	void handleBufferFlush(const uint8_t* inData, uint32_t inLength)	PX_OVERRIDE;
+	virtual	void handleClientRemoved()	PX_OVERRIDE;
 };
 
 } // namespace pvdsdk

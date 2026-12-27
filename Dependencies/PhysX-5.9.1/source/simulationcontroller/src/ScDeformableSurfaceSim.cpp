@@ -31,7 +31,7 @@ Sc::DeformableSurfaceSim::~DeformableSurfaceSim()
 
 	mScene.destroyLLDeformableSurface(*mLLDeformableSurface);
 
-	mScene.getSimpleIslandManager()->remwpeNode(mNodeIndex);
+	mScene.getSimpleIslandManager()->removeNode(mNodeIndex);
 
 	mCore.setSim(NULL);
 }

@@ -5,7 +5,7 @@ Shader version: 500
 0:2    Function Parameters: 
 0:?     Sequence
 0:4      Sequence
-0:4        mwpe second child to first child ( temp 2-element array of 4-component vector of float)
+0:4        move second child to first child ( temp 2-element array of 4-component vector of float)
 0:4          'float4_array_times' ( temp 2-element array of 4-component vector of float)
 0:4          Construct structure ( temp 2-element array of 4-component vector of float)
 0:4            Convert int to float ( temp 4-component vector of float)
@@ -19,7 +19,7 @@ Shader version: 500
 0:4                Constant:
 0:4                  1 (const int)
 0:5      Sequence
-0:5        mwpe second child to first child ( temp 4-element array of 2-component vector of float)
+0:5        move second child to first child ( temp 4-element array of 2-component vector of float)
 0:5          'float2_array_times2' ( temp 4-element array of 2-component vector of float)
 0:5          Construct structure ( temp 4-element array of 2-component vector of float)
 0:5            Convert int to float ( temp 2-component vector of float)
@@ -87,7 +87,7 @@ Shader version: 500
 0:5                  Constant:
 0:5                    3 (const int)
 0:6      Sequence
-0:6        mwpe second child to first child ( temp 2-element array of 4-component vector of int)
+0:6        move second child to first child ( temp 2-element array of 4-component vector of int)
 0:6          'int4_array2' ( temp 2-element array of 4-component vector of int)
 0:6          Construct structure ( temp 2-element array of 4-component vector of int)
 0:6            direct index ( temp 4-component vector of int)
@@ -99,7 +99,7 @@ Shader version: 500
 0:6              Constant:
 0:6                1 (const int)
 0:7      Sequence
-0:7        mwpe second child to first child ( temp 2-element array of int)
+0:7        move second child to first child ( temp 2-element array of int)
 0:7          'int1_array' ( temp 2-element array of int)
 0:7          Construct structure ( temp 2-element array of int)
 0:7            direct index ( temp int)
@@ -125,7 +125,7 @@ Shader version: 500
 0:2  Function Definition: main( ( temp void)
 0:2    Function Parameters: 
 0:?     Sequence
-0:2      mwpe second child to first child ( temp 4-component vector of float)
+0:2      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' ( out 4-component vector of float Position)
 0:2        Function Call: @main( ( temp 4-component vector of float)
 0:?   Linker Objects
@@ -141,7 +141,7 @@ Shader version: 500
 0:2    Function Parameters: 
 0:?     Sequence
 0:4      Sequence
-0:4        mwpe second child to first child ( temp 2-element array of 4-component vector of float)
+0:4        move second child to first child ( temp 2-element array of 4-component vector of float)
 0:4          'float4_array_times' ( temp 2-element array of 4-component vector of float)
 0:4          Construct structure ( temp 2-element array of 4-component vector of float)
 0:4            Convert int to float ( temp 4-component vector of float)
@@ -155,7 +155,7 @@ Shader version: 500
 0:4                Constant:
 0:4                  1 (const int)
 0:5      Sequence
-0:5        mwpe second child to first child ( temp 4-element array of 2-component vector of float)
+0:5        move second child to first child ( temp 4-element array of 2-component vector of float)
 0:5          'float2_array_times2' ( temp 4-element array of 2-component vector of float)
 0:5          Construct structure ( temp 4-element array of 2-component vector of float)
 0:5            Convert int to float ( temp 2-component vector of float)
@@ -223,7 +223,7 @@ Shader version: 500
 0:5                  Constant:
 0:5                    3 (const int)
 0:6      Sequence
-0:6        mwpe second child to first child ( temp 2-element array of 4-component vector of int)
+0:6        move second child to first child ( temp 2-element array of 4-component vector of int)
 0:6          'int4_array2' ( temp 2-element array of 4-component vector of int)
 0:6          Construct structure ( temp 2-element array of 4-component vector of int)
 0:6            direct index ( temp 4-component vector of int)
@@ -235,7 +235,7 @@ Shader version: 500
 0:6              Constant:
 0:6                1 (const int)
 0:7      Sequence
-0:7        mwpe second child to first child ( temp 2-element array of int)
+0:7        move second child to first child ( temp 2-element array of int)
 0:7          'int1_array' ( temp 2-element array of int)
 0:7          Construct structure ( temp 2-element array of int)
 0:7            direct index ( temp int)
@@ -261,7 +261,7 @@ Shader version: 500
 0:2  Function Definition: main( ( temp void)
 0:2    Function Parameters: 
 0:?     Sequence
-0:2      mwpe second child to first child ( temp 4-component vector of float)
+0:2      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' ( out 4-component vector of float Position)
 0:2        Function Call: @main( ( temp 4-component vector of float)
 0:?   Linker Objects

@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -116,7 +116,7 @@ namespace
 		if constexpr (N == 3)
 		{
 			colorDispatcher.RegisterGatherer([p_data]() -> WpUI::Types::Color { return { p_data[0], p_data[1], p_data[2] }; });
-			colorDispatcher.RegisterPrwpider([p_data](WpUI::Types::Color c) { p_data[0] = c.r; p_data[1] = c.g; p_data[2] = c.b; });
+			colorDispatcher.RegisterProvider([p_data](WpUI::Types::Color c) { p_data[0] = c.r; p_data[1] = c.g; p_data[2] = c.b; });
 		}
 		else
 		{
@@ -197,7 +197,7 @@ namespace
 		std::function<void(const std::string&)> p_onSelect)
 	{
 		auto token = std::make_shared<bool>(true);
-		p_clickedEvent += [p_fileType, p_onSelect = std::mwpe(p_onSelect), token = std::mwpe(token)]
+		p_clickedEvent += [p_fileType, p_onSelect = std::move(p_onSelect), token = std::move(token)]
 		{
 			std::weak_ptr<bool> weak = token;
 			WpCore::Helpers::GUIHelpers::OpenAssetPicker(p_fileType, [p_onSelect, weak](const std::string& p_path)
@@ -385,7 +385,7 @@ WpUI::Widgets::InputFields::AssetField& WpCore::Helpers::GUIDrawer::DrawAsset(Wp
 	return widget;
 }
 
-WpUI::Widgets::InputFields::AssetField& WpCore::Helpers::GUIDrawer::DrawAsset(WpUI::Internal::WidgetContainer& p_root, const std::string& p_name, std::function<std::string()> p_gatherer, std::function<void(std::string)> p_prwpider, WpTools::Utils::PathParser::EFileType p_fileType)
+WpUI::Widgets::InputFields::AssetField& WpCore::Helpers::GUIDrawer::DrawAsset(WpUI::Internal::WidgetContainer& p_root, const std::string& p_name, std::function<std::string()> p_gatherer, std::function<void(std::string)> p_provider, WpTools::Utils::PathParser::EFileType p_fileType)
 {
 	CreateTitle(p_root, p_name);
 
@@ -399,7 +399,7 @@ WpUI::Widgets::InputFields::AssetField& WpCore::Helpers::GUIDrawer::DrawAsset(Wp
 	widget.AddPlugin<WpUI::Plugins::DataDispatcher<std::string>>().RegisterGatherer(p_gatherer);
 
 	widget.AddPlugin<WpUI::Plugins::DDTarget<std::pair<std::string, WpUI::Widgets::Layout::Group*>>>("File").DataReceivedEvent +=
-		[widgetPtr, p_prwpider, p_fileType](auto p_receivedData)
+		[widgetPtr, p_provider, p_fileType](auto p_receivedData)
 	{
 		const bool fileTypeMatch = p_fileType == WpTools::Utils::PathParser::EFileType::UNKNOWN
 			|| WpTools::Utils::PathParser::GetFileType(p_receivedData.first) == p_fileType;
@@ -407,20 +407,20 @@ WpUI::Widgets::InputFields::AssetField& WpCore::Helpers::GUIDrawer::DrawAsset(Wp
 		if (fileTypeMatch)
 		{
 			widgetPtr->content = p_receivedData.first;
-			p_prwpider(p_receivedData.first);
+			p_provider(p_receivedData.first);
 		}
 	};
 
 	auto token = std::make_shared<bool>(true);
-	widget.ClickedEvent += [widgetPtr, p_prwpider, p_fileType, token]()
+	widget.ClickedEvent += [widgetPtr, p_provider, p_fileType, token]()
 	{
 		std::weak_ptr<bool> weak = token;
-		GUIHelpers::OpenAssetPicker(p_fileType, [widgetPtr, p_prwpider, weak](const std::string& p_path)
+		GUIHelpers::OpenAssetPicker(p_fileType, [widgetPtr, p_provider, weak](const std::string& p_path)
 		{
 			if (!weak.expired())
 			{
 				widgetPtr->content = p_path;
-				p_prwpider(p_path);
+				p_provider(p_path);
 			}
 		}, true, true);
 	};
@@ -430,7 +430,7 @@ WpUI::Widgets::InputFields::AssetField& WpCore::Helpers::GUIDrawer::DrawAsset(Wp
 	return widget;
 }
 
-WpUI::Widgets::InputFields::AssetField& WpCore::Helpers::GUIDrawer::DrawScene(WpUI::Internal::WidgetContainer& p_root, const std::string& p_name, std::function<std::string()> p_gatherer, std::function<void(std::string)> p_prwpider)
+WpUI::Widgets::InputFields::AssetField& WpCore::Helpers::GUIDrawer::DrawScene(WpUI::Internal::WidgetContainer& p_root, const std::string& p_name, std::function<std::string()> p_gatherer, std::function<void(std::string)> p_provider)
 {
 	CreateTitle(p_root, p_name);
 
@@ -445,25 +445,25 @@ WpUI::Widgets::InputFields::AssetField& WpCore::Helpers::GUIDrawer::DrawScene(Wp
 	widget.AddPlugin<WpUI::Plugins::DataDispatcher<std::string>>().RegisterGatherer(p_gatherer);
 
 	widget.AddPlugin<WpUI::Plugins::DDTarget<std::pair<std::string, WpUI::Widgets::Layout::Group*>>>("File").DataReceivedEvent +=
-		[widgetPtr, p_prwpider](auto p_receivedData)
+		[widgetPtr, p_provider](auto p_receivedData)
 	{
 		if (WpTools::Utils::PathParser::GetFileType(p_receivedData.first) == WpTools::Utils::PathParser::EFileType::SCENE)
 		{
 			widgetPtr->content = p_receivedData.first;
-			p_prwpider(p_receivedData.first);
+			p_provider(p_receivedData.first);
 		}
 	};
 
 	auto token = std::make_shared<bool>(true);
-	widget.ClickedEvent += [widgetPtr, p_prwpider, token]()
+	widget.ClickedEvent += [widgetPtr, p_provider, token]()
 	{
 		std::weak_ptr<bool> weak = token;
-		GUIHelpers::OpenAssetPicker(WpTools::Utils::PathParser::EFileType::SCENE, [widgetPtr, p_prwpider, weak](const std::string& p_path)
+		GUIHelpers::OpenAssetPicker(WpTools::Utils::PathParser::EFileType::SCENE, [widgetPtr, p_provider, weak](const std::string& p_path)
 		{
 			if (!weak.expired())
 			{
 				widgetPtr->content = p_path;
-				p_prwpider(p_path);
+				p_provider(p_path);
 			}
 		}, true, false);
 	};
@@ -473,7 +473,7 @@ WpUI::Widgets::InputFields::AssetField& WpCore::Helpers::GUIDrawer::DrawScene(Wp
 	return widget;
 }
 
-void WpCore::Helpers::GUIDrawer::DrawBoolean(WpUI::Internal::WidgetContainer & p_root, const std::string & p_name, std::function<bool(void)> p_gatherer, std::function<void(bool)> p_prwpider)
+void WpCore::Helpers::GUIDrawer::DrawBoolean(WpUI::Internal::WidgetContainer & p_root, const std::string & p_name, std::function<bool(void)> p_gatherer, std::function<void(bool)> p_provider)
 {
 	CreateTitle(p_root, p_name);
 	auto& widget = p_root.CreateWidget<WpUI::Widgets::Selection::CheckBox>();
@@ -485,13 +485,13 @@ void WpCore::Helpers::GUIDrawer::DrawBoolean(WpUI::Internal::WidgetContainer & p
 		return reinterpret_cast<bool&>(value);
 	});
 
-	dispatcher.RegisterPrwpider([p_prwpider](bool p_value)
+	dispatcher.RegisterProvider([p_provider](bool p_value)
 	{
-		p_prwpider(reinterpret_cast<bool&>(p_value));
+		p_provider(reinterpret_cast<bool&>(p_value));
 	});
 }
 
-void WpCore::Helpers::GUIDrawer::DrawVec2(WpUI::Internal::WidgetContainer & p_root, const std::string & p_name, std::function<WpMaths::FVector2(void)> p_gatherer, std::function<void(WpMaths::FVector2)> p_prwpider, float p_step, float p_min, float p_max)
+void WpCore::Helpers::GUIDrawer::DrawVec2(WpUI::Internal::WidgetContainer & p_root, const std::string & p_name, std::function<WpMaths::FVector2(void)> p_gatherer, std::function<void(WpMaths::FVector2)> p_provider, float p_step, float p_min, float p_max)
 {
 	CreateTitle(p_root, p_name);
 	auto& widget = p_root.CreateWidget<WpUI::Widgets::Drags::DragMultipleScalars<float, 2>>(GetDataType<float>(), p_min, p_max, 0.f, p_step, "", GetFormat<float>());
@@ -503,13 +503,13 @@ void WpCore::Helpers::GUIDrawer::DrawVec2(WpUI::Internal::WidgetContainer & p_ro
 		return reinterpret_cast<const std::array<float, 2>&>(value);
 	});
 
-	dispatcher.RegisterPrwpider([p_prwpider](std::array<float, 2> p_value)
+	dispatcher.RegisterProvider([p_provider](std::array<float, 2> p_value)
 	{
-		p_prwpider(reinterpret_cast<WpMaths::FVector2&>(p_value));
+		p_provider(reinterpret_cast<WpMaths::FVector2&>(p_value));
 	});
 }
 
-void WpCore::Helpers::GUIDrawer::DrawVec3(WpUI::Internal::WidgetContainer & p_root, const std::string & p_name, std::function<WpMaths::FVector3(void)> p_gatherer, std::function<void(WpMaths::FVector3)> p_prwpider, float p_step, float p_min, float p_max)
+void WpCore::Helpers::GUIDrawer::DrawVec3(WpUI::Internal::WidgetContainer & p_root, const std::string & p_name, std::function<WpMaths::FVector3(void)> p_gatherer, std::function<void(WpMaths::FVector3)> p_provider, float p_step, float p_min, float p_max)
 {
 	CreateTitle(p_root, p_name);
 	auto& widget = p_root.CreateWidget<WpUI::Widgets::Drags::DragMultipleScalars<float, 3>>(GetDataType<float>(), p_min, p_max, 0.f, p_step, "", GetFormat<float>());
@@ -521,13 +521,13 @@ void WpCore::Helpers::GUIDrawer::DrawVec3(WpUI::Internal::WidgetContainer & p_ro
 		return reinterpret_cast<const std::array<float, 3>&>(value);
 	});
 
-	dispatcher.RegisterPrwpider([p_prwpider](std::array<float, 3> p_value)
+	dispatcher.RegisterProvider([p_provider](std::array<float, 3> p_value)
 	{
-		p_prwpider(reinterpret_cast<WpMaths::FVector3&>(p_value));
+		p_provider(reinterpret_cast<WpMaths::FVector3&>(p_value));
 	});
 }
 
-void WpCore::Helpers::GUIDrawer::DrawVec4(WpUI::Internal::WidgetContainer & p_root, const std::string & p_name, std::function<WpMaths::FVector4(void)> p_gatherer, std::function<void(WpMaths::FVector4)> p_prwpider, float p_step, float p_min, float p_max)
+void WpCore::Helpers::GUIDrawer::DrawVec4(WpUI::Internal::WidgetContainer & p_root, const std::string & p_name, std::function<WpMaths::FVector4(void)> p_gatherer, std::function<void(WpMaths::FVector4)> p_provider, float p_step, float p_min, float p_max)
 {
 	CreateTitle(p_root, p_name);
 	auto& widget = p_root.CreateWidget<WpUI::Widgets::Drags::DragMultipleScalars<float, 4>>(GetDataType<float>(), p_min, p_max, 0.f, p_step, "", GetFormat<float>());
@@ -539,13 +539,13 @@ void WpCore::Helpers::GUIDrawer::DrawVec4(WpUI::Internal::WidgetContainer & p_ro
 		return reinterpret_cast<const std::array<float, 4>&>(value);
 	});
 
-	dispatcher.RegisterPrwpider([p_prwpider](std::array<float, 4> p_value)
+	dispatcher.RegisterProvider([p_provider](std::array<float, 4> p_value)
 	{
-		p_prwpider(reinterpret_cast<WpMaths::FVector4&>(p_value));
+		p_provider(reinterpret_cast<WpMaths::FVector4&>(p_value));
 	});
 }
 
-void WpCore::Helpers::GUIDrawer::DrawQuat(WpUI::Internal::WidgetContainer & p_root, const std::string & p_name, std::function<WpMaths::FQuaternion(void)> p_gatherer, std::function<void(WpMaths::FQuaternion)> p_prwpider, float p_step, float p_min, float p_max)
+void WpCore::Helpers::GUIDrawer::DrawQuat(WpUI::Internal::WidgetContainer & p_root, const std::string & p_name, std::function<WpMaths::FQuaternion(void)> p_gatherer, std::function<void(WpMaths::FQuaternion)> p_provider, float p_step, float p_min, float p_max)
 {
 	CreateTitle(p_root, p_name);
 	auto& widget = p_root.CreateWidget<WpUI::Widgets::Drags::DragMultipleScalars<float, 4>>(GetDataType<float>(), p_min, p_max, 0.f, p_step, "", GetFormat<float>());
@@ -557,21 +557,21 @@ void WpCore::Helpers::GUIDrawer::DrawQuat(WpUI::Internal::WidgetContainer & p_ro
 		return reinterpret_cast<const std::array<float, 4>&>(value);
 	});
 
-	dispatcher.RegisterPrwpider([&dispatcher, p_prwpider](std::array<float, 4> p_value)
+	dispatcher.RegisterProvider([&dispatcher, p_provider](std::array<float, 4> p_value)
 	{
-		p_prwpider(WpMaths::FQuaternion::Normalize(reinterpret_cast<WpMaths::FQuaternion&>(p_value)));
+		p_provider(WpMaths::FQuaternion::Normalize(reinterpret_cast<WpMaths::FQuaternion&>(p_value)));
 	});
 }
 
 void WpCore::Helpers::GUIDrawer::DrawDDString(WpUI::Internal::WidgetContainer& p_root, const std::string& p_name,
-	std::function<std::string()> p_gatherer, std::function<void(std::string)> p_prwpider,
+	std::function<std::string()> p_gatherer, std::function<void(std::string)> p_provider,
 	const std::string& p_identifier)
 {
 	CreateTitle(p_root, p_name);
 	auto& widget = p_root.CreateWidget<WpUI::Widgets::InputFields::InputText>("");
 	auto& dispatcher = widget.AddPlugin<WpUI::Plugins::DataDispatcher<std::string>>();
 	dispatcher.RegisterGatherer(p_gatherer);
-	dispatcher.RegisterPrwpider(p_prwpider);
+	dispatcher.RegisterProvider(p_provider);
 
 	auto& ddTarget = widget.AddPlugin<WpUI::Plugins::DDTarget<std::pair<std::string, WpUI::Widgets::Layout::Group*>>>(p_identifier);
 	ddTarget.DataReceivedEvent += [&widget, &dispatcher](std::pair<std::string, WpUI::Widgets::Layout::Group*> p_data)
@@ -581,13 +581,13 @@ void WpCore::Helpers::GUIDrawer::DrawDDString(WpUI::Internal::WidgetContainer& p
 	};
 }
 
-void WpCore::Helpers::GUIDrawer::DrawString(WpUI::Internal::WidgetContainer & p_root, const std::string & p_name, std::function<std::string(void)> p_gatherer, std::function<void(std::string)> p_prwpider)
+void WpCore::Helpers::GUIDrawer::DrawString(WpUI::Internal::WidgetContainer & p_root, const std::string & p_name, std::function<std::string(void)> p_gatherer, std::function<void(std::string)> p_provider)
 {
 	CreateTitle(p_root, p_name);
 	auto& widget = p_root.CreateWidget<WpUI::Widgets::InputFields::InputText>("");
 	auto& dispatcher = widget.AddPlugin<WpUI::Plugins::DataDispatcher<std::string>>();
 	dispatcher.RegisterGatherer(p_gatherer);
-	dispatcher.RegisterPrwpider(p_prwpider);
+	dispatcher.RegisterProvider(p_provider);
 }
 
 void WpCore::Helpers::GUIDrawer::DrawReadOnlyString(WpUI::Internal::WidgetContainer& p_root, const std::string& p_name, std::function<std::string(void)> p_gatherer)
@@ -599,13 +599,13 @@ void WpCore::Helpers::GUIDrawer::DrawReadOnlyString(WpUI::Internal::WidgetContai
 	dispatcher.RegisterGatherer(p_gatherer);
 }
 
-void WpCore::Helpers::GUIDrawer::DrawColor(WpUI::Internal::WidgetContainer & p_root, const std::string & p_name, std::function<WpUI::Types::Color(void)> p_gatherer, std::function<void(WpUI::Types::Color)> p_prwpider, bool p_hasAlpha)
+void WpCore::Helpers::GUIDrawer::DrawColor(WpUI::Internal::WidgetContainer & p_root, const std::string & p_name, std::function<WpUI::Types::Color(void)> p_gatherer, std::function<void(WpUI::Types::Color)> p_provider, bool p_hasAlpha)
 {
 	CreateTitle(p_root, p_name);
 	auto& widget = p_root.CreateWidget<WpUI::Widgets::Selection::ColorEdit>(p_hasAlpha);
 	auto& dispatcher = widget.AddPlugin<WpUI::Plugins::DataDispatcher<WpUI::Types::Color>>();
 	dispatcher.RegisterGatherer(p_gatherer);
-	dispatcher.RegisterPrwpider(p_prwpider);
+	dispatcher.RegisterProvider(p_provider);
 }
 
 WpUI::Widgets::InputFields::InputText& WpCore::Helpers::GUIDrawer::DrawSearchBar(WpUI::Internal::WidgetContainer& p_root, uint32_t p_searchIconTextureID)

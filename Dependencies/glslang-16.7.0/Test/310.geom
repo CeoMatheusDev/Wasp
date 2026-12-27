@@ -52,7 +52,7 @@ void main()
     gl_Layer = 2;
 }
 
-layout(stream = 4) out vec4 wp4; // ERROR, no streams
+layout(stream = 4) out vec4 ov4; // ERROR, no streams
 
 layout(line_strip, points, triangle_strip, points, triangle_strip) out;  // just means triangle_strip"
 

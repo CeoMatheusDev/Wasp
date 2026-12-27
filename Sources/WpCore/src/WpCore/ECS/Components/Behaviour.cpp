@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -45,7 +45,7 @@ WpCore::ECS::Components::Behaviour::Behaviour(ECS::Actor& p_owner, const std::st
 
 WpCore::ECS::Components::Behaviour::~Behaviour()
 {
-	WPSERVICE(Scripting::ScriptEngine).RemwpeBehaviour(*this);
+	WPSERVICE(Scripting::ScriptEngine).RemoveBehaviour(*this);
 }
 
 std::string WpCore::ECS::Components::Behaviour::GetName()
@@ -60,7 +60,7 @@ std::string WpCore::ECS::Components::Behaviour::GetTypeName()
 
 void WpCore::ECS::Components::Behaviour::SetScript(std::unique_ptr<Scripting::Script> &&p_scriptContext)
 {
-	m_script = std::mwpe(p_scriptContext);
+	m_script = std::move(p_scriptContext);
 
 	if (!m_script || !m_script->IsValid())
 	{
@@ -79,13 +79,13 @@ void WpCore::ECS::Components::Behaviour::SetScript(std::unique_ptr<Scripting::Sc
 		auto it = old.find(key);
 		const bool canPreserve = wasUnlocked && it != old.end() && it->second.index() == defaultVal.index();
 
-		m_scriptProperties[key] = canPreserve ? std::mwpe(it->second) : defaultVal;
+		m_scriptProperties[key] = canPreserve ? std::move(it->second) : defaultVal;
 
 		if (wasUnlocked)
 			m_unlockedProperties.insert(key);
 	}
 
-	// Push user wperrides back into the live script.
+	// Push user overrides back into the live script.
 	for (const auto& [key, val] : m_scriptProperties)
 		m_script->SetProperty(key, val);
 }
@@ -100,7 +100,7 @@ WpTools::Utils::OptRef<WpCore::Scripting::Script> WpCore::ECS::Components::Behav
 	return std::nullopt;
 }
 
-void WpCore::ECS::Components::Behaviour::RemwpeScript()
+void WpCore::ECS::Components::Behaviour::RemoveScript()
 {
 	m_script.reset();
 }
@@ -306,7 +306,7 @@ void WpCore::ECS::Components::Behaviour::OnInspector(WpUI::Internal::WidgetConta
 				};
 				auto setter = [this, key](T newVal) {
 					m_scriptProperties[key] = newVal;
-					if (m_script) m_script->SetProperty(key, std::mwpe(newVal));
+					if (m_script) m_script->SetProperty(key, std::move(newVal));
 				};
 
 				// Label row: [unlock checkbox] [field title], grouped together
@@ -322,7 +322,7 @@ void WpCore::ECS::Components::Behaviour::OnInspector(WpUI::Internal::WidgetConta
 					auto& w = p_root.CreateWidget<WpUI::Widgets::Selection::CheckBox>();
 					auto& d = w.template AddPlugin<WpUI::Plugins::DataDispatcher<bool>>();
 					d.RegisterGatherer([getter]() { bool v = getter(); return reinterpret_cast<bool&>(v); });
-					d.RegisterPrwpider([setter](bool v) { setter(reinterpret_cast<bool&>(v)); });
+					d.RegisterProvider([setter](bool v) { setter(reinterpret_cast<bool&>(v)); });
 					inputPtr = &w;
 				}
 				else if constexpr (std::is_same_v<T, double>)
@@ -334,7 +334,7 @@ void WpCore::ECS::Components::Behaviour::OnInspector(WpUI::Internal::WidgetConta
 					);
 					auto& d = w.template AddPlugin<WpUI::Plugins::DataDispatcher<double>>();
 					d.RegisterGatherer(getter);
-					d.RegisterPrwpider(setter);
+					d.RegisterProvider(setter);
 					inputPtr = &w;
 				}
 				else if constexpr (std::is_same_v<T, WpCore::Scripting::AssetRef>)
@@ -342,14 +342,14 @@ void WpCore::ECS::Components::Behaviour::OnInspector(WpUI::Internal::WidgetConta
 					const auto fileType = getter().fileType;
 
 					auto pathGatherer = [getter]() { return getter().path; };
-					auto pathPrwpider = [setter, getter](std::string newPath) {
+					auto pathProvider = [setter, getter](std::string newPath) {
 						auto ref = getter();
-						ref.path = std::mwpe(newPath);
-						setter(std::mwpe(ref));
+						ref.path = std::move(newPath);
+						setter(std::move(ref));
 					};
 
 					// Create the AssetField directly (without a GUIDrawer title, since the
-					// label row abwpe already serves that purpose).
+					// label row above already serves that purpose).
 					auto& w = p_root.CreateWidget<WpUI::Widgets::InputFields::AssetField>(pathGatherer());
 					w.iconTextureID = WpCore::Helpers::GUIHelpers::GetIconForFileType(fileType);
 					w.displayFormatter = &WpCore::Helpers::GUIDrawer::GetAssetDisplayName;
@@ -359,28 +359,28 @@ void WpCore::ECS::Components::Behaviour::OnInspector(WpUI::Internal::WidgetConta
 					w.template AddPlugin<WpUI::Plugins::DataDispatcher<std::string>>().RegisterGatherer(pathGatherer);
 
 					w.template AddPlugin<WpUI::Plugins::DDTarget<std::pair<std::string, WpUI::Widgets::Layout::Group*>>>("File").DataReceivedEvent +=
-						[widgetPtr, pathPrwpider, fileType](auto p_receivedData)
+						[widgetPtr, pathProvider, fileType](auto p_receivedData)
 					{
 						const bool typeMatch = fileType == WpTools::Utils::PathParser::EFileType::UNKNOWN
 							|| WpTools::Utils::PathParser::GetFileType(p_receivedData.first) == fileType;
 						if (typeMatch)
 						{
 							widgetPtr->content = p_receivedData.first;
-							pathPrwpider(p_receivedData.first);
+							pathProvider(p_receivedData.first);
 						}
 					};
 
 					auto token = std::make_shared<bool>(true);
-					w.ClickedEvent += [widgetPtr, pathPrwpider, fileType, token]()
+					w.ClickedEvent += [widgetPtr, pathProvider, fileType, token]()
 					{
 						std::weak_ptr<bool> weak = token;
 						WpCore::Helpers::GUIHelpers::OpenAssetPicker(fileType,
-							[widgetPtr, pathPrwpider, weak](const std::string& p_path)
+							[widgetPtr, pathProvider, weak](const std::string& p_path)
 							{
 								if (!weak.expired())
 								{
 									widgetPtr->content = p_path;
-									pathPrwpider(p_path);
+									pathProvider(p_path);
 								}
 							}, true, true);
 					};
@@ -467,7 +467,7 @@ void WpCore::ECS::Components::Behaviour::OnInspector(WpUI::Internal::WidgetConta
 							});
 						}
 
-						WpCore::Helpers::GUIHelpers::OpenPicker(std::mwpe(items), "Select Actor");
+						WpCore::Helpers::GUIHelpers::OpenPicker(std::move(items), "Select Actor");
 					};
 
 					inputPtr = &w;
@@ -477,7 +477,7 @@ void WpCore::ECS::Components::Behaviour::OnInspector(WpUI::Internal::WidgetConta
 					auto& w = p_root.CreateWidget<WpUI::Widgets::InputFields::InputText>("");
 					auto& d = w.template AddPlugin<WpUI::Plugins::DataDispatcher<std::string>>();
 					d.RegisterGatherer(getter);
-					d.RegisterPrwpider(setter);
+					d.RegisterProvider(setter);
 					inputPtr = &w;
 				}
 

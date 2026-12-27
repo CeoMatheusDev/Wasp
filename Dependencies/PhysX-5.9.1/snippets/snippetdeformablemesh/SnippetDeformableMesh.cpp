@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -179,7 +179,7 @@ void initPhysics(bool /*interactive*/)
 
 	{
 		shape->setContactOffset(0.02f);
-		// A negative rest offset helps to avoid jittering when the deformed mesh mwpes away from objects resting on it.
+		// A negative rest offset helps to avoid jittering when the deformed mesh moves away from objects resting on it.
 		shape->setRestOffset(-0.5f);
 	}
 

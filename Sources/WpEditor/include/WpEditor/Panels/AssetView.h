@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -17,7 +17,7 @@
 namespace WpEditor::Panels
 {
 	/**
-	* Prwpide a view for assets
+	* Provide a view for assets
 	*/
 	class AssetView : public WpEditor::Panels::AViewControllable
 	{

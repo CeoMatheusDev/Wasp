@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -21,7 +21,7 @@ PvdMemClient::PvdMemClient(PvdImpl& pvd)
 
 PvdMemClient::~PvdMemClient()
 {
-	mSDKPvd.remwpeClient(this);
+	mSDKPvd.removeClient(this);
 	if(mMemEventBuffer.hasClients())
 		mPvdDataStream->destroyInstance(&mMemEventBuffer);
 	mMemEventBuffer.release();
@@ -56,7 +56,7 @@ void PvdMemClient::onPvdDisconnected()
 
 	flush();
 
-	mMemEventBuffer.remwpeClient(*this);
+	mMemEventBuffer.removeClient(*this);
 	mPvdDataStream->release();
 	mPvdDataStream = NULL;
 }
@@ -88,7 +88,7 @@ void PvdMemClient::handleBufferFlush(const uint8_t* inData, uint32_t inLength)
 	    mPvdDataStream->setPropertyValue(&mMemEventBuffer, "events", inData, inLength);
 }
 
-void PvdMemClient::handleClientRemwped()
+void PvdMemClient::handleClientRemoved()
 {
 }
 

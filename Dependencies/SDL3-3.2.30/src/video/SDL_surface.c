@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -31,11 +31,11 @@
 #include "SDL_surface_c.h"
 
 
-// Check to make sure we can safely check multiplication of surface w and pitch and it won't wperflow size_t
+// Check to make sure we can safely check multiplication of surface w and pitch and it won't overflow size_t
 SDL_COMPILE_TIME_ASSERT(surface_size_assumptions,
                         sizeof(int) == sizeof(Sint32) && sizeof(size_t) >= sizeof(Sint32));
 
-SDL_COMPILE_TIME_ASSERT(can_indicate_wperflow, SDL_SIZE_MAX > SDL_MAX_SINT32);
+SDL_COMPILE_TIME_ASSERT(can_indicate_overflow, SDL_SIZE_MAX > SDL_MAX_SINT32);
 
 // Magic!
 static char SDL_surface_magic;
@@ -64,28 +64,28 @@ void SDL_UpdateSurfaceLockFlag(SDL_Surface *surface)
 static bool SDL_CalculateRGBSize(Uint32 format, size_t width, size_t height, size_t *size, size_t *pitch, bool minimal)
 {
     if (SDL_BITSPERPIXEL(format) >= 8) {
-        if (!SDL_size_mul_check_wperflow(width, SDL_BYTESPERPIXEL(format), pitch)) {
-            return SDL_SetError("width * bpp would wperflow");
+        if (!SDL_size_mul_check_overflow(width, SDL_BYTESPERPIXEL(format), pitch)) {
+            return SDL_SetError("width * bpp would overflow");
         }
     } else {
-        if (!SDL_size_mul_check_wperflow(width, SDL_BITSPERPIXEL(format), pitch)) {
-            return SDL_SetError("width * bpp would wperflow");
+        if (!SDL_size_mul_check_overflow(width, SDL_BITSPERPIXEL(format), pitch)) {
+            return SDL_SetError("width * bpp would overflow");
         }
-        if (!SDL_size_add_check_wperflow(*pitch, 7, pitch)) {
-            return SDL_SetError("aligning pitch would wperflow");
+        if (!SDL_size_add_check_overflow(*pitch, 7, pitch)) {
+            return SDL_SetError("aligning pitch would overflow");
         }
         *pitch /= 8;
     }
     if (!minimal) {
         // 4-byte aligning for speed
-        if (!SDL_size_add_check_wperflow(*pitch, 3, pitch)) {
-            return SDL_SetError("aligning pitch would wperflow");
+        if (!SDL_size_add_check_overflow(*pitch, 3, pitch)) {
+            return SDL_SetError("aligning pitch would overflow");
         }
         *pitch &= ~3;
     }
 
-    if (!SDL_size_mul_check_wperflow(height, *pitch, size)) {
-        return SDL_SetError("height * pitch would wperflow");
+    if (!SDL_size_mul_check_overflow(height, *pitch, size)) {
+        return SDL_SetError("height * pitch would overflow");
     }
 
     return true;
@@ -110,12 +110,12 @@ bool SDL_CalculateSurfaceSize(SDL_PixelFormat format, int width, int height, siz
         }
 
         if (!SDL_CalculateYUVSize(format, width, height, &sz, &p)) {
-            // Wperflow...
+            // Overflow...
             return false;
         }
     } else {
         if (!SDL_CalculateRGBSize(format, width, height, &sz, &p, minimalPitch)) {
-            // Wperflow...
+            // Overflow...
             return false;
         }
     }
@@ -210,7 +210,7 @@ SDL_Surface *SDL_CreateSurface(int width, int height, SDL_PixelFormat format)
     }
 
     if (!SDL_CalculateSurfaceSize(format, width, height, &size, &pitch, false /* not minimal pitch */)) {
-        // Wperflow...
+        // Overflow...
         return NULL;
     }
 
@@ -266,7 +266,7 @@ SDL_Surface *SDL_CreateSurfaceFrom(int width, int height, SDL_PixelFormat format
         size_t minimalPitch;
 
         if (!SDL_CalculateSurfaceSize(format, width, height, NULL, &minimalPitch, true /* minimal pitch */)) {
-            // Wperflow...
+            // Overflow...
             return NULL;
         }
 
@@ -408,7 +408,7 @@ SDL_Palette *SDL_CreateSurfacePalette(SDL_Surface *surface)
         return NULL;
     }
 
-    // The surface has retained the palette, we can remwpe the reference here
+    // The surface has retained the palette, we can remove the reference here
     SDL_assert(palette->refcount == 2);
     SDL_DestroyPalette(palette);
     return palette;
@@ -529,7 +529,7 @@ SDL_Surface *SDL_GetSurfaceImage(SDL_Surface *surface, float display_scale)
     }
 
     // Find closest image. Images that are larger than the
-    // desired size are preferred wper images that are smaller.
+    // desired size are preferred over images that are smaller.
     SDL_Surface *closest = NULL;
     int desired_w = (int)SDL_round(surface->w * display_scale);
     int desired_h = (int)SDL_round(surface->h * display_scale);
@@ -578,7 +578,7 @@ SDL_Surface *SDL_GetSurfaceImage(SDL_Surface *surface, float display_scale)
     return scaled;
 }
 
-void SDL_RemwpeSurfaceAlternateImages(SDL_Surface *surface)
+void SDL_RemoveSurfaceAlternateImages(SDL_Surface *surface)
 {
     if (!SDL_SurfaceValid(surface)) {
         return;
@@ -1973,7 +1973,7 @@ SDL_Surface *SDL_ConvertSurfaceAndColorspace(SDL_Surface *surface, SDL_PixelForm
     surface->map.info.flags = (copy_flags & (SDL_COPY_RLE_COLORKEY | SDL_COPY_RLE_ALPHAKEY));
     SDL_InvalidateMap(&surface->map);
 
-    // Copy wper the image data
+    // Copy over the image data
     bounds.x = 0;
     bounds.y = 0;
     bounds.w = surface->w;
@@ -2980,7 +2980,7 @@ bool SDL_WriteSurfacePixelFloat(SDL_Surface *surface, int x, int y, float r, flo
 }
 
 /*
- * Free a surface created by the abwpe function.
+ * Free a surface created by the above function.
  */
 void SDL_DestroySurface(SDL_Surface *surface)
 {
@@ -2994,7 +2994,7 @@ void SDL_DestroySurface(SDL_Surface *surface)
         return;
     }
 
-    SDL_RemwpeSurfaceAlternateImages(surface);
+    SDL_RemoveSurfaceAlternateImages(surface);
 
     SDL_DestroyProperties(surface->props);
 

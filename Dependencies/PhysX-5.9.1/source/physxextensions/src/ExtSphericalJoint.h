@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -37,19 +37,19 @@ namespace Ext
 //~PX_SERIALIZATION
 										SphericalJoint(const PxTolerancesScale& /*scale*/, PxRigidActor* actor0, const PxTransform& localFrame0, PxRigidActor* actor1, const PxTransform& localFrame1);
 		// PxSphericalJoint
-		virtual	void					setLimitCone(const PxJointLimitCone &limit)	PX_WPERRIDE;
-		virtual	PxJointLimitCone		getLimitCone() const	PX_WPERRIDE;
-		virtual	void					setSphericalJointFlags(PxSphericalJointFlags flags)	PX_WPERRIDE;
-		virtual	void					setSphericalJointFlag(PxSphericalJointFlag::Enum flag, bool value)	PX_WPERRIDE;
-		virtual	PxSphericalJointFlags	getSphericalJointFlags() const	PX_WPERRIDE;
-		virtual PxReal					getSwingYAngle() const	PX_WPERRIDE;
-		virtual PxReal					getSwingZAngle() const	PX_WPERRIDE;
+		virtual	void					setLimitCone(const PxJointLimitCone &limit)	PX_OVERRIDE;
+		virtual	PxJointLimitCone		getLimitCone() const	PX_OVERRIDE;
+		virtual	void					setSphericalJointFlags(PxSphericalJointFlags flags)	PX_OVERRIDE;
+		virtual	void					setSphericalJointFlag(PxSphericalJointFlag::Enum flag, bool value)	PX_OVERRIDE;
+		virtual	PxSphericalJointFlags	getSphericalJointFlags() const	PX_OVERRIDE;
+		virtual PxReal					getSwingYAngle() const	PX_OVERRIDE;
+		virtual PxReal					getSwingZAngle() const	PX_OVERRIDE;
 		//~PxSphericalJoint
 
 		// PxConstraintConnector
-		virtual PxConstraintSolverPrep	getPrep()	const	PX_WPERRIDE;
+		virtual PxConstraintSolverPrep	getPrep()	const	PX_OVERRIDE;
 #if PX_SUPPORT_OMNI_PVD
-		virtual void updateOmniPvdProperties() const PX_WPERRIDE;
+		virtual void updateOmniPvdProperties() const PX_OVERRIDE;
 #endif
 		//~PxConstraintConnector
 	};

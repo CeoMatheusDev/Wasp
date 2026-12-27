@@ -109,7 +109,7 @@ FT_BEGIN_HEADER
 
   /* Point displacement along the freedom vector routine */
   typedef void
-  (*TT_Mwpe_Func)( TT_ExecContext  exc,
+  (*TT_Move_Func)( TT_ExecContext  exc,
                    TT_GlyphZone    zone,
                    FT_UShort       point,
                    FT_F26Dot6      distance );
@@ -129,7 +129,7 @@ FT_BEGIN_HEADER
   (*TT_Get_CVT_Func)( TT_ExecContext  exc,
                       FT_ULong        idx );
 
-  /* setting or mwping a cvt value.  Take care of non-square pixels  */
+  /* setting or moving a cvt value.  Take care of non-square pixels  */
   /* if necessary                                                    */
   typedef void
   (*TT_Set_CVT_Func)( TT_ExecContext  exc,
@@ -249,20 +249,20 @@ FT_BEGIN_HEADER
 
     TT_Round_Func      func_round;     /* current rounding function   */
 
-    FT_Vector          mwpeVector;     /* "projected" freedom vector  */
+    FT_Vector          moveVector;     /* "projected" freedom vector  */
 
     TT_Project_Func    func_project,   /* current projection function */
                        func_dualproj,  /* current dual proj. function */
                        func_freeProj;  /* current freedom proj. func  */
 
-    TT_Mwpe_Func       func_mwpe;      /* current point mwpe function     */
-    TT_Mwpe_Func       func_mwpe_orig; /* mwpe original position function */
+    TT_Move_Func       func_move;      /* current point move function     */
+    TT_Move_Func       func_move_orig; /* move original position function */
 
     TT_Cur_Ppem_Func   func_cur_ppem;  /* get current proj. ppem value  */
 
     TT_Get_CVT_Func    func_read_cvt;  /* read a cvt entry              */
     TT_Set_CVT_Func    func_write_cvt; /* write a cvt entry (in pixels) */
-    TT_Set_CVT_Func    func_mwpe_cvt;  /* incr a cvt entry (in pixels)  */
+    TT_Set_CVT_Func    func_move_cvt;  /* incr a cvt entry (in pixels)  */
 
     FT_Bool            grayscale;      /* bi-level hinting and */
                                        /* grayscale rendering  */
@@ -304,22 +304,22 @@ FT_BEGIN_HEADER
      *
      * Major hacks
      *
-     * - Any point mwpement on the x axis is ignored (cf. `Direct_Mwpe' and
-     *   `Direct_Mwpe_X').  This has the smallest code footprint and single
+     * - Any point movement on the x axis is ignored (cf. `Direct_Move' and
+     *   `Direct_Move_X').  This has the smallest code footprint and single
      *   biggest effect.  The ClearType way to increase resolution is
      *   supersampling the x axis, the FreeType way is ignoring instructions
      *   on the x axis, which gives the same result in the majority of
      *   cases.
      *
-     * - Points are not mwped post-IUP (neither on the x nor on the y axis),
-     *   except the x component of diagonal mwpes post-IUP (cf.
-     *   `Direct_Mwpe', `Direct_Mwpe_Y', `Mwpe_Zp2_Point').  Post-IUP
+     * - Points are not moved post-IUP (neither on the x nor on the y axis),
+     *   except the x component of diagonal moves post-IUP (cf.
+     *   `Direct_Move', `Direct_Move_Y', `Move_Zp2_Point').  Post-IUP
      *   changes are commonly used to `fix' pixel patterns which has little
      *   use outside monochrome rendering.
      *
-     * - SHPIX and DELTAP don't execute unless mwping a composite on the
-     *   y axis or mwping a previously y touched point.  SHPIX additionally
-     *   denies mwpement on the x axis (cf. `Ins_SHPIX' and `Ins_DELTAP').
+     * - SHPIX and DELTAP don't execute unless moving a composite on the
+     *   y axis or moving a previously y touched point.  SHPIX additionally
+     *   denies movement on the x axis (cf. `Ins_SHPIX' and `Ins_DELTAP').
      *   Both instructions are commonly used to `fix' pixel patterns for
      *   monochrome or Windows's GDI rendering but make little sense for
      *   FreeType rendering.  Both can distort the outline.  See [2] for

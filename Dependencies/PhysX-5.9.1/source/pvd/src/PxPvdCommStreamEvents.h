@@ -58,7 +58,7 @@ struct SendPropertyMessageFromGroup;
 struct EndPropertyMessageGroup;
 struct CreateDestroyInstanceProperty;
 struct PushBackObjectRef;
-struct RemwpeObjectRef;
+struct RemoveObjectRef;
 struct BeginSection;
 struct EndSection;
 struct SetPickable;
@@ -90,7 +90,7 @@ DECLARE_PVD_COMM_STREAM_EVENT(SendPropertyMessageFromGroup) \
 DECLARE_PVD_COMM_STREAM_EVENT(EndPropertyMessageGroup) \
 DECLARE_PVD_COMM_STREAM_EVENT(DestroyInstance) \
 DECLARE_PVD_COMM_STREAM_EVENT(PushBackObjectRef) \
-DECLARE_PVD_COMM_STREAM_EVENT(RemwpeObjectRef) \
+DECLARE_PVD_COMM_STREAM_EVENT(RemoveObjectRef) \
 DECLARE_PVD_COMM_STREAM_EVENT(BeginSection) \
 DECLARE_PVD_COMM_STREAM_EVENT(EndSection) \
 DECLARE_PVD_COMM_STREAM_EVENT(SetPickable) \
@@ -697,18 +697,18 @@ struct PushBackObjectRef : public EventSerializeable
 	}
 };
 
-struct RemwpeObjectRef : public EventSerializeable
+struct RemoveObjectRef : public EventSerializeable
 {
 	uint64_t mInstanceId;
 	StringHandle mProperty;
 	uint64_t mObjectRef;
 
-	RemwpeObjectRef(uint64_t instId, StringHandle prop, uint64_t objRef)
+	RemoveObjectRef(uint64_t instId, StringHandle prop, uint64_t objRef)
 	: mInstanceId(instId), mProperty(prop), mObjectRef(objRef)
 	{
 	}
 
-	RemwpeObjectRef()
+	RemoveObjectRef()
 	{
 	}
 

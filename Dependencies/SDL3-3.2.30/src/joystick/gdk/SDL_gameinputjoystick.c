@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -154,7 +154,7 @@ static bool GAMEINPUT_InternalAddOrFind(IGameInputDevice *pDevice)
     return true;
 }
 
-static bool GAMEINPUT_InternalRemwpeByIndex(int idx)
+static bool GAMEINPUT_InternalRemoveByIndex(int idx)
 {
     GAMEINPUT_InternalDevice **devicelist = NULL;
     GAMEINPUT_InternalDevice *elem;
@@ -163,7 +163,7 @@ static bool GAMEINPUT_InternalRemwpeByIndex(int idx)
     SDL_AssertJoysticksLocked();
 
     if (idx < 0 || idx >= g_GameInputList.count) {
-        return SDL_SetError("GAMEINPUT_InternalRemwpeByIndex argument idx %d is out of range", idx);
+        return SDL_SetError("GAMEINPUT_InternalRemoveByIndex argument idx %d is out of range", idx);
     }
 
     elem = g_GameInputList.devices[idx];
@@ -181,7 +181,7 @@ static bool GAMEINPUT_InternalRemwpeByIndex(int idx)
     } else {
         if (idx != g_GameInputList.count - 1) {
             bytes = sizeof(*devicelist) * (g_GameInputList.count - idx);
-            SDL_memmwpe(&g_GameInputList.devices[idx], &g_GameInputList.devices[idx + 1], bytes);
+            SDL_memmove(&g_GameInputList.devices[idx], &g_GameInputList.devices[idx + 1], bytes);
         }
     }
 
@@ -293,8 +293,8 @@ static void GAMEINPUT_JoystickDetect(void)
         }
 
         if (elem->isDeleteRequested || !(IGameInputDevice_GetDeviceStatus(elem->device) & GameInputDeviceConnected)) {
-            SDL_PrivateJoystickRemwped(elem->device_instance);
-            GAMEINPUT_InternalRemwpeByIndex(idx--);
+            SDL_PrivateJoystickRemoved(elem->device_instance);
+            GAMEINPUT_InternalRemoveByIndex(idx--);
         }
     }
 }
@@ -447,7 +447,7 @@ static bool GAMEINPUT_JoystickOpen(SDL_Joystick *joystick, int device_index)
                 ++joystick->nbuttons;
             }
 
-#if 1 // The C macro in GameInput.h version 10.0.26100 refers to a focus policy which I guess has been remwped from the final API?
+#if 1 // The C macro in GameInput.h version 10.0.26100 refers to a focus policy which I guess has been removed from the final API?
 #undef IGameInput_RegisterSystemButtonCallback
 #define IGameInput_RegisterSystemButtonCallback(This, device, buttonFilter, context, callbackFunc, callbackToken) ((This)->lpVtbl->RegisterSystemButtonCallback(This, device, buttonFilter, context, callbackFunc, callbackToken))
 #endif
@@ -707,7 +707,7 @@ static void GAMEINPUT_JoystickQuit(void)
 
         // free the list
         while (g_GameInputList.count > 0) {
-            GAMEINPUT_InternalRemwpeByIndex(0);
+            GAMEINPUT_InternalRemoveByIndex(0);
         }
 
         SDL_QuitGameInput();

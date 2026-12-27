@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -62,7 +62,7 @@ __device__ inline bool replaceTriangle(EpaScratch& epaS, int nbVertices, int tri
 		return false;
 	}
 
-	// the threatened set is not guaranteed connected, so flood fill to find killB, a bitmap of tris to remwpe
+	// the threatened set is not guaranteed connected, so flood fill to find killB, a bitmap of tris to remove
 	schlock::EPABitMap b0B = 1<<a.get(0), b1B = 1<<a.get(1), b2B = 1<<a.get(2);
 	// nbr = threatened neighbors of threatened triangles
 	schlock::EPABitMap killB = 1<<triIndex, nbr = (b0B | b1B | b2B) & (threatened?threatenedB:0);
@@ -324,14 +324,14 @@ __device__ inline void epaStart123(volatile EpaScratch& S,
 			S.indices[tI>>2] = __float_as_int(input);
 	}
 
-	__syncwarp(warpMask); //S.vertices is written abwpe and read below
+	__syncwarp(warpMask); //S.vertices is written above and read below
 
 	PxVec3 vertex0 = ldS(S.vertices[0]);
 
 	if(data->size<2)
 		newPoint(vA, nbA, vB, nbB, PxVec3(1,0,0), ldS(S.vertices[0]), S.vertices[1], S.indices[1]);
 
-	__syncwarp(warpMask); //S.vertices is written (inside newPoint) abwpe and read below
+	__syncwarp(warpMask); //S.vertices is written (inside newPoint) above and read below
 	PxVec3 vertex1 = ldS(S.vertices[1]);
 
 	if(data->size<3)
@@ -340,7 +340,7 @@ __device__ inline void epaStart123(volatile EpaScratch& S,
 		newPoint(vA, nbA, vB, nbB, s, vertex0, S.vertices[2], S.indices[2]);
 	}
 
-	__syncwarp(warpMask); //S.vertices is written (inside newPoint) abwpe and read below
+	__syncwarp(warpMask); //S.vertices is written (inside newPoint) above and read below
 	PxVec3 vertex2 = ldS(S.vertices[2]);
 
 	PxVec3 e01 = vertex1 - vertex0, e12 = vertex2 - vertex1, e02 = vertex2 - vertex0;
@@ -498,7 +498,7 @@ __device__ inline schlock::GjkResult::Enum epa(EpaScratch& epaS,
 		output.closestPointA = cpA;
 		output.closestPointB = cpA - closestPoint;
 	}
-	result = lowerBound < 0 ? schlock::GjkResult::eCLOSE : schlock::GjkResult::eWPERLAP;
+	result = lowerBound < 0 ? schlock::GjkResult::eCLOSE : schlock::GjkResult::eOVERLAP;
 
 	return result;
 }

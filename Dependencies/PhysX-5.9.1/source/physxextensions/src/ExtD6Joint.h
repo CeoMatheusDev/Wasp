@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -93,37 +93,37 @@ namespace Ext
 #endif
 
 		// PxD6Joint
-		virtual	void					setMotion(PxD6Axis::Enum index, PxD6Motion::Enum t)	PX_WPERRIDE;
-		virtual	PxD6Motion::Enum		getMotion(PxD6Axis::Enum index)	const	PX_WPERRIDE;
-		virtual	PxReal					getTwistAngle()		const	PX_WPERRIDE;
-		virtual	PxReal					getSwingYAngle()	const	PX_WPERRIDE;
-		virtual	PxReal					getSwingZAngle()	const	PX_WPERRIDE;
-		virtual	void					setDistanceLimit(const PxJointLinearLimit& l)	PX_WPERRIDE;
-		virtual	PxJointLinearLimit		getDistanceLimit()	const	PX_WPERRIDE;
-		virtual void					setLinearLimit(PxD6Axis::Enum axis, const PxJointLinearLimitPair& limit)	PX_WPERRIDE;
-		virtual PxJointLinearLimitPair	getLinearLimit(PxD6Axis::Enum axis)	const	PX_WPERRIDE;
-		virtual	void					setTwistLimit(const PxJointAngularLimitPair& l)	PX_WPERRIDE;
-		virtual	PxJointAngularLimitPair	getTwistLimit()	const	PX_WPERRIDE;
-		virtual	void					setSwingLimit(const PxJointLimitCone& l)	PX_WPERRIDE;
-		virtual	PxJointLimitCone		getSwingLimit()	const	PX_WPERRIDE;
-		virtual	void					setPyramidSwingLimit(const PxJointLimitPyramid& limit)	PX_WPERRIDE;
-		virtual	PxJointLimitPyramid		getPyramidSwingLimit()	const	PX_WPERRIDE;
-		virtual	void					setDrive(PxD6Drive::Enum index, const PxD6JointDrive& d)	PX_WPERRIDE;
-		virtual	PxD6JointDrive			getDrive(PxD6Drive::Enum index)	const	PX_WPERRIDE;
-		virtual	void					setDrivePosition(const PxTransform& pose, bool autowake = true)	PX_WPERRIDE;
-		virtual	PxTransform				getDrivePosition()	const	PX_WPERRIDE;
-		virtual	void					setDriveVelocity(const PxVec3& linear, const PxVec3& angular, bool autowake = true)	PX_WPERRIDE;
-		virtual	void					getDriveVelocity(PxVec3& linear, PxVec3& angular)	const	PX_WPERRIDE;
-		virtual PxD6JointGPUIndex		getGPUIndex() const PX_WPERRIDE;
-		virtual void					setAngularDriveConfig(PxD6AngularDriveConfig::Enum) PX_WPERRIDE;
-		virtual PxD6AngularDriveConfig::Enum getAngularDriveConfig() const PX_WPERRIDE;
+		virtual	void					setMotion(PxD6Axis::Enum index, PxD6Motion::Enum t)	PX_OVERRIDE;
+		virtual	PxD6Motion::Enum		getMotion(PxD6Axis::Enum index)	const	PX_OVERRIDE;
+		virtual	PxReal					getTwistAngle()		const	PX_OVERRIDE;
+		virtual	PxReal					getSwingYAngle()	const	PX_OVERRIDE;
+		virtual	PxReal					getSwingZAngle()	const	PX_OVERRIDE;
+		virtual	void					setDistanceLimit(const PxJointLinearLimit& l)	PX_OVERRIDE;
+		virtual	PxJointLinearLimit		getDistanceLimit()	const	PX_OVERRIDE;
+		virtual void					setLinearLimit(PxD6Axis::Enum axis, const PxJointLinearLimitPair& limit)	PX_OVERRIDE;
+		virtual PxJointLinearLimitPair	getLinearLimit(PxD6Axis::Enum axis)	const	PX_OVERRIDE;
+		virtual	void					setTwistLimit(const PxJointAngularLimitPair& l)	PX_OVERRIDE;
+		virtual	PxJointAngularLimitPair	getTwistLimit()	const	PX_OVERRIDE;
+		virtual	void					setSwingLimit(const PxJointLimitCone& l)	PX_OVERRIDE;
+		virtual	PxJointLimitCone		getSwingLimit()	const	PX_OVERRIDE;
+		virtual	void					setPyramidSwingLimit(const PxJointLimitPyramid& limit)	PX_OVERRIDE;
+		virtual	PxJointLimitPyramid		getPyramidSwingLimit()	const	PX_OVERRIDE;
+		virtual	void					setDrive(PxD6Drive::Enum index, const PxD6JointDrive& d)	PX_OVERRIDE;
+		virtual	PxD6JointDrive			getDrive(PxD6Drive::Enum index)	const	PX_OVERRIDE;
+		virtual	void					setDrivePosition(const PxTransform& pose, bool autowake = true)	PX_OVERRIDE;
+		virtual	PxTransform				getDrivePosition()	const	PX_OVERRIDE;
+		virtual	void					setDriveVelocity(const PxVec3& linear, const PxVec3& angular, bool autowake = true)	PX_OVERRIDE;
+		virtual	void					getDriveVelocity(PxVec3& linear, PxVec3& angular)	const	PX_OVERRIDE;
+		virtual PxD6JointGPUIndex		getGPUIndex() const PX_OVERRIDE;
+		virtual void					setAngularDriveConfig(PxD6AngularDriveConfig::Enum) PX_OVERRIDE;
+		virtual PxD6AngularDriveConfig::Enum getAngularDriveConfig() const PX_OVERRIDE;
 		//~PxD6Joint
 
 		// PxConstraintConnector
-		virtual PxConstraintSolverPrep	getPrep()	const	PX_WPERRIDE;
-		virtual	void*					prepareData()	PX_WPERRIDE;
+		virtual PxConstraintSolverPrep	getPrep()	const	PX_OVERRIDE;
+		virtual	void*					prepareData()	PX_OVERRIDE;
 #if PX_SUPPORT_OMNI_PVD
-		virtual void updateOmniPvdProperties() const PX_WPERRIDE;
+		virtual void updateOmniPvdProperties() const PX_OVERRIDE;
 #endif
 		//~PxConstraintConnector
 

@@ -1,7 +1,7 @@
 /*
   Copyright (C) Valve Corporation
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -15,7 +15,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -24,7 +24,7 @@
 #include "controller_list.h"
 
 
-static const char *GetControllerTypeWperride( int nVID, int nPID )
+static const char *GetControllerTypeOverride( int nVID, int nPID )
 {
 	const char *hint = SDL_GetHint(SDL_HINT_GAMECONTROLLERTYPE);
 	if (hint) {
@@ -53,7 +53,7 @@ EControllerType GuessControllerType( int nVID, int nPID )
 {
 #if 0//def _DEBUG
 	// Verify that there are no duplicates in the controller list
-	// If the list were sorted, we could do this much more efficiently, as well as imprwpe lookup speed.
+	// If the list were sorted, we could do this much more efficiently, as well as improve lookup speed.
 	static bool s_bCheckedForDuplicates;
 	if ( !s_bCheckedForDuplicates )
 	{
@@ -75,34 +75,34 @@ EControllerType GuessControllerType( int nVID, int nPID )
 	unsigned int unDeviceID = MAKE_CONTROLLER_ID( nVID, nPID );
 	int iIndex;
 
-	const char *pszWperride = GetControllerTypeWperride( nVID, nPID );
-	if ( pszWperride )
+	const char *pszOverride = GetControllerTypeOverride( nVID, nPID );
+	if ( pszOverride )
 	{
-		if ( SDL_strncasecmp( pszWperride, "Xbox360", 7 ) == 0 )
+		if ( SDL_strncasecmp( pszOverride, "Xbox360", 7 ) == 0 )
 		{
 			return k_eControllerType_XBox360Controller;
 		}
-		if ( SDL_strncasecmp( pszWperride, "XboxOne", 7 ) == 0 )
+		if ( SDL_strncasecmp( pszOverride, "XboxOne", 7 ) == 0 )
 		{
 			return k_eControllerType_XBoxOneController;
 		}
-		if ( SDL_strncasecmp( pszWperride, "PS3", 3 ) == 0 )
+		if ( SDL_strncasecmp( pszOverride, "PS3", 3 ) == 0 )
 		{
 			return k_eControllerType_PS3Controller;
 		}
-		if ( SDL_strncasecmp( pszWperride, "PS4", 3 ) == 0 )
+		if ( SDL_strncasecmp( pszOverride, "PS4", 3 ) == 0 )
 		{
 			return k_eControllerType_PS4Controller;
 		}
-		if ( SDL_strncasecmp( pszWperride, "PS5", 3 ) == 0 )
+		if ( SDL_strncasecmp( pszOverride, "PS5", 3 ) == 0 )
 		{
 			return k_eControllerType_PS5Controller;
 		}
-		if ( SDL_strncasecmp( pszWperride, "SwitchPro", 9 ) == 0 )
+		if ( SDL_strncasecmp( pszOverride, "SwitchPro", 9 ) == 0 )
 		{
 			return k_eControllerType_SwitchProController;
 		}
-		if ( SDL_strncasecmp( pszWperride, "Steam", 5 ) == 0 )
+		if ( SDL_strncasecmp( pszOverride, "Steam", 5 ) == 0 )
 		{
 			return k_eControllerType_SteamController;
 		}

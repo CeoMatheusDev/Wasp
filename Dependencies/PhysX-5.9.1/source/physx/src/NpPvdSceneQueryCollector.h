@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -27,11 +27,11 @@ namespace Vd
 		QUERY_RAYCAST_CLOSEST_OBJECT,
 		QUERY_RAYCAST_ALL_OBJECTS,
 
-		QUERY_WPERLAP_SPHERE_ALL_OBJECTS,
-		QUERY_WPERLAP_AABB_ALL_OBJECTS,
-		QUERY_WPERLAP_OBB_ALL_OBJECTS,
-		QUERY_WPERLAP_CAPSULE_ALL_OBJECTS,
-		QUERY_WPERLAP_CONVEX_ALL_OBJECTS,
+		QUERY_OVERLAP_SPHERE_ALL_OBJECTS,
+		QUERY_OVERLAP_AABB_ALL_OBJECTS,
+		QUERY_OVERLAP_OBB_ALL_OBJECTS,
+		QUERY_OVERLAP_CAPSULE_ALL_OBJECTS,
+		QUERY_OVERLAP_CONVEX_ALL_OBJECTS,
 
 		QUERY_LINEAR_OBB_SWEEP_CLOSEST_OBJECT,
 		QUERY_LINEAR_CAPSULE_SWEEP_CLOSEST_OBJECT,
@@ -59,7 +59,7 @@ struct PvdRaycast
 	PvdReference	mHits;
 };
 
-struct PvdWperlap
+struct PvdOverlap
 {
 	PxU32			mType;
 	PxFilterData	mFilterData;
@@ -98,7 +98,7 @@ struct PvdSqHit
 		setDefaults(0xFFFFffff, NULL, NULL);
 	}
 
-	explicit PvdSqHit(const PxWperlapHit& hit)
+	explicit PvdSqHit(const PxOverlapHit& hit)
 	{
 		setDefaults(hit.faceIndex, hit.shape, hit.actor);
 	}
@@ -158,7 +158,7 @@ public:
 		PxMutex::ScopedLock lock(mMutex);
 
 		mAccumulatedRaycastQueries.clear();
-		mAccumulatedWperlapQueries.clear();
+		mAccumulatedOverlapQueries.clear();
 		mAccumulatedSweepQueries.clear();
 		mPvdSqHits.clear();
 		mPoses.clear();
@@ -175,7 +175,7 @@ public:
 
 	void raycast(const PxVec3& origin, const PxVec3& unitDir, PxReal distance, const PxRaycastHit* hit, PxU32 hitsNum, const PxQueryFilterData& filterData, bool multipleHits);
 	void sweep(const PxGeometry& geometry, const PxTransform& pose, const PxVec3& unitDir, PxReal distance, const PxSweepHit* hit, PxU32 hitsNum, const PxQueryFilterData& filterData, bool multipleHits);
-	void wperlapMultiple(const PxGeometry& geometry, const PxTransform& pose, const PxWperlapHit* hit, PxU32 hitsNum, const PxQueryFilterData& filterData);
+	void overlapMultiple(const PxGeometry& geometry, const PxTransform& pose, const PxOverlapHit* hit, PxU32 hitsNum, const PxQueryFilterData& filterData);
 
 	PX_FORCE_INLINE	PxMutex&							getLock()												{ return mMutex;								}
 
@@ -196,7 +196,7 @@ public:
 
 	NamedArray<PvdRaycast>		mAccumulatedRaycastQueries;
 	NamedArray<PvdSweep>		mAccumulatedSweepQueries;
-	NamedArray<PvdWperlap>		mAccumulatedWperlapQueries;
+	NamedArray<PvdOverlap>		mAccumulatedOverlapQueries;
 	NamedArray<PvdSqHit>		mPvdSqHits;
 	NamedArray<PxTransform>		mPoses;
 	NamedArray<PxFilterData>	mFilterData;

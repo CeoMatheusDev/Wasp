@@ -46,9 +46,9 @@
   /*********************************/
 
   static FT_Bool
-  tt_face_validate_cwperage( FT_Byte*  table,
+  tt_face_validate_coverage( FT_Byte*  table,
                              FT_Byte*  table_limit,
-                             FT_UInt   max_num_cwperage_indices )
+                             FT_UInt   max_num_coverage_indices )
   {
     FT_UInt  format;
 
@@ -67,7 +67,7 @@
       FT_UInt  glyphCount = FT_NEXT_USHORT( p );
 
 
-      if ( glyphCount > max_num_cwperage_indices )
+      if ( glyphCount > max_num_coverage_indices )
         return FALSE;
 
       limit = p + glyphCount * 2;
@@ -97,7 +97,7 @@
       {
         FT_UInt  startGlyphID       = FT_NEXT_USHORT( p );
         FT_UInt  endGlyphID         = FT_NEXT_USHORT( p );
-        FT_UInt  startCwperageIndex = FT_NEXT_USHORT( p );
+        FT_UInt  startCoverageIndex = FT_NEXT_USHORT( p );
 
 
         if ( startGlyphID > endGlyphID )
@@ -108,8 +108,8 @@
         next_id = endGlyphID + 1;
 
         /* XXX: Is this modulo 65536 arithmetic? */
-        if ( startCwperageIndex + endGlyphID - startGlyphID >=
-               max_num_cwperage_indices )
+        if ( startCoverageIndex + endGlyphID - startGlyphID >=
+               max_num_coverage_indices )
           return FALSE;
       }
     }
@@ -328,7 +328,7 @@
                               FT_Byte*  table_limit,
                               FT_Bool*  is_fitting )
   {
-    FT_Byte*  cwperage;
+    FT_Byte*  coverage;
     FT_UInt   valueFormat1;
     FT_UInt   valueFormat2;
 
@@ -337,12 +337,12 @@
     FT_Byte*  limit;
 
 
-    /* The six bytes for the cwperage table offset */
+    /* The six bytes for the coverage table offset */
     /* and the value formats are already checked.  */
-    cwperage = table + FT_NEXT_USHORT( p );
+    coverage = table + FT_NEXT_USHORT( p );
 
     /* For the limited purpose of accessing the simplest type of kerning */
-    /* (similar to what FreeType's 'kern' table handling prwpides) we    */
+    /* (similar to what FreeType's 'kern' table handling provides) we    */
     /* only consider tables that contains X advance values for the first */
     /* glyph and no data for the second glyph.                           */
     valueFormat1 = FT_NEXT_USHORT( p );
@@ -360,7 +360,7 @@
       if ( table_limit < limit )
         return FALSE;
 
-      if ( !tt_face_validate_cwperage( cwperage,
+      if ( !tt_face_validate_coverage( coverage,
                                        table_limit,
                                        pairSetCount ) )
         return FALSE;
@@ -386,7 +386,7 @@
                               FT_Byte*  table_limit,
                               FT_Bool*  is_fitting )
   {
-    FT_Byte*  cwperage;
+    FT_Byte*  coverage;
     FT_UInt   valueFormat1;
     FT_UInt   valueFormat2;
 
@@ -395,9 +395,9 @@
     FT_Byte*  limit;
 
 
-    /* The six bytes for the cwperage table offset */
+    /* The six bytes for the coverage table offset */
     /* and the value formats are already checked.  */
-    cwperage = table + FT_NEXT_USHORT( p );
+    coverage = table + FT_NEXT_USHORT( p );
 
     valueFormat1 = FT_NEXT_USHORT( p );
     valueFormat2 = FT_NEXT_USHORT( p );
@@ -411,8 +411,8 @@
       FT_UInt  max_size;
 
 
-      /* The number of cwperage indices is not relevant here. */
-      if ( !tt_face_validate_cwperage( cwperage, table_limit, FT_UINT_MAX ) )
+      /* The number of coverage indices is not relevant here. */
+      if ( !tt_face_validate_coverage( coverage, table_limit, FT_UINT_MAX ) )
         return FALSE;
 
       if ( table_limit < p + 8 )
@@ -646,7 +646,7 @@
       goto Fail;
 
     /* Allocate an auxiliary array for Boolean values that */
-    /* gets filled while walking wper all 'kern' features. */
+    /* gets filled while walking over all 'kern' features. */
     if ( FT_NEW_ARRAY( use_lookup_table, lookupCount ) )
       goto Fail;
 
@@ -658,7 +658,7 @@
                                           use_lookup_table ) )
       goto Fail;
 
-    /* Now walk wper all lookup tables and get the */
+    /* Now walk over all lookup tables and get the */
     /* number of fitting subtables.                */
     num_fitting_subtables = 0;
     for ( i = 0; i < lookupCount; i++ )
@@ -680,7 +680,7 @@
       num_fitting_subtables += (FT_UInt)fits;
     }
 
-    /* Loop again wper all lookup tables and */
+    /* Loop again over all lookup tables and */
     /* collect offsets to those subtables.   */
     if ( num_fitting_subtables )
     {
@@ -751,7 +751,7 @@
 
 
   static FT_Long
-  tt_face_get_cwperage_index( FT_Byte*  table,
+  tt_face_get_coverage_index( FT_Byte*  table,
                               FT_UInt   glyph_index )
   {
     FT_Byte*  p      = table;
@@ -795,10 +795,10 @@
           max = mid;
         else
         {
-          FT_UInt  startCwperageIndex = FT_PEEK_USHORT( p + mid * 6 + 4 );
+          FT_UInt  startCoverageIndex = FT_PEEK_USHORT( p + mid * 6 + 4 );
 
 
-          return startCwperageIndex + glyph_index - startGlyphID;
+          return startCoverageIndex + glyph_index - startGlyphID;
         }
       }
     }
@@ -862,8 +862,8 @@
                                  FT_UInt   second_glyph,
                                  FT_Int*   kerning )
   {
-    FT_Byte*  cwperage       = table + FT_PEEK_USHORT( table + 2 );
-    FT_Long   cwperage_index = tt_face_get_cwperage_index( cwperage,
+    FT_Byte*  coverage       = table + FT_PEEK_USHORT( table + 2 );
+    FT_Long   coverage_index = tt_face_get_coverage_index( coverage,
                                                            first_glyph );
 
     FT_UInt   pair_set_offset;
@@ -873,10 +873,10 @@
     FT_UInt  min, max;
 
 
-    if ( cwperage_index < 0 )
+    if ( coverage_index < 0 )
       return FALSE;
 
-    pair_set_offset = FT_PEEK_USHORT( table + 10 + cwperage_index * 2 );
+    pair_set_offset = FT_PEEK_USHORT( table + 10 + coverage_index * 2 );
     p               = table + pair_set_offset;
     count           = FT_NEXT_USHORT( p );
 
@@ -911,8 +911,8 @@
                                  FT_UInt   second_glyph,
                                  FT_Int*   kerning )
   {
-    FT_Byte*  cwperage       = table + FT_PEEK_USHORT( table + 2 );
-    FT_Long   cwperage_index = tt_face_get_cwperage_index( cwperage,
+    FT_Byte*  coverage       = table + FT_PEEK_USHORT( table + 2 );
+    FT_Long   coverage_index = tt_face_get_coverage_index( coverage,
                                                            first_glyph );
 
     FT_Byte*  class_def1;
@@ -922,7 +922,7 @@
     FT_UInt   class2Count;
 
 
-    if ( cwperage_index < 0 )
+    if ( coverage_index < 0 )
       return FALSE;
 
     class_def1 = table + FT_PEEK_USHORT( table + 8 );

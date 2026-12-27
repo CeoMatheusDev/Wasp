@@ -7,7 +7,7 @@ using depth_any
 0:24    Function Parameters: 
 0:?     Sequence
 0:27      Sequence
-0:27        mwpe second child to first child ( temp 4-component vector of float)
+0:27        move second child to first child ( temp 4-component vector of float)
 0:27          'txval10' ( temp 4-component vector of float)
 0:27          textureGradOffset ( temp 4-component vector of float)
 0:27            Construct combined texture-sampler ( temp sampler1DArray)
@@ -23,7 +23,7 @@ using depth_any
 0:27            Constant:
 0:27              1 (const int)
 0:28      Sequence
-0:28        mwpe second child to first child ( temp 4-component vector of int)
+0:28        move second child to first child ( temp 4-component vector of int)
 0:28          'txval11' ( temp 4-component vector of int)
 0:28          textureGradOffset ( temp 4-component vector of int)
 0:28            Construct combined texture-sampler ( temp isampler1DArray)
@@ -39,7 +39,7 @@ using depth_any
 0:28            Constant:
 0:28              1 (const int)
 0:29      Sequence
-0:29        mwpe second child to first child ( temp 4-component vector of uint)
+0:29        move second child to first child ( temp 4-component vector of uint)
 0:29          'txval12' ( temp 4-component vector of uint)
 0:29          textureGradOffset ( temp 4-component vector of uint)
 0:29            Construct combined texture-sampler ( temp usampler1DArray)
@@ -55,7 +55,7 @@ using depth_any
 0:29            Constant:
 0:29              1 (const int)
 0:31      Sequence
-0:31        mwpe second child to first child ( temp 4-component vector of float)
+0:31        move second child to first child ( temp 4-component vector of float)
 0:31          'txval20' ( temp 4-component vector of float)
 0:31          textureGradOffset ( temp 4-component vector of float)
 0:31            Construct combined texture-sampler ( temp sampler2DArray)
@@ -75,7 +75,7 @@ using depth_any
 0:31              1 (const int)
 0:31              0 (const int)
 0:32      Sequence
-0:32        mwpe second child to first child ( temp 4-component vector of int)
+0:32        move second child to first child ( temp 4-component vector of int)
 0:32          'txval21' ( temp 4-component vector of int)
 0:32          textureGradOffset ( temp 4-component vector of int)
 0:32            Construct combined texture-sampler ( temp isampler2DArray)
@@ -95,7 +95,7 @@ using depth_any
 0:32              1 (const int)
 0:32              0 (const int)
 0:33      Sequence
-0:33        mwpe second child to first child ( temp 4-component vector of uint)
+0:33        move second child to first child ( temp 4-component vector of uint)
 0:33          'txval22' ( temp 4-component vector of uint)
 0:33          textureGradOffset ( temp 4-component vector of uint)
 0:33            Construct combined texture-sampler ( temp usampler2DArray)
@@ -114,7 +114,7 @@ using depth_any
 0:33            Constant:
 0:33              1 (const int)
 0:33              0 (const int)
-0:35      mwpe second child to first child ( temp 4-component vector of float)
+0:35      move second child to first child ( temp 4-component vector of float)
 0:35        Color: direct index for structure ( temp 4-component vector of float)
 0:35          'psout' ( temp structure{ temp 4-component vector of float Color,  temp float Depth})
 0:35          Constant:
@@ -124,7 +124,7 @@ using depth_any
 0:35          1.000000
 0:35          1.000000
 0:35          1.000000
-0:36      mwpe second child to first child ( temp float)
+0:36      move second child to first child ( temp float)
 0:36        Depth: direct index for structure ( temp float)
 0:36          'psout' ( temp structure{ temp 4-component vector of float Color,  temp float Depth})
 0:36          Constant:
@@ -137,16 +137,16 @@ using depth_any
 0:24    Function Parameters: 
 0:?     Sequence
 0:24      Sequence
-0:24        mwpe second child to first child ( temp structure{ temp 4-component vector of float Color,  temp float Depth})
+0:24        move second child to first child ( temp structure{ temp 4-component vector of float Color,  temp float Depth})
 0:24          'flattenTemp' ( temp structure{ temp 4-component vector of float Color,  temp float Depth})
 0:24          Function Call: @main( ( temp structure{ temp 4-component vector of float Color,  temp float Depth})
-0:24        mwpe second child to first child ( temp 4-component vector of float)
+0:24        move second child to first child ( temp 4-component vector of float)
 0:?           '@entryPointOutput.Color' (layout( location=0) out 4-component vector of float)
 0:24          Color: direct index for structure ( temp 4-component vector of float)
 0:24            'flattenTemp' ( temp structure{ temp 4-component vector of float Color,  temp float Depth})
 0:24            Constant:
 0:24              0 (const int)
-0:24        mwpe second child to first child ( temp float)
+0:24        move second child to first child ( temp float)
 0:?           '@entryPointOutput.Depth' ( out float FragDepth)
 0:24          Depth: direct index for structure ( temp float)
 0:24            'flattenTemp' ( temp structure{ temp 4-component vector of float Color,  temp float Depth})
@@ -179,7 +179,7 @@ using depth_any
 0:24    Function Parameters: 
 0:?     Sequence
 0:27      Sequence
-0:27        mwpe second child to first child ( temp 4-component vector of float)
+0:27        move second child to first child ( temp 4-component vector of float)
 0:27          'txval10' ( temp 4-component vector of float)
 0:27          textureGradOffset ( temp 4-component vector of float)
 0:27            Construct combined texture-sampler ( temp sampler1DArray)
@@ -195,7 +195,7 @@ using depth_any
 0:27            Constant:
 0:27              1 (const int)
 0:28      Sequence
-0:28        mwpe second child to first child ( temp 4-component vector of int)
+0:28        move second child to first child ( temp 4-component vector of int)
 0:28          'txval11' ( temp 4-component vector of int)
 0:28          textureGradOffset ( temp 4-component vector of int)
 0:28            Construct combined texture-sampler ( temp isampler1DArray)
@@ -211,7 +211,7 @@ using depth_any
 0:28            Constant:
 0:28              1 (const int)
 0:29      Sequence
-0:29        mwpe second child to first child ( temp 4-component vector of uint)
+0:29        move second child to first child ( temp 4-component vector of uint)
 0:29          'txval12' ( temp 4-component vector of uint)
 0:29          textureGradOffset ( temp 4-component vector of uint)
 0:29            Construct combined texture-sampler ( temp usampler1DArray)
@@ -227,7 +227,7 @@ using depth_any
 0:29            Constant:
 0:29              1 (const int)
 0:31      Sequence
-0:31        mwpe second child to first child ( temp 4-component vector of float)
+0:31        move second child to first child ( temp 4-component vector of float)
 0:31          'txval20' ( temp 4-component vector of float)
 0:31          textureGradOffset ( temp 4-component vector of float)
 0:31            Construct combined texture-sampler ( temp sampler2DArray)
@@ -247,7 +247,7 @@ using depth_any
 0:31              1 (const int)
 0:31              0 (const int)
 0:32      Sequence
-0:32        mwpe second child to first child ( temp 4-component vector of int)
+0:32        move second child to first child ( temp 4-component vector of int)
 0:32          'txval21' ( temp 4-component vector of int)
 0:32          textureGradOffset ( temp 4-component vector of int)
 0:32            Construct combined texture-sampler ( temp isampler2DArray)
@@ -267,7 +267,7 @@ using depth_any
 0:32              1 (const int)
 0:32              0 (const int)
 0:33      Sequence
-0:33        mwpe second child to first child ( temp 4-component vector of uint)
+0:33        move second child to first child ( temp 4-component vector of uint)
 0:33          'txval22' ( temp 4-component vector of uint)
 0:33          textureGradOffset ( temp 4-component vector of uint)
 0:33            Construct combined texture-sampler ( temp usampler2DArray)
@@ -286,7 +286,7 @@ using depth_any
 0:33            Constant:
 0:33              1 (const int)
 0:33              0 (const int)
-0:35      mwpe second child to first child ( temp 4-component vector of float)
+0:35      move second child to first child ( temp 4-component vector of float)
 0:35        Color: direct index for structure ( temp 4-component vector of float)
 0:35          'psout' ( temp structure{ temp 4-component vector of float Color,  temp float Depth})
 0:35          Constant:
@@ -296,7 +296,7 @@ using depth_any
 0:35          1.000000
 0:35          1.000000
 0:35          1.000000
-0:36      mwpe second child to first child ( temp float)
+0:36      move second child to first child ( temp float)
 0:36        Depth: direct index for structure ( temp float)
 0:36          'psout' ( temp structure{ temp 4-component vector of float Color,  temp float Depth})
 0:36          Constant:
@@ -309,16 +309,16 @@ using depth_any
 0:24    Function Parameters: 
 0:?     Sequence
 0:24      Sequence
-0:24        mwpe second child to first child ( temp structure{ temp 4-component vector of float Color,  temp float Depth})
+0:24        move second child to first child ( temp structure{ temp 4-component vector of float Color,  temp float Depth})
 0:24          'flattenTemp' ( temp structure{ temp 4-component vector of float Color,  temp float Depth})
 0:24          Function Call: @main( ( temp structure{ temp 4-component vector of float Color,  temp float Depth})
-0:24        mwpe second child to first child ( temp 4-component vector of float)
+0:24        move second child to first child ( temp 4-component vector of float)
 0:?           '@entryPointOutput.Color' (layout( location=0) out 4-component vector of float)
 0:24          Color: direct index for structure ( temp 4-component vector of float)
 0:24            'flattenTemp' ( temp structure{ temp 4-component vector of float Color,  temp float Depth})
 0:24            Constant:
 0:24              0 (const int)
-0:24        mwpe second child to first child ( temp float)
+0:24        move second child to first child ( temp float)
 0:?           '@entryPointOutput.Depth' ( out float FragDepth)
 0:24          Depth: direct index for structure ( temp float)
 0:24            'flattenTemp' ( temp structure{ temp 4-component vector of float Color,  temp float Depth})

@@ -28,7 +28,7 @@ ifeq ($(origin AR), default)
   AR = ar
 endif
 RESCOMP = windres
-INCLUDES += -I../../Dependencies/assimp/include -I../../Dependencies/Vulkan-Headers/include -I../../Dependencies/SDL3/include -I../../Dependencies/glslang -I../../premake/glslang/include -I../../Dependencies/stb_image/include -I../../Dependencies/tracy -I../WpWindowing/include -I../WpDebug/include -I../WpMaths/include -I../WpTools/include -Iinclude -I../../premake/SDL3/linux
+INCLUDES += -I../../Dependencies/assimp-6.0.4/include -I../../Dependencies/Vulkan-Headers-1.4.372/include -I../../Dependencies/SDL3-3.2.30/include -I../../Dependencies/glslang-16.7.0 -I../../premake/glslang/include -I../../Dependencies/stb_image-2.26/include -I../../Dependencies/tracy-0.11.1 -I../WpWindowing/include -I../WpDebug/include -I../WpMaths/include -I../WpTools/include -Iinclude -I../../premake/SDL3/linux
 FORCE_INCLUDE +=
 ALL_CPPFLAGS += $(CPPFLAGS) -MD -MP $(DEFINES) $(INCLUDES)
 ALL_RESFLAGS += $(RESFLAGS) $(DEFINES) $(INCLUDES)
@@ -167,7 +167,7 @@ $(TARGETDIR):
 ifeq (posix,$(SHELLTYPE))
 	$(SILENT) mkdir -p $(TARGETDIR)
 else
-	$(SILENT) mkdir $(subst /,\\,$(TARGETDIR))
+	$(SILENT) mkdir $(subst /,\\,$(TARGETDIR)) 2>nul || if exist $(subst /,\\,$(TARGETDIR))\\NUL (exit /b 0) else (exit /b 1)
 endif
 
 $(OBJDIR):
@@ -175,7 +175,7 @@ $(OBJDIR):
 ifeq (posix,$(SHELLTYPE))
 	$(SILENT) mkdir -p $(OBJDIR)
 else
-	$(SILENT) mkdir $(subst /,\\,$(OBJDIR))
+	$(SILENT) mkdir $(subst /,\\,$(OBJDIR)) 2>nul || if exist $(subst /,\\,$(OBJDIR))\\NUL (exit /b 0) else (exit /b 1)
 endif
 
 clean:
@@ -186,7 +186,7 @@ ifeq (posix,$(SHELLTYPE))
 	$(SILENT) rm -rf $(OBJDIR)
 else
 	$(SILENT) if exist $(subst /,\\,$(TARGET)) del $(subst /,\\,$(TARGET))
-	$(SILENT) if exist $(subst /,\\,$(GENERATED)) del /s /q $(subst /,\\,$(GENERATED))
+	$(SILENT) $(foreach f,$(subst /,\\,$(GENERATED)),if exist $(f) del /s /q $(f) >nul &)
 	$(SILENT) if exist $(subst /,\\,$(OBJDIR)) rmdir /s /q $(subst /,\\,$(OBJDIR))
 endif
 

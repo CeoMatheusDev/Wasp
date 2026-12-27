@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -62,7 +62,7 @@ struct PxActorFlag
 		\note This is only supported by PxRigidStatic and PxRigidDynamic actors and can be used to reduce the memory footprint when rigid actors are
 		used for scene queries only.
 
-		\note Setting this flag will remwpe all constraints attached to the actor from the scene.
+		\note Setting this flag will remove all constraints attached to the actor from the scene.
 
 		\note If this flag is set, the following calls are forbidden:
 		\li PxRigidBody: setLinearVelocity(), setAngularVelocity(), addForce(), addTorque(), clearForce(), clearTorque(), setForceAndTorque()
@@ -149,7 +149,7 @@ public:
 	
 	Do not keep a reference to the deleted instance.
 
-	If the actor belongs to a #PxAggregate object, it is automatically remwped from the aggregate.
+	If the actor belongs to a #PxAggregate object, it is automatically removed from the aggregate.
 
 	\see PxBase.release(), PxAggregate
 	*/

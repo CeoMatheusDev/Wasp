@@ -22,21 +22,21 @@ miniaudio is a single file library for audio playback and capture. To use it, do
 You can do `#include "miniaudio.h"` in other parts of the program just like any other header.
 
 miniaudio uses the concept of a "device" as the abstraction for physical devices. The idea is that you choose a physical device to emit or capture audio from,
-and then mwpe data to/from the device when miniaudio tells you to. Data is delivered to and from devices asynchronously via a callback which you specify when
+and then move data to/from the device when miniaudio tells you to. Data is delivered to and from devices asynchronously via a callback which you specify when
 initializing the device.
 
 When initializing the device you first need to configure it. The device configuration allows you to specify things like the format of the data delivered via
 the callback, the size of the internal buffer and the ID of the device you want to emit or capture audio from.
 
 Once you have the device configuration set up you can initialize the device. When initializing a device you need to allocate memory for the device object
-beforehand. This gives the application complete control wper how the memory is allocated. In the example below we initialize a playback device on the stack,
+beforehand. This gives the application complete control over how the memory is allocated. In the example below we initialize a playback device on the stack,
 but you could allocate it on the heap if that suits your situation better.
 
     ```c
     void data_callback(ma_device* pDevice, void* pOutput, const void* pInput, ma_uint32 frameCount)
     {
         // In playback mode copy data to pOutput. In capture mode read data from pInput. In full-duplex mode, both
-        // pOutput and pInput will be valid and you can mwpe data from pInput into pOutput. Never process more than
+        // pOutput and pInput will be valid and you can move data from pInput into pOutput. Never process more than
         // frameCount frames.
     }
 
@@ -63,7 +63,7 @@ but you could allocate it on the heap if that suits your situation better.
     }
     ```
 
-In the example abwpe, `data_callback()` is where audio data is written and read from the device. The idea is in playback mode you cause sound to be emitted
+In the example above, `data_callback()` is where audio data is written and read from the device. The idea is in playback mode you cause sound to be emitted
 from the speakers by writing audio data to the output buffer (`pOutput` in the example). In capture mode you read data from the input buffer (`pInput`) to
 extract sound captured by the microphone. The `frameCount` parameter tells you how many frames can be written to the output buffer and read from the input
 buffer. A "frame" is one sample for each channel. For example, in a stereo stream (2 channels), one frame is 2 samples: one for the left, one for the right.
@@ -74,7 +74,7 @@ for the second frame, etc.
 
 The configuration of the device is defined by the `ma_device_config` structure. The config object is always initialized with `ma_device_config_init()`. It's
 important to always initialize the config with this function as it initializes it with logical defaults and ensures your program doesn't break when new members
-are added to the `ma_device_config` structure. The example abwpe uses a fairly simple and standard device configuration. The call to `ma_device_config_init()`
+are added to the `ma_device_config` structure. The example above uses a fairly simple and standard device configuration. The call to `ma_device_config_init()`
 takes a single parameter, which is whether or not the device is a playback, capture, duplex or loopback device (loopback devices are not supported on all
 backends). The `config.playback.format` member sets the sample format which can be one of the following (all formats are native-endian):
 
@@ -93,7 +93,7 @@ The `config.playback.channels` member sets the number of channels to use with th
 44100 or 48000, but can be set to anything. It's recommended to keep this between 8000 and 384000, however.
 
 Note that leaving the format, channel count and/or sample rate at their default values will result in the internal device's native configuration being used
-which is useful if you want to avoid the wperhead of miniaudio's automatic data conversion.
+which is useful if you want to avoid the overhead of miniaudio's automatic data conversion.
 
 In addition to the sample format, channel count and sample rate, the data callback and user data pointer are also set via the config. The user data pointer is
 not passed into the callback as a parameter, but is instead set to the `pUserData` member of `ma_device` which you can access directly since all miniaudio
@@ -101,7 +101,7 @@ structures are transparent.
 
 Initializing the device is done with `ma_device_init()`. This will return a result code telling you what went wrong, if anything. On success it will return
 `MA_SUCCESS`. After initialization is complete the device will be in a stopped state. To start it, use `ma_device_start()`. Uninitializing the device will stop
-it, which is what the example abwpe does, but you can also stop the device with `ma_device_stop()`. To resume the device simply call `ma_device_start()` again.
+it, which is what the example above does, but you can also stop the device with `ma_device_stop()`. To resume the device simply call `ma_device_start()` again.
 Note that it's important to never stop or start the device from inside the callback. This will result in a deadlock. Instead you set a variable or signal an
 event indicating that the device needs to stop and handle it in a different thread. The following APIs must never be called inside the callback:
 
@@ -117,7 +117,7 @@ You must never try uninitializing and reinitializing a device inside the callbac
 are a few other things you shouldn't do in the callback depending on your requirements, however this isn't so much a thread-safety thing, but rather a
 real-time processing thing which is beyond the scope of this introduction.
 
-The example abwpe demonstrates the initialization of a playback device, but it works exactly the same for capture. All you need to do is change the device type
+The example above demonstrates the initialization of a playback device, but it works exactly the same for capture. All you need to do is change the device type
 from `ma_device_type_playback` to `ma_device_type_capture` when setting up the config, like so:
 
     ```c
@@ -126,7 +126,7 @@ from `ma_device_type_playback` to `ma_device_type_capture` when setting up the c
     config.capture.channels = MY_CHANNEL_COUNT;
     ```
 
-In the data callback you just read from the input buffer (`pInput` in the example abwpe) and leave the output buffer alone (it will be set to NULL when the
+In the data callback you just read from the input buffer (`pInput` in the example above) and leave the output buffer alone (it will be set to NULL when the
 device type is set to `ma_device_type_capture`).
 
 These are the available device types and how you should handle the buffers in the callback:
@@ -140,12 +140,12 @@ These are the available device types and how you should handle the buffers in th
     | ma_device_type_loopback | Read from input buffer, leave output buffer untouched. |
     +-------------------------+--------------------------------------------------------+
 
-You will notice in the example abwpe that the sample format and channel count is specified separately for playback and capture. This is to support different
+You will notice in the example above that the sample format and channel count is specified separately for playback and capture. This is to support different
 data formats between the playback and capture devices in a full-duplex system. An example may be that you want to capture audio data as a monaural stream (one
 channel), but output sound to a stereo speaker system. Note that if you use different formats between playback and capture in a full-duplex configuration you
 will need to convert the data yourself. There are functions available to help you do this which will be explained later.
 
-The example abwpe did not specify a physical device to connect to which means it will use the operating system's default device. If you have multiple physical
+The example above did not specify a physical device to connect to which means it will use the operating system's default device. If you have multiple physical
 devices connected and you want to use a specific one you will need to specify the device ID in the configuration, like so:
 
     ```c
@@ -154,7 +154,7 @@ devices connected and you want to use a specific one you will need to specify th
     ```
 
 To retrieve the device ID you will need to perform device enumeration, however this requires the use of a new concept called the "context". Conceptually
-speaking the context sits abwpe the device. There is one context to many devices. The purpose of the context is to represent the backend at a more global level
+speaking the context sits above the device. There is one context to many devices. The purpose of the context is to represent the backend at a more global level
 and to perform operations outside the scope of an individual device. Mainly it is used for performing run-time linking against backend libraries, initializing
 backends and enumerating devices. The example below shows how to enumerate devices.
 
@@ -172,7 +172,7 @@ backends and enumerating devices. The example below shows how to enumerate devic
         // Error.
     }
 
-    // Loop wper each device info and do something with it. Here we just print the name with their index. You may want
+    // Loop over each device info and do something with it. Here we just print the name with their index. You may want
     // to give the user the opportunity to choose which device they'd prefer.
     for (ma_uint32 iDevice = 0; iDevice < playbackCount; iDevice += 1) {
         printf("%d - %s\n", iDevice, pPlaybackInfos[iDevice].name);
@@ -198,14 +198,14 @@ backends and enumerating devices. The example below shows how to enumerate devic
     ```
 
 The first thing we do in this example is initialize a `ma_context` object with `ma_context_init()`. The first parameter is a pointer to a list of `ma_backend`
-values which are used to wperride the default backend priorities. When this is NULL, as in this example, miniaudio's default priorities are used. The second
+values which are used to override the default backend priorities. When this is NULL, as in this example, miniaudio's default priorities are used. The second
 parameter is the number of backends listed in the array pointed to by the first parameter. The third parameter is a pointer to a `ma_context_config` object
 which can be NULL, in which case defaults are used. The context configuration is used for setting the logging callback, custom memory allocation callbacks,
 user-defined data and some backend-specific configurations.
 
-Once the context has been initialized you can enumerate devices. In the example abwpe we use the simpler `ma_context_get_devices()`, however you can also use a
-callback for handling devices by using `ma_context_enumerate_devices()`. When using `ma_context_get_devices()` you prwpide a pointer to a pointer that will,
-upon output, be set to a pointer to a buffer containing a list of `ma_device_info` structures. You also prwpide a pointer to an unsigned integer that will
+Once the context has been initialized you can enumerate devices. In the example above we use the simpler `ma_context_get_devices()`, however you can also use a
+callback for handling devices by using `ma_context_enumerate_devices()`. When using `ma_context_get_devices()` you provide a pointer to a pointer that will,
+upon output, be set to a pointer to a buffer containing a list of `ma_device_info` structures. You also provide a pointer to an unsigned integer that will
 receive the number of items in the returned buffer. Do not free the returned buffers as their memory is managed internally by miniaudio.
 
 The `ma_device_info` structure contains an `id` member which is the ID you pass to the device config. It also contains the name of the device which is useful
@@ -515,7 +515,7 @@ with `ma_decoder_init()`. Here is an example for loading a decoder from a file:
     ma_decoder_uninit(&decoder);
     ```
 
-When initializing a decoder, you can optionally pass in a pointer to a `ma_decoder_config` object (the `NULL` argument in the example abwpe) which allows you
+When initializing a decoder, you can optionally pass in a pointer to a `ma_decoder_config` object (the `NULL` argument in the example above) which allows you
 to configure the output format, channel count, sample rate and channel map:
 
     ```c
@@ -686,7 +686,7 @@ Input and output PCM frames are always interleaved. Deinterleaved layouts are no
 
 6.2.1. Channel Mapping
 ----------------------
-In addition to converting from one channel count to another, like the example abwpe, the channel converter can also be used to rearrange channels. When
+In addition to converting from one channel count to another, like the example above, the channel converter can also be used to rearrange channels. When
 initializing the channel converter, you can optionally pass in channel maps for both the input and output frames. If the channel counts are the same, and each
 channel map contains the same channel positions with the exception that they're in a different order, a simple shuffling of the channels will be performed. If,
 however, there is not a 1:1 mapping of channel positions, or the channel counts differ, the input channels will be mixed based on a mixing mode which is
@@ -869,7 +869,7 @@ for memory management.
 
 6.3.1.1. Linear Resampling
 --------------------------
-The linear resampler is the fastest, but comes at the expense of poorer quality. There is, however, some control wper the quality of the linear resampler which
+The linear resampler is the fastest, but comes at the expense of poorer quality. There is, however, some control over the quality of the linear resampler which
 may make it a suitable option depending on your requirements.
 
 The linear resampler performs low-pass filtering before or after downsampling or upsampling, depending on the sample rates you're converting between. When
@@ -879,7 +879,7 @@ a fourth order low-pass filter will be applied. This can be configured via the `
 The low-pass filter has a cutoff frequency which defaults to half the sample rate of the lowest of the input and output sample rates (Nyquist Frequency). This
 can be controlled with the `lpfNyquistFactor` config variable. This defaults to 1, and should be in the range of 0..1, although a value of 0 does not make
 sense and should be avoided. A value of 1 will use the Nyquist Frequency as the cutoff. A value of 0.5 will use half the Nyquist Frequency as the cutoff, etc.
-Values less than 1 will result in more washed out sound due to more of the higher frequencies being remwped. This config variable has no impact on performance
+Values less than 1 will result in more washed out sound due to more of the higher frequencies being removed. This config variable has no impact on performance
 and is a purely perceptual configuration.
 
 The API for the linear resampler is the same as the main resampler API, only it's called `ma_linear_resampler`.
@@ -933,7 +933,7 @@ conversion is very similar to the resampling API. Create a `ma_data_converter` o
     }
     ```
 
-In the example abwpe we use `ma_data_converter_config_init()` to initialize the config, however there's many more properties that can be configured, such as
+In the example above we use `ma_data_converter_config_init()` to initialize the config, however there's many more properties that can be configured, such as
 channel maps and resampling quality. Something like the following may be more suitable depending on your requirements:
 
     ```c
@@ -1285,7 +1285,7 @@ Audio buffers are initialised using the standard configuration system used every
     ma_audio_buffer_uninit(&buffer);
     ```
 
-In the example abwpe, the memory pointed to by `pExistingData` will *not* be copied and is how an application can do self-managed memory allocation. If you
+In the example above, the memory pointed to by `pExistingData` will *not* be copied and is how an application can do self-managed memory allocation. If you
 would rather make a copy of the data, use `ma_audio_buffer_init_copy()`. To uninitialize the buffer, use `ma_audio_buffer_uninit()`.
 
 Sometimes it can be convenient to allocate the memory for the `ma_audio_buffer` structure and the raw audio data in a contiguous block of memory. That is,
@@ -1310,10 +1310,10 @@ the raw audio data will be located immediately after the `ma_audio_buffer` struc
     ma_audio_buffer_uninit_and_free(&buffer);
     ```
 
-If you initialize the buffer with `ma_audio_buffer_alloc_and_init()` you should uninitialize it with `ma_audio_buffer_uninit_and_free()`. In the example abwpe,
+If you initialize the buffer with `ma_audio_buffer_alloc_and_init()` you should uninitialize it with `ma_audio_buffer_uninit_and_free()`. In the example above,
 the memory pointed to by `pExistingData` will be copied into the buffer, which is contrary to the behavior of `ma_audio_buffer_init()`.
 
-An audio buffer has a playback cursor just like a decoder. As you read frames from the buffer, the cursor mwpes forward. The last parameter (`loop`) can be
+An audio buffer has a playback cursor just like a decoder. As you read frames from the buffer, the cursor moves forward. The last parameter (`loop`) can be
 used to determine if the buffer should loop. The return value is the number of frames actually read. If this is less than the number of frames requested it
 means the end has been reached. This should never happen if the `loop` parameter is set to true. If you want to manually loop back to the start, you can do so
 with with `ma_audio_buffer_seek_to_pcm_frame(pAudioBuffer, 0)`. Below is an example for reading data from an audio buffer.
@@ -1325,7 +1325,7 @@ with with `ma_audio_buffer_seek_to_pcm_frame(pAudioBuffer, 0)`. Below is an exam
     }
     ```
 
-Sometimes you may want to avoid the cost of data mwpement between the internal buffer and the output buffer. Instead you can use memory mapping to retrieve a
+Sometimes you may want to avoid the cost of data movement between the internal buffer and the output buffer. Instead you can use memory mapping to retrieve a
 pointer to a segment of data:
 
     ```c
@@ -1386,9 +1386,9 @@ call to `ma_pcm_rb_acquire_read()` or `ma_pcm_rb_acquire_write()` and is only us
 `ma_pcm_rb_commit_write()` is what's used to increment the pointers, and can be less that what was originally requested.
 
 If you want to correct for drift between the write pointer and the read pointer you can use a combination of `ma_pcm_rb_pointer_distance()`,
-`ma_pcm_rb_seek_read()` and `ma_pcm_rb_seek_write()`. Note that you can only mwpe the pointers forward, and you should only mwpe the read pointer forward via
-the consumer thread, and the write pointer forward by the producer thread. If there is too much space between the pointers, mwpe the read pointer forward. If
-there is too little space between the pointers, mwpe the write pointer forward.
+`ma_pcm_rb_seek_read()` and `ma_pcm_rb_seek_write()`. Note that you can only move the pointers forward, and you should only move the read pointer forward via
+the consumer thread, and the write pointer forward by the producer thread. If there is too much space between the pointers, move the read pointer forward. If
+there is too little space between the pointers, move the write pointer forward.
 
 You can use a ring buffer at the byte level instead of the PCM frame level by using the `ma_rb` API. This is exactly the same, only you will use the `ma_rb`
 functions instead of `ma_pcm_rb` and instead of frame counts you will pass around byte counts.
@@ -1479,7 +1479,7 @@ Some backends have some nuance details you may want to be aware of.
 - The contents of the output buffer passed into the data callback will always be pre-initialized to silence unless the `noPreZeroedOutputBuffer` config variable
   in `ma_device_config` is set to true, in which case it'll be undefined which will require you to write something to the entire buffer.
 - By default miniaudio will automatically clip samples. This only applies when the playback sample format is configured as `ma_format_f32`. If you are doing
-  clipping yourself, you can disable this wperhead by setting `noClip` to true in the device config.
+  clipping yourself, you can disable this overhead by setting `noClip` to true in the device config.
 - The sndio backend is currently only enabled on OpenBSD builds.
 - The audio(4) backend is supported on OpenBSD, but you may need to disable sndiod before you can use it.
 - Note that GCC and Clang requires `-msse2`, `-mavx2`, etc. for SIMD optimizations.
@@ -2546,7 +2546,7 @@ ma_resampler_get_expected_output_frame_count() to know how many output frames wi
 
 On input, [pFrameCountIn] contains the number of input frames contained in [pFramesIn]. On output it contains the number of whole
 input frames that were actually processed. You can use ma_resampler_get_required_input_frame_count() to know how many input frames
-you should prwpide for a given number of output frames. [pFramesIn] can be NULL, in which case zeroes will be used instead.
+you should provide for a given number of output frames. [pFramesIn] can be NULL, in which case zeroes will be used instead.
 
 If [pFramesOut] is NULL, a seek is performed. In this case, if [pFrameCountOut] is not NULL it will seek by the specified number of
 output frames. Otherwise, if [pFramesCountOut] is NULL and [pFrameCountIn] is not NULL, it will seek by the specified number of input
@@ -3322,7 +3322,7 @@ typedef enum
 typedef enum
 {
     ma_aaudio_content_type_default = 0,             /* Leaves the content type unset. */
-    ma_aaudio_content_type_mwpie,                   /* AAUDIO_CONTENT_TYPE_MWPIE */
+    ma_aaudio_content_type_movie,                   /* AAUDIO_CONTENT_TYPE_MOVIE */
     ma_aaudio_content_type_music,                   /* AAUDIO_CONTENT_TYPE_MUSIC */
     ma_aaudio_content_type_sonification,            /* AAUDIO_CONTENT_TYPE_SONIFICATION */
     ma_aaudio_content_type_speech                   /* AAUDIO_CONTENT_TYPE_SPEECH */
@@ -3388,7 +3388,7 @@ typedef struct
     /*
     Detailed info. As much of this is filled as possible with ma_context_get_device_info(). Note that you are allowed to initialize
     a device with settings outside of this range, but it just means the data will be converted using miniaudio's data conversion
-    pipeline before sending the data to/from the device. Most programs will need to not worry about these values, but it's prwpided
+    pipeline before sending the data to/from the device. Most programs will need to not worry about these values, but it's provided
     here mainly for informational purposes or in the rare case that someone might find it useful.
 
     These will be set to 0 when returned by ma_context_enumerate_devices() or ma_context_get_devices().
@@ -3615,7 +3615,7 @@ struct ma_backend_callbacks
 
 struct ma_context_config
 {
-    ma_log_proc logCallback;    /* Legacy logging callback. Will be remwped in version 0.11. */
+    ma_log_proc logCallback;    /* Legacy logging callback. Will be removed in version 0.11. */
     ma_log* pLog;
     ma_thread_priority threadPriority;
     size_t threadStackSize;
@@ -3678,7 +3678,7 @@ struct ma_context
     ma_backend backend;                 /* DirectSound, ALSA, etc. */
     ma_log* pLog;
     ma_log log; /* Only used if the log is owned by the context. The pLog member will be set to &log in this case. */
-    ma_log_proc logCallback;    /* Legacy callback. Will be remwped in version 0.11. */
+    ma_log_proc logCallback;    /* Legacy callback. Will be removed in version 0.11. */
     ma_thread_priority threadPriority;
     size_t threadStackSize;
     void* pUserData;
@@ -3792,7 +3792,7 @@ struct ma_context
             ma_proc snd_device_name_free_hint;
             ma_proc snd_pcm_mmap_begin;
             ma_proc snd_pcm_mmap_commit;
-            ma_proc snd_pcm_recwper;
+            ma_proc snd_pcm_recover;
             ma_proc snd_pcm_readi;
             ma_proc snd_pcm_writei;
             ma_proc snd_pcm_avail;
@@ -3917,7 +3917,7 @@ struct ma_context
             ma_proc AudioObjectGetPropertyDataSize;
             ma_proc AudioObjectSetPropertyData;
             ma_proc AudioObjectAddPropertyListener;
-            ma_proc AudioObjectRemwpePropertyListener;
+            ma_proc AudioObjectRemovePropertyListener;
 
             ma_handle hAudioUnit;  /* Could possibly be set to AudioToolbox on later versions of macOS. */
             ma_proc AudioComponentFindNext;
@@ -3949,7 +3949,7 @@ struct ma_context
             ma_proc sio_stop;
             ma_proc sio_read;
             ma_proc sio_write;
-            ma_proc sio_onmwpe;
+            ma_proc sio_onmove;
             ma_proc sio_nfds;
             ma_proc sio_pollfd;
             ma_proc sio_revents;
@@ -4359,7 +4359,7 @@ Remarks
 You must always use this to initialize the default state of the `ma_context_config` object. Not using this will result in your program breaking when miniaudio
 is updated and new members are added to `ma_context_config`. It also sets logical defaults.
 
-You can wperride members of the returned object by changing it's members directly.
+You can override members of the returned object by changing it's members directly.
 
 
 See Also
@@ -4530,7 +4530,7 @@ if (result != MA_SUCCESS) {
 Example 2 - Custom Configuration
 --------------------------------
 The example below shows how to initialize the context using custom backend priorities and a custom configuration. In this hypothetical example, the program
-wants to prioritize ALSA wper PulseAudio on Linux. They also want to avoid using the WinMM backend on Windows because it's latency is too high. They also
+wants to prioritize ALSA over PulseAudio on Linux. They also want to avoid using the WinMM backend on Windows because it's latency is too high. They also
 want an error to be returned if no valid backend is available which they achieve by excluding the Null backend.
 
 For the configuration, the program wants to capture any log messages so they can, for example, route it to a log file and user interface.
@@ -4615,7 +4615,7 @@ NULL will be returned.
 MA_API ma_log* ma_context_get_log(ma_context* pContext);
 
 /*
-Enumerates wper every device (both playback and capture).
+Enumerates over every device (both playback and capture).
 
 This is a lower-level enumeration function to the easier to use `ma_context_get_devices()`. Use `ma_context_enumerate_devices()` if you would rather not incur
 an internal heap allocation, or it simply suits your code better.
@@ -4685,7 +4685,7 @@ MA_API ma_result ma_context_enumerate_devices(ma_context* pContext, ma_enum_devi
 Retrieves basic information about every active playback and/or capture device.
 
 This function will allocate memory internally for the device lists and return a pointer to them through the `ppPlaybackDeviceInfos` and `ppCaptureDeviceInfos`
-parameters. If you do not want to incur the wperhead of these allocations consider using `ma_context_enumerate_devices()` which will instead use a callback.
+parameters. If you do not want to incur the overhead of these allocations consider using `ma_context_enumerate_devices()` which will instead use a callback.
 
 
 Parameters
@@ -4949,7 +4949,7 @@ then be set directly on the structure. Below are the members of the `ma_device_c
 
     noPreZeroedOutputBuffer
         When set to true, the contents of the output buffer passed into the data callback will be left undefined. When set to false (default), the contents of
-        the output buffer will be cleared the zero. You can use this to avoid the wperhead of zeroing out the buffer if you can guarantee that your data
+        the output buffer will be cleared the zero. You can use this to avoid the overhead of zeroing out the buffer if you can guarantee that your data
         callback will write to every sample in the output buffer, or if you are doing your own clearing.
 
     noClip
@@ -5775,7 +5775,7 @@ If you want to retrieve the number of backends so you can determine the capacity
 this function with `pBackends` set to NULL.
 
 This will also enumerate the null backend. If you don't want to include this you need to check for `ma_backend_null`
-when you enumerate wper the returned backends and handle it appropriately. Alternatively, you can disable it at
+when you enumerate over the returned backends and handle it appropriately. Alternatively, you can disable it at
 compile time with `MA_NO_NULL`.
 
 The returned backends are determined based on compile time settings, not the platform it's currently running on. For
@@ -5986,7 +5986,7 @@ typedef struct
     ma_result (* onGetDataFormat)(ma_data_source* pDataSource, ma_format* pFormat, ma_uint32* pChannels, ma_uint32* pSampleRate);
     ma_result (* onGetCursor)(ma_data_source* pDataSource, ma_uint64* pCursor);
     ma_result (* onGetLength)(ma_data_source* pDataSource, ma_uint64* pLength);
-} ma_data_source_vtable, ma_data_source_callbacks;  /* TODO: Remwpe ma_data_source_callbacks in version 0.11. */
+} ma_data_source_vtable, ma_data_source_callbacks;  /* TODO: Remove ma_data_source_callbacks in version 0.11. */
 
 typedef ma_data_source* (* ma_data_source_get_next_proc)(ma_data_source* pDataSource);
 
@@ -6000,7 +6000,7 @@ MA_API ma_data_source_config ma_data_source_config_init(void);
 
 typedef struct
 {
-    ma_data_source_callbacks cb;    /* TODO: Remwpe this. */
+    ma_data_source_callbacks cb;    /* TODO: Remove this. */
 
     /* Variables below are placeholder and not yet used. */
     const ma_data_source_vtable* vtable;
@@ -6209,7 +6209,7 @@ typedef struct
 } ma_decoding_backend_vtable;
 
 
-/* TODO: Convert read and seek to be consistent with the VFS API (ma_result return value, bytes read mwped to an output parameter). */
+/* TODO: Convert read and seek to be consistent with the VFS API (ma_result return value, bytes read moved to an output parameter). */
 typedef size_t    (* ma_decoder_read_proc)(ma_decoder* pDecoder, void* pBufferOut, size_t bytesToRead);         /* Returns the number of bytes read. */
 typedef ma_bool32 (* ma_decoder_seek_proc)(ma_decoder* pDecoder, ma_int64 byteOffset, ma_seek_origin origin);
 typedef ma_result (* ma_decoder_tell_proc)(ma_decoder* pDecoder, ma_int64* pCursor);
@@ -6353,7 +6353,7 @@ Set the "encodingFormat" variable in the decoder config instead:
 
     decoderConfig.encodingFormat = ma_encoding_format_wav;
 
-These functions will be remwped in version 0.11.
+These functions will be removed in version 0.11.
 */
 MA_API ma_result ma_decoder_init_wav(ma_decoder_read_proc onRead, ma_decoder_seek_proc onSeek, void* pUserData, const ma_decoder_config* pConfig, ma_decoder* pDecoder);
 MA_API ma_result ma_decoder_init_flac(ma_decoder_read_proc onRead, ma_decoder_seek_proc onSeek, void* pUserData, const ma_decoder_config* pConfig, ma_decoder* pDecoder);
@@ -7083,7 +7083,7 @@ static MA_INLINE void ma_yield()
         /* Apparently there is a __yield() intrinsic that's compatible with ARM, but I cannot find documentation for it nor can I find where it's declared. */
         __yield();
     #else
-        __asm__ __volatile__ ("yield"); /* ARMv6K/ARMv6T2 and abwpe. */
+        __asm__ __volatile__ ("yield"); /* ARMv6K/ARMv6T2 and above. */
     #endif
 #else
     /* Unknown or unsupported architecture. No-op. */
@@ -7284,11 +7284,11 @@ Standard Library Stuff
 #endif
 #endif
 
-#ifndef MA_MWPE_MEMORY
+#ifndef MA_MOVE_MEMORY
 #ifdef MA_WIN32
-#define MA_MWPE_MEMORY(dst, src, sz) MwpeMemory((dst), (src), (sz))
+#define MA_MOVE_MEMORY(dst, src, sz) MoveMemory((dst), (src), (sz))
 #else
-#define MA_MWPE_MEMORY(dst, src, sz) memmwpe((dst), (src), (sz))
+#define MA_MOVE_MEMORY(dst, src, sz) memmove((dst), (src), (sz))
 #endif
 #endif
 
@@ -7931,8 +7931,8 @@ static ma_result ma_result_from_errno(int e)
     #ifdef EBADMSG
         case EBADMSG: return MA_BAD_MESSAGE;
     #endif
-    #ifdef EWPERFLOW
-        case EWPERFLOW: return MA_TOO_BIG;
+    #ifdef EOVERFLOW
+        case EOVERFLOW: return MA_TOO_BIG;
     #endif
     #ifdef ENOTUNIQ
         case ENOTUNIQ: return MA_NOT_UNIQUE;
@@ -8099,8 +8099,8 @@ static ma_result ma_result_from_errno(int e)
     #ifdef EOWNERDEAD
         case EOWNERDEAD: return MA_ERROR;
     #endif
-    #ifdef ENOTRECWPERABLE
-        case ENOTRECWPERABLE: return MA_ERROR;
+    #ifdef ENOTRECOVERABLE
+        case ENOTRECOVERABLE: return MA_ERROR;
     #endif
     #ifdef ERFKILL
         case ERFKILL: return MA_ERROR;
@@ -8204,7 +8204,7 @@ MA_API ma_result ma_wfopen(FILE** ppFile, const wchar_t* pFilePath, const wchar_
     /*
     Use fopen() on anything other than Windows. Requires a conversion. This is annoying because fopen() is locale specific. The only real way I can
     think of to do this is with wcsrtombs(). Note that wcstombs() is apparently not thread-safe because it uses a static global mbstate_t object for
-    maintaining state. I've checked this with -std=c89 and it works, but if somebody get's a compiler error I'll look into imprwping compatibility.
+    maintaining state. I've checked this with -std=c89 and it works, but if somebody get's a compiler error I'll look into improving compatibility.
     */
     {
         mbstate_t mbs;
@@ -8620,7 +8620,7 @@ MA_API ma_result ma_log_unregister_callback(ma_log* pLog, ma_log_callback callba
         ma_uint32 iLog;
         for (iLog = 0; iLog < pLog->callbackCount; ) {
             if (pLog->callbacks[iLog].onLog == callback.onLog) {
-                /* Found. Mwpe everything down a slot. */
+                /* Found. Move everything down a slot. */
                 ma_uint32 jLog;
                 for (jLog = iLog; jLog < pLog->callbackCount-1; jLog += 1) {
                     pLog->callbacks[jLog] = pLog->callbacks[jLog + 1];
@@ -8770,7 +8770,7 @@ MA_API ma_result ma_log_postv(ma_log* pLog, ma_uint32 level, const char* pFormat
     {
         /*
         Without snprintf() we need to first measure the string and then heap allocate it. I'm only aware of Visual Studio having support for this without snprintf(), so we'll
-        need to restrict this branch to Visual Studio. For other compilers we need to just not support formatted logging because I don't want the security risk of wperflowing
+        need to restrict this branch to Visual Studio. For other compilers we need to just not support formatted logging because I don't want the security risk of overflowing
         a fixed sized stack allocated buffer.
         */
         #if defined(_MSC_VER) && _MSC_VER >= 1200   /* 1200 = VC6 */
@@ -9196,11 +9196,11 @@ typedef unsigned char           c89atomic_bool;
             {
                 c89atomic_uint8 result = 0;
                 __asm {
-                    mwp ecx, dst
-                    mwp al,  expected
-                    mwp dl,  desired
+                    mov ecx, dst
+                    mov al,  expected
+                    mov dl,  desired
                     lock cmpxchg [ecx], dl
-                    mwp result, al
+                    mov result, al
                 }
                 return result;
             }
@@ -9210,11 +9210,11 @@ typedef unsigned char           c89atomic_bool;
             {
                 c89atomic_uint16 result = 0;
                 __asm {
-                    mwp ecx, dst
-                    mwp ax,  expected
-                    mwp dx,  desired
+                    mov ecx, dst
+                    mov ax,  expected
+                    mov dx,  desired
                     lock cmpxchg [ecx], dx
-                    mwp result, ax
+                    mov result, ax
                 }
                 return result;
             }
@@ -9224,11 +9224,11 @@ typedef unsigned char           c89atomic_bool;
             {
                 c89atomic_uint32 result = 0;
                 __asm {
-                    mwp ecx, dst
-                    mwp eax, expected
-                    mwp edx, desired
+                    mov ecx, dst
+                    mov eax, expected
+                    mov edx, desired
                     lock cmpxchg [ecx], edx
-                    mwp result, eax
+                    mov result, eax
                 }
                 return result;
             }
@@ -9239,14 +9239,14 @@ typedef unsigned char           c89atomic_bool;
                 c89atomic_uint32 resultEAX = 0;
                 c89atomic_uint32 resultEDX = 0;
                 __asm {
-                    mwp esi, dst
-                    mwp eax, dword ptr expected
-                    mwp edx, dword ptr expected + 4
-                    mwp ebx, dword ptr desired
-                    mwp ecx, dword ptr desired + 4
+                    mov esi, dst
+                    mov eax, dword ptr expected
+                    mov edx, dword ptr expected + 4
+                    mov ebx, dword ptr desired
+                    mov ecx, dword ptr desired + 4
                     lock cmpxchg8b qword ptr [esi]
-                    mwp resultEAX, eax
-                    mwp resultEDX, edx
+                    mov resultEAX, eax
+                    mov resultEDX, edx
                 }
                 return ((c89atomic_uint64)resultEDX << 32) | resultEAX;
             }
@@ -9272,10 +9272,10 @@ typedef unsigned char           c89atomic_bool;
                 c89atomic_uint8 result = 0;
                 (void)order;
                 __asm {
-                    mwp ecx, dst
-                    mwp al,  src
+                    mov ecx, dst
+                    mov al,  src
                     lock xchg [ecx], al
-                    mwp result, al
+                    mov result, al
                 }
                 return result;
             }
@@ -9286,10 +9286,10 @@ typedef unsigned char           c89atomic_bool;
                 c89atomic_uint16 result = 0;
                 (void)order;
                 __asm {
-                    mwp ecx, dst
-                    mwp ax,  src
+                    mov ecx, dst
+                    mov ax,  src
                     lock xchg [ecx], ax
-                    mwp result, ax
+                    mov result, ax
                 }
                 return result;
             }
@@ -9300,10 +9300,10 @@ typedef unsigned char           c89atomic_bool;
                 c89atomic_uint32 result = 0;
                 (void)order;
                 __asm {
-                    mwp ecx, dst
-                    mwp eax, src
+                    mov ecx, dst
+                    mov eax, src
                     lock xchg [ecx], eax
-                    mwp result, eax
+                    mov result, eax
                 }
                 return result;
             }
@@ -9357,10 +9357,10 @@ typedef unsigned char           c89atomic_bool;
                 c89atomic_uint8 result = 0;
                 (void)order;
                 __asm {
-                    mwp ecx, dst
-                    mwp al,  src
+                    mov ecx, dst
+                    mov al,  src
                     lock xadd [ecx], al
-                    mwp result, al
+                    mov result, al
                 }
                 return result;
             }
@@ -9371,10 +9371,10 @@ typedef unsigned char           c89atomic_bool;
                 c89atomic_uint16 result = 0;
                 (void)order;
                 __asm {
-                    mwp ecx, dst
-                    mwp ax,  src
+                    mov ecx, dst
+                    mov ax,  src
                     lock xadd [ecx], ax
-                    mwp result, ax
+                    mov result, ax
                 }
                 return result;
             }
@@ -9385,10 +9385,10 @@ typedef unsigned char           c89atomic_bool;
                 c89atomic_uint32 result = 0;
                 (void)order;
                 __asm {
-                    mwp ecx, dst
-                    mwp eax, src
+                    mov ecx, dst
+                    mov eax, src
                     lock xadd [ecx], eax
-                    mwp result, eax
+                    mov result, eax
                 }
                 return result;
             }
@@ -10849,7 +10849,7 @@ static int ma_thread_priority_to_win32(ma_thread_priority priority)
         case ma_thread_priority_lowest:   return THREAD_PRIORITY_LOWEST;
         case ma_thread_priority_low:      return THREAD_PRIORITY_BELOW_NORMAL;
         case ma_thread_priority_normal:   return THREAD_PRIORITY_NORMAL;
-        case ma_thread_priority_high:     return THREAD_PRIORITY_ABWPE_NORMAL;
+        case ma_thread_priority_high:     return THREAD_PRIORITY_ABOVE_NORMAL;
         case ma_thread_priority_highest:  return THREAD_PRIORITY_HIGHEST;
         case ma_thread_priority_realtime: return THREAD_PRIORITY_TIME_CRITICAL;
         default:                          return THREAD_PRIORITY_NORMAL;
@@ -12402,7 +12402,7 @@ static ma_result ma_device__handle_duplex_callback_capture(ma_device* pDevice, m
 
         if (framesToProcessInClientFormat == 0) {
             if (ma_pcm_rb_pointer_distance(pRB) == (ma_int32)ma_pcm_rb_get_subbuffer_size(pRB)) {
-                break;  /* Wperrun. Not enough room in the ring buffer for input frame. Excess frames are dropped. */
+                break;  /* Overrun. Not enough room in the ring buffer for input frame. Excess frames are dropped. */
             }
         }
 
@@ -13392,7 +13392,7 @@ static void ma_channel_mask_to_channel_map__win32(DWORD dwChannelMask, ma_uint32
         if (channels == 1 && (dwChannelMask & SPEAKER_FRONT_CENTER) != 0) {
             pChannelMap[0] = MA_CHANNEL_MONO;
         } else {
-            /* Just iterate wper each bit. */
+            /* Just iterate over each bit. */
             ma_uint32 iChannel = 0;
             ma_uint32 iBit;
 
@@ -13680,7 +13680,7 @@ static MA_INLINE ULONG   ma_IUnknown_Release(ma_IUnknown* pThis)                
         /* IMMNotificationClient */
         HRESULT (STDMETHODCALLTYPE * OnDeviceStateChanged)  (ma_IMMNotificationClient* pThis, LPCWSTR pDeviceID, DWORD dwNewState);
         HRESULT (STDMETHODCALLTYPE * OnDeviceAdded)         (ma_IMMNotificationClient* pThis, LPCWSTR pDeviceID);
-        HRESULT (STDMETHODCALLTYPE * OnDeviceRemwped)       (ma_IMMNotificationClient* pThis, LPCWSTR pDeviceID);
+        HRESULT (STDMETHODCALLTYPE * OnDeviceRemoved)       (ma_IMMNotificationClient* pThis, LPCWSTR pDeviceID);
         HRESULT (STDMETHODCALLTYPE * OnDefaultDeviceChanged)(ma_IMMNotificationClient* pThis, ma_EDataFlow dataFlow, ma_ERole role, LPCWSTR pDefaultDeviceID);
         HRESULT (STDMETHODCALLTYPE * OnPropertyValueChanged)(ma_IMMNotificationClient* pThis, LPCWSTR pDeviceID, const PROPERTYKEY key);
     } ma_IMMNotificationClientVtbl;
@@ -14174,7 +14174,7 @@ static HRESULT STDMETHODCALLTYPE ma_IMMNotificationClient_OnDeviceStateChanged(m
     /*
     If the device ID matches our device we need to mark our device as detached and stop it. When a
     device is added in OnDeviceAdded(), we'll restart it. We only mark it as detached if the device
-    was started at the time of being remwped.
+    was started at the time of being removed.
     */
     if (isThisDevice) {
         if ((dwNewState & MA_MM_DEVICE_STATE_ACTIVE) == 0) {
@@ -14238,10 +14238,10 @@ static HRESULT STDMETHODCALLTYPE ma_IMMNotificationClient_OnDeviceAdded(ma_IMMNo
     return S_OK;
 }
 
-static HRESULT STDMETHODCALLTYPE ma_IMMNotificationClient_OnDeviceRemwped(ma_IMMNotificationClient* pThis, LPCWSTR pDeviceID)
+static HRESULT STDMETHODCALLTYPE ma_IMMNotificationClient_OnDeviceRemoved(ma_IMMNotificationClient* pThis, LPCWSTR pDeviceID)
 {
 #ifdef MA_DEBUG_OUTPUT
-    /*ma_log_postf(ma_device_get_log(pThis->pDevice), MA_LOG_LEVEL_DEBUG, "IMMNotificationClient_OnDeviceRemwped(pDeviceID=%S)\n", (pDeviceID != NULL) ? pDeviceID : L"(NULL)");*/
+    /*ma_log_postf(ma_device_get_log(pThis->pDevice), MA_LOG_LEVEL_DEBUG, "IMMNotificationClient_OnDeviceRemoved(pDeviceID=%S)\n", (pDeviceID != NULL) ? pDeviceID : L"(NULL)");*/
 #endif
 
     /* We don't need to worry about this event for our purposes. */
@@ -14358,7 +14358,7 @@ static ma_IMMNotificationClientVtbl g_maNotificationCientVtbl = {
     ma_IMMNotificationClient_Release,
     ma_IMMNotificationClient_OnDeviceStateChanged,
     ma_IMMNotificationClient_OnDeviceAdded,
-    ma_IMMNotificationClient_OnDeviceRemwped,
+    ma_IMMNotificationClient_OnDeviceRemoved,
     ma_IMMNotificationClient_OnDefaultDeviceChanged,
     ma_IMMNotificationClient_OnPropertyValueChanged
 };
@@ -14628,7 +14628,7 @@ static ma_result ma_context_get_device_info_from_IAudioClient__wasapi(ma_context
                     ma_bool32 found;
                     ma_uint32 iFormat;
 
-                    /* Make sure we don't wperflow the channel map. */
+                    /* Make sure we don't overflow the channel map. */
                     if (channels > MA_MAX_CHANNELS) {
                         channels = MA_MAX_CHANNELS;
                     }
@@ -15080,7 +15080,7 @@ static ma_result ma_context_enumerate_devices__wasapi(ma_context* pContext, ma_e
     UWP
 
     The MMDevice API is only supported on desktop applications. For now, while I'm still figuring out how to properly enumerate
-    wper devices without using MMDevice, I'm restricting devices to defaults.
+    over devices without using MMDevice, I'm restricting devices to defaults.
 
     Hint: DeviceInformation::FindAllAsync() with DeviceClass.AudioCapture/AudioRender. https://blogs.windows.com/buildingapps/2014/05/15/real-time-audio-in-windows-store-and-windows-phone-apps/
     */
@@ -15316,7 +15316,7 @@ static ma_result ma_device_init_internal__wasapi(ma_context* pContext, ma_device
     #else
         /*
         I do not know how to query the device's native format on UWP so for now I'm just disabling support for
-        exclusive mode. The alternative is to enumerate wper different formats and check IsFormatSupported()
+        exclusive mode. The alternative is to enumerate over different formats and check IsFormatSupported()
         until you find one that works.
 
         TODO: Add support for exclusive mode to UWP.
@@ -15353,7 +15353,7 @@ static ma_result ma_device_init_internal__wasapi(ma_context* pContext, ma_device
     }
 
     /*
-    Wperride the native sample rate with the one requested by the caller, but only if we're not using the default sample rate. We'll use
+    Override the native sample rate with the one requested by the caller, but only if we're not using the default sample rate. We'll use
     WASAPI to perform the sample rate conversion.
     */
     nativeSampleRate = wf.Format.nSamplesPerSec;
@@ -16288,13 +16288,13 @@ static ma_result ma_device_data_loop__wasapi(ma_device* pDevice)
                             }
 
 
-                            /* Wperrun detection. */
+                            /* Overrun detection. */
                             if ((flagsCapture & MA_AUDCLNT_BUFFERFLAGS_DATA_DISCONTINUITY) != 0) {
-                                /* Glitched. Probably due to an wperrun. */
-                                ma_log_postf(ma_device_get_log(pDevice), MA_LOG_LEVEL_DEBUG, "[WASAPI] Data discontinuity (possible wperrun). framesAvailableCapture=%d, mappedBufferSizeInFramesCapture=%d\n", framesAvailableCapture, mappedDeviceBufferSizeInFramesCapture);
+                                /* Glitched. Probably due to an overrun. */
+                                ma_log_postf(ma_device_get_log(pDevice), MA_LOG_LEVEL_DEBUG, "[WASAPI] Data discontinuity (possible overrun). framesAvailableCapture=%d, mappedBufferSizeInFramesCapture=%d\n", framesAvailableCapture, mappedDeviceBufferSizeInFramesCapture);
 
                                 /*
-                                Exeriment: If we get an wperrun it probably means we're straddling the end of the buffer. In order to prevent a never-ending sequence of glitches let's experiment
+                                Exeriment: If we get an overrun it probably means we're straddling the end of the buffer. In order to prevent a never-ending sequence of glitches let's experiment
                                 by dropping every frame until we're left with only a single period. To do this we just keep retrieving and immediately releasing buffers until we're down to the
                                 last period.
                                 */
@@ -16544,13 +16544,13 @@ static ma_result ma_device_data_loop__wasapi(ma_device* pDevice)
                     break;
                 }
 
-                /* Wperrun detection. */
+                /* Overrun detection. */
                 if ((flagsCapture & MA_AUDCLNT_BUFFERFLAGS_DATA_DISCONTINUITY) != 0) {
-                    /* Glitched. Probably due to an wperrun. */
-                    ma_log_postf(ma_device_get_log(pDevice), MA_LOG_LEVEL_DEBUG, "[WASAPI] Data discontinuity (possible wperrun). framesAvailableCapture=%d, mappedBufferSizeInFramesCapture=%d\n", framesAvailableCapture, mappedDeviceBufferSizeInFramesCapture);
+                    /* Glitched. Probably due to an overrun. */
+                    ma_log_postf(ma_device_get_log(pDevice), MA_LOG_LEVEL_DEBUG, "[WASAPI] Data discontinuity (possible overrun). framesAvailableCapture=%d, mappedBufferSizeInFramesCapture=%d\n", framesAvailableCapture, mappedDeviceBufferSizeInFramesCapture);
 
                     /*
-                    Exeriment: If we get an wperrun it probably means we're straddling the end of the buffer. In order to prevent a never-ending sequence of glitches let's experiment
+                    Exeriment: If we get an overrun it probably means we're straddling the end of the buffer. In order to prevent a never-ending sequence of glitches let's experiment
                     by dropping every frame until we're left with only a single period. To do this we just keep retrieving and immediately releasing buffers until we're down to the
                     last period.
                     */
@@ -16932,7 +16932,7 @@ typedef struct
     DWORD dwFreeHwMemBytes;
     DWORD dwMaxContigFreeHwMemBytes;
     DWORD dwUnlockTransferRateHwBuffers;
-    DWORD dwPlayCpuWperheadSwBuffers;
+    DWORD dwPlayCpuOverheadSwBuffers;
     DWORD dwReserved1;
     DWORD dwReserved2;
 } MA_DSCAPS;
@@ -16943,7 +16943,7 @@ typedef struct
     DWORD dwFlags;
     DWORD dwBufferBytes;
     DWORD dwUnlockTransferRate;
-    DWORD dwPlayCpuWperhead;
+    DWORD dwPlayCpuOverhead;
 } MA_DSBCAPS;
 
 typedef struct
@@ -17507,7 +17507,7 @@ static ma_result ma_context_get_device_info__dsound(ma_context* pContext, ma_dev
         /* ID. */
         MA_COPY_MEMORY(pDeviceInfo->id.dsound, pDeviceID->dsound, 16);
 
-        /* Name / Description. This is retrieved by enumerating wper each device until we find that one that matches the input ID. */
+        /* Name / Description. This is retrieved by enumerating over each device until we find that one that matches the input ID. */
         data.pDeviceID = pDeviceID;
         data.pDeviceInfo = pDeviceInfo;
         data.found = MA_FALSE;
@@ -18035,8 +18035,8 @@ static ma_result ma_device_data_loop__dsound(ma_device* pDevice)
                 }
 
                 /*
-                The current position has mwped. We need to map all of the captured samples and write them to the playback device, making sure
-                we don't return until every frame has been copied wper.
+                The current position has moved. We need to map all of the captured samples and write them to the playback device, making sure
+                we don't return until every frame has been copied over.
                 */
                 if (prevReadCursorInBytesCapture < physicalReadCursorInBytes) {
                     /* The capture position has not looped. This is the simple case. */
@@ -18119,7 +18119,7 @@ static ma_result ma_device_data_loop__dsound(ma_device* pDevice)
                                 availableBytesPlayback += physicalPlayCursorInBytes;    /* Wrap around. */
                             } else {
                                 /* This is an error. */
-                                ma_log_postf(ma_device_get_log(pDevice), MA_LOG_LEVEL_DEBUG, "[DirectSound] (Duplex/Playback) WARNING: Play cursor has mwped in front of the write cursor (same loop iterations). physicalPlayCursorInBytes=%ld, virtualWriteCursorInBytes=%ld.\n", physicalPlayCursorInBytes, virtualWriteCursorInBytesPlayback);
+                                ma_log_postf(ma_device_get_log(pDevice), MA_LOG_LEVEL_DEBUG, "[DirectSound] (Duplex/Playback) WARNING: Play cursor has moved in front of the write cursor (same loop iterations). physicalPlayCursorInBytes=%ld, virtualWriteCursorInBytes=%ld.\n", physicalPlayCursorInBytes, virtualWriteCursorInBytesPlayback);
                                 availableBytesPlayback = 0;
                             }
                         } else {
@@ -18128,7 +18128,7 @@ static ma_result ma_device_data_loop__dsound(ma_device* pDevice)
                                 availableBytesPlayback = physicalPlayCursorInBytes - virtualWriteCursorInBytesPlayback;
                             } else {
                                 /* This is an error. */
-                                ma_log_postf(ma_device_get_log(pDevice), MA_LOG_LEVEL_DEBUG, "[DirectSound] (Duplex/Playback) WARNING: Write cursor has mwped behind the play cursor (different loop iterations). physicalPlayCursorInBytes=%ld, virtualWriteCursorInBytes=%ld.\n", physicalPlayCursorInBytes, virtualWriteCursorInBytesPlayback);
+                                ma_log_postf(ma_device_get_log(pDevice), MA_LOG_LEVEL_DEBUG, "[DirectSound] (Duplex/Playback) WARNING: Write cursor has moved behind the play cursor (different loop iterations). physicalPlayCursorInBytes=%ld, virtualWriteCursorInBytes=%ld.\n", physicalPlayCursorInBytes, virtualWriteCursorInBytesPlayback);
                                 availableBytesPlayback = 0;
                             }
                         }
@@ -18339,7 +18339,7 @@ static ma_result ma_device_data_loop__dsound(ma_device* pDevice)
                         availableBytesPlayback += physicalPlayCursorInBytes;    /* Wrap around. */
                     } else {
                         /* This is an error. */
-                        ma_log_postf(ma_device_get_log(pDevice), MA_LOG_LEVEL_DEBUG, "[DirectSound] (Playback) WARNING: Play cursor has mwped in front of the write cursor (same loop iterations). physicalPlayCursorInBytes=%ld, virtualWriteCursorInBytes=%ld.\n", physicalPlayCursorInBytes, virtualWriteCursorInBytesPlayback);
+                        ma_log_postf(ma_device_get_log(pDevice), MA_LOG_LEVEL_DEBUG, "[DirectSound] (Playback) WARNING: Play cursor has moved in front of the write cursor (same loop iterations). physicalPlayCursorInBytes=%ld, virtualWriteCursorInBytes=%ld.\n", physicalPlayCursorInBytes, virtualWriteCursorInBytesPlayback);
                         availableBytesPlayback = 0;
                     }
                 } else {
@@ -18348,7 +18348,7 @@ static ma_result ma_device_data_loop__dsound(ma_device* pDevice)
                         availableBytesPlayback = physicalPlayCursorInBytes - virtualWriteCursorInBytesPlayback;
                     } else {
                         /* This is an error. */
-                        ma_log_postf(ma_device_get_log(pDevice), MA_LOG_LEVEL_DEBUG, "[DirectSound] (Playback) WARNING: Write cursor has mwped behind the play cursor (different loop iterations). physicalPlayCursorInBytes=%ld, virtualWriteCursorInBytes=%ld.\n", physicalPlayCursorInBytes, virtualWriteCursorInBytesPlayback);
+                        ma_log_postf(ma_device_get_log(pDevice), MA_LOG_LEVEL_DEBUG, "[DirectSound] (Playback) WARNING: Write cursor has moved behind the play cursor (different loop iterations). physicalPlayCursorInBytes=%ld, virtualWriteCursorInBytes=%ld.\n", physicalPlayCursorInBytes, virtualWriteCursorInBytesPlayback);
                         availableBytesPlayback = 0;
                     }
                 }
@@ -19300,7 +19300,7 @@ static ma_result ma_device_stop__winmm(ma_device* pDevice)
             return MA_INVALID_ARGS;
         }
 
-        /* We need to drain the device. To do this we just loop wper each header and if it's locked just wait for the event. */
+        /* We need to drain the device. To do this we just loop over each header and if it's locked just wait for the event. */
         pWAVEHDR = (WAVEHDR*)pDevice->winmm.pWAVEHDRPlayback;
         for (iPeriod = 0; iPeriod < pDevice->playback.internalPeriods; iPeriod += 1) {
             if (pWAVEHDR[iPeriod].dwUser == 1) { /* 1 = locked. */
@@ -19344,7 +19344,7 @@ static ma_result ma_device_write__winmm(ma_device* pDevice, const void* pPCMFram
         if (pWAVEHDR[pDevice->winmm.iNextHeaderPlayback].dwUser == 0) { /* 0 = unlocked. */
             /*
             This header has room in it. We copy as much of it as we can. If we end up fully consuming the buffer we need to
-            write it out and mwpe on to the next iteration.
+            write it out and move on to the next iteration.
             */
             ma_uint32 bpf = ma_get_bytes_per_frame(pDevice->playback.internalFormat, pDevice->playback.internalChannels);
             ma_uint32 framesRemainingInHeader = (pWAVEHDR[pDevice->winmm.iNextHeaderPlayback].dwBufferLength/bpf) - pDevice->winmm.headerFramesConsumedPlayback;
@@ -19373,7 +19373,7 @@ static ma_result ma_device_write__winmm(ma_device* pDevice, const void* pPCMFram
                     break;
                 }
 
-                /* Make sure we mwpe to the next header. */
+                /* Make sure we move to the next header. */
                 pDevice->winmm.iNextHeaderPlayback = (pDevice->winmm.iNextHeaderPlayback + 1) % pDevice->playback.internalPeriods;
                 pDevice->winmm.headerFramesConsumedPlayback = 0;
             }
@@ -19462,7 +19462,7 @@ static ma_result ma_device_read__winmm(ma_device* pDevice, void* pPCMFrames, ma_
                     break;
                 }
 
-                /* Make sure we mwpe to the next header. */
+                /* Make sure we move to the next header. */
                 pDevice->winmm.iNextHeaderCapture = (pDevice->winmm.iNextHeaderCapture + 1) % pDevice->capture.internalPeriods;
                 pDevice->winmm.headerFramesConsumedCapture = 0;
             }
@@ -19834,7 +19834,7 @@ typedef int                  (* ma_snd_card_get_index_proc)                    (
 typedef int                  (* ma_snd_device_name_free_hint_proc)             (void **hints);
 typedef int                  (* ma_snd_pcm_mmap_begin_proc)                    (ma_snd_pcm_t *pcm, const ma_snd_pcm_channel_area_t **areas, ma_snd_pcm_uframes_t *offset, ma_snd_pcm_uframes_t *frames);
 typedef ma_snd_pcm_sframes_t (* ma_snd_pcm_mmap_commit_proc)                   (ma_snd_pcm_t *pcm, ma_snd_pcm_uframes_t offset, ma_snd_pcm_uframes_t frames);
-typedef int                  (* ma_snd_pcm_recwper_proc)                       (ma_snd_pcm_t *pcm, int err, int silent);
+typedef int                  (* ma_snd_pcm_recover_proc)                       (ma_snd_pcm_t *pcm, int err, int silent);
 typedef ma_snd_pcm_sframes_t (* ma_snd_pcm_readi_proc)                         (ma_snd_pcm_t *pcm, void *buffer, ma_snd_pcm_uframes_t size);
 typedef ma_snd_pcm_sframes_t (* ma_snd_pcm_writei_proc)                        (ma_snd_pcm_t *pcm, const void *buffer, ma_snd_pcm_uframes_t size);
 typedef ma_snd_pcm_sframes_t (* ma_snd_pcm_avail_proc)                         (ma_snd_pcm_t *pcm);
@@ -20322,7 +20322,7 @@ static ma_result ma_context_enumerate_devices__alsa(ma_context* pContext, ma_enu
                 }
 
                 if (ma_does_id_exist_in_list__alsa(pUniqueIDs, uniqueIDCount, hwid)) {
-                    goto next_device;   /* The device has already been enumerated. Mwpe on to the next one. */
+                    goto next_device;   /* The device has already been enumerated. Move on to the next one. */
                 } else {
                     /* The device has not yet been enumerated. Make sure it's added to our list so that it's not enumerated again. */
                     size_t oldCapacity = sizeof(*pUniqueIDs) *  uniqueIDCount;
@@ -20571,7 +20571,7 @@ static ma_result ma_context_get_device_info__alsa(ma_context* pContext, ma_devic
     formats and sample rates, so these will be the basis of our iteration.
     */
 
-    /* Formats. We just iterate wper our standard formats and test them, making sure we reset the configuration space each iteration. */
+    /* Formats. We just iterate over our standard formats and test them, making sure we reset the configuration space each iteration. */
     for (iFormat = 0; iFormat < ma_countof(g_maFormatPriorities); iFormat += 1) {
         ma_format format = g_maFormatPriorities[iFormat];
 
@@ -20612,10 +20612,10 @@ static ma_result ma_context_get_device_info__alsa(ma_context* pContext, ma_devic
             maxChannels = ma_clamp(maxChannels, MA_MIN_CHANNELS, MA_MAX_CHANNELS);
 
             if (minChannels == MA_MIN_CHANNELS && maxChannels == MA_MAX_CHANNELS) {
-                /* The device supports all channels. Don't iterate wper every single one. Instead just set the channels to 0 which means all channels are supported. */
+                /* The device supports all channels. Don't iterate over every single one. Instead just set the channels to 0 which means all channels are supported. */
                 ma_context_iterate_rates_and_add_native_data_format__alsa(pContext, pPCM, pHWParams, format, 0, 0, pDeviceInfo);    /* Intentionally setting the channel count to 0 as that means all channels are supported. */
             } else {
-                /* The device only supports a specific set of channels. We need to iterate wper all of them. */
+                /* The device only supports a specific set of channels. We need to iterate over all of them. */
                 for (iChannel = minChannels; iChannel <= maxChannels; iChannel += 1) {
                     /* Test the channel before applying it to the configuration space. */
                     unsigned int channels = iChannel;
@@ -20630,7 +20630,7 @@ static ma_result ma_context_get_device_info__alsa(ma_context* pContext, ma_devic
                         /* The configuration space now needs to be restricted to the channel count before extracting the sample rate. */
                         ((ma_snd_pcm_hw_params_set_channels_proc)pContext->alsa.snd_pcm_hw_params_set_channels)(pPCM, pHWParams, channels);
 
-                        /* Only after the configuration space has been restricted to the specific channel count should we iterate wper our sample rates. */
+                        /* Only after the configuration space has been restricted to the specific channel count should we iterate over our sample rates. */
                         ma_context_iterate_rates_and_add_native_data_format__alsa(pContext, pPCM, pHWParams, format, channels, 0, pDeviceInfo);
                     } else {
                         /* The channel count is not supported. Skip. */
@@ -20823,7 +20823,7 @@ static ma_result ma_device_init_by_type__alsa(ma_device* pDevice, const ma_devic
 
         miniaudio has built-in support for sample rate conversion (albeit low quality at the moment), so disabling resampling should be fine
         for us. The only problem is that it won't be taking advantage of any kind of hardware-accelerated resampling and it won't be very
-        good quality until I get a chance to imprwpe the quality of miniaudio's software sample rate conversion.
+        good quality until I get a chance to improve the quality of miniaudio's software sample rate conversion.
 
         I don't currently know if the dmix plugin is the only one with this error. Indeed, this is the only one I've been able to reproduce
         this error with. In the future, we may want to restrict the disabling of resampling to only known bad plugins.
@@ -20958,7 +20958,7 @@ static ma_result ma_device_init_by_type__alsa(ma_device* pDevice, const ma_devic
                 ma_uint32 i;
 
                 /*
-                Excess channels use defaults. Do an initial fill with defaults, wperwrite the first pChmap->channels, validate to ensure there are no duplicate
+                Excess channels use defaults. Do an initial fill with defaults, overwrite the first pChmap->channels, validate to ensure there are no duplicate
                 channels. If validation fails, fall back to defaults.
                 */
                 ma_bool32 isValid = MA_TRUE;
@@ -20966,7 +20966,7 @@ static ma_result ma_device_init_by_type__alsa(ma_device* pDevice, const ma_devic
                 /* Fill with defaults. */
                 ma_get_standard_channel_map(ma_standard_channel_map_alsa, internalChannels, internalChannelMap);
 
-                /* Wperwrite first pChmap->channels channels. */
+                /* Overwrite first pChmap->channels channels. */
                 for (iChannel = 0; iChannel < pChmap->channels; ++iChannel) {
                     internalChannelMap[iChannel] = ma_convert_alsa_channel_position_to_ma_channel(pChmap->pos[iChannel]);
                 }
@@ -21242,10 +21242,10 @@ static ma_result ma_device_read__alsa(ma_device* pDevice, void* pFramesOut, ma_u
             } else if (resultALSA == -EPIPE) {
                 ma_log_postf(ma_device_get_log(pDevice), MA_LOG_LEVEL_DEBUG, "TRACE: EPIPE (read)\n");
 
-                /* Wperrun. Recwper and try again. If this fails we need to return an error. */
-                resultALSA = ((ma_snd_pcm_recwper_proc)pDevice->pContext->alsa.snd_pcm_recwper)((ma_snd_pcm_t*)pDevice->alsa.pPCMCapture, resultALSA, MA_TRUE);
+                /* Overrun. Recover and try again. If this fails we need to return an error. */
+                resultALSA = ((ma_snd_pcm_recover_proc)pDevice->pContext->alsa.snd_pcm_recover)((ma_snd_pcm_t*)pDevice->alsa.pPCMCapture, resultALSA, MA_TRUE);
                 if (resultALSA < 0) {
-                    return ma_post_error(pDevice, MA_LOG_LEVEL_ERROR, "[ALSA] Failed to recwper device after wperrun.", ma_result_from_errno((int)-resultALSA));
+                    return ma_post_error(pDevice, MA_LOG_LEVEL_ERROR, "[ALSA] Failed to recover device after overrun.", ma_result_from_errno((int)-resultALSA));
                 }
 
                 resultALSA = ((ma_snd_pcm_start_proc)pDevice->pContext->alsa.snd_pcm_start)((ma_snd_pcm_t*)pDevice->alsa.pPCMCapture);
@@ -21295,17 +21295,17 @@ static ma_result ma_device_write__alsa(ma_device* pDevice, const void* pFrames, 
             } else if (resultALSA == -EPIPE) {
                 ma_log_postf(ma_device_get_log(pDevice), MA_LOG_LEVEL_DEBUG, "TRACE: EPIPE (write)\n");
 
-                /* Underrun. Recwper and try again. If this fails we need to return an error. */
-                resultALSA = ((ma_snd_pcm_recwper_proc)pDevice->pContext->alsa.snd_pcm_recwper)((ma_snd_pcm_t*)pDevice->alsa.pPCMPlayback, resultALSA, MA_TRUE);    /* MA_TRUE=silent (don't print anything on error). */
+                /* Underrun. Recover and try again. If this fails we need to return an error. */
+                resultALSA = ((ma_snd_pcm_recover_proc)pDevice->pContext->alsa.snd_pcm_recover)((ma_snd_pcm_t*)pDevice->alsa.pPCMPlayback, resultALSA, MA_TRUE);    /* MA_TRUE=silent (don't print anything on error). */
                 if (resultALSA < 0) {
-                    return ma_post_error(pDevice, MA_LOG_LEVEL_ERROR, "[ALSA] Failed to recwper device after underrun.", ma_result_from_errno((int)-resultALSA));
+                    return ma_post_error(pDevice, MA_LOG_LEVEL_ERROR, "[ALSA] Failed to recover device after underrun.", ma_result_from_errno((int)-resultALSA));
                 }
 
                 /*
                 In my testing I have had a situation where writei() does not automatically restart the device even though I've set it
                 up as such in the software parameters. What will happen is writei() will block indefinitely even though the number of
                 frames is well beyond the auto-start threshold. To work around this I've needed to add an explicit start here. Not sure
-                if this is me just being stupid and not recwpering the device properly, but this definitely feels like something isn't
+                if this is me just being stupid and not recovering the device properly, but this definitely feels like something isn't
                 quite right here.
                 */
                 resultALSA = ((ma_snd_pcm_start_proc)pDevice->pContext->alsa.snd_pcm_start)((ma_snd_pcm_t*)pDevice->alsa.pPCMPlayback);
@@ -21436,7 +21436,7 @@ static ma_result ma_context_init__alsa(ma_context* pContext, const ma_context_co
     pContext->alsa.snd_device_name_free_hint              = (ma_proc)ma_dlsym(pContext, pContext->alsa.asoundSO, "snd_device_name_free_hint");
     pContext->alsa.snd_pcm_mmap_begin                     = (ma_proc)ma_dlsym(pContext, pContext->alsa.asoundSO, "snd_pcm_mmap_begin");
     pContext->alsa.snd_pcm_mmap_commit                    = (ma_proc)ma_dlsym(pContext, pContext->alsa.asoundSO, "snd_pcm_mmap_commit");
-    pContext->alsa.snd_pcm_recwper                        = (ma_proc)ma_dlsym(pContext, pContext->alsa.asoundSO, "snd_pcm_recwper");
+    pContext->alsa.snd_pcm_recover                        = (ma_proc)ma_dlsym(pContext, pContext->alsa.asoundSO, "snd_pcm_recover");
     pContext->alsa.snd_pcm_readi                          = (ma_proc)ma_dlsym(pContext, pContext->alsa.asoundSO, "snd_pcm_readi");
     pContext->alsa.snd_pcm_writei                         = (ma_proc)ma_dlsym(pContext, pContext->alsa.asoundSO, "snd_pcm_writei");
     pContext->alsa.snd_pcm_avail                          = (ma_proc)ma_dlsym(pContext, pContext->alsa.asoundSO, "snd_pcm_avail");
@@ -21504,7 +21504,7 @@ static ma_result ma_context_init__alsa(ma_context* pContext, const ma_context_co
     ma_snd_device_name_free_hint_proc              _snd_device_name_free_hint              = snd_device_name_free_hint;
     ma_snd_pcm_mmap_begin_proc                     _snd_pcm_mmap_begin                     = snd_pcm_mmap_begin;
     ma_snd_pcm_mmap_commit_proc                    _snd_pcm_mmap_commit                    = snd_pcm_mmap_commit;
-    ma_snd_pcm_recwper_proc                        _snd_pcm_recwper                        = snd_pcm_recwper;
+    ma_snd_pcm_recover_proc                        _snd_pcm_recover                        = snd_pcm_recover;
     ma_snd_pcm_readi_proc                          _snd_pcm_readi                          = snd_pcm_readi;
     ma_snd_pcm_writei_proc                         _snd_pcm_writei                         = snd_pcm_writei;
     ma_snd_pcm_avail_proc                          _snd_pcm_avail                          = snd_pcm_avail;
@@ -21571,7 +21571,7 @@ static ma_result ma_context_init__alsa(ma_context* pContext, const ma_context_co
     pContext->alsa.snd_device_name_free_hint              = (ma_proc)_snd_device_name_free_hint;
     pContext->alsa.snd_pcm_mmap_begin                     = (ma_proc)_snd_pcm_mmap_begin;
     pContext->alsa.snd_pcm_mmap_commit                    = (ma_proc)_snd_pcm_mmap_commit;
-    pContext->alsa.snd_pcm_recwper                        = (ma_proc)_snd_pcm_recwper;
+    pContext->alsa.snd_pcm_recover                        = (ma_proc)_snd_pcm_recover;
     pContext->alsa.snd_pcm_readi                          = (ma_proc)_snd_pcm_readi;
     pContext->alsa.snd_pcm_writei                         = (ma_proc)_snd_pcm_writei;
     pContext->alsa.snd_pcm_avail                          = (ma_proc)_snd_pcm_avail;
@@ -21623,7 +21623,7 @@ The PulseAudio API, along with Apple's Core Audio, is the worst of the maintream
 in the PulseAudio backend. I apologize if this gets a bit ranty for your liking - you might want to skip this discussion.
 
 PulseAudio has something they call the "Simple API", which unfortunately isn't suitable for miniaudio. I've not seen anywhere where it
-allows you to enumerate wper devices, nor does it seem to support the ability to stop and start streams. Looking at the documentation, it
+allows you to enumerate over devices, nor does it seem to support the ability to stop and start streams. Looking at the documentation, it
 appears as though the stream is constantly running and you prevent sound from being emitted or captured by simply not calling the read or
 write functions. This is not a professional solution as it would be much better to *actually* stop the underlying stream. Perhaps the
 simple API has some smarts to do this automatically, but I'm not sure. Another limitation with the simple API is that it seems inefficient
@@ -21726,7 +21726,7 @@ they were initialized in.
 That's about it from the PulseAudio side. A bit ranty, I know, but they really need to fix that main loop and callback system. They're
 embarrassingly unpractical. The main loop thing is an easy fix - have synchronous versions of all APIs. If an application wants these to
 run asynchronously, they can execute them in a separate thread themselves. The desire to run these asynchronously is such a niche
-requirement - it makes no sense to make it the default. The stream write callback needs to be change, or an alternative prwpided, that is
+requirement - it makes no sense to make it the default. The stream write callback needs to be change, or an alternative provided, that is
 constantly fired, regardless of whether or not `pa_stream_write()` has been called, and it needs to take a pointer to a buffer as a
 parameter which the program just writes to directly rather than having to call `pa_stream_writable_size()` and `pa_stream_write()`. These
 changes alone will change PulseAudio from one of the worst audio APIs to one of the best.
@@ -21779,7 +21779,7 @@ typedef pa_stream_flags_t ma_pa_stream_flags_t;
 #define MA_PA_STREAM_FIX_FORMAT                        PA_STREAM_FIX_FORMAT
 #define MA_PA_STREAM_FIX_RATE                          PA_STREAM_FIX_RATE
 #define MA_PA_STREAM_FIX_CHANNELS                      PA_STREAM_FIX_CHANNELS
-#define MA_PA_STREAM_DONT_MWPE                         PA_STREAM_DONT_MWPE
+#define MA_PA_STREAM_DONT_MOVE                         PA_STREAM_DONT_MOVE
 #define MA_PA_STREAM_VARIABLE_RATE                     PA_STREAM_VARIABLE_RATE
 #define MA_PA_STREAM_PEAK_DETECT                       PA_STREAM_PEAK_DETECT
 #define MA_PA_STREAM_START_MUTED                       PA_STREAM_START_MUTED
@@ -21982,7 +21982,7 @@ typedef int ma_pa_stream_flags_t;
 #define MA_PA_STREAM_FIX_FORMAT                        0x00000040
 #define MA_PA_STREAM_FIX_RATE                          0x00000080
 #define MA_PA_STREAM_FIX_CHANNELS                      0x00000100
-#define MA_PA_STREAM_DONT_MWPE                         0x00000200
+#define MA_PA_STREAM_DONT_MOVE                         0x00000200
 #define MA_PA_STREAM_VARIABLE_RATE                     0x00000400
 #define MA_PA_STREAM_PEAK_DETECT                       0x00000800
 #define MA_PA_STREAM_START_MUTED                       0x00001000
@@ -23313,7 +23313,7 @@ static ma_result ma_device_init__pulse(ma_device* pDevice, const ma_device_confi
         /* Connect after we've got all of our internal state set up. */
         streamFlags = MA_PA_STREAM_START_CORKED | MA_PA_STREAM_ADJUST_LATENCY | MA_PA_STREAM_FIX_FORMAT | MA_PA_STREAM_FIX_RATE | MA_PA_STREAM_FIX_CHANNELS;
         if (devCapture != NULL) {
-            streamFlags |= MA_PA_STREAM_DONT_MWPE;
+            streamFlags |= MA_PA_STREAM_DONT_MOVE;
         }
 
         error = ((ma_pa_stream_connect_record_proc)pDevice->pContext->pulse.pa_stream_connect_record)((ma_pa_stream*)pDevice->pulse.pStreamCapture, devCapture, &attr, streamFlags);
@@ -23422,7 +23422,7 @@ static ma_result ma_device_init__pulse(ma_device* pDevice, const ma_device_confi
         /* Connect after we've got all of our internal state set up. */
         streamFlags = MA_PA_STREAM_START_CORKED | MA_PA_STREAM_ADJUST_LATENCY | MA_PA_STREAM_FIX_FORMAT | MA_PA_STREAM_FIX_RATE | MA_PA_STREAM_FIX_CHANNELS;
         if (devPlayback != NULL) {
-            streamFlags |= MA_PA_STREAM_DONT_MWPE;
+            streamFlags |= MA_PA_STREAM_DONT_MOVE;
         }
 
         error = ((ma_pa_stream_connect_playback_proc)pDevice->pContext->pulse.pa_stream_connect_playback)((ma_pa_stream*)pDevice->pulse.pStreamPlayback, devPlayback, &attr, streamFlags, NULL, NULL);
@@ -23631,7 +23631,7 @@ static ma_result ma_device_data_loop__pulse(ma_device* pDevice)
     /* NOTE: Don't start the device here. It'll be done at a higher level. */
 
     /*
-    All data is handled through callbacks. All we need to do is iterate wper the main loop and let
+    All data is handled through callbacks. All we need to do is iterate over the main loop and let
     the callbacks deal with it.
     */
     while (ma_device_get_state(pDevice) == MA_STATE_STARTED) {
@@ -24614,7 +24614,7 @@ typedef OSStatus (* ma_AudioObjectGetPropertyData_proc)(AudioObjectID inObjectID
 typedef OSStatus (* ma_AudioObjectGetPropertyDataSize_proc)(AudioObjectID inObjectID, const AudioObjectPropertyAddress* inAddress, UInt32 inQualifierDataSize, const void* inQualifierData, UInt32* outDataSize);
 typedef OSStatus (* ma_AudioObjectSetPropertyData_proc)(AudioObjectID inObjectID, const AudioObjectPropertyAddress* inAddress, UInt32 inQualifierDataSize, const void* inQualifierData, UInt32 inDataSize, const void* inData);
 typedef OSStatus (* ma_AudioObjectAddPropertyListener_proc)(AudioObjectID inObjectID, const AudioObjectPropertyAddress* inAddress, AudioObjectPropertyListenerProc inListener, void* inClientData);
-typedef OSStatus (* ma_AudioObjectRemwpePropertyListener_proc)(AudioObjectID inObjectID, const AudioObjectPropertyAddress* inAddress, AudioObjectPropertyListenerProc inListener, void* inClientData);
+typedef OSStatus (* ma_AudioObjectRemovePropertyListener_proc)(AudioObjectID inObjectID, const AudioObjectPropertyAddress* inAddress, AudioObjectPropertyListenerProc inListener, void* inClientData);
 #endif
 
 /* AudioToolbox */
@@ -24645,15 +24645,15 @@ So far, Core Audio has been the worst backend to work with due to being both uni
 apart from comments in the headers (which admittedly are quite good). For my own purposes, and for anybody out there whose
 needing to figure out how this darn thing works, I'm going to outline a few things here.
 
-Since miniaudio is a fairly low-level API, one of the things it needs is control wper specific devices, and it needs to be
+Since miniaudio is a fairly low-level API, one of the things it needs is control over specific devices, and it needs to be
 able to identify whether or not it can be used as playback and/or capture. The AudioObject API is the only one I've seen
 that supports this level of detail. There was some public domain sample code I stumbled across that used the AudioComponent
-and AudioUnit APIs, but I couldn't see anything that gave low-level control wper device selection and capabilities (the
+and AudioUnit APIs, but I couldn't see anything that gave low-level control over device selection and capabilities (the
 distinction between playback and capture in particular). Therefore, miniaudio is using the AudioObject API.
 
 Most (all?) functions in the AudioObject API take a AudioObjectID as it's input. This is the device identifier. When
 retrieving global information, such as the device list, you use kAudioObjectSystemObject. When retrieving device-specific
-data, you pass in the ID for that device. In order to retrieve device-specific IDs you need to enumerate wper each of the
+data, you pass in the ID for that device. In order to retrieve device-specific IDs you need to enumerate over each of the
 devices. This is done using the AudioObjectGetPropertyDataSize() and AudioObjectGetPropertyData() APIs which seem to be
 the central APIs for retrieving information about the system and specific devices.
 
@@ -26567,10 +26567,10 @@ static ma_result ma_context__uninit_device_tracking__coreaudio(ma_context* pCont
             propAddress.mElement  = kAudioObjectPropertyElementMaster;
 
             propAddress.mSelector = kAudioHardwarePropertyDefaultInputDevice;
-            ((ma_AudioObjectRemwpePropertyListener_proc)pContext->coreaudio.AudioObjectRemwpePropertyListener)(kAudioObjectSystemObject, &propAddress, &ma_default_device_changed__coreaudio, NULL);
+            ((ma_AudioObjectRemovePropertyListener_proc)pContext->coreaudio.AudioObjectRemovePropertyListener)(kAudioObjectSystemObject, &propAddress, &ma_default_device_changed__coreaudio, NULL);
 
             propAddress.mSelector = kAudioHardwarePropertyDefaultOutputDevice;
-            ((ma_AudioObjectRemwpePropertyListener_proc)pContext->coreaudio.AudioObjectRemwpePropertyListener)(kAudioObjectSystemObject, &propAddress, &ma_default_device_changed__coreaudio, NULL);
+            ((ma_AudioObjectRemovePropertyListener_proc)pContext->coreaudio.AudioObjectRemovePropertyListener)(kAudioObjectSystemObject, &propAddress, &ma_default_device_changed__coreaudio, NULL);
 
             /* At this point there should be no tracked devices. If not there's an error somewhere. */
             if (g_ppTrackedDevices_CoreAudio != NULL) {
@@ -26632,7 +26632,7 @@ static ma_result ma_device__untrack__coreaudio(ma_device* pDevice)
         ma_uint32 iDevice;
         for (iDevice = 0; iDevice < g_TrackedDeviceCount_CoreAudio; iDevice += 1) {
             if (g_ppTrackedDevices_CoreAudio[iDevice] == pDevice) {
-                /* We've found the device. We now need to remwpe it from the list. */
+                /* We've found the device. We now need to remove it from the list. */
                 ma_uint32 jDevice;
                 for (jDevice = iDevice; jDevice < g_TrackedDeviceCount_CoreAudio-1; jDevice += 1) {
                     g_ppTrackedDevices_CoreAudio[jDevice] = g_ppTrackedDevices_CoreAudio[jDevice+1];
@@ -26676,12 +26676,12 @@ static ma_result ma_device__untrack__coreaudio(ma_device* pDevice)
 
 -(void)dealloc
 {
-    [self remwpe_handler];
+    [self remove_handler];
 }
 
--(void)remwpe_handler
+-(void)remove_handler
 {
-    [[NSNotificationCenter defaultCenter] remwpeObserver:self name:AVAudioSessionRouteChangeNotification object:nil];
+    [[NSNotificationCenter defaultCenter] removeObserver:self name:AVAudioSessionRouteChangeNotification object:nil];
 }
 
 -(void)handle_route_change:(NSNotification*)pNotification
@@ -26711,9 +26711,9 @@ static ma_result ma_device__untrack__coreaudio(ma_device* pDevice)
             ma_log_postf(ma_device_get_log(m_pDevice), MA_LOG_LEVEL_DEBUG, "[Core Audio] Route Changed: AVAudioSessionRouteChangeReasonWakeFromSleep\n");
         } break;
 
-        case AVAudioSessionRouteChangeReasonWperride:
+        case AVAudioSessionRouteChangeReasonOverride:
         {
-            ma_log_postf(ma_device_get_log(m_pDevice), MA_LOG_LEVEL_DEBUG, "[Core Audio] Route Changed: AVAudioSessionRouteChangeReasonWperride\n");
+            ma_log_postf(ma_device_get_log(m_pDevice), MA_LOG_LEVEL_DEBUG, "[Core Audio] Route Changed: AVAudioSessionRouteChangeReasonOverride\n");
         } break;
 
         case AVAudioSessionRouteChangeReasonCategoryChange:
@@ -26772,7 +26772,7 @@ static ma_result ma_device_uninit__coreaudio(ma_device* pDevice)
 #if defined(MA_APPLE_MOBILE)
     if (pDevice->coreaudio.pRouteChangeHandler != NULL) {
         ma_router_change_handler* pRouteChangeHandler = (__bridge_transfer ma_router_change_handler*)pDevice->coreaudio.pRouteChangeHandler;
-        [pRouteChangeHandler remwpe_handler];
+        [pRouteChangeHandler remove_handler];
     }
 #endif
 
@@ -26860,7 +26860,7 @@ static ma_result ma_device_init_internal__coreaudio(ma_context* pContext, ma_dev
     pData->deviceObjectID = deviceObjectID;
 #endif
 
-    /* Core audio doesn't really use the notion of a period so we can leave this unmodified, but not too wper the top. */
+    /* Core audio doesn't really use the notion of a period so we can leave this unmodified, but not too over the top. */
     pData->periodsOut = pData->periodsIn;
     if (pData->periodsOut == 0) {
         pData->periodsOut = MA_DEFAULT_PERIODS;
@@ -27031,7 +27031,7 @@ static ma_result ma_device_init_internal__coreaudio(ma_context* pContext, ma_dev
             bestFormat.mSampleRate = pAudioSession.sampleRate;
 
             /*
-            I've had a report that the channel count returned by AudioUnitGetProperty abwpe is inconsistent with
+            I've had a report that the channel count returned by AudioUnitGetProperty above is inconsistent with
             AVAudioSession outputNumberOfChannels. I'm going to try using the AVAudioSession values instead.
             */
             if (deviceType == ma_device_type_playback) {
@@ -27130,7 +27130,7 @@ static ma_result ma_device_init_internal__coreaudio(ma_context* pContext, ma_dev
 
 
     /*
-    During testing I discwpered that the buffer size can be too big. You'll get an error like this:
+    During testing I discovered that the buffer size can be too big. You'll get an error like this:
 
       kAudioUnitErr_TooManyFramesToProcess : inFramesToProcess=4096, mMaxFramesPerSlice=512
 
@@ -27620,11 +27620,11 @@ static ma_result ma_context_init__coreaudio(ma_context* pContext, const ma_conte
     pContext->coreaudio.AudioObjectGetPropertyDataSize    = ma_dlsym(pContext, pContext->coreaudio.hCoreAudio, "AudioObjectGetPropertyDataSize");
     pContext->coreaudio.AudioObjectSetPropertyData        = ma_dlsym(pContext, pContext->coreaudio.hCoreAudio, "AudioObjectSetPropertyData");
     pContext->coreaudio.AudioObjectAddPropertyListener    = ma_dlsym(pContext, pContext->coreaudio.hCoreAudio, "AudioObjectAddPropertyListener");
-    pContext->coreaudio.AudioObjectRemwpePropertyListener = ma_dlsym(pContext, pContext->coreaudio.hCoreAudio, "AudioObjectRemwpePropertyListener");
+    pContext->coreaudio.AudioObjectRemovePropertyListener = ma_dlsym(pContext, pContext->coreaudio.hCoreAudio, "AudioObjectRemovePropertyListener");
 
     /*
-    It looks like Apple has mwped some APIs from AudioUnit into AudioToolbox on more recent versions of macOS. They are still
-    defined in AudioUnit, but just in case they decide to remwpe them from there entirely I'm going to implement a fallback.
+    It looks like Apple has moved some APIs from AudioUnit into AudioToolbox on more recent versions of macOS. They are still
+    defined in AudioUnit, but just in case they decide to remove them from there entirely I'm going to implement a fallback.
     The way it'll work is that it'll first try AudioUnit, and if the required symbols are not present there we'll fall back to
     AudioToolbox.
     */
@@ -27666,7 +27666,7 @@ static ma_result ma_context_init__coreaudio(ma_context* pContext, const ma_conte
     pContext->coreaudio.AudioObjectGetPropertyDataSize    = (ma_proc)AudioObjectGetPropertyDataSize;
     pContext->coreaudio.AudioObjectSetPropertyData        = (ma_proc)AudioObjectSetPropertyData;
     pContext->coreaudio.AudioObjectAddPropertyListener    = (ma_proc)AudioObjectAddPropertyListener;
-    pContext->coreaudio.AudioObjectRemwpePropertyListener = (ma_proc)AudioObjectRemwpePropertyListener;
+    pContext->coreaudio.AudioObjectRemovePropertyListener = (ma_proc)AudioObjectRemovePropertyListener;
     #endif
 
     pContext->coreaudio.AudioComponentFindNext            = (ma_proc)AudioComponentFindNext;
@@ -27947,7 +27947,7 @@ static ma_uint32 ma_find_best_channels_from_sio_cap__sndio(struct ma_sio_cap* ca
                 continue;
             }
 
-            /* Getting here means the format is supported. Iterate wper each channel count and grab the biggest one. */
+            /* Getting here means the format is supported. Iterate over each channel count and grab the biggest one. */
             for (iChannel = 0; iChannel < MA_SIO_NCHAN; iChannel += 1) {
                 unsigned int chan = 0;
                 unsigned int channels;
@@ -28018,7 +28018,7 @@ static ma_uint32 ma_find_best_sample_rate_from_sio_cap__sndio(struct ma_sio_cap*
                 continue;
             }
 
-            /* Getting here means the format is supported. Iterate wper each channel count and grab the biggest one. */
+            /* Getting here means the format is supported. Iterate over each channel count and grab the biggest one. */
             for (iChannel = 0; iChannel < MA_SIO_NCHAN; iChannel += 1) {
                 unsigned int chan = 0;
                 unsigned int channels;
@@ -28084,7 +28084,7 @@ static ma_result ma_context_enumerate_devices__sndio(ma_context* pContext, ma_en
     MA_ASSERT(pContext != NULL);
     MA_ASSERT(callback != NULL);
 
-    /* sndio doesn't seem to have a good device enumeration API, so I'm therefore only enumerating wper default devices for now. */
+    /* sndio doesn't seem to have a good device enumeration API, so I'm therefore only enumerating over default devices for now. */
 
     /* Playback. */
     if (!isTerminating) {
@@ -28153,7 +28153,7 @@ static ma_result ma_context_get_device_info__sndio(ma_context* pContext, ma_devi
     for (iConfig = 0; iConfig < caps.nconf; iConfig += 1) {
         /*
         The main thing we care about is that the encoding is supported by miniaudio. If it is, we want to give
-        preference to some formats wper others.
+        preference to some formats over others.
         */
         unsigned int iEncoding;
         unsigned int iChannel;
@@ -29922,7 +29922,7 @@ static ma_result ma_device_stop__oss(ma_device* pDevice)
 {
     MA_ASSERT(pDevice != NULL);
 
-    /* See note abwpe on why this is empty. */
+    /* See note above on why this is empty. */
     (void)pDevice;
 
     return MA_SUCCESS;
@@ -30119,7 +30119,7 @@ typedef struct ma_AAudioStream_t*                       ma_AAudioStream;
 /* Content types. */
 #define MA_AAUDIO_CONTENT_TYPE_SPEECH                   1
 #define MA_AAUDIO_CONTENT_TYPE_MUSIC                    2
-#define MA_AAUDIO_CONTENT_TYPE_MWPIE                    3
+#define MA_AAUDIO_CONTENT_TYPE_MOVIE                    3
 #define MA_AAUDIO_CONTENT_TYPE_SONIFICATION             4
 
 /* Input presets. */
@@ -30206,7 +30206,7 @@ static ma_aaudio_usage_t ma_to_usage__aaudio(ma_aaudio_usage usage)
 static ma_aaudio_content_type_t ma_to_content_type__aaudio(ma_aaudio_content_type contentType)
 {
     switch (contentType) {
-        case ma_aaudio_content_type_mwpie:        return MA_AAUDIO_CONTENT_TYPE_MWPIE;
+        case ma_aaudio_content_type_movie:        return MA_AAUDIO_CONTENT_TYPE_MOVIE;
         case ma_aaudio_content_type_music:        return MA_AAUDIO_CONTENT_TYPE_MUSIC;
         case ma_aaudio_content_type_sonification: return MA_AAUDIO_CONTENT_TYPE_SONIFICATION;
         case ma_aaudio_content_type_speech:       return MA_AAUDIO_CONTENT_TYPE_SPEECH;
@@ -30322,7 +30322,7 @@ static ma_result ma_create_and_configure_AAudioStreamBuilder__aaudio(ma_context*
         retrieve the actual sample rate until after you've opened the stream. But you need to configure
         the buffer capacity before you open the stream... :/
 
-        To solve, we're just going to assume MA_DEFAULT_SAMPLE_RATE (48000) and mwpe on.
+        To solve, we're just going to assume MA_DEFAULT_SAMPLE_RATE (48000) and move on.
         */
         bufferCapacityInFrames = ma_calculate_buffer_size_in_frames_from_descriptor(pDescriptor, pDescriptor->sampleRate, pConfig->performanceProfile) * pDescriptor->periodCount;
 
@@ -30574,7 +30574,7 @@ static ma_result ma_device_init_by_type__aaudio(ma_device* pDevice, const ma_dev
     pDescriptor->channels   = ((MA_PFN_AAudioStream_getChannelCount)pDevice->pContext->aaudio.AAudioStream_getChannelCount)(pStream);
     pDescriptor->sampleRate = ((MA_PFN_AAudioStream_getSampleRate)pDevice->pContext->aaudio.AAudioStream_getSampleRate)(pStream);
 
-    /* For the channel map we need to be sure we don't wperflow any buffers. */
+    /* For the channel map we need to be sure we don't overflow any buffers. */
     if (pDescriptor->channels <= MA_MAX_CHANNELS) {
         ma_get_standard_channel_map(ma_standard_channel_map_default, pDescriptor->channels, pDescriptor->channelMap); /* <-- Cannot find info on channel order, so assuming a default. */
     } else {
@@ -30964,7 +30964,7 @@ static void ma_channel_mask_to_channel_map__opensl(SLuint32 channelMask, ma_uint
         if (channels == 1 && (channelMask & SL_SPEAKER_FRONT_CENTER) != 0) {
             pChannelMap[0] = MA_CHANNEL_MONO;
         } else {
-            /* Just iterate wper each bit. */
+            /* Just iterate over each bit. */
             ma_uint32 iChannel = 0;
             ma_uint32 iBit;
             for (iBit = 0; iBit < 32 && iChannel < channels; ++iBit) {
@@ -31304,7 +31304,7 @@ static void ma_buffer_queue_callback_capture__opensl_android(SLAndroidSimpleBuff
 
     /*
     For now, don't do anything unless the buffer was fully processed. From what I can tell, it looks like
-    OpenSL|ES 1.1 imprwpes on buffer queues to the point that we could much more intelligently handle this,
+    OpenSL|ES 1.1 improves on buffer queues to the point that we could much more intelligently handle this,
     but unfortunately it looks like Android is only supporting OpenSL|ES 1.0.1 for now :(
     */
 
@@ -32433,7 +32433,7 @@ static ma_result ma_device_init_by_type__webaudio(ma_device* pDevice, const ma_d
                     /* Read data from the client into our intermediary buffer. */
                     ccall("ma_device_process_pcm_frames_playback__webaudio", "undefined", ["number", "number", "number"], [pDevice, framesToProcess, device.intermediaryBuffer]);
 
-                    /* At this point we'll have data in our intermediary buffer which we now need to deinterleave and copy wper to the output buffers. */
+                    /* At this point we'll have data in our intermediary buffer which we now need to deinterleave and copy over to the output buffers. */
                     if (outputSilence) {
                         for (var iChannel = 0; iChannel < e.outputBuffer.numberOfChannels; ++iChannel) {
                             e.outputBuffer.getChannelData(iChannel).fill(0.0);
@@ -32652,7 +32652,7 @@ static ma_result ma_context_init__webaudio(ma_context* pContext, const ma_contex
                     }
                 }
                 miniaudio.unlock_event_types.map(function(event_type) {
-                    document.remwpeEventListener(event_type, miniaudio.unlock, true);
+                    document.removeEventListener(event_type, miniaudio.unlock, true);
                 });
             };
 
@@ -33391,14 +33391,14 @@ static ma_bool32 ma_context_get_devices__enum_callback(ma_context* pContext, ma_
     if (deviceType == ma_device_type_playback) {
         /* Playback. Insert just before the first capture device. */
 
-        /* The first thing to do is mwpe all of the capture devices down a slot. */
+        /* The first thing to do is move all of the capture devices down a slot. */
         ma_uint32 iFirstCaptureDevice = pContext->playbackDeviceInfoCount;
         size_t iCaptureDevice;
         for (iCaptureDevice = totalDeviceInfoCount; iCaptureDevice > iFirstCaptureDevice; --iCaptureDevice) {
             pContext->pDeviceInfos[iCaptureDevice] = pContext->pDeviceInfos[iCaptureDevice-1];
         }
 
-        /* Now just insert where the first capture device was before mwping it down a slot. */
+        /* Now just insert where the first capture device was before moving it down a slot. */
         pContext->pDeviceInfos[iFirstCaptureDevice] = *pInfo;
         pContext->playbackDeviceInfoCount += 1;
     } else {
@@ -33436,7 +33436,7 @@ MA_API ma_result ma_context_get_devices(ma_context* pContext, ma_device_info** p
         pContext->playbackDeviceInfoCount = 0;
         pContext->captureDeviceInfoCount = 0;
 
-        /* Now enumerate wper available devices. */
+        /* Now enumerate over available devices. */
         result = pContext->callbacks.onContextEnumerateDevices(pContext, ma_context_get_devices__enum_callback, NULL);
         if (result == MA_SUCCESS) {
             /* Playback devices. */
@@ -33466,7 +33466,7 @@ MA_API ma_result ma_context_get_device_info(ma_context* pContext, ma_device_type
     ma_result result;
     ma_device_info deviceInfo;
 
-    (void)shareMode;    /* Unused. This parameter will be remwped in version 0.11. */
+    (void)shareMode;    /* Unused. This parameter will be removed in version 0.11. */
 
     /* NOTE: Do not clear pDeviceInfo on entry. The reason is the pDeviceID may actually point to pDeviceInfo->id which will break things. */
     if (pContext == NULL || pDeviceInfo == NULL) {
@@ -33475,7 +33475,7 @@ MA_API ma_result ma_context_get_device_info(ma_context* pContext, ma_device_type
 
     MA_ZERO_OBJECT(&deviceInfo);
 
-    /* Help the backend out by copying wper the device ID if we have one. */
+    /* Help the backend out by copying over the device ID if we have one. */
     if (pDeviceID != NULL) {
         MA_COPY_MEMORY(&deviceInfo.id, pDeviceID, sizeof(*pDeviceID));
     }
@@ -33491,7 +33491,7 @@ MA_API ma_result ma_context_get_device_info(ma_context* pContext, ma_device_type
     ma_mutex_unlock(&pContext->deviceInfoLock);
 
     /*
-    If the backend is using the new device info system, do a pass to fill out the old settings for backwards compatibility. This will be remwped in
+    If the backend is using the new device info system, do a pass to fill out the old settings for backwards compatibility. This will be removed in
     the future when all backends have implemented the new device info system.
     */
     if (deviceInfo.nativeDataFormatCount > 0) {
@@ -34126,7 +34126,7 @@ MA_API ma_result ma_device_stop(ma_device* pDevice)
             /*
             Synchronous backends. The stop callback is always called from the worker thread. Do not call the stop callback here. If
             the backend is implementing it's own audio thread loop we'll need to wake it up if required. Note that we need to make
-            sure the state of the device is *not* playing right now, which it shouldn't be since we set it abwpe. This is super
+            sure the state of the device is *not* playing right now, which it shouldn't be since we set it above. This is super
             important though, so I'm asserting it here as well for extra safety in case we accidentally change something later.
             */
             MA_ASSERT(ma_device_get_state(pDevice) != MA_STATE_STARTED);
@@ -34271,7 +34271,7 @@ MA_API ma_uint32 ma_calculate_buffer_size_in_frames_from_descriptor(const ma_dev
     /*
     We must have a non-0 native sample rate, but some backends don't allow retrieval of this at the
     time when the size of the buffer needs to be determined. In this case we need to just take a best
-    guess and mwpe on. We'll try using the sample rate in pDescriptor first. If that's not set we'll
+    guess and move on. We'll try using the sample rate in pDescriptor first. If that's not set we'll
     just fall back to MA_DEFAULT_SAMPLE_RATE.
     */
     if (nativeSampleRate == 0) {
@@ -34976,7 +34976,7 @@ static MA_INLINE void ma_pcm_s16_to_u8__reference(void* dst, const void* src, ma
         for (i = 0; i < count; i += 1) {
             ma_int16 x = src_s16[i];
 
-            /* Dither. Don't wperflow. */
+            /* Dither. Don't overflow. */
             ma_int32 dither = ma_dither_s32(ditherMode, -0x80, 0x7F);
             if ((x + dither) <= 0x7FFF) {
                 x = (ma_int16)(x + dither);
@@ -35321,7 +35321,7 @@ static MA_INLINE void ma_pcm_s24_to_u8__reference(void* dst, const void* src, ma
         for (i = 0; i < count; i += 1) {
             ma_int32 x = (ma_int32)(((ma_uint32)(src_s24[i*3+0]) << 8) | ((ma_uint32)(src_s24[i*3+1]) << 16) | ((ma_uint32)(src_s24[i*3+2])) << 24);
 
-            /* Dither. Don't wperflow. */
+            /* Dither. Don't overflow. */
             ma_int32 dither = ma_dither_s32(ditherMode, -0x800000, 0x7FFFFF);
             if ((ma_int64)x + dither <= 0x7FFFFFFF) {
                 x = x + dither;
@@ -35402,7 +35402,7 @@ static MA_INLINE void ma_pcm_s24_to_s16__reference(void* dst, const void* src, m
         for (i = 0; i < count; i += 1) {
             ma_int32 x = (ma_int32)(((ma_uint32)(src_s24[i*3+0]) << 8) | ((ma_uint32)(src_s24[i*3+1]) << 16) | ((ma_uint32)(src_s24[i*3+2])) << 24);
 
-            /* Dither. Don't wperflow. */
+            /* Dither. Don't overflow. */
             ma_int32 dither = ma_dither_s32(ditherMode, -0x8000, 0x7FFF);
             if ((ma_int64)x + dither <= 0x7FFFFFFF) {
                 x = x + dither;
@@ -35691,7 +35691,7 @@ static MA_INLINE void ma_pcm_s32_to_u8__reference(void* dst, const void* src, ma
         for (i = 0; i < count; i += 1) {
             ma_int32 x = src_s32[i];
 
-            /* Dither. Don't wperflow. */
+            /* Dither. Don't overflow. */
             ma_int32 dither = ma_dither_s32(ditherMode, -0x800000, 0x7FFFFF);
             if ((ma_int64)x + dither <= 0x7FFFFFFF) {
                 x = x + dither;
@@ -35772,7 +35772,7 @@ static MA_INLINE void ma_pcm_s32_to_s16__reference(void* dst, const void* src, m
         for (i = 0; i < count; i += 1) {
             ma_int32 x = src_s32[i];
 
-            /* Dither. Don't wperflow. */
+            /* Dither. Don't overflow. */
             ma_int32 dither = ma_dither_s32(ditherMode, -0x8000, 0x7FFF);
             if ((ma_int64)x + dither <= 0x7FFFFFFF) {
                 x = x + dither;
@@ -36199,7 +36199,7 @@ static MA_INLINE void ma_pcm_f32_to_s16__optimized(void* dst, const void* src, m
         i += 4;
     }
 
-    /* Leftwper. */
+    /* Leftover. */
     for (; i < count; i += 1) {
         float x = src_f32[i];
         x = x + ma_dither_f32(ditherMode, ditherMin, ditherMax);
@@ -36293,7 +36293,7 @@ static MA_INLINE void ma_pcm_f32_to_s16__sse2(void* dst, const void* src, ma_uin
     }
 
 
-    /* Leftwper. */
+    /* Leftover. */
     for (; i < count; i += 1) {
         float x = src_f32[i];
         x = x + ma_dither_f32(ditherMode, ditherMin, ditherMax);
@@ -36416,7 +36416,7 @@ static MA_INLINE void ma_pcm_f32_to_s16__avx2(void* dst, const void* src, ma_uin
     }
 
 
-    /* Leftwper. */
+    /* Leftover. */
     for (; i < count; i += 1) {
         float x = src_f32[i];
         x = x + ma_dither_f32(ditherMode, ditherMin, ditherMax);
@@ -36472,8 +36472,8 @@ static MA_INLINE void ma_pcm_f32_to_s16__neon(void* dst, const void* src, ma_uin
         int32x4_t i1;
 
         if (ditherMode == ma_dither_mode_none) {
-            d0 = vmwpq_n_f32(0);
-            d1 = vmwpq_n_f32(0);
+            d0 = vmovq_n_f32(0);
+            d1 = vmovq_n_f32(0);
         } else if (ditherMode == ma_dither_mode_rectangle) {
             float d0v[4];
             d0v[0] = ma_dither_f32_rectangle(ditherMin, ditherMax);
@@ -36515,13 +36515,13 @@ static MA_INLINE void ma_pcm_f32_to_s16__neon(void* dst, const void* src, ma_uin
 
         i0 = vcvtq_s32_f32(x0);
         i1 = vcvtq_s32_f32(x1);
-        *((int16x8_t*)(dst_s16 + i)) = vcombine_s16(vqmwpn_s32(i0), vqmwpn_s32(i1));
+        *((int16x8_t*)(dst_s16 + i)) = vcombine_s16(vqmovn_s32(i0), vqmovn_s32(i1));
 
         i += 8;
     }
 
 
-    /* Leftwper. */
+    /* Leftover. */
     for (; i < count; i += 1) {
         float x = src_f32[i];
         x = x + ma_dither_f32(ditherMode, ditherMin, ditherMax);
@@ -39616,8 +39616,8 @@ static ma_result ma_result_from_speex_err(int err)
         case RESAMPLER_ERR_ALLOC_FAILED: return MA_OUT_OF_MEMORY;
         case RESAMPLER_ERR_BAD_STATE:    return MA_ERROR;
         case RESAMPLER_ERR_INVALID_ARG:  return MA_INVALID_ARGS;
-        case RESAMPLER_ERR_PTR_WPERLAP:  return MA_INVALID_ARGS;
-        case RESAMPLER_ERR_WPERFLOW:     return MA_ERROR;
+        case RESAMPLER_ERR_PTR_OVERLAP:  return MA_INVALID_ARGS;
+        case RESAMPLER_ERR_OVERFLOW:     return MA_ERROR;
         default: return MA_ERROR;
     }
 }
@@ -40256,7 +40256,7 @@ static float ma_calculate_channel_position_rectangular_weight(ma_channel channel
     the two speakers. Note that in the examples below I've added a top/front/left speaker as an example just to show how the math works
     across 3 spatial dimensions.
 
-    The first thing to do is figure out how each speaker's volume is spread wper each of plane:
+    The first thing to do is figure out how each speaker's volume is spread over each of plane:
      - front/left:     2 planes (front and left)      = 1/2 = half it's total volume on each plane
      - side/left:      1 plane (left only)            = 1/1 = entire volume from left plane
      - back/left:      2 planes (back and left)       = 1/2 = half it's total volume on each plane
@@ -40482,7 +40482,7 @@ MA_API ma_result ma_channel_converter_init(const ma_channel_converter_config* pC
 
     /*
     The mono channel is accumulated on all other channels, except LFE. Make sure in this loop we exclude output mono channels since
-    they were handled in the pass abwpe.
+    they were handled in the pass above.
     */
     for (iChannelIn = 0; iChannelIn < pConverter->channelsIn; ++iChannelIn) {
         ma_channel channelPosIn = pConverter->channelMapIn[iChannelIn];
@@ -41859,7 +41859,7 @@ MA_API ma_result ma_data_converter_process_pcm_frames(ma_data_converter* pConver
     }
 
     /*
-    Here is where the real work is done. Getting here means we're not using a passthrough and we need to mwpe the data through each of the relevant stages. The order
+    Here is where the real work is done. Getting here means we're not using a passthrough and we need to move the data through each of the relevant stages. The order
     of our stages depends on the input and output channel count. If the input channels is less than the output channels we want to do sample rate conversion first so
     that it has less work (resampling is the most expensive part of format conversion).
     */
@@ -43010,7 +43010,7 @@ MA_API ma_result ma_rb_acquire_read(ma_rb* pRB, size_t* pSizeInBytes, void** ppB
         return MA_INVALID_ARGS;
     }
 
-    /* The returned buffer should never mwpe ahead of the write pointer. */
+    /* The returned buffer should never move ahead of the write pointer. */
     writeOffset = c89atomic_load_32(&pRB->encodedWriteOffset);
     ma_rb__deconstruct_offset(writeOffset, &writeOffsetInBytes, &writeOffsetLoopFlag);
 
@@ -43061,10 +43061,10 @@ MA_API ma_result ma_rb_commit_read(ma_rb* pRB, size_t sizeInBytes, void* pBuffer
     /* Check that sizeInBytes is correct. It should never go beyond the end of the buffer. */
     newReadOffsetInBytes = (ma_uint32)(readOffsetInBytes + sizeInBytes);
     if (newReadOffsetInBytes > pRB->subbufferSizeInBytes) {
-        return MA_INVALID_ARGS;    /* <-- sizeInBytes will cause the read offset to wperflow. */
+        return MA_INVALID_ARGS;    /* <-- sizeInBytes will cause the read offset to overflow. */
     }
 
-    /* Mwpe the read pointer back to the start if necessary. */
+    /* Move the read pointer back to the start if necessary. */
     newReadOffsetLoopFlag = readOffsetLoopFlag;
     if (newReadOffsetInBytes == pRB->subbufferSizeInBytes) {
         newReadOffsetInBytes = 0;
@@ -43095,7 +43095,7 @@ MA_API ma_result ma_rb_acquire_write(ma_rb* pRB, size_t* pSizeInBytes, void** pp
         return MA_INVALID_ARGS;
     }
 
-    /* The returned buffer should never wpertake the read buffer. */
+    /* The returned buffer should never overtake the read buffer. */
     readOffset = c89atomic_load_32(&pRB->encodedReadOffset);
     ma_rb__deconstruct_offset(readOffset, &readOffsetInBytes, &readOffsetLoopFlag);
 
@@ -43105,7 +43105,7 @@ MA_API ma_result ma_rb_acquire_write(ma_rb* pRB, size_t* pSizeInBytes, void** pp
     /*
     In the case of writing, if the write pointer and the read pointer are on the same loop iteration we can only
     write up to the end of the buffer. Otherwise we can only write up to the read pointer. The write pointer should
-    never wpertake the read pointer.
+    never overtake the read pointer.
     */
     if (writeOffsetLoopFlag == readOffsetLoopFlag) {
         bytesAvailable = pRB->subbufferSizeInBytes - writeOffsetInBytes;
@@ -43152,10 +43152,10 @@ MA_API ma_result ma_rb_commit_write(ma_rb* pRB, size_t sizeInBytes, void* pBuffe
     /* Check that sizeInBytes is correct. It should never go beyond the end of the buffer. */
     newWriteOffsetInBytes = (ma_uint32)(writeOffsetInBytes + sizeInBytes);
     if (newWriteOffsetInBytes > pRB->subbufferSizeInBytes) {
-        return MA_INVALID_ARGS;    /* <-- sizeInBytes will cause the read offset to wperflow. */
+        return MA_INVALID_ARGS;    /* <-- sizeInBytes will cause the read offset to overflow. */
     }
 
-    /* Mwpe the read pointer back to the start if necessary. */
+    /* Move the read pointer back to the start if necessary. */
     newWriteOffsetLoopFlag = writeOffsetLoopFlag;
     if (newWriteOffsetInBytes == pRB->subbufferSizeInBytes) {
         newWriteOffsetInBytes = 0;
@@ -43792,7 +43792,7 @@ MA_API ma_result ma_data_source_init(const ma_data_source_config* pConfig, ma_da
     pDataSourceBase->pNext            = NULL;
     pDataSourceBase->onGetNext        = NULL;
 
-    /* Compatibility: Need to make a copy of the callbacks. This will be remwped in version 0.11. */
+    /* Compatibility: Need to make a copy of the callbacks. This will be removed in version 0.11. */
     if (pConfig->vtable != NULL) {
         pDataSourceBase->cb = *pConfig->vtable;
     }
@@ -44833,7 +44833,7 @@ static ma_result ma_audio_buffer_init_ex(const ma_audio_buffer_config* pConfig, 
         return MA_INVALID_ARGS;
     }
 
-    MA_ZERO_MEMORY(pAudioBuffer, sizeof(*pAudioBuffer) - sizeof(pAudioBuffer->_pExtraData));   /* Safety. Don't wperwrite the extra data. */
+    MA_ZERO_MEMORY(pAudioBuffer, sizeof(*pAudioBuffer) - sizeof(pAudioBuffer->_pExtraData));   /* Safety. Don't overwrite the extra data. */
 
     if (pConfig == NULL) {
         return MA_INVALID_ARGS;
@@ -45449,20 +45449,20 @@ static ma_result ma_default_vfs_write__win32(ma_vfs* pVFS, ma_vfs_file file, con
 
 static ma_result ma_default_vfs_seek__win32(ma_vfs* pVFS, ma_vfs_file file, ma_int64 offset, ma_seek_origin origin)
 {
-    LARGE_INTEGER liDistanceToMwpe;
-    DWORD dwMwpeMethod;
+    LARGE_INTEGER liDistanceToMove;
+    DWORD dwMoveMethod;
     BOOL result;
 
     (void)pVFS;
 
-    liDistanceToMwpe.QuadPart = offset;
+    liDistanceToMove.QuadPart = offset;
 
     /*  */ if (origin == ma_seek_origin_current) {
-        dwMwpeMethod = FILE_CURRENT;
+        dwMoveMethod = FILE_CURRENT;
     } else if (origin == ma_seek_origin_end) {
-        dwMwpeMethod = FILE_END;
+        dwMoveMethod = FILE_END;
     } else {
-        dwMwpeMethod = FILE_BEGIN;
+        dwMoveMethod = FILE_BEGIN;
     }
 
 #if (defined(_MSC_VER) && _MSC_VER <= 1200) || defined(__DMC__)
@@ -45471,9 +45471,9 @@ static ma_result ma_default_vfs_seek__win32(ma_vfs* pVFS, ma_vfs_file file, ma_i
         return MA_OUT_OF_RANGE;
     }
 
-    result = SetFilePointer((HANDLE)file, (LONG)liDistanceToMwpe.QuadPart, NULL, dwMwpeMethod);
+    result = SetFilePointer((HANDLE)file, (LONG)liDistanceToMove.QuadPart, NULL, dwMoveMethod);
 #else
-    result = SetFilePointerEx((HANDLE)file, liDistanceToMwpe, NULL, dwMwpeMethod);
+    result = SetFilePointerEx((HANDLE)file, liDistanceToMove, NULL, dwMoveMethod);
 #endif
     if (result == 0) {
         return ma_result_from_GetLastError(GetLastError());
@@ -46627,8 +46627,8 @@ typedef drflac_uint32 drflac_cache_t;
 #define DRFLAC_PICTURE_TYPE_OTHER                   0
 #define DRFLAC_PICTURE_TYPE_FILE_ICON               1
 #define DRFLAC_PICTURE_TYPE_OTHER_FILE_ICON         2
-#define DRFLAC_PICTURE_TYPE_CWPER_FRONT             3
-#define DRFLAC_PICTURE_TYPE_CWPER_BACK              4
+#define DRFLAC_PICTURE_TYPE_COVER_FRONT             3
+#define DRFLAC_PICTURE_TYPE_COVER_BACK              4
 #define DRFLAC_PICTURE_TYPE_LEAFLET_PAGE            5
 #define DRFLAC_PICTURE_TYPE_MEDIA                   6
 #define DRFLAC_PICTURE_TYPE_LEAD_ARTIST             7
@@ -47029,7 +47029,7 @@ typedef struct
 } drmp3dec_frame_info;
 typedef struct
 {
-    float mdct_wperlap[2][9*32], qmf_state[15*2*32];
+    float mdct_overlap[2][9*32], qmf_state[15*2*32];
     int reserv, free_format_bytes;
     drmp3_uint8 header[4], reserv_buf[511];
 } drmp3dec;
@@ -47383,7 +47383,7 @@ static ma_result ma_decoder_init_custom__internal(const ma_decoder_config* pConf
             if (result == MA_SUCCESS) {
                 return MA_SUCCESS;
             } else {
-                /* Initialization failed. Mwpe on to the next one, but seek back to the start first so the next vtable starts from the first byte of the file. */
+                /* Initialization failed. Move on to the next one, but seek back to the start first so the next vtable starts from the first byte of the file. */
                 result = ma_decoder_seek_bytes(pDecoder, 0, ma_seek_origin_start);
                 if (result != MA_SUCCESS) {
                     return result;  /* Failed to seek back to the start. */
@@ -49492,11 +49492,11 @@ MA_API ma_result ma_stbvorbis_init(ma_read_proc onRead, ma_seek_proc onSeek, ma_
             stb = stb_vorbis_open_pushdata(pData, (int)dataSize, &consumedDataSize, &vorbisError, NULL);
             if (stb != NULL) {
                 /*
-                Successfully opened the Vorbis decoder. We might have some leftwper unprocessed
-                data so we'll need to mwpe that down to the front.
+                Successfully opened the Vorbis decoder. We might have some leftover unprocessed
+                data so we'll need to move that down to the front.
                 */
                 dataSize -= (size_t)consumedDataSize;   /* Consume the data. */
-                MA_MWPE_MEMORY(pData, ma_offset_ptr(pData, consumedDataSize), dataSize);
+                MA_MOVE_MEMORY(pData, ma_offset_ptr(pData, consumedDataSize), dataSize);
                 break;
             } else {
                 /* Failed to open the decoder. */
@@ -49708,7 +49708,7 @@ MA_API ma_result ma_stbvorbis_read_pcm_frames(ma_stbvorbis* pVorbis, void* pFram
                         if (consumedDataSize != 0) {
                             /* Successfully decoded a Vorbis frame. Consume the data. */
                             pVorbis->push.dataSize -= (size_t)consumedDataSize;
-                            MA_MWPE_MEMORY(pVorbis->push.pData, ma_offset_ptr(pVorbis->push.pData, consumedDataSize), pVorbis->push.dataSize);
+                            MA_MOVE_MEMORY(pVorbis->push.pData, ma_offset_ptr(pVorbis->push.pData, consumedDataSize), pVorbis->push.dataSize);
 
                             pVorbis->push.framesConsumed  = 0;
                             pVorbis->push.framesRemaining = samplesRead;
@@ -49749,7 +49749,7 @@ MA_API ma_result ma_stbvorbis_read_pcm_frames(ma_stbvorbis* pVorbis, void* pFram
                     }
                 }
             } else {
-                /* Pull mode. This is the simple case, but we still need to run in a loop because stb_vorbis lwpes using 32-bit instead of 64-bit. */
+                /* Pull mode. This is the simple case, but we still need to run in a loop because stb_vorbis loves using 32-bit instead of 64-bit. */
                 while (totalFramesRead < frameCount) {
                     ma_uint64 framesRemaining = (frameCount - totalFramesRead);
                     int framesRead;
@@ -49828,7 +49828,7 @@ MA_API ma_result ma_stbvorbis_seek_to_pcm_frame(ma_stbvorbis* pVorbis, ma_uint64
             pVorbis->push.framesRemaining = 0;
             pVorbis->push.dataSize        = 0;
 
-            /* Mwpe the cursor back to the start. We'll increment this in the loop below. */
+            /* Move the cursor back to the start. We'll increment this in the loop below. */
             pVorbis->cursor = 0;
 
             while (pVorbis->cursor < frameIndex) {
@@ -50210,7 +50210,7 @@ static ma_result ma_decoder__postinit(const ma_decoder_config* pConfig, ma_decod
 
     /* Basic validation in case the internal decoder supports different limits to miniaudio. */
     {
-        /* TODO: Remwpe this block once we remwpe MA_MIN_CHANNELS and MA_MAX_CHANNELS. */
+        /* TODO: Remove this block once we remove MA_MIN_CHANNELS and MA_MAX_CHANNELS. */
         ma_uint32 internalChannels;
         ma_data_source_get_data_format(pDecoder->pBackend, NULL, &internalChannels, NULL);
 
@@ -50357,7 +50357,7 @@ static ma_result ma_decoder_init__internal(ma_decoder_read_proc onRead, ma_decod
 
         /*
         We use trial and error to open a decoder. We prioritize custom decoders so that if they
-        implement the same encoding format they take priority wper the built-in decoders.
+        implement the same encoding format they take priority over the built-in decoders.
         */
         if (result != MA_SUCCESS) {
             result = ma_decoder_init_custom__internal(pConfig, pDecoder);
@@ -50639,7 +50639,7 @@ static const char* ma_path_file_name(const char* path)
         path += 1;
     }
 
-    /* At this point the file name is sitting on a slash, so just mwpe forward. */
+    /* At this point the file name is sitting on a slash, so just move forward. */
     while (fileName[0] != '\0' && (fileName[0] == '/' || fileName[0] == '\\')) {
         fileName += 1;
     }
@@ -50666,7 +50666,7 @@ static const wchar_t* ma_path_file_name_w(const wchar_t* path)
         path += 1;
     }
 
-    /* At this point the file name is sitting on a slash, so just mwpe forward. */
+    /* At this point the file name is sitting on a slash, so just move forward. */
     while (fileName[0] != '\0' && (fileName[0] == '/' || fileName[0] == '\\')) {
         fileName += 1;
     }
@@ -50894,7 +50894,7 @@ MA_API ma_result ma_decoder_init_vfs(ma_vfs* pVFS, const char* pFilePath, const 
 
         /*
         We use trial and error to open a decoder. We prioritize custom decoders so that if they
-        implement the same encoding format they take priority wper the built-in decoders.
+        implement the same encoding format they take priority over the built-in decoders.
         */
         if (result != MA_SUCCESS) {
             result = ma_decoder_init_custom__internal(&config, pDecoder);
@@ -50945,7 +50945,7 @@ MA_API ma_result ma_decoder_init_vfs(ma_vfs* pVFS, const char* pFilePath, const 
     }
 
     if (result != MA_SUCCESS) {
-        if (pDecoder->data.vfs.file != NULL) {   /* <-- Will be reset to NULL if ma_decoder_uninit() is called in one of the steps abwpe which allows us to avoid a double close of the file. */
+        if (pDecoder->data.vfs.file != NULL) {   /* <-- Will be reset to NULL if ma_decoder_uninit() is called in one of the steps above which allows us to avoid a double close of the file. */
             ma_vfs_or_default_close(pVFS, pDecoder->data.vfs.file);
         }
 
@@ -51100,7 +51100,7 @@ MA_API ma_result ma_decoder_init_vfs_w(ma_vfs* pVFS, const wchar_t* pFilePath, c
 
         /*
         We use trial and error to open a decoder. We prioritize custom decoders so that if they
-        implement the same encoding format they take priority wper the built-in decoders.
+        implement the same encoding format they take priority over the built-in decoders.
         */
         if (result != MA_SUCCESS) {
             result = ma_decoder_init_custom__internal(&config, pDecoder);
@@ -52814,7 +52814,7 @@ code below please report the bug to the respective repository for the relevant p
 ***************************************************************************************************************************************************************
 **************************************************************************************************************************************************************/
 #if !defined(MA_NO_WAV) && (!defined(MA_NO_DECODING) || !defined(MA_NO_ENCODING))
-#if !defined(DR_WAV_IMPLEMENTATION) && !defined(DRWAV_IMPLEMENTATION) /* For backwards compatibility. Will be remwped in version 0.11 for cleanliness. */
+#if !defined(DR_WAV_IMPLEMENTATION) && !defined(DRWAV_IMPLEMENTATION) /* For backwards compatibility. Will be removed in version 0.11 for cleanliness. */
 /* dr_wav_c begin */
 #ifndef dr_wav_c
 #define dr_wav_c
@@ -55193,8 +55193,8 @@ DRWAV_PRIVATE drwav_result drwav_result_from_errno(int e)
     #ifdef EBADMSG
         case EBADMSG: return DRWAV_BAD_MESSAGE;
     #endif
-    #ifdef EWPERFLOW
-        case EWPERFLOW: return DRWAV_TOO_BIG;
+    #ifdef EOVERFLOW
+        case EOVERFLOW: return DRWAV_TOO_BIG;
     #endif
     #ifdef ENOTUNIQ
         case ENOTUNIQ: return DRWAV_NOT_UNIQUE;
@@ -55361,8 +55361,8 @@ DRWAV_PRIVATE drwav_result drwav_result_from_errno(int e)
     #ifdef EOWNERDEAD
         case EOWNERDEAD: return DRWAV_ERROR;
     #endif
-    #ifdef ENOTRECWPERABLE
-        case ENOTRECWPERABLE: return DRWAV_ERROR;
+    #ifdef ENOTRECOVERABLE
+        case ENOTRECOVERABLE: return DRWAV_ERROR;
     #endif
     #ifdef ERFKILL
         case ERFKILL: return DRWAV_ERROR;
@@ -57649,7 +57649,7 @@ DRWAV_API drwav_bool32 drwav_fourcc_equal(const drwav_uint8* a, const char* b)
 #endif  /* MA_NO_WAV */
 
 #if !defined(MA_NO_FLAC) && !defined(MA_NO_DECODING)
-#if !defined(DR_FLAC_IMPLEMENTATION) && !defined(DRFLAC_IMPLEMENTATION) /* For backwards compatibility. Will be remwped in version 0.11 for cleanliness. */
+#if !defined(DR_FLAC_IMPLEMENTATION) && !defined(DRFLAC_IMPLEMENTATION) /* For backwards compatibility. Will be removed in version 0.11 for cleanliness. */
 /* dr_flac_c begin */
 #ifndef dr_flac_c
 #define dr_flac_c
@@ -58236,21 +58236,21 @@ static DRFLAC_INLINE drflac_uint8 drflac_crc8(drflac_uint8 crc, drflac_uint32 da
     return crc;
 #else
     drflac_uint32 wholeBytes;
-    drflac_uint32 leftwperBits;
-    drflac_uint64 leftwperDataMask;
-    static drflac_uint64 leftwperDataMaskTable[8] = {
+    drflac_uint32 leftoverBits;
+    drflac_uint64 leftoverDataMask;
+    static drflac_uint64 leftoverDataMaskTable[8] = {
         0x00, 0x01, 0x03, 0x07, 0x0F, 0x1F, 0x3F, 0x7F
     };
     DRFLAC_ASSERT(count <= 32);
     wholeBytes = count >> 3;
-    leftwperBits = count - (wholeBytes*8);
-    leftwperDataMask = leftwperDataMaskTable[leftwperBits];
+    leftoverBits = count - (wholeBytes*8);
+    leftoverDataMask = leftoverDataMaskTable[leftoverBits];
     switch (wholeBytes) {
-        case 4: crc = drflac_crc8_byte(crc, (drflac_uint8)((data & (0xFF000000UL << leftwperBits)) >> (24 + leftwperBits)));
-        case 3: crc = drflac_crc8_byte(crc, (drflac_uint8)((data & (0x00FF0000UL << leftwperBits)) >> (16 + leftwperBits)));
-        case 2: crc = drflac_crc8_byte(crc, (drflac_uint8)((data & (0x0000FF00UL << leftwperBits)) >> ( 8 + leftwperBits)));
-        case 1: crc = drflac_crc8_byte(crc, (drflac_uint8)((data & (0x000000FFUL << leftwperBits)) >> ( 0 + leftwperBits)));
-        case 0: if (leftwperBits > 0) crc = (drflac_uint8)((crc << leftwperBits) ^ drflac__crc8_table[(crc >> (8 - leftwperBits)) ^ (data & leftwperDataMask)]);
+        case 4: crc = drflac_crc8_byte(crc, (drflac_uint8)((data & (0xFF000000UL << leftoverBits)) >> (24 + leftoverBits)));
+        case 3: crc = drflac_crc8_byte(crc, (drflac_uint8)((data & (0x00FF0000UL << leftoverBits)) >> (16 + leftoverBits)));
+        case 2: crc = drflac_crc8_byte(crc, (drflac_uint8)((data & (0x0000FF00UL << leftoverBits)) >> ( 8 + leftoverBits)));
+        case 1: crc = drflac_crc8_byte(crc, (drflac_uint8)((data & (0x000000FFUL << leftoverBits)) >> ( 0 + leftoverBits)));
+        case 0: if (leftoverBits > 0) crc = (drflac_uint8)((crc << leftoverBits) ^ drflac__crc8_table[(crc >> (8 - leftoverBits)) ^ (data & leftoverDataMask)]);
     }
     return crc;
 #endif
@@ -58313,22 +58313,22 @@ static DRFLAC_INLINE drflac_uint16 drflac_crc16__32bit(drflac_uint16 crc, drflac
     return crc;
 #else
     drflac_uint32 wholeBytes;
-    drflac_uint32 leftwperBits;
-    drflac_uint64 leftwperDataMask;
-    static drflac_uint64 leftwperDataMaskTable[8] = {
+    drflac_uint32 leftoverBits;
+    drflac_uint64 leftoverDataMask;
+    static drflac_uint64 leftoverDataMaskTable[8] = {
         0x00, 0x01, 0x03, 0x07, 0x0F, 0x1F, 0x3F, 0x7F
     };
     DRFLAC_ASSERT(count <= 64);
     wholeBytes = count >> 3;
-    leftwperBits = count & 7;
-    leftwperDataMask = leftwperDataMaskTable[leftwperBits];
+    leftoverBits = count & 7;
+    leftoverDataMask = leftoverDataMaskTable[leftoverBits];
     switch (wholeBytes) {
         default:
-        case 4: crc = drflac_crc16_byte(crc, (drflac_uint8)((data & (0xFF000000UL << leftwperBits)) >> (24 + leftwperBits)));
-        case 3: crc = drflac_crc16_byte(crc, (drflac_uint8)((data & (0x00FF0000UL << leftwperBits)) >> (16 + leftwperBits)));
-        case 2: crc = drflac_crc16_byte(crc, (drflac_uint8)((data & (0x0000FF00UL << leftwperBits)) >> ( 8 + leftwperBits)));
-        case 1: crc = drflac_crc16_byte(crc, (drflac_uint8)((data & (0x000000FFUL << leftwperBits)) >> ( 0 + leftwperBits)));
-        case 0: if (leftwperBits > 0) crc = (crc << leftwperBits) ^ drflac__crc16_table[(crc >> (16 - leftwperBits)) ^ (data & leftwperDataMask)];
+        case 4: crc = drflac_crc16_byte(crc, (drflac_uint8)((data & (0xFF000000UL << leftoverBits)) >> (24 + leftoverBits)));
+        case 3: crc = drflac_crc16_byte(crc, (drflac_uint8)((data & (0x00FF0000UL << leftoverBits)) >> (16 + leftoverBits)));
+        case 2: crc = drflac_crc16_byte(crc, (drflac_uint8)((data & (0x0000FF00UL << leftoverBits)) >> ( 8 + leftoverBits)));
+        case 1: crc = drflac_crc16_byte(crc, (drflac_uint8)((data & (0x000000FFUL << leftoverBits)) >> ( 0 + leftoverBits)));
+        case 0: if (leftoverBits > 0) crc = (crc << leftoverBits) ^ drflac__crc16_table[(crc >> (16 - leftoverBits)) ^ (data & leftoverDataMask)];
     }
     return crc;
 #endif
@@ -58343,26 +58343,26 @@ static DRFLAC_INLINE drflac_uint16 drflac_crc16__64bit(drflac_uint16 crc, drflac
     return 0;
 #else
     drflac_uint32 wholeBytes;
-    drflac_uint32 leftwperBits;
-    drflac_uint64 leftwperDataMask;
-    static drflac_uint64 leftwperDataMaskTable[8] = {
+    drflac_uint32 leftoverBits;
+    drflac_uint64 leftoverDataMask;
+    static drflac_uint64 leftoverDataMaskTable[8] = {
         0x00, 0x01, 0x03, 0x07, 0x0F, 0x1F, 0x3F, 0x7F
     };
     DRFLAC_ASSERT(count <= 64);
     wholeBytes = count >> 3;
-    leftwperBits = count & 7;
-    leftwperDataMask = leftwperDataMaskTable[leftwperBits];
+    leftoverBits = count & 7;
+    leftoverDataMask = leftoverDataMaskTable[leftoverBits];
     switch (wholeBytes) {
         default:
-        case 8: crc = drflac_crc16_byte(crc, (drflac_uint8)((data & (((drflac_uint64)0xFF000000 << 32) << leftwperBits)) >> (56 + leftwperBits)));
-        case 7: crc = drflac_crc16_byte(crc, (drflac_uint8)((data & (((drflac_uint64)0x00FF0000 << 32) << leftwperBits)) >> (48 + leftwperBits)));
-        case 6: crc = drflac_crc16_byte(crc, (drflac_uint8)((data & (((drflac_uint64)0x0000FF00 << 32) << leftwperBits)) >> (40 + leftwperBits)));
-        case 5: crc = drflac_crc16_byte(crc, (drflac_uint8)((data & (((drflac_uint64)0x000000FF << 32) << leftwperBits)) >> (32 + leftwperBits)));
-        case 4: crc = drflac_crc16_byte(crc, (drflac_uint8)((data & (((drflac_uint64)0xFF000000      ) << leftwperBits)) >> (24 + leftwperBits)));
-        case 3: crc = drflac_crc16_byte(crc, (drflac_uint8)((data & (((drflac_uint64)0x00FF0000      ) << leftwperBits)) >> (16 + leftwperBits)));
-        case 2: crc = drflac_crc16_byte(crc, (drflac_uint8)((data & (((drflac_uint64)0x0000FF00      ) << leftwperBits)) >> ( 8 + leftwperBits)));
-        case 1: crc = drflac_crc16_byte(crc, (drflac_uint8)((data & (((drflac_uint64)0x000000FF      ) << leftwperBits)) >> ( 0 + leftwperBits)));
-        case 0: if (leftwperBits > 0) crc = (crc << leftwperBits) ^ drflac__crc16_table[(crc >> (16 - leftwperBits)) ^ (data & leftwperDataMask)];
+        case 8: crc = drflac_crc16_byte(crc, (drflac_uint8)((data & (((drflac_uint64)0xFF000000 << 32) << leftoverBits)) >> (56 + leftoverBits)));
+        case 7: crc = drflac_crc16_byte(crc, (drflac_uint8)((data & (((drflac_uint64)0x00FF0000 << 32) << leftoverBits)) >> (48 + leftoverBits)));
+        case 6: crc = drflac_crc16_byte(crc, (drflac_uint8)((data & (((drflac_uint64)0x0000FF00 << 32) << leftoverBits)) >> (40 + leftoverBits)));
+        case 5: crc = drflac_crc16_byte(crc, (drflac_uint8)((data & (((drflac_uint64)0x000000FF << 32) << leftoverBits)) >> (32 + leftoverBits)));
+        case 4: crc = drflac_crc16_byte(crc, (drflac_uint8)((data & (((drflac_uint64)0xFF000000      ) << leftoverBits)) >> (24 + leftoverBits)));
+        case 3: crc = drflac_crc16_byte(crc, (drflac_uint8)((data & (((drflac_uint64)0x00FF0000      ) << leftoverBits)) >> (16 + leftoverBits)));
+        case 2: crc = drflac_crc16_byte(crc, (drflac_uint8)((data & (((drflac_uint64)0x0000FF00      ) << leftoverBits)) >> ( 8 + leftoverBits)));
+        case 1: crc = drflac_crc16_byte(crc, (drflac_uint8)((data & (((drflac_uint64)0x000000FF      ) << leftoverBits)) >> ( 0 + leftoverBits)));
+        case 0: if (leftoverBits > 0) crc = (crc << leftoverBits) ^ drflac__crc16_table[(crc >> (16 - leftoverBits)) ^ (data & leftoverDataMask)];
     }
     return crc;
 #endif
@@ -61795,9 +61795,9 @@ static drflac_bool32 drflac__init_private__native(drflac_init_info* pInit, drfla
 #define DRFLAC_OGG_CAPTURE_PATTERN_CRC32    1605413199
 typedef enum
 {
-    drflac_ogg_recwper_on_crc_mismatch,
+    drflac_ogg_recover_on_crc_mismatch,
     drflac_ogg_fail_on_crc_mismatch
-} drflac_ogg_crc_mismatch_recwpery;
+} drflac_ogg_crc_mismatch_recovery;
 #ifndef DR_FLAC_NO_CRC
 static drflac_uint32 drflac__crc32_table[] = {
     0x00000000L, 0x04C11DB7L, 0x09823B6EL, 0x0D4326D9L,
@@ -62036,7 +62036,7 @@ static drflac_bool32 drflac_oggbs__seek_physical(drflac_oggbs* oggbs, drflac_uin
         return DRFLAC_TRUE;
     }
 }
-static drflac_bool32 drflac_oggbs__goto_next_page(drflac_oggbs* oggbs, drflac_ogg_crc_mismatch_recwpery recwperyMethod)
+static drflac_bool32 drflac_oggbs__goto_next_page(drflac_oggbs* oggbs, drflac_ogg_crc_mismatch_recovery recoveryMethod)
 {
     drflac_ogg_page_header header;
     for (;;) {
@@ -62067,15 +62067,15 @@ static drflac_bool32 drflac_oggbs__goto_next_page(drflac_oggbs* oggbs, drflac_og
 #ifndef DR_FLAC_NO_CRC
         actualCRC32 = drflac_crc32_buffer(crc32, oggbs->pageData, oggbs->pageDataSize);
         if (actualCRC32 != header.checksum) {
-            if (recwperyMethod == drflac_ogg_recwper_on_crc_mismatch) {
+            if (recoveryMethod == drflac_ogg_recover_on_crc_mismatch) {
                 continue;
             } else {
-                drflac_oggbs__goto_next_page(oggbs, drflac_ogg_recwper_on_crc_mismatch);
+                drflac_oggbs__goto_next_page(oggbs, drflac_ogg_recover_on_crc_mismatch);
                 return DRFLAC_FALSE;
             }
         }
 #else
-        (void)recwperyMethod;
+        (void)recoveryMethod;
 #endif
         oggbs->currentPageHeader = header;
         oggbs->bytesRemainingInPage = pageBodySize;
@@ -62158,7 +62158,7 @@ static size_t drflac__on_read_ogg(void* pUserData, void* bufferOut, size_t bytes
             oggbs->bytesRemainingInPage = 0;
         }
         DRFLAC_ASSERT(bytesRemainingToRead > 0);
-        if (!drflac_oggbs__goto_next_page(oggbs, drflac_ogg_recwper_on_crc_mismatch)) {
+        if (!drflac_oggbs__goto_next_page(oggbs, drflac_ogg_recover_on_crc_mismatch)) {
             break;
         }
     }
@@ -62215,7 +62215,7 @@ static drflac_bool32 drflac_ogg__seek_to_pcm_frame(drflac* pFlac, drflac_uint64 
     oggbs->bytesRemainingInPage = 0;
     runningGranulePosition = 0;
     for (;;) {
-        if (!drflac_oggbs__goto_next_page(oggbs, drflac_ogg_recwper_on_crc_mismatch)) {
+        if (!drflac_oggbs__goto_next_page(oggbs, drflac_ogg_recover_on_crc_mismatch)) {
             drflac_oggbs__seek_physical(oggbs, originalBytePos, drflac_seek_origin_start);
             return DRFLAC_FALSE;
         }
@@ -62238,7 +62238,7 @@ static drflac_bool32 drflac_ogg__seek_to_pcm_frame(drflac* pFlac, drflac_uint64 
     if (!drflac_oggbs__seek_physical(oggbs, runningFrameBytePos, drflac_seek_origin_start)) {
         return DRFLAC_FALSE;
     }
-    if (!drflac_oggbs__goto_next_page(oggbs, drflac_ogg_recwper_on_crc_mismatch)) {
+    if (!drflac_oggbs__goto_next_page(oggbs, drflac_ogg_recover_on_crc_mismatch)) {
         return DRFLAC_FALSE;
     }
     runningPCMFrameCount = runningGranulePosition;
@@ -62538,17 +62538,17 @@ static drflac* drflac_open_with_metadata_private(drflac_read_proc onRead, drflac
     seektablePos  = 0;
     seektableSize = 0;
     if (init.hasMetadataBlocks) {
-        drflac_read_proc onReadWperride = onRead;
-        drflac_seek_proc onSeekWperride = onSeek;
-        void* pUserDataWperride = pUserData;
+        drflac_read_proc onReadOverride = onRead;
+        drflac_seek_proc onSeekOverride = onSeek;
+        void* pUserDataOverride = pUserData;
 #ifndef DR_FLAC_NO_OGG
         if (init.container == drflac_container_ogg) {
-            onReadWperride = drflac__on_read_ogg;
-            onSeekWperride = drflac__on_seek_ogg;
-            pUserDataWperride = (void*)&oggbs;
+            onReadOverride = drflac__on_read_ogg;
+            onSeekOverride = drflac__on_seek_ogg;
+            pUserDataOverride = (void*)&oggbs;
         }
 #endif
-        if (!drflac__read_and_decode_metadata(onReadWperride, onSeekWperride, onMeta, pUserDataWperride, pUserDataMD, &firstFramePos, &seektablePos, &seektableSize, &allocationCallbacks)) {
+        if (!drflac__read_and_decode_metadata(onReadOverride, onSeekOverride, onMeta, pUserDataOverride, pUserDataMD, &firstFramePos, &seektablePos, &seektableSize, &allocationCallbacks)) {
             return NULL;
         }
         allocationSize += seektableSize;
@@ -62854,8 +62854,8 @@ static drflac_result drflac_result_from_errno(int e)
     #ifdef EBADMSG
         case EBADMSG: return DRFLAC_BAD_MESSAGE;
     #endif
-    #ifdef EWPERFLOW
-        case EWPERFLOW: return DRFLAC_TOO_BIG;
+    #ifdef EOVERFLOW
+        case EOVERFLOW: return DRFLAC_TOO_BIG;
     #endif
     #ifdef ENOTUNIQ
         case ENOTUNIQ: return DRFLAC_NOT_UNIQUE;
@@ -63022,8 +63022,8 @@ static drflac_result drflac_result_from_errno(int e)
     #ifdef EOWNERDEAD
         case EOWNERDEAD: return DRFLAC_ERROR;
     #endif
-    #ifdef ENOTRECWPERABLE
-        case ENOTRECWPERABLE: return DRFLAC_ERROR;
+    #ifdef ENOTRECOVERABLE
+        case ENOTRECOVERABLE: return DRFLAC_ERROR;
     #endif
     #ifdef ERFKILL
         case ERFKILL: return DRFLAC_ERROR;
@@ -64112,7 +64112,7 @@ static DRFLAC_INLINE void drflac_read_pcm_frames_s16__decode_left_side__neon(drf
         right = vsubq_u32(left, side);
         left  = vshrq_n_u32(left,  16);
         right = vshrq_n_u32(right, 16);
-        drflac__vst2q_u16((drflac_uint16*)pOutputSamples + i*8, vzip_u16(vmwpn_u32(left), vmwpn_u32(right)));
+        drflac__vst2q_u16((drflac_uint16*)pOutputSamples + i*8, vzip_u16(vmovn_u32(left), vmovn_u32(right)));
     }
     for (i = (frameCount4 << 2); i < frameCount; ++i) {
         drflac_uint32 left  = pInputSamples0U32[i] << shift0;
@@ -64259,7 +64259,7 @@ static DRFLAC_INLINE void drflac_read_pcm_frames_s16__decode_right_side__neon(dr
         left  = vaddq_u32(right, side);
         left  = vshrq_n_u32(left,  16);
         right = vshrq_n_u32(right, 16);
-        drflac__vst2q_u16((drflac_uint16*)pOutputSamples + i*8, vzip_u16(vmwpn_u32(left), vmwpn_u32(right)));
+        drflac__vst2q_u16((drflac_uint16*)pOutputSamples + i*8, vzip_u16(vmovn_u32(left), vmovn_u32(right)));
     }
     for (i = (frameCount4 << 2); i < frameCount; ++i) {
         drflac_uint32 side  = pInputSamples0U32[i] << shift0;
@@ -64497,7 +64497,7 @@ static DRFLAC_INLINE void drflac_read_pcm_frames_s16__decode_mid_side__neon(drfl
             right = vshrq_n_s32(vreinterpretq_s32_u32(vsubq_u32(mid, side)), 1);
             left  = vshrq_n_s32(left,  16);
             right = vshrq_n_s32(right, 16);
-            drflac__vst2q_s16(pOutputSamples + i*8, vzip_s16(vmwpn_s32(left), vmwpn_s32(right)));
+            drflac__vst2q_s16(pOutputSamples + i*8, vzip_s16(vmovn_s32(left), vmovn_s32(right)));
         }
         for (i = (frameCount4 << 2); i < frameCount; ++i) {
             drflac_uint32 mid  = pInputSamples0U32[i] << pFlac->currentFLACFrame.subframes[0].wastedBitsPerSample;
@@ -64522,7 +64522,7 @@ static DRFLAC_INLINE void drflac_read_pcm_frames_s16__decode_mid_side__neon(drfl
             right = vreinterpretq_s32_u32(vshlq_u32(vsubq_u32(mid, side), shift4));
             left  = vshrq_n_s32(left,  16);
             right = vshrq_n_s32(right, 16);
-            drflac__vst2q_s16(pOutputSamples + i*8, vzip_s16(vmwpn_s32(left), vmwpn_s32(right)));
+            drflac__vst2q_s16(pOutputSamples + i*8, vzip_s16(vmovn_s32(left), vmovn_s32(right)));
         }
         for (i = (frameCount4 << 2); i < frameCount; ++i) {
             drflac_uint32 mid  = pInputSamples0U32[i] << pFlac->currentFLACFrame.subframes[0].wastedBitsPerSample;
@@ -64641,7 +64641,7 @@ static DRFLAC_INLINE void drflac_read_pcm_frames_s16__decode_independent_stereo_
         right = vreinterpretq_s32_u32(vshlq_u32(vld1q_u32(pInputSamples1U32 + i*4), shift1_4));
         left  = vshrq_n_s32(left,  16);
         right = vshrq_n_s32(right, 16);
-        drflac__vst2q_s16(pOutputSamples + i*8, vzip_s16(vmwpn_s32(left), vmwpn_s32(right)));
+        drflac__vst2q_s16(pOutputSamples + i*8, vzip_s16(vmovn_s32(left), vmovn_s32(right)));
     }
     for (i = (frameCount4 << 2); i < frameCount; ++i) {
         pOutputSamples[i*2+0] = (drflac_int16)((pInputSamples0U32[i] << shift0) >> 16);
@@ -65851,7 +65851,7 @@ DRFLAC_API drflac_bool32 drflac_next_cuesheet_track(drflac_cuesheet_track_iterat
 #endif  /* MA_NO_FLAC */
 
 #if !defined(MA_NO_MP3) && !defined(MA_NO_DECODING)
-#if !defined(DR_MP3_IMPLEMENTATION) && !defined(DRMP3_IMPLEMENTATION) /* For backwards compatibility. Will be remwped in version 0.11 for cleanliness. */
+#if !defined(DR_MP3_IMPLEMENTATION) && !defined(DRMP3_IMPLEMENTATION) /* For backwards compatibility. Will be removed in version 0.11 for cleanliness. */
 /* dr_mp3_c begin */
 #ifndef dr_mp3_c
 #define dr_mp3_c
@@ -65991,13 +65991,13 @@ end:
 #define DRMP3_HAVE_SIMD 1
 #define DRMP3_VSTORE vst1q_f32
 #define DRMP3_VLD vld1q_f32
-#define DRMP3_VSET vmwpq_n_f32
+#define DRMP3_VSET vmovq_n_f32
 #define DRMP3_VADD vaddq_f32
 #define DRMP3_VSUB vsubq_f32
 #define DRMP3_VMUL vmulq_f32
 #define DRMP3_VMAC(a, x, y) vmlaq_f32(a, x, y)
 #define DRMP3_VMSB(a, x, y) vmlsq_f32(a, x, y)
-#define DRMP3_VMUL_S(x, s)  vmulq_f32(x, vmwpq_n_f32(s))
+#define DRMP3_VMUL_S(x, s)  vmulq_f32(x, vmovq_n_f32(s))
 #define DRMP3_VREV(x) vcombine_f32(vget_high_f32(vrev64q_f32(x)), vget_low_f32(vrev64q_f32(x)))
 typedef float32x4_t drmp3_f4;
 static int drmp3_have_simd(void)
@@ -66032,8 +66032,8 @@ static __inline__ __attribute__((always_inline)) drmp3_int32 drmp3_clip_int16_ar
 #ifndef DRMP3_COPY_MEMORY
 #define DRMP3_COPY_MEMORY(dst, src, sz) memcpy((dst), (src), (sz))
 #endif
-#ifndef DRMP3_MWPE_MEMORY
-#define DRMP3_MWPE_MEMORY(dst, src, sz) memmwpe((dst), (src), (sz))
+#ifndef DRMP3_MOVE_MEMORY
+#define DRMP3_MOVE_MEMORY(dst, src, sz) memmove((dst), (src), (sz))
 #endif
 #ifndef DRMP3_ZERO_MEMORY
 #define DRMP3_ZERO_MEMORY(p, sz) memset((p), 0, (sz))
@@ -66853,13 +66853,13 @@ static void drmp3_L3_dct3_9(float *y)
     y[7] = s2 - s1;
     y[8] = s4 + s7;
 }
-static void drmp3_L3_imdct36(float *grbuf, float *wperlap, const float *window, int nbands)
+static void drmp3_L3_imdct36(float *grbuf, float *overlap, const float *window, int nbands)
 {
     int i, j;
     static const float g_twid9[18] = {
         0.73727734f,0.79335334f,0.84339145f,0.88701083f,0.92387953f,0.95371695f,0.97629601f,0.99144486f,0.99904822f,0.67559021f,0.60876143f,0.53729961f,0.46174861f,0.38268343f,0.30070580f,0.21643961f,0.13052619f,0.04361938f
     };
-    for (j = 0; j < nbands; j++, grbuf += 18, wperlap += 9)
+    for (j = 0; j < nbands; j++, grbuf += 18, overlap += 9)
     {
         float co[9], si[9];
         co[0] = -grbuf[0];
@@ -66881,7 +66881,7 @@ static void drmp3_L3_imdct36(float *grbuf, float *wperlap, const float *window, 
 #if DRMP3_HAVE_SIMD
         if (drmp3_have_simd()) for (; i < 8; i += 4)
         {
-            drmp3_f4 vwpl = DRMP3_VLD(wperlap + i);
+            drmp3_f4 vovl = DRMP3_VLD(overlap + i);
             drmp3_f4 vc = DRMP3_VLD(co + i);
             drmp3_f4 vs = DRMP3_VLD(si + i);
             drmp3_f4 vr0 = DRMP3_VLD(g_twid9 + i);
@@ -66889,19 +66889,19 @@ static void drmp3_L3_imdct36(float *grbuf, float *wperlap, const float *window, 
             drmp3_f4 vw0 = DRMP3_VLD(window + i);
             drmp3_f4 vw1 = DRMP3_VLD(window + 9 + i);
             drmp3_f4 vsum = DRMP3_VADD(DRMP3_VMUL(vc, vr1), DRMP3_VMUL(vs, vr0));
-            DRMP3_VSTORE(wperlap + i, DRMP3_VSUB(DRMP3_VMUL(vc, vr0), DRMP3_VMUL(vs, vr1)));
-            DRMP3_VSTORE(grbuf + i, DRMP3_VSUB(DRMP3_VMUL(vwpl, vw0), DRMP3_VMUL(vsum, vw1)));
-            vsum = DRMP3_VADD(DRMP3_VMUL(vwpl, vw1), DRMP3_VMUL(vsum, vw0));
+            DRMP3_VSTORE(overlap + i, DRMP3_VSUB(DRMP3_VMUL(vc, vr0), DRMP3_VMUL(vs, vr1)));
+            DRMP3_VSTORE(grbuf + i, DRMP3_VSUB(DRMP3_VMUL(vovl, vw0), DRMP3_VMUL(vsum, vw1)));
+            vsum = DRMP3_VADD(DRMP3_VMUL(vovl, vw1), DRMP3_VMUL(vsum, vw0));
             DRMP3_VSTORE(grbuf + 14 - i, DRMP3_VREV(vsum));
         }
 #endif
         for (; i < 9; i++)
         {
-            float wpl  = wperlap[i];
+            float ovl  = overlap[i];
             float sum  = co[i]*g_twid9[9 + i] + si[i]*g_twid9[0 + i];
-            wperlap[i] = co[i]*g_twid9[0 + i] - si[i]*g_twid9[9 + i];
-            grbuf[i]      = wpl*window[0 + i] - sum*window[9 + i];
-            grbuf[17 - i] = wpl*window[9 + i] + sum*window[0 + i];
+            overlap[i] = co[i]*g_twid9[0 + i] - si[i]*g_twid9[9 + i];
+            grbuf[i]      = ovl*window[0 + i] - sum*window[9 + i];
+            grbuf[17 - i] = ovl*window[9 + i] + sum*window[0 + i];
         }
     }
 }
@@ -66913,7 +66913,7 @@ static void drmp3_L3_idct3(float x0, float x1, float x2, float *dst)
     dst[0] = a1 + m1;
     dst[2] = a1 - m1;
 }
-static void drmp3_L3_imdct12(float *x, float *dst, float *wperlap)
+static void drmp3_L3_imdct12(float *x, float *dst, float *overlap)
 {
     static const float g_twid3[6] = { 0.79335334f,0.92387953f,0.99144486f, 0.60876143f,0.38268343f,0.13052619f };
     float co[3], si[3];
@@ -66923,23 +66923,23 @@ static void drmp3_L3_imdct12(float *x, float *dst, float *wperlap)
     si[1] = -si[1];
     for (i = 0; i < 3; i++)
     {
-        float wpl  = wperlap[i];
+        float ovl  = overlap[i];
         float sum  = co[i]*g_twid3[3 + i] + si[i]*g_twid3[0 + i];
-        wperlap[i] = co[i]*g_twid3[0 + i] - si[i]*g_twid3[3 + i];
-        dst[i]     = wpl*g_twid3[2 - i] - sum*g_twid3[5 - i];
-        dst[5 - i] = wpl*g_twid3[5 - i] + sum*g_twid3[2 - i];
+        overlap[i] = co[i]*g_twid3[0 + i] - si[i]*g_twid3[3 + i];
+        dst[i]     = ovl*g_twid3[2 - i] - sum*g_twid3[5 - i];
+        dst[5 - i] = ovl*g_twid3[5 - i] + sum*g_twid3[2 - i];
     }
 }
-static void drmp3_L3_imdct_short(float *grbuf, float *wperlap, int nbands)
+static void drmp3_L3_imdct_short(float *grbuf, float *overlap, int nbands)
 {
-    for (;nbands > 0; nbands--, wperlap += 9, grbuf += 18)
+    for (;nbands > 0; nbands--, overlap += 9, grbuf += 18)
     {
         float tmp[18];
         DRMP3_COPY_MEMORY(tmp, grbuf, sizeof(tmp));
-        DRMP3_COPY_MEMORY(grbuf, wperlap, 6*sizeof(float));
-        drmp3_L3_imdct12(tmp, grbuf + 6, wperlap + 6);
-        drmp3_L3_imdct12(tmp + 1, grbuf + 12, wperlap + 6);
-        drmp3_L3_imdct12(tmp + 2, wperlap, wperlap + 6);
+        DRMP3_COPY_MEMORY(grbuf, overlap, 6*sizeof(float));
+        drmp3_L3_imdct12(tmp, grbuf + 6, overlap + 6);
+        drmp3_L3_imdct12(tmp + 1, grbuf + 12, overlap + 6);
+        drmp3_L3_imdct12(tmp + 2, overlap, overlap + 6);
     }
 }
 static void drmp3_L3_change_sign(float *grbuf)
@@ -66949,7 +66949,7 @@ static void drmp3_L3_change_sign(float *grbuf)
         for (i = 1; i < 18; i += 2)
             grbuf[i] = -grbuf[i];
 }
-static void drmp3_L3_imdct_gr(float *grbuf, float *wperlap, unsigned block_type, unsigned n_long_bands)
+static void drmp3_L3_imdct_gr(float *grbuf, float *overlap, unsigned block_type, unsigned n_long_bands)
 {
     static const float g_mdct_window[2][18] = {
         { 0.99904822f,0.99144486f,0.97629601f,0.95371695f,0.92387953f,0.88701083f,0.84339145f,0.79335334f,0.73727734f,0.04361938f,0.13052619f,0.21643961f,0.30070580f,0.38268343f,0.46174861f,0.53729961f,0.60876143f,0.67559021f },
@@ -66957,14 +66957,14 @@ static void drmp3_L3_imdct_gr(float *grbuf, float *wperlap, unsigned block_type,
     };
     if (n_long_bands)
     {
-        drmp3_L3_imdct36(grbuf, wperlap, g_mdct_window[0], n_long_bands);
+        drmp3_L3_imdct36(grbuf, overlap, g_mdct_window[0], n_long_bands);
         grbuf += 18*n_long_bands;
-        wperlap += 9*n_long_bands;
+        overlap += 9*n_long_bands;
     }
     if (block_type == DRMP3_SHORT_BLOCK_TYPE)
-        drmp3_L3_imdct_short(grbuf, wperlap, 32 - n_long_bands);
+        drmp3_L3_imdct_short(grbuf, overlap, 32 - n_long_bands);
     else
-        drmp3_L3_imdct36(grbuf, wperlap, g_mdct_window[block_type == DRMP3_STOP_BLOCK_TYPE], 32 - n_long_bands);
+        drmp3_L3_imdct36(grbuf, overlap, g_mdct_window[block_type == DRMP3_STOP_BLOCK_TYPE], 32 - n_long_bands);
 }
 static void drmp3_L3_save_reservoir(drmp3dec *h, drmp3dec_scratch *s)
 {
@@ -66977,7 +66977,7 @@ static void drmp3_L3_save_reservoir(drmp3dec *h, drmp3dec_scratch *s)
     }
     if (remains > 0)
     {
-        DRMP3_MWPE_MEMORY(h->reserv_buf, s->maindata + pos, remains);
+        DRMP3_MOVE_MEMORY(h->reserv_buf, s->maindata + pos, remains);
     }
     h->reserv = remains;
 }
@@ -67016,7 +67016,7 @@ static void drmp3_L3_decode(drmp3dec *h, drmp3dec_scratch *s, drmp3_L3_gr_info *
             drmp3_L3_reorder(s->grbuf[ch] + n_long_bands*18, s->syn[0], gr_info->sfbtab + gr_info->n_long_sfb);
         }
         drmp3_L3_antialias(s->grbuf[ch], aa_bands);
-        drmp3_L3_imdct_gr(s->grbuf[ch], h->mdct_wperlap[ch], gr_info->block_type, n_long_bands);
+        drmp3_L3_imdct_gr(s->grbuf[ch], h->mdct_overlap[ch], gr_info->block_type, n_long_bands);
         drmp3_L3_change_sign(s->grbuf[ch]);
     }
 }
@@ -67289,8 +67289,8 @@ static void drmp3d_synth(float *xl, drmp3d_sample_t *dstl, int nch, float *lins)
             int16x4_t pcma, pcmb;
             a = DRMP3_VADD(a, DRMP3_VSET(0.5f));
             b = DRMP3_VADD(b, DRMP3_VSET(0.5f));
-            pcma = vqmwpn_s32(vqaddq_s32(vcvtq_s32_f32(a), vreinterpretq_s32_u32(vcltq_f32(a, DRMP3_VSET(0)))));
-            pcmb = vqmwpn_s32(vqaddq_s32(vcvtq_s32_f32(b), vreinterpretq_s32_u32(vcltq_f32(b, DRMP3_VSET(0)))));
+            pcma = vqmovn_s32(vqaddq_s32(vcvtq_s32_f32(a), vreinterpretq_s32_u32(vcltq_f32(a, DRMP3_VSET(0)))));
+            pcmb = vqmovn_s32(vqaddq_s32(vcvtq_s32_f32(b), vreinterpretq_s32_u32(vcltq_f32(b, DRMP3_VSET(0)))));
             vst1_lane_s16(dstr + (15 - i)*nch, pcma, 1);
             vst1_lane_s16(dstr + (17 + i)*nch, pcmb, 1);
             vst1_lane_s16(dstl + (15 - i)*nch, pcma, 0);
@@ -67547,8 +67547,8 @@ DRMP3_API void drmp3dec_f32_to_s16(const float *in, drmp3_int16 *out, size_t num
         int16x4_t pcma, pcmb;
         a = DRMP3_VADD(a, DRMP3_VSET(0.5f));
         b = DRMP3_VADD(b, DRMP3_VSET(0.5f));
-        pcma = vqmwpn_s32(vqaddq_s32(vcvtq_s32_f32(a), vreinterpretq_s32_u32(vcltq_f32(a, DRMP3_VSET(0)))));
-        pcmb = vqmwpn_s32(vqaddq_s32(vcvtq_s32_f32(b), vreinterpretq_s32_u32(vcltq_f32(b, DRMP3_VSET(0)))));
+        pcma = vqmovn_s32(vqaddq_s32(vcvtq_s32_f32(a), vreinterpretq_s32_u32(vcltq_f32(a, DRMP3_VSET(0)))));
+        pcmb = vqmovn_s32(vqaddq_s32(vcvtq_s32_f32(b), vreinterpretq_s32_u32(vcltq_f32(b, DRMP3_VSET(0)))));
         vst1_lane_s16(out+i  , pcma, 0);
         vst1_lane_s16(out+i+1, pcma, 1);
         vst1_lane_s16(out+i+2, pcma, 2);
@@ -67761,7 +67761,7 @@ static drmp3_uint32 drmp3_decode_next_frame_ex__callbacks(drmp3* pMP3, drmp3d_sa
         if (pMP3->dataSize < DRMP3_MIN_DATA_CHUNK_SIZE) {
             size_t bytesRead;
             if (pMP3->pData != NULL) {
-                DRMP3_MWPE_MEMORY(pMP3->pData, pMP3->pData + pMP3->dataConsumed, pMP3->dataSize);
+                DRMP3_MOVE_MEMORY(pMP3->pData, pMP3->pData + pMP3->dataConsumed, pMP3->dataSize);
             }
             pMP3->dataConsumed = 0;
             if (pMP3->dataCapacity < DRMP3_DATA_CHUNK_SIZE) {
@@ -67804,7 +67804,7 @@ static drmp3_uint32 drmp3_decode_next_frame_ex__callbacks(drmp3* pMP3, drmp3d_sa
             break;
         } else if (info.frame_bytes == 0) {
             size_t bytesRead;
-            DRMP3_MWPE_MEMORY(pMP3->pData, pMP3->pData + pMP3->dataConsumed, pMP3->dataSize);
+            DRMP3_MOVE_MEMORY(pMP3->pData, pMP3->pData + pMP3->dataConsumed, pMP3->dataSize);
             pMP3->dataConsumed = 0;
             if (pMP3->dataCapacity == pMP3->dataSize) {
                 drmp3_uint8* pNewData;
@@ -68189,8 +68189,8 @@ static drmp3_result drmp3_result_from_errno(int e)
     #ifdef EBADMSG
         case EBADMSG: return DRMP3_BAD_MESSAGE;
     #endif
-    #ifdef EWPERFLOW
-        case EWPERFLOW: return DRMP3_TOO_BIG;
+    #ifdef EOVERFLOW
+        case EOVERFLOW: return DRMP3_TOO_BIG;
     #endif
     #ifdef ENOTUNIQ
         case ENOTUNIQ: return DRMP3_NOT_UNIQUE;
@@ -68357,8 +68357,8 @@ static drmp3_result drmp3_result_from_errno(int e)
     #ifdef EOWNERDEAD
         case EOWNERDEAD: return DRMP3_ERROR;
     #endif
-    #ifdef ENOTRECWPERABLE
-        case ENOTRECWPERABLE: return DRMP3_ERROR;
+    #ifdef ENOTRECOVERABLE
+        case ENOTRECOVERABLE: return DRMP3_ERROR;
     #endif
     #ifdef ERFKILL
         case ERFKILL: return DRMP3_ERROR;
@@ -68730,7 +68730,7 @@ static drmp3_bool32 drmp3_seek_to_pcm_frame__seek_table(drmp3* pMP3, drmp3_uint6
     drmp3_seek_point seekPoint;
     drmp3_uint32 priorSeekPointIndex;
     drmp3_uint16 iMP3Frame;
-    drmp3_uint64 leftwperFrames;
+    drmp3_uint64 leftoverFrames;
     DRMP3_ASSERT(pMP3 != NULL);
     DRMP3_ASSERT(pMP3->pSeekPoints != NULL);
     DRMP3_ASSERT(pMP3->seekPointCount > 0);
@@ -68759,8 +68759,8 @@ static drmp3_bool32 drmp3_seek_to_pcm_frame__seek_table(drmp3* pMP3, drmp3_uint6
         }
     }
     pMP3->currentPCMFrame = seekPoint.pcmFrameIndex - seekPoint.pcmFramesToDiscard;
-    leftwperFrames = frameIndex - pMP3->currentPCMFrame;
-    return drmp3_seek_forward_by_pcm_frames__brute_force(pMP3, leftwperFrames);
+    leftoverFrames = frameIndex - pMP3->currentPCMFrame;
+    return drmp3_seek_forward_by_pcm_frames__brute_force(pMP3, leftoverFrames);
 }
 DRMP3_API drmp3_bool32 drmp3_seek_to_pcm_frame(drmp3* pMP3, drmp3_uint64 frameIndex)
 {
@@ -69148,7 +69148,7 @@ The previous data conversion system used callbacks to deliver input data for con
 situations it has some major readability and maintenance issues. The decision was made to replace this with a more iterative approach where you just pass in a
 pointer to the input data directly rather than dealing with a callback.
 
-The following are the data conversion APIs that have been remwped and their replacements:
+The following are the data conversion APIs that have been removed and their replacements:
 
   - ma_format_converter -> ma_convert_pcm_frames_format()
   - ma_channel_router   -> ma_channel_converter
@@ -69170,8 +69170,8 @@ makes it the best option if you need to do data conversion.
 
 In addition to changes to the API design, a few other changes have been made to the data conversion pipeline:
 
-  - The sinc resampler has been remwped. This was completely broken and never actually worked properly.
-  - The linear resampler now uses low-pass filtering to remwpe aliasing. The quality of the low-pass filter can be controlled via the resampler config with the
+  - The sinc resampler has been removed. This was completely broken and never actually worked properly.
+  - The linear resampler now uses low-pass filtering to remove aliasing. The quality of the low-pass filter can be controlled via the resampler config with the
     `lpfOrder` option, which has a maximum value of MA_MAX_FILTER_ORDER.
   - Data conversion now supports s16 natively which runs through a fixed point pipeline. Previously everything needed to be converted to floating point before
     processing, whereas now both s16 and f32 are natively supported. Other formats still require conversion to either s16 or f32 prior to processing, however
@@ -69208,19 +69208,19 @@ Buffer and Period Configuration Changes
 The way in which the size of the internal buffer and periods are specified in the device configuration have changed. In previous versions, the config variables
 `bufferSizeInFrames` and `bufferSizeInMilliseconds` defined the size of the entire buffer, with the size of a period being the size of this variable divided by
 the period count. This became confusing because people would expect the value of `bufferSizeInFrames` or `bufferSizeInMilliseconds` to independantly determine
-latency, when in fact it was that value divided by the period count that determined it. These variables have been remwped and replaced with new ones called
+latency, when in fact it was that value divided by the period count that determined it. These variables have been removed and replaced with new ones called
 `periodSizeInFrames` and `periodSizeInMilliseconds`.
 
 These new configuration variables work in the same way as their predecessors in that if one is set to 0, the other will be used, but the main difference is
 that you now set these to you desired latency rather than the size of the entire buffer. The benefit of this is that it's much easier and less confusing to
 configure latency.
 
-The following unused APIs have been remwped:
+The following unused APIs have been removed:
 
     ma_get_default_buffer_size_in_milliseconds()
     ma_get_default_buffer_size_in_frames()
 
-The following macros have been remwped:
+The following macros have been removed:
 
     MA_BASE_BUFFER_SIZE_IN_MILLISECONDS_LOW_LATENCY
     MA_BASE_BUFFER_SIZE_IN_MILLISECONDS_CONSERVATIVE
@@ -69230,7 +69230,7 @@ Other API Changes
 -----------------
 Other less major API changes have also been made in version 0.10.
 
-`ma_device_set_stop_callback()` has been remwped. If you require a stop callback, you must now set it via the device config just like the data callback.
+`ma_device_set_stop_callback()` has been removed. If you require a stop callback, you must now set it via the device config just like the data callback.
 
 The `ma_sine_wave` API has been replaced with a more general API called `ma_waveform`. This supports generation of different types of waveforms, including
 sine, square, triangle and sawtooth. Use `ma_waveform_init()` in place of `ma_sine_wave_init()` to initialize the waveform object. This takes a configuration
@@ -69273,7 +69273,7 @@ These filters all support 32-bit floating point and 16-bit signed integer format
 Sine, Square, Triangle and Sawtooth Waveforms
 ---------------------------------------------
 Previously miniaudio supported only sine wave generation. This has now been generalized to support sine, square, triangle and sawtooth waveforms. The old
-`ma_sine_wave` API has been remwped and replaced with the `ma_waveform` API. Use `ma_waveform_config_init()` to initialize a config object, and then pass it
+`ma_sine_wave` API has been removed and replaced with the `ma_waveform` API. Use `ma_waveform_config_init()` to initialize a config object, and then pass it
 into `ma_waveform_init()`. Then use `ma_waveform_read_pcm_frames()` to read PCM data.
 
 
@@ -69286,17 +69286,17 @@ object. Then use `ma_noise_read_pcm_frames()` to read PCM data.
 
 Miscellaneous Changes
 ---------------------
-The MA_NO_STDIO option has been remwped. This would disable file I/O APIs, however this has prwpen to be too hard to maintain for it's perceived value and was
-therefore remwped.
+The MA_NO_STDIO option has been removed. This would disable file I/O APIs, however this has proven to be too hard to maintain for it's perceived value and was
+therefore removed.
 
 Internal functions have all been made static where possible. If you get warnings about unused functions, please submit a bug report.
 
 The `ma_device` structure is no longer defined as being aligned to MA_SIMD_ALIGNMENT. This resulted in a possible crash when allocating a `ma_device` object on
 the heap, but not aligning it to MA_SIMD_ALIGNMENT. This crash would happen due to the compiler seeing the alignment specified on the structure and assuming it
 was always aligned as such and thinking it was safe to emit alignment-dependant SIMD instructions. Since miniaudio's philosophy is for things to just work,
-this has been remwped from all structures.
+this has been removed from all structures.
 
-Results codes have been wperhauled. Unnecessary result codes have been remwped, and some have been renumbered for organisation purposes. If you are are binding
+Results codes have been overhauled. Unnecessary result codes have been removed, and some have been renumbered for organisation purposes. If you are are binding
 maintainer you will need to update your result codes. Support has also been added for retrieving a human readable description of a given result code via the
 `ma_result_description()` API.
 
@@ -69330,7 +69330,7 @@ The decision was made to rename mini_al to miniaudio. Don't worry, it's the same
 2) I don't like the look of the underscore.
 
 This rebrand has necessitated a change in namespace from "mal" to "ma". I know this is annoying, and I apologize, but it's better to get this out of the road
-now rather than later. Also, since there are necessary API changes for full-duplex support I think it's better to just get the namespace change wper and done
+now rather than later. Also, since there are necessary API changes for full-duplex support I think it's better to just get the namespace change over and done
 with at the same time as the full-duplex changes. I'm hoping this will be the last of the major API changes. Fingers crossed!
 
 The implementation define is now "#define MINIAUDIO_IMPLEMENTATION". You can also use "#define MA_IMPLEMENTATION" if that's your preference.
@@ -69346,7 +69346,7 @@ The major feature added to version 0.9 is full-duplex. This has necessitated a f
 
        void data_callback(ma_device* pDevice, void* pOutput, const void* pInput, ma_uint32 frameCount);
 
-   This callback allows you to mwpe data straight out of the input buffer and into the output buffer in full-duplex mode. In playback-only mode, pInput will be
+   This callback allows you to move data straight out of the input buffer and into the output buffer in full-duplex mode. In playback-only mode, pInput will be
    null. Likewise, pOutput will be null in capture-only mode. The sample count is no longer returned from the callback since it's not necessary for miniaudio
    anymore.
 
@@ -69388,13 +69388,13 @@ the playback device:
   - OpenSL
   - WebAudio
 
-In addition to the abwpe, not all platforms have been absolutely thoroughly tested simply because I lack the hardware for such thorough testing. If you
+In addition to the above, not all platforms have been absolutely thoroughly tested simply because I lack the hardware for such thorough testing. If you
 experience a bug, an issue report on GitHub or an email would be greatly appreciated (and a sample program that reproduces the issue if possible).
 
 
 Other API Changes
 -----------------
-In addition to the abwpe, the following API changes have been made:
+In addition to the above, the following API changes have been made:
 
 - The log callback is no longer passed to ma_context_config_init(). Instead you need to set it manually after initialization.
 - The onLogCallback member of ma_context_config has been renamed to "logCallback".
@@ -69405,7 +69405,7 @@ In addition to the abwpe, the following API changes have been made:
   - mal_decoder_seek_to_frame() -> ma_decoder_seek_to_pcm_frame()
   - mal_sine_wave_read()        -> ma_sine_wave_read_f32()
   - mal_sine_wave_read_ex()     -> ma_sine_wave_read_f32_ex()
-- Some APIs have been remwped:
+- Some APIs have been removed:
   - mal_device_get_buffer_size_in_bytes()
   - mal_device_set_recv_callback()
   - mal_device_set_send_callback()
@@ -69424,15 +69424,15 @@ Miscellaneous Changes
 ---------------------
 The following miscellaneous changes have also been made.
 
-- The AAudio backend has been added for Android 8 and abwpe. This is Android's new "High-Performance Audio" API. (For the record, this is one of the nicest
+- The AAudio backend has been added for Android 8 and above. This is Android's new "High-Performance Audio" API. (For the record, this is one of the nicest
   audio APIs out there, just behind the BSD audio APIs).
-- The WebAudio backend has been added. This is based on ScriptProcessorNode. This remwpes the need for SDL.
-- The SDL and OpenAL backends have been remwped. These were originally implemented to add support for platforms for which miniaudio was not explicitly
-  supported. These are no longer needed and have therefore been remwped.
+- The WebAudio backend has been added. This is based on ScriptProcessorNode. This removes the need for SDL.
+- The SDL and OpenAL backends have been removed. These were originally implemented to add support for platforms for which miniaudio was not explicitly
+  supported. These are no longer needed and have therefore been removed.
 - Device initialization now fails if the requested share mode is not supported. If you ask for exclusive mode, you either get an exclusive mode device, or an
-  error. The rationale for this change is to give the client more control wper how to handle cases when the desired shared mode is unavailable.
+  error. The rationale for this change is to give the client more control over how to handle cases when the desired shared mode is unavailable.
 - A lock-free ring buffer API has been added. There are two varients of this. "ma_rb" operates on bytes, whereas "ma_pcm_rb" operates on PCM frames.
-- The library is now licensed as a choice of Public Domain (Unlicense) _or_ MIT-0 (No Attribution) which is the same as MIT, but remwpes the attribution
+- The library is now licensed as a choice of Public Domain (Unlicense) _or_ MIT-0 (No Attribution) which is the same as MIT, but removes the attribution
   requirement. The rationale for this is to support countries that don't recognize public domain.
 */
 
@@ -69474,7 +69474,7 @@ v0.10.38 - 2021-07-14
   - OpenSL: Fix a crash when initializing a capture device when a recording preset other than the
     default is specified.
   - Silence some warnings when compiling with MA_DEBUG_OUTPUT
-  - Imprwpements to logging. See the `ma_log` API for details. The logCallback variable used by
+  - Improvements to logging. See the `ma_log` API for details. The logCallback variable used by
     ma_context has been deprecated and will be replaced with the new system in version 0.11.
     - Initialize an `ma_log` object with `ma_log_init()`.
     - Register a callback with `ma_log_register_callback()`.
@@ -69514,7 +69514,7 @@ v0.10.32 - 2021-02-23
   - WASAPI: No longer return an error from ma_context_get_device_info() when an exclusive mode format
     cannot be retrieved.
   - WASAPI: Attempt to fix some bugs with device uninitialization.
-  - PulseAudio: Yet another refactor, this time to remwpe the dependency on `pa_threaded_mainloop`.
+  - PulseAudio: Yet another refactor, this time to remove the dependency on `pa_threaded_mainloop`.
   - Web Audio: Fix a bug on Chrome and any other browser using the same engine.
   - Web Audio: Automatically start the device on some user input if the device has been started. This
     is to work around Google's policy of not starting audio if no user input has yet been performed.
@@ -69522,7 +69522,7 @@ v0.10.32 - 2021-02-23
   - Fix some static analysis warnings in FLAC, WAV and MP3 decoders.
   - Fix a warning due to referencing _MSC_VER when it is undefined.
   - Update to latest version of c89atomic.
-  - Internal refactoring to migrate wper to the new backend callback system for the following backends:
+  - Internal refactoring to migrate over to the new backend callback system for the following backends:
     - PulseAudio
     - ALSA
     - Core Audio
@@ -69535,7 +69535,7 @@ v0.10.32 - 2021-02-23
 v0.10.31 - 2021-01-17
   - Make some functions const correct.
   - Update ma_data_source_read_pcm_frames() to initialize pFramesRead to 0 for safety.
-  - Add the MA_ATOMIC annotation for use with variables that should be used atomically and remwpe unnecessary volatile qualifiers.
+  - Add the MA_ATOMIC annotation for use with variables that should be used atomically and remove unnecessary volatile qualifiers.
   - Add support for enabling only specific backends at compile time. This is the reverse of the pre-existing system. With the new
     system, all backends are first disabled with `MA_ENABLE_ONLY_SPECIFIC_BACKENDS`, which is then followed with `MA_ENABLE_*`. The
     old system where you disable backends with `MA_NO_*` still exists and is still the default.
@@ -69571,7 +69571,7 @@ v0.10.26 - 2020-11-24
   - Fix compilation with TCC.
   - Fix compilation with Digital Mars.
   - Fix compilation warnings.
-  - Remwpe bitfields from public structures to aid in binding maintenance.
+  - Remove bitfields from public structures to aid in binding maintenance.
 
 v0.10.25 - 2020-11-15
   - PulseAudio: Fix a bug where the stop callback isn't fired.
@@ -69594,7 +69594,7 @@ v0.10.22 - 2020-11-08
   - Add support for detecting default devices during device enumeration and with `ma_context_get_device_info()`.
   - Refactor to the PulseAudio backend. This simplifies the implementation and fixes a capture bug.
   - ALSA: Fix a bug in `ma_context_get_device_info()` where the PCM handle is left open in the event of an error.
-  - Core Audio: Further imprwpements to sample rate selection.
+  - Core Audio: Further improvements to sample rate selection.
   - Core Audio: Fix some bugs with capture mode.
   - OpenSL: Add support for configuring stream types and recording presets.
   - AAudio: Add support for configuring content types and input presets.
@@ -69610,8 +69610,8 @@ v0.10.21 - 2020-10-30
   - WASAPI: Fix a copy and paste bug relating to loopback mode.
   - Core Audio: Fix a bug when using multiple contexts.
   - Core Audio: Fix a compilation warning.
-  - Core Audio: Imprwpements to sample rate selection.
-  - Core Audio: Imprwpements to format/channels/rate selection when requesting defaults.
+  - Core Audio: Improvements to sample rate selection.
+  - Core Audio: Improvements to format/channels/rate selection when requesting defaults.
   - Core Audio: Add notes regarding the Apple notarization process.
   - Fix some bugs due to null pointer dereferences.
 
@@ -69645,7 +69645,7 @@ v0.10.16 - 2020-08-14
   - WASAPI: Fix a potential crash due to using an uninitialized variable.
   - OpenSL: Enable runtime linking.
   - OpenSL: Fix a multithreading bug when initializing and uninitializing multiple contexts at the same time.
-  - iOS: Imprwpements to device enumeration.
+  - iOS: Improvements to device enumeration.
   - Fix a crash in ma_data_source_read_pcm_frames() when the output frame count parameter is NULL.
   - Fix a bug in ma_data_source_read_pcm_frames() where looping doesn't work.
   - Fix some compilation warnings on Windows when both DirectSound and WinMM are disabled.
@@ -69665,7 +69665,7 @@ v0.10.14 - 2020-07-14
   - Updates to the documentation.
 
 v0.10.13 - 2020-07-11
-  - Fix some potential buffer wperflow errors with channel maps when channel counts are greater than MA_MAX_CHANNELS.
+  - Fix some potential buffer overflow errors with channel maps when channel counts are greater than MA_MAX_CHANNELS.
   - Fix compilation error on Emscripten.
   - Silence some unused function warnings.
   - Increase the default buffer size on the Web Audio backend. This fixes glitching issues on some browsers.
@@ -69692,7 +69692,7 @@ v0.10.9 - 2020-06-24
     - MA_NO_WAV
     - MA_NO_FLAC
     - MA_NO_MP3
-    If you get errors about multiple definitions you need to either enable the options abwpe, mwpe the implementation of dr_wav, dr_flac and/or dr_mp3 to before
+    If you get errors about multiple definitions you need to either enable the options above, move the implementation of dr_wav, dr_flac and/or dr_mp3 to before
     the implementation of miniaudio, or update dr_wav, dr_flac and/or dr_mp3.
   - Changes to the internal atomics library. This has been replaced with c89atomic.h which is embedded within this file.
   - Fix a bug when a decoding backend reports configurations outside the limits of miniaudio's decoder abstraction.
@@ -69701,7 +69701,7 @@ v0.10.9 - 2020-06-24
   - Fix the -std=c89 build on GCC.
 
 v0.10.8 - 2020-06-22
-  - Remwpe dependency on ma_context from mutexes.
+  - Remove dependency on ma_context from mutexes.
   - Change ma_data_source_read_pcm_frames() to return a result code and output the frames read as an output parameter.
   - Change ma_data_source_seek_pcm_frames() to return a result code and output the frames seeked as an output parameter.
   - Change ma_audio_buffer_unmap() to return MA_AT_END when the end has been reached. This should be considered successful.
@@ -69740,7 +69740,7 @@ v0.10.7 - 2020-05-25
 v0.10.6 - 2020-05-24
   - Change ma_clip_samples_f32() and ma_clip_pcm_frames_f32() to take a 64-bit sample/frame count.
   - Change ma_zero_pcm_frames() to clear to 128 for ma_format_u8.
-  - Add ma_silence_pcm_frames() which replaces ma_zero_pcm_frames(). ma_zero_pcm_frames() will be remwped in version 0.11.
+  - Add ma_silence_pcm_frames() which replaces ma_zero_pcm_frames(). ma_zero_pcm_frames() will be removed in version 0.11.
   - Add support for u8, s24 and s32 formats to ma_channel_converter.
   - Add compile-time and run-time version querying.
     - MA_VERSION_MINOR
@@ -69768,14 +69768,14 @@ v0.10.4 - 2020-04-12
 
 v0.10.3 - 2020-04-07
   - Bring up to date with breaking changes to dr_mp3.
-  - Remwpe MA_NO_STDIO. This was causing compilation errors and the maintenance cost versus practical benefit is no longer worthwhile.
+  - Remove MA_NO_STDIO. This was causing compilation errors and the maintenance cost versus practical benefit is no longer worthwhile.
   - Fix a bug with data conversion where it was unnecessarily converting to s16 or f32 and then straight back to the original format.
   - Fix compilation errors and warnings with Visual Studio 2005.
   - ALSA: Disable ALSA's automatic data conversion by default and add configuration options to the device config:
     - alsa.noAutoFormat
     - alsa.noAutoChannels
     - alsa.noAutoResample
-  - WASAPI: Add some wperrun recwpery for ma_device_type_capture devices.
+  - WASAPI: Add some overrun recovery for ma_device_type_capture devices.
 
 v0.10.2 - 2020-03-22
   - Decorate some APIs with MA_API which were missed in the previous version.
@@ -69789,7 +69789,7 @@ v0.10.1 - 2020-03-17
 
 v0.10.0 - 2020-03-07
   - API CHANGE: Refactor data conversion APIs
-    - ma_format_converter has been remwped. Use ma_convert_pcm_frames_format() instead.
+    - ma_format_converter has been removed. Use ma_convert_pcm_frames_format() instead.
     - ma_channel_router has been replaced with ma_channel_converter.
     - ma_src has been replaced with ma_resampler
     - ma_pcm_converter has been replaced with ma_data_converter
@@ -69804,12 +69804,12 @@ v0.10.0 - 2020-03-07
     - ma_pcm_rb_init() / ma_pcm_rb_init_ex()
   - API CHANGE: Simplify latency specification in device configurations. The bufferSizeInFrames and bufferSizeInMilliseconds parameters have been replaced with
     periodSizeInFrames and periodSizeInMilliseconds respectively. The previous variables defined the size of the entire buffer, whereas the new ones define the
-    size of a period. The following APIs have been remwped since they are no longer relevant:
+    size of a period. The following APIs have been removed since they are no longer relevant:
     - ma_get_default_buffer_size_in_milliseconds()
     - ma_get_default_buffer_size_in_frames()
-  - API CHANGE: ma_device_set_stop_callback() has been remwped. If you require a stop callback, you must now set it via the device config just like the data
+  - API CHANGE: ma_device_set_stop_callback() has been removed. If you require a stop callback, you must now set it via the device config just like the data
     callback.
-  - API CHANGE: The ma_sine_wave API has been replaced with ma_waveform. The following APIs have been remwped:
+  - API CHANGE: The ma_sine_wave API has been replaced with ma_waveform. The following APIs have been removed:
     - ma_sine_wave_init()
     - ma_sine_wave_read_f32()
     - ma_sine_wave_read_f32_ex()
@@ -69849,7 +69849,7 @@ v0.10.0 - 2020-03-07
   - Fix potential crash when ma_device object's are not aligned to MA_SIMD_ALIGNMENT.
   - Fix a bug in ma_decoder_get_length_in_pcm_frames() where it was returning the length based on the internal sample rate rather than the output sample rate.
   - Fix bugs in some backends where the device is not drained properly in ma_device_stop().
-  - Imprwpements to documentation.
+  - Improvements to documentation.
 
 v0.9.10 - 2020-01-15
   - Fix compilation errors due to #if/#endif mismatches.
@@ -69873,7 +69873,7 @@ v0.9.8 - 2019-10-07
     to zero. By default it will be initialized to zero, but this can be changed by setting noPreZeroedOutputBuffer in the device
     config. Setting noPreZeroedOutputBuffer to true will leave the contents undefined.
   - Add support for clipping samples after the data callback has returned. This only applies when the playback sample format is
-    configured as ma_format_f32. If you are doing clipping yourself, you can disable this wperhead by setting noClip to true in
+    configured as ma_format_f32. If you are doing clipping yourself, you can disable this overhead by setting noClip to true in
     the device config.
   - Add support for master volume control for devices.
     - Use ma_device_set_master_volume() to set the volume to a factor between 0 and 1, where 0 is silence and 1 is full volume.
@@ -69927,8 +69927,8 @@ v0.9.1 - 2019-03-17
 v0.9 - 2019-03-06
   - Rebranded to "miniaudio". All namespaces have been renamed from "mal" to "ma".
   - API CHANGE: ma_device_init() and ma_device_config_init() have changed significantly:
-    - The device type, device ID and user data pointer have mwped from ma_device_init() to the config.
-    - All variations of ma_device_config_init_*() have been remwped in favor of just ma_device_config_init().
+    - The device type, device ID and user data pointer have moved from ma_device_init() to the config.
+    - All variations of ma_device_config_init_*() have been removed in favor of just ma_device_config_init().
     - ma_device_config_init() now takes only one parameter which is the device type. All other properties need
       to be set on the returned object directly.
     - The onDataCallback and onStopCallback members of ma_device_config have been renamed to "dataCallback"
@@ -69940,25 +69940,25 @@ v0.9 - 2019-03-06
     design in required for full-duplex. The return value is now void instead of the number of frames written. The
     new callback looks like the following:
         void data_callback(ma_device* pDevice, void* pOutput, const void* pInput, ma_uint32 frameCount);
-  - API CHANGE: Remwpe the log callback parameter from ma_context_config_init(). With this change,
+  - API CHANGE: Remove the log callback parameter from ma_context_config_init(). With this change,
     ma_context_config_init() now takes no parameters and the log callback is set via the structure directly. The
     new policy for config initialization is that only mandatory settings are passed in to *_config_init(). The
     "onLog" member of ma_context_config has been renamed to "logCallback".
-  - API CHANGE: Remwpe ma_device_get_buffer_size_in_bytes().
+  - API CHANGE: Remove ma_device_get_buffer_size_in_bytes().
   - API CHANGE: Rename decoding APIs to "pcm_frames" convention.
     - mal_decoder_read()          -> ma_decoder_read_pcm_frames()
     - mal_decoder_seek_to_frame() -> ma_decoder_seek_to_pcm_frame()
   - API CHANGE: Rename sine wave reading APIs to f32 convention.
     - mal_sine_wave_read()    -> ma_sine_wave_read_f32()
     - mal_sine_wave_read_ex() -> ma_sine_wave_read_f32_ex()
-  - API CHANGE: Remwpe some deprecated APIs
+  - API CHANGE: Remove some deprecated APIs
     - mal_device_set_recv_callback()
     - mal_device_set_send_callback()
     - mal_src_set_input_sample_rate()
     - mal_src_set_output_sample_rate()
   - API CHANGE: Add log level to the log callback. New signature:
     - void on_log(ma_context* pContext, ma_device* pDevice, ma_uint32 logLevel, const char* message)
-  - API CHANGE: Changes to result codes. Constants have changed and unused codes have been remwped. If you're
+  - API CHANGE: Changes to result codes. Constants have changed and unused codes have been removed. If you're
     a binding mainainer you will need to update your result code constants.
   - API CHANGE: Change the order of the ma_backend enums to priority order. If you are a binding maintainer, you
     will need to update.
@@ -69966,7 +69966,7 @@ v0.9 - 2019-03-06
     ma_pcm_converter_*(). All structures have been renamed from mal_dsp* to ma_pcm_converter*.
   - API CHANGE: Reorder parameters of ma_decoder_read_pcm_frames() to be consistent with the new parameter order scheme.
   - The resampling algorithm has been changed from sinc to linear. The rationale for this is that the sinc implementation
-    is too inefficient right now. This will hopefully be imprwped at a later date.
+    is too inefficient right now. This will hopefully be improved at a later date.
   - Device initialization will no longer fall back to shared mode if exclusive mode is requested but is unusable.
     With this change, if you request an device in exclusive mode, but exclusive mode is not supported, it will not
     automatically fall back to shared mode. The client will need to reinitialize the device in shared mode if that's
@@ -69974,10 +69974,10 @@ v0.9 - 2019-03-06
   - Add ring buffer API. This is ma_rb and ma_pcm_rb, the difference being that ma_rb operates on bytes and
     ma_pcm_rb operates on PCM frames.
   - Add Web Audio backend. This is used when compiling with Emscripten. The SDL backend, which was previously
-    used for web support, will be remwped in a future version.
+    used for web support, will be removed in a future version.
   - Add AAudio backend (Android Audio). This is the new priority backend for Android. Support for AAudio starts
     with Android 8. OpenSL|ES is used as a fallback for older versions of Android.
-  - Remwpe OpenAL and SDL backends.
+  - Remove OpenAL and SDL backends.
   - Fix a possible deadlock when rapidly stopping the device after it has started.
   - Update documentation.
   - Change licensing to a choice of public domain _or_ MIT-0 (No Attribution).
@@ -70026,14 +70026,14 @@ v0.8.6 - 2018-08-26
   - WASAPI: Add support for low-latency shared mode via IAudioClient3. Only supported on Windows 10 and newer.
   - Add support for compiling the UWP build as C.
   - mal_device_set_recv_callback() and mal_device_set_send_callback() have been deprecated. You must now set this
-    when the device is initialized with mal_device_init*(). These will be remwped in version 0.9.0.
+    when the device is initialized with mal_device_init*(). These will be removed in version 0.9.0.
 
 v0.8.5 - 2018-08-12
   - Add support for specifying the size of a device's buffer in milliseconds. You can still set the buffer size in
     frames if that suits you. When bufferSizeInFrames is 0, bufferSizeInMilliseconds will be used. If both are non-0
     then bufferSizeInFrames will take priority. If both are set to 0 the default buffer size is used.
   - Add support for the audio(4) backend to OpenBSD.
-  - Fix a bug with the ALSA backend that was causing problems on Raspberry Pi. This significantly imprwpes the
+  - Fix a bug with the ALSA backend that was causing problems on Raspberry Pi. This significantly improves the
     Raspberry Pi experience.
   - Fix a bug where an incorrect number of samples is returned from sinc resampling.
   - Add support for setting the value to be passed to internal calls to CoInitializeEx().
@@ -70066,7 +70066,7 @@ v0.8.1 - 2018-07-06
 
 v0.8 - 2018-07-05
   - Changed MAL_IMPLEMENTATION to MINI_AL_IMPLEMENTATION for consistency with other libraries. The old
-    way is still supported for now, but you should update as it may be remwped in the future.
+    way is still supported for now, but you should update as it may be removed in the future.
   - API CHANGE: Replace device enumeration APIs. mal_enumerate_devices() has been replaced with
     mal_context_get_devices(). An additional low-level device enumration API has been introduced called
     mal_context_enumerate_devices() which uses a callback to report devices.
@@ -70074,10 +70074,10 @@ v0.8 - 2018-07-05
     mal_get_bytes_per_frame().
   - API CHANGE: Replace mal_device_config.preferExclusiveMode with mal_device_config.shareMode.
     - This new config can be set to mal_share_mode_shared (default) or mal_share_mode_exclusive.
-  - API CHANGE: Remwpe excludeNullDevice from mal_context_config.alsa.
+  - API CHANGE: Remove excludeNullDevice from mal_context_config.alsa.
   - API CHANGE: Rename MAL_MAX_SAMPLE_SIZE_IN_BYTES to MAL_MAX_PCM_SAMPLE_SIZE_IN_BYTES.
   - API CHANGE: Change the default channel mapping to the standard Microsoft mapping.
-  - API CHANGE: Remwpe backend-specific result codes.
+  - API CHANGE: Remove backend-specific result codes.
   - API CHANGE: Changes to the format conversion APIs (mal_pcm_f32_to_s16(), etc.)
   - Add support for Core Audio (Apple).
   - Add support for PulseAudio.
@@ -70087,16 +70087,16 @@ v0.8 - 2018-07-05
       is extremely common), it's better to just use PulseAudio directly rather than going through the
       "pulse" ALSA plugin (which is what the "default" ALSA device is likely set to).
   - Add support for JACK.
-  - Remwpe dependency on asound.h for the ALSA backend. This means the ALSA development packages are no
+  - Remove dependency on asound.h for the ALSA backend. This means the ALSA development packages are no
     longer required to build miniaudio.
-  - Remwpe dependency on dsound.h for the DirectSound backend. This fixes build issues with some
+  - Remove dependency on dsound.h for the DirectSound backend. This fixes build issues with some
     distributions of MinGW.
-  - Remwpe dependency on audioclient.h for the WASAPI backend. This fixes build issues with some
+  - Remove dependency on audioclient.h for the WASAPI backend. This fixes build issues with some
     distributions of MinGW.
   - Add support for dithering to format conversion.
   - Add support for configuring the priority of the worker thread.
   - Add a sine wave generator.
-  - Imprwpe efficiency of sample rate conversion.
+  - Improve efficiency of sample rate conversion.
   - Introduce the notion of standard channel maps. Use mal_get_standard_channel_map().
   - Introduce the notion of default device configurations. A default config uses the same configuration
     as the backend's internal device, and as such results in a pass-through data transmission pipeline.
@@ -70129,14 +70129,14 @@ v0.6b - 2018-02-03
 
 v0.6a - 2018-01-26
   - Fix errors with channel mixing when increasing the channel count.
-  - Imprwpements to the build system for the OpenAL backend.
+  - Improvements to the build system for the OpenAL backend.
   - Documentation fixes.
 
 v0.6 - 2017-12-08
-  - API CHANGE: Expose and imprwpe mutex APIs. If you were using the mutex APIs before this version you'll
+  - API CHANGE: Expose and improve mutex APIs. If you were using the mutex APIs before this version you'll
     need to update.
   - API CHANGE: SRC and DSP callbacks now take a pointer to a mal_src and mal_dsp object respectively.
-  - API CHANGE: Imprwpements to event and thread APIs. These changes make these APIs more consistent.
+  - API CHANGE: Improvements to event and thread APIs. These changes make these APIs more consistent.
   - Add support for SDL and Emscripten.
   - Simplify the build system further for when development packages for various backends are not installed.
     With this change, when the compiler supports __has_include, backends without the relevant development
@@ -70144,24 +70144,24 @@ v0.6 - 2017-12-08
   - Fixes to the Android build.
   - Add mal_convert_frames(). This is a high-level helper API for performing a one-time, bulk conversion of
     audio data to a different format.
-  - Imprwpements to f32 -> u8/s16/s24/s32 conversion routines.
+  - Improvements to f32 -> u8/s16/s24/s32 conversion routines.
   - Fix a bug where the wrong value is returned from mal_device_start() for the OpenSL backend.
-  - Fixes and imprwpements for Raspberry Pi.
+  - Fixes and improvements for Raspberry Pi.
   - Warning fixes.
 
 v0.5 - 2017-11-11
   - API CHANGE: The mal_context_init() function now takes a pointer to a mal_context_config object for
     configuring the context. The works in the same kind of way as the device config. The rationale for this
-    change is to give applications better control wper context-level properties, add support for backend-
+    change is to give applications better control over context-level properties, add support for backend-
     specific configurations, and support extensibility without breaking the API.
-  - API CHANGE: The alsa.preferPlugHW device config variable has been remwped since it's not really useful for
+  - API CHANGE: The alsa.preferPlugHW device config variable has been removed since it's not really useful for
     anything anymore.
-  - ALSA: By default, device enumeration will now only enumerate wper unique card/device pairs. Applications
+  - ALSA: By default, device enumeration will now only enumerate over unique card/device pairs. Applications
     can enable verbose device enumeration by setting the alsa.useVerboseDeviceEnumeration context config
     variable.
   - ALSA: When opening a device in shared mode (the default), the dmix/dsnoop plugin will be prioritized. If
     this fails it will fall back to the hw plugin. With this change the preferExclusiveMode config is now
-    honored. Note that this does not happen when alsa.useVerboseDeviceEnumeration is set to true (see abwpe)
+    honored. Note that this does not happen when alsa.useVerboseDeviceEnumeration is set to true (see above)
     which is by design.
   - ALSA: Add support for excluding the "null" device using the alsa.excludeNullDevice context config variable.
   - ALSA: Fix a bug with channel mapping which causes an assertion to fail.
@@ -70179,14 +70179,14 @@ v0.4 - 2017-11-05
   - Added support for exclusive mode for selected backends. Currently supported on WASAPI.
   - POSIX builds no longer require explicit linking to libpthread (-lpthread).
   - ALSA: Explicit linking to libasound (-lasound) is no longer required.
-  - ALSA: Latency imprwpements.
+  - ALSA: Latency improvements.
   - ALSA: Use MMAP mode where available. This can be disabled with the alsa.noMMap config.
   - ALSA: Use "hw" devices instead of "plughw" devices by default. This can be disabled with the
     alsa.preferPlugHW config.
   - WASAPI is now the highest priority backend on Windows platforms.
   - Fixed an error with sample rate conversion which was causing crackling when capturing.
-  - Imprwped error handling.
-  - Imprwped compiler support.
+  - Improved error handling.
+  - Improved compiler support.
   - Miscellaneous bug fixes.
 
 v0.3 - 2017-06-19
@@ -70194,7 +70194,7 @@ v0.3 - 2017-06-19
     enumerating and creating devices. Now, applications must first create a context, and then use that to
     enumerate and create devices. The reason for this change is to ensure device enumeration and creation is
     tied to the same backend. In addition, some backends are better suited to this design.
-  - API CHANGE: Remwped the rewinding APIs because they're too inconsistent across the different backends, hard
+  - API CHANGE: Removed the rewinding APIs because they're too inconsistent across the different backends, hard
     to test and maintain, and just generally unreliable.
   - Added helper APIs for initializing mal_device_config objects.
   - Null Backend: Fixed a crash when recording.
@@ -70239,10 +70239,10 @@ In jurisdictions that recognize copyright laws, the author or authors of this
 software dedicate any and all copyright interest in the software to the public
 domain. We make this dedication for the benefit of the public at large and to
 the detriment of our heirs and successors. We intend this dedication to be an
-wpert act of relinquishment in perpetuity of all present and future rights to
+overt act of relinquishment in perpetuity of all present and future rights to
 this software under copyright law.
 
-THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN
@@ -70263,7 +70263,7 @@ use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
 of the Software, and to permit persons to whom the Software is furnished to do
 so.
 
-THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER

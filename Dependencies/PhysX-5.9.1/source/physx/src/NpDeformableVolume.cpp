@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -65,11 +65,11 @@ void NpDeformableVolume::release()
 
 	if (npScene)
 	{
-		remwpeAttachments(*this, true);
-		remwpeElementFilters(*this, true);
+		removeAttachments(*this, true);
+		removeElementFilters(*this, true);
 
-		npScene->scRemwpeDeformableVolume(*this);
-		npScene->remwpeFromDeformableVolumeList(*this);
+		npScene->scRemoveDeformableVolume(*this);
+		npScene->removeFromDeformableVolumeList(*this);
 	}
 
 	detachSimulationMesh();
@@ -367,7 +367,7 @@ bool NpDeformableVolume::attachShape(PxShape& shape)
 
 	Dy::DeformableVolumeCore& core = mCore.getCore();
 	PX_CHECK_AND_RETURN_NULL(core.positionInvMass == NULL,
-		"PxDeformableVolume::attachShape: positionInvMass already exists, wperwrite not allowed, call detachShape first");
+		"PxDeformableVolume::attachShape: positionInvMass already exists, overwrite not allowed, call detachShape first");
 
 	mShape = npShape;
 
@@ -391,7 +391,7 @@ void NpDeformableVolume::detachShape()
 {
 	PX_CHECK_MSG(getNpSceneFromActor(*this) == NULL,
 		"Detaching a shape from a PxDeformableVolume is currenly only allowed as long as it is not part of a scene. "
-		"Please remwpe the deformable volume from its scene first.");
+		"Please remove the deformable volume from its scene first.");
 
 	if (!mShape)
 		return;
@@ -410,7 +410,7 @@ void NpDeformableVolume::detachShape()
 		core.positionInvMass = NULL;
 	}
 
-	OMNI_PVD_REMWPE(OMNI_PVD_CONTEXT_HANDLE, PxDeformableBody, shapes, static_cast<PxDeformableBody&>(*this), *mShape);
+	OMNI_PVD_REMOVE(OMNI_PVD_CONTEXT_HANDLE, PxDeformableBody, shapes, static_cast<PxDeformableBody&>(*this), *mShape);
 	mShape->onActorDetach();
 	mShape = NULL;
 }
@@ -515,8 +515,8 @@ bool NpDeformableVolume::attachSimulationMesh(PxTetrahedronMesh& simulationMesh,
 {
 	Dy::DeformableVolumeCore& core = mCore.getCore();
 
-	PX_CHECK_AND_RETURN_NULL(core.simPositionInvMass == NULL, "PxDeformableVolume::attachSimulationMesh: simPositionInvMass already exists, wperwrite not allowed, call detachSimulationMesh first");
-	PX_CHECK_AND_RETURN_NULL(core.simVelocity == NULL, "PxDeformableVolume::attachSimulationMesh: simVelocity already exists, wperwrite not allowed, call detachSimulationMesh first");
+	PX_CHECK_AND_RETURN_NULL(core.simPositionInvMass == NULL, "PxDeformableVolume::attachSimulationMesh: simPositionInvMass already exists, overwrite not allowed, call detachSimulationMesh first");
+	PX_CHECK_AND_RETURN_NULL(core.simVelocity == NULL, "PxDeformableVolume::attachSimulationMesh: simVelocity already exists, overwrite not allowed, call detachSimulationMesh first");
 	Gu::TetrahedronMesh& tetMesh = static_cast<Gu::TetrahedronMesh&>(simulationMesh);
 	PX_CHECK_AND_RETURN_NULL(tetMesh.getNbTetrahedronsFast() <= PX_MAX_NB_DEFORMABLE_VOLUME_TET, "PxDeformableVolume::attachSimulationMesh: simulation mesh contains too many tetrahedrons, see PX_MAX_NB_DEFORMABLE_VOLUME_TET");
 

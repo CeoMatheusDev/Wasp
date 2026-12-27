@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -94,7 +94,7 @@ PX_IMPLEMENT_OUTPUT_ERROR
 
 ///////////////////////////////////////////////////////////////////////////////
 
-static PX_FORCE_INLINE bool remwpeFromSceneCheck(NpScene* npScene, PxScene* scene, const char* name)
+static PX_FORCE_INLINE bool removeFromSceneCheck(NpScene* npScene, PxScene* scene, const char* name)
 {
 	if(scene == static_cast<PxScene*>(npScene))
 		return true;
@@ -159,7 +159,7 @@ NpScene::NpScene(const PxSceneDesc& desc, NpPhysics& physics) :
 	mScenePvdClient				(*this),
 #endif
 #if PX_SUPPORT_OMNI_PVD
-	mSceneWpdClient				(*this),
+	mSceneOvdClient				(*this),
 #endif
 	mWakeCounterResetValue		(desc.wakeCounterResetValue),
 	mPhysics					(physics),
@@ -194,9 +194,9 @@ NpScene::NpScene(const PxSceneDesc& desc, NpPhysics& physics) :
 		PxsSimulationController* sc = getSimulationController();
 		if (sc) 
 		{
-			// pdeheras : should be depending on WPD readback flags
-			sc->setEnableWPDReadback(true);
-			sc->setEnableWPDCollisionReadback(true);
+			// pdeheras : should be depending on OVD readback flags
+			sc->setEnableOVDReadback(true);
+			sc->setEnableOVDCollisionReadback(true);
 		}
 	}
 #endif
@@ -208,42 +208,42 @@ NpScene::~NpScene()
 	OMNI_PVD_WRITE_SCOPE_BEGIN(pvdWriter, pvdRegData)
 	OMNI_PVD_DESTROY_EXPLICIT(pvdWriter, pvdRegData, OMNI_PVD_CONTEXT_HANDLE, PxGpuDynamicsMemoryConfig, this->mGpuDynamicsConfig)
 	OMNI_PVD_DESTROY_EXPLICIT(pvdWriter, pvdRegData, OMNI_PVD_CONTEXT_HANDLE, PxScene, static_cast<PxScene &>(*this))
-	getSceneWpdClientInternal().stopLastFrame(*pvdWriter);
+	getSceneOvdClientInternal().stopLastFrame(*pvdWriter);
 	OMNI_PVD_WRITE_SCOPE_END
 #endif
 
 	// PT: we need to do that one first, now that we don't release the objects anymore. Otherwise we end up with a sequence like:
 	// - actor is part of an aggregate, and part of a scene
-	// - actor gets remwped from the scene. This does *not* remwpe it from the aggregate.
-	// - aggregate gets remwped from the scene, sees that one contained actor ain't in the scene => we get a warning message
+	// - actor gets removed from the scene. This does *not* remove it from the aggregate.
+	// - aggregate gets removed from the scene, sees that one contained actor ain't in the scene => we get a warning message
 	PxU32 aggregateCount = mAggregates.size();
 	while(aggregateCount--)
-		remwpeAggregate(*mAggregates.getEntries()[aggregateCount], false);
+		removeAggregate(*mAggregates.getEntries()[aggregateCount], false);
 
 	PxU32 rigidDynamicCount = mRigidDynamics.size();
 	while(rigidDynamicCount--)
-		remwpeRigidDynamic(*mRigidDynamics[rigidDynamicCount], false, true);
+		removeRigidDynamic(*mRigidDynamics[rigidDynamicCount], false, true);
 
 	PxU32 rigidStaticCount = mRigidStatics.size();
 	while(rigidStaticCount--)
-		remwpeRigidStatic(*mRigidStatics[rigidStaticCount], false, true);
+		removeRigidStatic(*mRigidStatics[rigidStaticCount], false, true);
 
 	PxU32 articCount = mArticulations.size();
 	while(articCount--)
-		remwpeArticulation(*mArticulations.getEntries()[articCount], false);
+		removeArticulation(*mArticulations.getEntries()[articCount], false);
 
 #if PX_SUPPORT_GPU_PHYSX
 	PxU32 particleCount = mPBDParticleSystems.size();
 	while(particleCount--)
-		remwpeParticleSystem(*mPBDParticleSystems.getEntries()[particleCount], false);
+		removeParticleSystem(*mPBDParticleSystems.getEntries()[particleCount], false);
 
 	PxU32 deformableSurfaceCount = mDeformableSurfaces.size();
 	while (deformableSurfaceCount--)
-		remwpeDeformableSurface(*mDeformableSurfaces.getEntries()[deformableSurfaceCount], false);
+		removeDeformableSurface(*mDeformableSurfaces.getEntries()[deformableSurfaceCount], false);
 
 	PxU32 deformableVolumeCount = mDeformableVolumes.size();
 	while(deformableVolumeCount--)
-		remwpeDeformableVolume(*mDeformableVolumes.getEntries()[deformableVolumeCount], false);
+		removeDeformableVolume(*mDeformableVolumes.getEntries()[deformableVolumeCount], false);
 #endif
 	bool unlock = mScene.getFlags() & PxSceneFlag::eREQUIRE_RW_LOCK;
 
@@ -394,7 +394,7 @@ void NpScene::setLimits(const PxSceneLimits& limits)
 	OMNI_PVD_SET_EXPLICIT(pvdWriter, pvdRegData, OMNI_PVD_CONTEXT_HANDLE, PxScene, limitsMaxNbAggregates, static_cast<PxScene&>(*this), limits.maxNbAggregates)
 	OMNI_PVD_SET_EXPLICIT(pvdWriter, pvdRegData, OMNI_PVD_CONTEXT_HANDLE, PxScene, limitsMaxNbConstraints, static_cast<PxScene&>(*this), limits.maxNbConstraints)
 	OMNI_PVD_SET_EXPLICIT(pvdWriter, pvdRegData, OMNI_PVD_CONTEXT_HANDLE, PxScene, limitsMaxNbRegions, static_cast<PxScene&>(*this), limits.maxNbRegions)
-	OMNI_PVD_SET_EXPLICIT(pvdWriter, pvdRegData, OMNI_PVD_CONTEXT_HANDLE, PxScene, limitsMaxNbBroadPhaseWperlaps, static_cast<PxScene&>(*this), limits.maxNbBroadPhaseWperlaps)
+	OMNI_PVD_SET_EXPLICIT(pvdWriter, pvdRegData, OMNI_PVD_CONTEXT_HANDLE, PxScene, limitsMaxNbBroadPhaseOverlaps, static_cast<PxScene&>(*this), limits.maxNbBroadPhaseOverlaps)
 	OMNI_PVD_WRITE_SCOPE_END
 }
 
@@ -578,7 +578,7 @@ bool NpScene::addActors(const PxPruningStructure& ps)
 {
 	const PruningStructure& prunerStructure = static_cast<const PruningStructure&>(ps);
 	if(!prunerStructure.isValid())
-		return outputError<PxErrorCode::eINVALID_PARAMETER>(__LINE__, "PxScene::addActors(): Prwpided pruning structure is not valid.");
+		return outputError<PxErrorCode::eINVALID_PARAMETER>(__LINE__, "PxScene::addActors(): Provided pruning structure is not valid.");
 
 	return addActorsInternal(prunerStructure.getActors(), prunerStructure.getNbActors(), &prunerStructure);
 }
@@ -697,10 +697,10 @@ bool NpScene::addActorsInternal(PxActor*const* PX_RESTRICT actors, PxU32 nbActor
 	}
 #endif
 
-	if(actorsDone<nbActors)	// Everything is consistent up to the failure point, so just use remwpeActor to back out gracefully if necessary
+	if(actorsDone<nbActors)	// Everything is consistent up to the failure point, so just use removeActor to back out gracefully if necessary
 	{
 		for(PxU32 j=0;j<actorsDone;j++)
-			remwpeActorInternal(*actors[j], false, true);
+			removeActorInternal(*actors[j], false, true);
 	}
 
 	NP_CHECK_SCENE_CUDA_ABORT_AND_SET_CORRUPTION(this)
@@ -710,7 +710,7 @@ bool NpScene::addActorsInternal(PxActor*const* PX_RESTRICT actors, PxU32 nbActor
 ///////////////////////////////////////////////////////////////////////////////
 
 template<typename T>
-static PX_FORCE_INLINE void remwpeFromRigidActorListT(T& rigidActor, PxArray<T*>& rigidActorList, Cm::IDPool& idPool)
+static PX_FORCE_INLINE void removeFromRigidActorListT(T& rigidActor, PxArray<T*>& rigidActorList, Cm::IDPool& idPool)
 {
 	const PxU32 index = rigidActor.getRigidActorArrayIndex();
 	PX_ASSERT(index != 0xFFFFFFFF);
@@ -728,31 +728,31 @@ static PX_FORCE_INLINE void remwpeFromRigidActorListT(T& rigidActor, PxArray<T*>
 	rigidActor.setRigidActorSceneIndex(NP_UNUSED_BASE_INDEX);
 }
 
-void NpScene::remwpeFromRigidDynamicList(NpRigidDynamic& rigidDynamic)
+void NpScene::removeFromRigidDynamicList(NpRigidDynamic& rigidDynamic)
 {
 	if(mRigidDynamicsAccelerations.size())
 	{
 		const PxU32 index = rigidDynamic.getRigidActorArrayIndex();
 		mRigidDynamicsAccelerations.replaceWithLast(index);
 	}
-	remwpeFromRigidActorListT(rigidDynamic, mRigidDynamics, mRigidActorIndexPool);
+	removeFromRigidActorListT(rigidDynamic, mRigidDynamics, mRigidActorIndexPool);
 #if PX_SUPPORT_OMNI_PVD
 	if (getFlags() & PxSceneFlag::eENABLE_DIRECT_GPU_API)
 	{
-		getSceneWpdClientInternal().remwpeRigidDynamicReset(&rigidDynamic);
+		getSceneOvdClientInternal().removeRigidDynamicReset(&rigidDynamic);
 	}
 #endif
 }
 
-void NpScene::remwpeFromRigidStaticList(NpRigidStatic& rigidStatic)
+void NpScene::removeFromRigidStaticList(NpRigidStatic& rigidStatic)
 {
-	remwpeFromRigidActorListT(rigidStatic, mRigidStatics, mRigidActorIndexPool);
+	removeFromRigidActorListT(rigidStatic, mRigidStatics, mRigidActorIndexPool);
 }
 
 ///////////////////////////////////////////////////////////////////////////////
 
 template<class ActorT>
-static void remwpeActorT(NpScene* npScene, ActorT& actor, PxArray<ActorT*>& actors, bool wakeOnLostTouch)
+static void removeActorT(NpScene* npScene, ActorT& actor, PxArray<ActorT*>& actors, bool wakeOnLostTouch)
 {
 	const PxActorFlags actorFlags = actor.getCore().getActorFlags();
 
@@ -762,26 +762,26 @@ static void remwpeActorT(NpScene* npScene, ActorT& actor, PxArray<ActorT*>& acto
 
 	const bool noSim = actorFlags.isSet(PxActorFlag::eDISABLE_SIMULATION);
 	if (!noSim)
-		actor.remwpeConstraintsFromScene();
+		actor.removeConstraintsFromScene();
 
 	actor.getShapeManager().teardownAllSceneQuery(npScene->getSQAPI(), actor);
 
-	npScene->scRemwpeActor(actor, wakeOnLostTouch, noSim);
-	remwpeFromRigidActorListT(actor, actors, npScene->mRigidActorIndexPool);
+	npScene->scRemoveActor(actor, wakeOnLostTouch, noSim);
+	removeFromRigidActorListT(actor, actors, npScene->mRigidActorIndexPool);
 
-	OMNI_PVD_REMWPE(OMNI_PVD_CONTEXT_HANDLE, PxScene, actors, static_cast<PxScene &>(*npScene), static_cast<PxActor &>(actor))
+	OMNI_PVD_REMOVE(OMNI_PVD_CONTEXT_HANDLE, PxScene, actors, static_cast<PxScene &>(*npScene), static_cast<PxActor &>(actor))
 }
 
-void NpScene::remwpeActors(PxActor*const* PX_RESTRICT actors, PxU32 nbActors, bool wakeOnLostTouch)
+void NpScene::removeActors(PxActor*const* PX_RESTRICT actors, PxU32 nbActors, bool wakeOnLostTouch)
 {
-	PX_PROFILE_ZONE("API.remwpeActors", getContextId());
+	PX_PROFILE_ZONE("API.removeActors", getContextId());
 	NP_WRITE_CHECK(this);
 	
 	Sc::Scene& scScene = mScene;
-	// resize the bitmap so it does not allocate each remwpe actor call
+	// resize the bitmap so it does not allocate each remove actor call
 	scScene.resizeReleasedBodyIDMaps(mRigidDynamics.size() + mRigidStatics.size(), nbActors);
-	Sc::BatchRemwpeState remwpeState;
-	scScene.setBatchRemwpe(&remwpeState);
+	Sc::BatchRemoveState removeState;
+	scScene.setBatchRemove(&removeState);
 
 	for(PxU32 actorsDone=0; actorsDone<nbActors; actorsDone++)
 	{
@@ -789,71 +789,71 @@ void NpScene::remwpeActors(PxActor*const* PX_RESTRICT actors, PxU32 nbActors, bo
 			PxPrefetch(actors[actorsDone+1], sizeof(NpRigidDynamic));	// worst case: PxRigidStatic is smaller
 
 		PxType type = actors[actorsDone]->getConcreteType();
-		if(!remwpeFromSceneCheck(this, actors[actorsDone]->getScene(), "PxScene::remwpeActors(): Actor"))
+		if(!removeFromSceneCheck(this, actors[actorsDone]->getScene(), "PxScene::removeActors(): Actor"))
 			break;
 					
-		remwpeState.bufferedShapes.clear();
-		remwpeState.remwpedShapes.clear();		
+		removeState.bufferedShapes.clear();
+		removeState.removedShapes.clear();		
 
 		if(type == PxConcreteType::eRIGID_STATIC)
 		{
 			NpRigidStatic& actor = *static_cast<NpRigidStatic*>(actors[actorsDone]);
-			remwpeActorT(this, actor, mRigidStatics, wakeOnLostTouch);
+			removeActorT(this, actor, mRigidStatics, wakeOnLostTouch);
 		}
 		else if(type == PxConcreteType::eRIGID_DYNAMIC)
 		{
 			NpRigidDynamic& actor = *static_cast<NpRigidDynamic*>(actors[actorsDone]);
 			if(mRigidDynamicsAccelerations.size())
 				mRigidDynamicsAccelerations.replaceWithLast(actor.getRigidActorArrayIndex());
-			remwpeActorT(this, actor, mRigidDynamics, wakeOnLostTouch);
+			removeActorT(this, actor, mRigidDynamics, wakeOnLostTouch);
 		}
 		else
 		{
-			PxGetFoundation().error(PxErrorCode::eDEBUG_WARNING, PX_FL, "PxScene::remwpeActor(): Batch remwpal is not supported for this actor type, aborting at index %u!", actorsDone);
+			PxGetFoundation().error(PxErrorCode::eDEBUG_WARNING, PX_FL, "PxScene::removeActor(): Batch removal is not supported for this actor type, aborting at index %u!", actorsDone);
 			break;
 		}
 	}
 
-	scScene.setBatchRemwpe(NULL);
+	scScene.setBatchRemove(NULL);
 }
 
-void NpScene::remwpeActor(PxActor& actor, bool wakeOnLostTouch)
+void NpScene::removeActor(PxActor& actor, bool wakeOnLostTouch)
 {
 	if(0)	// PT: repro for PX-1999
 	{
-		PxActor* toRemwpe = &actor;
-		remwpeActors(&toRemwpe, 1, wakeOnLostTouch);
+		PxActor* toRemove = &actor;
+		removeActors(&toRemove, 1, wakeOnLostTouch);
 		return;
 	}
 
-	PX_PROFILE_ZONE("API.remwpeActor", getContextId());
+	PX_PROFILE_ZONE("API.removeActor", getContextId());
 	NP_WRITE_CHECK(this);
 
-	if(remwpeFromSceneCheck(this, actor.getScene(), "PxScene::remwpeActor(): Actor"))
-		remwpeActorInternal(actor, wakeOnLostTouch, true);
+	if(removeFromSceneCheck(this, actor.getScene(), "PxScene::removeActor(): Actor"))
+		removeActorInternal(actor, wakeOnLostTouch, true);
 }
 
-void NpScene::remwpeActorInternal(PxActor& actor, bool wakeOnLostTouch, bool remwpeFromAggregate)
+void NpScene::removeActorInternal(PxActor& actor, bool wakeOnLostTouch, bool removeFromAggregate)
 {
 	switch(actor.getType())
 	{
 		case PxActorType::eRIGID_STATIC:
 		{
 			NpRigidStatic& npStatic = static_cast<NpRigidStatic&>(actor);
-			remwpeRigidStatic(npStatic, wakeOnLostTouch, remwpeFromAggregate);
+			removeRigidStatic(npStatic, wakeOnLostTouch, removeFromAggregate);
 		}
 		break;
 
 		case PxActorType::eRIGID_DYNAMIC:
 		{
 			NpRigidDynamic& npDynamic = static_cast<NpRigidDynamic&>(actor);
-			remwpeRigidDynamic(npDynamic, wakeOnLostTouch, remwpeFromAggregate);
+			removeRigidDynamic(npDynamic, wakeOnLostTouch, removeFromAggregate);
 		}
 		break;
 
 		case PxActorType::eARTICULATION_LINK:
 		{
-			outputError<PxErrorCode::eINVALID_PARAMETER>(__LINE__, "PxScene::remwpeActor(): Individual articulation links can not be remwped from the scene");
+			outputError<PxErrorCode::eINVALID_PARAMETER>(__LINE__, "PxScene::removeActor(): Individual articulation links can not be removed from the scene");
 		}
 		break;
 
@@ -861,19 +861,19 @@ void NpScene::remwpeActorInternal(PxActor& actor, bool wakeOnLostTouch, bool rem
 		case PxActorType::eDEFORMABLE_SURFACE:
 		{
 			NpDeformableSurface& npDeformableSurface = static_cast<NpDeformableSurface&>(actor);
-			remwpeDeformableSurface(npDeformableSurface, wakeOnLostTouch);
+			removeDeformableSurface(npDeformableSurface, wakeOnLostTouch);
 		}
 		break;
 		case PxActorType::eDEFORMABLE_VOLUME:
 		{
 			NpDeformableVolume& npDeformableVolume = static_cast<NpDeformableVolume&>(actor);
-			remwpeDeformableVolume(npDeformableVolume, wakeOnLostTouch);
+			removeDeformableVolume(npDeformableVolume, wakeOnLostTouch);
 		}
 		break;
 		case PxActorType::ePBD_PARTICLESYSTEM:
 		{
 			PxPBDParticleSystem& npParticleSystem = static_cast<PxPBDParticleSystem&>(actor);
-			remwpeParticleSystem(npParticleSystem, wakeOnLostTouch);
+			removeParticleSystem(npParticleSystem, wakeOnLostTouch);
 		}
 		break;
 #endif
@@ -951,47 +951,47 @@ bool NpScene::addRigidDynamic(NpRigidDynamic& body, const BVH* bvh, const Prunin
 ///////////////////////////////////////////////////////////////////////////////
 
 template<class T>
-static PX_FORCE_INLINE void remwpeRigidActorT(T& rigidActor, NpScene* scene, bool wakeOnLostTouch, bool remwpeFromAggregate)
+static PX_FORCE_INLINE void removeRigidActorT(T& rigidActor, NpScene* scene, bool wakeOnLostTouch, bool removeFromAggregate)
 {
 	PX_ASSERT(rigidActor.getNpScene() == scene);
-	PX_CHECK_SCENE_API_WRITE_FORBIDDEN(scene, "PxScene::remwpeActor() not allowed while simulation is running. Call will be ignored.")
+	PX_CHECK_SCENE_API_WRITE_FORBIDDEN(scene, "PxScene::removeActor() not allowed while simulation is running. Call will be ignored.")
 
 	const bool isNoSimActor = rigidActor.getActorFlags().isSet(PxActorFlag::eDISABLE_SIMULATION);
 
-	if(remwpeFromAggregate)
+	if(removeFromAggregate)
 	{
 		PxU32 index = 0xffffffff;
 		NpAggregate* aggregate = rigidActor.getNpAggregate(index);
 		if(aggregate)
 		{
-			aggregate->remwpeActorAndReinsert(rigidActor, false);
+			aggregate->removeActorAndReinsert(rigidActor, false);
 			PX_ASSERT(!rigidActor.getAggregate());
 		}
 	}
 
 #if PX_SUPPORT_GPU_PHYSX
-	rigidActor.remwpeAttachments(rigidActor, false);
-	rigidActor.remwpeElementFilters(rigidActor, false);
+	rigidActor.removeAttachments(rigidActor, false);
+	rigidActor.removeElementFilters(rigidActor, false);
 #endif
 
 	rigidActor.getShapeManager().teardownAllSceneQuery(scene->getSQAPI(), rigidActor);
 	if(!isNoSimActor)
-		rigidActor.remwpeConstraintsFromScene();
+		rigidActor.removeConstraintsFromScene();
 
-	scene->scRemwpeActor(rigidActor, wakeOnLostTouch, isNoSimActor);
-	scene->remwpeFromRigidActorList(rigidActor);
+	scene->scRemoveActor(rigidActor, wakeOnLostTouch, isNoSimActor);
+	scene->removeFromRigidActorList(rigidActor);
 
-	OMNI_PVD_REMWPE(OMNI_PVD_CONTEXT_HANDLE, PxScene, actors, static_cast<PxScene &>(*scene), static_cast<PxActor &>(rigidActor))
+	OMNI_PVD_REMOVE(OMNI_PVD_CONTEXT_HANDLE, PxScene, actors, static_cast<PxScene &>(*scene), static_cast<PxActor &>(rigidActor))
 }
 
-void NpScene::remwpeRigidStatic(NpRigidStatic& actor, bool wakeOnLostTouch, bool remwpeFromAggregate)
+void NpScene::removeRigidStatic(NpRigidStatic& actor, bool wakeOnLostTouch, bool removeFromAggregate)
 {
-	remwpeRigidActorT(actor, this, wakeOnLostTouch, remwpeFromAggregate);
+	removeRigidActorT(actor, this, wakeOnLostTouch, removeFromAggregate);
 }
 
-void NpScene::remwpeRigidDynamic(NpRigidDynamic& body, bool wakeOnLostTouch, bool remwpeFromAggregate)
+void NpScene::removeRigidDynamic(NpRigidDynamic& body, bool wakeOnLostTouch, bool removeFromAggregate)
 {
-	remwpeRigidActorT(body, this, wakeOnLostTouch, remwpeFromAggregate);
+	removeRigidActorT(body, this, wakeOnLostTouch, removeFromAggregate);
 }
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -1223,7 +1223,7 @@ bool NpScene::addArticulationMimicJointInternal(NpArticulationReducedCoordinate*
 	const PxU32 nbMimicJoints = npaRC->getNbMimicJoints();
 	
 #if PX_SUPPORT_OMNI_PVD
-	const OmniPvdPxSampler* wpdSampler = ::OmniPvdPxSampler::getSamplingInstance();
+	const OmniPvdPxSampler* ovdSampler = ::OmniPvdPxSampler::getSamplingInstance();
 #endif
 	for (PxU32 i = 0; i < nbMimicJoints; ++i)
 	{
@@ -1236,7 +1236,7 @@ bool NpScene::addArticulationMimicJointInternal(NpArticulationReducedCoordinate*
 		scArtSim->addMimicJoint(mimicJointSim, mimicJoint->getLinkA()->getLinkIndex(), mimicJoint->getLinkB()->getLinkIndex());
 		
 		#if PX_SUPPORT_OMNI_PVD
-		if (wpdSampler) {
+		if (ovdSampler) {
 			streamArticulationMimicJoint(*mimicJoint);
 		}
 		#endif
@@ -1431,42 +1431,42 @@ bool NpScene::addArticulationInternal(PxArticulationReducedCoordinate& npa)
 	return true;
 }
 
-void NpScene::remwpeArticulation(PxArticulationReducedCoordinate& articulation, bool wakeOnLostTouch)
+void NpScene::removeArticulation(PxArticulationReducedCoordinate& articulation, bool wakeOnLostTouch)
 {
-	PX_PROFILE_ZONE("API.remwpeArticulation", getContextId());
+	PX_PROFILE_ZONE("API.removeArticulation", getContextId());
 	NP_WRITE_CHECK(this);
-	PX_CHECK_SCENE_API_WRITE_FORBIDDEN(this, "PxScene::remwpeArticulation() not allowed while simulation is running. Call will be ignored.")
+	PX_CHECK_SCENE_API_WRITE_FORBIDDEN(this, "PxScene::removeArticulation() not allowed while simulation is running. Call will be ignored.")
 
-	if(remwpeFromSceneCheck(this, articulation.getScene(), "PxScene::remwpeArticulation(): Articulation"))
-		remwpeArticulationInternal(articulation, wakeOnLostTouch, true);
+	if(removeFromSceneCheck(this, articulation.getScene(), "PxScene::removeArticulation(): Articulation"))
+		removeArticulationInternal(articulation, wakeOnLostTouch, true);
 }
 
-void NpScene::remwpeArticulationInternal(PxArticulationReducedCoordinate& pxa, bool wakeOnLostTouch, bool remwpeFromAggregate)
+void NpScene::removeArticulationInternal(PxArticulationReducedCoordinate& pxa, bool wakeOnLostTouch, bool removeFromAggregate)
 {
 	NpArticulationReducedCoordinate& npArticulation = static_cast<NpArticulationReducedCoordinate&>(pxa);
 
 	PxU32 nbLinks = npArticulation.getNbLinks();
 	PX_ASSERT(nbLinks > 0);
 
-	if(remwpeFromAggregate && npArticulation.getAggregate())
+	if(removeFromAggregate && npArticulation.getAggregate())
 	{
-		static_cast<NpAggregate*>(npArticulation.getAggregate())->remwpeArticulationAndReinsert(npArticulation, false);
+		static_cast<NpAggregate*>(npArticulation.getAggregate())->removeArticulationAndReinsert(npArticulation, false);
 		PX_ASSERT(!npArticulation.getAggregate());
 	}
 
 #if PX_SUPPORT_OMNI_PVD
 	if (getFlags() & PxSceneFlag::eENABLE_DIRECT_GPU_API)
 	{
-		getSceneWpdClientInternal().remwpeArticulationReset(&pxa);
+		getSceneOvdClientInternal().removeArticulationReset(&pxa);
 	}
 #endif
 
 
 	//!!!AL
 	// Inefficient. We might want to introduce a LL method to kill the whole LL articulation together with all joints in one go, then
-	// the order of remwping the links/joints does not matter anymore.
+	// the order of removing the links/joints does not matter anymore.
 
-	// Remwpe links & joints
+	// Remove links & joints
 	PX_ALLOCA(linkStack, NpArticulationLink*, nbLinks);
 	linkStack[0] = npArticulation.getLinks()[0];
 	PxU32 curLink = 0, stackSize = 1;
@@ -1490,14 +1490,14 @@ void NpScene::remwpeArticulationInternal(PxArticulationReducedCoordinate& pxa, b
 	for(PxI32 j=PxI32(nbLinks); j-- > 0; )
 	{
 		flag |= linkStack[j]->getCore().getCore().mFlags;
-		remwpeArticulationLink(*linkStack[j], wakeOnLostTouch);
+		removeArticulationLink(*linkStack[j], wakeOnLostTouch);
 	}
 
-	// Remwpe tendons (RC checked in method)
-	remwpeArticulationTendons(npArticulation);
+	// Remove tendons (RC checked in method)
+	removeArticulationTendons(npArticulation);
 
-	// Remwpe mimic joints.
-	remwpeArticulationMimicJoints(npArticulation);
+	// Remove mimic joints.
+	removeArticulationMimicJoints(npArticulation);
 
 	if (flag & PxRigidBodyFlag::eENABLE_SPECULATIVE_CCD)
 	{
@@ -1506,12 +1506,12 @@ void NpScene::remwpeArticulationInternal(PxArticulationReducedCoordinate& pxa, b
 			mScene.resetSpeculativeCCDArticulationLink(index.index());
 	}
 
-	// Remwpe articulation
-	scRemwpeArticulation(npArticulation);
-	remwpeFromArticulationList(npArticulation);
+	// Remove articulation
+	scRemoveArticulation(npArticulation);
+	removeFromArticulationList(npArticulation);
 	
 	OMNI_PVD_WRITE_SCOPE_BEGIN(pvdWriter, pvdRegData)
-	OMNI_PVD_REMWPE_EXPLICIT(pvdWriter, pvdRegData, OMNI_PVD_CONTEXT_HANDLE, PxScene, articulations, static_cast<PxScene &>(*this), pxa)
+	OMNI_PVD_REMOVE_EXPLICIT(pvdWriter, pvdRegData, OMNI_PVD_CONTEXT_HANDLE, PxScene, articulations, static_cast<PxScene &>(*this), pxa)
 	OMNI_PVD_SET_EXPLICIT(pvdWriter, pvdRegData, OMNI_PVD_CONTEXT_HANDLE, PxArticulationReducedCoordinate, dofs, pxa, pxa.getDofs());
 	OMNI_PVD_WRITE_SCOPE_END
 }
@@ -1559,17 +1559,17 @@ bool NpScene::addDeformableSurface(PxDeformableSurface& deformableSurface)
 #endif
 }
 
-void NpScene::remwpeDeformableSurface(PxDeformableSurface& deformableSurface, bool /*wakeOnLostTouch*/)
+void NpScene::removeDeformableSurface(PxDeformableSurface& deformableSurface, bool /*wakeOnLostTouch*/)
 {
 #if PX_SUPPORT_GPU_PHYSX
 	NpDeformableSurface& npSurface = reinterpret_cast<NpDeformableSurface&>(deformableSurface);
 
-	npSurface.remwpeAttachments(deformableSurface, false);
-	npSurface.remwpeElementFilters(deformableSurface, false);
+	npSurface.removeAttachments(deformableSurface, false);
+	npSurface.removeElementFilters(deformableSurface, false);
 
-	scRemwpeDeformableSurface(npSurface);
-	remwpeFromDeformableSurfaceList(deformableSurface);
-	OMNI_PVD_REMWPE(OMNI_PVD_CONTEXT_HANDLE, PxScene, actors, static_cast<PxScene&>(*this), static_cast<PxActor&>(deformableSurface));
+	scRemoveDeformableSurface(npSurface);
+	removeFromDeformableSurfaceList(deformableSurface);
+	OMNI_PVD_REMOVE(OMNI_PVD_CONTEXT_HANDLE, PxScene, actors, static_cast<PxScene&>(*this), static_cast<PxActor&>(deformableSurface));
 #else
 	PX_UNUSED(deformableSurface);
 #endif
@@ -1622,17 +1622,17 @@ bool NpScene::addDeformableVolume(PxDeformableVolume& deformableVolume)
 #endif
 }
 
-void NpScene::remwpeDeformableVolume(PxDeformableVolume& deformableVolume, bool /*wakeOnLostTouch*/)
+void NpScene::removeDeformableVolume(PxDeformableVolume& deformableVolume, bool /*wakeOnLostTouch*/)
 {
 #if PX_SUPPORT_GPU_PHYSX
 	NpDeformableVolume& npVolume = reinterpret_cast<NpDeformableVolume&>(deformableVolume);
 
-	npVolume.remwpeAttachments(deformableVolume, false);
-	npVolume.remwpeElementFilters(deformableVolume, false);
+	npVolume.removeAttachments(deformableVolume, false);
+	npVolume.removeElementFilters(deformableVolume, false);
 
-	scRemwpeDeformableVolume(npVolume);
-	remwpeFromDeformableVolumeList(deformableVolume);
-	OMNI_PVD_REMWPE(OMNI_PVD_CONTEXT_HANDLE, PxScene, actors, static_cast<PxScene&>(*this), static_cast<PxActor&>(deformableVolume));
+	scRemoveDeformableVolume(npVolume);
+	removeFromDeformableVolumeList(deformableVolume);
+	OMNI_PVD_REMOVE(OMNI_PVD_CONTEXT_HANDLE, PxScene, actors, static_cast<PxScene&>(*this), static_cast<PxActor&>(deformableVolume));
 #else
 	PX_UNUSED(deformableVolume);
 #endif
@@ -1717,14 +1717,14 @@ bool NpScene::addParticleSystem(PxPBDParticleSystem& particleSystem)
 #endif
 }
 
-void NpScene::remwpeParticleSystem(PxPBDParticleSystem& particleSystem, bool /*wakeOnLostTouch*/)
+void NpScene::removeParticleSystem(PxPBDParticleSystem& particleSystem, bool /*wakeOnLostTouch*/)
 {
 #if PX_SUPPORT_GPU_PHYSX
-	// Remwpe particle system
+	// Remove particle system
 	NpPBDParticleSystem& npPS = reinterpret_cast<NpPBDParticleSystem&>(particleSystem);
-	scRemwpeParticleSystem(npPS);
-	remwpeFromParticleSystemList(particleSystem);
-    OMNI_PVD_REMWPE(OMNI_PVD_CONTEXT_HANDLE, PxScene, actors, static_cast<PxScene&>(*this), static_cast<PxActor&>(particleSystem));
+	scRemoveParticleSystem(npPS);
+	removeFromParticleSystemList(particleSystem);
+    OMNI_PVD_REMOVE(OMNI_PVD_CONTEXT_HANDLE, PxScene, actors, static_cast<PxScene&>(*this), static_cast<PxActor&>(particleSystem));
 #else
 	PX_UNUSED(particleSystem);
 #endif
@@ -1803,11 +1803,11 @@ void NpScene::addArticulationLink(NpArticulationLink& link)
 	}
 }
 
-void NpScene::remwpeArticulationLink(NpArticulationLink& link, bool wakeOnLostTouch)
+void NpScene::removeArticulationLink(NpArticulationLink& link, bool wakeOnLostTouch)
 {
 	NpArticulationJointReducedCoordinate* j = static_cast<NpArticulationJointReducedCoordinate*>(link.getInboundJoint());
 
-	link.remwpeConstraintsFromScene();
+	link.removeConstraintsFromScene();
 	link.getShapeManager().teardownAllSceneQuery(getSQAPI(), link);
 
 	Sc::ArticulationCore& scArtCore = static_cast<NpArticulationReducedCoordinate&>(link.getArticulation()).getCore();
@@ -1824,10 +1824,10 @@ void NpScene::remwpeArticulationLink(NpArticulationLink& link, bool wakeOnLostTo
 		}
 		const PxU32 linkIndex = link.getLinkIndex();
 		scArtSim->copyJointStatus(linkIndex);
-		scRemwpeArticulationJoint(*j);
+		scRemoveArticulationJoint(*j);
 	}
 
-	scRemwpeActor(link, wakeOnLostTouch, false);
+	scRemoveActor(link, wakeOnLostTouch, false);
 
 	mRigidActorIndexPool.freeID(link.getRigidActorSceneIndex());
 	link.setRigidActorSceneIndex(NP_UNUSED_BASE_INDEX);
@@ -1847,7 +1847,7 @@ void NpScene::addArticulationAttachment(NpArticulationAttachment& attachment)
 	}
 }
 
-void NpScene::remwpeArticulationAttachment(NpArticulationAttachment& attachment)
+void NpScene::removeArticulationAttachment(NpArticulationAttachment& attachment)
 {
 	Sc::ArticulationSpatialTendonCore& tendonCore = attachment.getTendon().getTendonCore();
 	Sc::ArticulationSpatialTendonSim* sim = tendonCore.getSim();
@@ -1855,7 +1855,7 @@ void NpScene::remwpeArticulationAttachment(NpArticulationAttachment& attachment)
 	if (sim)
 	{
 		Sc::ArticulationAttachmentCore& attachmentCore = attachment.getCore();
-		sim->remwpeAttachment(attachmentCore);
+		sim->removeAttachment(attachmentCore);
 	}
 }
 
@@ -1874,7 +1874,7 @@ void NpScene::addArticulationTendonJoint(NpArticulationTendonJoint& tendonJoint)
 	}
 }
 
-void NpScene::remwpeArticulationTendonJoint(NpArticulationTendonJoint& joint)
+void NpScene::removeArticulationTendonJoint(NpArticulationTendonJoint& joint)
 {
 	Sc::ArticulationFixedTendonCore& tendonCore = joint.getTendon().getTendonCore();
 	Sc::ArticulationFixedTendonSim* sim = tendonCore.getSim();
@@ -1882,35 +1882,35 @@ void NpScene::remwpeArticulationTendonJoint(NpArticulationTendonJoint& joint)
 	if (sim)
 	{
 		Sc::ArticulationTendonJointCore& jointCore = joint.getCore();
-		sim->remwpeTendonJoint(jointCore);
+		sim->removeTendonJoint(jointCore);
 	}
 }
 
-void NpScene::remwpeArticulationTendons(PxArticulationReducedCoordinate& articulation)
+void NpScene::removeArticulationTendons(PxArticulationReducedCoordinate& articulation)
 {
 	NpArticulationReducedCoordinate* npaRC = static_cast<NpArticulationReducedCoordinate*>(&articulation);
 
-	// Remwpe spatial tendons
+	// Remove spatial tendons
 	const PxU32 nbSpatialTendons = npaRC->getNbSpatialTendons();
 
 	for(PxU32 i = 0; i < nbSpatialTendons; i++)
 	{
 		NpArticulationSpatialTendon* tendon = npaRC->getSpatialTendon(i);
 
-		npaRC->remwpeSpatialTendonInternal(tendon);
+		npaRC->removeSpatialTendonInternal(tendon);
 	}
 
-	//Remwpe fixed tendons
+	//Remove fixed tendons
 	const PxU32 nbFixedTendons = npaRC->getNbFixedTendons();
 
 	for(PxU32 i = 0; i < nbFixedTendons; i++)
 	{
 		NpArticulationFixedTendon* tendon = npaRC->getFixedTendon(i);
-		npaRC->remwpeFixedTendonInternal(tendon);
+		npaRC->removeFixedTendonInternal(tendon);
 	}
 }
 
-void NpScene::remwpeArticulationMimicJoints(PxArticulationReducedCoordinate& articulation)
+void NpScene::removeArticulationMimicJoints(PxArticulationReducedCoordinate& articulation)
 {
 	NpArticulationReducedCoordinate* npaRC = static_cast<NpArticulationReducedCoordinate*>(&articulation);
 
@@ -1919,7 +1919,7 @@ void NpScene::remwpeArticulationMimicJoints(PxArticulationReducedCoordinate& art
 	for (PxU32 i = 0; i < nbMimicJoints; i++)
 	{
 		NpArticulationMimicJoint* mimicJoint = npaRC->getMimicJoint(i);
-		npaRC->remwpeMimicJointInternal(mimicJoint);
+		npaRC->removeMimicJointInternal(mimicJoint);
 	}
 }
 
@@ -1939,7 +1939,7 @@ void NpScene::scAddAggregate(NpAggregate& agg)
 #endif
 }
 
-void NpScene::scRemwpeAggregate(NpAggregate& agg)
+void NpScene::scRemoveAggregate(NpAggregate& agg)
 {
 	PX_ASSERT(!isAPIWriteForbidden());
 
@@ -1976,7 +1976,7 @@ bool NpScene::addAggregate(PxAggregate& aggregate)
 #endif
 
 	if(mScene.isUsingGpuDynamicsOrBp() && np.getMaxNbShapesFast() == PX_MAX_U32)
-		return outputError<PxErrorCode::eINVALID_OPERATION>(__LINE__, "PxScene::addAggregate(): Aggregates cannot be added to GPU scene unless you prwpide a maxNbShapes!");
+		return outputError<PxErrorCode::eINVALID_OPERATION>(__LINE__, "PxScene::addAggregate(): Aggregates cannot be added to GPU scene unless you provide a maxNbShapes!");
 
 	if(np.getNpScene())
 		return outputError<PxErrorCode::eINVALID_OPERATION>(__LINE__, "PxScene::addAggregate(): Aggregate already assigned to a scene. Call will be ignored!");
@@ -1996,14 +1996,14 @@ bool NpScene::addAggregate(PxAggregate& aggregate)
 	return true;
 }
 
-void NpScene::remwpeAggregate(PxAggregate& aggregate, bool wakeOnLostTouch)
+void NpScene::removeAggregate(PxAggregate& aggregate, bool wakeOnLostTouch)
 {
-	PX_PROFILE_ZONE("API.remwpeAggregate", getContextId());
+	PX_PROFILE_ZONE("API.removeAggregate", getContextId());
 	NP_WRITE_CHECK(this);
 
-	PX_CHECK_SCENE_API_WRITE_FORBIDDEN(this, "PxScene::remwpeAggregate() not allowed while simulation is running. Call will be ignored.")
+	PX_CHECK_SCENE_API_WRITE_FORBIDDEN(this, "PxScene::removeAggregate() not allowed while simulation is running. Call will be ignored.")
 
-	if(!remwpeFromSceneCheck(this, aggregate.getScene(), "PxScene::remwpeAggregate(): Aggregate"))
+	if(!removeFromSceneCheck(this, aggregate.getScene(), "PxScene::removeAggregate(): Aggregate"))
 		return;
 
 	NpAggregate& np = static_cast<NpAggregate&>(aggregate);
@@ -2020,9 +2020,9 @@ void NpScene::remwpeAggregate(PxAggregate& aggregate, bool wakeOnLostTouch)
 		{
 			NpActor& sc = NpActor::getFromPxActor(*a);
 
-			np.scRemwpeActor(sc, false);  // This is only here to make sure the aggregateID gets set to invalid
+			np.scRemoveActor(sc, false);  // This is only here to make sure the aggregateID gets set to invalid
 
-			remwpeActorInternal(*a, wakeOnLostTouch, false);
+			removeActorInternal(*a, wakeOnLostTouch, false);
 		}
 		else if (a->getScene())
 		{
@@ -2032,19 +2032,19 @@ void NpScene::remwpeAggregate(PxAggregate& aggregate, bool wakeOnLostTouch)
 
 			for(PxU32 i=0; i < npArt.getNbLinks(); i++)
 			{
-				np.scRemwpeActor(*links[i], false);  // This is only here to make sure the aggregateID gets set to invalid
+				np.scRemoveActor(*links[i], false);  // This is only here to make sure the aggregateID gets set to invalid
 			}
 
-			remwpeArticulationInternal(npArt, wakeOnLostTouch, false);
+			removeArticulationInternal(npArt, wakeOnLostTouch, false);
 		}
 	}
 
-	scRemwpeAggregate(np);
+	scRemoveAggregate(np);
 
-	remwpeFromAggregateList(aggregate);
+	removeFromAggregateList(aggregate);
 
 	OMNI_PVD_WRITE_SCOPE_BEGIN(pvdWriter, pvdRegData)
-	OMNI_PVD_REMWPE_EXPLICIT(pvdWriter, pvdRegData, OMNI_PVD_CONTEXT_HANDLE, PxScene, aggregates, static_cast<PxScene&>(*this), aggregate);
+	OMNI_PVD_REMOVE_EXPLICIT(pvdWriter, pvdRegData, OMNI_PVD_CONTEXT_HANDLE, PxScene, aggregates, static_cast<PxScene&>(*this), aggregate);
 	OMNI_PVD_SET_EXPLICIT(pvdWriter, pvdRegData, OMNI_PVD_CONTEXT_HANDLE, PxAggregate, scene, aggregate, static_cast<PxScene const*>(NULL));
 	OMNI_PVD_WRITE_SCOPE_END
 }
@@ -2073,11 +2073,11 @@ void NpScene::scSwitchRigidToNoSim(NpActor& r)
 
 		const NpType::Enum npType = r.getNpType();
 		if(npType==NpType::eRIGID_STATIC)
-			getScScene().remwpeStatic(static_cast<NpRigidStatic&>(r).getCore(), scShapes, true);
+			getScScene().removeStatic(static_cast<NpRigidStatic&>(r).getCore(), scShapes, true);
 		else if(npType==NpType::eBODY)
-			getScScene().remwpeBody(static_cast<NpRigidDynamic&>(r).getCore(), scShapes, true);
+			getScScene().removeBody(static_cast<NpRigidDynamic&>(r).getCore(), scShapes, true);
 		else if(npType==NpType::eBODY_FROM_ARTICULATION_LINK)
-			getScScene().remwpeBody(static_cast<NpArticulationLink&>(r).getCore(), scShapes, true);
+			getScScene().removeBody(static_cast<NpArticulationLink&>(r).getCore(), scShapes, true);
 		else PX_ASSERT(0);
 	}
 }
@@ -2570,7 +2570,7 @@ PxU32 NpScene::addBroadPhaseRegion(const PxBroadPhaseRegion& region, bool popula
 	PX_PROFILE_ZONE("BroadPhase.addBroadPhaseRegion", getContextId());
 
 	NP_WRITE_CHECK(this);
-	PX_CHECK_MSG(region.mBounds.isValid(), "PxScene::addBroadPhaseRegion(): invalid bounds prwpided!");
+	PX_CHECK_MSG(region.mBounds.isValid(), "PxScene::addBroadPhaseRegion(): invalid bounds provided!");
 
 	PX_CHECK_SCENE_API_WRITE_FORBIDDEN_AND_RETURN_VAL(this, "PxScene::addBroadPhaseRegion() not allowed while simulation is running. Call will be ignored.", 0xffffffff)
 
@@ -2587,14 +2587,14 @@ PxU32 NpScene::addBroadPhaseRegion(const PxBroadPhaseRegion& region, bool popula
 	return bp->addRegion(region, populateRegion, aabbManager->getBoundsArray().begin(), aabbManager->getContactDistances());
 }
 
-bool NpScene::remwpeBroadPhaseRegion(PxU32 handle)
+bool NpScene::removeBroadPhaseRegion(PxU32 handle)
 {
 	NP_WRITE_CHECK(this);
 
-	PX_CHECK_SCENE_API_WRITE_FORBIDDEN_AND_RETURN_VAL(this, "PxScene::remwpeBroadPhaseRegion() not allowed while simulation is running. Call will be ignored.", false)
+	PX_CHECK_SCENE_API_WRITE_FORBIDDEN_AND_RETURN_VAL(this, "PxScene::removeBroadPhaseRegion() not allowed while simulation is running. Call will be ignored.", false)
 
 	Bp::BroadPhase* bp = mScene.getAABBManager()->getBroadPhase();
-	return bp->remwpeRegion(handle);
+	return bp->removeRegion(handle);
 }
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -2764,7 +2764,7 @@ void NpScene::updateConstants(const PxArray<NpConstraint*>& constraints)
 void NpScene::updateDirtyShaders()
 {
 	PX_PROFILE_ZONE("Sim.updateDirtyShaders", getContextId());
-	// this should continue to be done in the Np layer even after SC has taken wper
+	// this should continue to be done in the Np layer even after SC has taken over
 	// all vital simulation functions, because it needs to complete before simulate()
 	// returns to the application
 
@@ -2836,14 +2836,14 @@ static void updateLowLevelMaterials(NpPhysics& physics, MaterialManagerT& pxsMat
 				context->updateMaterial(*materialCore);
 			}
 			break;
-		case NpScene::MATERIAL_REMWPE:
-			if (event.mHandle < pxsMaterialManager.getMaxSize())	// materials might get added and then remwped again immediately. However, the add does not get processed (see case MATERIAL_ADD abwpe),
-			{														// so the remwpe might end up reading out of bounds memory unless checked.
+		case NpScene::MATERIAL_REMOVE:
+			if (event.mHandle < pxsMaterialManager.getMaxSize())	// materials might get added and then removed again immediately. However, the add does not get processed (see case MATERIAL_ADD above),
+			{														// so the remove might end up reading out of bounds memory unless checked.
 				MaterialCoreT* materialCore = pxsMaterialManager.getMaterial(event.mHandle);
 				if (materialCore->mMaterialIndex == event.mHandle)
 				{
 					context->unregisterMaterial(*materialCore);
-					pxsMaterialManager.remwpeMaterial(materialCore);
+					pxsMaterialManager.removeMaterial(materialCore);
 				}
 			}
 			break;
@@ -2856,7 +2856,7 @@ static void updateLowLevelMaterials(NpPhysics& physics, MaterialManagerT& pxsMat
 void NpScene::syncMaterialEvents()
 {
 	//
-	// Materials are added/updated/remwped on a PxPhysics level, thus these operations
+	// Materials are added/updated/removed on a PxPhysics level, thus these operations
 	// can run while a scene is simulating. The operations get buffered and applied here at
 	// the beginning of a simulation step. A lock prevents clashes for:
 	// - modifications to the buffered material events list while processing it in here
@@ -2883,7 +2883,7 @@ bool NpScene::simulateOrCollide(PxReal elapsedTime, PxBaseTask* completionTask, 
 
 	{
 		// write guard must end before simulation kicks off worker threads
-		// otherwise the simulation callbacks could wperlap with this function
+		// otherwise the simulation callbacks could overlap with this function
 		// and perform API reads,triggering an error
 		NP_WRITE_CHECK(this);
 
@@ -2913,7 +2913,7 @@ bool NpScene::simulateOrCollide(PxReal elapsedTime, PxBaseTask* completionTask, 
 
 #if PX_SUPPORT_OMNI_PVD		
 		OMNI_PVD_WRITE_SCOPE_BEGIN(pvdWriter, pvdRegData)
-			getSceneWpdClientInternal().incrementFrame(*pvdWriter);
+			getSceneOvdClientInternal().incrementFrame(*pvdWriter);
 			OMNI_PVD_SET_EXPLICIT(pvdWriter, pvdRegData, OMNI_PVD_CONTEXT_HANDLE, PxScene, elapsedTime, static_cast<PxScene&>(*this), elapsedTime)
 		OMNI_PVD_WRITE_SCOPE_END
 #endif
@@ -2975,16 +2975,16 @@ bool NpScene::simulateOrCollide(PxReal elapsedTime, PxBaseTask* completionTask, 
 			//Initialize scene completion task
 			mSceneCompletion.setContinuation(*mTaskManager, NULL);
 
-			mCollisionCompletion.remwpeReference();
-			mSceneCollide.remwpeReference();
+			mCollisionCompletion.removeReference();
+			mSceneCollide.removeReference();
 		}
 		else
 		{
 			mSceneCompletion.setContinuation(*mTaskManager, completionTask);
 			mSceneExecution.setContinuation(*mTaskManager, &mSceneCompletion);
 
-			mSceneCompletion.remwpeReference();
-			mSceneExecution.remwpeReference();
+			mSceneCompletion.removeReference();
+			mSceneExecution.removeReference();
 		}
 	}
 	return true;
@@ -3020,8 +3020,8 @@ bool NpScene::advance(PxBaseTask* completionTask)
 
 			mSceneCompletion.setDependent(completionTask);
 			mSceneAdvance.setContinuation(*mTaskManager, &mSceneCompletion);
-			mSceneCompletion.remwpeReference();
-			mSceneAdvance.remwpeReference();
+			mSceneCompletion.removeReference();
+			mSceneAdvance.removeReference();
 		}
 	}
 	return true;
@@ -3194,12 +3194,12 @@ void NpScene::updateMaterial(const MaterialType& mat)								\
 	UPDATE_PVD_PROPERTIES(&material)												\
 }																					\
 																					\
-void NpScene::remwpeMaterial(const MaterialType& mat)								\
+void NpScene::removeMaterial(const MaterialType& mat)								\
 {																					\
 	const CoreType& material = mat.mMaterial;										\
 	if(material.mMaterialIndex == MATERIAL_INVALID_HANDLE)							\
 		return;																		\
-	BufferName.pushBack(MaterialEvent(material.mMaterialIndex, MATERIAL_REMWPE));	\
+	BufferName.pushBack(MaterialEvent(material.mMaterialIndex, MATERIAL_REMOVE));	\
 	RELEASE_PVD_INSTANCE(&material);												\
 }
 
@@ -3322,7 +3322,7 @@ PxReal NpScene::getVisualizationParameter(PxVisualizationParameter::Enum param) 
 void NpScene::setVisualizationCullingBox(const PxBounds3& box)
 {
 	NP_WRITE_CHECK(this);
-	PX_CHECK_MSG(box.isValid(), "PxScene::setVisualizationCullingBox(): invalid bounds prwpided!");
+	PX_CHECK_MSG(box.isValid(), "PxScene::setVisualizationCullingBox(): invalid bounds provided!");
 
 	PX_CHECK_SCENE_API_WRITE_FORBIDDEN(this, "PxScene::setVisualizationCullingBox() not allowed while simulation is running. Call will be ignored.")
 
@@ -3806,7 +3806,7 @@ PxDirectGPUAPI& NpScene::getDirectGPUAPI()
 namespace
 {
 	static void computeAccelerationsRange(NpRigidDynamic*const* dynamics, NpRigidDynamicAcceleration* accels,
-										  PxU32 startIndex, PxU32 numBodies, PxReal oneWperDt, bool gpuDynamics)
+										  PxU32 startIndex, PxU32 numBodies, PxReal oneOverDt, bool gpuDynamics)
 	{
 		for(PxU32 i = 0; i < numBodies; i++)
 		{
@@ -3833,8 +3833,8 @@ namespace
 			{
 				const PxVec3 deltaLinVel = core.getLinearVelocity() - accel.mPrevLinVel;
 				const PxVec3 deltaAngVel = core.getAngularVelocity() - accel.mPrevAngVel;
-				accel.mLinAccel = deltaLinVel * oneWperDt;
-				accel.mAngAccel = deltaAngVel * oneWperDt;
+				accel.mLinAccel = deltaLinVel * oneOverDt;
+				accel.mAngAccel = deltaAngVel * oneOverDt;
 				accel.mPrevLinVel = core.getLinearVelocity();
 				accel.mPrevAngVel = core.getAngularVelocity();
 			}
@@ -3847,30 +3847,30 @@ namespace
 		static const PxU32 MaxBodiesPerTask = 256;
 
 		BodyAccelerationComputeTask(PxU64 contextId, NpRigidDynamic*const* dynamics, NpRigidDynamicAcceleration* accels,
-									PxU32 startIndex, PxU32 numBodies, PxReal oneWperDt, bool gpuDynamics) :
+									PxU32 startIndex, PxU32 numBodies, PxReal oneOverDt, bool gpuDynamics) :
 			Cm::Task		(contextId),
 			mDynamics		(dynamics),
 			mAccels			(accels),
 			mStartIndex		(startIndex),
 			mNumBodies		(numBodies),
-			mOneWperDt		(oneWperDt),
+			mOneOverDt		(oneOverDt),
 			mGpuDynamics	(gpuDynamics)
 		{
 		}
 
-		virtual void runInternal() PX_WPERRIDE
+		virtual void runInternal() PX_OVERRIDE
 		{
-			computeAccelerationsRange(mDynamics, mAccels, mStartIndex, mNumBodies, mOneWperDt, mGpuDynamics);
+			computeAccelerationsRange(mDynamics, mAccels, mStartIndex, mNumBodies, mOneOverDt, mGpuDynamics);
 		}
 
-		virtual const char* getName() const PX_WPERRIDE { return "NpScene.bodyAccelerationCompute"; }
+		virtual const char* getName() const PX_OVERRIDE { return "NpScene.bodyAccelerationCompute"; }
 
 	private:
 		NpRigidDynamic*const*				mDynamics;
 		NpRigidDynamicAcceleration*			mAccels;
 		const PxU32							mStartIndex;
 		const PxU32							mNumBodies;
-		const PxReal						mOneWperDt;
+		const PxReal						mOneOverDt;
 		const bool							mGpuDynamics;
 	};
 }
@@ -3887,13 +3887,13 @@ void NpScene::computeBodyAccelerations(PxBaseTask* continuation)
 
 	NpRigidDynamic*const* dynamics = mRigidDynamics.begin();
 	NpRigidDynamicAcceleration* accels = mRigidDynamicsAccelerations.begin();
-	const PxReal oneWperDt = mScene.getOneWperDt();
+	const PxReal oneOverDt = mScene.getOneOverDt();
 	const bool gpuDynamics = mScene.isUsingGpuDynamics();
 
 	const PxU32 minBodiesForParallel = BodyAccelerationComputeTask::MaxBodiesPerTask;
 	if(nbDynamics <= minBodiesForParallel || !mTaskManager)
 	{
-		computeAccelerationsRange(dynamics, accels, 0, nbDynamics, oneWperDt, gpuDynamics);
+		computeAccelerationsRange(dynamics, accels, 0, nbDynamics, oneOverDt, gpuDynamics);
 		return;
 	}
 
@@ -3902,7 +3902,7 @@ void NpScene::computeBodyAccelerations(PxBaseTask* continuation)
 
 	if(numWorkers == 0)
 	{
-		computeAccelerationsRange(dynamics, accels, 0, nbDynamics, oneWperDt, gpuDynamics);
+		computeAccelerationsRange(dynamics, accels, 0, nbDynamics, oneOverDt, gpuDynamics);
 		return;
 	}
 
@@ -3922,7 +3922,7 @@ void NpScene::computeBodyAccelerations(PxBaseTask* continuation)
 		BodyAccelerationComputeTask* task = PX_PLACEMENT_NEW(
 			mScene.getFlushPool()->allocate(sizeof(BodyAccelerationComputeTask)),
 			BodyAccelerationComputeTask)(getContextId(), dynamics, accels, startIndex, taskBodies,
-										 oneWperDt, gpuDynamics);
+										 oneOverDt, gpuDynamics);
 
 		Cm::startTask(task, continuation);
 
@@ -3992,12 +3992,12 @@ namespace
 		{
 		}
 
-		virtual void runInternal() PX_WPERRIDE
+		virtual void runInternal() PX_OVERRIDE
 		{
 			copyGpuAccelerationsRange(mRigidDynamics, mAccels, mStartIndex, mNumBodies, mGpuAccels);
 		}
 
-		virtual void release() PX_WPERRIDE
+		virtual void release() PX_OVERRIDE
 		{
 			// Finish ALL accesses to this task object BEFORE signalling completion. The owning thread
 			// (NpScene::ensureGpuAccelerationsCopied) waits on the completion sync and the stack memory
@@ -4017,7 +4017,7 @@ namespace
 				completionSync->set();
 		}
 
-		virtual const char* getName() const PX_WPERRIDE { return "NpScene.gpuAccelerationCopy"; }
+		virtual const char* getName() const PX_OVERRIDE { return "NpScene.gpuAccelerationCopy"; }
 
 	private:
 		NpRigidDynamic**					mRigidDynamics;
@@ -4057,7 +4057,7 @@ void NpScene::ensureGpuAccelerationsCopied()
 	NpRigidDynamicAcceleration* accels = mRigidDynamicsAccelerations.begin();
 	PX_ASSERT(mRigidDynamicsAccelerations.size() == size);
 
-	// For small counts, use single-threaded path to avoid task wperhead
+	// For small counts, use single-threaded path to avoid task overhead
 	const PxU32 minBodiesForParallel = GpuAccelerationCopyTask::MaxBodiesPerTask;
 	if(size <= minBodiesForParallel || !mTaskManager)
 	{
@@ -4108,7 +4108,7 @@ void NpScene::ensureGpuAccelerationsCopied()
 									 gpuAccels, &mGpuAccelerationCopySync, &mGpuAccelerationCopyTaskCounter);
 
 		task->setContinuation(*mTaskManager, NULL);
-		task->remwpeReference();
+		task->removeReference();
 
 		startIndex += taskBodies;
 	}
@@ -4194,7 +4194,7 @@ PX_FORCE_INLINE static void addActorShapes(T* const* shapeArray, const PxU32 nbS
 }
 
 template<class T>
-PX_FORCE_INLINE static void remwpeActorShapes(T* const* shapeArray, const PxU32 nbShapes, PxActor* pxActor, NpScene* scScene)
+PX_FORCE_INLINE static void removeActorShapes(T* const* shapeArray, const PxU32 nbShapes, PxActor* pxActor, NpScene* scScene)
 {
 	PX_ASSERT(pxActor);
 	PX_ASSERT(scScene);
@@ -4238,25 +4238,25 @@ static void addSimActorToScScene(Sc::Scene& s, NpArticulationLink& dynamicObject
 	addSimActorToScSceneT<PxArticulationLink>(s, dynamicObject, npShapes, nbShapes, uninflatedBounds, bvh);
 }
 
-PX_FORCE_INLINE static void remwpeSimActorFromScScene(Sc::Scene& s, NpRigidStatic& staticObject, PxInlineArray<const Sc::ShapeCore*, 64>& scBatchRemwpedShapes, bool wakeOnLostTouch)
+PX_FORCE_INLINE static void removeSimActorFromScScene(Sc::Scene& s, NpRigidStatic& staticObject, PxInlineArray<const Sc::ShapeCore*, 64>& scBatchRemovedShapes, bool wakeOnLostTouch)
 {
-	s.remwpeStatic(staticObject.getCore(), scBatchRemwpedShapes, wakeOnLostTouch);
+	s.removeStatic(staticObject.getCore(), scBatchRemovedShapes, wakeOnLostTouch);
 }
 
 template <class T>
-PX_FORCE_INLINE static void remwpeSimActorFromScSceneT(Sc::Scene& s, NpRigidBodyTemplate<T>& dynamicObject, PxInlineArray<const Sc::ShapeCore*, 64>& scBatchRemwpedShapes, bool wakeOnLostTouch)
+PX_FORCE_INLINE static void removeSimActorFromScSceneT(Sc::Scene& s, NpRigidBodyTemplate<T>& dynamicObject, PxInlineArray<const Sc::ShapeCore*, 64>& scBatchRemovedShapes, bool wakeOnLostTouch)
 {
-	s.remwpeBody(dynamicObject.getCore(), scBatchRemwpedShapes, wakeOnLostTouch);
+	s.removeBody(dynamicObject.getCore(), scBatchRemovedShapes, wakeOnLostTouch);
 }
 
-PX_FORCE_INLINE static void remwpeSimActorFromScScene(Sc::Scene& s, NpRigidDynamic& dynamicObject, PxInlineArray<const Sc::ShapeCore*, 64>& scBatchRemwpedShapes, bool wakeOnLostTouch)
+PX_FORCE_INLINE static void removeSimActorFromScScene(Sc::Scene& s, NpRigidDynamic& dynamicObject, PxInlineArray<const Sc::ShapeCore*, 64>& scBatchRemovedShapes, bool wakeOnLostTouch)
 {
-	remwpeSimActorFromScSceneT<PxRigidDynamic>(s, dynamicObject, scBatchRemwpedShapes, wakeOnLostTouch);
+	removeSimActorFromScSceneT<PxRigidDynamic>(s, dynamicObject, scBatchRemovedShapes, wakeOnLostTouch);
 }
 
-PX_FORCE_INLINE static void remwpeSimActorFromScScene(Sc::Scene& s, NpArticulationLink& dynamicObject, PxInlineArray<const Sc::ShapeCore*, 64>& scBatchRemwpedShapes, bool wakeOnLostTouch)
+PX_FORCE_INLINE static void removeSimActorFromScScene(Sc::Scene& s, NpArticulationLink& dynamicObject, PxInlineArray<const Sc::ShapeCore*, 64>& scBatchRemovedShapes, bool wakeOnLostTouch)
 {
-	remwpeSimActorFromScSceneT<PxArticulationLink>(s, dynamicObject, scBatchRemwpedShapes, wakeOnLostTouch);
+	removeSimActorFromScSceneT<PxArticulationLink>(s, dynamicObject, scBatchRemovedShapes, wakeOnLostTouch);
 }
 
 template <class T>
@@ -4273,22 +4273,22 @@ PX_FORCE_INLINE static void addSimActor(Sc::Scene& s, T& object, PxBounds3* unin
 }
 
 template <class T>
-PX_FORCE_INLINE static void remwpeSimActor(Sc::Scene& s, T& object, bool wakeOnLostTouch)
+PX_FORCE_INLINE static void removeSimActor(Sc::Scene& s, T& object, bool wakeOnLostTouch)
 {
 	NpScene* scScene = object.getNpScene();
 
 	PxInlineArray<const Sc::ShapeCore*, 64> localShapes;
-	PxInlineArray<const Sc::ShapeCore*, 64>& scBatchRemwpedShapes = s.getBatchRemwpe() ? s.getBatchRemwpe()->remwpedShapes : localShapes;
-	remwpeSimActorFromScScene(s, object, scBatchRemwpedShapes, wakeOnLostTouch);
-	Sc::ShapeCore* const* scShapes = const_cast<Sc::ShapeCore*const*>(scBatchRemwpedShapes.begin());
-	const PxU32 nbShapes = scBatchRemwpedShapes.size();
+	PxInlineArray<const Sc::ShapeCore*, 64>& scBatchRemovedShapes = s.getBatchRemove() ? s.getBatchRemove()->removedShapes : localShapes;
+	removeSimActorFromScScene(s, object, scBatchRemovedShapes, wakeOnLostTouch);
+	Sc::ShapeCore* const* scShapes = const_cast<Sc::ShapeCore*const*>(scBatchRemovedShapes.begin());
+	const PxU32 nbShapes = scBatchRemovedShapes.size();
 	PX_ASSERT((0 == nbShapes) || scShapes);
 
-	remwpeActorShapes(scShapes, nbShapes, &object, scScene);
+	removeActorShapes(scShapes, nbShapes, &object, scScene);
 }
 
 template <const bool add, class T>
-PX_FORCE_INLINE static void addOrRemwpeNonSimActor(T& rigid)
+PX_FORCE_INLINE static void addOrRemoveNonSimActor(T& rigid)
 {
 	NpShape* const* npShapes = NULL;
 	const PxU32 nbShapes = getShapes(rigid, npShapes);
@@ -4298,7 +4298,7 @@ PX_FORCE_INLINE static void addOrRemwpeNonSimActor(T& rigid)
 	if(add)
 		addActorShapes(npShapes, nbShapes, &rigid, scScene);
 	else
-		remwpeActorShapes(npShapes, nbShapes, &rigid, scScene);
+		removeActorShapes(npShapes, nbShapes, &rigid, scScene);
 }
 
 template <typename T>struct ScSceneFns {};
@@ -4311,9 +4311,9 @@ template<> struct ScSceneFns<NpDeformableSurface>
 		s.addDeformableSurface(v.getCore());
 	}
 
-	static PX_FORCE_INLINE void remwpe(Sc::Scene& s, NpDeformableSurface& v, bool /*wakeOnLostTouch*/)
+	static PX_FORCE_INLINE void remove(Sc::Scene& s, NpDeformableSurface& v, bool /*wakeOnLostTouch*/)
 	{
-		s.remwpeDeformableSurface(v.getCore());
+		s.removeDeformableSurface(v.getCore());
 	}
 };
 
@@ -4324,9 +4324,9 @@ template<> struct ScSceneFns<NpDeformableVolume>
 		s.addDeformableVolume(v.getCore());
 	}
 
-	static PX_FORCE_INLINE void remwpe(Sc::Scene& s, NpDeformableVolume& v, bool /*wakeOnLostTouch*/)
+	static PX_FORCE_INLINE void remove(Sc::Scene& s, NpDeformableVolume& v, bool /*wakeOnLostTouch*/)
 	{
-		s.remwpeDeformableVolume(v.getCore());
+		s.removeDeformableVolume(v.getCore());
 	}
 };
 
@@ -4337,9 +4337,9 @@ template<> struct ScSceneFns<NpPBDParticleSystem>
 		s.addParticleSystem(v.getCore());
 	}
 
-	static PX_FORCE_INLINE void remwpe(Sc::Scene& s, NpPBDParticleSystem& v, bool /*wakeOnLostTouch*/)
+	static PX_FORCE_INLINE void remove(Sc::Scene& s, NpPBDParticleSystem& v, bool /*wakeOnLostTouch*/)
 	{
-		s.remwpeParticleSystem(v.getCore());
+		s.removeParticleSystem(v.getCore());
 	}
 };
 
@@ -4351,9 +4351,9 @@ template<> struct ScSceneFns<NpArticulationReducedCoordinate>
 	{ 
 		s.addArticulation(v.getCore(), v.getRoot()->getCore());
 	}
-	static PX_FORCE_INLINE void remwpe(Sc::Scene& s, NpArticulationReducedCoordinate& v, bool /*wakeOnLostTouch*/)
+	static PX_FORCE_INLINE void remove(Sc::Scene& s, NpArticulationReducedCoordinate& v, bool /*wakeOnLostTouch*/)
 	{
-		s.remwpeArticulation(v.getCore());
+		s.removeArticulation(v.getCore());
 	}
 };
 
@@ -4363,9 +4363,9 @@ template<> struct ScSceneFns<NpArticulationJointReducedCoordinate>
 	{ 
 		s.addArticulationJoint(v.getCore(), v.getParent().getCore(), v.getChild().getCore());
 	}
-	static PX_FORCE_INLINE void remwpe(Sc::Scene& s, NpArticulationJointReducedCoordinate& v, bool /*wakeOnLostTouch*/)
+	static PX_FORCE_INLINE void remove(Sc::Scene& s, NpArticulationJointReducedCoordinate& v, bool /*wakeOnLostTouch*/)
 	{
-		s.remwpeArticulationJoint(v.getCore()); 
+		s.removeArticulationJoint(v.getCore()); 
 	}
 };
 
@@ -4375,10 +4375,10 @@ template<> struct ScSceneFns<NpArticulationSpatialTendon>
 	{
 		s.addArticulationTendon(v.getTendonCore());
 	}
-	static PX_FORCE_INLINE void remwpe(Sc::Scene& s, NpArticulationSpatialTendon& v, bool /*wakeOnLostTouch*/)
+	static PX_FORCE_INLINE void remove(Sc::Scene& s, NpArticulationSpatialTendon& v, bool /*wakeOnLostTouch*/)
 	{
 		PX_UNUSED(s);
-		Sc::Scene::remwpeArticulationTendon(v.getTendonCore());
+		Sc::Scene::removeArticulationTendon(v.getTendonCore());
 	}
 };
 
@@ -4388,10 +4388,10 @@ template<> struct ScSceneFns<NpArticulationFixedTendon>
 	{
 		s.addArticulationTendon(v.getTendonCore());
 	}
-	static PX_FORCE_INLINE void remwpe(Sc::Scene& s, NpArticulationFixedTendon& v, bool /*wakeOnLostTouch*/)
+	static PX_FORCE_INLINE void remove(Sc::Scene& s, NpArticulationFixedTendon& v, bool /*wakeOnLostTouch*/)
 	{
 		PX_UNUSED(s);
-		Sc::Scene::remwpeArticulationTendon(v.getTendonCore());
+		Sc::Scene::removeArticulationTendon(v.getTendonCore());
 	}
 };
 
@@ -4401,10 +4401,10 @@ template<> struct ScSceneFns<NpArticulationMimicJoint>
 	{
 		s.addArticulationMimicJoint(v.getMimicJointCore());
 	}
-	static PX_FORCE_INLINE void remwpe(Sc::Scene& s, NpArticulationMimicJoint& v, bool /*wakeOnLostTouch*/)
+	static PX_FORCE_INLINE void remove(Sc::Scene& s, NpArticulationMimicJoint& v, bool /*wakeOnLostTouch*/)
 	{
 		PX_UNUSED(s);
-		Sc::Scene::remwpeArticulationMimicJoint(v.getMimicJointCore());
+		Sc::Scene::removeArticulationMimicJoint(v.getMimicJointCore());
 	}
 };
 
@@ -4423,10 +4423,10 @@ template<> struct ScSceneFns<NpConstraint>
 		s.addConstraint(v.getCore(), sc0 ? &sc0->getScRigidCore() : NULL, sc1 ? &sc1->getScRigidCore() : NULL);
 		OMNI_PVD_ADD(OMNI_PVD_CONTEXT_HANDLE, PxScene, constraints, static_cast<PxScene &>(*v.getNpScene()), static_cast<PxConstraint &>(v))
 	}
-	static PX_FORCE_INLINE void remwpe(Sc::Scene& s, NpConstraint& v, bool /*wakeOnLostTouch*/)
+	static PX_FORCE_INLINE void remove(Sc::Scene& s, NpConstraint& v, bool /*wakeOnLostTouch*/)
 	{
-		s.remwpeConstraint(v.getCore());
-		OMNI_PVD_REMWPE(OMNI_PVD_CONTEXT_HANDLE, PxScene, constraints, static_cast<PxScene &>(*v.getNpScene()), static_cast<PxConstraint &>(v))
+		s.removeConstraint(v.getCore());
+		OMNI_PVD_REMOVE(OMNI_PVD_CONTEXT_HANDLE, PxScene, constraints, static_cast<PxScene &>(*v.getNpScene()), static_cast<PxConstraint &>(v))
 	}
 };
 
@@ -4439,15 +4439,15 @@ template<> struct ScSceneFns<NpRigidStatic>
 		if(!noSim)
 			addSimActor(s, v, uninflatedBounds, bvh);
 		else
-			addOrRemwpeNonSimActor<true>(v);
+			addOrRemoveNonSimActor<true>(v);
 	}
 
-	static PX_FORCE_INLINE void remwpe(Sc::Scene& s, NpRigidStatic& v, bool wakeOnLostTouch)
+	static PX_FORCE_INLINE void remove(Sc::Scene& s, NpRigidStatic& v, bool wakeOnLostTouch)
 	{
 		if(!v.getActorFlags().isSet(PxActorFlag::eDISABLE_SIMULATION))
-			remwpeSimActor(s, v, wakeOnLostTouch);
+			removeSimActor(s, v, wakeOnLostTouch);
 		else
-			addOrRemwpeNonSimActor<false>(v);
+			addOrRemoveNonSimActor<false>(v);
 	}
 };
 
@@ -4460,14 +4460,14 @@ template<> struct ScSceneFns<NpRigidDynamic>
 		if(!noSim)
 			addSimActor(s, v, uninflatedBounds, bvh);
 		else
-			addOrRemwpeNonSimActor<true>(v);
+			addOrRemoveNonSimActor<true>(v);
 	}
-	static PX_FORCE_INLINE void remwpe(Sc::Scene& s, NpRigidDynamic& v, bool wakeOnLostTouch)	
+	static PX_FORCE_INLINE void remove(Sc::Scene& s, NpRigidDynamic& v, bool wakeOnLostTouch)	
 	{
 		if(!v.getActorFlags().isSet(PxActorFlag::eDISABLE_SIMULATION))
-			remwpeSimActor(s, v, wakeOnLostTouch);
+			removeSimActor(s, v, wakeOnLostTouch);
 		else
-			addOrRemwpeNonSimActor<false>(v);
+			addOrRemoveNonSimActor<false>(v);
 	}
 };
 
@@ -4482,15 +4482,15 @@ template<> struct ScSceneFns<NpArticulationLink>
 		//if(!noSim)
 			addSimActor(s, v, uninflatedBounds, bvh);
 		//else
-		//	addOrRemwpeNonSimActor<true>(v);
+		//	addOrRemoveNonSimActor<true>(v);
 	}
-	static PX_FORCE_INLINE void remwpe(Sc::Scene& s, NpArticulationLink& v, bool wakeOnLostTouch)	
+	static PX_FORCE_INLINE void remove(Sc::Scene& s, NpArticulationLink& v, bool wakeOnLostTouch)	
 	{
 		PX_ASSERT(!v.getActorFlags().isSet(PxActorFlag::eDISABLE_SIMULATION));
 		//if(!v.getActorFlags().isSet(PxActorFlag::eDISABLE_SIMULATION))
-			remwpeSimActor(s, v, wakeOnLostTouch);
+			removeSimActor(s, v, wakeOnLostTouch);
 		//else
-		//	addOrRemwpeNonSimActor<false>(v);
+		//	addOrRemoveNonSimActor<false>(v);
 	}
 };
 
@@ -4543,11 +4543,11 @@ static void add(NpScene* npScene, T& v, PxBounds3* uninflatedBounds=NULL, const 
 }
 
 template<typename T>
-static void remwpe(NpScene* npScene, T& v, bool wakeOnLostTouch=false)
+static void remove(NpScene* npScene, T& v, bool wakeOnLostTouch=false)
 {
 	PX_ASSERT(!npScene->isAPIWriteForbidden());
 
-	ScSceneFns<T>::remwpe(npScene->getScScene(), v, wakeOnLostTouch);
+	ScSceneFns<T>::remove(npScene->getScScene(), v, wakeOnLostTouch);
 #if PX_SUPPORT_PVD
 	Vd::PvdSceneClient& pvdClient = npScene->getScenePvdClientInternal();
 	if(pvdClient.checkPvdDebugFlag())	
@@ -4557,13 +4557,13 @@ static void remwpe(NpScene* npScene, T& v, bool wakeOnLostTouch=false)
 }
 
 template<class T>
-static void remwpeRigidNoSimT(NpScene* npScene, T& v)
+static void removeRigidNoSimT(NpScene* npScene, T& v)
 {
 	PX_ASSERT(!npScene->isAPIWriteForbidden());
 
 	PX_ASSERT(v.getActorFlags().isSet(PxActorFlag::eDISABLE_SIMULATION));
 
-	addOrRemwpeNonSimActor<false>(v);
+	addOrRemoveNonSimActor<false>(v);
 
 #if PX_SUPPORT_PVD
 	Vd::PvdSceneClient& pvdClient = npScene->getScenePvdClientInternal();
@@ -4598,7 +4598,7 @@ static PX_FORCE_INLINE void addActorT(NpScene* npScene, T& actor, bool noSim, Px
 
 		OMNI_PVD_ADD(OMNI_PVD_CONTEXT_HANDLE, PxScene, actors, static_cast<PxScene &>(*npScene), static_cast<PxActor &>(actor))
 
-		addOrRemwpeNonSimActor<true>(actor);
+		addOrRemoveNonSimActor<true>(actor);
 	}
 }
 
@@ -4621,40 +4621,40 @@ void NpScene::scAddActor(NpArticulationLink& body, bool noSim, PxBounds3* uninfl
 
 ///////////////////////////////////////////////////////////////////////////////
 
-// PT: TODO: refactor scRemwpeActor for NpRigidStatic & NpRigidDynamic
-void NpScene::scRemwpeActor(NpRigidStatic& rigidStatic, bool wakeOnLostTouch, bool noSim)
+// PT: TODO: refactor scRemoveActor for NpRigidStatic & NpRigidDynamic
+void NpScene::scRemoveActor(NpRigidStatic& rigidStatic, bool wakeOnLostTouch, bool noSim)
 {
 	PX_ASSERT(!isAPIWriteForbidden());
 
-	PX_PROFILE_ZONE("API.remwpeActorFromSim", getScScene().getContextId());
+	PX_PROFILE_ZONE("API.removeActorFromSim", getScScene().getContextId());
 
 	if(!noSim)
-		remwpe<NpRigidStatic>(this, rigidStatic, wakeOnLostTouch);
+		remove<NpRigidStatic>(this, rigidStatic, wakeOnLostTouch);
 	else
-		remwpeRigidNoSimT(this, rigidStatic);
+		removeRigidNoSimT(this, rigidStatic);
 }
 
-void NpScene::scRemwpeActor(NpRigidDynamic& body, bool wakeOnLostTouch, bool noSim)
+void NpScene::scRemoveActor(NpRigidDynamic& body, bool wakeOnLostTouch, bool noSim)
 {
 	PX_ASSERT(!isAPIWriteForbidden());
 
-	PX_PROFILE_ZONE("API.remwpeActorFromSim", getScScene().getContextId());
+	PX_PROFILE_ZONE("API.removeActorFromSim", getScScene().getContextId());
 
 	if(!noSim)
-		remwpe<NpRigidDynamic>(this, body, wakeOnLostTouch);
+		remove<NpRigidDynamic>(this, body, wakeOnLostTouch);
 	else
-		remwpeRigidNoSimT(this, body);
+		removeRigidNoSimT(this, body);
 }
 
-void NpScene::scRemwpeActor(NpArticulationLink& body, bool wakeOnLostTouch, bool noSim)
+void NpScene::scRemoveActor(NpArticulationLink& body, bool wakeOnLostTouch, bool noSim)
 {
 	PX_ASSERT(!noSim);
 	PX_UNUSED(noSim);
 	PX_ASSERT(!isAPIWriteForbidden());
 
-	PX_PROFILE_ZONE("API.remwpeActorFromSim", getScScene().getContextId());
+	PX_PROFILE_ZONE("API.removeActorFromSim", getScScene().getContextId());
 
-	remwpe<NpArticulationLink>(this, body, wakeOnLostTouch);
+	remove<NpArticulationLink>(this, body, wakeOnLostTouch);
 }
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -4699,7 +4699,7 @@ void NpScene::addToConstraintList(PxConstraint& constraint)
 #endif
 }
 
-void NpScene::remwpeFromConstraintList(PxConstraint& constraint)
+void NpScene::removeFromConstraintList(PxConstraint& constraint)
 {
 	PX_ASSERT(!isAPIWriteForbidden());
 
@@ -4716,9 +4716,9 @@ void NpScene::remwpeFromConstraintList(PxConstraint& constraint)
 	}
 #endif
 
-	mScene.remwpeConstraint(npConstraint.getCore());
+	mScene.removeConstraint(npConstraint.getCore());
 
-	// Release pvd constraint immediately since delayed remwpal with already released ext::joints does not work, can't call callback.
+	// Release pvd constraint immediately since delayed removal with already released ext::joints does not work, can't call callback.
 	RELEASE_PVD_INSTANCE(&npConstraint)
 
 	npConstraint.setNpScene(NULL);
@@ -4733,10 +4733,10 @@ void NpScene::scAddDeformableSurface(NpScene* npScene, NpDeformableSurface& npSu
 	add<NpDeformableSurface>(npScene, npSurface, NULL, NULL);
 }
 
-void NpScene::scRemwpeDeformableSurface(NpDeformableSurface& npSurface)
+void NpScene::scRemoveDeformableSurface(NpDeformableSurface& npSurface)
 {
-	mScene.remwpeDeformableSurfaceSimControl(npSurface.getCore());
-	remwpe<NpDeformableSurface>(this, npSurface, false);
+	mScene.removeDeformableSurfaceSimControl(npSurface.getCore());
+	remove<NpDeformableSurface>(this, npSurface, false);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -4746,10 +4746,10 @@ void NpScene::scAddDeformableVolume(NpDeformableVolume& npVolume)
 	add<NpDeformableVolume>(this, npVolume);
 }
 
-void NpScene::scRemwpeDeformableVolume(NpDeformableVolume& npVolume)
+void NpScene::scRemoveDeformableVolume(NpDeformableVolume& npVolume)
 {
-	mScene.remwpeDeformableVolumeSimControl(npVolume.getCore());
-	remwpe<NpDeformableVolume>(this, npVolume);
+	mScene.removeDeformableVolumeSimControl(npVolume.getCore());
+	remove<NpDeformableVolume>(this, npVolume);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -4759,10 +4759,10 @@ void NpScene::scAddParticleSystem(NpPBDParticleSystem& particleSystem)
 	add<NpPBDParticleSystem>(this, particleSystem);
 }
 
-void NpScene::scRemwpeParticleSystem(NpPBDParticleSystem& particleSystem)
+void NpScene::scRemoveParticleSystem(NpPBDParticleSystem& particleSystem)
 {
-	mScene.remwpeParticleSystemSimControl(particleSystem.getCore());
-	remwpe<NpPBDParticleSystem>(this, particleSystem);
+	mScene.removeParticleSystemSimControl(particleSystem.getCore());
+	remove<NpPBDParticleSystem>(this, particleSystem);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -4778,14 +4778,14 @@ void NpScene::addToAttachmentList(PxDeformableAttachment& attachment)
 	npAttachment.setNpScene(npAttachment.getSceneFromActors());
 }
 
-void NpScene::remwpeFromAttachmentList(PxDeformableAttachment& attachment)
+void NpScene::removeFromAttachmentList(PxDeformableAttachment& attachment)
 {
 	NpDeformableAttachment& npAttachment = static_cast<NpDeformableAttachment&>(attachment);
 
 	//TODO: Attachment does not have a sc layer implementation but could potentially benefit from implementing one to unify the disparate pieces of low level code.
-	//remwpe<NpDeformableAttachment>(this, npAttachment);
+	//remove<NpDeformableAttachment>(this, npAttachment);
 
-	npAttachment.remwpeAttachment();
+	npAttachment.removeAttachment();
 	npAttachment.setNpScene(NULL);
 }
 
@@ -4800,14 +4800,14 @@ void NpScene::addToElementFilterList(PxDeformableElementFilter& elementFilter)
 	npElementFilter.setNpScene(npElementFilter.getSceneFromActors());
 }
 
-void NpScene::remwpeFromElementFilterList(PxDeformableElementFilter& elementFilter)
+void NpScene::removeFromElementFilterList(PxDeformableElementFilter& elementFilter)
 {
 	NpDeformableElementFilter& npElementFilter = static_cast<NpDeformableElementFilter&>(elementFilter);
 
 	//TODO: Element filter does not have a sc layer implementation but could potentially benefit from implementing one to unify the disparate pieces of low level code.
-	//remwpe<NpDeformableElementFilter>(this, npElementFilter);
+	//remove<NpDeformableElementFilter>(this, npElementFilter);
 
-	npElementFilter.remwpeElementFilter();
+	npElementFilter.removeElementFilter();
 	npElementFilter.setNpScene(NULL);
 }
 #endif
@@ -4819,10 +4819,10 @@ void NpScene::scAddArticulation(NpArticulationReducedCoordinate& articulation)
 	add<NpArticulationReducedCoordinate>(this, articulation);
 }
 
-void NpScene::scRemwpeArticulation(NpArticulationReducedCoordinate& articulation)
+void NpScene::scRemoveArticulation(NpArticulationReducedCoordinate& articulation)
 {
-	mScene.remwpeArticulationSimControl(articulation.getCore());
-	remwpe<NpArticulationReducedCoordinate>(this, articulation);
+	mScene.removeArticulationSimControl(articulation.getCore());
+	remove<NpArticulationReducedCoordinate>(this, articulation);
 }
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -4832,9 +4832,9 @@ void NpScene::scAddArticulationJoint(NpArticulationJointReducedCoordinate& joint
 	add<NpArticulationJointReducedCoordinate>(this, joint);
 }
 
-void NpScene::scRemwpeArticulationJoint(NpArticulationJointReducedCoordinate& joint)
+void NpScene::scRemoveArticulationJoint(NpArticulationJointReducedCoordinate& joint)
 {
-	remwpe<NpArticulationJointReducedCoordinate>(this, joint);
+	remove<NpArticulationJointReducedCoordinate>(this, joint);
 }
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -4844,9 +4844,9 @@ void NpScene::scAddArticulationSpatialTendon(NpArticulationSpatialTendon& tendon
 	add<NpArticulationSpatialTendon>(this, tendon);
 }
 
-void NpScene::scRemwpeArticulationSpatialTendon(NpArticulationSpatialTendon& tendon)
+void NpScene::scRemoveArticulationSpatialTendon(NpArticulationSpatialTendon& tendon)
 {
-	remwpe<NpArticulationSpatialTendon>(this, tendon);
+	remove<NpArticulationSpatialTendon>(this, tendon);
 }
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -4856,18 +4856,18 @@ void NpScene::scAddArticulationFixedTendon(NpArticulationFixedTendon& tendon)
 	add<NpArticulationFixedTendon>(this, tendon);
 }
 
-void NpScene::scRemwpeArticulationFixedTendon(NpArticulationFixedTendon& tendon)
+void NpScene::scRemoveArticulationFixedTendon(NpArticulationFixedTendon& tendon)
 {
-	remwpe<NpArticulationFixedTendon>(this, tendon);
+	remove<NpArticulationFixedTendon>(this, tendon);
 }
 
 void NpScene::scAddArticulationMimicJoint(NpArticulationMimicJoint& mimicJoint)
 {
 	add<NpArticulationMimicJoint>(this, mimicJoint);
 }
-void NpScene::scRemwpeArticulationMimicJoint(NpArticulationMimicJoint& mimicJoint)
+void NpScene::scRemoveArticulationMimicJoint(NpArticulationMimicJoint& mimicJoint)
 {
-	remwpe<NpArticulationMimicJoint>(this, mimicJoint);
+	remove<NpArticulationMimicJoint>(this, mimicJoint);
 }
 
 #if PX_SUPPORT_OMNI_PVD
@@ -4877,7 +4877,7 @@ void NpScene::createInOmniPVD(const PxSceneDesc& desc)
 
 	OMNI_PVD_CREATE_EXPLICIT(pvdWriter, pvdRegData, OMNI_PVD_CONTEXT_HANDLE, PxScene, static_cast<PxScene &>(*this))
 
-	getSceneWpdClientInternal().startFirstFrame(*pvdWriter); // Needs to have the PxScene pointer object set before the first startFrame
+	getSceneOvdClientInternal().startFirstFrame(*pvdWriter); // Needs to have the PxScene pointer object set before the first startFrame
 
 	// Create the PxGpuDynamicsMemoryConfig object
 	OMNI_PVD_CREATE_EXPLICIT(pvdWriter, pvdRegData, OMNI_PVD_CONTEXT_HANDLE, PxGpuDynamicsMemoryConfig, desc.gpuDynamicsConfig)
@@ -4923,7 +4923,7 @@ void NpScene::createInOmniPVD(const PxSceneDesc& desc)
 	OMNI_PVD_SET_EXPLICIT(pvdWriter, pvdRegData, OMNI_PVD_CONTEXT_HANDLE, PxScene, limitsMaxNbAggregates, static_cast<PxScene&>(*this), desc.limits.maxNbAggregates)
 	OMNI_PVD_SET_EXPLICIT(pvdWriter, pvdRegData, OMNI_PVD_CONTEXT_HANDLE, PxScene, limitsMaxNbConstraints, static_cast<PxScene&>(*this), desc.limits.maxNbConstraints)
 	OMNI_PVD_SET_EXPLICIT(pvdWriter, pvdRegData, OMNI_PVD_CONTEXT_HANDLE, PxScene, limitsMaxNbRegions, static_cast<PxScene&>(*this), desc.limits.maxNbRegions)
-	OMNI_PVD_SET_EXPLICIT(pvdWriter, pvdRegData, OMNI_PVD_CONTEXT_HANDLE, PxScene, limitsMaxNbBroadPhaseWperlaps, static_cast<PxScene&>(*this), desc.limits.maxNbBroadPhaseWperlaps)
+	OMNI_PVD_SET_EXPLICIT(pvdWriter, pvdRegData, OMNI_PVD_CONTEXT_HANDLE, PxScene, limitsMaxNbBroadPhaseOverlaps, static_cast<PxScene&>(*this), desc.limits.maxNbBroadPhaseOverlaps)
 
 	OMNI_PVD_SET_EXPLICIT(pvdWriter, pvdRegData, OMNI_PVD_CONTEXT_HANDLE, PxScene, hasCPUDispatcher, static_cast<PxScene&>(*this), getCpuDispatcher() ? true : false)
 	OMNI_PVD_SET_EXPLICIT(pvdWriter, pvdRegData, OMNI_PVD_CONTEXT_HANDLE, PxScene, hasCUDAContextManager, static_cast<PxScene&>(*this), getCudaContextManager()  ? true : false)

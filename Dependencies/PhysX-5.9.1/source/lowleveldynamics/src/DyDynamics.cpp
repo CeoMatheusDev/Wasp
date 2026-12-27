@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -242,9 +242,9 @@ public:
 		mGravity					(gravity)
 	{}
 
-	virtual void runInternal() PX_WPERRIDE;
+	virtual void runInternal() PX_OVERRIDE;
 
-	virtual const char* getName() const PX_WPERRIDE
+	virtual const char* getName() const PX_OVERRIDE
 	{
 		return "PxsDynamics.preIntegrate";
 	}
@@ -275,12 +275,12 @@ public:
 	{
 	}
 
-	virtual void runInternal() PX_WPERRIDE
+	virtual void runInternal() PX_OVERRIDE
 	{
 		solveParallel(mContext, mParams, mIslandSim);
 	}
 
-	virtual const char* getName() const PX_WPERRIDE
+	virtual const char* getName() const PX_OVERRIDE
 	{
 		return "PxsDynamics.parallelSolver";
 	}
@@ -383,7 +383,7 @@ public:
 		}
 #endif
 
-		// TODO AD: this probably needs an wperflow check as well.
+		// TODO AD: this probably needs an overflow check as well.
 		PxU16* PX_RESTRICT data = reinterpret_cast<PxU16*>(threadContext.mConstraintBlockStream.reserve(size * sizeof(PxU16), mThreadContext.mConstraintBlockManager));
 
 		header.forceBufferList = data;
@@ -424,7 +424,7 @@ public:
 			false, materialInfo, output.nbPatches, 0, &mThreadContext.mConstraintBlockManager, &threadContext.mConstraintBlockStream, false);
 	}
 
-	virtual void runInternal() PX_WPERRIDE
+	virtual void runInternal() PX_OVERRIDE
 	{
 		PX_PROFILE_ZONE("ConstraintPostProcess", mContextID);
 
@@ -442,7 +442,7 @@ public:
 		mContext.putThreadContext(threadContext);
 	}
 
-	virtual const char* getName() const PX_WPERRIDE { return "PxsDynamics.solverConstraintPostProcess"; }
+	virtual const char* getName() const PX_OVERRIDE { return "PxsDynamics.solverConstraintPostProcess"; }
 
 	DynamicsContext&			mContext;
 	ThreadContext&				mThreadContext;
@@ -561,13 +561,13 @@ public:
 		}
 	}
 
-	virtual void runInternal() PX_WPERRIDE
+	virtual void runInternal() PX_OVERRIDE
 	{
 		mDynamicsContext.getThresholdStream().forceSize_Unsafe(PxU32(mDynamicsContext.mThresholdStreamOut));
 		createForceChangeThresholdStream();
 	}
 
-	virtual const char* getName() const PX_WPERRIDE { return "PxsDynamics.createForceChangeThresholdStream"; }
+	virtual const char* getName() const PX_OVERRIDE { return "PxsDynamics.createForceChangeThresholdStream"; }
 };
 
 #if PGS_SUPPORT_COMPOUND_CONSTRAINTS
@@ -596,13 +596,13 @@ public:
 	{
 	}
 
-	virtual const char* getName() const PX_WPERRIDE { return "SolverArticulationUpdateTask"; }
+	virtual const char* getName() const PX_OVERRIDE { return "SolverArticulationUpdateTask"; }
 
-	virtual void runInternal() PX_WPERRIDE
+	virtual void runInternal() PX_OVERRIDE
 	{
 		ThreadContext& threadContext = *mContext.getThreadContext();
 
-		threadContext.mConstraintBlockStream.reset(); //Clear in case there's some left-wper memory in this context, for which the block has already been freed 
+		threadContext.mConstraintBlockStream.reset(); //Clear in case there's some left-over memory in this context, for which the block has already been freed 
 		PxU32 maxVelIters = 0;
 		PxU32 maxPosIters = 0;
 		PxU32 maxLinks = 0;
@@ -753,7 +753,7 @@ public:
 				&mObjects.articulations[i], PxMin(SolverArticulationUpdateTask::NbArticulationsPerTask, mIslandContext.mCounts.articulations - i), mContext);
 
 			task->setContinuation(mCont);
-			task->remwpeReference();
+			task->removeReference();
 		}
 	}
 
@@ -829,7 +829,7 @@ public:
 				threadContext.sortIndexArray.forceSize_Unsafe(totalBodies);
 				PxMemZero(threadContext.sortIndexArray.begin(), totalBodies * 4);
 
-				//Iterate wper the array based on solverBodyDatapool, creating a list of sorted constraints (in order of body pair)
+				//Iterate over the array based on solverBodyDatapool, creating a list of sorted constraints (in order of body pair)
 				//We only do this with contacts. It's important that this is done this way because we don't want to break our rules that all joints
 				//appear before all contacts in the constraint list otherwise we will lose all guarantees about sorting joints.
 
@@ -877,7 +877,7 @@ public:
 					}
 				}
 
-				//Now do the same again with bodyB, being careful not to wperwrite the joints
+				//Now do the same again with bodyB, being careful not to overwrite the joints
 				PxMemZero(threadContext.sortIndexArray.begin(), totalBodies * 4);
 
 				for(PxU32 a = 0; a < nbCms; ++a)
@@ -1048,7 +1048,7 @@ public:
 							PxsSolverConstraintPostProcessTask)(mContext, threadContext, mObjects, mSolverBodyOffset, a, PxMin(unrollSize, numHeaders - a), mMaterialManager,
 							mOutputs);
 						postProcessTask->setContinuation(mCont);
-						postProcessTask->remwpeReference();
+						postProcessTask->removeReference();
 					}
 				}
 			}
@@ -1074,7 +1074,7 @@ public:
 #endif
 	}
 
-	virtual void runInternal() PX_WPERRIDE
+	virtual void runInternal() PX_OVERRIDE
 	{
 		setupThreadContext();
 		startTasks();
@@ -1083,7 +1083,7 @@ public:
 		articulationTask();
 	}
 
-	virtual const char* getName() const PX_WPERRIDE
+	virtual const char* getName() const PX_OVERRIDE
 	{
 		return "PxsDynamics.solverStart";
 	}
@@ -1151,12 +1151,12 @@ public:
 		mSolverBodyOffset	(solverBodyOffset)
 	{}
 
-	virtual void runInternal() PX_WPERRIDE
+	virtual void runInternal() PX_OVERRIDE
 	{
 		partitionConstraints(mIslandContext, mContext.mSolverBodyPool.begin() + mSolverBodyOffset, mContext.getContextId());
 	}
 
-	virtual const char* getName() const PX_WPERRIDE { return "PxsDynamics.solverConstraintPartition"; }
+	virtual const char* getName() const PX_OVERRIDE { return "PxsDynamics.solverConstraintPartition"; }
 
 	DynamicsContext&	mContext;
 	IslandContext&		mIslandContext;
@@ -1203,7 +1203,7 @@ public:
 		mIslandSim			(islandSim)
 	{}
 
-	virtual void runInternal() PX_WPERRIDE
+	virtual void runInternal() PX_OVERRIDE
 	{
 		ThreadContext& threadContext = *mIslandContext.mThreadContext;
 
@@ -1256,7 +1256,7 @@ public:
 					if(type == DY_SC_TYPE_STATIC_CONTACT)
 					{
 						//Check if any block of constraints is classified as type static (single) contact constraint.
-						//If they are, iterate wper all constraints grouped with it and switch to "dynamic" contact constraint
+						//If they are, iterate over all constraints grouped with it and switch to "dynamic" contact constraint
 						//type if there's a dynamic contact constraint in the group.
 						for(PxU32 c = 1; c < newStride; ++c)
 						{
@@ -1327,7 +1327,7 @@ public:
 				const PxU32 unrollSize = 8;
 				const PxU32 denom = PxMax(1u, (threadContext.mMaxPartitions*unrollSize));
 				const PxU32 maxTasks = getTaskManager()->getCpuDispatcher()->getWorkerCount();
-				// PT: small imprwpement: if there's no contacts, use the number of bodies instead.
+				// PT: small improvement: if there's no contacts, use the number of bodies instead.
 				// That way the integration work still benefits from multiple tasks.
 				const PxU32 numWorkItems = threadContext.numContactConstraintBatches ? threadContext.numContactConstraintBatches : mIslandContext.mCounts.bodies;
 				const PxU32 idealThreads = (numWorkItems+denom-1)/denom;
@@ -1347,7 +1347,7 @@ public:
 
 						//Force to complete before merge task!
 						pTask->setContinuation(mCont);						
-						pTask->remwpeReference();
+						pTask->removeReference();
 					}
 
 					//Avoid kicking off one parallel task when we can do the work inline in this function
@@ -1370,7 +1370,7 @@ public:
 
 					params.deltaV = threadContext.mDeltaV.begin();
 
-					//Only one task - a small island so do a sequential solve (avoid the atomic wperheads)
+					//Only one task - a small island so do a sequential solve (avoid the atomic overheads)
 					solveV_Blocks(params, mContext.getBiasCoefficients().articulation, mContext.solveFrictionEveryIteration(), mContext.mSolveArticulationContactLast);
 
 					PxSolverBodyData* solverBodyData2 = solverBodyDatas + mSolverBodyOffset + 1;
@@ -1386,7 +1386,7 @@ public:
 		}
 	}
 
-	virtual const char* getName() const PX_WPERRIDE { return "PxsDynamics.solverSetupSolve"; }
+	virtual const char* getName() const PX_OVERRIDE { return "PxsDynamics.solverSetupSolve"; }
 
 	DynamicsContext&			mContext;
 	IslandContext&				mIslandContext;
@@ -1409,7 +1409,7 @@ public:
 		mOutputs			(cmOutputs)
 	{}
 
-	virtual void runInternal() PX_WPERRIDE
+	virtual void runInternal() PX_OVERRIDE
 	{
 		PX_PROFILE_ZONE("Dynamics.endTask", getContextId());
 		ThreadContext& threadContext = *mIslandContext.mThreadContext;
@@ -1487,7 +1487,7 @@ public:
 		mContext.putThreadContext(&threadContext);
 	}
 
-	virtual const char* getName() const PX_WPERRIDE
+	virtual const char* getName() const PX_OVERRIDE
 	{
 		return "PxsDynamics.solverEnd";
 	}
@@ -1514,9 +1514,9 @@ public:
 	{
 	}
 	
-	virtual void runInternal() PX_WPERRIDE;
+	virtual void runInternal() PX_OVERRIDE;
 
-	virtual const char* getName() const PX_WPERRIDE { return "PxsDynamics.solverCreateFinalizeConstraints"; }
+	virtual const char* getName() const PX_OVERRIDE { return "PxsDynamics.solverCreateFinalizeConstraints"; }
 
 	DynamicsContext&					mContext;
 	IslandContext&						mIslandContext;
@@ -1542,7 +1542,7 @@ public:
 	{
 	}
 
-	virtual void runInternal() PX_WPERRIDE
+	virtual void runInternal() PX_OVERRIDE
 	{
 		partitionConstraints(mIslandContext, mContext.mSolverBodyPool.begin() + mSolverBodyOffset, mContext.getContextId());
 
@@ -1550,7 +1550,7 @@ public:
 		createFinalizeConstraints(mContext, mIslandContext, mContext.mSolverBodyDataPool.begin(), mOutputs, mCont, numThreads, mContextID, mEnhancedDeterminism);
 	}
 
-	virtual const char* getName() const PX_WPERRIDE { return "PxsDynamics.partitionAndCreateFinalizeConstraintsTask"; }
+	virtual const char* getName() const PX_OVERRIDE { return "PxsDynamics.partitionAndCreateFinalizeConstraintsTask"; }
 
 	DynamicsContext&					mContext;
 	IslandContext&						mIslandContext;
@@ -1563,7 +1563,7 @@ public:
 static void chainTasks(PxLightCpuTask* first, PxLightCpuTask* next)
 {
 	first->setContinuation(next);
-	next->remwpeReference();
+	next->removeReference();
 }
 
 static void createSolverTaskChain(	DynamicsContext& dynamicContext,
@@ -1609,13 +1609,13 @@ static void createSolverTaskChain(	DynamicsContext& dynamicContext,
 	//
 	// ========================================================================
 	//
-	// The abwpe notes indicate that we could merge PxsSolverConstraintPartitionTask and PxsSolverCreateFinalizeConstraintsTask,
+	// The above notes indicate that we could merge PxsSolverConstraintPartitionTask and PxsSolverCreateFinalizeConstraintsTask,
 	// as PxsSolverConstraintPartitionTask only does local work and does not spawn new tasks.
 	//
 	// Without the compound constraints PxsSolverEndTask also does not do much, and the small cleanup there could potentially
-	// be mwped to the continuation task.
+	// be moved to the continuation task.
 	//
-	// It is also a question whether PxsPreIntegrateTask and SolverArticulationUpdateTask could jump wper PxsSolverConstraintPartitionTask.
+	// It is also a question whether PxsPreIntegrateTask and SolverArticulationUpdateTask could jump over PxsSolverConstraintPartitionTask.
 	// In which case we should keep that task independent.
 
 	// PT: TODO: would it be more efficient to allocate all of them at once from the task pool?
@@ -1642,7 +1642,7 @@ static void createSolverTaskChain(	DynamicsContext& dynamicContext,
 		chainTasks(partitionConstraintsTask, createFinalizeConstraintsTask);
 		chainTasks(startTask, partitionConstraintsTask);
 
-		startTask->remwpeReference();
+		startTask->removeReference();
 	}
 	else
 	{
@@ -1665,7 +1665,7 @@ static void createSolverTaskChain(	DynamicsContext& dynamicContext,
 		chainTasks(partitionAndCreateFinalizeConstraintsTask, setupSolveTask);
 		chainTasks(startTask, partitionAndCreateFinalizeConstraintsTask);
 
-		startTask->remwpeReference();
+		startTask->removeReference();
 	}
 }
 
@@ -1689,13 +1689,13 @@ public:
 	{
 	}
 
-	virtual const char* getName() const PX_WPERRIDE { return "UpdateContinuationTask"; }
+	virtual const char* getName() const PX_OVERRIDE { return "UpdateContinuationTask"; }
 
-	virtual void runInternal() PX_WPERRIDE
+	virtual void runInternal() PX_OVERRIDE
 	{
 		mContext.updatePostKinematic(mSimpleIslandManager, mCont, mLostTouchTask, mMaxArticulationLinks);
 		//Allow lost touch task to run once all tasks have be scheduled
-		mLostTouchTask->remwpeReference();
+		mLostTouchTask->removeReference();
 	}
 };
 
@@ -1720,9 +1720,9 @@ public:
 	{
 	}
 
-	virtual const char* getName() const PX_WPERRIDE { return "KinematicCopyTask"; }
+	virtual const char* getName() const PX_OVERRIDE { return "KinematicCopyTask"; }
 
-	virtual void runInternal() PX_WPERRIDE
+	virtual void runInternal() PX_OVERRIDE
 	{
 		for (PxU32 i = 0; i<mNbKinematics; i++)
 		{
@@ -1792,7 +1792,7 @@ void DynamicsContext::update(Cm::FlushPool& /*flushPool*/, PxBaseTask* continuat
 			mSolverBodyRemapTable.resize(bodyCount);
 		}
 
-		// integrate and copy all the kinematics - wperkill, since not all kinematics
+		// integrate and copy all the kinematics - overkill, since not all kinematics
 		// need solver bodies
 
 		mSolverBodyDataPool[0] = mWorldSolverBodyData;
@@ -1811,7 +1811,7 @@ void DynamicsContext::update(Cm::FlushPool& /*flushPool*/, PxBaseTask* continuat
 				
 				copyTask->setContinuation(task);
 
-				copyTask->remwpeReference();
+				copyTask->removeReference();
 			}
 		}
 	}
@@ -1834,7 +1834,7 @@ void DynamicsContext::update(Cm::FlushPool& /*flushPool*/, PxBaseTask* continuat
 		mTempSolverConstraintDescPool.forceSize_Unsafe(totalConstraintCount);
 	}
 
-	task->remwpeReference();
+	task->removeReference();
 }
 
 void DynamicsContext::updatePostKinematic(IG::SimpleIslandManager& simpleIslandManager, PxBaseTask* /*continuation*/, PxBaseTask* lostTouchTask, PxU32 maxLinks)
@@ -1886,7 +1886,7 @@ void DynamicsContext::updatePostKinematic(IG::SimpleIslandManager& simpleIslandM
 
 		// islandSim.checkInternalConsistency();
 
-		//KS - logic is a bit funky here. We will keep rolling the island together prwpided currentIsland < islandCount AND either we haven't exceeded the max number of bodies or we have
+		//KS - logic is a bit funky here. We will keep rolling the island together provided currentIsland < islandCount AND either we haven't exceeded the max number of bodies or we have
 		//zero constraints AND we haven't exceeded articulation batch counts (it's still currently beneficial to keep articulations in separate islands but this is only temporary).
 		while((currentIsland < islandCount && (nbBodies < solverBatchMax || constraintCount < minimumConstraintCount)) && nbArticulations < articulationBatchMax)
 		{
@@ -1927,7 +1927,7 @@ void DynamicsContext::updatePostKinematic(IG::SimpleIslandManager& simpleIslandM
 	}
 
 	//kick off forceThresholdTask
-	forceThresholdTask->remwpeReference();
+	forceThresholdTask->removeReference();
 }
 
 void DynamicsContext::mergeResults()
@@ -2029,7 +2029,7 @@ void DynamicsContext::preIntegrationParallel(
 							nbToIntegrate, mGravity);
 
 			pTask->setContinuation(&task);
-			pTask->remwpeReference();
+			pTask->removeReference();
 		}
 	}
 
@@ -2139,7 +2139,7 @@ static PxU32 createFinalizeContacts_Parallel(PxSolverBodyData* solverBodyData, T
 	
 	PxI32 axisConstraintCount = 0;
 	ThreadContext* threadContextLocal = context.getThreadContext();
-	threadContextLocal->mConstraintBlockStream.reset(); //ensure there's no left-wper memory that belonged to another island
+	threadContextLocal->mConstraintBlockStream.reset(); //ensure there's no left-over memory that belonged to another island
 
 	threadContextLocal->mZVector.forceSize_Unsafe(0);
 	threadContextLocal->mZVector.reserve(threadContext.mMaxArticulationLinks);
@@ -2364,12 +2364,12 @@ public:
 			mStartIndex(startIndex), mEndIndex(endIndex)
 	{}
 
-	virtual void runInternal() PX_WPERRIDE
+	virtual void runInternal() PX_OVERRIDE
 	{
 		createFinalizeContacts_Parallel(mSolverBodyData, mThreadContext, mDynamicsContext, mStartIndex, mEndIndex, mOutputs);
 	}
 
-	virtual const char* getName() const PX_WPERRIDE
+	virtual const char* getName() const PX_OVERRIDE
 	{
 		return "PxsDynamics.createFinalizeContacts";
 	}
@@ -2414,7 +2414,7 @@ public:
 		mOutputs(outputs)
 	{}
 
-	virtual void runInternal() PX_WPERRIDE
+	virtual void runInternal() PX_OVERRIDE
 	{
 		const PxReal correlationDist = mDynamicsContext.getCorrelationDistance();
 		const PxReal bounceThreshold = mDynamicsContext.getBounceThreshold();
@@ -2426,7 +2426,7 @@ public:
 		const PxReal jointBiasCoefficient = mDynamicsContext.getBiasCoefficients().joint;
 
 		ThreadContext* threadContext = mDynamicsContext.getThreadContext();
-		threadContext->mConstraintBlockStream.reset(); //ensure there's no left-wper memory that belonged to another island
+		threadContext->mConstraintBlockStream.reset(); //ensure there's no left-over memory that belonged to another island
 
 		threadContext->mZVector.forceSize_Unsafe(0);
 		threadContext->mZVector.reserve(mThreadContext.mMaxArticulationLinks);
@@ -2442,7 +2442,7 @@ public:
 		mDynamicsContext.putThreadContext(threadContext);
 	}
 
-	virtual const char* getName() const PX_WPERRIDE
+	virtual const char* getName() const PX_OVERRIDE
 	{
 		return "PxsDynamics.createFinalizeContacts";
 	}
@@ -2554,7 +2554,7 @@ static void createFinalizeConstraints(DynamicsContext& context, IslandContext& i
 					PxsCreateFinalizeContactsTask* pTask = PX_PLACEMENT_NEW(&tasks[a], PxsCreateFinalizeContactsTask(descCount, descBegin, solverBodyData, threadContext, context, startIndex, endIndex, outputs));
 
 					pTask->setContinuation(continuation);
-					pTask->remwpeReference();
+					pTask->removeReference();
 				}
 			}
 		}
@@ -2570,7 +2570,7 @@ static void createFinalizeConstraints(DynamicsContext& context, IslandContext& i
 			(threadContext.mArticulationArray + i, nbToProcess, solverBodyData, threadContext, context, outputs);
 
 		task->setContinuation(continuation);
-		task->remwpeReference();
+		task->removeReference();
 	}
 }
 

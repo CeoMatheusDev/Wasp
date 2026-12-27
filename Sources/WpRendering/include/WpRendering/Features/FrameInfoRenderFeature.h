@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -37,9 +37,9 @@ namespace WpRendering::Features
 		const WpRendering::Data::FrameInfo& GetFrameInfo() const;
 
 	protected:
-		virtual void OnBeginFrame(const Data::FrameDescriptor& p_frameDescriptor) wperride;
-		virtual void OnEndFrame() wperride;
-		virtual void OnAfterDraw(const WpRendering::Entities::Drawable& p_drawable) wperride;
+		virtual void OnBeginFrame(const Data::FrameDescriptor& p_frameDescriptor) override;
+		virtual void OnEndFrame() override;
+		virtual void OnAfterDraw(const WpRendering::Entities::Drawable& p_drawable) override;
 
 	private:
 		bool m_isFrameInfoDataValid;

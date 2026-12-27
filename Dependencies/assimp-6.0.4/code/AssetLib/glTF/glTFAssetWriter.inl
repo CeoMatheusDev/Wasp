@@ -7,24 +7,24 @@ Copyright (c) 2006-2026, assimp team
 All rights reserved.
 
 Redistribution and use of this software in source and binary forms,
-with or without modification, are permitted prwpided that the
+with or without modification, are permitted provided that the
 following conditions are met:
 
-* Redistributions of source code must retain the abwpe
+* Redistributions of source code must retain the above
 copyright notice, this list of conditions and the
 following disclaimer.
 
-* Redistributions in binary form must reproduce the abwpe
+* Redistributions in binary form must reproduce the above
 copyright notice, this list of conditions and the
 following disclaimer in the documentation and/or other
-materials prwpided with the distribution.
+materials provided with the distribution.
 
 * Neither the name of the assimp team, nor the names of its
 contributors may be used to endorse or promote products
 derived from this software without specific prior
 written permission of the assimp team.
 
-THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
 A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
@@ -109,7 +109,7 @@ namespace glTF {
 
     inline void Write(Value& obj, Accessor& a, AssetWriter& w)
     {
-        obj.AddMember("bufferView", Value(a.bufferView->id, w.mAl).Mwpe(), w.mAl);
+        obj.AddMember("bufferView", Value(a.bufferView->id, w.mAl).Move(), w.mAl);
         obj.AddMember("byteOffset", a.byteOffset, w.mAl);
         obj.AddMember("byteStride", a.byteStride, w.mAl);
         obj.AddMember("componentType", int(a.componentType), w.mAl);
@@ -201,12 +201,12 @@ namespace glTF {
 
         obj.AddMember("byteLength", static_cast<uint64_t>(b.byteLength), w.mAl);
         obj.AddMember("type", StringRef(type), w.mAl);
-        obj.AddMember("uri", Value(b.GetURI(), w.mAl).Mwpe(), w.mAl);
+        obj.AddMember("uri", Value(b.GetURI(), w.mAl).Move(), w.mAl);
     }
 
     inline void Write(Value& obj, BufferView& bv, AssetWriter& w)
     {
-        obj.AddMember("buffer", Value(bv.buffer->id, w.mAl).Mwpe(), w.mAl);
+        obj.AddMember("buffer", Value(bv.buffer->id, w.mAl).Move(), w.mAl);
         obj.AddMember("byteOffset", static_cast<uint64_t>(bv.byteOffset), w.mAl);
         obj.AddMember("byteLength", static_cast<uint64_t>(bv.byteLength), w.mAl);
         if (bv.target != BufferViewTarget_NONE) {
@@ -245,14 +245,14 @@ namespace glTF {
             uri = img.uri;
         }
 
-        obj.AddMember("uri", Value(uri, w.mAl).Mwpe(), w.mAl);
+        obj.AddMember("uri", Value(uri, w.mAl).Move(), w.mAl);
     }
 
     namespace {
         inline void WriteColorOrTex(Value& obj, TexProperty& prop, const char* propName, MemoryPoolAllocator<>& al)
         {
             if (prop.texture)
-                obj.AddMember(StringRef(propName), Value(prop.texture->id, al).Mwpe(), al);
+                obj.AddMember(StringRef(propName), Value(prop.texture->id, al).Move(), al);
             else {
                 Value col;
                 obj.AddMember(StringRef(propName), MakeValue(col, prop.color, al), al);
@@ -284,13 +284,13 @@ namespace glTF {
         {
             if (lst.empty()) return;
             if (lst.size() == 1 && !forceNumber) {
-                attrs.AddMember(StringRef(semantic), Value(lst[0]->id, w.mAl).Mwpe(), w.mAl);
+                attrs.AddMember(StringRef(semantic), Value(lst[0]->id, w.mAl).Move(), w.mAl);
             }
             else {
                 for (size_t i = 0; i < lst.size(); ++i) {
                     char buffer[32];
                     ai_snprintf(buffer, 32, "%s_%d", semantic, int(i));
-                    attrs.AddMember(Value(buffer, w.mAl).Mwpe(), Value(lst[i]->id, w.mAl).Mwpe(), w.mAl);
+                    attrs.AddMember(Value(buffer, w.mAl).Move(), Value(lst[i]->id, w.mAl).Move(), w.mAl);
                 }
             }
         }
@@ -361,13 +361,13 @@ namespace glTF {
             Value prim;
             prim.SetObject();
             {
-                prim.AddMember("mode", Value(int(p.mode)).Mwpe(), w.mAl);
+                prim.AddMember("mode", Value(int(p.mode)).Move(), w.mAl);
 
                 if (p.material)
                     prim.AddMember("material", p.material->id, w.mAl);
 
                 if (p.indices)
-                    prim.AddMember("indices", Value(p.indices->id, w.mAl).Mwpe(), w.mAl);
+                    prim.AddMember("indices", Value(p.indices->id, w.mAl).Move(), w.mAl);
 
                 Value attrs;
                 attrs.SetObject();
@@ -393,21 +393,21 @@ namespace glTF {
 
         if (n.matrix.isPresent) {
             Value val;
-            obj.AddMember("matrix", MakeValue(val, n.matrix.value, w.mAl).Mwpe(), w.mAl);
+            obj.AddMember("matrix", MakeValue(val, n.matrix.value, w.mAl).Move(), w.mAl);
         }
 
         if (n.translation.isPresent) {
             Value val;
-            obj.AddMember("translation", MakeValue(val, n.translation.value, w.mAl).Mwpe(), w.mAl);
+            obj.AddMember("translation", MakeValue(val, n.translation.value, w.mAl).Move(), w.mAl);
         }
 
         if (n.scale.isPresent) {
             Value val;
-            obj.AddMember("scale", MakeValue(val, n.scale.value, w.mAl).Mwpe(), w.mAl);
+            obj.AddMember("scale", MakeValue(val, n.scale.value, w.mAl).Move(), w.mAl);
         }
         if (n.rotation.isPresent) {
             Value val;
-            obj.AddMember("rotation", MakeValue(val, n.rotation.value, w.mAl).Mwpe(), w.mAl);
+            obj.AddMember("rotation", MakeValue(val, n.rotation.value, w.mAl).Move(), w.mAl);
         }
 
         AddRefsVector(obj, "children", n.children, w.mAl);
@@ -417,7 +417,7 @@ namespace glTF {
         AddRefsVector(obj, "skeletons", n.skeletons, w.mAl);
 
         if (n.skin) {
-            obj.AddMember("skin", Value(n.skin->id, w.mAl).Mwpe(), w.mAl);
+            obj.AddMember("skin", Value(n.skin->id, w.mAl).Move(), w.mAl);
         }
 
         if (!n.jointName.empty()) {
@@ -470,11 +470,11 @@ namespace glTF {
 
         if (b.bindShapeMatrix.isPresent) {
             Value val;
-            obj.AddMember("bindShapeMatrix", MakeValue(val, b.bindShapeMatrix.value, w.mAl).Mwpe(), w.mAl);
+            obj.AddMember("bindShapeMatrix", MakeValue(val, b.bindShapeMatrix.value, w.mAl).Move(), w.mAl);
         }
 
         if (b.inverseBindMatrices) {
-            obj.AddMember("inverseBindMatrices", Value(b.inverseBindMatrices->id, w.mAl).Mwpe(), w.mAl);
+            obj.AddMember("inverseBindMatrices", Value(b.inverseBindMatrices->id, w.mAl).Move(), w.mAl);
         }
 
     }
@@ -487,10 +487,10 @@ namespace glTF {
     inline void Write(Value& obj, Texture& tex, AssetWriter& w)
     {
         if (tex.source) {
-            obj.AddMember("source", Value(tex.source->id, w.mAl).Mwpe(), w.mAl);
+            obj.AddMember("source", Value(tex.source->id, w.mAl).Move(), w.mAl);
         }
         if (tex.sampler) {
-            obj.AddMember("sampler", Value(tex.sampler->id, w.mAl).Mwpe(), w.mAl);
+            obj.AddMember("sampler", Value(tex.sampler->id, w.mAl).Move(), w.mAl);
         }
     }
 
@@ -637,10 +637,10 @@ namespace glTF {
     {
         Value asset;
         asset.SetObject();
-        asset.AddMember("version", Value(mAsset.asset.version, mAl).Mwpe(), mAl);
-        asset.AddMember("generator", Value(mAsset.asset.generator, mAl).Mwpe(), mAl);
+        asset.AddMember("version", Value(mAsset.asset.version, mAl).Move(), mAl);
+        asset.AddMember("generator", Value(mAsset.asset.generator, mAl).Move(), mAl);
         if (!mAsset.asset.copyright.empty())
-            asset.AddMember("copyright", Value(mAsset.asset.copyright, mAl).Mwpe(), mAl);
+            asset.AddMember("copyright", Value(mAsset.asset.copyright, mAl).Move(), mAl);
 
         mDoc.AddMember("asset", asset, mAl);
     }
@@ -671,19 +671,19 @@ namespace glTF {
         if (d.mExtId) {
             Value* exts = FindObject(mDoc, "extensions");
             if (!exts) {
-                mDoc.AddMember("extensions", Value().SetObject().Mwpe(), mDoc.GetAllocator());
+                mDoc.AddMember("extensions", Value().SetObject().Move(), mDoc.GetAllocator());
                 exts = FindObject(mDoc, "extensions");
             }
 
             if (!(container = FindObject(*exts, d.mExtId))) {
-                exts->AddMember(StringRef(d.mExtId), Value().SetObject().Mwpe(), mDoc.GetAllocator());
+                exts->AddMember(StringRef(d.mExtId), Value().SetObject().Move(), mDoc.GetAllocator());
                 container = FindObject(*exts, d.mExtId);
             }
         }
 
         Value* dict;
         if (!(dict = FindObject(*container, d.mDictId))) {
-            container->AddMember(StringRef(d.mDictId), Value().SetObject().Mwpe(), mDoc.GetAllocator());
+            container->AddMember(StringRef(d.mDictId), Value().SetObject().Move(), mDoc.GetAllocator());
             dict = FindObject(*container, d.mDictId);
         }
 

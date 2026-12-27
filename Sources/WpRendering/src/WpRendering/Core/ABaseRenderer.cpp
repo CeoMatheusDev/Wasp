@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -234,8 +234,8 @@ void WpRendering::Core::ABaseRenderer::DrawEntity(
 
 	const auto signature = p_drawable.material->Bind(
 		p_drawable.pass,
-		p_drawable.featureSetWperride.has_value() ?
-			WpTools::Utils::OptRef<const Data::FeatureSet>(p_drawable.featureSetWperride.value()) :
+		p_drawable.featureSetOverride.has_value() ?
+			WpTools::Utils::OptRef<const Data::FeatureSet>(p_drawable.featureSetOverride.value()) :
 			std::nullopt,
 		&m_emptyTexture2D,
 		&m_emptyTextureCube,

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -55,8 +55,8 @@ enum QueryScenario
 	SWEEP_ANY,
 	SWEEP_MULTIPLE,
 
-	WPERLAP_ANY,
-	WPERLAP_MULTIPLE,
+	OVERLAP_ANY,
+	OVERLAP_MULTIPLE,
 
 	NB_SCENES
 };
@@ -164,8 +164,8 @@ namespace
 			bool	sweepAny(const PxGeometry& geom, const PxTransform& pose, const PxVec3& unitDir, float maxDist)										const;
 			bool	sweepMultiple(const PxGeometry& geom, const PxTransform& pose, const PxVec3& unitDir, float maxDist, PxArray<CustomSweepHit>& hits)	const;
 
-			bool	wperlapAny(const PxGeometry& geom, const PxTransform& pose)								const;
-			bool	wperlapMultiple(const PxGeometry& geom, const PxTransform& pose, PxArray<PxU32>& hits)	const;
+			bool	overlapAny(const PxGeometry& geom, const PxTransform& pose)								const;
+			bool	overlapMultiple(const PxGeometry& geom, const PxTransform& pose, PxArray<PxU32>& hits)	const;
 
 			// We derive our objects from PxCustomGeometry, to get easy access to the data in the PxCustomGeometry::Callbacks
 			// functions. This generally wouldn't work in the regular PxScene / PhysX code since the geometries are copied around and the
@@ -219,7 +219,7 @@ namespace
 			{
 				// There are many ways to implement this callback. This is just one example.
 
-				// We retrieve our object, same as in "getLocalBounds" abwpe.
+				// We retrieve our object, same as in "getLocalBounds" above.
 				PX_ASSERT(geom.getType()==PxGeometryType::eCUSTOM);
 				const Object& obj = static_cast<const Object&>(geom);
 
@@ -281,7 +281,7 @@ namespace
 						PX_ASSERT(context);
 						DefaultPrunerRaycastCallback* raycastCB = static_cast<DefaultPrunerRaycastCallback*>(context);
 
-						// We mwped the ray to the compound's local space so the hit is in this local compound space. We
+						// We moved the ray to the compound's local space so the hit is in this local compound space. We
 						// need to transform the data back into world space. We cannot immediately tell in which raycast mode we are so
 						// we do this conversion immediately. This is a bit less efficient than what we did in SnippetQuerySystemAllQueries,
 						// where that conversion was delayed in the raycastClosest / raycastAny modes. We could be more efficient here
@@ -293,7 +293,7 @@ namespace
 						setupPayload(payload, objectIndex, &currentGeom);
 
 						// Reusing the reportHits function is mainly an easy way for us to report multiple hits from here. As
-						// we mentioned abwpe 'maxHits' is 1 and we cannot write out multiple hits to the 'rayHits' buffer, so
+						// we mentioned above 'maxHits' is 1 and we cannot write out multiple hits to the 'rayHits' buffer, so
 						// this is one alternative. In the 'multiple hits' codepath our own reportHits function will return false.
 						// In that case we don't touch 'hasLocalHit' and we don't update 'bestLocalHit', so the code will use the same
 						// (non shrunk) distance for next raycast calls in this loop, and we will return 0 from the query in
@@ -322,20 +322,20 @@ namespace
 				if(hasLocalHit)
 				{
 					// In SnippetQuerySystemAllQueries this is where we'd convert the best hit back to world-space. In this
-					// snippet we already did that abwpe, so we only need to write out the best hit.
+					// snippet we already did that above, so we only need to write out the best hit.
 					*rayHits = bestLocalHit;
 				}
 				return hasLocalHit ? 1 : 0;
 			}
 
-			virtual bool wperlap(const PxGeometry& geom0, const PxTransform& pose0, const PxGeometry& geom1, const PxTransform& pose1, PxWperlapThreadContext* context) const
+			virtual bool overlap(const PxGeometry& geom0, const PxTransform& pose0, const PxGeometry& geom1, const PxTransform& pose1, PxOverlapThreadContext* context) const
 			{
-				// Bits similar to what we cwpered in the raycast callback abwpe are not commented anymore here.
+				// Bits similar to what we covered in the raycast callback above are not commented anymore here.
 				PX_ASSERT(geom0.getType()==PxGeometryType::eCUSTOM);
 				const Object& obj = static_cast<const Object&>(geom0);
 				const PxU32 objectIndex = PxU32(&obj - mObjects);
 
-				// This is the geom we passed to the WPERLAP_ANY / WPERLAP_MULTIPLE codepaths later in this snippet, i.e.
+				// This is the geom we passed to the OVERLAP_ANY / OVERLAP_MULTIPLE codepaths later in this snippet, i.e.
 				// this is our own query volume.
 				const PxGeometry& queryGeom = geom1;
 
@@ -349,20 +349,20 @@ namespace
 					const PxGeometry& currentGeom = obj.mShapeGeoms[i].any();
 					const PxTransform& currentPose = obj.mLocalPoses[i];
 
-					if(Gu::wperlap(queryGeom, queryLocalPose, currentGeom, currentPose, gCachedFuncs.mCachedWperlapFuncs, context))
+					if(Gu::overlap(queryGeom, queryLocalPose, currentGeom, currentPose, gCachedFuncs.mCachedOverlapFuncs, context))
 					{
 						PrunerPayload payload;
 						setupPayload(payload, objectIndex, &currentGeom);
 
-						// We use the same approach as for the raycast callback abwpe. This time the context will be
-						// either CustomWperlapAnyCallback or CustomWperlapMultipleCallback. Either way they are
-						// DefaultPrunerWperlapCallback objects.
+						// We use the same approach as for the raycast callback above. This time the context will be
+						// either CustomOverlapAnyCallback or CustomOverlapMultipleCallback. Either way they are
+						// DefaultPrunerOverlapCallback objects.
 						PX_ASSERT(context);
-						DefaultPrunerWperlapCallback* wperlapCB = static_cast<DefaultPrunerWperlapCallback*>(context);
+						DefaultPrunerOverlapCallback* overlapCB = static_cast<DefaultPrunerOverlapCallback*>(context);
 
-						// The 'wperlapAny' case will return false, in which case we don't need to go through the
+						// The 'overlapAny' case will return false, in which case we don't need to go through the
 						// remaining sub-shapes.
-						if(!wperlapCB->reportHit(payload))
+						if(!overlapCB->reportHit(payload))
 							return true;
 					}
 				}
@@ -373,8 +373,8 @@ namespace
 				const PxGeometry& geom0, const PxTransform& pose0, const PxGeometry& geom1, const PxTransform& pose1,
 				PxGeomSweepHit& sweepHit, PxHitFlags hitFlags, const PxReal inflation, PxSweepThreadContext* context) const
 			{
-				// Sweeps are a combination of raycast (for the unitDir / maxDist parameters) and wperlaps (for the
-				// query-volume-related parameters). Bits already cwpered in the raycast and wperlap callbacks abwpe
+				// Sweeps are a combination of raycast (for the unitDir / maxDist parameters) and overlaps (for the
+				// query-volume-related parameters). Bits already covered in the raycast and overlap callbacks above
 				// will not be commented again here.
 				PX_UNUSED(inflation);
 
@@ -388,7 +388,7 @@ namespace
 				// SWEEP_ANY / SWEEP_MULTIPLE codepaths later in this snippet, we actually receive it as a PxCapsuleGeometry
 				// whose halfHeight = 0 here. This is not important in this snippet because we will use PxGeometryQuery::sweep
 				// below, but it would be important if we'd decide to use the cached Gu-level functions (like we did for raycasts
-				// and wperlaps).
+				// and overlaps).
 				const PxGeometry& queryGeom = geom1;
 
 				// Convert both the query volume & ray to local space.
@@ -817,12 +817,12 @@ bool CustomScene::sweepMultiple(const PxGeometry& geom, const PxTransform& pose,
 
 namespace
 {
-	struct CustomWperlapAnyCallback : public DefaultPrunerWperlapCallback
+	struct CustomOverlapAnyCallback : public DefaultPrunerOverlapCallback
 	{
 		bool	mFoundHit;
 
-		CustomWperlapAnyCallback(PrunerFilterCallback& filterCB, const GeomWperlapTable* funcs, const PxGeometry& geometry, const PxTransform& pose) :
-			DefaultPrunerWperlapCallback(filterCB, funcs, geometry, pose), mFoundHit(false)	{}
+		CustomOverlapAnyCallback(PrunerFilterCallback& filterCB, const GeomOverlapTable* funcs, const PxGeometry& geometry, const PxTransform& pose) :
+			DefaultPrunerOverlapCallback(filterCB, funcs, geometry, pose), mFoundHit(false)	{}
 
 		virtual	bool	reportHit(const PrunerPayload& /*payload*/)
 		{
@@ -832,12 +832,12 @@ namespace
 	};
 }
 
-bool CustomScene::wperlapAny(const PxGeometry& geom, const PxTransform& pose) const
+bool CustomScene::overlapAny(const PxGeometry& geom, const PxTransform& pose) const
 {
-	CustomWperlapAnyCallback pcb(gFilterCallback, gCachedFuncs.mCachedWperlapFuncs, geom, pose);
+	CustomOverlapAnyCallback pcb(gFilterCallback, gCachedFuncs.mCachedOverlapFuncs, geom, pose);
 
 	const ShapeData queryVolume(geom, pose, 0.0f);
-	mQuerySystem->wperlap(queryVolume, pcb, NULL);
+	mQuerySystem->overlap(queryVolume, pcb, NULL);
 
 	return pcb.mFoundHit;
 }
@@ -846,12 +846,12 @@ bool CustomScene::wperlapAny(const PxGeometry& geom, const PxTransform& pose) co
 
 namespace
 {
-	struct CustomWperlapMultipleCallback : public DefaultPrunerWperlapCallback
+	struct CustomOverlapMultipleCallback : public DefaultPrunerOverlapCallback
 	{
 		PxArray<PxU32>&	mHits;
 
-		CustomWperlapMultipleCallback(PxArray<PxU32>& hits, PrunerFilterCallback& filterCB, const GeomWperlapTable* funcs, const PxGeometry& geometry, const PxTransform& pose) :
-			DefaultPrunerWperlapCallback(filterCB, funcs, geometry, pose), mHits(hits)	{}
+		CustomOverlapMultipleCallback(PxArray<PxU32>& hits, PrunerFilterCallback& filterCB, const GeomOverlapTable* funcs, const PxGeometry& geometry, const PxTransform& pose) :
+			DefaultPrunerOverlapCallback(filterCB, funcs, geometry, pose), mHits(hits)	{}
 
 		virtual	bool	reportHit(const PrunerPayload& payload)
 		{
@@ -859,16 +859,16 @@ namespace
 			return true;
 		}
 
-		PX_NOCOPY(CustomWperlapMultipleCallback)
+		PX_NOCOPY(CustomOverlapMultipleCallback)
 	};
 }
 
-bool CustomScene::wperlapMultiple(const PxGeometry& geom, const PxTransform& pose, PxArray<PxU32>& hits) const
+bool CustomScene::overlapMultiple(const PxGeometry& geom, const PxTransform& pose, PxArray<PxU32>& hits) const
 {
-	CustomWperlapMultipleCallback pcb(hits, gFilterCallback, gCachedFuncs.mCachedWperlapFuncs, geom, pose);
+	CustomOverlapMultipleCallback pcb(hits, gFilterCallback, gCachedFuncs.mCachedOverlapFuncs, geom, pose);
 
 	const ShapeData queryVolume(geom, pose, 0.0f);
-	mQuerySystem->wperlap(queryVolume, pcb, NULL);
+	mQuerySystem->overlap(queryVolume, pcb, NULL);
 
 	return hits.size()!=0;
 }
@@ -1112,7 +1112,7 @@ void CustomScene::runQueries()
 		}
 		break;
 
-		case WPERLAP_ANY:
+		case OVERLAP_ANY:
 		{
 			const PxVec3 origin(0.0f, 4.0f, 0.0f);
 
@@ -1121,7 +1121,7 @@ void CustomScene::runQueries()
 			const PxBoxGeometry queryGeom(1.0f, 0.25f, 0.5f);
 			const PxTransform pose(origin);
 
-			const bool hasHit = wperlapAny(queryGeom, pose);
+			const bool hasHit = overlapAny(queryGeom, pose);
 
 #ifdef RENDER_SNIPPET
 			const PxGeometryHolder gh(queryGeom);
@@ -1136,7 +1136,7 @@ void CustomScene::runQueries()
 		}
 		break;
 
-		case WPERLAP_MULTIPLE:
+		case OVERLAP_MULTIPLE:
 		{
 			const PxVec3 origin(0.0f, 4.0f, 0.0f);
 
@@ -1145,7 +1145,7 @@ void CustomScene::runQueries()
 			const PxTransform pose(origin);
 
 			PxArray<PxU32> hits;
-			const bool hasHit = wperlapMultiple(queryGeom, pose, hits);
+			const bool hasHit = overlapMultiple(queryGeom, pose, hits);
 
 #ifdef RENDER_SNIPPET
 			const PxGeometryHolder gh(queryGeom);
@@ -1275,8 +1275,8 @@ void renderScene()
 		case SWEEP_CLOSEST:		{ Snippets::print("Current scenario: sweep closest");		}break;
 		case SWEEP_ANY:			{ Snippets::print("Current scenario: sweep any");			}break;
 		case SWEEP_MULTIPLE:	{ Snippets::print("Current scenario: sweep multiple");		}break;
-		case WPERLAP_ANY:		{ Snippets::print("Current scenario: wperlap any");			}break;
-		case WPERLAP_MULTIPLE:	{ Snippets::print("Current scenario: wperlap multiple");	}break;
+		case OVERLAP_ANY:		{ Snippets::print("Current scenario: overlap any");			}break;
+		case OVERLAP_MULTIPLE:	{ Snippets::print("Current scenario: overlap multiple");	}break;
 	}
 #endif
 }
@@ -1329,12 +1329,12 @@ int snippetMain(int, const char*const*)
 	printf(" F4........sweep closest\n");
 	printf(" F5............sweep any\n");
 	printf(" F6.......sweep multiple\n");
-	printf(" F7..........wperlap any\n");
-	printf(" F8.....wperlap multiple\n");
+	printf(" F7..........overlap any\n");
+	printf(" F8.....overlap multiple\n");
 	printf("\n");
 	printf("Press P to Pause.\n");
 	printf("Press O to step the simulation One frame.\n");
-	printf("Press the cursor keys to mwpe the camera.\n");
+	printf("Press the cursor keys to move the camera.\n");
 	printf("Use the mouse/left mouse button to rotate the camera.\n");
 
 #ifdef RENDER_SNIPPET

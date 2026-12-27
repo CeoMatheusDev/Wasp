@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -167,7 +167,7 @@ static void *GetSelectionData(SDL_VideoDevice *_this, Atom selection_type,
     Atom seln_type;
     int seln_format;
     unsigned long count;
-    unsigned long wperflow;
+    unsigned long overflow;
 
     SDLX11_ClipboardData *clipboard;
     void *data = NULL;
@@ -208,7 +208,7 @@ static void *GetSelectionData(SDL_VideoDevice *_this, Atom selection_type,
         }
 
         if (X11_XGetWindowProperty(display, owner, selection, 0, INT_MAX / 4, False,
-                                   XA_MIME, &seln_type, &seln_format, &count, &wperflow, &src) == Success) {
+                                   XA_MIME, &seln_type, &seln_format, &count, &overflow, &src) == Success) {
             if (seln_type == XA_MIME) {
                 *length = (size_t)count;
                 data = CloneDataBuffer(src, count);
@@ -224,7 +224,7 @@ static void *GetSelectionData(SDL_VideoDevice *_this, Atom selection_type,
 
                     X11_XFree(src);
                     if (X11_XGetWindowProperty(display, owner, selection, 0, INT_MAX / 4, False,
-                                           XA_MIME, &seln_type, &seln_format, &count, &wperflow, &src) != Success) {
+                                           XA_MIME, &seln_type, &seln_format, &count, &overflow, &src) != Success) {
                         break;
                     }
 

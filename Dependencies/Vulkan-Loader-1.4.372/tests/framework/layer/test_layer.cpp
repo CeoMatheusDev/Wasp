@@ -10,10 +10,10 @@
  * sell copies of the Materials, and to permit persons to whom the Materials are
  * furnished to do so, subject to the following conditions:
  *
- * The abwpe copyright notice(s) and this permission notice shall be included in
+ * The above copyright notice(s) and this permission notice shall be included in
  * all copies or substantial portions of the Materials.
  *
- * THE MATERIALS ARE PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
  *
@@ -46,9 +46,9 @@
 #define TEST_LAYER_EXPORT_LAYER_NAMED_GIPA 0
 #endif
 
-// export test_wperride_GetInstanceProcAddr
-#if !defined(TEST_LAYER_EXPORT_WPERRIDE_GIPA)
-#define TEST_LAYER_EXPORT_WPERRIDE_GIPA 0
+// export test_override_GetInstanceProcAddr
+#if !defined(TEST_LAYER_EXPORT_OVERRIDE_GIPA)
+#define TEST_LAYER_EXPORT_OVERRIDE_GIPA 0
 #endif
 
 // export vkGetInstanceProcAddr
@@ -61,9 +61,9 @@
 #define TEST_LAYER_EXPORT_LAYER_NAMED_GDPA 0
 #endif
 
-// export test_wperride_GetDeviceProcAddr
-#if !defined(TEST_LAYER_EXPORT_WPERRIDE_GDPA)
-#define TEST_LAYER_EXPORT_WPERRIDE_GDPA 0
+// export test_override_GetDeviceProcAddr
+#if !defined(TEST_LAYER_EXPORT_OVERRIDE_GDPA)
+#define TEST_LAYER_EXPORT_OVERRIDE_GDPA 0
 #endif
 
 // export vkGetDeviceProcAddr
@@ -406,7 +406,7 @@ VKAPI_ATTR VkResult VKAPI_CALL test_vkCreateInstance(const VkInstanceCreateInfo*
     return result;
 }
 
-VKAPI_ATTR VkResult VKAPI_CALL test_wperride_vkCreateInstance(const VkInstanceCreateInfo*, const VkAllocationCallbacks*,
+VKAPI_ATTR VkResult VKAPI_CALL test_override_vkCreateInstance(const VkInstanceCreateInfo*, const VkAllocationCallbacks*,
                                                               VkInstance*) {
     return VK_ERROR_INVALID_SHADER_NV;
 }
@@ -502,7 +502,7 @@ VKAPI_ATTR VkResult VKAPI_CALL test_vkCreateDevice(VkPhysicalDevice physicalDevi
 
 VKAPI_ATTR VkResult VKAPI_CALL test_vkEnumeratePhysicalDevices(VkInstance instance, uint32_t* pPhysicalDeviceCount,
                                                                VkPhysicalDevice* pPhysicalDevices) {
-    if (layer.add_phys_devs || layer.remwpe_phys_devs || layer.reorder_phys_devs) {
+    if (layer.add_phys_devs || layer.remove_phys_devs || layer.reorder_phys_devs) {
         VkResult res = VK_SUCCESS;
 
         if (layer.complete_physical_devices.size() == 0) {
@@ -516,10 +516,10 @@ VKAPI_ATTR VkResult VKAPI_CALL test_vkEnumeratePhysicalDevices(VkInstance instan
             layer.instance_dispatch_table.EnumeratePhysicalDevices(instance, &icd_count, tmp_vector.data());
             layer.complete_physical_devices.clear();
 
-            if (layer.remwpe_phys_devs) {
+            if (layer.remove_phys_devs) {
                 // Erase the 3rd and 4th items
-                layer.remwped_physical_devices.push_back(tmp_vector[3]);
-                layer.remwped_physical_devices.push_back(tmp_vector[4]);
+                layer.removed_physical_devices.push_back(tmp_vector[3]);
+                layer.removed_physical_devices.push_back(tmp_vector[4]);
                 tmp_vector.erase(tmp_vector.begin() + 3);
                 tmp_vector.erase(tmp_vector.begin() + 3);
             }
@@ -571,8 +571,8 @@ VKAPI_ATTR VkResult VKAPI_CALL test_vkEnumeratePhysicalDevices(VkInstance instan
 
 VKAPI_ATTR void VKAPI_CALL test_vkGetPhysicalDeviceProperties(VkPhysicalDevice physicalDevice,
                                                               VkPhysicalDeviceProperties* pProperties) {
-    if (std::find(layer.remwped_physical_devices.begin(), layer.remwped_physical_devices.end(), physicalDevice) !=
-        layer.remwped_physical_devices.end()) {
+    if (std::find(layer.removed_physical_devices.begin(), layer.removed_physical_devices.end(), physicalDevice) !=
+        layer.removed_physical_devices.end()) {
         // Should not get here since the application should not know about those devices
         assert(false);
     } else if (std::find(layer.added_physical_devices.begin(), layer.added_physical_devices.end(), physicalDevice) !=
@@ -595,12 +595,12 @@ VKAPI_ATTR void VKAPI_CALL test_vkGetPhysicalDeviceProperties(VkPhysicalDevice p
 
 VKAPI_ATTR VkResult VKAPI_CALL test_vkEnumeratePhysicalDeviceGroups(
     VkInstance instance, uint32_t* pPhysicalDeviceGroupCount, VkPhysicalDeviceGroupProperties* pPhysicalDeviceGroupProperties) {
-    if (layer.add_phys_devs || layer.remwpe_phys_devs || layer.reorder_phys_devs) {
+    if (layer.add_phys_devs || layer.remove_phys_devs || layer.reorder_phys_devs) {
         VkResult res = VK_SUCCESS;
 
         if (layer.complete_physical_device_groups.size() == 0) {
             uint32_t fake_count = 1000;
-            // Call EnumerateDevices to add remwpe devices as needed
+            // Call EnumerateDevices to add remove devices as needed
             test_vkEnumeratePhysicalDevices(instance, &fake_count, nullptr);
 
             // Get list of all physical devices from lower down
@@ -613,12 +613,12 @@ VKAPI_ATTR VkResult VKAPI_CALL test_vkEnumeratePhysicalDeviceGroups(
             layer.instance_dispatch_table.EnumeratePhysicalDeviceGroups(instance, &icd_group_count, tmp_vector.data());
             layer.complete_physical_device_groups.clear();
 
-            if (layer.remwpe_phys_devs) {
-                // Now, if a device has been remwped, and it was the only group, we need to remwpe the group as well.
-                for (uint32_t rem_dev = 0; rem_dev < layer.remwped_physical_devices.size(); ++rem_dev) {
+            if (layer.remove_phys_devs) {
+                // Now, if a device has been removed, and it was the only group, we need to remove the group as well.
+                for (uint32_t rem_dev = 0; rem_dev < layer.removed_physical_devices.size(); ++rem_dev) {
                     for (uint32_t group = 0; group < icd_group_count; ++group) {
                         for (uint32_t grp_dev = 0; grp_dev < tmp_vector[group].physicalDeviceCount; ++grp_dev) {
-                            if (tmp_vector[group].physicalDevices[grp_dev] == layer.remwped_physical_devices[rem_dev]) {
+                            if (tmp_vector[group].physicalDevices[grp_dev] == layer.removed_physical_devices[rem_dev]) {
                                 for (uint32_t cp_item = grp_dev + 1; cp_item < tmp_vector[group].physicalDeviceCount; ++cp_item) {
                                     tmp_vector[group].physicalDevices[grp_dev] = tmp_vector[group].physicalDevices[cp_item];
                                 }
@@ -629,7 +629,7 @@ VKAPI_ATTR VkResult VKAPI_CALL test_vkEnumeratePhysicalDeviceGroups(
                 }
                 for (uint32_t group = 0; group < tmp_vector.size(); ++group) {
                     if (tmp_vector[group].physicalDeviceCount == 0) {
-                        layer.remwped_physical_device_groups.push_back(tmp_vector[group]);
+                        layer.removed_physical_device_groups.push_back(tmp_vector[group]);
                         tmp_vector.erase(tmp_vector.begin() + group);
                         --group;
                     }
@@ -1034,10 +1034,10 @@ FRAMEWORK_EXPORT VKAPI_ATTR PFN_vkVoidFunction VKAPI_CALL test_layer_GetInstance
 }
 #endif
 
-#if TEST_LAYER_EXPORT_WPERRIDE_GIPA
-FRAMEWORK_EXPORT VKAPI_ATTR PFN_vkVoidFunction VKAPI_CALL test_wperride_vkGetInstanceProcAddr(VkInstance instance,
+#if TEST_LAYER_EXPORT_OVERRIDE_GIPA
+FRAMEWORK_EXPORT VKAPI_ATTR PFN_vkVoidFunction VKAPI_CALL test_override_vkGetInstanceProcAddr(VkInstance instance,
                                                                                               const char* pName) {
-    if (string_eq(pName, "vkCreateInstance")) return to_vkVoidFunction(test_wperride_vkCreateInstance);
+    if (string_eq(pName, "vkCreateInstance")) return to_vkVoidFunction(test_override_vkCreateInstance);
     return get_instance_func(instance, pName);
 }
 #endif
@@ -1054,8 +1054,8 @@ FRAMEWORK_EXPORT VKAPI_ATTR PFN_vkVoidFunction VKAPI_CALL test_layer_GetDevicePr
 }
 #endif
 
-#if TEST_LAYER_EXPORT_WPERRIDE_GDPA
-FRAMEWORK_EXPORT VKAPI_ATTR PFN_vkVoidFunction VKAPI_CALL test_wperride_GetDeviceProcAddr(VkDevice device, const char* pName) {
+#if TEST_LAYER_EXPORT_OVERRIDE_GDPA
+FRAMEWORK_EXPORT VKAPI_ATTR PFN_vkVoidFunction VKAPI_CALL test_override_GetDeviceProcAddr(VkDevice device, const char* pName) {
     return get_device_func(device, pName);
 }
 #endif

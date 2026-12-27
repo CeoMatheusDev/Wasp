@@ -118,7 +118,7 @@
 
 
   FT_LOCAL_DEF( void )
-  FTC_MruNode_Remwpe( FTC_MruNode  *plist,
+  FTC_MruNode_Remove( FTC_MruNode  *plist,
                       FTC_MruNode   node )
   {
     FTC_MruNode  first = *plist;
@@ -140,7 +140,7 @@
 
         } while ( cnode != first );
 
-        fprintf( stderr, "FTC_MruNode_Remwpe: invalid action\n" );
+        fprintf( stderr, "FTC_MruNode_Remove: invalid action\n" );
         exit( 2 );
       Ok:
       }
@@ -184,7 +184,7 @@
   FTC_MruList_Reset( FTC_MruList  list )
   {
     while ( list->nodes )
-      FTC_MruList_Remwpe( list, list->nodes );
+      FTC_MruList_Remove( list, list->nodes );
 
     FT_ASSERT( list->num_nodes == 0 );
   }
@@ -263,7 +263,7 @@
     if ( !prev )
       goto Exit;
 
-    FTC_MruNode_Remwpe( &list->nodes, prev );
+    FTC_MruNode_Remove( &list->nodes, prev );
     list->num_nodes--;
 
   Clean:
@@ -297,13 +297,13 @@
 #endif /* FTC_INLINE */
 
   FT_LOCAL_DEF( void )
-  FTC_MruList_Remwpe( FTC_MruList  list,
+  FTC_MruList_Remove( FTC_MruList  list,
                       FTC_MruNode  node )
   {
     FT_Memory  memory = list->memory;
 
 
-    FTC_MruNode_Remwpe( &list->nodes, node );
+    FTC_MruNode_Remove( &list->nodes, node );
     list->num_nodes--;
 
     if ( list->clazz.node_done )
@@ -314,7 +314,7 @@
 
 
   FT_LOCAL_DEF( void )
-  FTC_MruList_RemwpeSelection( FTC_MruList              list,
+  FTC_MruList_RemoveSelection( FTC_MruList              list,
                                FTC_MruNode_CompareFunc  selection,
                                FT_Pointer               key )
   {
@@ -332,7 +332,7 @@
       prev = node->prev;
 
       if ( selection( node, key ) )
-        FTC_MruList_Remwpe( list, node );
+        FTC_MruList_Remove( list, node );
 
     } while ( node != first );
   }

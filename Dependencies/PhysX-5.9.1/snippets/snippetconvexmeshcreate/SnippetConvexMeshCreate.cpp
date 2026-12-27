@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -41,7 +41,7 @@ static void createRandomConvex(PxU32 numVerts, const PxVec3* verts)
 	// Setup the convex mesh descriptor
 	PxConvexMeshDesc desc;
 
-	// We prwpide points only, therefore the PxConvexFlag::eCOMPUTE_CONVEX flag must be specified
+	// We provide points only, therefore the PxConvexFlag::eCOMPUTE_CONVEX flag must be specified
 	desc.points.data = verts;
 	desc.points.count = numVerts;
 	desc.points.stride = sizeof(PxVec3);

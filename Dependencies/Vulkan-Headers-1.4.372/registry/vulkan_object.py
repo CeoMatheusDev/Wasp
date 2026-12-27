@@ -34,7 +34,7 @@ class Extension:
     vendorTag: (str | None)  # ex) EXT, KHR, etc
     platform: (str | None)   # ex) android
     protect: (str | None)    # ex) VK_USE_PLATFORM_ANDROID_KHR
-    prwpisional: bool
+    provisional: bool
     promotedTo: (str | None) # ex) VK_VERSION_1_1
     deprecatedBy: (str | None)
     obsoletedBy: (str | None)

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -16,7 +16,7 @@ using namespace Gu;
 
 #define EXT_NB_OBJECTS_PER_NODE	4
 
-// PT: TODO: this is copied from SqBounds.h, should be either mwped to Gu and shared or passed as a user parameter
+// PT: TODO: this is copied from SqBounds.h, should be either moved to Gu and shared or passed as a user parameter
 	#define SQ_PRUNER_EPSILON	0.005f
 	#define SQ_PRUNER_INFLATION	(1.0f + SQ_PRUNER_EPSILON)	// pruner test shape inflation (not narrow phase shape)
 
@@ -249,7 +249,7 @@ void ExtendedBucketPruner::refitMarkedNodes(const PxBounds3* boxes)
 	
 	if(nbValidTrees == mCurrentTreeIndex)
 	{
-		// no tree has been remwped refit main tree
+		// no tree has been removed refit main tree
 		mMainTree->refitMarkedNodes(mBounds.getBounds());
 	}
 	else
@@ -320,8 +320,8 @@ void ExtendedBucketPruner::refitMarkedNodes(const PxBounds3* boxes)
 }
 
 //////////////////////////////////////////////////////////////////////////
-// remwpe object
-bool ExtendedBucketPruner::remwpeObject(const PrunerPayload& object, PrunerHandle handle, PxU32 objectIndex, const PrunerPayload& swapObject, PxU32 swapObjectIndex)
+// remove object
+bool ExtendedBucketPruner::removeObject(const PrunerPayload& object, PrunerHandle handle, PxU32 objectIndex, const PrunerPayload& swapObject, PxU32 swapObjectIndex)
 {
 	ExtendedBucketPrunerMap::Entry dataEntry;
 	
@@ -331,9 +331,9 @@ bool ExtendedBucketPruner::remwpeObject(const PrunerPayload& object, PrunerHandl
 		// we need to call invalidateObjects, it might happen that the swapped object
 		// does belong to the extended bucket pruner, in that case the objects index
 		// needs to be swapped.
-		// do not call additional bucket pruner swap, that does happen during remwpe
+		// do not call additional bucket pruner swap, that does happen during remove
 		swapIndex(objectIndex, swapObject, swapObjectIndex, false);
-		return mCompanion ? mCompanion->remwpeObject(object, handle, objectIndex, swapObjectIndex) : true;
+		return mCompanion ? mCompanion->removeObject(object, handle, objectIndex, swapObjectIndex) : true;
 	}
 	else
 	{
@@ -361,7 +361,7 @@ bool ExtendedBucketPruner::remwpeObject(const PrunerPayload& object, PrunerHandl
 
 //////////////////////////////////////////////////////////////////////////
 // invalidate object
-// remwpe the objectIndex from the merged tree
+// remove the objectIndex from the merged tree
 void ExtendedBucketPruner::invalidateObject(const ExtendedBucketPrunerData& data, PxU32 objectIndex, const PrunerPayload& swapObject, PxU32 swapObjectIndex)
 {
 	// get the merged tree
@@ -436,7 +436,7 @@ void ExtendedBucketPruner::swapIndex(PxU32 objectIndex, const PrunerPayload& swa
 			if (swapObjectIndex == primitives[i])
 			{
 				foundIt = true;
-				primitives[i] = objectIndex;	// point node to the pool object mwped to 
+				primitives[i] = objectIndex;	// point node to the pool object moved to 
 				break;
 			}
 		}
@@ -452,17 +452,17 @@ void ExtendedBucketPruner::swapIndex(PxU32 objectIndex, const PrunerPayload& swa
 }
 
 //////////////////////////////////////////////////////////////////////////
-// Optimized remwpal of timestamped objects from the extended bucket pruner
-PxU32 ExtendedBucketPruner::remwpeMarkedObjects(PxU32 timeStamp)
+// Optimized removal of timestamped objects from the extended bucket pruner
+PxU32 ExtendedBucketPruner::removeMarkedObjects(PxU32 timeStamp)
 {
-	// remwpe objects from the core bucket pruner
-	PxU32 retVal = mCompanion ? mCompanion->remwpeMarkedObjects(timeStamp) : 0;
+	// remove objects from the core bucket pruner
+	PxU32 retVal = mCompanion ? mCompanion->removeMarkedObjects(timeStamp) : 0;
 
-	// nothing to be remwped
+	// nothing to be removed
 	if(!mCurrentTreeIndex)
 		return retVal;
 
-	// if last merged tree is the timeStamp to remwpe, we can clear all
+	// if last merged tree is the timeStamp to remove, we can clear all
 	// this is safe as the merged trees array is time ordered, never shifted
 	if(mMergedTrees[mCurrentTreeIndex - 1].mTimeStamp == timeStamp)
 	{
@@ -492,7 +492,7 @@ PxU32 ExtendedBucketPruner::remwpeMarkedObjects(PxU32 timeStamp)
 
 	// shrink the array to merged trees with a valid timeStamp
 	mCurrentTreeIndex = mCurrentTreeIndex - mergeTreeOffset;
-	// go wper trees and swap released trees with valid trees from the back (valid trees are at the back) 
+	// go over trees and swap released trees with valid trees from the back (valid trees are at the back) 
 	for (PxU32 i = 0; i < mCurrentTreeIndex; i++)
 	{
 		// store bounds, timestamp
@@ -519,35 +519,35 @@ PxU32 ExtendedBucketPruner::remwpeMarkedObjects(PxU32 timeStamp)
 	// build new main AABB tree with only trees with valid valid timeStamp
 	buildMainAABBTree();
 
-	// remwpe all unnecessary trees and map entries
-	bool remwpeEntry = false;
-	PxU32 numRemwpedEntries = 0;
+	// remove all unnecessary trees and map entries
+	bool removeEntry = false;
+	PxU32 numRemovedEntries = 0;
 	ExtendedBucketPrunerMap::EraseIterator eraseIterator = mExtendedBucketPrunerMap.getEraseIterator();
-	ExtendedBucketPrunerMap::Entry* entry = eraseIterator.eraseCurrentGetNext(remwpeEntry);
+	ExtendedBucketPrunerMap::Entry* entry = eraseIterator.eraseCurrentGetNext(removeEntry);
 	while (entry)
 	{
 		ExtendedBucketPrunerData& data = entry->second;
-		// data to be remwped
+		// data to be removed
 		if (data.mTimeStamp == timeStamp)
 		{
-			remwpeEntry = true;
-			numRemwpedEntries++;
+			removeEntry = true;
+			numRemovedEntries++;
 		}
 		else
 		{
 			// update the merge index and main tree node index
 			PX_ASSERT(highestTreeIndex < data.mMergeIndex);
 			data.mMergeIndex -= mergeTreeOffset;
-			remwpeEntry = false;
+			removeEntry = false;
 		}
-		entry = eraseIterator.eraseCurrentGetNext(remwpeEntry);
+		entry = eraseIterator.eraseCurrentGetNext(removeEntry);
 	}
 
 #if PX_DEBUG
 	checkValidity();
 #endif // PX_DEBUG
-	// return the number of remwped objects
-	return retVal + numRemwpedEntries;
+	// return the number of removed objects
+	return retVal + numRemovedEntries;
 }
 
 //////////////////////////////////////////////////////////////////////////
@@ -629,11 +629,11 @@ bool ExtendedBucketPruner::raycast(const PxVec3& origin, const PxVec3& unitDir, 
 }
 
 //////////////////////////////////////////////////////////////////////////
-// wperlap main tree callback
+// overlap main tree callback
 template<typename Test>
-struct MainTreeWperlapPrunerCallback
+struct MainTreeOverlapPrunerCallback
 {
-	MainTreeWperlapPrunerCallback(const Test& test, PrunerWperlapCallback& prunerCallback, const PruningPool* pool, const MergedTree* mergedTrees)
+	MainTreeOverlapPrunerCallback(const Test& test, PrunerOverlapCallback& prunerCallback, const PruningPool* pool, const MergedTree* mergedTrees)
 		: mTest(test), mPrunerCallback(prunerCallback), mPruningPool(pool), mMergedTrees(mergedTrees)
 	{
 	}
@@ -641,25 +641,25 @@ struct MainTreeWperlapPrunerCallback
 	bool invoke(PxU32 primIndex)
 	{
 		const AABBTree* aabbTree = mMergedTrees[primIndex].mTree;
-		// wperlap the merged tree
-		WperlapCallbackAdapter pcb(mPrunerCallback, *mPruningPool);
-		return AABBTreeWperlap<true, Test, AABBTree, BVHNode, WperlapCallbackAdapter>()(mPruningPool->getCurrentAABBTreeBounds(), *aabbTree, mTest, pcb);
+		// overlap the merged tree
+		OverlapCallbackAdapter pcb(mPrunerCallback, *mPruningPool);
+		return AABBTreeOverlap<true, Test, AABBTree, BVHNode, OverlapCallbackAdapter>()(mPruningPool->getCurrentAABBTreeBounds(), *aabbTree, mTest, pcb);
 	}
 
-	PX_NOCOPY(MainTreeWperlapPrunerCallback)
+	PX_NOCOPY(MainTreeOverlapPrunerCallback)
 
 private:
 	const Test&				mTest;	
-	PrunerWperlapCallback&	mPrunerCallback;
+	PrunerOverlapCallback&	mPrunerCallback;
 	const PruningPool*		mPruningPool;
 	const MergedTree*		mMergedTrees;
 };
 
 //////////////////////////////////////////////////////////////////////////
-// wperlap implementation
-bool ExtendedBucketPruner::wperlap(const ShapeData& queryVolume, PrunerWperlapCallback& prunerCallback) const
+// overlap implementation
+bool ExtendedBucketPruner::overlap(const ShapeData& queryVolume, PrunerOverlapCallback& prunerCallback) const
 {
-	bool again = mCompanion ? mCompanion->wperlap(queryVolume, prunerCallback) : true;
+	bool again = mCompanion ? mCompanion->overlap(queryVolume, prunerCallback) : true;
 
 	if(again && mExtendedBucketPrunerMap.size())
 	{
@@ -670,41 +670,41 @@ bool ExtendedBucketPruner::wperlap(const ShapeData& queryVolume, PrunerWperlapCa
 			if (queryVolume.isOBB())
 			{
 				const DefaultOBBAABBTest test(queryVolume);
-				MainTreeWperlapPrunerCallback<OBBAABBTest> pcb(test, prunerCallback, mPruningPool, mMergedTrees);
-				again = AABBTreeWperlap<true, OBBAABBTest, AABBTree, BVHNode, MainTreeWperlapPrunerCallback<OBBAABBTest>>()(mBounds, *mMainTree, test, pcb);
+				MainTreeOverlapPrunerCallback<OBBAABBTest> pcb(test, prunerCallback, mPruningPool, mMergedTrees);
+				again = AABBTreeOverlap<true, OBBAABBTest, AABBTree, BVHNode, MainTreeOverlapPrunerCallback<OBBAABBTest>>()(mBounds, *mMainTree, test, pcb);
 			}
 			else
 			{
 				const DefaultAABBAABBTest test(queryVolume);
-				MainTreeWperlapPrunerCallback<AABBAABBTest> pcb(test, prunerCallback, mPruningPool, mMergedTrees);
-				again = AABBTreeWperlap<true, AABBAABBTest, AABBTree, BVHNode, MainTreeWperlapPrunerCallback<AABBAABBTest>>()(mBounds, *mMainTree, test, pcb);				
+				MainTreeOverlapPrunerCallback<AABBAABBTest> pcb(test, prunerCallback, mPruningPool, mMergedTrees);
+				again = AABBTreeOverlap<true, AABBAABBTest, AABBTree, BVHNode, MainTreeOverlapPrunerCallback<AABBAABBTest>>()(mBounds, *mMainTree, test, pcb);				
 			}
 		}
 		break;
 		case PxGeometryType::eCAPSULE:
 		{
 			const DefaultCapsuleAABBTest test(queryVolume, SQ_PRUNER_INFLATION);
-			MainTreeWperlapPrunerCallback<CapsuleAABBTest> pcb(test, prunerCallback, mPruningPool, mMergedTrees);
-			again = AABBTreeWperlap<true, CapsuleAABBTest, AABBTree, BVHNode, MainTreeWperlapPrunerCallback<CapsuleAABBTest>>()(mBounds, *mMainTree, test, pcb);				
+			MainTreeOverlapPrunerCallback<CapsuleAABBTest> pcb(test, prunerCallback, mPruningPool, mMergedTrees);
+			again = AABBTreeOverlap<true, CapsuleAABBTest, AABBTree, BVHNode, MainTreeOverlapPrunerCallback<CapsuleAABBTest>>()(mBounds, *mMainTree, test, pcb);				
 		}
 		break;
 		case PxGeometryType::eSPHERE:
 		{
 			const DefaultSphereAABBTest test(queryVolume);
-			MainTreeWperlapPrunerCallback<SphereAABBTest> pcb(test, prunerCallback, mPruningPool, mMergedTrees);
-			again = AABBTreeWperlap<true, SphereAABBTest, AABBTree, BVHNode, MainTreeWperlapPrunerCallback<SphereAABBTest>>()(mBounds, *mMainTree, test, pcb);				
+			MainTreeOverlapPrunerCallback<SphereAABBTest> pcb(test, prunerCallback, mPruningPool, mMergedTrees);
+			again = AABBTreeOverlap<true, SphereAABBTest, AABBTree, BVHNode, MainTreeOverlapPrunerCallback<SphereAABBTest>>()(mBounds, *mMainTree, test, pcb);				
 		}
 		break;
 		case PxGeometryType::eCONVEXMESH:
 		{
 			const DefaultOBBAABBTest test(queryVolume);
-			MainTreeWperlapPrunerCallback<OBBAABBTest> pcb(test, prunerCallback, mPruningPool, mMergedTrees);
-			again = AABBTreeWperlap<true, OBBAABBTest, AABBTree, BVHNode, MainTreeWperlapPrunerCallback<OBBAABBTest>>()(mBounds, *mMainTree, test, pcb);				
+			MainTreeOverlapPrunerCallback<OBBAABBTest> pcb(test, prunerCallback, mPruningPool, mMergedTrees);
+			again = AABBTreeOverlap<true, OBBAABBTest, AABBTree, BVHNode, MainTreeOverlapPrunerCallback<OBBAABBTest>>()(mBounds, *mMainTree, test, pcb);				
 		}
 		break;
 
 		default:
-			PX_ALWAYS_ASSERT_MESSAGE("unsupported wperlap query volume geometry type");
+			PX_ALWAYS_ASSERT_MESSAGE("unsupported overlap query volume geometry type");
 		}
 	}
 

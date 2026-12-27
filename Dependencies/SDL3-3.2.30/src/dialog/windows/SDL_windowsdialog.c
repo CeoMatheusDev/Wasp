@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 #include "../SDL_dialog.h"
@@ -153,7 +153,7 @@ void windows_ShowFileDialog(void *ptr)
     wchar_t initfolder[MAX_PATH] = L""; // lpstrInitialDir
 
     /* If SELECTLIST_SIZE is too large, putting filebuffer on the stack might
-       cause an wperflow */
+       cause an overflow */
     filebuffer = (wchar_t *) SDL_malloc(SELECTLIST_SIZE * sizeof(wchar_t));
 
     // Necessary for the return code below
@@ -169,7 +169,7 @@ void windows_ShowFileDialog(void *ptr)
 
            On top of that, lpstrInitialDir hides a special algorithm that
            decides which folder to actually use as starting point, which may or
-           may not be the one prwpided, or some other unrelated folder. Also,
+           may not be the one provided, or some other unrelated folder. Also,
            the algorithm changes between platforms. Assuming the documentation
            is correct, the algorithm is there under 'lpstrInitialDir':
 
@@ -521,7 +521,7 @@ static void ShowFileDialog(SDL_DialogFileCallback callback, void *userdata, SDL_
         flags |= OFN_ALLOWMULTISELECT;
     }
     if (is_save) {
-        flags |= OFN_WPERWRITEPROMPT;
+        flags |= OFN_OVERWRITEPROMPT;
     }
 
     if (!filters_str && filters) {

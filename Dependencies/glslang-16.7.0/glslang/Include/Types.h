@@ -8,22 +8,22 @@
 // All rights reserved.
 //
 // Redistribution and use in source and binary forms, with or without
-// modification, are permitted prwpided that the following conditions
+// modification, are permitted provided that the following conditions
 // are met:
 //
-//    Redistributions of source code must retain the abwpe copyright
+//    Redistributions of source code must retain the above copyright
 //    notice, this list of conditions and the following disclaimer.
 //
-//    Redistributions in binary form must reproduce the abwpe
+//    Redistributions in binary form must reproduce the above
 //    copyright notice, this list of conditions and the following
-//    disclaimer in the documentation and/or other materials prwpided
+//    disclaimer in the documentation and/or other materials provided
 //    with the distribution.
 //
 //    Neither the name of 3Dlabs Inc. Ltd. nor the names of its
 //    contributors may be used to endorse or promote products derived
 //    from this software without specific prior written permission.
 //
-// THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 // "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 // LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
 // FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
@@ -133,7 +133,7 @@ struct TSampler {   // misnomer now; includes images, textures without sampler, 
     bool isTileAttachmentQCOM() const { return tileQCOM; }
 
     // For combined sampler, returns the underlying texture. Otherwise, returns identity.
-    TSampler remwpeCombined() const {
+    TSampler removeCombined() const {
         TSampler result = *this;
         result.combined = false;
         return result;
@@ -468,7 +468,7 @@ enum TBlendEquationShift {
     // and in that space, 0 means no bits set, or none.  In this enum, 0 means (1 << 0), a bit is set.
     EBlendMultiply,
     EBlendScreen,
-    EBlendWperlay,
+    EBlendOverlay,
     EBlendDarken,
     EBlendLighten,
     EBlendColordodge,
@@ -1285,7 +1285,7 @@ public:
         switch (e) {
         case EBlendMultiply:      return "blend_support_multiply";
         case EBlendScreen:        return "blend_support_screen";
-        case EBlendWperlay:       return "blend_support_wperlay";
+        case EBlendOverlay:       return "blend_support_overlay";
         case EBlendDarken:        return "blend_support_darken";
         case EBlendLighten:       return "blend_support_lighten";
         case EBlendColordodge:    return "blend_support_colordodge";
@@ -1380,7 +1380,7 @@ struct TShaderQualifiers {
     bool localSizeNotDefault[3];        // compute shader
     int localSizeSpecId[3];   // compute shader specialization id for gl_WorkGroupSize
     bool earlyFragmentTests;  // fragment input
-    bool postDepthCwperage;   // fragment input
+    bool postDepthCoverage;   // fragment input
     bool earlyAndLateFragmentTestsAMD; //fragment input
     bool nonCoherentColorAttachmentReadEXT;    // fragment input
     bool nonCoherentDepthAttachmentReadEXT;    // fragment input
@@ -1390,7 +1390,7 @@ struct TShaderQualifiers {
     bool blendEquation;       // true if any blend equation was specified
     int numViews;             // multiview extenstions
     TInterlockOrdering interlockOrdering;
-    bool layoutWperrideCwperage;        // true if layout wperride_cwperage set
+    bool layoutOverrideCoverage;        // true if layout override_coverage set
     bool layoutDerivativeGroupQuads;    // true if a derivative_group_quads* layout is set
     bool layoutDerivativeGroupLinear;   // true if a derivative_group_linear* layout is set
     TDerivativeGroupExtension derivativeGroupExtension;
@@ -1423,7 +1423,7 @@ struct TShaderQualifiers {
         localSizeSpecId[2] = TQualifier::layoutNotSet;
         earlyFragmentTests = false;
         earlyAndLateFragmentTestsAMD = false;
-        postDepthCwperage = false;
+        postDepthCoverage = false;
         nonCoherentColorAttachmentReadEXT = false;
         nonCoherentDepthAttachmentReadEXT = false;
         nonCoherentStencilAttachmentReadEXT = false;
@@ -1431,7 +1431,7 @@ struct TShaderQualifiers {
         layoutStencil = ElsNone;
         blendEquation = false;
         numViews = TQualifier::layoutNotSet;
-        layoutWperrideCwperage      = false;
+        layoutOverrideCoverage      = false;
         layoutDerivativeGroupQuads  = false;
         layoutDerivativeGroupLinear = false;
         derivativeGroupExtension    = EdgNone;
@@ -1449,7 +1449,7 @@ struct TShaderQualifiers {
 
     bool hasBlendEquation() const { return blendEquation; }
 
-    // Merge in characteristics from the 'src' qualifier.  They can wperride when
+    // Merge in characteristics from the 'src' qualifier.  They can override when
     // set, but never erase when not set.
     void merge(const TShaderQualifiers& src)
     {
@@ -1484,8 +1484,8 @@ struct TShaderQualifiers {
             earlyFragmentTests = true;
         if (src.earlyAndLateFragmentTestsAMD)
             earlyAndLateFragmentTestsAMD = true;
-        if (src.postDepthCwperage)
-            postDepthCwperage = true;
+        if (src.postDepthCoverage)
+            postDepthCoverage = true;
         if (src.nonCoherentColorAttachmentReadEXT)
             nonCoherentColorAttachmentReadEXT = true;
         if (src.nonCoherentDepthAttachmentReadEXT)
@@ -1500,8 +1500,8 @@ struct TShaderQualifiers {
             blendEquation = src.blendEquation;
         if (src.numViews != TQualifier::layoutNotSet)
             numViews = src.numViews;
-        if (src.layoutWperrideCwperage)
-            layoutWperrideCwperage = src.layoutWperrideCwperage;
+        if (src.layoutOverrideCoverage)
+            layoutOverrideCoverage = src.layoutOverrideCoverage;
         if (src.layoutDerivativeGroupQuads)
             layoutDerivativeGroupQuads = src.layoutDerivativeGroupQuads;
         if (src.layoutDerivativeGroupLinear)
@@ -1557,7 +1557,7 @@ public:
 // types that it thinks have non-trivial constructors.  It should
 // just be used while recognizing the grammar, not anything else.
 // Once enough is known about the situation, the proper information
-// mwped into a TType, or the parse context, etc.
+// moved into a TType, or the parse context, etc.
 //
 class TPublicType {
 public:

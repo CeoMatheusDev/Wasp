@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -26,10 +26,10 @@ namespace physx
 #if PX_SUPPORT_GPU_PHYSX
 
 	class PxgKernelLauncher;
-	class PxParticleNeighborhoodPrwpider;
+	class PxParticleNeighborhoodProvider;
 
 	/**
-	\brief Ccomputes smoothed positions for a particle system to imprwpe rendering quality
+	\brief Ccomputes smoothed positions for a particle system to improve rendering quality
 	*/
 	class PxSmoothedPositionGenerator
 	{
@@ -47,12 +47,12 @@ namespace physx
 		\brief Schedules the compuation of smoothed positions on the specified cuda stream
 
 		\param[in] particlePositionsGpu A gpu pointer containing the particle positions
-		\param[in] neighborhoodPrwpider A neighborhood prwpider object that supports fast neighborhood queries
+		\param[in] neighborhoodProvider A neighborhood provider object that supports fast neighborhood queries
 		\param[in] numParticles The number of particles
 		\param[in] particleContactOffset The particle contact offset
 		\param[in] stream The stream on which the cuda call gets scheduled
 		*/
-		virtual void generateSmoothedPositions(PxVec4* particlePositionsGpu, PxParticleNeighborhoodPrwpider& neighborhoodPrwpider, PxU32 numParticles, PxReal particleContactOffset, CUstream stream) = 0;
+		virtual void generateSmoothedPositions(PxVec4* particlePositionsGpu, PxParticleNeighborhoodProvider& neighborhoodProvider, PxU32 numParticles, PxReal particleContactOffset, CUstream stream) = 0;
 
 		/**
 		\brief Set a host buffer that holds the smoothed position data after the timestep completed

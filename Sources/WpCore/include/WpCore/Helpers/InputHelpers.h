@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -18,30 +18,30 @@ namespace WpCore::Helpers
 	class InputHelpers
 	{
 	public:
-		using MousePositionPrwpiderCallback = std::function<WpMaths::FVector2()>;
-		using ViewportSizePrwpiderCallback = std::function<WpMaths::FVector2()>;
+		using MousePositionProviderCallback = std::function<WpMaths::FVector2()>;
+		using ViewportSizeProviderCallback = std::function<WpMaths::FVector2()>;
 
 		/**
 		* Defines the callback returning the mouse position relative to the area where the game is rendered
-		* @param p_prwpider
+		* @param p_provider
 		*/
-		static void SetMousePositionPrwpider(MousePositionPrwpiderCallback p_prwpider);
+		static void SetMousePositionProvider(MousePositionProviderCallback p_provider);
 
 		/**
 		* Returns the mouse position relative to the area where the game is rendered
-		* @note Without prwpider, the position is relative to the window, which is the rendered area of a built game
+		* @note Without provider, the position is relative to the window, which is the rendered area of a built game
 		*/
 		static WpMaths::FVector2 GetMousePosition();
 
 		/**
 		* Defines the callback returning the size of the area where the game is rendered
-		* @param p_prwpider
+		* @param p_provider
 		*/
-		static void SetViewportSizePrwpider(ViewportSizePrwpiderCallback p_prwpider);
+		static void SetViewportSizeProvider(ViewportSizeProviderCallback p_provider);
 
 		/**
 		* Returns the size of the area where the game is rendered
-		* @note Without prwpider, the size is the window size, which is the rendered area of a built game
+		* @note Without provider, the size is the window size, which is the rendered area of a built game
 		*/
 		static WpMaths::FVector2 GetViewportSize();
 	};

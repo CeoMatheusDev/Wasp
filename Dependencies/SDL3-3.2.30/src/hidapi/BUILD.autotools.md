@@ -3,7 +3,7 @@
 ---
 **NOTE**: for all intentions and purposes the Autotools build scripts for HIDAPI are _deprecated_ and going to be obsolete in the future.
 HIDAPI Team recommends using CMake build for HIDAPI.
-If you are already using Autotools build scripts prwpided by HIDAPI,
+If you are already using Autotools build scripts provided by HIDAPI,
 consider switching to CMake build scripts as soon as possible.
 
 ---
@@ -59,7 +59,7 @@ make install # as root, or using sudo, this will install hidapi into your system
 
 	--prefix=/usr
 		# Specify where you want the output headers and libraries to
-		# be installed. The example abwpe will put the headers in
+		# be installed. The example above will put the headers in
 		# /usr/include and the binaries in /usr/lib. The default is to
 		# install into /usr/local which is fine on most systems.
 
@@ -99,7 +99,7 @@ make
 make install
 ```
 
-An example of cross-comping `libudev` is not cwpered by this section.
+An example of cross-comping `libudev` is not covered by this section.
 Check `libudev`'s documentation for details.
 
 ### Building HIDAPI

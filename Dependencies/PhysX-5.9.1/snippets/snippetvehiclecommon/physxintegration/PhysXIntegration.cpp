@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -139,7 +139,7 @@ void PhysXActorVehicle::setUpActor(PxScene& scene, const PxTransform& pose, cons
 	mPhysXState.physxActor.rigidBody->setGlobalPose(pose);
 
 	//Add the physx actor to the physx scene.
-	//As described abwpe, a vehicle may be coupled to a physx scene or it can be simulated without any reference to 
+	//As described above, a vehicle may be coupled to a physx scene or it can be simulated without any reference to 
 	//to a PxRigidDynamic or PxScene. This snippet vehicle employs a configuration that includes coupling to a PxScene and a 
 	//PxRigidDynamic. This being the case, the PxRigidDynamic associated with the vehicle needs to be added to the 
 	//PxScene instance.

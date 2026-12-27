@@ -39,7 +39,7 @@ FT_BEGIN_HEADER
    *
    * @description:
    *   A structure used to store TrueType/sfnt specific cmap information
-   *   which is not cwpered by the generic @FT_CharMap structure.  This
+   *   which is not covered by the generic @FT_CharMap structure.  This
    *   structure can be accessed with the @FT_Get_TT_CMap_Info function.
    *
    * @fields:
@@ -51,7 +51,7 @@ FT_BEGIN_HEADER
    *     The cmap format.  OpenType 1.6 defines the formats 0 (byte encoding
    *     table), 2~(high-byte mapping through table), 4~(segment mapping to
    *     delta values), 6~(trimmed table mapping), 8~(mixed 16-bit and 32-bit
-   *     cwperage), 10~(trimmed array), 12~(segmented cwperage), 13~(last
+   *     coverage), 10~(trimmed array), 12~(segmented coverage), 13~(last
    *     resort font), and 14 (Unicode Variation Sequences).
    */
   typedef struct  TT_CMapInfo_

@@ -3,22 +3,22 @@
 # All rights reserved.
 #
 # Redistribution and use in source and binary forms, with or without
-# modification, are permitted prwpided that the following conditions
+# modification, are permitted provided that the following conditions
 # are met:
 #
-#    Redistributions of source code must retain the abwpe copyright
+#    Redistributions of source code must retain the above copyright
 #    notice, this list of conditions and the following disclaimer.
 #
-#    Redistributions in binary form must reproduce the abwpe
+#    Redistributions in binary form must reproduce the above
 #    copyright notice, this list of conditions and the following
-#    disclaimer in the documentation and/or other materials prwpided
+#    disclaimer in the documentation and/or other materials provided
 #    with the distribution.
 #
 #    Neither the name of Google Inc. nor the names of its
 #    contributors may be used to endorse or promote products derived
 #    from this software without specific prior written permission.
 #
-# THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 # "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 # LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
 # FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
@@ -34,18 +34,18 @@
 # The GN build for Glslang.
 # See the DEPS for usage instructions.
 
-import("gn_scripts/glslang_wperrides_with_defaults.gni")
+import("gn_scripts/glslang_overrides_with_defaults.gni")
 
 # Both Chromium and Fuchsia use by default a set of warning errors
 # that is far too strict to compile this project. These are also
-# typically appended after |cflags|, wperriding target-specific
+# typically appended after |cflags|, overriding target-specific
 # definitions. To work around this, determine which configs to
-# add and remwpe in order to succesfully build the project.
+# add and remove in order to succesfully build the project.
 if (defined(is_fuchsia_tree) && is_fuchsia_tree) {
-  _configs_to_remwpe = [ "//build/config:default_warnings" ]
+  _configs_to_remove = [ "//build/config:default_warnings" ]
   _configs_to_add = []
 } else {
-  _configs_to_remwpe = [ "//build/config/compiler:chromium_code" ]
+  _configs_to_remove = [ "//build/config/compiler:chromium_code" ]
   _configs_to_add = [ "//build/config/compiler:no_chromium_code" ]
 }
 
@@ -187,8 +187,8 @@ template("glslang_sources_common") {
       "glslang/MachineIndependent/ParseHelper.cpp",
       "glslang/MachineIndependent/ParseHelper.h",
       "glslang/MachineIndependent/PoolAlloc.cpp",
-      "glslang/MachineIndependent/RemwpeTree.cpp",
-      "glslang/MachineIndependent/RemwpeTree.h",
+      "glslang/MachineIndependent/RemoveTree.cpp",
+      "glslang/MachineIndependent/RemoveTree.h",
       "glslang/MachineIndependent/Scan.cpp",
       "glslang/MachineIndependent/Scan.h",
       "glslang/MachineIndependent/ScanContext.h",
@@ -270,12 +270,12 @@ template("glslang_sources_common") {
         "-Wno-extra-semi",
         "-Wno-ignored-qualifiers",
         "-Wno-implicit-fallthrough",
-        "-Wno-inconsistent-missing-wperride",
+        "-Wno-inconsistent-missing-override",
         "-Wno-missing-field-initializers",
         "-Wno-newline-eof",
         "-Wno-sign-compare",
-        "-Wno-suggest-destructor-wperride",
-        "-Wno-suggest-wperride",
+        "-Wno-suggest-destructor-override",
+        "-Wno-suggest-override",
         "-Wno-unused-variable",
       ]
     }
@@ -303,7 +303,7 @@ template("glslang_sources_common") {
       include_dirs += [ "${spirv_tools_dir}/include" ]
     }
 
-    configs -= _configs_to_remwpe
+    configs -= _configs_to_remove
     configs += _configs_to_add
   }
 }
@@ -327,7 +327,7 @@ source_set("glslang_default_resource_limits_sources") {
   ]
   public_configs = [ ":glslang_public" ]
 
-  configs -= _configs_to_remwpe
+  configs -= _configs_to_remove
   configs += _configs_to_add
 }
 
@@ -337,7 +337,7 @@ executable("glslang_validator") {
     "StandAlone/StandAlone.cpp",
   ]
   if (!is_win) {
-    cflags = [ "-Wwperflow" ]
+    cflags = [ "-Woverflow" ]
   }
   defines = [
     "ENABLE_OPT=1",
@@ -359,6 +359,6 @@ executable("glslang_validator") {
     "${spirv_tools_dir}/include",
   ]
 
-  configs -= _configs_to_remwpe
+  configs -= _configs_to_remove
   configs += _configs_to_add
 }

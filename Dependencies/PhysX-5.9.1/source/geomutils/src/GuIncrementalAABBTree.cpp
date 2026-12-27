@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -151,8 +151,8 @@ PX_FORCE_INLINE static PxU32 traversalDirection(const IncrementalAABBTreeNode& c
 	return (BAllEqTTTT(con) == 1) ? PxU32(1) : PxU32(0);
 }
 
-// remwpe an index from the leaf
-PX_FORCE_INLINE static void remwpePrimitiveFromNode(IncrementalAABBTreeNode* node, const PoolIndex index)
+// remove an index from the leaf
+PX_FORCE_INLINE static void removePrimitiveFromNode(IncrementalAABBTreeNode* node, const PoolIndex index)
 {
 	AABBTreeIndices& indices = *node->mIndices;
 	PX_ASSERT(indices.nbIndices > 1);
@@ -175,9 +175,9 @@ PX_FORCE_INLINE static bool boundsEqual(const Vec4V& testMin, const Vec4V& testM
 	return (PxIntBool(V4AllEq(nodeMin, testMin)) && PxIntBool(V4AllEq(testMax, nodeMax)));
 }
 
-// update the node hierarchy bounds when remwpe happen, we can early exit if the bounds are equal and no bounds update
+// update the node hierarchy bounds when remove happen, we can early exit if the bounds are equal and no bounds update
 // did happen
-PX_FORCE_INLINE static void updateHierarchyAfterRemwpe(IncrementalAABBTreeNode* node, const PxBounds3* bounds)
+PX_FORCE_INLINE static void updateHierarchyAfterRemove(IncrementalAABBTreeNode* node, const PxBounds3* bounds)
 {
 	if(node->isLeaf())
 	{
@@ -265,7 +265,7 @@ IncrementalAABBTreeNode* IncrementalAABBTree::splitLeafNode(IncrementalAABBTreeN
 		const float pCenter = primitiveBounds.getCenter(axis);
 		if(center[axis] >= pCenter)
 		{
-			// mwpe to new node
+			// move to new node
 			child1Indices.indices[child1Indices.nbIndices++] = child0Indices.indices[i];						
 			child0Indices.nbIndices--;
 			child0Indices.indices[i] = child0Indices.indices[child0Indices.nbIndices];
@@ -293,13 +293,13 @@ IncrementalAABBTreeNode* IncrementalAABBTree::splitLeafNode(IncrementalAABBTreeN
 			const float pCenter = primitiveBounds.getCenter(axis);
 			if(center[axis] >= pCenter)
 			{
-				// mwpe to new node
+				// move to new node
 				child1Indices.indices[child1Indices.nbIndices++] = index;
 				returnNode = child1;
 			}
 			else
 			{
-				// mwpe to old node
+				// move to old node
 				child0Indices.indices[child0Indices.nbIndices++] = index;	
 				returnNode = child0;
 			}
@@ -370,10 +370,10 @@ void IncrementalAABBTree::rotateTree(IncrementalAABBTreeNode* node, NodeList& ch
 	}
 	
 	// we have the leaf that we want to rotate
-	// create new parent and remwpe the current leaf
+	// create new parent and remove the current leaf
 	changedLeaf.findAndReplaceWithLast(closestNode);
 	IncrementalAABBTreeNode* parent = closestNode->mParent;
-	IncrementalAABBTreeNodePair* remwpedPair = reinterpret_cast<IncrementalAABBTreeNodePair*>(parent->mChilds[0]);
+	IncrementalAABBTreeNodePair* removedPair = reinterpret_cast<IncrementalAABBTreeNodePair*>(parent->mChilds[0]);
 	PX_ASSERT(!parent->isLeaf());
 
 	// copy the remaining child into parent
@@ -395,10 +395,10 @@ void IncrementalAABBTree::rotateTree(IncrementalAABBTreeNode* node, NodeList& ch
 		parent->mChilds[1]->mParent = parent;
 	}
 
-	// update the hieararchy after the node remwpal
+	// update the hieararchy after the node removal
 	if(parent->mParent)
 	{
-		updateHierarchyAfterRemwpe(parent->mParent, bounds);
+		updateHierarchyAfterRemove(parent->mParent, bounds);
 	}
 
 	// find new spot for the node
@@ -489,15 +489,15 @@ void IncrementalAABBTree::rotateTree(IncrementalAABBTreeNode* node, NodeList& ch
 		changedLeaf.pushBack(child1);
 	}
 
-	// deallocate the closestNode, it has been mwped
+	// deallocate the closestNode, it has been moved
 #if DEALLOCATE_RESET
-	remwpedPair->mNode0.mChilds[0] = NULL;
-	remwpedPair->mNode0.mChilds[1] = NULL;
+	removedPair->mNode0.mChilds[0] = NULL;
+	removedPair->mNode0.mChilds[1] = NULL;
 
-	remwpedPair->mNode1.mChilds[0] = NULL;
-	remwpedPair->mNode1.mChilds[1] = NULL;
+	removedPair->mNode1.mChilds[0] = NULL;
+	removedPair->mNode1.mChilds[1] = NULL;
 #endif
-	mNodesPool.deallocate(remwpedPair);
+	mNodesPool.deallocate(removedPair);
 
 	// try to do one more rotation for the newly added node part of tree
 	if(rotationNode)
@@ -544,7 +544,7 @@ IncrementalAABBTreeNode* IncrementalAABBTree::insert(const PoolIndex index, cons
 			else
 			{
 				// need to split the node
-				// check if the leaf is not marked as changed, we need to remwpe it
+				// check if the leaf is not marked as changed, we need to remove it
 				if(!changedLeaf.empty())
 				{
 					PX_ASSERT(changedLeaf.size() == 1);
@@ -612,7 +612,7 @@ IncrementalAABBTreeNode* IncrementalAABBTree::insert(const PoolIndex index, cons
 			else
 			{
 				// split
-				// check if the leaf is not marked as changed, we need to remwpe it
+				// check if the leaf is not marked as changed, we need to remove it
 				if(!changedLeaf.empty())
 				{
 					PX_ASSERT(changedLeaf.size() == 1);
@@ -638,20 +638,20 @@ IncrementalAABBTreeNode* IncrementalAABBTree::insert(const PoolIndex index, cons
 	}
 }
 
-// update the index, do a full remwpe/insert update
+// update the index, do a full remove/insert update
 IncrementalAABBTreeNode* IncrementalAABBTree::update(IncrementalAABBTreeNode* node, const PoolIndex index, const PxBounds3* bounds, NodeList& changedLeaf)
 {
 	PX_SIMD_GUARD
 
-	IncrementalAABBTreeNode* remwpedNode = remwpe(node, index, bounds);
-	if(remwpedNode && remwpedNode->isLeaf())
+	IncrementalAABBTreeNode* removedNode = remove(node, index, bounds);
+	if(removedNode && removedNode->isLeaf())
 	{
-		changedLeaf.pushBack(remwpedNode);
+		changedLeaf.pushBack(removedNode);
 	}
 	return insert(index, bounds, changedLeaf);	
 }
 
-// update the index, faster version with a lazy update of objects that mwped just a bit
+// update the index, faster version with a lazy update of objects that moved just a bit
 IncrementalAABBTreeNode* IncrementalAABBTree::updateFast(IncrementalAABBTreeNode* node, const PoolIndex index, const PxBounds3* bounds, NodeList& changedLeaf)
 {
 	PX_SIMD_GUARD
@@ -662,46 +662,46 @@ IncrementalAABBTreeNode* IncrementalAABBTree::updateFast(IncrementalAABBTreeNode
 	// for update fast, we dont care if the tree gets slowly unbalanced, we are building a new tree already
 	if(nodeIntersection(*node, minV, maxV))
 	{
-		updateHierarchyAfterRemwpe(node, bounds);
+		updateHierarchyAfterRemove(node, bounds);
 		return node;
 	}
 	else
 	{
-		IncrementalAABBTreeNode* remwpedNode = remwpe(node, index, bounds);	
-		if(remwpedNode && remwpedNode->isLeaf())
+		IncrementalAABBTreeNode* removedNode = remove(node, index, bounds);	
+		if(removedNode && removedNode->isLeaf())
 		{
-			changedLeaf.pushBack(remwpedNode);
+			changedLeaf.pushBack(removedNode);
 		}
 		return insert(index, bounds, changedLeaf);	
 	}
 }
 
-// remwpe primitive from the tree, return a node if it mwped to its parent
-IncrementalAABBTreeNode* IncrementalAABBTree::remwpe(IncrementalAABBTreeNode* node, const PoolIndex index, const PxBounds3* bounds)
+// remove primitive from the tree, return a node if it moved to its parent
+IncrementalAABBTreeNode* IncrementalAABBTree::remove(IncrementalAABBTreeNode* node, const PoolIndex index, const PxBounds3* bounds)
 {
 	PX_SIMD_GUARD
 	PX_ASSERT(node->isLeaf());
-	// if we just remwpe the primitive from the list
+	// if we just remove the primitive from the list
 	if(node->getNbPrimitives() > 1)
 	{
-		remwpePrimitiveFromNode(node, index);
+		removePrimitiveFromNode(node, index);
 
 		// update the hierarchy		
-		updateHierarchyAfterRemwpe(node, bounds);
+		updateHierarchyAfterRemove(node, bounds);
 		return NULL;
 	}
 	else
 	{
-		// if root node and the last primitive remwpe root
+		// if root node and the last primitive remove root
 		if(node == mRoot)
 		{
 #if DEALLOCATE_RESET
-			IncrementalAABBTreeNodePair* remwpedPair = reinterpret_cast<IncrementalAABBTreeNodePair*>(node);
-			remwpedPair->mNode0.mChilds[0] = NULL;
-			remwpedPair->mNode0.mChilds[1] = NULL;
+			IncrementalAABBTreeNodePair* removedPair = reinterpret_cast<IncrementalAABBTreeNodePair*>(node);
+			removedPair->mNode0.mChilds[0] = NULL;
+			removedPair->mNode0.mChilds[1] = NULL;
 
-			remwpedPair->mNode1.mChilds[0] = NULL;
-			remwpedPair->mNode1.mChilds[1] = NULL;
+			removedPair->mNode1.mChilds[0] = NULL;
+			removedPair->mNode1.mChilds[1] = NULL;
 #endif
 			mNodesPool.deallocate(reinterpret_cast<IncrementalAABBTreeNodePair*>(node));
 			mRoot = NULL;
@@ -709,9 +709,9 @@ IncrementalAABBTreeNode* IncrementalAABBTree::remwpe(IncrementalAABBTreeNode* no
 		}
 		else
 		{
-			// create new parent and remwpe the current leaf
+			// create new parent and remove the current leaf
 			IncrementalAABBTreeNode* parent = node->mParent;
-			IncrementalAABBTreeNodePair* remwpedPair = reinterpret_cast<IncrementalAABBTreeNodePair*>(parent->mChilds[0]);
+			IncrementalAABBTreeNodePair* removedPair = reinterpret_cast<IncrementalAABBTreeNodePair*>(parent->mChilds[0]);
 			PX_ASSERT(!parent->isLeaf());
 
 			// copy the remaining child into parent
@@ -733,18 +733,18 @@ IncrementalAABBTreeNode* IncrementalAABBTree::remwpe(IncrementalAABBTreeNode* no
 
 			if(parent->mParent)
 			{
-				updateHierarchyAfterRemwpe(parent->mParent, bounds);
+				updateHierarchyAfterRemove(parent->mParent, bounds);
 			}
 
 			mIndicesPool.deallocate(node->mIndices);
 #if DEALLOCATE_RESET
-			remwpedPair->mNode0.mChilds[0] = NULL;
-			remwpedPair->mNode0.mChilds[1] = NULL;
+			removedPair->mNode0.mChilds[0] = NULL;
+			removedPair->mNode0.mChilds[1] = NULL;
 
-			remwpedPair->mNode1.mChilds[0] = NULL;
-			remwpedPair->mNode1.mChilds[1] = NULL;
+			removedPair->mNode1.mChilds[0] = NULL;
+			removedPair->mNode1.mChilds[1] = NULL;
 #endif
-			mNodesPool.deallocate(remwpedPair);	
+			mNodesPool.deallocate(removedPair);	
 			return parent;
 		}
 	}

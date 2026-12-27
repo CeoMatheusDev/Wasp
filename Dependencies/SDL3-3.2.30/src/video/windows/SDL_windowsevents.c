@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -262,7 +262,7 @@ static void WIN_CheckWParamMouseButton(Uint64 timestamp, bool bwParamMousePresse
 }
 
 /*
- * Some windows systems fail to send a WM_LBUTTONDOWN sometimes, but each mouse mwpe contains the current button state also
+ * Some windows systems fail to send a WM_LBUTTONDOWN sometimes, but each mouse move contains the current button state also
  *  so this function reconciles our view of the world with the current buttons reported by windows
  */
 static void WIN_CheckWParamMouseButtons(Uint64 timestamp, WPARAM wParam, SDL_WindowData *data, SDL_MouseID mouseID)
@@ -289,7 +289,7 @@ static void WIN_CheckAsyncMouseRelease(Uint64 timestamp, SDL_WindowData *data)
     bool swapButtons;
 
     /* mouse buttons may have changed state here, we need to resync them,
-       but we will get a WM_MOUSEMWPE right away which will fix things up if in non raw mode also
+       but we will get a WM_MOUSEMOVE right away which will fix things up if in non raw mode also
     */
     mouseFlags = SDL_GetMouseState(NULL, NULL);
     swapButtons = GetSystemMetrics(SM_SWAPBUTTON) != 0;
@@ -596,7 +596,7 @@ static void WIN_HandleRawMouseInput(Uint64 timestamp, SDL_VideoData *data, HANDL
     int dy = (int)rawmouse->lLastY;
     bool haveMotion = (dx || dy);
     bool haveButton = (rawmouse->usButtonFlags != 0);
-    bool isAbsolute = ((rawmouse->usFlags & MOUSE_MWPE_ABSOLUTE) != 0);
+    bool isAbsolute = ((rawmouse->usFlags & MOUSE_MOVE_ABSOLUTE) != 0);
     SDL_MouseID mouseID = (SDL_MouseID)(uintptr_t)hDevice;
 
     // Check whether relative mode should also receive events from the rawinput stream
@@ -621,7 +621,7 @@ static void WIN_HandleRawMouseInput(Uint64 timestamp, SDL_VideoData *data, HANDL
         if (!isAbsolute) {
             SDL_SendMouseMotion(timestamp, window, mouseID, true, (float)dx, (float)dy);
         } else {
-            /* This is absolute motion, either using a tablet or mouse wper RDP
+            /* This is absolute motion, either using a tablet or mouse over RDP
 
                 Notes on how RDP appears to work, as of Windows 10 2004:
                 - SetCursorPos() calls are cached, with multiple calls coalesced into a single call that's sent to the RDP client. If the last call to SetCursorPos() has the same value as the last one that was sent to the client, it appears to be ignored and not sent. This means that we need to jitter the SetCursorPos() position slightly in order for the recentering to work correctly.
@@ -1105,13 +1105,13 @@ void WIN_CheckKeyboardAndMouseHotplug(SDL_VideoDevice *_this, bool initial_check
 
     for (int i = old_keyboard_count; i--;) {
         if (!HasDeviceID(old_keyboards[i], new_keyboards, new_keyboard_count)) {
-            SDL_RemwpeKeyboard(old_keyboards[i], send_event);
+            SDL_RemoveKeyboard(old_keyboards[i], send_event);
         }
     }
 
     for (int i = old_mouse_count; i--;) {
         if (!HasDeviceID(old_mice[i], new_mice, new_mouse_count)) {
-            SDL_RemwpeMouse(old_mice[i], send_event);
+            SDL_RemoveMouse(old_mice[i], send_event);
         }
     }
 
@@ -1145,7 +1145,7 @@ static bool SkipAltGrLeftControl(WPARAM wParam, LPARAM lParam)
     // is a RALT message. In that case, this is a false LCTRL!
     MSG next_msg;
     DWORD msg_time = GetMessageTime();
-    if (PeekMessage(&next_msg, NULL, 0, 0, PM_NOREMWPE)) {
+    if (PeekMessage(&next_msg, NULL, 0, 0, PM_NOREMOVE)) {
         if (next_msg.message == WM_KEYDOWN ||
             next_msg.message == WM_SYSKEYDOWN) {
             if (next_msg.wParam == VK_MENU && (next_msg.lParam & 0x01000000) && next_msg.time == msg_time) {
@@ -1323,9 +1323,9 @@ LRESULT CALLBACK WIN_WindowProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
             break;  // not a pen, or not a pen we already knew about.
         }
 
-        // if this just left the _window_, we don't care. If this is no longer visible to the tablet, time to remwpe it!
+        // if this just left the _window_, we don't care. If this is no longer visible to the tablet, time to remove it!
         if ((msg == WM_POINTERCAPTURECHANGED) || !IS_POINTER_INCONTACT_WPARAM(wParam)) {
-            SDL_RemwpePenDevice(WIN_GetEventTimestamp(), pen);
+            SDL_RemovePenDevice(WIN_GetEventTimestamp(), pen);
         }
         returnCode = 0;
     } break;
@@ -1399,7 +1399,7 @@ LRESULT CALLBACK WIN_WindowProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
         returnCode = 0;
     } break;
 
-    case WM_MOUSEMWPE:
+    case WM_MOUSEMOVE:
     {
         SDL_Window *window = data->window;
 
@@ -1636,13 +1636,13 @@ LRESULT CALLBACK WIN_WindowProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
     {
         data->in_title_click = true;
 
-        // Fix for 500ms hang after user clicks on the title bar, but before mwping mouse
-        // Reference: https://gamedev.net/forums/topic/672094-keeping-things-mwping-during-win32-mwperesize-events/5254386/
+        // Fix for 500ms hang after user clicks on the title bar, but before moving mouse
+        // Reference: https://gamedev.net/forums/topic/672094-keeping-things-moving-during-win32-moveresize-events/5254386/
         if (SendMessage(hwnd, WM_NCHITTEST, wParam, lParam) == HTCAPTION) {
             POINT cursorPos;
             GetCursorPos(&cursorPos); // want the most current pos so as to not cause position change
             ScreenToClient(hwnd, &cursorPos);
-            PostMessage(hwnd, WM_MOUSEMWPE, 0, cursorPos.x | (((Uint32)((Sint16)cursorPos.y)) << 16));
+            PostMessage(hwnd, WM_MOUSEMOVE, 0, cursorPos.x | (((Uint32)((Sint16)cursorPos.y)) << 16));
         }
     } break;
 
@@ -1793,7 +1793,7 @@ LRESULT CALLBACK WIN_WindowProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
             break;
         }
 
-        if (!data->disable_mwpe_size_events) {
+        if (!data->disable_move_size_events) {
             if (GetClientRect(hwnd, &rect) && WIN_WindowRectValid(&rect)) {
                 ClientToScreen(hwnd, (LPPOINT) &rect);
                 ClientToScreen(hwnd, (LPPOINT) &rect + 1);
@@ -1802,10 +1802,10 @@ LRESULT CALLBACK WIN_WindowProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                 y = rect.top;
 
                 SDL_GlobalToRelativeForWindow(data->window, x, y, &x, &y);
-                SDL_SendWindowEvent(data->window, SDL_EVENT_WINDOW_MWPED, x, y);
+                SDL_SendWindowEvent(data->window, SDL_EVENT_WINDOW_MOVED, x, y);
             }
 
-            // Mwping the window from one display to another can change the size of the window (in the handling of SDL_EVENT_WINDOW_MWPED), so we need to re-query the bounds
+            // Moving the window from one display to another can change the size of the window (in the handling of SDL_EVENT_WINDOW_MOVED), so we need to re-query the bounds
             if (GetClientRect(hwnd, &rect) && WIN_WindowRectValid(&rect)) {
                 w = rect.right;
                 h = rect.bottom;
@@ -1837,7 +1837,7 @@ LRESULT CALLBACK WIN_WindowProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
 
     } break;
 
-    case WM_ENTERSIZEMWPE:
+    case WM_ENTERSIZEMOVE:
     case WM_ENTERMENULOOP:
     {
         if (g_WindowsMessageHook) {
@@ -1877,7 +1877,7 @@ LRESULT CALLBACK WIN_WindowProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
         }
     } break;
 
-    case WM_EXITSIZEMWPE:
+    case WM_EXITSIZEMOVE:
     case WM_EXITMENULOOP:
     {
         --data->in_modal_loop;
@@ -2142,7 +2142,7 @@ LRESULT CALLBACK WIN_WindowProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                     if (input->dwFlags & TOUCHEVENTF_DOWN) {
                         SDL_SendTouch(WIN_GetEventTimestamp(), touchId, fingerId, data->window, SDL_EVENT_FINGER_DOWN, x, y, 1.0f);
                     }
-                    if (input->dwFlags & TOUCHEVENTF_MWPE) {
+                    if (input->dwFlags & TOUCHEVENTF_MOVE) {
                         SDL_SendTouchMotion(WIN_GetEventTimestamp(), touchId, fingerId, data->window, x, y, 1.0f);
                     }
                     if (input->dwFlags & TOUCHEVENTF_UP) {
@@ -2195,7 +2195,7 @@ LRESULT CALLBACK WIN_WindowProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
 
     case WM_DISPLAYCHANGE:
     {
-        // Reacquire displays if any were added or remwped
+        // Reacquire displays if any were added or removed
         WIN_RefreshDisplays(SDL_GetVideoDevice());
     } break;
 
@@ -2269,7 +2269,7 @@ LRESULT CALLBACK WIN_WindowProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                      */
                     SDL_MouseButtonFlags buttonState = SDL_GetGlobalMouseState(NULL, NULL);
                     if (buttonState && !(buttonState & SDL_BUTTON_LMASK)) {
-                        // Set focus in case it was lost while previously mwping wper a draggable area.
+                        // Set focus in case it was lost while previously moving over a draggable area.
                         SDL_SetMouseFocus(window);
                         return HTCLIENT;
                     }
@@ -2390,7 +2390,7 @@ LRESULT CALLBACK WIN_WindowProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                 return 0;
             }
 
-            // Interactive user-initiated resizing/mwpement
+            // Interactive user-initiated resizing/movement
             {
                 /* Calculate the new frame w/h such that
                    the client area size is maintained. */
@@ -2470,7 +2470,7 @@ int WIN_WaitEventTimeout(SDL_VideoDevice *_this, Sint64 timeoutNS)
             message_result = GetMessage(&msg, 0, 0, 0);
             KillTimer(NULL, timer_id);
         } else if (timeoutNS == 0) {
-            message_result = PeekMessage(&msg, NULL, 0, 0, PM_REMWPE);
+            message_result = PeekMessage(&msg, NULL, 0, 0, PM_REMOVE);
         } else {
             message_result = GetMessage(&msg, 0, 0, 0);
         }
@@ -2527,7 +2527,7 @@ void WIN_PumpEvents(SDL_VideoDevice *_this)
     if (g_WindowsEnableMessageLoop) {
         SDL_processing_messages = true;
 
-        while (PeekMessage(&msg, NULL, 0, 0, PM_REMWPE)) {
+        while (PeekMessage(&msg, NULL, 0, 0, PM_REMOVE)) {
             if (g_WindowsMessageHook) {
                 if (!g_WindowsMessageHook(g_WindowsMessageHookData, &msg)) {
                     continue;
@@ -2536,7 +2536,7 @@ void WIN_PumpEvents(SDL_VideoDevice *_this)
 
 #if !defined(SDL_PLATFORM_XBOXONE) && !defined(SDL_PLATFORM_XBOXSERIES)
             // Don't dispatch any mouse motion queued prior to or including the last mouse warp
-            if (msg.message == WM_MOUSEMWPE && SDL_last_warp_time) {
+            if (msg.message == WM_MOUSEMOVE && SDL_last_warp_time) {
                 if (!SDL_TICKS_PASSED(msg.time, (SDL_last_warp_time + 1))) {
                     continue;
                 }
@@ -2554,7 +2554,7 @@ void WIN_PumpEvents(SDL_VideoDevice *_this)
 
             // Make sure we don't busy loop here forever if there are lots of events coming in
             if (SDL_TICKS_PASSED(msg.time, end_ticks)) {
-                /* We might get a few new messages generated by the Steam wperlay or other application hooks
+                /* We might get a few new messages generated by the Steam overlay or other application hooks
                    In this case those messages will be processed before any pending input, so we want to continue after those messages.
                    (thanks to Peter Deayton for his investigation here)
                  */
@@ -2735,7 +2735,7 @@ bool SDL_RegisterApp(const char *name, Uint32 style, void *hInst)
     return true;
 }
 
-// Unregisters the windowclass registered in SDL_RegisterApp abwpe.
+// Unregisters the windowclass registered in SDL_RegisterApp above.
 void SDL_UnregisterApp(void)
 {
     WNDCLASSEX wcex;

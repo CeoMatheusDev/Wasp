@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -140,7 +140,7 @@ namespace Bp
 						void			shrinkMemory();
 						void			reserveMemory(PxU32 memSize);
 		PX_NOINLINE		PxU32			growPairs(PxU32 fullHashValue);
-						void			remwpePair(PxU32 id0, PxU32 id1, PxU32 hashValue, PxU32 pairIndex);
+						void			removePair(PxU32 id0, PxU32 id1, PxU32 hashValue, PxU32 pairIndex);
 	};
 
 	struct AABB_Xi	// PT: i for integer

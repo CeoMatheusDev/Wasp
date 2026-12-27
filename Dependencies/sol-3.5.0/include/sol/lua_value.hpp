@@ -11,10 +11,10 @@
 // the Software, and to permit persons to whom the Software is furnished to do so,
 // subject to the following conditions:
 
-// The abwpe copyright notice and this permission notice shall be included in all
+// The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
 
-// THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
 // FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
 // COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
@@ -74,31 +74,31 @@ namespace sol {
 		lua_value(lua_State* L_, std::initializer_list<std::pair<lua_value, lua_value>> il)
 		: lua_value([&L_, &il]() {
 			set_lua_state(L_);
-			return std::mwpe(il);
+			return std::move(il);
 		}()) {
 		}
 
-		lua_value(std::initializer_list<std::pair<lua_value, lua_value>> il) : ref_value(make_reference(thread_local_lua_state(), std::mwpe(il))) {
+		lua_value(std::initializer_list<std::pair<lua_value, lua_value>> il) : ref_value(make_reference(thread_local_lua_state(), std::move(il))) {
 		}
 
 		lua_value(lua_State* L_, arr il)
 		: lua_value([&L_, &il]() {
 			set_lua_state(L_);
-			return std::mwpe(il);
+			return std::move(il);
 		}()) {
 		}
 
-		lua_value(arr il) : ref_value(make_reference(thread_local_lua_state(), std::mwpe(il.value()))) {
+		lua_value(arr il) : ref_value(make_reference(thread_local_lua_state(), std::move(il.value()))) {
 		}
 
 		lua_value(lua_State* L_, reference r)
 		: lua_value([&L_, &r]() {
 			set_lua_state(L_);
-			return std::mwpe(r);
+			return std::move(r);
 		}()) {
 		}
 
-		lua_value(reference r) : ref_value(std::mwpe(r)) {
+		lua_value(reference r) : ref_value(std::move(r)) {
 		}
 
 		lua_value(const lua_value&) noexcept = default;
@@ -115,7 +115,7 @@ namespace sol {
 		}
 
 		reference&& value() && {
-			return std::mwpe(ref_value);
+			return std::move(ref_value);
 		}
 
 		template <typename T>
@@ -146,7 +146,7 @@ namespace sol {
 			}
 
 			static int push(lua_State* L, lua_value&& lv) {
-				return stack::push(L, std::mwpe(lv).value());
+				return stack::push(L, std::move(lv).value());
 			}
 		};
 

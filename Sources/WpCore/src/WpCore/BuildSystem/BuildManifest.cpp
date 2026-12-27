@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -48,7 +48,7 @@ namespace
 			asset.type = WpCore::Helpers::XmlUtils::ReadString(*assetNode, "type");
 			WpCore::Helpers::XmlUtils::ReadUInt64(*assetNode, "size", asset.size);
 
-			assets.push_back(std::mwpe(asset));
+			assets.push_back(std::move(asset));
 		}
 
 		return assets;

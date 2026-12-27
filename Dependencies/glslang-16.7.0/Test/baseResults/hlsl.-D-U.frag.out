@@ -5,7 +5,7 @@ gl_FragCoord origin is upper left
 0:7  Function Definition: @main( ( temp void)
 0:7    Function Parameters: 
 0:?     Sequence
-0:9      mwpe second child to first child ( temp 4-component vector of float)
+0:9      move second child to first child ( temp 4-component vector of float)
 0:9        'color' ( global 4-component vector of float)
 0:9        Constant:
 0:9          1.000000
@@ -39,7 +39,7 @@ gl_FragCoord origin is upper left
 0:7  Function Definition: @main( ( temp void)
 0:7    Function Parameters: 
 0:?     Sequence
-0:9      mwpe second child to first child ( temp 4-component vector of float)
+0:9      move second child to first child ( temp 4-component vector of float)
 0:9        'color' ( global 4-component vector of float)
 0:9        Constant:
 0:9          1.000000

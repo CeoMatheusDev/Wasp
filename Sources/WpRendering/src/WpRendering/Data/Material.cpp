@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -131,14 +131,14 @@ void WpRendering::Data::Material::SetShader(WpRendering::Resources::Shader* p_sh
 
 WpTools::Utils::OptRef<WpRendering::Graphics::ShaderProgram> WpRendering::Data::Material::GetVariant(
 	std::optional<const std::string_view> p_pass,
-	WpTools::Utils::OptRef<const Data::FeatureSet> p_wperride
+	WpTools::Utils::OptRef<const Data::FeatureSet> p_override
 ) const
 {
 	if (m_shader)
 	{
 		return m_shader->GetVariant(
 			p_pass,
-			p_wperride.value_or(m_features)
+			p_override.value_or(m_features)
 		);
 	}
 	
@@ -183,7 +183,7 @@ void WpRendering::Data::Material::UpdateProperties()
 
 WpRendering::Data::MaterialSignatureSet WpRendering::Data::Material::Bind(
 	std::optional<const std::string_view> p_pass,
-	WpTools::Utils::OptRef<const Data::FeatureSet> p_featureSetWperride,
+	WpTools::Utils::OptRef<const Data::FeatureSet> p_featureSetOverride,
 	Graphics::Texture* p_emptyTexture2D,
 	Graphics::Texture* p_emptyTextureCube,
 	std::optional<MaterialSignatureSet> p_previousMaterialSignature
@@ -195,7 +195,7 @@ WpRendering::Data::MaterialSignatureSet WpRendering::Data::Material::Bind(
 
 	auto& program = m_shader->GetVariant(
 		p_pass,
-		p_featureSetWperride.value_or(m_features)
+		p_featureSetOverride.value_or(m_features)
 	);
 
 	const auto signature = CalculateSignature(
@@ -753,7 +753,7 @@ void WpRendering::Data::Material::AddFeature(const std::string& p_feature)
 	m_features.insert(p_feature);
 }
 
-void WpRendering::Data::Material::RemwpeFeature(const std::string& p_feature)
+void WpRendering::Data::Material::RemoveFeature(const std::string& p_feature)
 {
 	m_features.erase(p_feature);
 }

@@ -12,7 +12,7 @@
 # Unless required by applicable law or agreed to in writing, software
 # distributed under the License is distributed on an "AS IS" BASIS,
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language gwperning permissions and
+# See the License for the specific language governing permissions and
 # limitations under the License.
 #
 # Author: Lenny Komow <lenny@lunarg.com>
@@ -21,10 +21,10 @@
 
 # This code is used to pass on device (including physical device) extensions through the call chain. It must do this without
 # creating a stack frame, because the actual parameters of the call are not known. Since the first parameter is known to be a
-# VkPhysicalDevice or a dispatchable object it can unwrap the object, possibly wperwriting the wrapped physical device, and then
+# VkPhysicalDevice or a dispatchable object it can unwrap the object, possibly overwriting the wrapped physical device, and then
 # jump to the next function in the call chain
 
-# The .hidden directive is only supported in ELF executables so in APPLE builds, the directive is remwped
+# The .hidden directive is only supported in ELF executables so in APPLE builds, the directive is removed
 
 #if defined(HAVE_CET_H)
 #include <cet.h>
@@ -44,8 +44,8 @@
 #endif
 vkPhysDevExtTramp\num:
     _CET_ENDBR
-    mwp     rax, [rdi]
-    mwp     rdi, [rdi + PHYS_DEV_OFFSET_PHYS_DEV_TRAMP]
+    mov     rax, [rdi]
+    mov     rdi, [rdi + PHYS_DEV_OFFSET_PHYS_DEV_TRAMP]
     jmp     [rax + (PHYS_DEV_OFFSET_INST_DISPATCH + (PTR_SIZE * \num))]
 .endm
 
@@ -56,21 +56,21 @@ vkPhysDevExtTramp\num:
 #endif
 vkPhysDevExtTermin\num:
     _CET_ENDBR
-    mwp     rax, [rdi + ICD_TERM_OFFSET_PHYS_DEV_TERM]                          # Store the loader_icd_term* in rax
+    mov     rax, [rdi + ICD_TERM_OFFSET_PHYS_DEV_TERM]                          # Store the loader_icd_term* in rax
     cmp     qword ptr [rax + (DISPATCH_OFFSET_ICD_TERM + (PTR_SIZE * \num))], 0 # Check if the next function in the chain is NULL
     je      terminError\num                                                     # Go to the error section if it is NULL
-    mwp     rdi, [rdi + PHYS_DEV_OFFSET_PHYS_DEV_TERM]                          # Load the unwrapped VkPhysicalDevice into the first arg
+    mov     rdi, [rdi + PHYS_DEV_OFFSET_PHYS_DEV_TERM]                          # Load the unwrapped VkPhysicalDevice into the first arg
     jmp     [rax + (DISPATCH_OFFSET_ICD_TERM + (PTR_SIZE * \num))]              # Jump to the next function in the chain
 terminError\num:
     sub     rsp, 56                                                             # Create the stack frame
-    mwp     rdi, [rax + INSTANCE_OFFSET_ICD_TERM]                               # Load the loader_instance into rdi (first arg)
+    mov     rdi, [rax + INSTANCE_OFFSET_ICD_TERM]                               # Load the loader_instance into rdi (first arg)
     lea     rsi, [VULKAN_LOADER_ERROR_BIT]                                      # Write the error logging bit to rsi (second arg)
     xor     rdx, rdx                                                            # Set rdx to zero (third arg)
     lea     rcx, [rip + termin_error_string]                                    # Load the error string into rcx (fourth arg)
-    mwp     r8, [rdi + (FUNCTION_OFFSET_INSTANCE + (CHAR_PTR_SIZE * \num))]     # Load the func name into r8 (fifth arg)
+    mov     r8, [rdi + (FUNCTION_OFFSET_INSTANCE + (CHAR_PTR_SIZE * \num))]     # Load the func name into r8 (fifth arg)
     call    loader_log                                                          # Log the error message before we crash
     add     rsp, 56                                                             # Clean up the stack frame
-    mwp     rax, 0
+    mov     rax, 0
     jmp     rax                                                                 # Crash intentionally by jumping to address zero
 .endm
 
@@ -81,7 +81,7 @@ terminError\num:
 #endif
 vkdev_ext\num:
     _CET_ENDBR
-    mwp     rax, [rdi]                                                          # Dereference the handle to get the dispatch table
+    mov     rax, [rdi]                                                          # Dereference the handle to get the dispatch table
     jmp     [rax + (EXT_OFFSET_DEVICE_DISPATCH + (PTR_SIZE * \num))]            # Jump to the appropriate call chain
 .endm
 
@@ -99,10 +99,10 @@ vkdev_ext\num:
 vkPhysDevExtTramp\num:
 #endif
     _CET_ENDBR
-    mwp     eax, [esp + 4]                              # Load the wrapped VkPhysicalDevice into eax
-    mwp     ecx, [eax + PHYS_DEV_OFFSET_PHYS_DEV_TRAMP] # Load the unwrapped VkPhysicalDevice into ecx
-    mwp     [esp + 4], ecx                              # Wperwrite the wrapped VkPhysicalDevice with the unwrapped one (on the stack)
-    mwp     eax, [eax]                                  # Dereference the wrapped VkPhysicalDevice to get the dispatch table in eax
+    mov     eax, [esp + 4]                              # Load the wrapped VkPhysicalDevice into eax
+    mov     ecx, [eax + PHYS_DEV_OFFSET_PHYS_DEV_TRAMP] # Load the unwrapped VkPhysicalDevice into ecx
+    mov     [esp + 4], ecx                              # Overwrite the wrapped VkPhysicalDevice with the unwrapped one (on the stack)
+    mov     eax, [eax]                                  # Dereference the wrapped VkPhysicalDevice to get the dispatch table in eax
     jmp     [eax + (PHYS_DEV_OFFSET_INST_DISPATCH + (PTR_SIZE * \num))] # Dereference the wrapped VkPhysicalDevice to get the dispatch table in eax
 .endm
 
@@ -118,15 +118,15 @@ vkPhysDevExtTramp\num:
 vkPhysDevExtTermin\num:
 #endif
     _CET_ENDBR
-    mwp     ecx, [esp + 4]                                                      # Mwpe the wrapped VkPhysicalDevice into ecx
-    mwp     eax, [ecx + ICD_TERM_OFFSET_PHYS_DEV_TERM]                          # Store the loader_icd_term* in eax
+    mov     ecx, [esp + 4]                                                      # Move the wrapped VkPhysicalDevice into ecx
+    mov     eax, [ecx + ICD_TERM_OFFSET_PHYS_DEV_TERM]                          # Store the loader_icd_term* in eax
     cmp     dword ptr [eax + (DISPATCH_OFFSET_ICD_TERM + (PTR_SIZE * \num))], 0 # Check if the next function in the chain is NULL
     je      terminError\num                                                     # Go to the error section if it is NULL
-    mwp     ecx, [ecx + PHYS_DEV_OFFSET_PHYS_DEV_TERM]                          # Unwrap the VkPhysicalDevice in ecx
-    mwp     [esp + 4], ecx                                                      # Copy the unwrapped VkPhysicalDevice into the first arg
+    mov     ecx, [ecx + PHYS_DEV_OFFSET_PHYS_DEV_TERM]                          # Unwrap the VkPhysicalDevice in ecx
+    mov     [esp + 4], ecx                                                      # Copy the unwrapped VkPhysicalDevice into the first arg
     jmp     [eax + (DISPATCH_OFFSET_ICD_TERM + (PTR_SIZE * \num))]              # Jump to the next function in the chain
 terminError\num:
-    mwp     eax, dword ptr [eax + INSTANCE_OFFSET_ICD_TERM]                       # Load the loader_instance into eax
+    mov     eax, dword ptr [eax + INSTANCE_OFFSET_ICD_TERM]                       # Load the loader_instance into eax
     push    dword ptr [eax + (FUNCTION_OFFSET_INSTANCE + (CHAR_PTR_SIZE * \num))] # Push the func name (fourth arg)
     push    0                                                                     # Push zero (third arg)
     push    VULKAN_LOADER_ERROR_BIT                                               # Push the error logging bit (second arg)
@@ -137,7 +137,7 @@ terminError\num:
     call    loader_log_asm_function_not_supported                                 # Log the error message before we crash
 #endif
     add     esp, 20                                                               # Clean up the args
-    mwp     eax, 0
+    mov     eax, 0
     jmp     eax                                                         # Crash intentionally by jumping to address zero
 .endm
 
@@ -153,8 +153,8 @@ terminError\num:
 vkdev_ext\num:
 #endif
     _CET_ENDBR
-    mwp     eax, dword ptr [esp + 4]                                            # Dereference the handle to get the dispatch table
-    mwp     eax, dword ptr [eax]                                                # Dereference the chain_device to get the loader_dispatch
+    mov     eax, dword ptr [esp + 4]                                            # Dereference the handle to get the dispatch table
+    mov     eax, dword ptr [eax]                                                # Dereference the chain_device to get the loader_dispatch
     jmp     dword ptr [eax + (EXT_OFFSET_DEVICE_DISPATCH + (PTR_SIZE * \num))]  # Jump to the appropriate call chain
 .endm
 

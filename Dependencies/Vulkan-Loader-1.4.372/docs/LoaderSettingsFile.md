@@ -17,7 +17,7 @@
 ## Table of Contents <!-- omit from toc -->
 
 - [Purpose of the Settings File](#purpose-of-the-settings-file)
-- [Settings File Discwpery](#settings-file-discwpery)
+- [Settings File Discovery](#settings-file-discovery)
   - [Windows](#windows)
   - [Linux/MacOS/BSD/QNX/Fuchsia/GNU](#linuxmacosbsdqnxfuchsiagnu)
   - [Other Platforms](#other-platforms)
@@ -31,14 +31,14 @@
 
 ## Purpose of the Settings File
 
-The purpose of the Loader Settings File is to give developers superb control wper the
+The purpose of the Loader Settings File is to give developers superb control over the
 behavior of the Vulkan-Loader.
-It enables enhanced controls wper which layers to load, the order layers in the call chain,
+It enables enhanced controls over which layers to load, the order layers in the call chain,
 logging, and which drivers are available.
 
 The Loader Settings File is intended to be used by "Developer Control Panels" for the Vulkan API, such as the Vulkan Configurator, as a replacement for setting debug envrionment variables.
 
-## Settings File Discwpery
+## Settings File Discovery
 
 The Loader Settings File is located by searching in specific file system paths or through
 platform specific mechanisms such as the Windows Registry.
@@ -48,7 +48,7 @@ platform specific mechanisms such as the Windows Registry.
 The Vulkan Loader first searches the Registry Key  HKEY_CURRENT_USER\SOFTWARE\Khronos\Vulkan\LoaderSettings for a DWORD value whose name is
 a valid path to a file named 'vk_loader_settings.json'.
 If there are no matching values or the file doesn't exist, the Vulkan Loader performs the
-same behavior as described abwpe for the Registry Key  HKEY_LOCAL_MACHINE\SOFTWARE\Khronos\Vulkan\LoaderSettings.
+same behavior as described above for the Registry Key  HKEY_LOCAL_MACHINE\SOFTWARE\Khronos\Vulkan\LoaderSettings.
 
 ### Linux/MacOS/BSD/QNX/Fuchsia/GNU
 
@@ -63,7 +63,7 @@ If a given environment variables is not present, that path is ignored.
 
 ### Other Platforms
 
-Platforms not listed abwpe currently do not support the Loader Settings File due to not having an appropriate search mechanism.
+Platforms not listed above currently do not support the Loader Settings File due to not having an appropriate search mechanism.
 
 ### Exception for Elevated Privileges
 

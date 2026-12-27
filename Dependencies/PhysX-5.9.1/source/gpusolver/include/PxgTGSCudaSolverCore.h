@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -83,13 +83,13 @@ namespace physx
 		void constructSolverDesc(PxgSolverCoreDesc& desc, PxU32 numIsland, PxU32 numSolverBodies, PxU32 numConstraintBatchHeader,
 			PxU32 numArticConstraints, PxU32 numSlabs, bool enableStabilization);
 
-		virtual void syncSimulationController()	PX_WPERRIDE;
+		virtual void syncSimulationController()	PX_OVERRIDE;
 
-		virtual void createStreams() PX_WPERRIDE;
-		virtual void releaseStreams() PX_WPERRIDE;
+		virtual void createStreams() PX_OVERRIDE;
+		virtual void releaseStreams() PX_OVERRIDE;
 
-		virtual void acquireContext() PX_WPERRIDE;
-		virtual void releaseContext() PX_WPERRIDE;
+		virtual void acquireContext() PX_OVERRIDE;
+		virtual void releaseContext() PX_OVERRIDE;
 
 		virtual	void gpuMemDMAUpContactData(PxgPinnedHostLinearMemoryAllocator* compressedContactsHostMemoryAllocator,
 			PxU32 compressedContactStreamUpperPartSize,
@@ -112,20 +112,20 @@ namespace physx
 			PxU32 nbDestroyedEdges,
 			const PxU32* npIndexArray, PxU32 npIndexArraySize,
 			PxU32 totalNumJoints,
-			const PxU32* islandIds, const PxU32* nodeInteractionCounts, PxU32 nbNodes, const PxU32* islandStaticTouchCount, PxU32 nbIslands)	PX_WPERRIDE;
+			const PxU32* islandIds, const PxU32* nodeInteractionCounts, PxU32 nbNodes, const PxU32* islandStaticTouchCount, PxU32 nbIslands)	PX_OVERRIDE;
 
 		virtual	void gpuMemDmaUpBodyData(Cm::PinnableArray<PxgSolverBodyData>& solverBodyDataPool,
 			Cm::PinnableArray<PxgSolverTxIData>& solverTxIDataPool,
 			const PxU32 numSolverBodies,
 			const PxU32 totalNumRigidBatches, const PxU32 totalNumArticBatches,
-			const PxU32 nbSlabs, const PxU32 nbStaticSlabs, const PxU32 maxNumStaticPartitions)	PX_WPERRIDE;
+			const PxU32 nbSlabs, const PxU32 nbStaticSlabs, const PxU32 maxNumStaticPartitions)	PX_OVERRIDE;
 
 		virtual	void allocateSolverBodyBuffers(const PxU32 numSolverBodies,
 			Cm::PinnableArray<PxNodeIndex>& islandNodeIndices,
-			const PxU32 numActiveActiculations, const PxU32 maxArticulationLinks)	PX_WPERRIDE;
+			const PxU32 numActiveActiculations, const PxU32 maxArticulationLinks)	PX_OVERRIDE;
 
-		virtual	PxU32 getDescriptorsAllocationSize()	PX_WPERRIDE;
-		virtual	void allocatePinnedDescriptors(PxgPinnedHostLinearMemoryAllocator& hostAllocator)	PX_WPERRIDE;
+		virtual	PxU32 getDescriptorsAllocationSize()	PX_OVERRIDE;
+		virtual	void allocatePinnedDescriptors(PxgPinnedHostLinearMemoryAllocator& hostAllocator)	PX_OVERRIDE;
 
 		virtual	void gpuMemDMAUp(PxgPinnedHostLinearMemoryAllocator& hostAllocator, const PxgConstraintPrePrepData& data,
 			const PxU32 numSolverBodies, PxgConstraintBatchHeader* constraintBatchHeaders,
@@ -145,38 +145,38 @@ namespace physx
 			PxU32* artiSelfContactIndices, const PxU32 artiSelfContactIndSize, PxU32* artiSelfJointIndices, PxU32 artiSelfJointSize,
 			PxU32* artiSelfContactCounts, PxU32* artiSelfJointCounts, 
 			PxU32* rigidStaticContactIndices, const PxU32 rigidContactIndSize, PxU32* rigidStaticJointIndices, const PxU32 rigidStaticJointSize,
-			PxU32* rigidStaticContactCounts, PxU32* rigidSaticJointCounts, const PxReal lengthScale, bool hasForceThresholds)	PX_WPERRIDE;
+			PxU32* rigidStaticContactCounts, PxU32* rigidSaticJointCounts, const PxReal lengthScale, bool hasForceThresholds)	PX_OVERRIDE;
 
 		virtual	void gpuMemDMAbackSolverData(PxU8* forceBufferPool, PxU32 forceBufferOffset, PxU32 forceBufferUpperPartSize,
 			PxU32 forceBufferLowerPartSize, Dy::ThresholdStreamElement* changedElems, bool hasForceThresholds, Dy::ConstraintWriteback* constraintWriteBack,
-			const PxU32 writeBackSize, bool copyAllToHost)	PX_WPERRIDE;
+			const PxU32 writeBackSize, bool copyAllToHost)	PX_OVERRIDE;
 
-		virtual	void syncDmaBack(PxU32& nbChangedThresholdElements)	PX_WPERRIDE;
+		virtual	void syncDmaBack(PxU32& nbChangedThresholdElements)	PX_OVERRIDE;
 
-		virtual	void preIntegration(const PxU32 offset, const PxU32 nbSolverBodies, const PxReal dt, const PxVec3& gravity)	PX_WPERRIDE;
+		virtual	void preIntegration(const PxU32 offset, const PxU32 nbSolverBodies, const PxReal dt, const PxVec3& gravity)	PX_OVERRIDE;
 		
-		virtual	void jointConstraintBlockPrePrepParallel(PxU32 nbConstraintBatches)	PX_WPERRIDE;
+		virtual	void jointConstraintBlockPrePrepParallel(PxU32 nbConstraintBatches)	PX_OVERRIDE;
 
-		virtual	void jointConstraintPrepareParallel(PxU32 nbJointBatches)	PX_WPERRIDE;
-		virtual	void contactConstraintPrepareParallel(PxU32 nbContactBatches)	PX_WPERRIDE;
-		virtual	void artiJointConstraintPrepare(PxU32 nbArtiJointBatches)	PX_WPERRIDE;
-		virtual	void artiContactConstraintPrepare(PxU32 nbArtiContactBatches)	PX_WPERRIDE;
+		virtual	void jointConstraintPrepareParallel(PxU32 nbJointBatches)	PX_OVERRIDE;
+		virtual	void contactConstraintPrepareParallel(PxU32 nbContactBatches)	PX_OVERRIDE;
+		virtual	void artiJointConstraintPrepare(PxU32 nbArtiJointBatches)	PX_OVERRIDE;
+		virtual	void artiContactConstraintPrepare(PxU32 nbArtiContactBatches)	PX_OVERRIDE;
 		//soft body/cloth/particle constraint prepare
-		virtual	void nonRigidConstraintPrepare(PxU32 nbArticulations)	PX_WPERRIDE;
+		virtual	void nonRigidConstraintPrepare(PxU32 nbArticulations)	PX_OVERRIDE;
 
 		virtual	void solveContactMultiBlockParallel(PxgIslandContext* islandContexts, const PxU32 numIslands, const PxU32 maxPartitions,
 			Cm::PinnableArray<PxU32>& constraintsPerPartition, Cm::PinnableArray<PxU32>& artiConstraintsPerPartition, const PxVec3& gravity,
-			const bool solveArticulationContactLast)	PX_WPERRIDE;
+			const bool solveArticulationContactLast)	PX_OVERRIDE;
 
 		void writeBackBlock(PxU32 a, PxgIslandContext& context);
 
 		void solvePartitions(PxgIslandContext* islandContexts, Cm::PinnableArray<PxU32>& constraintsPerPartition, Cm::PinnableArray<PxU32>& artiConstraintsPerPartition,
 			PxU32 islandIndex, bool doFriction, PxReal accumulatedDt, PxReal minPen, bool anyArticulationConstraints, bool isVelocityIteration);
 
-		virtual	void accumulatedForceThresholdStream(PxU32 maxNodes)	PX_WPERRIDE;
-		virtual	void integrateCoreParallel(const PxU32 offset, const PxU32 nbSolverBodies)	PX_WPERRIDE;
+		virtual	void accumulatedForceThresholdStream(PxU32 maxNodes)	PX_OVERRIDE;
+		virtual	void integrateCoreParallel(const PxU32 offset, const PxU32 nbSolverBodies)	PX_OVERRIDE;
 
-		virtual	void getDataStreamBase(void*& contactStreamBase, void*& patchStreamBase, void*& forceAndIndexStreamBase)	PX_WPERRIDE;
+		virtual	void getDataStreamBase(void*& contactStreamBase, void*& patchStreamBase, void*& forceAndIndexStreamBase)	PX_OVERRIDE;
 	};
 }
 

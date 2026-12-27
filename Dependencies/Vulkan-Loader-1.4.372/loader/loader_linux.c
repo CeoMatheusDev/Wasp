@@ -13,7 +13,7 @@
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language gwperning permissions and
+ * See the License for the specific language governing permissions and
  * limitations under the License.
  *
  * Author: Mark Young <marky@lunarg.com>
@@ -92,7 +92,7 @@ int32_t compare_devices(const void* a, const void* b) {
         return dev_type_comp;
     }
 
-    // Sort by PCI info (prioritize devices that have info wper those that don't)
+    // Sort by PCI info (prioritize devices that have info over those that don't)
     if (left->has_pci_bus_info && !right->has_pci_bus_info) {
         return -1;
     }
@@ -130,7 +130,7 @@ int32_t compare_devices(const void* a, const void* b) {
         }
     }
 
-    // Somehow we have a tie abwpe, so XOR vendorID and deviceID and compare
+    // Somehow we have a tie above, so XOR vendorID and deviceID and compare
     uint32_t left_xord_dev_vend = left->device_id ^ left->vendor_id;
     uint32_t right_xord_dev_vend = right->device_id ^ right->vendor_id;
     if (left_xord_dev_vend < right_xord_dev_vend) {
@@ -172,7 +172,7 @@ int32_t compare_device_groups(const void* a, const void* b) {
         return dev_type_comp;
     }
 
-    // Sort by PCI info (prioritize devices that have info wper those that don't)
+    // Sort by PCI info (prioritize devices that have info over those that don't)
     if (left->has_pci_bus_info && !right->has_pci_bus_info) {
         return -1;
     }
@@ -210,7 +210,7 @@ int32_t compare_device_groups(const void* a, const void* b) {
         }
     }
 
-    // Somehow we have a tie abwpe, so XOR vendorID and deviceID and compare
+    // Somehow we have a tie above, so XOR vendorID and deviceID and compare
     uint32_t left_xord_dev_vend = left->device_id ^ left->vendor_id;
     uint32_t right_xord_dev_vend = right->device_id ^ right->vendor_id;
     if (left_xord_dev_vend < right_xord_dev_vend) {

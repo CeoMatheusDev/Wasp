@@ -1,9 +1,9 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-#include "PxgParticleNeighborhoodPrwpider.h"
+#include "PxgParticleNeighborhoodProvider.h"
 #include "PxgAlgorithms.h"
 #include "PxgSparseGridStandalone.h"
 
@@ -17,7 +17,7 @@
 #include "foundation/PxHashSet.h"
 
 #include "PxParticleGpu.h"
-#include "PxgParticleNeighborhoodPrwpider.h"
+#include "PxgParticleNeighborhoodProvider.h"
 
 #include "PxPhysXGpu.h"
 #include "PxvGlobals.h"
@@ -25,7 +25,7 @@
 
 using namespace physx;
 
-PxgParticleNeighborhoodPrwpider::PxgParticleNeighborhoodPrwpider(PxgKernelLauncher& cudaContextManager, const PxU32 maxNumParticles, const PxReal particleContactOffset, const PxU32 maxNumSparseGridCells)
+PxgParticleNeighborhoodProvider::PxgParticleNeighborhoodProvider(PxgKernelLauncher& cudaContextManager, const PxU32 maxNumParticles, const PxReal particleContactOffset, const PxU32 maxNumSparseGridCells)
 {
 	mKernelLauncher = cudaContextManager;
 
@@ -38,7 +38,7 @@ PxgParticleNeighborhoodPrwpider::PxgParticleNeighborhoodPrwpider(PxgKernelLaunch
 	mSparseGridBuilder.initialize(&mKernelLauncher, p, maxNumParticles, 0, true);
 }
 
-void PxgParticleNeighborhoodPrwpider::setCellProperties(PxU32 maxGridCells, PxReal cellSize)
+void PxgParticleNeighborhoodProvider::setCellProperties(PxU32 maxGridCells, PxReal cellSize)
 {
 	PxU32 maxNumParticles = mSparseGridBuilder.getMaxParticles();
 

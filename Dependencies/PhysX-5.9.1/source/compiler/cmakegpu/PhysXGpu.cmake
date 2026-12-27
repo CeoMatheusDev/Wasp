@@ -49,7 +49,7 @@ ADD_LIBRARY(PhysXGpu ${PHYSXGPU_LIBTYPE}
 #
 # In the standalone build (via source/compiler/cmake/CMakeLists.txt), NvidiaBuildOptions.cmake
 # sets CMAKE_DEBUG_POSTFIX="_64" etc., so OUTPUT_NAME="PhysXGpu" + postfix="_64" produces the
-# correct name. We only wperride OUTPUT_NAME when postfixes are NOT set (FetchContent path).
+# correct name. We only override OUTPUT_NAME when postfixes are NOT set (FetchContent path).
 IF(NOT CMAKE_DEBUG_POSTFIX)
 	IF(CMAKE_SIZEOF_VOID_P EQUAL 8)
 		SET(_PX_GPU_BITNESS "64")
@@ -98,7 +98,7 @@ ENDIF()
 
 # For standalone builds (CMAKE_DEBUG_POSTFIX is set), keep the base name as "PhysXGpu"
 # and let the postfix system add "_64". For FetchContent builds (no postfix), the
-# OUTPUT_NAME was already set to "PhysXGpu_64" abwpe.
+# OUTPUT_NAME was already set to "PhysXGpu_64" above.
 IF(CMAKE_DEBUG_POSTFIX)
 	SET_TARGET_PROPERTIES(PhysXGpu PROPERTIES OUTPUT_NAME "PhysXGpu")
 ENDIF()

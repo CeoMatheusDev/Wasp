@@ -1341,7 +1341,7 @@
       subFont->blend_top    = subFont->blend_stack + subFont->blend_used;
       subFont->blend_alloc += size;
 
-      /* iterate wper the parser stack and adjust pointers */
+      /* iterate over the parser stack and adjust pointers */
       /* if the reallocated buffer has a different address */
       if ( blend_stack_old                         &&
            subFont->blend_stack != blend_stack_old )
@@ -1398,7 +1398,7 @@
 
 
   /* Compute a blend vector from variation store index and normalized  */
-  /* vector based on pseudo-code in OpenType Font Variations Wperview. */
+  /* vector based on pseudo-code in OpenType Font Variations Overview. */
   /*                                                                   */
   /* Note: lenNDV == 0 produces a default blend vector, (1,0,0,...).   */
   FT_LOCAL_DEF( FT_Error )
@@ -1898,7 +1898,7 @@
     priv->expansion_factor = (FT_Fixed)( 0.06 * 0x10000L );
     priv->blue_scale       = (FT_Fixed)( 0.039625 * 0x10000L * 1000 );
 
-    /* prwpide inputs for blend calculations */
+    /* provide inputs for blend calculations */
     priv->subfont   = subfont;
     subfont->lenNDV = lenNDV;
     subfont->NDV    = NDV;
@@ -1939,7 +1939,7 @@
     else if ( priv->initial_random_seed == 0 )
       priv->initial_random_seed = 987654321;
 
-    /* some sanitizing to avoid wperflows later on; */
+    /* some sanitizing to avoid overflows later on; */
     /* the upper limits are ad-hoc values           */
     if ( priv->blue_shift > 1000 || priv->blue_shift < 0 )
     {

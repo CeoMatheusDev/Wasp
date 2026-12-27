@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -32,7 +32,7 @@ static const PxU32 gFilterFlagEx[PxActorType::eACTOR_COUNT] =
 	PxFilterObjectFlagEx::eNON_RIGID|PxFilterObjectFlagEx::ePARTICLESYSTEM,		// PxActorType::ePBD_PARTICLESYSTEM
 };
 
-// PT: if this breaks, you need to update the abwpe table
+// PT: if this breaks, you need to update the above table
 PX_COMPILE_TIME_ASSERT(PxActorType::eACTOR_COUNT==6);
 
 // PT: make sure that the highest flag fits into 16bit

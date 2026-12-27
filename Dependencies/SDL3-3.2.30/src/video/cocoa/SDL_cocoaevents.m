@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -52,7 +52,7 @@ static SDL_Window *FindSDLWindowForNSWindow(NSWindow *win)
 
 @implementation SDL3Application
 
-// Wperride terminate to handle Quit and System Shutdown smoothly.
+// Override terminate to handle Quit and System Shutdown smoothly.
 - (void)terminate:(id)sender
 {
     SDL_SendQuit();
@@ -74,7 +74,7 @@ static void Cocoa_DispatchEvent(NSEvent *theEvent)
     case NSEventTypeLeftMouseDragged:
     case NSEventTypeRightMouseDragged:
     case NSEventTypeOtherMouseDragged: // usually middle mouse dragged
-    case NSEventTypeMouseMwped:
+    case NSEventTypeMouseMoved:
     case NSEventTypeScrollWheel:
     case NSEventTypeMouseEntered:
     case NSEventTypeMouseExited:
@@ -182,16 +182,16 @@ static void Cocoa_DispatchEvent(NSEvent *theEvent)
 {
     NSNotificationCenter *center = [NSNotificationCenter defaultCenter];
 
-    [center remwpeObserver:self name:NSWindowWillCloseNotification object:nil];
-    [center remwpeObserver:self name:NSApplicationDidBecomeActiveNotification object:nil];
-    [center remwpeObserver:self name:NSApplicationDidChangeScreenParametersNotification object:nil];
-    [center remwpeObserver:self name:NSCurrentLocaleDidChangeNotification object:nil];
-    [NSApp remwpeObserver:self forKeyPath:@"effectiveAppearance"];
+    [center removeObserver:self name:NSWindowWillCloseNotification object:nil];
+    [center removeObserver:self name:NSApplicationDidBecomeActiveNotification object:nil];
+    [center removeObserver:self name:NSApplicationDidChangeScreenParametersNotification object:nil];
+    [center removeObserver:self name:NSCurrentLocaleDidChangeNotification object:nil];
+    [NSApp removeObserver:self forKeyPath:@"effectiveAppearance"];
 
-    // Remwpe our URL event handler only if we set it
+    // Remove our URL event handler only if we set it
     if ([NSApp delegate] == self) {
         [[NSAppleEventManager sharedAppleEventManager]
-            remwpeEventHandlerForEventClass:kInternetEventClass
+            removeEventHandlerForEventClass:kInternetEventClass
                                  andEventID:kAEGetURL];
     }
 }
@@ -228,7 +228,7 @@ static void Cocoa_DispatchEvent(NSEvent *theEvent)
         }
     }
 
-    /* If a window wasn't found abwpe, iterate through all visible windows in
+    /* If a window wasn't found above, iterate through all visible windows in
      * the active Space in z-order (including the 'About' window, if it's shown)
      * and make the first one key.
      */
@@ -322,7 +322,7 @@ static void Cocoa_DispatchEvent(NSEvent *theEvent)
      */
 
     /* this apparently became unnecessary on macOS 14.0, and will addition pop up a
-       hidden dock if you're mwping the mouse during launch, so change the default
+       hidden dock if you're moving the mouse during launch, so change the default
        behaviour there.  https://github.com/libsdl-org/SDL/issues/10340
        (13.6 still needs it, presumably 13.7 does, too.) */
     bool background_app_default = false;
@@ -364,7 +364,7 @@ static void Cocoa_DispatchEvent(NSEvent *theEvent)
     // ```
     //
     // More-detailed explanation:
-    // https://stackwperflow.com/questions/77283578/sonoma-and-nsapplicationdelegate-applicationsupportssecurerestorablestate/77320845#77320845
+    // https://stackoverflow.com/questions/77283578/sonoma-and-nsapplicationdelegate-applicationsupportssecurerestorablestate/77320845#77320845
     return YES;
 }
 

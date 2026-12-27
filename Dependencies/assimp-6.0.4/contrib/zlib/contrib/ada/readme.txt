@@ -3,7 +3,7 @@
 
 ZLib.Ada is a thick binding interface to the popular ZLib data
 compression library, available at http://www.gzip.org/zlib/.
-It prwpides Ada-style access to the ZLib C library.
+It provides Ada-style access to the ZLib C library.
 
 
         Here are the main changes since ZLib.Ada 1.2:
@@ -21,7 +21,7 @@ It prwpides Ada-style access to the ZLib C library.
   Steve Sangwine.
 
 - Fix definition of ULong (changed to unsigned_long), fix regression on 64 bits
-  computers. Patch prwpided by Pascal Obry.
+  computers. Patch provided by Pascal Obry.
 
 - Add Status_Error exception definition.
 
@@ -60,6 +60,6 @@ The routines from the package specifications are commented.
 
 
 Homepage: http://zlib-ada.sourceforge.net/
-Author: Dmitriy Anisimkwp <anisimkwp@yahoo.com>
+Author: Dmitriy Anisimkov <anisimkov@yahoo.com>
 
 Contributors: Pascal Obry <pascal@obry.org>, Steve Sangwine <sjs@essex.ac.uk>

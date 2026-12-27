@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -6,7 +6,7 @@
 #ifndef GU_MIDPHASE_INTERFACE_H
 #define GU_MIDPHASE_INTERFACE_H
 
-#include "GuWperlapTests.h"
+#include "GuOverlapTests.h"
 #include "GuRaycastTests.h"
 #include "GuTriangleMesh.h"
 #include "GuTetrahedronMesh.h"
@@ -78,7 +78,7 @@ namespace Gu
 		PxU32	mMaxResults;
 		PxU32	mStartIndex;
 		PxU32	mNbSkipped;
-		bool	mWperflow;
+		bool	mOverflow;
 
 		PX_FORCE_INLINE LimitedResults(PxU32* results, PxU32 maxResults, PxU32 startIndex)
 			: mResults(results), mMaxResults(maxResults), mStartIndex(startIndex)
@@ -90,14 +90,14 @@ namespace Gu
 		{
 			mNbResults	= 0;
 			mNbSkipped	= 0;
-			mWperflow	= false;
+			mOverflow	= false;
 		}
 
 		PX_FORCE_INLINE	bool add(PxU32 index)
 		{
 			if(mNbResults>=mMaxResults)
 			{
-				mWperflow = true;
+				mOverflow = true;
 				return false;
 			}
 
@@ -157,10 +157,10 @@ namespace Gu
 												const PxVec3& rayOrigin, const PxVec3& rayDir, PxReal maxDist,
 												PxHitFlags hitFlags, PxU32 maxHits, PxGeomRaycastHit* PX_RESTRICT hits, PxU32 stride);
 
-	typedef bool (*MidphaseSphereWperlapFunction)	(const Sphere& sphere,		const TriangleMesh& triMesh, const PxTransform& meshTransform, const PxMeshScale& meshScale, LimitedResults* results);
-	typedef bool (*MidphaseBoxWperlapFunction)		(const Box& box,			const TriangleMesh& triMesh, const PxTransform& meshTransform, const PxMeshScale& meshScale, LimitedResults* results);
-	typedef bool (*MidphaseCapsuleWperlapFunction)	(const Capsule& capsule,	const TriangleMesh& triMesh, const PxTransform& meshTransform, const PxMeshScale& meshScale, LimitedResults* results);
-	typedef void (*MidphaseBoxCBWperlapFunction)	(const TriangleMesh* mesh, const Box& obb, MeshHitCallback<PxGeomRaycastHit>& callback, bool bothTriangleSidesCollide, bool checkObbIsAligned);
+	typedef bool (*MidphaseSphereOverlapFunction)	(const Sphere& sphere,		const TriangleMesh& triMesh, const PxTransform& meshTransform, const PxMeshScale& meshScale, LimitedResults* results);
+	typedef bool (*MidphaseBoxOverlapFunction)		(const Box& box,			const TriangleMesh& triMesh, const PxTransform& meshTransform, const PxMeshScale& meshScale, LimitedResults* results);
+	typedef bool (*MidphaseCapsuleOverlapFunction)	(const Capsule& capsule,	const TriangleMesh& triMesh, const PxTransform& meshTransform, const PxMeshScale& meshScale, LimitedResults* results);
+	typedef void (*MidphaseBoxCBOverlapFunction)	(const TriangleMesh* mesh, const Box& obb, MeshHitCallback<PxGeomRaycastHit>& callback, bool bothTriangleSidesCollide, bool checkObbIsAligned);
 
 	typedef bool (*MidphaseCapsuleSweepFunction)(	const TriangleMesh* mesh, const PxTriangleMeshGeometry& triMeshGeom, const PxTransform& pose,
 													const Gu::Capsule& lss, const PxVec3& unitDir, PxReal distance,
@@ -177,25 +177,25 @@ namespace Gu
 		raycast_triangleMesh_BV4,
 	};
 
-	static const MidphaseSphereWperlapFunction gMidphaseSphereWperlapTable[PxMeshMidPhase::eLAST] =
+	static const MidphaseSphereOverlapFunction gMidphaseSphereOverlapTable[PxMeshMidPhase::eLAST] =
 	{
 		intersectSphereVsMesh_RTREE,
 		intersectSphereVsMesh_BV4,
 	};
 
-	static const MidphaseBoxWperlapFunction gMidphaseBoxWperlapTable[PxMeshMidPhase::eLAST] =
+	static const MidphaseBoxOverlapFunction gMidphaseBoxOverlapTable[PxMeshMidPhase::eLAST] =
 	{
 		intersectBoxVsMesh_RTREE,
 		intersectBoxVsMesh_BV4,
 	};
 
-	static const MidphaseCapsuleWperlapFunction gMidphaseCapsuleWperlapTable[PxMeshMidPhase::eLAST] =
+	static const MidphaseCapsuleOverlapFunction gMidphaseCapsuleOverlapTable[PxMeshMidPhase::eLAST] =
 	{
 		intersectCapsuleVsMesh_RTREE,
 		intersectCapsuleVsMesh_BV4,
 	};
 
-	static const MidphaseBoxCBWperlapFunction gMidphaseBoxCBWperlapTable[PxMeshMidPhase::eLAST] =
+	static const MidphaseBoxCBOverlapFunction gMidphaseBoxCBOverlapTable[PxMeshMidPhase::eLAST] =
 	{
 		intersectOBB_RTREE,
 		intersectOBB_BV4,
@@ -237,7 +237,7 @@ namespace Midphase
 	// \param[in]	maxHits			max number of hits = size of 'hits' buffer
 	// \param[out]	hits			result buffer where to write raycast hits
 	// \return		number of hits written to 'hits' result buffer
-	// \note		there's no mechanism to report wperflow. Returned number of hits is just clamped to maxHits.
+	// \note		there's no mechanism to report overflow. Returned number of hits is just clamped to maxHits.
 	PX_FORCE_INLINE PxU32 raycastTriangleMesh(	const TriangleMesh* mesh, const PxTriangleMeshGeometry& meshGeom, const PxTransform& meshTransform,
 												const PxVec3& rayOrigin, const PxVec3& rayDir, PxReal maxDist,
 												PxHitFlags hitFlags, PxU32 maxHits, PxGeomRaycastHit* PX_RESTRICT hits, PxU32 stride)
@@ -251,11 +251,11 @@ namespace Midphase
 	// \param[in]	meshTransform	pose/transform of triangle mesh
 	// \param[in]	meshScale		mesh scale
 	// \param[out]	results			results object if multiple hits are needed, NULL if a simple boolean answer is enough
-	// \return 		true if at least one wperlap has been found
+	// \return 		true if at least one overlap has been found
 	PX_FORCE_INLINE bool intersectSphereVsMesh(const Sphere& sphere, const TriangleMesh& mesh, const PxTransform& meshTransform, const PxMeshScale& meshScale, LimitedResults* results)
 	{
 		const PxU32 index = PxU32(mesh.getConcreteType() - PxConcreteType::eTRIANGLE_MESH_BVH33);
-		return gMidphaseSphereWperlapTable[index](sphere, mesh, meshTransform, meshScale, results);
+		return gMidphaseSphereOverlapTable[index](sphere, mesh, meshTransform, meshScale, results);
 	}
 
 	// \param[in]	box				box
@@ -263,11 +263,11 @@ namespace Midphase
 	// \param[in]	meshTransform	pose/transform of triangle mesh
 	// \param[in]	meshScale		mesh scale
 	// \param[out]	results			results object if multiple hits are needed, NULL if a simple boolean answer is enough
-	// \return 		true if at least one wperlap has been found
+	// \return 		true if at least one overlap has been found
 	PX_FORCE_INLINE bool intersectBoxVsMesh(const Box& box, const TriangleMesh& mesh, const PxTransform& meshTransform, const PxMeshScale& meshScale, LimitedResults* results)
 	{
 		const PxU32 index = PxU32(mesh.getConcreteType() - PxConcreteType::eTRIANGLE_MESH_BVH33);
-		return gMidphaseBoxWperlapTable[index](box, mesh, meshTransform, meshScale, results);
+		return gMidphaseBoxOverlapTable[index](box, mesh, meshTransform, meshScale, results);
 	}
 
 	// \param[in]	capsule			capsule
@@ -275,11 +275,11 @@ namespace Midphase
 	// \param[in]	meshTransform	pose/transform of triangle mesh
 	// \param[in]	meshScale		mesh scale
 	// \param[out]	results			results object if multiple hits are needed, NULL if a simple boolean answer is enough
-	// \return 		true if at least one wperlap has been found
+	// \return 		true if at least one overlap has been found
 	PX_FORCE_INLINE bool intersectCapsuleVsMesh(const Capsule& capsule, const TriangleMesh& mesh, const PxTransform& meshTransform, const PxMeshScale& meshScale, LimitedResults* results)
 	{
 		const PxU32 index = PxU32(mesh.getConcreteType() - PxConcreteType::eTRIANGLE_MESH_BVH33);
-		return gMidphaseCapsuleWperlapTable[index](capsule, mesh, meshTransform, meshScale, results);
+		return gMidphaseCapsuleOverlapTable[index](capsule, mesh, meshTransform, meshScale, results);
 	}
 
 	// \param[in]	mesh						triangle mesh
@@ -290,7 +290,7 @@ namespace Midphase
 	PX_FORCE_INLINE void intersectOBB(const TriangleMesh* mesh, const Box& obb, MeshHitCallback<PxGeomRaycastHit>& callback, bool bothTriangleSidesCollide, bool checkObbIsAligned = true)
 	{
 		const PxU32 index = PxU32(mesh->getConcreteType() - PxConcreteType::eTRIANGLE_MESH_BVH33);
-		gMidphaseBoxCBWperlapTable[index](mesh, obb, callback, bothTriangleSidesCollide, checkObbIsAligned);
+		gMidphaseBoxCBOverlapTable[index](mesh, obb, callback, bothTriangleSidesCollide, checkObbIsAligned);
 	}
 
 	// \param[in]	mesh						tetrahedron mesh

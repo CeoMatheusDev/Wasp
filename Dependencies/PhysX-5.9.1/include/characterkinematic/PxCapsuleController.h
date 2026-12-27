@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -17,7 +17,7 @@ struct PxCapsuleClimbingMode
 {
 	enum Enum
 	{
-		eEASY,			//!< Standard mode, let the capsule climb wper surfaces according to impact normal
+		eEASY,			//!< Standard mode, let the capsule climb over surfaces according to impact normal
 		eCONSTRAINED,	//!< Constrained mode, try to limit climbing according to the step offset
 
 		eLAST

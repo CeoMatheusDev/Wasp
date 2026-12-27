@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -17,7 +17,7 @@
 #include "foundation/PxAtomic.h"
 
 #include "GuInternal.h"
-#include "GuWperlapTests.h"
+#include "GuOverlapTests.h"
 #include "GuSweepTests.h"
 #include "GuRaycastTests.h"
 #include "GuBoxConversion.h"
@@ -42,7 +42,7 @@ using namespace physx;
 using namespace Gu;
 
 extern GeomSweepFuncs gGeomSweepFuncs;
-extern GeomWperlapTable gGeomWperlapMethodTable[];
+extern GeomOverlapTable gGeomOverlapMethodTable[];
 extern RaycastFunc gRaycastMap[PxGeometryType::eGEOMETRY_COUNT];
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -79,14 +79,14 @@ bool PxGeometryQuery::sweep(const PxVec3& unitDir, const PxReal distance,
 	PX_CHECK_AND_RETURN_VAL(pose1.isValid(), "PxGeometryQuery::sweep(): pose1 is not valid.", false);
 	PX_CHECK_AND_RETURN_VAL(unitDir.isFinite(), "PxGeometryQuery::sweep(): unitDir is not valid.", false);
 	PX_CHECK_AND_RETURN_VAL(PxIsFinite(distance), "PxGeometryQuery::sweep(): distance is not valid.", false);
-	PX_CHECK_AND_RETURN_VAL((distance >= 0.0f && !(hitFlags & PxHitFlag::eASSUME_NO_INITIAL_WPERLAP)) || distance > 0.0f,
-		"PxGeometryQuery::sweep(): sweep distance must be >=0 or >0 with eASSUME_NO_INITIAL_WPERLAP.", 0);
+	PX_CHECK_AND_RETURN_VAL((distance >= 0.0f && !(hitFlags & PxHitFlag::eASSUME_NO_INITIAL_OVERLAP)) || distance > 0.0f,
+		"PxGeometryQuery::sweep(): sweep distance must be >=0 or >0 with eASSUME_NO_INITIAL_OVERLAP.", 0);
 #if PX_CHECKED
 	if(!PxGeometryQuery::isValid(geom0))
-		return PxGetFoundation().error(PxErrorCode::eINVALID_PARAMETER, PX_FL, "Prwpided geometry 0 is not valid");
+		return PxGetFoundation().error(PxErrorCode::eINVALID_PARAMETER, PX_FL, "Provided geometry 0 is not valid");
 
 	if(!PxGeometryQuery::isValid(geom1))
-		return PxGetFoundation().error(PxErrorCode::eINVALID_PARAMETER, PX_FL, "Prwpided geometry 1 is not valid");
+		return PxGetFoundation().error(PxErrorCode::eINVALID_PARAMETER, PX_FL, "Provided geometry 1 is not valid");
 #endif
 
 	const GeomSweepFuncs& sf = gGeomSweepFuncs;
@@ -150,12 +150,12 @@ bool PxGeometryQuery::sweep(const PxVec3& unitDir, const PxReal distance,
 
 ///////////////////////////////////////////////////////////////////////////////
 
-bool PxGeometryQuery::wperlap(	const PxGeometry& geom0, const PxTransform& pose0,
+bool PxGeometryQuery::overlap(	const PxGeometry& geom0, const PxTransform& pose0,
 								const PxGeometry& geom1, const PxTransform& pose1,
-								PxGeometryQueryFlags queryFlags, PxWperlapThreadContext* threadContext)
+								PxGeometryQueryFlags queryFlags, PxOverlapThreadContext* threadContext)
 {
 	PX_SIMD_GUARD_CNDT(queryFlags & PxGeometryQueryFlag::eSIMD_GUARD)
-	return Gu::wperlap(geom0, pose0, geom1, pose1, gGeomWperlapMethodTable, threadContext);
+	return Gu::overlap(geom0, pose0, geom1, pose1, gGeomOverlapMethodTable, threadContext);
 }
 
 ///////////////////////////////////////////////////////////////////////////////

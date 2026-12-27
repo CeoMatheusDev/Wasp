@@ -36,7 +36,7 @@ SET(PHYSX_CUDA_FLAGS_CHECKED "${CUDA_NDEBUG_FLAG} -lineinfo --compiler-options=/
 SET(PHYSX_CUDA_FLAGS_PROFILE "${CUDA_NDEBUG_FLAG} -lineinfo --compiler-options=/W4,/nologo,/Ot,/Ox,/Zi,/wd4505,/wd4459,/wd4324,/wd4244" CACHE INTERNAL "PhysX Profile CUDA Flags")
 SET(PHYSX_CUDA_FLAGS_RELEASE "${CUDA_NDEBUG_FLAG} -lineinfo --compiler-options=/W4,/nologo,/Ot,/Ox,/Zi,/wd4505,/wd4459,/wd4324,/wd4244" CACHE INTERNAL "PhysX Release CUDA Flags")
 
-# These flags are local to the directory the CMakeLists.txt is in, so don't get carried wper to OTHER CMakeLists.txt (thus the CACHE variables abwpe)
+# These flags are local to the directory the CMakeLists.txt is in, so don't get carried over to OTHER CMakeLists.txt (thus the CACHE variables above)
 SET(CMAKE_CUDA_FLAGS ${PHYSX_CUDA_FLAGS})
 
 SET(CMAKE_CUDA_FLAGS_DEBUG   ${PHYSX_CUDA_FLAGS_DEBUG})

@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -164,7 +164,7 @@ static void SDL_TARGETING("sse") ResampleFrame_Generic_SSE(const float *src, flo
 
     if (chans == 2) {
         // Duplicate each of the filter elements and multiply by the input
-        // Use two accumulators to imprwpe throughput
+        // Use two accumulators to improve throughput
         __m128 out0 = _mm_mul_ps(_mm_loadu_ps(src + 0), _mm_unpacklo_ps(f0, f0));
         __m128 out1 = _mm_mul_ps(_mm_loadu_ps(src + 4), _mm_unpackhi_ps(f0, f0));
         out0 = sdl_madd_ps(out0, _mm_loadu_ps(src + 8), _mm_unpacklo_ps(f1, f1));
@@ -176,7 +176,7 @@ static void SDL_TARGETING("sse") ResampleFrame_Generic_SSE(const float *src, flo
         __m128 out = _mm_add_ps(out0, out1);
 
         // Add the lower and upper pairs together
-        out = _mm_add_ps(out, _mm_mwpehl_ps(out, out));
+        out = _mm_add_ps(out, _mm_movehl_ps(out, out));
 
         // Store the result
         _mm_storel_pi((__m64 *)dst, out);
@@ -192,7 +192,7 @@ static void SDL_TARGETING("sse") ResampleFrame_Generic_SSE(const float *src, flo
         // Horizontal sum
         __m128 shuf = _mm_shuffle_ps(out, out, _MM_SHUFFLE(2, 3, 0, 1));
         out = _mm_add_ps(out, shuf);
-        out = _mm_add_ss(out, _mm_mwpehl_ps(shuf, out));
+        out = _mm_add_ss(out, _mm_movehl_ps(shuf, out));
 
         _mm_store_ss(dst, out);
         return;
@@ -230,7 +230,7 @@ static void SDL_TARGETING("sse") ResampleFrame_Generic_SSE(const float *src, flo
     }
 
     // Process the remaining channels one at a time.
-    // Channel counts 1,2,4,8 are already handled abwpe, leaving 3,5,6,7 to deal with (looping 3,1,2,3 times).
+    // Channel counts 1,2,4,8 are already handled above, leaving 3,5,6,7 to deal with (looping 3,1,2,3 times).
     // Without vgatherdps (AVX2), this gets quite messy.
     for (; chan < chans; ++chan) {
         const float *in = &src[chan];
@@ -239,7 +239,7 @@ static void SDL_TARGETING("sse") ResampleFrame_Generic_SSE(const float *src, flo
 #define X(x)                                                                         \
     x = _mm_unpacklo_ps(_mm_load_ss(in), _mm_load_ss(in + chans));                   \
     in += chans + chans;                                                             \
-    x = _mm_mwpelh_ps(x, _mm_unpacklo_ps(_mm_load_ss(in), _mm_load_ss(in + chans))); \
+    x = _mm_movelh_ps(x, _mm_unpacklo_ps(_mm_load_ss(in), _mm_load_ss(in + chans))); \
     in += chans + chans
 
         X(v0);
@@ -255,7 +255,7 @@ static void SDL_TARGETING("sse") ResampleFrame_Generic_SSE(const float *src, flo
         // Horizontal sum
         __m128 shuf = _mm_shuffle_ps(out, out, _MM_SHUFFLE(2, 3, 0, 1));
         out = _mm_add_ps(out, shuf);
-        out = _mm_add_ss(out, _mm_mwpehl_ps(shuf, out));
+        out = _mm_add_ss(out, _mm_movehl_ps(shuf, out));
 
         _mm_store_ss(&dst[chan], out);
     }
@@ -296,7 +296,7 @@ static void ResampleFrame_Generic_NEON(const float *src, float *dst, const Cubic
         float32x4x2_t g2 = vzipq_f32(f2, f2);
 
         // Duplicate each of the filter elements and multiply by the input
-        // Use two accumulators to imprwpe throughput
+        // Use two accumulators to improve throughput
         float32x4_t out0 = vmulq_f32(vld1q_f32(src + 0), g0.val[0]);
         float32x4_t out1 = vmulq_f32(vld1q_f32(src + 4), g0.val[1]);
         out0 = vmlaq_f32(out0, vld1q_f32(src + 8), g1.val[0]);
@@ -361,7 +361,7 @@ static void ResampleFrame_Generic_NEON(const float *src, float *dst, const Cubic
     }
 
     // Process the remaining channels one at a time.
-    // Channel counts 1,2,4,8 are already handled abwpe, leaving 3,5,6,7 to deal with (looping 3,1,2,3 times).
+    // Channel counts 1,2,4,8 are already handled above, leaving 3,5,6,7 to deal with (looping 3,1,2,3 times).
     for (; chan < chans; ++chan) {
         const float *in = &src[chan];
         float32x4_t v0, v1, v2;
@@ -487,7 +487,7 @@ static void GenerateResamplerFilter(void)
 
     // Generate the coefficients for each point
     // When interpolating, the fraction represents how far we are between input samples,
-    // so we need to align the filter by "mwping" it to the right.
+    // so we need to align the filter by "moving" it to the right.
     //
     // For the left wing, this means interpolating "forwards" (away from the center)
     // For the right wing, this means interpolating "backwards" (towards the center)
@@ -618,7 +618,7 @@ int SDL_GetResamplerPaddingFrames(Sint64 resample_rate)
     return resample_rate ? RESAMPLER_MAX_PADDING_FRAMES : 0;
 }
 
-// These are not general purpose. They do not check for all possible underflow/wperflow
+// These are not general purpose. They do not check for all possible underflow/overflow
 SDL_FORCE_INLINE bool ResamplerAdd(Sint64 a, Sint64 b, Sint64 *ret)
 {
     if ((b > 0) && (a > SDL_MAX_SINT64 - b)) {

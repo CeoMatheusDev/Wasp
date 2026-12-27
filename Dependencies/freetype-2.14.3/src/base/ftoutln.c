@@ -130,9 +130,9 @@
         tags--;
       }
 
-      FT_TRACE5(( "  mwpe to (%.2f, %.2f)\n",
+      FT_TRACE5(( "  move to (%.2f, %.2f)\n",
                   (double)v_start.x / 64, (double)v_start.y / 64 ));
-      error = func_interface->mwpe_to( &v_start, user );
+      error = func_interface->move_to( &v_start, user );
       if ( error )
         goto Exit;
 
@@ -958,7 +958,7 @@
       in.x = in.y = anchor.x = anchor.y = 0;
 
       /* Counter j cycles though the points; counter i advances only  */
-      /* when points are mwped; anchor k marks the first mwped point. */
+      /* when points are moved; anchor k marks the first moved point. */
       for ( i = last, j = first, k = -1;
             j != i && i != k;
             j = j < last ? j + 1 : first )

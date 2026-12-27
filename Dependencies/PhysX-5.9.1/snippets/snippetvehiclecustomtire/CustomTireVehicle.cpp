@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -216,22 +216,22 @@ static void setExampleAligningTorqueCombinedParams(MFTireAligningTorqueCombinedP
 
 //For completeness but not used in this example
 /*template<typename TFloat>
-static void setExampleWperturningCoupleParams(MFTireWperturningCoupleParams<TFloat>& wperturningCoupleParams)
+static void setExampleOverturningCoupleParams(MFTireOverturningCoupleParams<TFloat>& overturningCoupleParams)
 {
-	wperturningCoupleParams.qS1 = TFloat(-0.007764);
-	wperturningCoupleParams.qS2 = TFloat(1.1915);
-	wperturningCoupleParams.qS3 = TFloat(0.013948);
-	wperturningCoupleParams.qS4 = TFloat(4.912);
-	wperturningCoupleParams.qS5 = TFloat(1.02);
-	wperturningCoupleParams.qS6 = TFloat(22.83);
-	wperturningCoupleParams.qS7 = TFloat(0.7104);
-	wperturningCoupleParams.qS8 = TFloat(-0.023393);
-	wperturningCoupleParams.qS9 = TFloat(0.6581);
-	wperturningCoupleParams.qS10 = TFloat(0.2824);
-	wperturningCoupleParams.qS11 = TFloat(5.349);
-	wperturningCoupleParams.ppM1 = TFloat(0.0);
-	wperturningCoupleParams.lambdaVM = TFloat(1.0);
-	wperturningCoupleParams.lambdaM = TFloat(1.0);
+	overturningCoupleParams.qS1 = TFloat(-0.007764);
+	overturningCoupleParams.qS2 = TFloat(1.1915);
+	overturningCoupleParams.qS3 = TFloat(0.013948);
+	overturningCoupleParams.qS4 = TFloat(4.912);
+	overturningCoupleParams.qS5 = TFloat(1.02);
+	overturningCoupleParams.qS6 = TFloat(22.83);
+	overturningCoupleParams.qS7 = TFloat(0.7104);
+	overturningCoupleParams.qS8 = TFloat(-0.023393);
+	overturningCoupleParams.qS9 = TFloat(0.6581);
+	overturningCoupleParams.qS10 = TFloat(0.2824);
+	overturningCoupleParams.qS11 = TFloat(5.349);
+	overturningCoupleParams.ppM1 = TFloat(0.0);
+	overturningCoupleParams.lambdaVM = TFloat(1.0);
+	overturningCoupleParams.lambdaM = TFloat(1.0);
 }
 
 template<typename TFloat>

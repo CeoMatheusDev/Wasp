@@ -763,8 +763,8 @@
     ( (This)->Evict(NumObjects,ppObjects) ) 
 #define ID3D12Device_CreateFence(This,InitialValue,Flags,riid,ppFence)	\
     ( (This)->CreateFence(InitialValue,Flags,riid,ppFence) ) 
-#define ID3D12Device_GetDeviceRemwpedReason(This)	\
-    ( (This)->GetDeviceRemwpedReason() ) 
+#define ID3D12Device_GetDeviceRemovedReason(This)	\
+    ( (This)->GetDeviceRemovedReason() ) 
 #define ID3D12Device_GetCopyableFootprints(This,pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes)	\
     ( (This)->GetCopyableFootprints(pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes) ) 
 #define ID3D12Device_CreateQueryHeap(This,pDesc,riid,ppvHeap)	\
@@ -899,8 +899,8 @@
     ( (This)->Evict(NumObjects,ppObjects) ) 
 #define ID3D12Device1_CreateFence(This,InitialValue,Flags,riid,ppFence)	\
     ( (This)->CreateFence(InitialValue,Flags,riid,ppFence) ) 
-#define ID3D12Device1_GetDeviceRemwpedReason(This)	\
-    ( (This)->GetDeviceRemwpedReason() ) 
+#define ID3D12Device1_GetDeviceRemovedReason(This)	\
+    ( (This)->GetDeviceRemovedReason() ) 
 #define ID3D12Device1_GetCopyableFootprints(This,pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes)	\
     ( (This)->GetCopyableFootprints(pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes) ) 
 #define ID3D12Device1_CreateQueryHeap(This,pDesc,riid,ppvHeap)	\
@@ -987,8 +987,8 @@
     ( (This)->Evict(NumObjects,ppObjects) ) 
 #define ID3D12Device2_CreateFence(This,InitialValue,Flags,riid,ppFence)	\
     ( (This)->CreateFence(InitialValue,Flags,riid,ppFence) ) 
-#define ID3D12Device2_GetDeviceRemwpedReason(This)	\
-    ( (This)->GetDeviceRemwpedReason() ) 
+#define ID3D12Device2_GetDeviceRemovedReason(This)	\
+    ( (This)->GetDeviceRemovedReason() ) 
 #define ID3D12Device2_GetCopyableFootprints(This,pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes)	\
     ( (This)->GetCopyableFootprints(pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes) ) 
 #define ID3D12Device2_CreateQueryHeap(This,pDesc,riid,ppvHeap)	\
@@ -1077,8 +1077,8 @@
     ( (This)->Evict(NumObjects,ppObjects) ) 
 #define ID3D12Device3_CreateFence(This,InitialValue,Flags,riid,ppFence)	\
     ( (This)->CreateFence(InitialValue,Flags,riid,ppFence) ) 
-#define ID3D12Device3_GetDeviceRemwpedReason(This)	\
-    ( (This)->GetDeviceRemwpedReason() ) 
+#define ID3D12Device3_GetDeviceRemovedReason(This)	\
+    ( (This)->GetDeviceRemovedReason() ) 
 #define ID3D12Device3_GetCopyableFootprints(This,pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes)	\
     ( (This)->GetCopyableFootprints(pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes) ) 
 #define ID3D12Device3_CreateQueryHeap(This,pDesc,riid,ppvHeap)	\
@@ -1213,8 +1213,8 @@
     ( (This)->Evict(NumObjects,ppObjects) ) 
 #define ID3D12Device4_CreateFence(This,InitialValue,Flags,riid,ppFence)	\
     ( (This)->CreateFence(InitialValue,Flags,riid,ppFence) ) 
-#define ID3D12Device4_GetDeviceRemwpedReason(This)	\
-    ( (This)->GetDeviceRemwpedReason() ) 
+#define ID3D12Device4_GetDeviceRemovedReason(This)	\
+    ( (This)->GetDeviceRemovedReason() ) 
 #define ID3D12Device4_GetCopyableFootprints(This,pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes)	\
     ( (This)->GetCopyableFootprints(pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes) ) 
 #define ID3D12Device4_CreateQueryHeap(This,pDesc,riid,ppvHeap)	\
@@ -1429,8 +1429,8 @@
     ( (This)->Evict(NumObjects,ppObjects) ) 
 #define ID3D12Device5_CreateFence(This,InitialValue,Flags,riid,ppFence)	\
     ( (This)->CreateFence(InitialValue,Flags,riid,ppFence) ) 
-#define ID3D12Device5_GetDeviceRemwpedReason(This)	\
-    ( (This)->GetDeviceRemwpedReason() ) 
+#define ID3D12Device5_GetDeviceRemovedReason(This)	\
+    ( (This)->GetDeviceRemovedReason() ) 
 #define ID3D12Device5_GetCopyableFootprints(This,pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes)	\
     ( (This)->GetCopyableFootprints(pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes) ) 
 #define ID3D12Device5_CreateQueryHeap(This,pDesc,riid,ppvHeap)	\
@@ -1467,8 +1467,8 @@
     ( (This)->CreateReservedResource1(pDesc,InitialState,pOptimizedClearValue,pProtectedSession,riid,ppvResource) ) 
 #define ID3D12Device5_CreateLifetimeTracker(This,pOwner,riid,ppvTracker)	\
     ( (This)->CreateLifetimeTracker(pOwner,riid,ppvTracker) ) 
-#define ID3D12Device5_RemwpeDevice(This)	\
-    ( (This)->RemwpeDevice() ) 
+#define ID3D12Device5_RemoveDevice(This)	\
+    ( (This)->RemoveDevice() ) 
 #define ID3D12Device5_EnumerateMetaCommands(This,pNumMetaCommands,pDescs)	\
     ( (This)->EnumerateMetaCommands(pNumMetaCommands,pDescs) ) 
 #define ID3D12Device5_EnumerateMetaCommandParameters(This,CommandId,Stage,pTotalStructureSizeInBytes,pParameterCount,pParameterDescs)	\
@@ -1481,89 +1481,89 @@
     ( (This)->GetRaytracingAccelerationStructurePrebuildInfo(pDesc,pInfo) ) 
 #define ID3D12Device5_CheckDriverMatchingIdentifier(This,SerializedDataType,pIdentifierToCheck)	\
     ( (This)->CheckDriverMatchingIdentifier(SerializedDataType,pIdentifierToCheck) ) 
-#define ID3D12DeviceRemwpedExtendedDataSettings_QueryInterface(This,riid,ppvObject)	\
+#define ID3D12DeviceRemovedExtendedDataSettings_QueryInterface(This,riid,ppvObject)	\
     ( (This)->QueryInterface(riid,ppvObject) ) 
-#define ID3D12DeviceRemwpedExtendedDataSettings_AddRef(This)	\
+#define ID3D12DeviceRemovedExtendedDataSettings_AddRef(This)	\
     ( (This)->AddRef() ) 
-#define ID3D12DeviceRemwpedExtendedDataSettings_Release(This)	\
+#define ID3D12DeviceRemovedExtendedDataSettings_Release(This)	\
     ( (This)->Release() ) 
-#define ID3D12DeviceRemwpedExtendedDataSettings_SetAutoBreadcrumbsEnablement(This,Enablement)	\
+#define ID3D12DeviceRemovedExtendedDataSettings_SetAutoBreadcrumbsEnablement(This,Enablement)	\
     ( (This)->SetAutoBreadcrumbsEnablement(Enablement) ) 
-#define ID3D12DeviceRemwpedExtendedDataSettings_SetPageFaultEnablement(This,Enablement)	\
+#define ID3D12DeviceRemovedExtendedDataSettings_SetPageFaultEnablement(This,Enablement)	\
     ( (This)->SetPageFaultEnablement(Enablement) ) 
-#define ID3D12DeviceRemwpedExtendedDataSettings_SetWatsonDumpEnablement(This,Enablement)	\
+#define ID3D12DeviceRemovedExtendedDataSettings_SetWatsonDumpEnablement(This,Enablement)	\
     ( (This)->SetWatsonDumpEnablement(Enablement) ) 
-#define ID3D12DeviceRemwpedExtendedDataSettings1_QueryInterface(This,riid,ppvObject)	\
+#define ID3D12DeviceRemovedExtendedDataSettings1_QueryInterface(This,riid,ppvObject)	\
     ( (This)->QueryInterface(riid,ppvObject) ) 
-#define ID3D12DeviceRemwpedExtendedDataSettings1_AddRef(This)	\
+#define ID3D12DeviceRemovedExtendedDataSettings1_AddRef(This)	\
     ( (This)->AddRef() ) 
-#define ID3D12DeviceRemwpedExtendedDataSettings1_Release(This)	\
+#define ID3D12DeviceRemovedExtendedDataSettings1_Release(This)	\
     ( (This)->Release() ) 
-#define ID3D12DeviceRemwpedExtendedDataSettings1_SetAutoBreadcrumbsEnablement(This,Enablement)	\
+#define ID3D12DeviceRemovedExtendedDataSettings1_SetAutoBreadcrumbsEnablement(This,Enablement)	\
     ( (This)->SetAutoBreadcrumbsEnablement(Enablement) ) 
-#define ID3D12DeviceRemwpedExtendedDataSettings1_SetPageFaultEnablement(This,Enablement)	\
+#define ID3D12DeviceRemovedExtendedDataSettings1_SetPageFaultEnablement(This,Enablement)	\
     ( (This)->SetPageFaultEnablement(Enablement) ) 
-#define ID3D12DeviceRemwpedExtendedDataSettings1_SetWatsonDumpEnablement(This,Enablement)	\
+#define ID3D12DeviceRemovedExtendedDataSettings1_SetWatsonDumpEnablement(This,Enablement)	\
     ( (This)->SetWatsonDumpEnablement(Enablement) ) 
-#define ID3D12DeviceRemwpedExtendedDataSettings1_SetBreadcrumbContextEnablement(This,Enablement)	\
+#define ID3D12DeviceRemovedExtendedDataSettings1_SetBreadcrumbContextEnablement(This,Enablement)	\
     ( (This)->SetBreadcrumbContextEnablement(Enablement) ) 
-#define ID3D12DeviceRemwpedExtendedDataSettings2_QueryInterface(This,riid,ppvObject)	\
+#define ID3D12DeviceRemovedExtendedDataSettings2_QueryInterface(This,riid,ppvObject)	\
     ( (This)->QueryInterface(riid,ppvObject) ) 
-#define ID3D12DeviceRemwpedExtendedDataSettings2_AddRef(This)	\
+#define ID3D12DeviceRemovedExtendedDataSettings2_AddRef(This)	\
     ( (This)->AddRef() ) 
-#define ID3D12DeviceRemwpedExtendedDataSettings2_Release(This)	\
+#define ID3D12DeviceRemovedExtendedDataSettings2_Release(This)	\
     ( (This)->Release() ) 
-#define ID3D12DeviceRemwpedExtendedDataSettings2_SetAutoBreadcrumbsEnablement(This,Enablement)	\
+#define ID3D12DeviceRemovedExtendedDataSettings2_SetAutoBreadcrumbsEnablement(This,Enablement)	\
     ( (This)->SetAutoBreadcrumbsEnablement(Enablement) ) 
-#define ID3D12DeviceRemwpedExtendedDataSettings2_SetPageFaultEnablement(This,Enablement)	\
+#define ID3D12DeviceRemovedExtendedDataSettings2_SetPageFaultEnablement(This,Enablement)	\
     ( (This)->SetPageFaultEnablement(Enablement) ) 
-#define ID3D12DeviceRemwpedExtendedDataSettings2_SetWatsonDumpEnablement(This,Enablement)	\
+#define ID3D12DeviceRemovedExtendedDataSettings2_SetWatsonDumpEnablement(This,Enablement)	\
     ( (This)->SetWatsonDumpEnablement(Enablement) ) 
-#define ID3D12DeviceRemwpedExtendedDataSettings2_SetBreadcrumbContextEnablement(This,Enablement)	\
+#define ID3D12DeviceRemovedExtendedDataSettings2_SetBreadcrumbContextEnablement(This,Enablement)	\
     ( (This)->SetBreadcrumbContextEnablement(Enablement) ) 
-#define ID3D12DeviceRemwpedExtendedDataSettings2_UseMarkersOnlyAutoBreadcrumbs(This,MarkersOnly)	\
+#define ID3D12DeviceRemovedExtendedDataSettings2_UseMarkersOnlyAutoBreadcrumbs(This,MarkersOnly)	\
     ( (This)->UseMarkersOnlyAutoBreadcrumbs(MarkersOnly) ) 
-#define ID3D12DeviceRemwpedExtendedData_QueryInterface(This,riid,ppvObject)	\
+#define ID3D12DeviceRemovedExtendedData_QueryInterface(This,riid,ppvObject)	\
     ( (This)->QueryInterface(riid,ppvObject) ) 
-#define ID3D12DeviceRemwpedExtendedData_AddRef(This)	\
+#define ID3D12DeviceRemovedExtendedData_AddRef(This)	\
     ( (This)->AddRef() ) 
-#define ID3D12DeviceRemwpedExtendedData_Release(This)	\
+#define ID3D12DeviceRemovedExtendedData_Release(This)	\
     ( (This)->Release() ) 
-#define ID3D12DeviceRemwpedExtendedData_GetAutoBreadcrumbsOutput(This,pOutput)	\
+#define ID3D12DeviceRemovedExtendedData_GetAutoBreadcrumbsOutput(This,pOutput)	\
     ( (This)->GetAutoBreadcrumbsOutput(pOutput) ) 
-#define ID3D12DeviceRemwpedExtendedData_GetPageFaultAllocationOutput(This,pOutput)	\
+#define ID3D12DeviceRemovedExtendedData_GetPageFaultAllocationOutput(This,pOutput)	\
     ( (This)->GetPageFaultAllocationOutput(pOutput) ) 
-#define ID3D12DeviceRemwpedExtendedData1_QueryInterface(This,riid,ppvObject)	\
+#define ID3D12DeviceRemovedExtendedData1_QueryInterface(This,riid,ppvObject)	\
     ( (This)->QueryInterface(riid,ppvObject) ) 
-#define ID3D12DeviceRemwpedExtendedData1_AddRef(This)	\
+#define ID3D12DeviceRemovedExtendedData1_AddRef(This)	\
     ( (This)->AddRef() ) 
-#define ID3D12DeviceRemwpedExtendedData1_Release(This)	\
+#define ID3D12DeviceRemovedExtendedData1_Release(This)	\
     ( (This)->Release() ) 
-#define ID3D12DeviceRemwpedExtendedData1_GetAutoBreadcrumbsOutput(This,pOutput)	\
+#define ID3D12DeviceRemovedExtendedData1_GetAutoBreadcrumbsOutput(This,pOutput)	\
     ( (This)->GetAutoBreadcrumbsOutput(pOutput) ) 
-#define ID3D12DeviceRemwpedExtendedData1_GetPageFaultAllocationOutput(This,pOutput)	\
+#define ID3D12DeviceRemovedExtendedData1_GetPageFaultAllocationOutput(This,pOutput)	\
     ( (This)->GetPageFaultAllocationOutput(pOutput) ) 
-#define ID3D12DeviceRemwpedExtendedData1_GetAutoBreadcrumbsOutput1(This,pOutput)	\
+#define ID3D12DeviceRemovedExtendedData1_GetAutoBreadcrumbsOutput1(This,pOutput)	\
     ( (This)->GetAutoBreadcrumbsOutput1(pOutput) ) 
-#define ID3D12DeviceRemwpedExtendedData1_GetPageFaultAllocationOutput1(This,pOutput)	\
+#define ID3D12DeviceRemovedExtendedData1_GetPageFaultAllocationOutput1(This,pOutput)	\
     ( (This)->GetPageFaultAllocationOutput1(pOutput) ) 
-#define ID3D12DeviceRemwpedExtendedData2_QueryInterface(This,riid,ppvObject)	\
+#define ID3D12DeviceRemovedExtendedData2_QueryInterface(This,riid,ppvObject)	\
     ( (This)->QueryInterface(riid,ppvObject) ) 
-#define ID3D12DeviceRemwpedExtendedData2_AddRef(This)	\
+#define ID3D12DeviceRemovedExtendedData2_AddRef(This)	\
     ( (This)->AddRef() ) 
-#define ID3D12DeviceRemwpedExtendedData2_Release(This)	\
+#define ID3D12DeviceRemovedExtendedData2_Release(This)	\
     ( (This)->Release() ) 
-#define ID3D12DeviceRemwpedExtendedData2_GetAutoBreadcrumbsOutput(This,pOutput)	\
+#define ID3D12DeviceRemovedExtendedData2_GetAutoBreadcrumbsOutput(This,pOutput)	\
     ( (This)->GetAutoBreadcrumbsOutput(pOutput) ) 
-#define ID3D12DeviceRemwpedExtendedData2_GetPageFaultAllocationOutput(This,pOutput)	\
+#define ID3D12DeviceRemovedExtendedData2_GetPageFaultAllocationOutput(This,pOutput)	\
     ( (This)->GetPageFaultAllocationOutput(pOutput) ) 
-#define ID3D12DeviceRemwpedExtendedData2_GetAutoBreadcrumbsOutput1(This,pOutput)	\
+#define ID3D12DeviceRemovedExtendedData2_GetAutoBreadcrumbsOutput1(This,pOutput)	\
     ( (This)->GetAutoBreadcrumbsOutput1(pOutput) ) 
-#define ID3D12DeviceRemwpedExtendedData2_GetPageFaultAllocationOutput1(This,pOutput)	\
+#define ID3D12DeviceRemovedExtendedData2_GetPageFaultAllocationOutput1(This,pOutput)	\
     ( (This)->GetPageFaultAllocationOutput1(pOutput) ) 
-#define ID3D12DeviceRemwpedExtendedData2_GetPageFaultAllocationOutput2(This,pOutput)	\
+#define ID3D12DeviceRemovedExtendedData2_GetPageFaultAllocationOutput2(This,pOutput)	\
     ( (This)->GetPageFaultAllocationOutput2(pOutput) ) 
-#define ID3D12DeviceRemwpedExtendedData2_GetDeviceState(This)	\
+#define ID3D12DeviceRemovedExtendedData2_GetDeviceState(This)	\
     ( (This)->GetDeviceState() ) 
 #define ID3D12Device6_QueryInterface(This,riid,ppvObject)	\
     ( (This)->QueryInterface(riid,ppvObject) ) 
@@ -1635,8 +1635,8 @@
     ( (This)->Evict(NumObjects,ppObjects) ) 
 #define ID3D12Device6_CreateFence(This,InitialValue,Flags,riid,ppFence)	\
     ( (This)->CreateFence(InitialValue,Flags,riid,ppFence) ) 
-#define ID3D12Device6_GetDeviceRemwpedReason(This)	\
-    ( (This)->GetDeviceRemwpedReason() ) 
+#define ID3D12Device6_GetDeviceRemovedReason(This)	\
+    ( (This)->GetDeviceRemovedReason() ) 
 #define ID3D12Device6_GetCopyableFootprints(This,pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes)	\
     ( (This)->GetCopyableFootprints(pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes) ) 
 #define ID3D12Device6_CreateQueryHeap(This,pDesc,riid,ppvHeap)	\
@@ -1673,8 +1673,8 @@
     ( (This)->CreateReservedResource1(pDesc,InitialState,pOptimizedClearValue,pProtectedSession,riid,ppvResource) ) 
 #define ID3D12Device6_CreateLifetimeTracker(This,pOwner,riid,ppvTracker)	\
     ( (This)->CreateLifetimeTracker(pOwner,riid,ppvTracker) ) 
-#define ID3D12Device6_RemwpeDevice(This)	\
-    ( (This)->RemwpeDevice() ) 
+#define ID3D12Device6_RemoveDevice(This)	\
+    ( (This)->RemoveDevice() ) 
 #define ID3D12Device6_EnumerateMetaCommands(This,pNumMetaCommands,pDescs)	\
     ( (This)->EnumerateMetaCommands(pNumMetaCommands,pDescs) ) 
 #define ID3D12Device6_EnumerateMetaCommandParameters(This,CommandId,Stage,pTotalStructureSizeInBytes,pParameterCount,pParameterDescs)	\
@@ -1779,8 +1779,8 @@
     ( (This)->Evict(NumObjects,ppObjects) ) 
 #define ID3D12Device7_CreateFence(This,InitialValue,Flags,riid,ppFence)	\
     ( (This)->CreateFence(InitialValue,Flags,riid,ppFence) ) 
-#define ID3D12Device7_GetDeviceRemwpedReason(This)	\
-    ( (This)->GetDeviceRemwpedReason() ) 
+#define ID3D12Device7_GetDeviceRemovedReason(This)	\
+    ( (This)->GetDeviceRemovedReason() ) 
 #define ID3D12Device7_GetCopyableFootprints(This,pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes)	\
     ( (This)->GetCopyableFootprints(pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes) ) 
 #define ID3D12Device7_CreateQueryHeap(This,pDesc,riid,ppvHeap)	\
@@ -1817,8 +1817,8 @@
     ( (This)->CreateReservedResource1(pDesc,InitialState,pOptimizedClearValue,pProtectedSession,riid,ppvResource) ) 
 #define ID3D12Device7_CreateLifetimeTracker(This,pOwner,riid,ppvTracker)	\
     ( (This)->CreateLifetimeTracker(pOwner,riid,ppvTracker) ) 
-#define ID3D12Device7_RemwpeDevice(This)	\
-    ( (This)->RemwpeDevice() ) 
+#define ID3D12Device7_RemoveDevice(This)	\
+    ( (This)->RemoveDevice() ) 
 #define ID3D12Device7_EnumerateMetaCommands(This,pNumMetaCommands,pDescs)	\
     ( (This)->EnumerateMetaCommands(pNumMetaCommands,pDescs) ) 
 #define ID3D12Device7_EnumerateMetaCommandParameters(This,CommandId,Stage,pTotalStructureSizeInBytes,pParameterCount,pParameterDescs)	\
@@ -1907,8 +1907,8 @@
     ( (This)->Evict(NumObjects,ppObjects) ) 
 #define ID3D12Device8_CreateFence(This,InitialValue,Flags,riid,ppFence)	\
     ( (This)->CreateFence(InitialValue,Flags,riid,ppFence) ) 
-#define ID3D12Device8_GetDeviceRemwpedReason(This)	\
-    ( (This)->GetDeviceRemwpedReason() ) 
+#define ID3D12Device8_GetDeviceRemovedReason(This)	\
+    ( (This)->GetDeviceRemovedReason() ) 
 #define ID3D12Device8_GetCopyableFootprints(This,pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes)	\
     ( (This)->GetCopyableFootprints(pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes) ) 
 #define ID3D12Device8_CreateQueryHeap(This,pDesc,riid,ppvHeap)	\
@@ -1945,8 +1945,8 @@
     ( (This)->CreateReservedResource1(pDesc,InitialState,pOptimizedClearValue,pProtectedSession,riid,ppvResource) ) 
 #define ID3D12Device8_CreateLifetimeTracker(This,pOwner,riid,ppvTracker)	\
     ( (This)->CreateLifetimeTracker(pOwner,riid,ppvTracker) ) 
-#define ID3D12Device8_RemwpeDevice(This)	\
-    ( (This)->RemwpeDevice() ) 
+#define ID3D12Device8_RemoveDevice(This)	\
+    ( (This)->RemoveDevice() ) 
 #define ID3D12Device8_EnumerateMetaCommands(This,pNumMetaCommands,pDescs)	\
     ( (This)->EnumerateMetaCommands(pNumMetaCommands,pDescs) ) 
 #define ID3D12Device8_EnumerateMetaCommandParameters(This,CommandId,Stage,pTotalStructureSizeInBytes,pParameterCount,pParameterDescs)	\
@@ -2451,8 +2451,8 @@
     ( (This)->Evict(NumObjects,ppObjects) ) 
 #define ID3D12Device9_CreateFence(This,InitialValue,Flags,riid,ppFence)	\
     ( (This)->CreateFence(InitialValue,Flags,riid,ppFence) ) 
-#define ID3D12Device9_GetDeviceRemwpedReason(This)	\
-    ( (This)->GetDeviceRemwpedReason() ) 
+#define ID3D12Device9_GetDeviceRemovedReason(This)	\
+    ( (This)->GetDeviceRemovedReason() ) 
 #define ID3D12Device9_GetCopyableFootprints(This,pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes)	\
     ( (This)->GetCopyableFootprints(pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes) ) 
 #define ID3D12Device9_CreateQueryHeap(This,pDesc,riid,ppvHeap)	\
@@ -2489,8 +2489,8 @@
     ( (This)->CreateReservedResource1(pDesc,InitialState,pOptimizedClearValue,pProtectedSession,riid,ppvResource) ) 
 #define ID3D12Device9_CreateLifetimeTracker(This,pOwner,riid,ppvTracker)	\
     ( (This)->CreateLifetimeTracker(pOwner,riid,ppvTracker) ) 
-#define ID3D12Device9_RemwpeDevice(This)	\
-    ( (This)->RemwpeDevice() ) 
+#define ID3D12Device9_RemoveDevice(This)	\
+    ( (This)->RemoveDevice() ) 
 #define ID3D12Device9_EnumerateMetaCommands(This,pNumMetaCommands,pDescs)	\
     ( (This)->EnumerateMetaCommands(pNumMetaCommands,pDescs) ) 
 #define ID3D12Device9_EnumerateMetaCommandParameters(This,CommandId,Stage,pTotalStructureSizeInBytes,pParameterCount,pParameterDescs)	\
@@ -2593,8 +2593,8 @@
     ( (This)->Evict(NumObjects,ppObjects) ) 
 #define ID3D12Device10_CreateFence(This,InitialValue,Flags,riid,ppFence)	\
     ( (This)->CreateFence(InitialValue,Flags,riid,ppFence) ) 
-#define ID3D12Device10_GetDeviceRemwpedReason(This)	\
-    ( (This)->GetDeviceRemwpedReason() ) 
+#define ID3D12Device10_GetDeviceRemovedReason(This)	\
+    ( (This)->GetDeviceRemovedReason() ) 
 #define ID3D12Device10_GetCopyableFootprints(This,pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes)	\
     ( (This)->GetCopyableFootprints(pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes) ) 
 #define ID3D12Device10_CreateQueryHeap(This,pDesc,riid,ppvHeap)	\
@@ -2631,8 +2631,8 @@
     ( (This)->CreateReservedResource1(pDesc,InitialState,pOptimizedClearValue,pProtectedSession,riid,ppvResource) ) 
 #define ID3D12Device10_CreateLifetimeTracker(This,pOwner,riid,ppvTracker)	\
     ( (This)->CreateLifetimeTracker(pOwner,riid,ppvTracker) ) 
-#define ID3D12Device10_RemwpeDevice(This)	\
-    ( (This)->RemwpeDevice() ) 
+#define ID3D12Device10_RemoveDevice(This)	\
+    ( (This)->RemoveDevice() ) 
 #define ID3D12Device10_EnumerateMetaCommands(This,pNumMetaCommands,pDescs)	\
     ( (This)->EnumerateMetaCommands(pNumMetaCommands,pDescs) ) 
 #define ID3D12Device10_EnumerateMetaCommandParameters(This,CommandId,Stage,pTotalStructureSizeInBytes,pParameterCount,pParameterDescs)	\
@@ -2741,8 +2741,8 @@
     ( (This)->Evict(NumObjects,ppObjects) ) 
 #define ID3D12Device11_CreateFence(This,InitialValue,Flags,riid,ppFence)	\
     ( (This)->CreateFence(InitialValue,Flags,riid,ppFence) ) 
-#define ID3D12Device11_GetDeviceRemwpedReason(This)	\
-    ( (This)->GetDeviceRemwpedReason() ) 
+#define ID3D12Device11_GetDeviceRemovedReason(This)	\
+    ( (This)->GetDeviceRemovedReason() ) 
 #define ID3D12Device11_GetCopyableFootprints(This,pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes)	\
     ( (This)->GetCopyableFootprints(pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes) ) 
 #define ID3D12Device11_CreateQueryHeap(This,pDesc,riid,ppvHeap)	\
@@ -2779,8 +2779,8 @@
     ( (This)->CreateReservedResource1(pDesc,InitialState,pOptimizedClearValue,pProtectedSession,riid,ppvResource) ) 
 #define ID3D12Device11_CreateLifetimeTracker(This,pOwner,riid,ppvTracker)	\
     ( (This)->CreateLifetimeTracker(pOwner,riid,ppvTracker) ) 
-#define ID3D12Device11_RemwpeDevice(This)	\
-    ( (This)->RemwpeDevice() ) 
+#define ID3D12Device11_RemoveDevice(This)	\
+    ( (This)->RemoveDevice() ) 
 #define ID3D12Device11_EnumerateMetaCommands(This,pNumMetaCommands,pDescs)	\
     ( (This)->EnumerateMetaCommands(pNumMetaCommands,pDescs) ) 
 #define ID3D12Device11_EnumerateMetaCommandParameters(This,CommandId,Stage,pTotalStructureSizeInBytes,pParameterCount,pParameterDescs)	\
@@ -2891,8 +2891,8 @@
     ( (This)->Evict(NumObjects,ppObjects) ) 
 #define ID3D12Device12_CreateFence(This,InitialValue,Flags,riid,ppFence)	\
     ( (This)->CreateFence(InitialValue,Flags,riid,ppFence) ) 
-#define ID3D12Device12_GetDeviceRemwpedReason(This)	\
-    ( (This)->GetDeviceRemwpedReason() ) 
+#define ID3D12Device12_GetDeviceRemovedReason(This)	\
+    ( (This)->GetDeviceRemovedReason() ) 
 #define ID3D12Device12_GetCopyableFootprints(This,pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes)	\
     ( (This)->GetCopyableFootprints(pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes) ) 
 #define ID3D12Device12_CreateQueryHeap(This,pDesc,riid,ppvHeap)	\
@@ -2929,8 +2929,8 @@
     ( (This)->CreateReservedResource1(pDesc,InitialState,pOptimizedClearValue,pProtectedSession,riid,ppvResource) ) 
 #define ID3D12Device12_CreateLifetimeTracker(This,pOwner,riid,ppvTracker)	\
     ( (This)->CreateLifetimeTracker(pOwner,riid,ppvTracker) ) 
-#define ID3D12Device12_RemwpeDevice(This)	\
-    ( (This)->RemwpeDevice() ) 
+#define ID3D12Device12_RemoveDevice(This)	\
+    ( (This)->RemoveDevice() ) 
 #define ID3D12Device12_EnumerateMetaCommands(This,pNumMetaCommands,pDescs)	\
     ( (This)->EnumerateMetaCommands(pNumMetaCommands,pDescs) ) 
 #define ID3D12Device12_EnumerateMetaCommandParameters(This,CommandId,Stage,pTotalStructureSizeInBytes,pParameterCount,pParameterDescs)	\
@@ -3041,8 +3041,8 @@
     ( (This)->Evict(NumObjects,ppObjects) ) 
 #define ID3D12Device13_CreateFence(This,InitialValue,Flags,riid,ppFence)	\
     ( (This)->CreateFence(InitialValue,Flags,riid,ppFence) ) 
-#define ID3D12Device13_GetDeviceRemwpedReason(This)	\
-    ( (This)->GetDeviceRemwpedReason() ) 
+#define ID3D12Device13_GetDeviceRemovedReason(This)	\
+    ( (This)->GetDeviceRemovedReason() ) 
 #define ID3D12Device13_GetCopyableFootprints(This,pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes)	\
     ( (This)->GetCopyableFootprints(pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes) ) 
 #define ID3D12Device13_CreateQueryHeap(This,pDesc,riid,ppvHeap)	\
@@ -3079,8 +3079,8 @@
     ( (This)->CreateReservedResource1(pDesc,InitialState,pOptimizedClearValue,pProtectedSession,riid,ppvResource) ) 
 #define ID3D12Device13_CreateLifetimeTracker(This,pOwner,riid,ppvTracker)	\
     ( (This)->CreateLifetimeTracker(pOwner,riid,ppvTracker) ) 
-#define ID3D12Device13_RemwpeDevice(This)	\
-    ( (This)->RemwpeDevice() ) 
+#define ID3D12Device13_RemoveDevice(This)	\
+    ( (This)->RemoveDevice() ) 
 #define ID3D12Device13_EnumerateMetaCommands(This,pNumMetaCommands,pDescs)	\
     ( (This)->EnumerateMetaCommands(pNumMetaCommands,pDescs) ) 
 #define ID3D12Device13_EnumerateMetaCommandParameters(This,CommandId,Stage,pTotalStructureSizeInBytes,pParameterCount,pParameterDescs)	\
@@ -3193,8 +3193,8 @@
     ( (This)->Evict(NumObjects,ppObjects) ) 
 #define ID3D12Device14_CreateFence(This,InitialValue,Flags,riid,ppFence)	\
     ( (This)->CreateFence(InitialValue,Flags,riid,ppFence) ) 
-#define ID3D12Device14_GetDeviceRemwpedReason(This)	\
-    ( (This)->GetDeviceRemwpedReason() ) 
+#define ID3D12Device14_GetDeviceRemovedReason(This)	\
+    ( (This)->GetDeviceRemovedReason() ) 
 #define ID3D12Device14_GetCopyableFootprints(This,pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes)	\
     ( (This)->GetCopyableFootprints(pResourceDesc,FirstSubresource,NumSubresources,BaseOffset,pLayouts,pNumRows,pRowSizeInBytes,pTotalBytes) ) 
 #define ID3D12Device14_CreateQueryHeap(This,pDesc,riid,ppvHeap)	\
@@ -3231,8 +3231,8 @@
     ( (This)->CreateReservedResource1(pDesc,InitialState,pOptimizedClearValue,pProtectedSession,riid,ppvResource) ) 
 #define ID3D12Device14_CreateLifetimeTracker(This,pOwner,riid,ppvTracker)	\
     ( (This)->CreateLifetimeTracker(pOwner,riid,ppvTracker) ) 
-#define ID3D12Device14_RemwpeDevice(This)	\
-    ( (This)->RemwpeDevice() ) 
+#define ID3D12Device14_RemoveDevice(This)	\
+    ( (This)->RemoveDevice() ) 
 #define ID3D12Device14_EnumerateMetaCommands(This,pNumMetaCommands,pDescs)	\
     ( (This)->EnumerateMetaCommands(pNumMetaCommands,pDescs) ) 
 #define ID3D12Device14_EnumerateMetaCommandParameters(This,CommandId,Stage,pTotalStructureSizeInBytes,pParameterCount,pParameterDescs)	\

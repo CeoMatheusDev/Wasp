@@ -3,7 +3,7 @@ ERROR: 0:7: 'vertex input arrays' : not supported with this profile: es
 ERROR: 0:8: 'in' : cannot be a structure 
 ERROR: 0:8: 's' : A structure containing an array is not allowed as input in ES 
 ERROR: 0:8: 'vertex input arrays' : not supported with this profile: es
-ERROR: 0:8: 'location' : wperlapping use of location 10
+ERROR: 0:8: 'location' : overlapping use of location 10
 ERROR: 0:12: 'layout' : cannot specify matrix layout on a variable declaration 
 ERROR: 0:12: 'layout' : cannot specify packing on a variable declaration 
 ERROR: 0:19: 'badf' : member of uniform or buffer block cannot have an auxiliary or interpolation qualifier 
@@ -18,7 +18,7 @@ ERROR: 0:42: 'location qualifier on output' : not supported for this version or 
 ERROR: 0:50: 'shared' : not supported for this version or the enabled extensions 
 ERROR: 0:50: 'shared' : not supported in this stage: vertex
 ERROR: 0:54: 'layout' : cannot specify packing on a variable declaration 
-ERROR: 0:57: 'location' : wperlapping use of location 40
+ERROR: 0:57: 'location' : overlapping use of location 40
 ERROR: 20 compilation errors.  No code generated.
 
 
@@ -27,7 +27,7 @@ ERROR: node is still EOpNull!
 0:44  Function Definition: main( ( global void)
 0:44    Function Parameters: 
 0:46    Sequence
-0:46      mwpe second child to first child ( temp highp 4-component vector of float)
+0:46      move second child to first child ( temp highp 4-component vector of float)
 0:46        'pos' ( smooth out highp 4-component vector of float)
 0:46        vector-times-matrix ( temp highp 4-component vector of float)
 0:46          'p' (layout( location=3) in highp 4-component vector of float)
@@ -55,7 +55,7 @@ ERROR: node is still EOpNull!
 0:46              'anon@0' (layout( row_major shared) uniform block{layout( row_major shared) uniform bool b, layout( row_major shared) uniform highp 4X4 matrix of float t2m})
 0:46              Constant:
 0:46                1 (const uint)
-0:47      mwpe second child to first child ( temp highp 3-component vector of float)
+0:47      move second child to first child ( temp highp 3-component vector of float)
 0:47        'color' ( smooth out highp 3-component vector of float)
 0:47        vector-times-matrix ( temp highp 3-component vector of float)
 0:47          'c' (layout( location=7) in highp 3-component vector of float)
@@ -91,7 +91,7 @@ ERROR: node is still EOpNull!
 0:44  Function Definition: main( ( global void)
 0:44    Function Parameters: 
 0:46    Sequence
-0:46      mwpe second child to first child ( temp highp 4-component vector of float)
+0:46      move second child to first child ( temp highp 4-component vector of float)
 0:46        'pos' ( smooth out highp 4-component vector of float)
 0:46        vector-times-matrix ( temp highp 4-component vector of float)
 0:46          'p' (layout( location=3) in highp 4-component vector of float)
@@ -119,7 +119,7 @@ ERROR: node is still EOpNull!
 0:46              'anon@0' (layout( row_major shared) uniform block{layout( row_major shared) uniform bool b, layout( row_major shared) uniform highp 4X4 matrix of float t2m})
 0:46              Constant:
 0:46                1 (const uint)
-0:47      mwpe second child to first child ( temp highp 3-component vector of float)
+0:47      move second child to first child ( temp highp 3-component vector of float)
 0:47        'color' ( smooth out highp 3-component vector of float)
 0:47        vector-times-matrix ( temp highp 3-component vector of float)
 0:47          'c' (layout( location=7) in highp 3-component vector of float)

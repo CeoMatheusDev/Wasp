@@ -1,7 +1,7 @@
 /*
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -219,7 +219,7 @@ static int FlipCamera(void)
 
             if (texture) {
                 SDL_DestroyTexture(texture);
-                texture = NULL;  /* will rebuild when new camera is apprwped. */
+                texture = NULL;  /* will rebuild when new camera is approved. */
             }
 
             PickCameraSpec(nextcam, &spec);
@@ -259,8 +259,8 @@ SDL_AppResult SDL_AppEvent(void *appstate, SDL_Event *event)
             SDL_Log("Quit!");
             return SDL_APP_SUCCESS;
 
-        case SDL_EVENT_CAMERA_DEVICE_APPRWPED:
-            SDL_Log("Camera apprwped!");
+        case SDL_EVENT_CAMERA_DEVICE_APPROVED:
+            SDL_Log("Camera approved!");
             SDL_CameraSpec camera_spec;
             SDL_GetCameraFormat(camera, &camera_spec);
             float fps = 0;

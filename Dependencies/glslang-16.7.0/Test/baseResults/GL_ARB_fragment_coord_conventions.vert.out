@@ -6,10 +6,10 @@ Requested GL_ARB_fragment_coord_conventions
 0:22  Function Definition: main( ( global void)
 0:22    Function Parameters: 
 0:24    Sequence
-0:24      mwpe second child to first child ( temp 4-component vector of float)
+0:24      move second child to first child ( temp 4-component vector of float)
 0:24        'gl_Position' ( gl_Position 4-component vector of float Position)
 0:24        'pos' (layout( location=0) in 4-component vector of float)
-0:25      mwpe second child to first child ( temp 4-component vector of float)
+0:25      move second child to first child ( temp 4-component vector of float)
 0:25        'i' ( smooth out 4-component vector of float)
 0:25        Construct vec4 ( temp 4-component vector of float)
 0:25          component-wise multiply ( temp float)
@@ -79,10 +79,10 @@ Requested GL_ARB_fragment_coord_conventions
 0:22  Function Definition: main( ( global void)
 0:22    Function Parameters: 
 0:24    Sequence
-0:24      mwpe second child to first child ( temp 4-component vector of float)
+0:24      move second child to first child ( temp 4-component vector of float)
 0:24        'gl_Position' ( gl_Position 4-component vector of float Position)
 0:24        'pos' (layout( location=0) in 4-component vector of float)
-0:25      mwpe second child to first child ( temp 4-component vector of float)
+0:25      move second child to first child ( temp 4-component vector of float)
 0:25        'i' ( smooth out 4-component vector of float)
 0:25        Construct vec4 ( temp 4-component vector of float)
 0:25          component-wise multiply ( temp float)

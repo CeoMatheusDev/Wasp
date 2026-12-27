@@ -201,7 +201,7 @@ static void do_help()
            "  -v  list files\n" \
            "  -l  list files\n" \
            "  -d  directory to extract into\n" \
-           "  -o  wperwrite files without prompting\n" \
+           "  -o  overwrite files without prompting\n" \
            "  -p  extract crypted file using password\n\n");
 }
 
@@ -311,10 +311,10 @@ static int do_list(uf)
 }
 
 
-static int do_extract_currentfile(uf,popt_extract_without_path,popt_wperwrite,password)
+static int do_extract_currentfile(uf,popt_extract_without_path,popt_overwrite,password)
     unzFile uf;
     const int* popt_extract_without_path;
-    int* popt_wperwrite;
+    int* popt_overwrite;
     const char* password;
 {
     char filename_inzip[256];
@@ -374,7 +374,7 @@ static int do_extract_currentfile(uf,popt_extract_without_path,popt_wperwrite,pa
             printf("error %d with zipfile in unzOpenCurrentFilePassword\n",err);
         }
 
-        if (((*popt_wperwrite)==0) && (err==UNZ_OK))
+        if (((*popt_overwrite)==0) && (err==UNZ_OK))
         {
             char rep=0;
             FILE* ftestexist;
@@ -387,7 +387,7 @@ static int do_extract_currentfile(uf,popt_extract_without_path,popt_wperwrite,pa
                     char answer[128];
                     int ret;
 
-                    printf("The file %s exists. Wperwrite ? [y]es, [n]o, [A]ll: ",write_filename);
+                    printf("The file %s exists. Overwrite ? [y]es, [n]o, [A]ll: ",write_filename);
                     ret = scanf("%1s",answer);
                     if (ret != 1)
                     {
@@ -404,7 +404,7 @@ static int do_extract_currentfile(uf,popt_extract_without_path,popt_wperwrite,pa
                 skip = 1;
 
             if (rep == 'A')
-                *popt_wperwrite=1;
+                *popt_overwrite=1;
         }
 
         if ((skip==0) && (err==UNZ_OK))
@@ -473,10 +473,10 @@ static int do_extract_currentfile(uf,popt_extract_without_path,popt_wperwrite,pa
 }
 
 
-static int do_extract(uf,opt_extract_without_path,opt_wperwrite,password)
+static int do_extract(uf,opt_extract_without_path,opt_overwrite,password)
     unzFile uf;
     int opt_extract_without_path;
-    int opt_wperwrite;
+    int opt_overwrite;
     const char* password;
 {
     uLong i;
@@ -490,7 +490,7 @@ static int do_extract(uf,opt_extract_without_path,opt_wperwrite,password)
     for (i=0;i<gi.number_entry;i++)
     {
         if (do_extract_currentfile(uf,&opt_extract_without_path,
-                                      &opt_wperwrite,
+                                      &opt_overwrite,
                                       password) != UNZ_OK)
             break;
 
@@ -508,11 +508,11 @@ static int do_extract(uf,opt_extract_without_path,opt_wperwrite,password)
     return 0;
 }
 
-static int do_extract_onefile(uf,filename,opt_extract_without_path,opt_wperwrite,password)
+static int do_extract_onefile(uf,filename,opt_extract_without_path,opt_overwrite,password)
     unzFile uf;
     const char* filename;
     int opt_extract_without_path;
-    int opt_wperwrite;
+    int opt_overwrite;
     const char* password;
 {
     if (unzLocateFile(uf,filename,CASESENSITIVITY)!=UNZ_OK)
@@ -522,7 +522,7 @@ static int do_extract_onefile(uf,filename,opt_extract_without_path,opt_wperwrite
     }
 
     if (do_extract_currentfile(uf,&opt_extract_without_path,
-                                      &opt_wperwrite,
+                                      &opt_overwrite,
                                       password) == UNZ_OK)
         return 0;
     else
@@ -543,7 +543,7 @@ int main(argc,argv)
     int opt_do_list=0;
     int opt_do_extract=1;
     int opt_do_extract_withoutpath=0;
-    int opt_wperwrite=0;
+    int opt_overwrite=0;
     int opt_extractdir=0;
     const char *dirname=NULL;
     unzFile uf=NULL;
@@ -574,7 +574,7 @@ int main(argc,argv)
                     if ((c=='e') || (c=='E'))
                         opt_do_extract = opt_do_extract_withoutpath = 1;
                     if ((c=='o') || (c=='O'))
-                        opt_wperwrite=1;
+                        opt_overwrite=1;
                     if ((c=='d') || (c=='D'))
                     {
                         opt_extractdir=1;
@@ -648,9 +648,9 @@ int main(argc,argv)
         }
 
         if (filename_to_extract == NULL)
-            ret_value = do_extract(uf, opt_do_extract_withoutpath, opt_wperwrite, password);
+            ret_value = do_extract(uf, opt_do_extract_withoutpath, opt_overwrite, password);
         else
-            ret_value = do_extract_onefile(uf, filename_to_extract, opt_do_extract_withoutpath, opt_wperwrite, password);
+            ret_value = do_extract_onefile(uf, filename_to_extract, opt_do_extract_withoutpath, opt_overwrite, password);
     }
 
     unzClose(uf);

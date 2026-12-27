@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -35,15 +35,15 @@ namespace WpCore::Rendering
 		);
 
 		/**
-		* Replace the current camera data in the engine buffer by the prwpided camera
+		* Replace the current camera data in the engine buffer by the provided camera
 		* @param p_camera
 		*/
 		void SetCamera(const WpRendering::Entities::Camera& p_camera);
 
 	protected:
-		virtual void OnBeginFrame(const WpRendering::Data::FrameDescriptor& p_frameDescriptor) wperride;
-		virtual void OnEndFrame() wperride;
-		virtual void OnBeforeDraw(WpRendering::Data::PipelineState& p_pso, const WpRendering::Entities::Drawable& p_drawable) wperride;
+		virtual void OnBeginFrame(const WpRendering::Data::FrameDescriptor& p_frameDescriptor) override;
+		virtual void OnEndFrame() override;
+		virtual void OnBeforeDraw(WpRendering::Data::PipelineState& p_pso, const WpRendering::Entities::Drawable& p_drawable) override;
 
 	private:
 		// CPU mirror of the EngineUBO std140 block (see EngineUBO.wpfxh):

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -70,15 +70,15 @@ bool sweepCapsule_BoxGeom_Precise(GU_CAPSULE_SWEEP_FUNC_PARAMS)
 		if((hitFlags & PxHitFlag::ePOSITION) && sweepHit.distance!=0.0f)
 		{
 			// The sweep test doesn't compute the impact point automatically, so we have to do it here.
-			Capsule mwpedCaps = lss;
-			mwpedCaps.p0 += unitDir * sweepHit.distance;
-			mwpedCaps.p1 += unitDir * sweepHit.distance;
+			Capsule movedCaps = lss;
+			movedCaps.p0 += unitDir * sweepHit.distance;
+			movedCaps.p1 += unitDir * sweepHit.distance;
 
 			Box box;
 			buildFrom(box, pose.p, boxGeom.halfExtents, pose.q);
 
 			PxVec3 closest;
-			const PxReal d = distanceSegmentBoxSquared(mwpedCaps, box, NULL, &closest);
+			const PxReal d = distanceSegmentBoxSquared(movedCaps, box, NULL, &closest);
 			PX_UNUSED(d);
 			// Compute point on the box, after sweep
 			closest = pose.q.rotate(closest);
@@ -100,7 +100,7 @@ bool sweepBox_SphereGeom_Precise(GU_BOX_SWEEP_FUNC_PARAMS)
 	PX_ASSERT(geom.getType() == PxGeometryType::eSPHERE);
 	const PxSphereGeometry& sphereGeom = static_cast<const PxSphereGeometry&>(geom);
 
-	// PT: mwpe to relative space
+	// PT: move to relative space
 	const Box relBox(box.center - pose.p, box.extents, box.rot);
 
 	const PxReal sphereRadius = sphereGeom.radius + inflation;
@@ -119,7 +119,7 @@ bool sweepBox_SphereGeom_Precise(GU_BOX_SWEEP_FUNC_PARAMS)
 		const PxReal d = distancePointBoxSquared(newSphereCenter, relBox.center, relBox.extents, relBox.rot, &closest);
 		PX_UNUSED(d);
 		// Compute point on the box, after sweep
-		sweepHit.position = relBox.rotate(closest) + box.center + motion;	// PT: undo mwpe to local space here
+		sweepHit.position = relBox.rotate(closest) + box.center + motion;	// PT: undo move to local space here
 		sweepHit.flags |= PxHitFlag::ePOSITION;
 	}
 	return true;
@@ -134,7 +134,7 @@ bool sweepBox_CapsuleGeom_Precise(GU_BOX_SWEEP_FUNC_PARAMS)
 
 	const PxCapsuleGeometry& capsuleGeom = static_cast<const PxCapsuleGeometry&>(geom);
 
-	// PT: mwpe to relative space
+	// PT: move to relative space
 	const PxVec3 delta = box.center - pose.p;
 	Box relBox(delta, box.extents, box.rot);
 
@@ -144,7 +144,7 @@ bool sweepBox_CapsuleGeom_Precise(GU_BOX_SWEEP_FUNC_PARAMS)
 	capsule.p1 = -halfHeightVector;
 	capsule.radius = capsuleGeom.radius;
 
-	// PT: TODO: remwpe this. We convert to PxTansform here but inside sweepCapsuleBox we convert back to a matrix.
+	// PT: TODO: remove this. We convert to PxTansform here but inside sweepCapsuleBox we convert back to a matrix.
 	const PxTransform boxWorldPose(delta, boxPose_.q);
 
 	PxVec3 n;
@@ -162,7 +162,7 @@ bool sweepBox_CapsuleGeom_Precise(GU_BOX_SWEEP_FUNC_PARAMS)
 		const PxReal d = distanceSegmentBoxSquared(capsule, relBox, NULL, &closest);
 		PX_UNUSED(d);
 		// Compute point on the box, after sweep
-		sweepHit.position = relBox.transform(closest) + pose.p;	// PT: undo mwpe to local space here
+		sweepHit.position = relBox.transform(closest) + pose.p;	// PT: undo move to local space here
 		sweepHit.flags |= PxHitFlag::ePOSITION;
 	}
 	return true;
@@ -178,7 +178,7 @@ bool sweepBox_BoxGeom_Precise(GU_BOX_SWEEP_FUNC_PARAMS)
 
 	const PxBoxGeometry& boxGeom = static_cast<const PxBoxGeometry&>(geom);
 
-	// PT: mwpe to local space
+	// PT: move to local space
 	const Box relBox(box.center - pose.p, box.extents, box.rot);
 	Box staticBox;	buildFrom(staticBox, PxVec3(0), boxGeom.halfExtents, pose.q);
 
@@ -186,7 +186,7 @@ bool sweepBox_BoxGeom_Precise(GU_BOX_SWEEP_FUNC_PARAMS)
 		return false;
 
 	if(sweepHit.distance!=0.0f)
-		sweepHit.position += pose.p;	// PT: undo mwpe to local space
+		sweepHit.position += pose.p;	// PT: undo move to local space
 	return true;
 }
 
@@ -201,7 +201,7 @@ static bool sweepBoxVsTriangles(PxU32 nbTris, const PxTriangle* triangles, const
 	const bool meshBothSides = hitFlags & PxHitFlag::eMESH_BOTH_SIDES;
 	const bool doBackfaceCulling = !isDoubleSided && !meshBothSides;
 
-	// Mwpe to AABB space
+	// Move to AABB space
 	PxMat34 worldToBox;
 	computeWorldToBoxMatrix(worldToBox, box);
 
@@ -211,7 +211,7 @@ static bool sweepBoxVsTriangles(PxU32 nbTris, const PxTriangle* triangles, const
 	bool status = false;
 	sweepHit.distance = distance;	//was PX_MAX_F32, but that may trigger an assert in the caller!
 
-	const PxVec3 oneWperMotion(
+	const PxVec3 oneOverMotion(
 		localDir.x!=0.0f ? 1.0f/localMotion.x : 0.0f,
 		localDir.y!=0.0f ? 1.0f/localMotion.y : 0.0f,
 		localDir.z!=0.0f ? 1.0f/localMotion.z : 0.0f);
@@ -270,20 +270,20 @@ float localMinDist = 1.0f;
 #if PX_DEBUG
 		totalTestsReal++;
 #endif
-		// Mwpe to box space
+		// Move to box space
 		const PxTriangle currentTriangle(
 			worldToBox.transform(tri.verts[0]),
 			worldToBox.transform(tri.verts[1]),
 			worldToBox.transform(tri.verts[2]));
 
 		PxF32 t = PX_MAX_F32;		// could be better!
-		if(triBoxSweepTestBoxSpace(currentTriangle, box.extents, localMotion, oneWperMotion, localMinDist, t, doBackfaceCulling))
+		if(triBoxSweepTestBoxSpace(currentTriangle, box.extents, localMotion, oneOverMotion, localMinDist, t, doBackfaceCulling))
 		{
 			if(t < localMinDist)
 			{
-				// PT: test if shapes initially wperlap
+				// PT: test if shapes initially overlap
 				if(t==0.0f)
-					return setInitialWperlapResults(sweepHit, unitDir, triangleIndex);
+					return setInitialOverlapResults(sweepHit, unitDir, triangleIndex);
 
 				localMinDist		= t;
 				sweepHit.distance	= t * distance;
@@ -308,7 +308,7 @@ float localMinDist = 1.0f;
 		{
 			const PxTriangle& tri = triangles[sweepHit.faceIndex];
 
-			// Mwpe to box space
+			// Move to box space
 			const PxTriangle currentTriangle(
 				worldToBox.transform(tri.verts[0]),
 				worldToBox.transform(tri.verts[1]),
@@ -358,9 +358,9 @@ bool sweepBox_HeightFieldGeom_Precise(GU_BOX_SWEEP_FUNC_PARAMS)
 
 	sweepHit.distance = PX_MAX_F32;
 
-	struct LocalReport : WperlapReport
+	struct LocalReport : OverlapReport
 	{
-		virtual bool reportTouchedTris(PxU32 nb, const PxU32* indices) PX_WPERRIDE
+		virtual bool reportTouchedTris(PxU32 nb, const PxU32* indices) PX_OVERRIDE
 		{
 			for(PxU32 i=0; i<nb; i++)
 			{
@@ -405,7 +405,7 @@ bool sweepBox_HeightFieldGeom_Precise(GU_BOX_SWEEP_FUNC_PARAMS)
 	const PxU32 meshBothSides = hitFlags & PxHitFlag::eMESH_BOTH_SIDES;
 	myReport.mIsDoubleSided = (heightFieldGeom.heightFieldFlags & PxMeshGeometryFlag::eDOUBLE_SIDED) || meshBothSides;
 
-	hfUtil.wperlapAABBTriangles(pose, bounds, myReport);
+	hfUtil.overlapAABBTriangles(pose, bounds, myReport);
 
 	return myReport.mStatus;
 }

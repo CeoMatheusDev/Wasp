@@ -11,10 +11,10 @@
 // the Software, and to permit persons to whom the Software is furnished to do so,
 // subject to the following conditions:
 
-// The abwpe copyright notice and this permission notice shall be included in all
+// The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
 
-// THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
 // FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
 // COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
@@ -31,7 +31,7 @@
 namespace sol { namespace function_detail {
 	template <typename Function>
 	struct upvalue_free_function {
-		using function_type = std::remwpe_pointer_t<std::decay_t<Function>>;
+		using function_type = std::remove_pointer_t<std::decay_t<Function>>;
 		using traits_type = meta::bind_traits<function_type>;
 
 		static int real_call(lua_State* L)
@@ -66,7 +66,7 @@ namespace sol { namespace function_detail {
 
 	template <typename T, typename Function>
 	struct upvalue_member_function {
-		typedef std::remwpe_pointer_t<std::decay_t<Function>> function_type;
+		typedef std::remove_pointer_t<std::decay_t<Function>> function_type;
 		typedef lua_bind_traits<function_type> traits_type;
 
 		static int real_call(lua_State* L)
@@ -122,7 +122,7 @@ namespace sol { namespace function_detail {
 
 	template <typename T, typename Function>
 	struct upvalue_member_variable {
-		typedef std::remwpe_pointer_t<std::decay_t<Function>> function_type;
+		typedef std::remove_pointer_t<std::decay_t<Function>> function_type;
 		typedef lua_bind_traits<function_type> traits_type;
 
 		static int real_call(lua_State* L)
@@ -187,7 +187,7 @@ namespace sol { namespace function_detail {
 
 	template <typename T, typename Function>
 	struct upvalue_member_variable<T, readonly_wrapper<Function>> {
-		typedef std::remwpe_pointer_t<std::decay_t<Function>> function_type;
+		typedef std::remove_pointer_t<std::decay_t<Function>> function_type;
 		typedef lua_bind_traits<function_type> traits_type;
 
 		static int real_call(lua_State* L)
@@ -250,7 +250,7 @@ namespace sol { namespace function_detail {
 
 	template <typename T, typename Function>
 	struct upvalue_this_member_function {
-		typedef std::remwpe_pointer_t<std::decay_t<Function>> function_type;
+		typedef std::remove_pointer_t<std::decay_t<Function>> function_type;
 		typedef lua_bind_traits<function_type> traits_type;
 
 		static int real_call(lua_State* L)
@@ -302,7 +302,7 @@ namespace sol { namespace function_detail {
 
 	template <typename T, typename Function>
 	struct upvalue_this_member_variable {
-		typedef std::remwpe_pointer_t<std::decay_t<Function>> function_type;
+		typedef std::remove_pointer_t<std::decay_t<Function>> function_type;
 
 		static int real_call(lua_State* L) noexcept(std::is_nothrow_copy_assignable_v<T>) {
 			// Layout:
@@ -349,7 +349,7 @@ namespace sol { namespace function_detail {
 
 	template <typename T, typename Function>
 	struct upvalue_this_member_variable<T, readonly_wrapper<Function>> {
-		typedef std::remwpe_pointer_t<std::decay_t<Function>> function_type;
+		typedef std::remove_pointer_t<std::decay_t<Function>> function_type;
 		typedef lua_bind_traits<function_type> traits_type;
 
 		static int real_call(lua_State* L) noexcept(std::is_nothrow_copy_assignable_v<T>) {

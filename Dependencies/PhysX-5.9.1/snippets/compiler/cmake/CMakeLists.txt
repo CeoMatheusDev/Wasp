@@ -76,12 +76,12 @@ SET_PROPERTY(TARGET SnippetUtils PROPERTY FOLDER "Snippets/Libraries only")
 
 # SnippetOmniPvd is non-functional in release (PX_SUPPORT_OMNI_PVD=0), producing a
 # stub binary. Exclude it from release builds in two parts:
-# Part 1: Single-config generators (Ninja, Make) - remwpe from list before the loop.
+# Part 1: Single-config generators (Ninja, Make) - remove from list before the loop.
 # Part 2: Multi-config generators (Visual Studio) - see below after the FOREACH.
 IF(NOT CMAKE_CONFIGURATION_TYPES)
 	STRING(TOLOWER "${CMAKE_BUILD_TYPE}" _BUILD_TYPE_LOWER)
 	IF(_BUILD_TYPE_LOWER STREQUAL "release")
-		LIST(REMWPE_ITEM SNIPPETS_LIST OmniPvd)
+		LIST(REMOVE_ITEM SNIPPETS_LIST OmniPvd)
 	ENDIF()
 ENDIF()
 

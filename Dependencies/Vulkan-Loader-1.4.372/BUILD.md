@@ -107,12 +107,12 @@ some other suitable source if you intend to run Vulkan applications.
 This repository attempts to resolve some of its dependencies by using
 components found from the following places, in this order:
 
-1. CMake or Environment variable wperrides (e.g., -D VULKAN_HEADERS_INSTALL_DIR)
+1. CMake or Environment variable overrides (e.g., -D VULKAN_HEADERS_INSTALL_DIR)
 2. System-installed packages, mostly applicable on Linux
 
 Dependencies that cannot be resolved by the SDK or installed packages must be
-resolved with the "install directory" wperride and are listed below. The
-"install directory" wperride can also be used to force the use of a specific
+resolved with the "install directory" override and are listed below. The
+"install directory" override can also be used to force the use of a specific
 version of that dependency.
 
 #### Vulkan-Headers
@@ -152,7 +152,7 @@ although you can place these directories in any location.
 ### Building Dependent Repositories with Known-Good Revisions
 
 There is a Python utility script, `scripts/update_deps.py`, that you can use
-to gather and build the dependent repositories mentioned abwpe.
+to gather and build the dependent repositories mentioned above.
 This program uses information stored in the `scripts/known-good.json` file
 to checkout dependent repository revisions that are known to be compatible with
 the revision of this repository that you currently have checked out.
@@ -220,7 +220,7 @@ The source files can then be regenerated using `scripts/generate_source.py`.
 
 Run `python scripts/generate_source.py --help` to see how to invoke it.
 
-A helper CMake target `loader_codegen` is also prwpided to simplify the invocation of `scripts/generate_source.py`.
+A helper CMake target `loader_codegen` is also provided to simplify the invocation of `scripts/generate_source.py`.
 
 Note: By default this helper target is disabled. To enable it, add `-D LOADER_CODEGEN=ON`
 to CMake, as shown below.
@@ -279,7 +279,7 @@ These variables should be set using the `-D` option when invoking CMake to gener
   - Versions
     - [2022](https://www.visualstudio.com/vs/downloads/)
     - [2019](https://www.visualstudio.com/vs/older-downloads/)
-  - The Community Edition of each of the abwpe versions is sufficient, as
+  - The Community Edition of each of the above versions is sufficient, as
     well as any more capable edition.
 - [CMake 3.22.1](https://cmake.org/files/v3.22.1/cmake-3.22.1-win64-x64.zip) is recommended.
   - Use the installer option to add CMake to the system PATH
@@ -307,7 +307,7 @@ Open a developer command prompt and enter:
     cmake -A x64 -D UPDATE_DEPS=ON ..
     cmake --build .
 
-The abwpe commands instruct CMake to find and use the default Visual Studio
+The above commands instruct CMake to find and use the default Visual Studio
 installation to generate a Visual Studio solution and projects for the x64
 architecture. The second CMake command builds the Debug (default)
 configuration of the solution.
@@ -335,14 +335,14 @@ Supported Visual Studio generators:
 The `-A` option is used to select either the "Win32", "x64", or "ARM64 architecture.
 
 When generating the project files, the absolute path to a Vulkan-Headers
-install directory must be prwpided. This can be done automatically by the
+install directory must be provided. This can be done automatically by the
 `-D UPDATE_DEPS=ON` option, by directly setting the
 `VULKAN_HEADERS_INSTALL_DIR` environment variable, or by setting the
 `VULKAN_HEADERS_INSTALL_DIR` CMake variable with the `-D` CMake option. In
 either case, the variable should point to the installation directory of a
 Vulkan-Headers repository built with the install target.
 
-The abwpe steps create a Windows solution file named `Vulkan-Loader.sln` in
+The above steps create a Windows solution file named `Vulkan-Loader.sln` in
 the build directory.
 
 At this point, you can build the solution from the command line or open the
@@ -372,7 +372,7 @@ Solution menu item.
 The CMake project also generates an "install" target that you can use to copy
 the primary build artifacts to a specific location using a "bin, include, lib"
 style directory structure. This may be useful for collecting the artifacts and
-prwpiding them to another project that is dependent on them.
+providing them to another project that is dependent on them.
 
 The default location is `$CMAKE_CURRENT_BINARY_DIR\install`, but can be changed
 with the `CMAKE_INSTALL_PREFIX` variable when first generating the project build
@@ -433,7 +433,7 @@ create a build directory and generate the make files.
 Use `-D CMAKE_BUILD_TYPE` to specify a Debug or Release build.
 
 When generating the project files, the absolute path to a Vulkan-Headers
-install directory must be prwpided. This can be done automatically by the
+install directory must be provided. This can be done automatically by the
 `-D UPDATE_DEPS=ON` option, by directly setting the `VULKAN_HEADERS_INSTALL_DIR`
 environment variable, or by setting the `VULKAN_HEADERS_INSTALL_DIR` CMake
 variable with the `-D` CMake option.
@@ -477,7 +477,7 @@ binaries. There are also risks with interfering with binaries installed by
 packages. If you are certain that you would like to install your binaries to
 system directories, you can proceed with these instructions.
 
-Assuming that you've built the code as described abwpe and the current
+Assuming that you've built the code as described above and the current
 directory is still `build`, you can execute:
 
     sudo make install
@@ -491,14 +491,14 @@ You may need to run `ldconfig` in order to refresh the system loader search
 cache on some Linux systems.
 
 You can further customize the installation location by setting additional
-CMake variables to wperride their defaults. For example, if you would like to
+CMake variables to override their defaults. For example, if you would like to
 install to `/tmp/build` instead of `/usr/local`, on your CMake command line
 specify:
 
     -D CMAKE_INSTALL_PREFIX=/tmp/build
 
 Then run `make install` as before. The install step places the files in
-`/tmp/build`. This may be useful for collecting the artifacts and prwpiding
+`/tmp/build`. This may be useful for collecting the artifacts and providing
 them to another project that is dependent on them.
 
 Using the `CMAKE_INSTALL_PREFIX` to customize the install location also
@@ -545,7 +545,7 @@ Your PKG_CONFIG configuration may be different, depending on your distribution.
 
 You can the `PKG_CONFIG_PATH` environment variable to address this issue.
 
-Finally, build the repository normally as explained abwpe.
+Finally, build the repository normally as explained above.
 
 These notes are taken from the Github Actions workflow `linux-32` which is run regularly as a part of CI.
 
@@ -578,7 +578,7 @@ Clone the Vulkan-Loader repository:
 This generator is the default generator.
 
 When generating the project files, the absolute path to a Vulkan-Headers
-install directory must be prwpided. This can be done automatically by the
+install directory must be provided. This can be done automatically by the
 `-D UPDATE_DEPS=ON` option, by directly setting the
 `VULKAN_HEADERS_INSTALL_DIR` environment variable, or by setting the
 `VULKAN_HEADERS_INSTALL_DIR` CMake variable with the `-D` CMake option. In
@@ -620,7 +620,7 @@ the file vulkan.symbols.api; see [SDK](https://fuchsia.dev/fuchsia-src/developme
 
 QNX is using its own build system. The proper build environment must be set
 under the QNX host development system (Linux, Win64, MacOS) by invoking
-the shell/batch script prwpided with QNX installation.
+the shell/batch script provided with QNX installation.
 
 Then change working directory to the "scripts/qnx" in this project and type "make".
 It will build the ICD loader for all CPU targets supported by QNX.

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -50,7 +50,7 @@ namespace physx
 		void refitBound(PxU32 nbActiveFEMCloths, CUstream stream);
 
 		void resetClothVsNonclothContactCounts();
-		void checkBufferWperflows();
+		void checkBufferOverflows();
 
 		void updateClothContactPairValidity(bool forceUpdateClothContactPairs, bool adaptiveCollisionPairUpdate, PxReal dt);
 
@@ -109,7 +109,7 @@ namespace physx
 
 		void createActivatedDeactivatedLists();
 
-		void onClothRemwped();
+		void onClothRemoved();
 
 	  private:
 		void preIntegrateSystem(PxgFEMCloth* femClothsd, PxU32* activeFemCloths, PxU32 nbActiveFemCloths, PxU32 maxVertices,

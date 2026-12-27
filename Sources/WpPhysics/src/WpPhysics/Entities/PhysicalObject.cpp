@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -663,7 +663,7 @@ std::uint32_t WpPhysics::Entities::PhysicalObject::AddShape(const Settings::Shap
 	return id;
 }
 
-void WpPhysics::Entities::PhysicalObject::RemwpeShape(std::uint32_t p_shapeId)
+void WpPhysics::Entities::PhysicalObject::RemoveShape(std::uint32_t p_shapeId)
 {
 	const auto it = std::find_if(m_extraShapes.begin(), m_extraShapes.end(), [p_shapeId](const ExtraShape& p_shape)
 	{
@@ -887,7 +887,7 @@ void WpPhysics::Entities::PhysicalObject::RegisterJoint(Joint& p_joint)
 
 void WpPhysics::Entities::PhysicalObject::UnregisterJoint(Joint& p_joint)
 {
-	m_joints.erase(std::remwpe(m_joints.begin(), m_joints.end(), &p_joint), m_joints.end());
+	m_joints.erase(std::remove(m_joints.begin(), m_joints.end(), &p_joint), m_joints.end());
 }
 
 WpPhysics::Settings::BodySettings WpPhysics::Entities::PhysicalObject::DestroyBody()

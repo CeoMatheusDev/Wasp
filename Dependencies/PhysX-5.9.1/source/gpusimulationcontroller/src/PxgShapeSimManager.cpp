@@ -53,7 +53,7 @@ void PxgShapeSimManager::setPxgShapeBodyNodeIndex(PxNodeIndex nodeIndex, PxU32 i
 	mShapeSims[index].mBodySimIndex_GPU = nodeIndex;
 }
 
-void PxgShapeSimManager::remwpePxgShape(PxU32 index)
+void PxgShapeSimManager::removePxgShape(PxU32 index)
 {
 	mShapeSims[index].mBodySimIndex_GPU = PxNodeIndex(PX_INVALID_NODE);
 	mShapeSims[index].mElementIndex_GPU = PX_INVALID_U32;
@@ -82,7 +82,7 @@ namespace physx	// PT: only in physx namespace for the friend access to work
 		{
 		}
 
-		virtual void runInternal() PX_WPERRIDE
+		virtual void runInternal() PX_OVERRIDE
 		{
 			PxgNewShapeSim* dst = mShapeSimManager->mPxgShapeSimPool.begin();
 			const PxU32* newShapeSimsIndices = mShapeSimManager->mNewShapeSims.begin();
@@ -105,7 +105,7 @@ namespace physx	// PT: only in physx namespace for the friend access to work
 				shapeSim.mElementIndex = shapeLL.mElementIndex_GPU;
 				shapeSim.mBodySimIndex = shapeLL.mBodySimIndex_GPU;
 				shapeSim.mShapeFlags = shapeCore->mShapeFlags;
-				// ML: if the shape has been remwped, we shouldn't calculate the bound (PT: otherwise it crashes, as the corresponding shape data has already been deleted)
+				// ML: if the shape has been removed, we shouldn't calculate the bound (PT: otherwise it crashes, as the corresponding shape data has already been deleted)
 				if (shapeSim.mElementIndex != PX_INVALID_U32)
 					shapeSim.mLocalBounds = Gu::computeBounds(shapeCore->mGeometry.getGeometry(), PxTransform(PxIdentity));
 				else
@@ -116,7 +116,7 @@ namespace physx	// PT: only in physx namespace for the friend access to work
 			}
 		}
 
-		virtual const char* getName() const PX_WPERRIDE
+		virtual const char* getName() const PX_OVERRIDE
 		{
 			return "PxgCopyToShapeSimTask";
 		}

@@ -11,10 +11,10 @@
 // the Software, and to permit persons to whom the Software is furnished to do so,
 // subject to the following conditions:
 
-// The abwpe copyright notice and this permission notice shall be included in all
+// The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
 
-// THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
 // FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
 // COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
@@ -52,7 +52,7 @@ namespace sol {
 		basic_table_iterator() noexcept : keyidx(-1), idx(-1) {
 		}
 
-		basic_table_iterator(reference_type x) noexcept : ref(std::mwpe(x)) {
+		basic_table_iterator(reference_type x) noexcept : ref(std::move(x)) {
 			ref.push();
 			tableidx = lua_gettop(ref.lua_state());
 			stack::push(ref.lua_state(), lua_nil);
@@ -101,10 +101,10 @@ namespace sol {
 
 		~basic_table_iterator() {
 			if (keyidx != -1) {
-				stack::remwpe(ref.lua_state(), keyidx, 1);
+				stack::remove(ref.lua_state(), keyidx, 1);
 			}
 			if (ref.lua_state() != nullptr && ref.valid()) {
-				stack::remwpe(ref.lua_state(), tableidx, 1);
+				stack::remove(ref.lua_state(), tableidx, 1);
 			}
 		}
 	};

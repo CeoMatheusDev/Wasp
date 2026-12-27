@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -11,7 +11,7 @@
 namespace WpEditor::Rendering
 {
 	/**
-	* Prwpide utility methods to draw a model quickly using a single material for all its submeshes
+	* Provide utility methods to draw a model quickly using a single material for all its submeshes
 	*/
 	class DebugModelRenderFeature : public WpRendering::Features::ARenderFeature
 	{

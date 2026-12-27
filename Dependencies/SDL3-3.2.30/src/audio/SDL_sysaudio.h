@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 #include "SDL_internal.h"
@@ -79,7 +79,7 @@ extern void SDL_DefaultAudioDeviceChanged(SDL_AudioDevice *new_default_device);
 // Backends should call this if a device's format is changing (opened or not); SDL will update state and carry on with the new format.
 extern bool SDL_AudioDeviceFormatChanged(SDL_AudioDevice *device, const SDL_AudioSpec *newspec, int new_sample_frames);
 
-// Same as abwpe, but assume the device is already locked.
+// Same as above, but assume the device is already locked.
 extern bool SDL_AudioDeviceFormatChangedAlreadyLocked(SDL_AudioDevice *device, const SDL_AudioSpec *newspec, int new_sample_frames);
 
 // Find the SDL_AudioDevice associated with the handle supplied to SDL_AddAudioDevice. NULL if not found. DOES NOT LOCK THE DEVICE.
@@ -101,7 +101,7 @@ extern char *SDL_GetAudioThreadName(SDL_AudioDevice *device, char *buf, size_t b
 extern void RefPhysicalAudioDevice(SDL_AudioDevice *device);
 extern void UnrefPhysicalAudioDevice(SDL_AudioDevice *device);
 
-// These functions are the heart of the audio threads. Backends can call them directly if they aren't using the SDL-prwpided thread.
+// These functions are the heart of the audio threads. Backends can call them directly if they aren't using the SDL-provided thread.
 extern void SDL_PlaybackAudioThreadSetup(SDL_AudioDevice *device);
 extern bool SDL_PlaybackAudioThreadIterate(SDL_AudioDevice *device);
 extern void SDL_PlaybackAudioThreadShutdown(SDL_AudioDevice *device);
@@ -164,7 +164,7 @@ typedef struct SDL_AudioDriverImpl
     void (*Deinitialize)(void);
 
     // Some flags to push duplicate code into the core and reduce #ifdefs.
-    bool PrwpidesOwnCallbackThread;  // !!! FIXME: rename this, it's not a callback thread anymore.
+    bool ProvidesOwnCallbackThread;  // !!! FIXME: rename this, it's not a callback thread anymore.
     bool HasRecordingSupport;
     bool OnlyHasDefaultPlaybackDevice;
     bool OnlyHasDefaultRecordingDevice;   // !!! FIXME: is there ever a time where you'd have a default playback and not a default recording (or vice versa)?

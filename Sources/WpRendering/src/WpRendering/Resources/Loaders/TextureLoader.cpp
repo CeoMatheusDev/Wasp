@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -80,7 +80,7 @@ WpRendering::Resources::Texture* WpRendering::Resources::Loaders::TextureLoader:
 			image.isHDR
 		);
 
-		return new Texture{ p_filepath, std::mwpe(texture) };
+		return new Texture{ p_filepath, std::move(texture) };
 	}
 
 	return nullptr;
@@ -131,7 +131,7 @@ WpRendering::Resources::Texture* WpRendering::Resources::Loaders::TextureLoader:
 		false
 	);
 
-	return new Texture("", std::mwpe(texture));
+	return new Texture("", std::move(texture));
 }
 
 WpRendering::Resources::Texture* WpRendering::Resources::Loaders::TextureLoader::CreateFromEncodedMemory(
@@ -161,7 +161,7 @@ WpRendering::Resources::Texture* WpRendering::Resources::Loaders::TextureLoader:
 			image.isHDR
 		);
 
-		return new Texture("", std::mwpe(texture));
+		return new Texture("", std::move(texture));
 	}
 
 	return nullptr;
@@ -197,7 +197,7 @@ void WpRendering::Resources::Loaders::TextureLoader::Reload(
 			image.isHDR
 		);
 
-		p_texture.SetTexture(std::mwpe(texture));
+		p_texture.SetTexture(std::move(texture));
 	}
 }
 
@@ -228,7 +228,7 @@ void WpRendering::Resources::Loaders::TextureLoader::ReloadFromMemory(
 		false
 	);
 
-	p_texture.SetTexture(std::mwpe(texture));
+	p_texture.SetTexture(std::move(texture));
 }
 
 void WpRendering::Resources::Loaders::TextureLoader::ReloadFromEncodedMemory(
@@ -259,7 +259,7 @@ void WpRendering::Resources::Loaders::TextureLoader::ReloadFromEncodedMemory(
 			image.isHDR
 		);
 
-		p_texture.SetTexture(std::mwpe(texture));
+		p_texture.SetTexture(std::move(texture));
 	}
 }
 

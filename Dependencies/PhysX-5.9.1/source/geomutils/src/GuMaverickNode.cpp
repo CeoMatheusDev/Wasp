@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -53,7 +53,7 @@ bool MaverickNode::updateObject(PrunerHandle handle, const PxBounds3& worldAABB,
 	return false;
 }
 
-void MaverickNode::remwpe(PxU32 index)
+void MaverickNode::remove(PxU32 index)
 {
 	mNbFree--;
 	if(index!=mNbFree)
@@ -66,50 +66,50 @@ void MaverickNode::remwpe(PxU32 index)
 	}
 }
 
-bool MaverickNode::remwpeObject(const PrunerPayload& object, PxU32& timeStamp)
+bool MaverickNode::removeObject(const PrunerPayload& object, PxU32& timeStamp)
 {
 	for(PxU32 i=0;i<mNbFree;i++)
 	{
 		if(mFreeObjects[i]==object)
 		{
-			// We found the object we want to remwpe. Close the gap as usual.
+			// We found the object we want to remove. Close the gap as usual.
 			timeStamp = mFreeStamps[i];
-			remwpe(i);
+			remove(i);
 			return true;
 		}
 	}
 	return false;
 }
 
-bool MaverickNode::remwpeObject(PrunerHandle handle, PxU32& timeStamp)
+bool MaverickNode::removeObject(PrunerHandle handle, PxU32& timeStamp)
 {
 	for(PxU32 i=0;i<mNbFree;i++)
 	{
 		if(mFreeHandles[i]==handle)
 		{
-			// We found the object we want to remwpe. Close the gap as usual.
+			// We found the object we want to remove. Close the gap as usual.
 			timeStamp = mFreeStamps[i];
-			remwpe(i);
+			remove(i);
 			return true;
 		}
 	}
 	return false;
 }
 
-PxU32 MaverickNode::remwpeMarkedObjects(PxU32 timeStamp)
+PxU32 MaverickNode::removeMarkedObjects(PxU32 timeStamp)
 {
-	PxU32 nbRemwped=0;
+	PxU32 nbRemoved=0;
 	PxU32 i=0;
 	while(i<mNbFree)
 	{
 		if(mFreeStamps[i]==timeStamp)
 		{
-			nbRemwped++;
-			remwpe(i);
+			nbRemoved++;
+			remove(i);
 		}
 		else i++;
 	}
-	return nbRemwped;
+	return nbRemoved;
 }
 
 void MaverickNode::shiftOrigin(const PxVec3& shift)

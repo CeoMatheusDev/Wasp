@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -114,11 +114,11 @@ struct TriangleSupport : PxGjkQuery::Support
 		v0(_v0), v1(_v1), v2(_v2), margin(_margin)
 	{}
 
-	virtual PxReal getMargin() const PX_WPERRIDE
+	virtual PxReal getMargin() const PX_OVERRIDE
 	{
 		return margin;
 	}
-	virtual PxVec3 supportLocal(const PxVec3& dir) const PX_WPERRIDE
+	virtual PxVec3 supportLocal(const PxVec3& dir) const PX_OVERRIDE
 	{
 		float d0 = dir.dot(v0), d1 = dir.dot(v1), d2 = dir.dot(v2);
 		return (d0 > d1 && d0 > d2) ? v0 : (d1 > d2) ? v1 : v2;
@@ -167,7 +167,7 @@ bool PxCustomGeometryExt::BaseConvexCallbacks::generateContacts(const PxGeometry
 	{
 		PxContactBuffer* contactBuffer;
 		ContactRecorder(PxContactBuffer& _contactBuffer) : contactBuffer(&_contactBuffer) {}
-		virtual bool recordContacts(const PxContactPoint* contactPoints, PxU32 nbContacts, PxU32 /*index*/) PX_WPERRIDE
+		virtual bool recordContacts(const PxContactPoint* contactPoints, PxU32 nbContacts, PxU32 /*index*/) PX_OVERRIDE
 		{
 			for (PxU32 i = 0; i < nbContacts; ++i)
 				contactBuffer->contact(contactPoints[i]);
@@ -182,7 +182,7 @@ bool PxCustomGeometryExt::BaseConvexCallbacks::generateContacts(const PxGeometry
 	{
 		PxU8 buffer[1024];
 		ContactCacheAllocator() { PxMemSet(buffer, 0, sizeof(buffer)); }
-		virtual PxU8* allocateCacheData(const PxU32 /*byteSize*/) PX_WPERRIDE { return reinterpret_cast<PxU8*>(size_t(buffer + 0xf) & ~0xf); }
+		virtual PxU8* allocateCacheData(const PxU32 /*byteSize*/) PX_OVERRIDE { return reinterpret_cast<PxU8*>(size_t(buffer + 0xf) & ~0xf); }
 	}
 	contactCacheAllocator;
 
@@ -256,11 +256,11 @@ bool PxCustomGeometryExt::BaseConvexCallbacks::generateContacts(const PxGeometry
 		bool hasAdjacency = (geom1.getType() != PxGeometryType::eTRIANGLEMESH || (static_cast<const PxTriangleMeshGeometry&>(geom1).triangleMesh->getTriangleMeshFlags() & PxTriangleMeshFlag::eADJACENCY_INFO));
 		PxBoxGeometry boxGeom(getLocalBounds(geom0).getExtents() + PxVec3(contactDistance + meshMargin));
 		PxU32 triangles[MAX_TRIANGLES];
-		bool wperflow = false;
+		bool overflow = false;
 		PxU32 triangleCount = (geom1.getType() == PxGeometryType::eTRIANGLEMESH) ?
-			PxMeshQuery::findWperlapTriangleMesh(boxGeom, pose0, static_cast<const PxTriangleMeshGeometry&>(geom1), pose1, triangles, MAX_TRIANGLES, 0, wperflow) :
-			PxMeshQuery::findWperlapHeightField(boxGeom, pose0, static_cast<const PxHeightFieldGeometry&>(geom1), pose1, triangles, MAX_TRIANGLES, 0, wperflow);
-		if (wperflow)
+			PxMeshQuery::findOverlapTriangleMesh(boxGeom, pose0, static_cast<const PxTriangleMeshGeometry&>(geom1), pose1, triangles, MAX_TRIANGLES, 0, overflow) :
+			PxMeshQuery::findOverlapHeightField(boxGeom, pose0, static_cast<const PxHeightFieldGeometry&>(geom1), pose1, triangles, MAX_TRIANGLES, 0, overflow);
+		if (overflow)
 			PxGetFoundation().error(PxErrorCode::eDEBUG_INFO, PX_FL, "PxCustomGeometryExt::BaseConvexCallbacks::generateContacts() Too many triangles.\n");
 		for (PxU32 i = 0; i < triangleCount; ++i)
 		{
@@ -366,7 +366,7 @@ PxU32 PxCustomGeometryExt::BaseConvexCallbacks::raycast(const PxVec3& origin, co
 	return 0;
 }
 
-bool PxCustomGeometryExt::BaseConvexCallbacks::wperlap(const PxGeometry& /*geom0*/, const PxTransform& pose0, const PxGeometry& geom1, const PxTransform& pose1, PxWperlapThreadContext*) const
+bool PxCustomGeometryExt::BaseConvexCallbacks::overlap(const PxGeometry& /*geom0*/, const PxTransform& pose0, const PxGeometry& geom1, const PxTransform& pose1, PxOverlapThreadContext*) const
 {
 	switch (geom1.getType())
 	{
@@ -376,7 +376,7 @@ bool PxCustomGeometryExt::BaseConvexCallbacks::wperlap(const PxGeometry& /*geom0
 	case PxGeometryType::eCONVEXMESH:
 	{
 		PxGjkQueryExt::ConvexGeomSupport geomSupport(geom1);
-		if (PxGjkQuery::wperlap(*this, geomSupport, pose0, pose1))
+		if (PxGjkQuery::overlap(*this, geomSupport, pose0, pose1))
 			return true;
 		break;
 	}
@@ -433,11 +433,11 @@ bool PxCustomGeometryExt::BaseConvexCallbacks::sweep(const PxVec3& unitDir, cons
 			sweepGeomPose = PxTransform(pose0.p - unitDir * maxDist * 0.5f, PxShortestRotation(PxVec3(1, 0, 0), unitDir));
 		}
 		PxU32 triangles[MAX_TRIANGLES];
-		bool wperflow = false;
+		bool overflow = false;
 		PxU32 triangleCount = (geom1.getType() == PxGeometryType::eTRIANGLEMESH) ?
-			PxMeshQuery::findWperlapTriangleMesh(sweepGeom.any(), sweepGeomPose, static_cast<const PxTriangleMeshGeometry&>(geom1), pose1, triangles, MAX_TRIANGLES, 0, wperflow) :
-			PxMeshQuery::findWperlapHeightField(sweepGeom.any(), sweepGeomPose, static_cast<const PxHeightFieldGeometry&>(geom1), pose1, triangles, MAX_TRIANGLES, 0, wperflow);
-		if(wperflow)
+			PxMeshQuery::findOverlapTriangleMesh(sweepGeom.any(), sweepGeomPose, static_cast<const PxTriangleMeshGeometry&>(geom1), pose1, triangles, MAX_TRIANGLES, 0, overflow) :
+			PxMeshQuery::findOverlapHeightField(sweepGeom.any(), sweepGeomPose, static_cast<const PxHeightFieldGeometry&>(geom1), pose1, triangles, MAX_TRIANGLES, 0, overflow);
+		if(overflow)
 			PxGetFoundation().error(PxErrorCode::eDEBUG_INFO, PX_FL, "PxCustomGeometryExt::BaseConvexCallbacks::sweep() Too many triangles.\n");
 		sweepHit.distance = PX_MAX_F32;
 		const PxTransform identityPose(PxIdentity);
@@ -484,7 +484,7 @@ bool PxCustomGeometryExt::BaseConvexCallbacks::usePersistentContactManifold(cons
 {
 	// Even if we don't use persistent manifold, we still need to set proper breakingThreshold
 	// because the other geometry still can force the PCM usage. FLT_EPSILON ensures that
-	// the contacts will be discarded and recomputed every frame if actor mwpes.
+	// the contacts will be discarded and recomputed every frame if actor moves.
 	breakingThreshold = FLT_EPSILON;
 	return false;
 }

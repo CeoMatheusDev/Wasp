@@ -2,14 +2,14 @@ hlsl.frag
 Shader version: 450
 gl_FragCoord origin is upper left
 0:? Sequence
-0:1  mwpe second child to first child (temp 4-component vector of float)
+0:1  move second child to first child (temp 4-component vector of float)
 0:1    'AmbientColor' (temp 4-component vector of float)
 0:?     Constant:
 0:?       1.000000
 0:?       0.500000
 0:?       0.000000
 0:?       1.000000
-0:2  mwpe second child to first child (temp float)
+0:2  move second child to first child (temp float)
 0:2    'AmbientIntensity' (temp float)
 0:2    Constant:
 0:2      0.100000
@@ -67,14 +67,14 @@ Linked fragment stage:
 Shader version: 450
 gl_FragCoord origin is upper left
 0:? Sequence
-0:1  mwpe second child to first child (temp 4-component vector of float)
+0:1  move second child to first child (temp 4-component vector of float)
 0:1    'AmbientColor' (temp 4-component vector of float)
 0:?     Constant:
 0:?       1.000000
 0:?       0.500000
 0:?       0.000000
 0:?       1.000000
-0:2  mwpe second child to first child (temp float)
+0:2  move second child to first child (temp float)
 0:2    'AmbientIntensity' (temp float)
 0:2    Constant:
 0:2      0.100000

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -30,7 +30,7 @@ namespace pvdsdk
 class PvdMemClient;
 class PvdProfileZoneClient;
 
-struct MetaDataPrwpider : public PvdOMMetaDataPrwpider, public PxUserAllocated
+struct MetaDataProvider : public PvdOMMetaDataProvider, public PxUserAllocated
 {
     typedef PxMutex::ScopedLock TScopedLockType;
     typedef PxHashMap<const void*, int32_t> TInstTypeMap;
@@ -39,22 +39,22 @@ struct MetaDataPrwpider : public PvdOMMetaDataPrwpider, public PxUserAllocated
 	uint32_t mRefCount;
 	TInstTypeMap mTypeMap;
 
-	MetaDataPrwpider()
-	: mMetaData(PvdObjectModelMetaData::create()), mRefCount(0), mTypeMap("MetaDataPrwpider::mTypeMap")
+	MetaDataProvider()
+	: mMetaData(PvdObjectModelMetaData::create()), mRefCount(0), mTypeMap("MetaDataProvider::mTypeMap")
 	{
 		mMetaData.addRef();
 	}
-	virtual ~MetaDataPrwpider()
+	virtual ~MetaDataProvider()
 	{
 		mMetaData.release();
 	}
 
-	virtual void addRef() PX_WPERRIDE
+	virtual void addRef() PX_OVERRIDE
 	{
 		TScopedLockType locker(mMutex);
 		++mRefCount;
 	}
-	virtual void release() PX_WPERRIDE
+	virtual void release() PX_OVERRIDE
 	{
 		{
 			TScopedLockType locker(mMutex);
@@ -64,17 +64,17 @@ struct MetaDataPrwpider : public PvdOMMetaDataPrwpider, public PxUserAllocated
 		if(!mRefCount)
 			PVD_DELETE(this);
 	}
-	virtual PvdObjectModelMetaData& lock() PX_WPERRIDE
+	virtual PvdObjectModelMetaData& lock() PX_OVERRIDE
 	{
 		mMutex.lock();
 		return mMetaData;
 	}
-	virtual void unlock() PX_WPERRIDE
+	virtual void unlock() PX_OVERRIDE
 	{
 		mMutex.unlock();
 	}
 
-	virtual bool createInstance(const NamespacedName& clsName, const void* instance) PX_WPERRIDE
+	virtual bool createInstance(const NamespacedName& clsName, const void* instance) PX_OVERRIDE
 	{
 		TScopedLockType locker(mMutex);
 		Option<ClassDescription> cls(mMetaData.findClass(clsName));
@@ -84,7 +84,7 @@ struct MetaDataPrwpider : public PvdOMMetaDataPrwpider, public PxUserAllocated
 		mTypeMap.insert(instance, instType);
 		return true;
 	}
-	virtual bool isInstanceValid(const void* instance) PX_WPERRIDE
+	virtual bool isInstanceValid(const void* instance) PX_OVERRIDE
 	{
 		TScopedLockType locker(mMutex);
 		ClassDescription classDesc;
@@ -95,14 +95,14 @@ struct MetaDataPrwpider : public PvdOMMetaDataPrwpider, public PxUserAllocated
 #endif
 		return retval;
 	}
-	virtual void destroyInstance(const void* instance) PX_WPERRIDE
+	virtual void destroyInstance(const void* instance) PX_OVERRIDE
 	{
 		{
 			TScopedLockType locker(mMutex);
 			mTypeMap.erase(instance);
 		}
 	}
-	virtual int32_t getInstanceClassType(const void* instance) PX_WPERRIDE
+	virtual int32_t getInstanceClassType(const void* instance) PX_OVERRIDE
 	{
 		TScopedLockType locker(mMutex);
 		const TInstTypeMap::Entry* entry = mTypeMap.find(instance);
@@ -112,14 +112,14 @@ struct MetaDataPrwpider : public PvdOMMetaDataPrwpider, public PxUserAllocated
 	}
 
   private:
-	MetaDataPrwpider& operator=(const MetaDataPrwpider&);
-	MetaDataPrwpider(const MetaDataPrwpider&);
+	MetaDataProvider& operator=(const MetaDataProvider&);
+	MetaDataProvider(const MetaDataProvider&);
 };
 
 //////////////////////////////////////////////////////////////////////////
 /*!
 PvdImpl is the realization of PxPvd.
-It implements the interface methods and prwpides richer functionality for advanced users or internal clients (such as
+It implements the interface methods and provides richer functionality for advanced users or internal clients (such as
 PhysX or APEX), including handler notification for clients.
 */
 //////////////////////////////////////////////////////////////////////////
@@ -135,38 +135,38 @@ class PvdImpl : public PsPvd, public PxUserAllocated
   public:
 	PvdImpl();
 	virtual ~PvdImpl();
-	virtual	void release()	PX_WPERRIDE;
+	virtual	void release()	PX_OVERRIDE;
 
-	virtual	bool connect(PxPvdTransport& transport, PxPvdInstrumentationFlags flags)	PX_WPERRIDE;
-	virtual	void disconnect()	PX_WPERRIDE;
-	virtual	bool isConnected(bool useCachedStatus = true)	PX_WPERRIDE;
-	virtual	void flush()	PX_WPERRIDE;
+	virtual	bool connect(PxPvdTransport& transport, PxPvdInstrumentationFlags flags)	PX_OVERRIDE;
+	virtual	void disconnect()	PX_OVERRIDE;
+	virtual	bool isConnected(bool useCachedStatus = true)	PX_OVERRIDE;
+	virtual	void flush()	PX_OVERRIDE;
 
-	virtual	PxPvdTransport* getTransport()	PX_WPERRIDE;
-	virtual	PxPvdInstrumentationFlags getInstrumentationFlags()	PX_WPERRIDE;
+	virtual	PxPvdTransport* getTransport()	PX_OVERRIDE;
+	virtual	PxPvdInstrumentationFlags getInstrumentationFlags()	PX_OVERRIDE;
 
-	virtual	void addClient(PvdClient* client)	PX_WPERRIDE;
-	virtual	void remwpeClient(PvdClient* client)	PX_WPERRIDE;
+	virtual	void addClient(PvdClient* client)	PX_OVERRIDE;
+	virtual	void removeClient(PvdClient* client)	PX_OVERRIDE;
 
-	virtual	PvdOMMetaDataPrwpider& getMetaDataPrwpider()	PX_WPERRIDE;
+	virtual	PvdOMMetaDataProvider& getMetaDataProvider()	PX_OVERRIDE;
 
-	virtual	bool registerObject(const void* inItem)	PX_WPERRIDE;
-	virtual	bool unRegisterObject(const void* inItem)	PX_WPERRIDE;
+	virtual	bool registerObject(const void* inItem)	PX_OVERRIDE;
+	virtual	bool unRegisterObject(const void* inItem)	PX_OVERRIDE;
 
 	//AllocationListener
-	virtual void onAllocation(size_t size, const char* typeName, const char* filename, int line, void* allocatedMemory)	PX_WPERRIDE;
-	virtual void onDeallocation(void* addr)	PX_WPERRIDE;
+	virtual void onAllocation(size_t size, const char* typeName, const char* filename, int line, void* allocatedMemory)	PX_OVERRIDE;
+	virtual void onDeallocation(void* addr)	PX_OVERRIDE;
 
-	virtual	uint64_t getNextStreamId()	PX_WPERRIDE;
+	virtual	uint64_t getNextStreamId()	PX_OVERRIDE;
 
 	static bool initialize();
 	static PvdImpl* getInstance();
 
 	// Profiling
 
-	virtual void* zoneStart(const char* eventName, bool detached, uint64_t contextId) PX_WPERRIDE;
+	virtual void* zoneStart(const char* eventName, bool detached, uint64_t contextId) PX_OVERRIDE;
 
-	virtual void zoneEnd(void* profilerData, const char *eventName, bool detached, uint64_t contextId) PX_WPERRIDE;
+	virtual void zoneEnd(void* profilerData, const char *eventName, bool detached, uint64_t contextId) PX_OVERRIDE;
 
   private:
 	void sendTransportInitialization();
@@ -174,7 +174,7 @@ class PvdImpl : public PsPvd, public PxUserAllocated
 	PxPvdTransport*						mPvdTransport;
 	physx::PxArray<PvdClient*>	mPvdClients;
 
-	MetaDataPrwpider*					mSharedMetaPrwpider; // shared between clients
+	MetaDataProvider*					mSharedMetaProvider; // shared between clients
 	ObjectRegistrar						mObjectRegistrar;
 
 	PvdMemClient*						mMemClient;

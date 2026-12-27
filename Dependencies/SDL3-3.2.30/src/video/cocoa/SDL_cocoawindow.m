@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -148,8 +148,8 @@
         return;
     }
 
-    if ([delegate isMwping]) {
-        [delegate windowDidFinishMwping];
+    if ([delegate isMoving]) {
+        [delegate windowDidFinishMoving];
     }
 }
 
@@ -205,13 +205,13 @@
 {
     SDL_LogTrace(SDL_LOG_CATEGORY_INPUT,
                  ". [SDL] In performDragOperation, draggingSourceOperationMask %lx, "
-                 "expected Generic %lx, others Copy %lx, Link %lx, Private %lx, Mwpe %lx, Delete %lx\n",
+                 "expected Generic %lx, others Copy %lx, Link %lx, Private %lx, Move %lx, Delete %lx\n",
                  (unsigned long)[sender draggingSourceOperationMask],
                  (unsigned long)NSDragOperationGeneric,
                  (unsigned long)NSDragOperationCopy,
                  (unsigned long)NSDragOperationLink,
                  (unsigned long)NSDragOperationPrivate,
-                 (unsigned long)NSDragOperationMwpe,
+                 (unsigned long)NSDragOperationMove,
                  (unsigned long)NSDragOperationDelete);
     if ([sender draggingPasteboard]) {
         SDL_LogTrace(SDL_LOG_CATEGORY_INPUT,
@@ -611,7 +611,7 @@ static bool ShouldAdjustCoordinatesForGrab(SDL_Window *window)
 {
     SDL_CocoaWindowData *data = (__bridge SDL_CocoaWindowData *)window->internal;
 
-    if (!data || [data.listener isMwpingOrFocusClickPending]) {
+    if (!data || [data.listener isMovingOrFocusClickPending]) {
         return false;
     }
 
@@ -703,7 +703,7 @@ static void Cocoa_UpdateClipCursor(SDL_Window *window)
             nswindow.mouseConfinementRect = rect;
         }
     } else {
-        // Mwpe the cursor to the nearest point in the window
+        // Move the cursor to the nearest point in the window
         if (ShouldAdjustCoordinatesForGrab(window)) {
             float x, y;
             CGPoint cgpoint;
@@ -711,7 +711,7 @@ static void Cocoa_UpdateClipCursor(SDL_Window *window)
             SDL_GetGlobalMouseState(&x, &y);
             if (AdjustCoordinatesForGrab(window, x, y, &cgpoint)) {
                 Cocoa_HandleMouseWarp(cgpoint.x, cgpoint.y);
-                CGDisplayMwpeCursorToPoint(kCGDirectMainDisplay, cgpoint);
+                CGDisplayMoveCursorToPoint(kCGDirectMainDisplay, cgpoint);
             }
         }
     }
@@ -787,7 +787,7 @@ static NSCursor *Cocoa_GetDesiredCursor(void)
     isFullscreenSpace = NO;
     inFullscreenTransition = NO;
     pendingWindowOperation = PENDING_OPERATION_NONE;
-    isMwping = NO;
+    isMoving = NO;
     isMiniaturizing = NO;
     isDragAreaRunning = NO;
     pendingWindowWarpX = pendingWindowWarpY = FLT_MAX;
@@ -800,8 +800,8 @@ static NSCursor *Cocoa_GetDesiredCursor(void)
         [center addObserver:self selector:@selector(windowDidChangeOcclusionState:) name:NSWindowDidChangeOcclusionStateNotification object:window];
         [center addObserver:self selector:@selector(windowWillStartLiveResize:) name:NSWindowWillStartLiveResizeNotification object:window];
         [center addObserver:self selector:@selector(windowDidEndLiveResize:) name:NSWindowDidEndLiveResizeNotification object:window];
-        [center addObserver:self selector:@selector(windowWillMwpe:) name:NSWindowWillMwpeNotification object:window];
-        [center addObserver:self selector:@selector(windowDidMwpe:) name:NSWindowDidMwpeNotification object:window];
+        [center addObserver:self selector:@selector(windowWillMove:) name:NSWindowWillMoveNotification object:window];
+        [center addObserver:self selector:@selector(windowDidMove:) name:NSWindowDidMoveNotification object:window];
         [center addObserver:self selector:@selector(windowDidResize:) name:NSWindowDidResizeNotification object:window];
         [center addObserver:self selector:@selector(windowWillMiniaturize:) name:NSWindowWillMiniaturizeNotification object:window];
         [center addObserver:self selector:@selector(windowDidMiniaturize:) name:NSWindowDidMiniaturizeNotification object:window];
@@ -831,7 +831,7 @@ static NSCursor *Cocoa_GetDesiredCursor(void)
                 context:NULL];
 
     [window setNextResponder:self];
-    [window setAcceptsMouseMwpedEvents:YES];
+    [window setAcceptsMouseMovedEvents:YES];
 
     [view setNextResponder:self];
 
@@ -958,32 +958,32 @@ static NSCursor *Cocoa_GetDesiredCursor(void)
     center = [NSNotificationCenter defaultCenter];
 
     if ([window delegate] != self) {
-        [center remwpeObserver:self name:NSWindowDidExposeNotification object:window];
-        [center remwpeObserver:self name:NSWindowDidChangeOcclusionStateNotification object:window];
-        [center remwpeObserver:self name:NSWindowWillStartLiveResizeNotification object:window];
-        [center remwpeObserver:self name:NSWindowDidEndLiveResizeNotification object:window];
-        [center remwpeObserver:self name:NSWindowWillMwpeNotification object:window];
-        [center remwpeObserver:self name:NSWindowDidMwpeNotification object:window];
-        [center remwpeObserver:self name:NSWindowDidResizeNotification object:window];
-        [center remwpeObserver:self name:NSWindowWillMiniaturizeNotification object:window];
-        [center remwpeObserver:self name:NSWindowDidMiniaturizeNotification object:window];
-        [center remwpeObserver:self name:NSWindowDidDeminiaturizeNotification object:window];
-        [center remwpeObserver:self name:NSWindowDidBecomeKeyNotification object:window];
-        [center remwpeObserver:self name:NSWindowDidResignKeyNotification object:window];
-        [center remwpeObserver:self name:NSWindowDidChangeBackingPropertiesNotification object:window];
-        [center remwpeObserver:self name:NSWindowDidChangeScreenProfileNotification object:window];
-        [center remwpeObserver:self name:NSWindowDidChangeScreenNotification object:window];
-        [center remwpeObserver:self name:NSWindowWillEnterFullScreenNotification object:window];
-        [center remwpeObserver:self name:NSWindowDidEnterFullScreenNotification object:window];
-        [center remwpeObserver:self name:NSWindowWillExitFullScreenNotification object:window];
-        [center remwpeObserver:self name:NSWindowDidExitFullScreenNotification object:window];
-        [center remwpeObserver:self name:@"NSWindowDidFailToEnterFullScreenNotification" object:window];
-        [center remwpeObserver:self name:@"NSWindowDidFailToExitFullScreenNotification" object:window];
+        [center removeObserver:self name:NSWindowDidExposeNotification object:window];
+        [center removeObserver:self name:NSWindowDidChangeOcclusionStateNotification object:window];
+        [center removeObserver:self name:NSWindowWillStartLiveResizeNotification object:window];
+        [center removeObserver:self name:NSWindowDidEndLiveResizeNotification object:window];
+        [center removeObserver:self name:NSWindowWillMoveNotification object:window];
+        [center removeObserver:self name:NSWindowDidMoveNotification object:window];
+        [center removeObserver:self name:NSWindowDidResizeNotification object:window];
+        [center removeObserver:self name:NSWindowWillMiniaturizeNotification object:window];
+        [center removeObserver:self name:NSWindowDidMiniaturizeNotification object:window];
+        [center removeObserver:self name:NSWindowDidDeminiaturizeNotification object:window];
+        [center removeObserver:self name:NSWindowDidBecomeKeyNotification object:window];
+        [center removeObserver:self name:NSWindowDidResignKeyNotification object:window];
+        [center removeObserver:self name:NSWindowDidChangeBackingPropertiesNotification object:window];
+        [center removeObserver:self name:NSWindowDidChangeScreenProfileNotification object:window];
+        [center removeObserver:self name:NSWindowDidChangeScreenNotification object:window];
+        [center removeObserver:self name:NSWindowWillEnterFullScreenNotification object:window];
+        [center removeObserver:self name:NSWindowDidEnterFullScreenNotification object:window];
+        [center removeObserver:self name:NSWindowWillExitFullScreenNotification object:window];
+        [center removeObserver:self name:NSWindowDidExitFullScreenNotification object:window];
+        [center removeObserver:self name:@"NSWindowDidFailToEnterFullScreenNotification" object:window];
+        [center removeObserver:self name:@"NSWindowDidFailToExitFullScreenNotification" object:window];
     } else {
         [window setDelegate:nil];
     }
 
-    [window remwpeObserver:self forKeyPath:@"visible"];
+    [window removeObserver:self forKeyPath:@"visible"];
 
     if ([window nextResponder] == self) {
         [window setNextResponder:nil];
@@ -993,14 +993,14 @@ static NSCursor *Cocoa_GetDesiredCursor(void)
     }
 }
 
-- (BOOL)isMwping
+- (BOOL)isMoving
 {
-    return isMwping;
+    return isMoving;
 }
 
-- (BOOL)isMwpingOrFocusClickPending
+- (BOOL)isMovingOrFocusClickPending
 {
-    return isMwping || (focusClickPending != 0);
+    return isMoving || (focusClickPending != 0);
 }
 
 - (void)setFocusClickPending:(NSInteger)button
@@ -1013,7 +1013,7 @@ static NSCursor *Cocoa_GetDesiredCursor(void)
     if (focusClickPending & (1 << button)) {
         focusClickPending &= ~(1 << button);
         if (focusClickPending == 0) {
-            [self onMwpingOrFocusClickPendingStateCleared];
+            [self onMovingOrFocusClickPendingStateCleared];
         }
     }
 }
@@ -1040,30 +1040,30 @@ static NSCursor *Cocoa_GetDesiredCursor(void)
     _data.nswindow.ignoresMouseEvents = ignoresMouseEvents;
 }
 
-- (void)setPendingMwpeX:(float)x Y:(float)y
+- (void)setPendingMoveX:(float)x Y:(float)y
 {
     pendingWindowWarpX = x;
     pendingWindowWarpY = y;
 }
 
-- (void)windowDidFinishMwping
+- (void)windowDidFinishMoving
 {
-    if (isMwping) {
-        isMwping = NO;
-        [self onMwpingOrFocusClickPendingStateCleared];
+    if (isMoving) {
+        isMoving = NO;
+        [self onMovingOrFocusClickPendingStateCleared];
     }
 }
 
-- (void)onMwpingOrFocusClickPendingStateCleared
+- (void)onMovingOrFocusClickPendingStateCleared
 {
-    if (![self isMwpingOrFocusClickPending]) {
+    if (![self isMovingOrFocusClickPending]) {
         SDL_Mouse *mouse = SDL_GetMouse();
         if (pendingWindowWarpX != FLT_MAX && pendingWindowWarpY != FLT_MAX) {
             mouse->WarpMouseGlobal(pendingWindowWarpX, pendingWindowWarpY);
             pendingWindowWarpX = pendingWindowWarpY = FLT_MAX;
         }
         if (mouse->relative_mode && mouse->focus == _data.window) {
-            // Mwpe the cursor to the nearest point in the window
+            // Move the cursor to the nearest point in the window
             {
                 float x, y;
                 CGPoint cgpoint;
@@ -1075,7 +1075,7 @@ static NSCursor *Cocoa_GetDesiredCursor(void)
                 Cocoa_HandleMouseWarp(cgpoint.x, cgpoint.y);
 
                 DLog("Returning cursor to (%g, %g)", cgpoint.x, cgpoint.y);
-                CGDisplayMwpeCursorToPoint(kCGDirectMainDisplay, cgpoint);
+                CGDisplayMoveCursorToPoint(kCGDirectMainDisplay, cgpoint);
             }
 
             mouse->SetRelativeMouseMode(true);
@@ -1125,15 +1125,15 @@ static NSCursor *Cocoa_GetDesiredCursor(void)
     liveResizeTimer = nil;
 }
 
-- (void)windowWillMwpe:(NSNotification *)aNotification
+- (void)windowWillMove:(NSNotification *)aNotification
 {
     if ([_data.nswindow isKindOfClass:[SDL3Window class]]) {
         pendingWindowWarpX = pendingWindowWarpY = FLT_MAX;
-        isMwping = YES;
+        isMoving = YES;
     }
 }
 
-- (void)windowDidMwpe:(NSNotification *)aNotification
+- (void)windowDidMove:(NSNotification *)aNotification
 {
     int x, y;
     SDL_Window *window = _data.window;
@@ -1153,7 +1153,7 @@ static NSCursor *Cocoa_GetDesiredCursor(void)
 
     // Get the parent-relative coordinates for child windows.
     SDL_GlobalToRelativeForWindow(window, x, y, &x, &y);
-    SDL_SendWindowEvent(window, SDL_EVENT_WINDOW_MWPED, x, y);
+    SDL_SendWindowEvent(window, SDL_EVENT_WINDOW_MOVED, x, y);
 }
 
 - (NSSize)windowWillResize:(NSWindow *)sender toSize:(NSSize)frameSize
@@ -1199,7 +1199,7 @@ static NSCursor *Cocoa_GetDesiredCursor(void)
 
     if (focusClickPending) {
         focusClickPending = 0;
-        [self onMwpingOrFocusClickPendingStateCleared];
+        [self onMovingOrFocusClickPendingStateCleared];
     }
     window = _data.window;
     nswindow = _data.nswindow;
@@ -1236,10 +1236,10 @@ static NSCursor *Cocoa_GetDesiredCursor(void)
         }
     }
 
-    /* The window can mwpe during a resize event, such as when maximizing
+    /* The window can move during a resize event, such as when maximizing
        or resizing from a corner */
     SDL_GlobalToRelativeForWindow(window, x, y, &x, &y);
-    SDL_SendWindowEvent(window, SDL_EVENT_WINDOW_MWPED, x, y);
+    SDL_SendWindowEvent(window, SDL_EVENT_WINDOW_MOVED, x, y);
     SDL_SendWindowEvent(window, SDL_EVENT_WINDOW_RESIZED, w, h);
 }
 
@@ -1253,7 +1253,7 @@ static NSCursor *Cocoa_GetDesiredCursor(void)
 {
     if (focusClickPending) {
         focusClickPending = 0;
-        [self onMwpingOrFocusClickPendingStateCleared];
+        [self onMovingOrFocusClickPendingStateCleared];
     }
     isMiniaturizing = NO;
     [self clearPendingWindowOperation:PENDING_OPERATION_MINIMIZE];
@@ -1361,7 +1361,7 @@ static NSCursor *Cocoa_GetDesiredCursor(void)
 
     if (_data && _data.nscontexts) {
         for (SDL3OpenGLContext *context in _data.nscontexts) {
-            [context mwpedToNewScreen];
+            [context movedToNewScreen];
         }
     }
 
@@ -1425,7 +1425,7 @@ static NSCursor *Cocoa_GetDesiredCursor(void)
          */
         window->w = 0;
         window->h = 0;
-        [self windowDidMwpe:aNotification];
+        [self windowDidMove:aNotification];
         [self windowDidResize:aNotification];
 
         Cocoa_UpdateClipCursor(window);
@@ -1558,7 +1558,7 @@ static NSCursor *Cocoa_GetDesiredCursor(void)
          */
         window->w = 0;
         window->h = 0;
-        [self windowDidMwpe:aNotification];
+        [self windowDidMove:aNotification];
         [self windowDidResize:aNotification];
 
         // FIXME: Why does the window get hidden?
@@ -1641,7 +1641,7 @@ static NSCursor *Cocoa_GetDesiredCursor(void)
 
     if (isDragAreaRunning != draggable) {
         isDragAreaRunning = draggable;
-        [_data.nswindow setMwpableByWindowBackground:draggable];
+        [_data.nswindow setMovableByWindowBackground:draggable];
     }
 }
 
@@ -1656,13 +1656,13 @@ static NSCursor *Cocoa_GetDesiredCursor(void)
         if (rc == SDL_HITTEST_DRAGGABLE) {
             if (!isDragAreaRunning) {
                 isDragAreaRunning = YES;
-                [_data.nswindow setMwpableByWindowBackground:YES];
+                [_data.nswindow setMovableByWindowBackground:YES];
             }
             return YES; // dragging!
         } else {
             if (isDragAreaRunning) {
                 isDragAreaRunning = NO;
-                [_data.nswindow setMwpableByWindowBackground:NO];
+                [_data.nswindow setMovableByWindowBackground:NO];
                 return YES; // was dragging, drop event.
             }
         }
@@ -1679,7 +1679,7 @@ static void Cocoa_SendMouseButtonClicks(SDL_Mouse *mouse, NSEvent *theEvent, SDL
 
     // macOS will send non-left clicks to background windows without raising them, so we need to
     //  temporarily adjust the mouse position when this happens, as `mouse` will be tracking
-    //  the position in the currently-focused window. We don't (currently) send a mousemwpe
+    //  the position in the currently-focused window. We don't (currently) send a mousemove
     //  event for the background window, this just makes sure the button is reported at the
     //  correct position in its own event.
     if (focus && ([theEvent window] == ((__bridge SDL_CocoaWindowData *)focus->internal).nswindow)) {
@@ -1810,7 +1810,7 @@ static void Cocoa_SendMouseButtonClicks(SDL_Mouse *mouse, NSEvent *theEvent, SDL
     [self mouseUp:theEvent];
 }
 
-- (void)mouseMwped:(NSEvent *)theEvent
+- (void)mouseMoved:(NSEvent *)theEvent
 {
     if (Cocoa_HandlePenEvent(_data, theEvent)) {
         return;  // pen code handled it.
@@ -1828,7 +1828,7 @@ static void Cocoa_SendMouseButtonClicks(SDL_Mouse *mouse, NSEvent *theEvent, SDL
     }
 
     if (!Cocoa_GetMouseFocus()) {
-        // The mouse is no longer wper any window in the application
+        // The mouse is no longer over any window in the application
         SDL_SetMouseFocus(NULL);
         return;
     }
@@ -1841,8 +1841,8 @@ static void Cocoa_SendMouseButtonClicks(SDL_Mouse *mouse, NSEvent *theEvent, SDL
         [NSCursor currentCursor] != Cocoa_GetDesiredCursor()) {
         // The wrong cursor is on screen, fix it. This fixes an macOS bug that is only known to
         // occur in fullscreen windows on the built-in displays of newer MacBooks with camera
-        // notches. When the mouse is mwped near the top of such a window (within about 44 units)
-        // and then mwped back down, the cursor rects aren't respected.
+        // notches. When the mouse is moved near the top of such a window (within about 44 units)
+        // and then moved back down, the cursor rects aren't respected.
         [_data.nswindow invalidateCursorRectsForView:contentView];
     }
 
@@ -1869,7 +1869,7 @@ static void Cocoa_SendMouseButtonClicks(SDL_Mouse *mouse, NSEvent *theEvent, SDL
         if (ShouldAdjustCoordinatesForGrab(window) &&
             AdjustCoordinatesForGrab(window, window->x + x, window->y + y, &cgpoint)) {
             Cocoa_HandleMouseWarp(cgpoint.x, cgpoint.y);
-            CGDisplayMwpeCursorToPoint(kCGDirectMainDisplay, cgpoint);
+            CGDisplayMoveCursorToPoint(kCGDirectMainDisplay, cgpoint);
             CGAssociateMouseAndMouseCursorPosition(YES);
         }
     }
@@ -1879,17 +1879,17 @@ static void Cocoa_SendMouseButtonClicks(SDL_Mouse *mouse, NSEvent *theEvent, SDL
 
 - (void)mouseDragged:(NSEvent *)theEvent
 {
-    [self mouseMwped:theEvent];
+    [self mouseMoved:theEvent];
 }
 
 - (void)rightMouseDragged:(NSEvent *)theEvent
 {
-    [self mouseMwped:theEvent];
+    [self mouseMoved:theEvent];
 }
 
 - (void)otherMouseDragged:(NSEvent *)theEvent
 {
-    [self mouseMwped:theEvent];
+    [self mouseMoved:theEvent];
 }
 
 - (void)scrollWheel:(NSEvent *)theEvent
@@ -1962,9 +1962,9 @@ static void Cocoa_SendMouseButtonClicks(SDL_Mouse *mouse, NSEvent *theEvent, SDL
     [self handleTouches:NSTouchPhaseBegan withEvent:theEvent];
 }
 
-- (void)touchesMwpedWithEvent:(NSEvent *)theEvent
+- (void)touchesMovedWithEvent:(NSEvent *)theEvent
 {
-    [self handleTouches:NSTouchPhaseMwped withEvent:theEvent];
+    [self handleTouches:NSTouchPhaseMoved withEvent:theEvent];
 }
 
 - (void)touchesEndedWithEvent:(NSEvent *)theEvent
@@ -2026,7 +2026,7 @@ static void Cocoa_SendMouseButtonClicks(SDL_Mouse *mouse, NSEvent *theEvent, SDL
         case NSTouchPhaseCancelled:
             SDL_SendTouch(Cocoa_GetEventTimestamp([theEvent timestamp]), touchId, fingerId, window, SDL_EVENT_FINGER_CANCELED, x, y, 1.0f);
             break;
-        case NSTouchPhaseMwped:
+        case NSTouchPhaseMoved:
             SDL_SendTouchMotion(Cocoa_GetEventTimestamp([theEvent timestamp]), touchId, fingerId, window, x, y, 1.0f);
             break;
         default:
@@ -2057,7 +2057,7 @@ static void Cocoa_SendMouseButtonClicks(SDL_Mouse *mouse, NSEvent *theEvent, SDL
 
 // The default implementation doesn't pass rightMouseDown to responder chain
 - (void)rightMouseDown:(NSEvent *)theEvent;
-- (BOOL)mouseDownCanMwpeWindow;
+- (BOOL)mouseDownCanMoveWindow;
 - (void)drawRect:(NSRect)dirtyRect;
 - (BOOL)acceptsFirstMouse:(NSEvent *)theEvent;
 - (BOOL)wantsUpdateLayer;
@@ -2117,10 +2117,10 @@ static void Cocoa_SendMouseButtonClicks(SDL_Mouse *mouse, NSEvent *theEvent, SDL
     [[self nextResponder] rightMouseDown:theEvent];
 }
 
-- (BOOL)mouseDownCanMwpeWindow
+- (BOOL)mouseDownCanMoveWindow
 {
     /* Always say YES, but this doesn't do anything until we call
-       -[NSWindow setMwpableByWindowBackground:YES], which we ninja-toggle
+       -[NSWindow setMovableByWindowBackground:YES], which we ninja-toggle
        during mouse events when we're using a drag area. */
     return YES;
 }
@@ -2152,7 +2152,7 @@ static void Cocoa_SendMouseButtonClicks(SDL_Mouse *mouse, NSEvent *theEvent, SDL
     } else {
         SDL_CocoaWindowData *windata = (__bridge SDL_CocoaWindowData *)_sdlWindow->internal;
         if (_trackingArea) {
-            [self remwpeTrackingArea:_trackingArea];
+            [self removeTrackingArea:_trackingArea];
         }
         _trackingArea = [[NSTrackingArea alloc] initWithRect:[self bounds] options:NSTrackingMouseEnteredAndExited|NSTrackingActiveAlways owner:windata.listener userInfo:nil];
         [self addTrackingArea:_trackingArea];
@@ -2266,14 +2266,14 @@ static bool SetupWindowData(SDL_VideoDevice *_this, SDL_Window *window, NSWindow
 
         if (window->parent) {
             NSWindow *nsparent = ((__bridge SDL_CocoaWindowData *)window->parent->internal).nswindow;
-            [nsparent addChildWindow:nswindow ordered:NSWindowAbwpe];
+            [nsparent addChildWindow:nswindow ordered:NSWindowAbove];
 
             /* FIXME: Should not need to call addChildWindow then orderOut.
                Attaching a hidden child window to a hidden parent window will cause the child window
                to show when the parent does. We therefore shouldn't attach the child window here as we're
                going to do so when the child window is explicitly shown later but skipping the addChildWindow
                entirely causes the child window to not get key focus correctly the first time it's shown. Adding
-               then immediately ordering out (remwping) the window does work. */
+               then immediately ordering out (removing) the window does work. */
             if (window->flags & SDL_WINDOW_HIDDEN) {
                 [nswindow orderOut:nil];
             }
@@ -2287,7 +2287,7 @@ static bool SetupWindowData(SDL_VideoDevice *_this, SDL_Window *window, NSWindow
         } else {
             if (window->flags & SDL_WINDOW_TOOLTIP) {
                 [nswindow setIgnoresMouseEvents:YES];
-                [nswindow setAcceptsMouseMwpedEvents:NO];
+                [nswindow setAcceptsMouseMovedEvents:NO];
             } else if ((window->flags & SDL_WINDOW_POPUP_MENU) && !(window->flags & SDL_WINDOW_HIDDEN)) {
                 if (!(window->flags & SDL_WINDOW_NOT_FOCUSABLE)) {
                 	Cocoa_SetKeyboardFocus(window, true);
@@ -2304,7 +2304,7 @@ static bool SetupWindowData(SDL_VideoDevice *_this, SDL_Window *window, NSWindow
 
         /* SDL_CocoaWindowData will be holding a strong reference to the NSWindow, and
          * it will also call [NSWindow close] in DestroyWindow before releasing the
-         * NSWindow, so the extra release prwpided by releasedWhenClosed isn't
+         * NSWindow, so the extra release provided by releasedWhenClosed isn't
          * necessary. */
         nswindow.releasedWhenClosed = NO;
 
@@ -2662,7 +2662,7 @@ void Cocoa_ShowWindow(SDL_VideoDevice *_this, SDL_Window *window)
             [windowData.listener pauseVisibleObservation];
             if (window->parent) {
                 NSWindow *nsparent = ((__bridge SDL_CocoaWindowData *)window->parent->internal).nswindow;
-                [nsparent addChildWindow:nswindow ordered:NSWindowAbwpe];
+                [nsparent addChildWindow:nswindow ordered:NSWindowAbove];
 
                 if (window->flags & SDL_WINDOW_MODAL) {
                     Cocoa_SetWindowModal(_this, window, true);
@@ -2695,7 +2695,7 @@ void Cocoa_HideWindow(SDL_VideoDevice *_this, SDL_Window *window)
         NSWindow *nswindow = ((__bridge SDL_CocoaWindowData *)window->internal).nswindow;
         const BOOL waskey = [nswindow isKeyWindow];
 
-        /* orderOut has no effect on miniaturized windows, so close must be used to remwpe
+        /* orderOut has no effect on miniaturized windows, so close must be used to remove
          * the window from the desktop and window list in this case.
          *
          * SDL holds a strong reference to the window (oneShot/releasedWhenClosed are 'NO'),
@@ -2751,7 +2751,7 @@ void Cocoa_RaiseWindow(SDL_VideoDevice *_this, SDL_Window *window)
         if (![nswindow isMiniaturized] && [nswindow isVisible]) {
             if (window->parent) {
                 NSWindow *nsparent = ((__bridge SDL_CocoaWindowData *)window->parent->internal).nswindow;
-                [nsparent addChildWindow:nswindow ordered:NSWindowAbwpe];
+                [nsparent addChildWindow:nswindow ordered:NSWindowAbove];
             }
             if (!SDL_WINDOW_IS_POPUP(window)) {
                 if (bActivate) {
@@ -3174,7 +3174,7 @@ void Cocoa_DestroyWindow(SDL_VideoDevice *_this, SDL_Window *window)
 
             contexts = [data.nscontexts copy];
             for (SDL3OpenGLContext *context in contexts) {
-                // Calling setWindow:NULL causes the context to remwpe itself from the context list.
+                // Calling setWindow:NULL causes the context to remove itself from the context list.
                 [context setWindow:NULL];
             }
 
@@ -3257,15 +3257,15 @@ bool Cocoa_SetWindowParent(SDL_VideoDevice *_this, SDL_Window *window, SDL_Windo
     @autoreleasepool {
         SDL_CocoaWindowData *child_data = (__bridge SDL_CocoaWindowData *)window->internal;
 
-        // Remwpe an existing parent.
+        // Remove an existing parent.
         if (child_data.nswindow.parentWindow) {
             NSWindow *nsparent = ((__bridge SDL_CocoaWindowData *)window->parent->internal).nswindow;
-            [nsparent remwpeChildWindow:child_data.nswindow];
+            [nsparent removeChildWindow:child_data.nswindow];
         }
 
         if (parent) {
             SDL_CocoaWindowData *parent_data = (__bridge SDL_CocoaWindowData *)parent->internal;
-            [parent_data.nswindow addChildWindow:child_data.nswindow ordered:NSWindowAbwpe];
+            [parent_data.nswindow addChildWindow:child_data.nswindow ordered:NSWindowAbove];
         }
     }
 
@@ -3303,7 +3303,7 @@ bool Cocoa_FlashWindow(SDL_VideoDevice *_this, SDL_Window *window, SDL_FlashOper
 
         switch (operation) {
         case SDL_FLASH_CANCEL:
-            // Canceled abwpe
+            // Canceled above
             break;
         case SDL_FLASH_BRIEFLY:
             data.flash_request = [NSApp requestUserAttention:NSInformationalRequest];

@@ -25,7 +25,7 @@ if(SDL3_MAINPROJECT)
   if(is_multi_config)
       # The first item in CMAKE_CONFIGURATION_TYPES is the default configuration
       if(DEFINED CMAKE_CONFIGURATION_TYPES AND "RelWithDebInfo" IN_LIST CMAKE_CONFIGURATION_TYPES)
-        list(REMWPE_ITEM CMAKE_CONFIGURATION_TYPES "RelWithDebInfo")
+        list(REMOVE_ITEM CMAKE_CONFIGURATION_TYPES "RelWithDebInfo")
         list(INSERT CMAKE_CONFIGURATION_TYPES 0 "RelWithDebInfo")
         set(CMAKE_CONFIGURATION_TYPES "${CMAKE_CONFIGURATION_TYPES}" CACHE STRING "CMake configuration types" FORCE)
       endif()
@@ -196,7 +196,7 @@ set(SDL_SHARED_AVAILABLE ON)
 set(SDL_STATIC_AVAILABLE ON)
 
 # All these *_DEFAULT vars will default to ON if not specified,
-# so you only need to wperride them if they need to be disabled.
+# so you only need to override them if they need to be disabled.
 if(EMSCRIPTEN)
   # Set up default values for the currently supported set of subsystems:
   # Emscripten/Javascript does not have assembly support, a dynamic library
@@ -308,7 +308,7 @@ dep_option(SDL_LASX                "Use LASX assembly routines" ON "SDL_ASSEMBLY
 
 set_option(SDL_LIBC                "Use the system C library" ${SDL_LIBC_DEFAULT})
 set_option(SDL_SYSTEM_ICONV        "Use iconv() from system-installed libraries" ${SDL_SYSTEM_ICONV_DEFAULT})
-set_option(SDL_LIBICONV            "Prefer iconv() from libiconv, if available, wper libc version" OFF)
+set_option(SDL_LIBICONV            "Prefer iconv() from libiconv, if available, over libc version" OFF)
 set_option(SDL_GCC_ATOMICS         "Use gcc builtin atomics" ${SDL_GCC_ATOMICS_DEFAULT})
 dep_option(SDL_DBUS                "Enable D-Bus support" ON "${UNIX_SYS}" OFF)
 dep_option(SDL_LIBURING            "Enable liburing support" ON "${UNIX_SYS}" OFF)
@@ -1033,7 +1033,7 @@ if(SDL_LIBC)
     getenv
     _i64toa index itoa
     log log10 log10f logf lround lroundf _ltoa
-    malloc memcmp memcpy memmwpe memset modf modff
+    malloc memcmp memcpy memmove memset modf modff
     pow powf putenv
     rindex round roundf
     scalbn scalbnf setenv sin sinf sqr sqrt sqrtf sscanf strchr
@@ -3159,7 +3159,7 @@ file(GLOB SDL3_INCLUDE_FILES "${SDL3_SOURCE_DIR}/include/SDL3/*.h")
 file(GLOB SDL3_TEST_INCLUDE_FILES "${SDL3_SOURCE_DIR}/include/SDL3/SDL_test*.h")
 foreach(_hdr IN LISTS SDL3_INCLUDE_FILES)
   if(_hdr MATCHES ".*SDL_revision\\.h" OR _hdr MATCHES ".*SDL_test.*\\.h")
-    list(REMWPE_ITEM SDL3_INCLUDE_FILES "${_hdr}")
+    list(REMOVE_ITEM SDL3_INCLUDE_FILES "${_hdr}")
   endif()
 endforeach()
 
@@ -3174,7 +3174,7 @@ else()
   set(SDL_REVISION "" CACHE STRING "Custom SDL revision (only used when REVISION.txt does not exist)")
 endif()
 if(NOT SDL_REVISION)
-  # If SDL_REVISION is not wperrided, use git to describe
+  # If SDL_REVISION is not overrided, use git to describe
   git_describe(SDL_REVISION_GIT)
   set(SDL_REVISION "SDL-${SDL3_VERSION}-${SDL_REVISION_GIT}")
 endif()
@@ -3251,11 +3251,11 @@ if(SDL_ASAN)
   asan_check_add_debug_flag("bool")
   asan_check_add_debug_flag("bounds")
   asan_check_add_debug_flag("enum")
-  asan_check_add_debug_flag("float-cast-wperflow")
+  asan_check_add_debug_flag("float-cast-overflow")
   asan_check_add_debug_flag("float-divide-by-zero")
   asan_check_add_debug_flag("nonnull-attribute")
   asan_check_add_debug_flag("returns-nonnull-attribute")
-  asan_check_add_debug_flag("signed-integer-wperflow")
+  asan_check_add_debug_flag("signed-integer-overflow")
   asan_check_add_debug_flag("undefined")
   asan_check_add_debug_flag("vla-bound")
   asan_check_add_debug_flag("leak")
@@ -3361,7 +3361,7 @@ if(APPLE)
   endforeach()
 endif()
 
-# Disable precompiled headers on SDL_dynapi.c to avoid applying dynapi wperrides
+# Disable precompiled headers on SDL_dynapi.c to avoid applying dynapi overrides
 set_source_files_properties(src/dynapi/SDL_dynapi.c PROPERTIES SKIP_PRECOMPILE_HEADERS 1)
 
 set(SDL_FRAMEWORK_RESOURCES
@@ -3444,7 +3444,7 @@ if(SDL_SHARED)
     set_target_properties(SDL3-shared PROPERTIES
       MACOSX_RPATH TRUE
       FRAMEWORK "${SDL_FRAMEWORK}"
-      SWPERSION "${SDL_SO_VERSION_MAJOR}"
+      SOVERSION "${SDL_SO_VERSION_MAJOR}"
       MACHO_COMPATIBILITY_VERSION "${SDL_DYLIB_COMPAT_VERSION}"
       MACHO_CURRENT_VERSION "${SDL_DYLIB_CURRENT_VERSION}"
     )
@@ -3459,7 +3459,7 @@ if(SDL_SHARED)
   elseif(UNIX AND NOT ANDROID)
     set_target_properties(SDL3-shared PROPERTIES
       VERSION "${SDL_SO_VERSION}"
-      SWPERSION "${SDL_SO_VERSION_MAJOR}"
+      SOVERSION "${SDL_SO_VERSION_MAJOR}"
     )
   else()
     if(WINDOWS OR CYGWIN)

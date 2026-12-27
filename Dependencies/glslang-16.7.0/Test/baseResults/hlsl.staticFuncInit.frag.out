@@ -3,12 +3,12 @@ Shader version: 500
 gl_FragCoord origin is upper left
 0:12Sequence
 0:1  Sequence
-0:1    mwpe second child to first child ( temp float)
+0:1    move second child to first child ( temp float)
 0:1      'x' ( global float)
 0:1      Constant:
 0:1        1.000000
 0:5  Sequence
-0:5    mwpe second child to first child ( temp float)
+0:5    move second child to first child ( temp float)
 0:5      'x' ( global float)
 0:5      Constant:
 0:5        2.000000
@@ -22,7 +22,7 @@ gl_FragCoord origin is upper left
 0:7      Branch: Return with expression
 0:7        'x' ( global float)
 0:12  Sequence
-0:12    mwpe second child to first child ( temp float)
+0:12    move second child to first child ( temp float)
 0:12      'x' ( global float)
 0:12      Constant:
 0:12        7.000000
@@ -55,7 +55,7 @@ gl_FragCoord origin is upper left
 0:18  Function Definition: main( ( temp void)
 0:18    Function Parameters: 
 0:?     Sequence
-0:18      mwpe second child to first child ( temp 4-component vector of float)
+0:18      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:18        Function Call: @main( ( temp 4-component vector of float)
 0:?   Linker Objects
@@ -70,12 +70,12 @@ Shader version: 500
 gl_FragCoord origin is upper left
 0:12Sequence
 0:1  Sequence
-0:1    mwpe second child to first child ( temp float)
+0:1    move second child to first child ( temp float)
 0:1      'x' ( global float)
 0:1      Constant:
 0:1        1.000000
 0:5  Sequence
-0:5    mwpe second child to first child ( temp float)
+0:5    move second child to first child ( temp float)
 0:5      'x' ( global float)
 0:5      Constant:
 0:5        2.000000
@@ -89,7 +89,7 @@ gl_FragCoord origin is upper left
 0:7      Branch: Return with expression
 0:7        'x' ( global float)
 0:12  Sequence
-0:12    mwpe second child to first child ( temp float)
+0:12    move second child to first child ( temp float)
 0:12      'x' ( global float)
 0:12      Constant:
 0:12        7.000000
@@ -122,7 +122,7 @@ gl_FragCoord origin is upper left
 0:18  Function Definition: main( ( temp void)
 0:18    Function Parameters: 
 0:?     Sequence
-0:18      mwpe second child to first child ( temp 4-component vector of float)
+0:18      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:18        Function Call: @main( ( temp 4-component vector of float)
 0:?   Linker Objects

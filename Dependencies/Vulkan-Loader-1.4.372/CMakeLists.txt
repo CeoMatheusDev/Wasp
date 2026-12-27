@@ -13,17 +13,17 @@
 # Unless required by applicable law or agreed to in writing, software
 # distributed under the License is distributed on an "AS IS" BASIS,
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language gwperning permissions and
+# See the License for the specific language governing permissions and
 # limitations under the License.
 # ~~~
 cmake_minimum_required(VERSION 3.22.1)
 
 project(VULKAN_LOADER VERSION 1.4.372 LANGUAGES C)
 
-option(CODE_CWPERAGE "Enable Code Cwperage" OFF)
-if (CODE_CWPERAGE)
-    include(scripts/CodeCwperage.cmake)
-    add_code_cwperage_all_targets()
+option(CODE_COVERAGE "Enable Code Coverage" OFF)
+if (CODE_COVERAGE)
+    include(scripts/CodeCoverage.cmake)
+    add_code_coverage_all_targets()
 endif()
 
 option(USE_CLANG_TIDY "Run clang-tidy on the loader sources as part of the build")
@@ -229,7 +229,7 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
     if(CMAKE_C_COMPILER_ID STREQUAL "GNU")
         target_compile_options(loader_common_options INTERFACE
             $<$<COMPILE_LANGUAGE::CXX,C>:-Wno-stringop-truncation>
-            $<$<COMPILE_LANGUAGE::CXX,C>:-Wno-stringop-wperflow>
+            $<$<COMPILE_LANGUAGE::CXX,C>:-Wno-stringop-overflow>
         )
         if (CMAKE_C_COMPILER_VERSION VERSION_GREATER_EQUAL 7.1)
             target_compile_options(loader_common_options INTERFACE $<$<COMPILE_LANGUAGE::CXX,C>:-Wshadow=local>) #only added in GCC 7

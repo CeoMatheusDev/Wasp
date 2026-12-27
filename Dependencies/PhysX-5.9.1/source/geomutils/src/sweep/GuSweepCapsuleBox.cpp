@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -148,9 +148,9 @@ static PxU32 extrudeBox(const PxBounds3& localBox, const PxTransform* world, con
 //
 bool Gu::sweepCapsuleBox(const Capsule& capsule, const PxTransform& boxWorldPose, const PxVec3& boxDim, const PxVec3& dir, PxReal length, PxVec3& hit, PxReal& min_dist, PxVec3& normal, PxHitFlags hitFlags)
 {
-	if(!(hitFlags & PxHitFlag::eASSUME_NO_INITIAL_WPERLAP))
+	if(!(hitFlags & PxHitFlag::eASSUME_NO_INITIAL_OVERLAP))
 	{
-		// PT: test if shapes initially wperlap
+		// PT: test if shapes initially overlap
 		if(distanceSegmentBoxSquared(capsule.p0, capsule.p1, boxWorldPose.p, boxDim, PxMat33Padded(boxWorldPose.q)) < capsule.radius*capsule.radius)
 		{
 			min_dist	= 0.0f;

@@ -63,6 +63,6 @@ hooks = [
 ]
 
 recursedeps = [
-  # buildtools prwpides clang_format.
+  # buildtools provides clang_format.
   'buildtools',
 ]

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -49,7 +49,7 @@ Sc::ArticulationSim::ArticulationSim(ArticulationCore& core, Scene& scene, BodyC
 
 Sc::ArticulationSim::~ArticulationSim()
 {
-	mScene.getSimpleIslandManager()->remwpeNode(mIslandNodeIndex);
+	mScene.getSimpleIslandManager()->removeNode(mIslandNodeIndex);
 
 	mCore.setSim(NULL);
 }
@@ -90,7 +90,7 @@ void Sc::ArticulationSim::addLoopConstraint(ConstraintSim* constraintSim)
 	mLoopConstraints.pushBack(lConstraint);
 }
 
-void Sc::ArticulationSim::remwpeLoopConstraint(ConstraintSim* constraintSim)
+void Sc::ArticulationSim::removeLoopConstraint(ConstraintSim* constraintSim)
 {
 	Dy::Constraint* constraint = &constraintSim->getLowLevelConstraint();
 
@@ -154,7 +154,7 @@ void Sc::ArticulationSim::addBody(BodySim& body, BodySim* parent, ArticulationJo
 	body.setArticulation(this, wakeCounter, shouldSleep, index);
 }
 
-void Sc::ArticulationSim::remwpeBody(BodySim& body)
+void Sc::ArticulationSim::removeBody(BodySim& body)
 {
 	for (PxU32 i = 0; i < mBodies.size(); ++i)
 	{
@@ -325,7 +325,7 @@ void Sc::ArticulationSim::putToSleep()
 		//KS - the IG deactivates bodies in parallel with the solver. It appears that under certain circumstances, the solver's integration (which performs
 		//sleep checks) could decide that the body is no longer a candidate for sleeping on the same frame that the island gen decides to deactivate the island
 		//that the body is contained in. This is a rare occurrence but the behavior we want to emulate is that of IG running before solver so we should therefore
-		//permit the IG to make the authoritative decision wper whether the body should be active or inactive.
+		//permit the IG to make the authoritative decision over whether the body should be active or inactive.
 		bodyCore.wakeCounter = 0.0f;
 		bodyCore.linearVelocity = PxVec3(0.0f);
 		bodyCore.angularVelocity = PxVec3(0.0f);

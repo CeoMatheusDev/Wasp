@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -40,7 +40,7 @@ postIslandGen mainly runs mSetEdgesConnectedTask, which:
 - calls mSimpleIslandManager->setEdgeConnected()
 - calls mSimpleIslandManager->secondPassIslandGenPart1()
 
-mSolver now first runs the parts that don't wperlap with Pxg:
+mSolver now first runs the parts that don't overlap with Pxg:
 - calls mSimpleIslandManager-secondPassIslandGenPart2()
 - calls wakeObjectsUp()
 
@@ -84,9 +84,9 @@ public:
 
 	ThirdPassTask(PxU64 contextID, SimpleIslandManager& islandManager, IslandSim& islandSim);
 
-	virtual void runInternal() PX_WPERRIDE;
+	virtual void runInternal() PX_OVERRIDE;
 
-	virtual const char* getName() const PX_WPERRIDE
+	virtual const char* getName() const PX_OVERRIDE
 	{
 		return "ThirdPassIslandGenTask";
 	}
@@ -103,9 +103,9 @@ public:
 
 	PostThirdPassTask(PxU64 contextID, SimpleIslandManager& islandManager);
 
-	virtual void runInternal() PX_WPERRIDE;
+	virtual void runInternal() PX_OVERRIDE;
 
-	virtual const char* getName() const PX_WPERRIDE
+	virtual const char* getName() const PX_OVERRIDE
 	{
 		return "PostThirdPassTask";
 	}
@@ -158,7 +158,7 @@ public:
 	~SimpleIslandManager();
 
 	PxNodeIndex	addNode(bool isActive, bool isKinematic, Node::NodeType type, void* object);
-	void		remwpeNode(const PxNodeIndex index);
+	void		removeNode(const PxNodeIndex index);
 
 	// PT: these two functions added for multithreaded implementation of Sc::Scene::islandInsertion
 	void preallocateContactManagers(PxU32 nb, EdgeIndex* handles);
@@ -173,7 +173,7 @@ public:
 	void deactivateNode(PxNodeIndex index);
 	void putNodeToSleep(PxNodeIndex index);
 
-	void remwpeConnection(EdgeIndex edgeIndex);
+	void removeConnection(EdgeIndex edgeIndex);
 	
 	void firstPassIslandGen();
 	void additionalSpeculativeActivation();

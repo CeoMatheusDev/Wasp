@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -250,7 +250,7 @@ struct PxVehicleSuspensionForceParams
 };
 
 /**
-\deprecated This API was introduced with the new Vehicle API for transition purposes but will be remwped in a future version.
+\deprecated This API was introduced with the new Vehicle API for transition purposes but will be removed in a future version.
 
 \brief Suspension force is computed by converting suspenson state to suspension force under the assumption of a linear spring.
 \see PxVehicleSuspensionLegacyForceUpdate

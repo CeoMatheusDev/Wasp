@@ -3,15 +3,15 @@
 #extension GL_3DL_array_objects : enable
 
 out Vertex {
-    vec4 Position;  // API transform/feedback will use ï¿½Vertex.Positionï¿½
+    vec4 Position;  // API transform/feedback will use “Vertex.Position”
     vec2 Texture;
-} Coords;           // shader will use ï¿½Coords.Positionï¿½
+} Coords;           // shader will use “Coords.Position”
 
 out Vertex2 {
-    vec4 Color;     // API will use ï¿½Colorï¿½
+    vec4 Color;     // API will use “Color”
 };
 
-uniform Transform {  // API uses ï¿½Transform[2]ï¿½ to refer to instance 2
+uniform Transform {  // API uses “Transform[2]” to refer to instance 2
     mat4           ModelViewMatrix;
     mat4           ModelViewProjectionMatrix;
     vec4           a[];  // array will get implicitly sized
@@ -101,9 +101,9 @@ layout (binding=2) uniform atomic_uint d2;           // offset = 4
 //layout (binding=2, offset=0)  b; // okay
 //layout (binding=1, offset=0)  c; // error, offsets must not be shared
 //                                 //        between a and c
-//layout (binding=1, offset=2)  d; // error, wperlaps offset 0 of a
+//layout (binding=1, offset=2)  d; // error, overlaps offset 0 of a
 
-flat  in vec4 gl_FrontColor;  // input to geometry shader, no ï¿½gl_in[]ï¿½
+flat  in vec4 gl_FrontColor;  // input to geometry shader, no “gl_in[]”
 flat out vec4 gl_FrontColor;  // output from geometry shader
 
 invariant gl_Position;   // make existing gl_Position be invariant

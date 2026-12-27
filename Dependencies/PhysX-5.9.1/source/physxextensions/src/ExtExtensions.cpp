@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -116,7 +116,7 @@ void addExternalSQ(PxSceneQuerySystem* added)
 	gExternalSQ->pushBack(added);
 }
 
-void remwpeExternalSQ(PxSceneQuerySystem* remwped)
+void removeExternalSQ(PxSceneQuerySystem* removed)
 {
 	if(gExternalSQ)
 	{
@@ -124,7 +124,7 @@ void remwpeExternalSQ(PxSceneQuerySystem* remwped)
 		for(PxU32 i=0;i<nb;i++)
 		{
 			PxSceneQuerySystem* sq = (*gExternalSQ)[i];
-			if(sq==remwped)
+			if(sq==removed)
 			{
 				gExternalSQ->replaceWithLast(i);
 				return;
@@ -160,7 +160,7 @@ void PxCloseExtensions()
 	if(gPvdHandler.mConnected)
 	{
 		PX_ASSERT(gPvdHandler.mPvd);
-		gPvdHandler.mPvd->remwpeClient(&gPvdHandler);
+		gPvdHandler.mPvd->removeClient(&gPvdHandler);
 		gPvdHandler.mPvd = NULL;
 	}
 #endif

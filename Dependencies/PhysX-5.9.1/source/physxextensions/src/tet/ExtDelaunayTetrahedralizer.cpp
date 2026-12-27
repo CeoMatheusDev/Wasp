@@ -277,7 +277,7 @@ static PX_FORCE_INLINE PxI32 storeNewTet(PxArray<Tetrahedron>& tets, PxArray<PxI
 	else
 	{
 		PxI32 tetId = unusedTets[unusedTets.size() - 1];
-		unusedTets.remwpe(unusedTets.size() - 1);
+		unusedTets.remove(unusedTets.size() - 1);
 		tets[tetId] = tet;
 		return tetId;
 	}
@@ -697,7 +697,7 @@ void DelaunayTetrahedralizer::insertPoints(const PxArray<PxVec3d>& inPoints, PxI
 	exportTetrahedra(tetrahedra);
 }
 
-//Code below this line is for tetmesh manipulation and not directly required to generate a Delaunay tetrahedron mesh. It is used to impmrwpe the quality of a tetrahedral mesh.
+//Code below this line is for tetmesh manipulation and not directly required to generate a Delaunay tetrahedron mesh. It is used to impmrove the quality of a tetrahedral mesh.
 
 //https://cs.nyu.edu/~panozzo/papers/SLIM-2016.pdf
 static PxF64 evaluateAmipsEnergyPow3(const PxVec3d& a, const PxVec3d& b, const PxVec3d& c, const PxVec3d& d)
@@ -831,7 +831,7 @@ PxF64 MinimizeMaxAmipsEnergy::quality(const PxArray<Tetrahedron> tetrahedraToChe
 	return maxEnergyPow3(points, tetrahedraToCheck);
 }
 
-bool MinimizeMaxAmipsEnergy::imprwped(PxF64 previousQuality, PxF64 newQuality) const
+bool MinimizeMaxAmipsEnergy::improved(PxF64 previousQuality, PxF64 newQuality) const
 {
 	return newQuality < previousQuality; //Minimize quality for Amips energy
 }
@@ -846,7 +846,7 @@ PxF64 MaximizeMinTetVolume::quality(const PxArray<Tetrahedron> tetrahedraToCheck
 	return minTetVolume(points, tetrahedraToCheck);
 }
 
-bool MaximizeMinTetVolume::imprwped(PxF64 previousQuality, PxF64 newQuality) const
+bool MaximizeMinTetVolume::improved(PxF64 previousQuality, PxF64 newQuality) const
 {
 	return newQuality > previousQuality; //Maximize quality for min volume
 }
@@ -867,12 +867,12 @@ static void fixVertexToTet(PxArray<PxI32>& vertexToTet, const PxArray<PxI32>& ne
 	}
 }
 
-static void fixNeighborhoodLocally(const PxArray<PxI32>& remwpedTets, const PxArray<PxI32>& tetIndices, const PxArray<Tetrahedron>& tets, 
+static void fixNeighborhoodLocally(const PxArray<PxI32>& removedTets, const PxArray<PxI32>& tetIndices, const PxArray<Tetrahedron>& tets, 
 	PxArray<PxI32>& neighborhood, PxArray<PxI32>* affectedFaces = NULL)
 {
-	for (PxU32 k = 0; k < remwpedTets.size(); ++k)
+	for (PxU32 k = 0; k < removedTets.size(); ++k)
 	{
-		PxI32 i = remwpedTets[k];
+		PxI32 i = removedTets[k];
 		for (PxI32 j = 0; j < 4; ++j)
 		{
 			PxI32 faceId = 4 * i + j;
@@ -1021,19 +1021,19 @@ static PX_FORCE_INLINE bool containsDuplicates(const Tetrahedron& tet)
 	return tet[0] == tet[1] || tet[0] == tet[2] || tet[0] == tet[3] || tet[1] == tet[2] || tet[1] == tet[3] || tet[2] == tet[3];
 }
 
-//Returns true if a tetmesh's edge, defined by vertex indices keep and remwpe, can be collapsed without leading to an invalid tetmesh topology
-static bool canCollapseEdge(PxI32 keep, PxI32 remwpe, const PxArray<PxVec3d>& points, 
-	const PxArray<PxI32>& tetsConnectedToKeepVertex, const PxArray<PxI32>& tetsConnectedToRemwpeVertex, const PxArray<Tetrahedron>& allTet, 
+//Returns true if a tetmesh's edge, defined by vertex indices keep and remove, can be collapsed without leading to an invalid tetmesh topology
+static bool canCollapseEdge(PxI32 keep, PxI32 remove, const PxArray<PxVec3d>& points, 
+	const PxArray<PxI32>& tetsConnectedToKeepVertex, const PxArray<PxI32>& tetsConnectedToRemoveVertex, const PxArray<Tetrahedron>& allTet, 
 	PxF64& qualityAfterCollapse, PxF64 volumeChangeThreshold = 0.1, BaseTetAnalyzer* tetAnalyzer = NULL)
 {
-	const PxArray<PxI32>& tets = tetsConnectedToRemwpeVertex;
+	const PxArray<PxI32>& tets = tetsConnectedToRemoveVertex;
 	//If a tet would get a negative volume due to the edge collapse, then this edge is not collapsible
 	for (PxU32 i = 0; i < tets.size(); ++i)
 	{
 		const Tetrahedron& tet = allTet[tets[i]];
 		if (tet[0] < 0)
 			return false;
-		if (tetFlipped(tet, remwpe, keep, points, volumeChangeThreshold))
+		if (tetFlipped(tet, remove, keep, points, volumeChangeThreshold))
 			return false;
 	}
 
@@ -1056,7 +1056,7 @@ static bool canCollapseEdge(PxI32 keep, PxI32 remwpe, const PxArray<PxVec3d>& po
 	{
 		PxI32 tetRef = *iter;
 		affectedTets.pushBack(tetRef);
-		Tetrahedron tet = getTet(allTet[tetRef], remwpe, keep);
+		Tetrahedron tet = getTet(allTet[tetRef], remove, keep);
 		if (containsDuplicates(tet))
 			continue;
 
@@ -1080,41 +1080,41 @@ static bool canCollapseEdge(PxI32 keep, PxI32 remwpe, const PxArray<PxVec3d>& po
 		return true;
 
 	qualityAfterCollapse = tetAnalyzer->quality(remainingTets);
-	return tetAnalyzer->imprwped(tetAnalyzer->quality(affectedTets), qualityAfterCollapse);
+	return tetAnalyzer->improved(tetAnalyzer->quality(affectedTets), qualityAfterCollapse);
 }
 
-bool DelaunayTetrahedralizer::canCollapseEdge(PxI32 edgeVertexToKeep, PxI32 edgeVertexToRemwpe, PxF64 volumeChangeThreshold, BaseTetAnalyzer* tetAnalyzer)
+bool DelaunayTetrahedralizer::canCollapseEdge(PxI32 edgeVertexToKeep, PxI32 edgeVertexToRemove, PxF64 volumeChangeThreshold, BaseTetAnalyzer* tetAnalyzer)
 {
 	PxF64 qualityAfterCollapse;
 	PxArray<PxI32> tetsA, tetsB;
 	stackMemory.clear();
 	::collectTetsConnectedToVertex(stackMemory.faces, stackMemory.hashSet, result, neighbors, vertexToTet, edgeVertexToKeep, tetsA);
 	stackMemory.clear();
-	::collectTetsConnectedToVertex(stackMemory.faces, stackMemory.hashSet, result, neighbors, vertexToTet, edgeVertexToRemwpe, tetsB);
-	return canCollapseEdge(edgeVertexToKeep, edgeVertexToRemwpe, tetsA, tetsB, qualityAfterCollapse, volumeChangeThreshold, tetAnalyzer);
+	::collectTetsConnectedToVertex(stackMemory.faces, stackMemory.hashSet, result, neighbors, vertexToTet, edgeVertexToRemove, tetsB);
+	return canCollapseEdge(edgeVertexToKeep, edgeVertexToRemove, tetsA, tetsB, qualityAfterCollapse, volumeChangeThreshold, tetAnalyzer);
 }
 
-bool DelaunayTetrahedralizer::canCollapseEdge(PxI32 edgeVertexAToKeep, PxI32 edgeVertexBToRemwpe, const PxArray<PxI32>& tetsConnectedToA, const PxArray<PxI32>& tetsConnectedToB,
+bool DelaunayTetrahedralizer::canCollapseEdge(PxI32 edgeVertexAToKeep, PxI32 edgeVertexBToRemove, const PxArray<PxI32>& tetsConnectedToA, const PxArray<PxI32>& tetsConnectedToB,
 	PxF64& qualityAfterCollapse, PxF64 volumeChangeThreshold, BaseTetAnalyzer* tetAnalyzer)
 {
-	return ::canCollapseEdge(edgeVertexAToKeep, edgeVertexBToRemwpe, centeredNormalizedPoints,
+	return ::canCollapseEdge(edgeVertexAToKeep, edgeVertexBToRemove, centeredNormalizedPoints,
 		tetsConnectedToA, //physx::Ext::collectTetsConnectedToVertex(result, neighbors, vertexToTet, edgeVertexAToKeep),
-		tetsConnectedToB, //physx::Ext::collectTetsConnectedToVertex(result, neighbors, vertexToTet, edgeVertexBToRemwpe),
+		tetsConnectedToB, //physx::Ext::collectTetsConnectedToVertex(result, neighbors, vertexToTet, edgeVertexBToRemove),
 		result, qualityAfterCollapse, volumeChangeThreshold, tetAnalyzer);
 }
 
-static void collapseEdge(PxI32 keep, PxI32 remwpe, const PxArray<PxI32>& tetsConnectedToKeepVertex, const PxArray<PxI32>& tetsConnectedToRemwpeVertex,
+static void collapseEdge(PxI32 keep, PxI32 remove, const PxArray<PxI32>& tetsConnectedToKeepVertex, const PxArray<PxI32>& tetsConnectedToRemoveVertex,
 	PxArray<Tetrahedron>& allTets, PxArray<PxI32>& neighborhood, PxArray<PxI32>& vertexToTet, PxArray<PxI32>& unusedTets, PxArray<PxI32>& changedTets)
 {
-	PxArray<PxI32> remwpedTets;
+	PxArray<PxI32> removedTets;
 	changedTets.clear();
 
-	const PxArray<PxI32>& tets = tetsConnectedToRemwpeVertex;
+	const PxArray<PxI32>& tets = tetsConnectedToRemoveVertex;
 	for (PxI32 i = tets.size() - 1; i >= 0; --i)
 	{
 		PxI32 tetId = tets[i];
 		Tetrahedron tet = allTets[tetId];
-		tet.replace(remwpe, keep);
+		tet.replace(remove, keep);
 		if (containsDuplicates(tet))
 		{
 			for (PxU32 j = 0; j < 4; ++j) 
@@ -1122,7 +1122,7 @@ static void collapseEdge(PxI32 keep, PxI32 remwpe, const PxArray<PxI32>& tetsCon
 				if (vertexToTet[tet[j]] == tetId) vertexToTet[tet[j]] = -1;
 				tet[j] = -1;
 			}
-			remwpedTets.pushBack(tetId);
+			removedTets.pushBack(tetId);
 			unusedTets.pushBack(tetId);
 		}
 		else
@@ -1135,13 +1135,13 @@ static void collapseEdge(PxI32 keep, PxI32 remwpe, const PxArray<PxI32>& tetsCon
 	for (PxU32 i = 0; i < tetsConnectedToKeepVertex.size(); ++i)
 	{
 		PxI32 id = tetsConnectedToKeepVertex[i];
-		if (remwpedTets.find(id) == remwpedTets.end())
+		if (removedTets.find(id) == removedTets.end())
 			changedTets.pushBack(id);
 	}
 
-	for (PxU32 i = 0; i < remwpedTets.size(); ++i)
+	for (PxU32 i = 0; i < removedTets.size(); ++i)
 	{
-		PxI32 id = remwpedTets[i];
+		PxI32 id = removedTets[i];
 		for (PxI32 j = 0; j < 4; ++j)
 		{
 			PxI32 n = neighborhood[4 * id + j];
@@ -1150,31 +1150,31 @@ static void collapseEdge(PxI32 keep, PxI32 remwpe, const PxArray<PxI32>& tetsCon
 		}
 	}
 
-	fixNeighborhoodLocally(remwpedTets, changedTets, allTets, neighborhood);
+	fixNeighborhoodLocally(removedTets, changedTets, allTets, neighborhood);
 	fixVertexToTet(vertexToTet, changedTets, allTets);
-	vertexToTet[remwpe] = -1;
+	vertexToTet[remove] = -1;
 }
 
-void DelaunayTetrahedralizer::collapseEdge(PxI32 edgeVertexToKeep, PxI32 edgeVertexToRemwpe)
+void DelaunayTetrahedralizer::collapseEdge(PxI32 edgeVertexToKeep, PxI32 edgeVertexToRemove)
 {
 	PxArray<PxI32> changedTets;
 
 	PxArray<PxI32> keepTetIds;
-	PxArray<PxI32> remwpeTetIds;
+	PxArray<PxI32> removeTetIds;
 	stackMemory.clear();
 	::collectTetsConnectedToVertex(stackMemory.faces, stackMemory.hashSet, result, neighbors, vertexToTet, edgeVertexToKeep, keepTetIds);
 	stackMemory.clear();
-	::collectTetsConnectedToVertex(stackMemory.faces, stackMemory.hashSet, result, neighbors, vertexToTet, edgeVertexToRemwpe, remwpeTetIds);
-	::collapseEdge(edgeVertexToKeep, edgeVertexToRemwpe,
+	::collectTetsConnectedToVertex(stackMemory.faces, stackMemory.hashSet, result, neighbors, vertexToTet, edgeVertexToRemove, removeTetIds);
+	::collapseEdge(edgeVertexToKeep, edgeVertexToRemove,
 		keepTetIds,
-		remwpeTetIds,
+		removeTetIds,
 		result, neighbors, vertexToTet, unusedTets, changedTets);
 }
 
-void DelaunayTetrahedralizer::collapseEdge(PxI32 edgeVertexAToKeep, PxI32 edgeVertexBToRemwpe, const PxArray<PxI32>& tetsConnectedToA, const PxArray<PxI32>& tetsConnectedToB)
+void DelaunayTetrahedralizer::collapseEdge(PxI32 edgeVertexAToKeep, PxI32 edgeVertexBToRemove, const PxArray<PxI32>& tetsConnectedToA, const PxArray<PxI32>& tetsConnectedToB)
 {
 	PxArray<PxI32> changedTets;
-	::collapseEdge(edgeVertexAToKeep, edgeVertexBToRemwpe,
+	::collapseEdge(edgeVertexAToKeep, edgeVertexBToRemove,
 		tetsConnectedToA, tetsConnectedToB,
 		result, neighbors, vertexToTet, unusedTets, changedTets);
 }
@@ -1211,7 +1211,7 @@ static bool buildRing(const PxArray<Edge>& edges, PxArray<PxI32>& result)
 			}
 			if (connector == result[0])
 			{
-				result.remwpe(result.size() - 1);
+				result.remove(result.size() - 1);
 				if (result.size() != edges.size())
 				{
 					result.clear();
@@ -1258,7 +1258,7 @@ static Edge getOtherEdge(const Tetrahedron& tet, PxI32 x, PxI32 y)
 	return Edge(-1, -1);
 }
 
-static bool remwpeEdgeByFlip(PxI32 edgeA, PxI32 edgeB, PxArray<PxI32>& faces, PxHashSet<PxI32>& hashset, PxArray<PxI32>& tetIndices,
+static bool removeEdgeByFlip(PxI32 edgeA, PxI32 edgeB, PxArray<PxI32>& faces, PxHashSet<PxI32>& hashset, PxArray<PxI32>& tetIndices,
 	PxArray<Tetrahedron>& tets, PxArray<PxVec3d>& pts, PxArray<PxI32>& unusedTets, PxArray<PxI32>& neighbors, PxArray<PxI32>& vertexToTet, 
 	BaseTetAnalyzer* qualityAnalyzer = NULL)
 {
@@ -1322,11 +1322,11 @@ static bool remwpeEdgeByFlip(PxI32 edgeA, PxI32 edgeB, PxArray<PxI32>& faces, Px
 			}
 		}
 			
-		ring.remwpe(id);
+		ring.remove(id);
 	}
 
 	//Analyze and decide if operation should be done
-	if (qualityAnalyzer != NULL && !qualityAnalyzer->imprwped(qualityAnalyzer->quality(tetIndices), qualityAnalyzer->quality(newTets))) 
+	if (qualityAnalyzer != NULL && !qualityAnalyzer->improved(qualityAnalyzer->quality(tetIndices), qualityAnalyzer->quality(newTets))) 
 		return false;
 
 	PxArray<PxI32> newTetIds;
@@ -1396,10 +1396,10 @@ static bool remwpeEdgeByFlip(PxI32 edgeA, PxI32 edgeB, PxArray<PxI32>& faces, Px
 	return true;
 }
 
-bool DelaunayTetrahedralizer::remwpeEdgeByFlip(PxI32 edgeA, PxI32 edgeB, PxArray<PxI32>& tetIndices, BaseTetAnalyzer* qualityAnalyzer)
+bool DelaunayTetrahedralizer::removeEdgeByFlip(PxI32 edgeA, PxI32 edgeB, PxArray<PxI32>& tetIndices, BaseTetAnalyzer* qualityAnalyzer)
 {
 	stackMemory.clear();
-	return ::remwpeEdgeByFlip(edgeA, edgeB, stackMemory.faces, stackMemory.hashSet, tetIndices, result, centeredNormalizedPoints, unusedTets, neighbors, vertexToTet, qualityAnalyzer);
+	return ::removeEdgeByFlip(edgeA, edgeB, stackMemory.faces, stackMemory.hashSet, tetIndices, result, centeredNormalizedPoints, unusedTets, neighbors, vertexToTet, qualityAnalyzer);
 }
 
 void DelaunayTetrahedralizer::addLockedEdges(const PxArray<Triangle>& triangles)
@@ -1464,11 +1464,11 @@ static bool previewFlip2to3(PxI32 tet1Id, PxI32 tet2Id, const PxArray<PxI32>& ne
 }
 
 static bool previewFlip(const PxArray<PxVec3d>& points, const PxArray<Tetrahedron>& tets, const PxArray<PxI32>& neighbors, PxI32 faceId, 
-	PxArray<Tetrahedron>& newTets, PxArray<PxI32>& remwpedTets,
+	PxArray<Tetrahedron>& newTets, PxArray<PxI32>& removedTets,
 	const PxHashSet<SortedTriangle, TriangleHash>& lockedFaces, const PxHashSet<PxU64>& lockedEdges)
 {
 	newTets.clear();
-	remwpedTets.clear();
+	removedTets.clear();
 
 	PxI32 neighborPointer = neighbors[faceId];
 	if (neighborPointer < 0)
@@ -1512,7 +1512,7 @@ static bool previewFlip(const PxArray<PxVec3d>& points, const PxArray<Tetrahedro
 			if (previewFlip2to3(tet1Id, tet2Id, neighbors, tets, tip1, tip2, tri, tet1, tet2, tet3))
 			{
 				newTets.pushBack(tet1); newTets.pushBack(tet2); newTets.pushBack(tet3);
-				remwpedTets.pushBack(tet1Id); remwpedTets.pushBack(tet2Id);
+				removedTets.pushBack(tet1Id); removedTets.pushBack(tet2Id);
 				return true;
 			}
 			else return true;
@@ -1531,7 +1531,7 @@ static bool previewFlip(const PxArray<PxVec3d>& points, const PxArray<Tetrahedro
 			{
 				previewFlip3to2(tip1, tip2, reflexEdgeA, reflexEdgeB, nonReflexTrianglePoint, tet1, tet2);
 				newTets.pushBack(tet1); newTets.pushBack(tet2);
-				remwpedTets.pushBack(tet1Id); remwpedTets.pushBack(tet2Id); remwpedTets.pushBack(candidate1);
+				removedTets.pushBack(tet1Id); removedTets.pushBack(tet2Id); removedTets.pushBack(candidate1);
 				return true;
 			}
 		}
@@ -1572,7 +1572,7 @@ static void previewFlip2to3(PxI32 tip1, PxI32 tip2, const Triangle& tri, Tetrahe
 	tet3 = Tetrahedron(tip2, tip1, tri[2], tri[0]);
 }
 
-bool DelaunayTetrahedralizer::recwperEdgeByFlip(PxI32 eStart, PxI32 eEnd, RecwperEdgeMemoryCache& cache)
+bool DelaunayTetrahedralizer::recoverEdgeByFlip(PxI32 eStart, PxI32 eEnd, RecoverEdgeMemoryCache& cache)
 {
 	PxArray<PxI32>& tetsStart = cache.resultStart;
 	PxArray<PxI32>& tetsEnd = cache.resultEnd;
@@ -1686,7 +1686,7 @@ void DelaunayTetrahedralizer::generateTetmeshEnforcingEdges(const PxArray<PxVec3
 	}
 
 	PxArray<PxI32> intersection;
-	RecwperEdgeMemoryCache cache;
+	RecoverEdgeMemoryCache cache;
 	while (true) {
 		PxArray<PxU64> copy;
 		copy.reserve(lockedEdges.size());
@@ -1698,7 +1698,7 @@ void DelaunayTetrahedralizer::generateTetmeshEnforcingEdges(const PxArray<PxVec3
 			PxU64 e = copy[k];
 			PxI32 a = PxI32(e >> 32);
 			PxI32 b = PxI32(e);
-			if (!recwperEdgeByFlip(a, b, cache))
+			if (!recoverEdgeByFlip(a, b, cache))
 			{
 				PxU32 id = centeredNormalizedPoints.size();
 				PxU32 i = edgeToIndex[e];
@@ -1751,11 +1751,11 @@ static PxI32 optimizeByFlipping(PxArray<PxI32>& faces, PxArray<PxI32>& neighbors
 			continue;
 
 		PxArray<Tetrahedron> newTets;
-		PxArray<PxI32> remwpedTets;
-		if (!previewFlip(points, tets, neighbors, faceId, newTets, remwpedTets, lockedFaces, lockedEdges))
+		PxArray<PxI32> removedTets;
+		if (!previewFlip(points, tets, neighbors, faceId, newTets, removedTets, lockedFaces, lockedEdges))
 			continue;
 
-		if (!qualityAnalyzer.imprwped(qualityAnalyzer.quality(remwpedTets), qualityAnalyzer.quality(newTets)))
+		if (!qualityAnalyzer.improved(qualityAnalyzer.quality(removedTets), qualityAnalyzer.quality(newTets)))
 			continue;
 
 		affectedFaces.clear();
@@ -1786,9 +1786,9 @@ static void insertPointIntoEdge(PxI32 newPointIndex, PxI32 edgeA, PxI32 edgeB, P
 	if (l == 0)
 		return;
 
-	PxArray<PxI32> remwpedTets;
+	PxArray<PxI32> removedTets;
 	for (PxU32 i = 0; i < affectedTets.size(); ++i)
-		remwpedTets.pushBack(affectedTets[i]);
+		removedTets.pushBack(affectedTets[i]);
 
 	PxArray<PxI32> newTets;
 	for (PxU32 i = 0; i < affectedTets.size(); ++i)
@@ -1819,9 +1819,9 @@ static void insertPointIntoEdge(PxI32 newPointIndex, PxI32 edgeA, PxI32 edgeB, P
 		newTets.pushBack(j);
 	}
 
-	fixNeighborhoodLocally(remwpedTets, affectedTets, tets, neighbors, affectedFaces);
+	fixNeighborhoodLocally(removedTets, affectedTets, tets, neighbors, affectedFaces);
 	fixVertexToTet(vertexToTet, newTets, tets);
-	affectedTets.remwpeRange(l, l2 - l);
+	affectedTets.removeRange(l, l2 - l);
 }
 
 void DelaunayTetrahedralizer::insertPointIntoEdge(PxI32 newPointIndex, PxI32 edgeA, PxI32 edgeB, PxArray<PxI32>& affectedTets, BaseTetAnalyzer* qualityAnalyzer)
@@ -1883,7 +1883,7 @@ bool physx::Ext::optimizeByCollapsing(DelaunayTetrahedralizer& del, const PxArra
 
 		if (qualityAnalyzer != NULL && firstOptionValid && secondOptionValid)
 		{
-			if (qualityAnalyzer->imprwped(firstQuality, secondQuality))
+			if (qualityAnalyzer->improved(firstQuality, secondQuality))
 				firstOptionValid = false;
 			else
 				secondOptionValid = false;
@@ -1931,7 +1931,7 @@ bool physx::Ext::optimizeBySwapping(DelaunayTetrahedralizer& del, const PxArray<
 			if (tetIds.size() <= 2)
 				continue; //This would mean we have a surface edge
 
-			if (del.remwpeEdgeByFlip(e.A, e.B, tetIds, qualityAnalyzer))
+			if (del.removeEdgeByFlip(e.A, e.B, tetIds, qualityAnalyzer))
 				success = true;
 		}
 	}
@@ -1959,7 +1959,7 @@ static void patternSearchOptimize(PxI32 pointToModify, PxF64 step, PxArray<PxVec
 
 			points[pointToModify] = p + dir[i] * step;
 			PxF64 s = score.quality(tetrahedra); // score();
-			if (score.imprwped(best, s))
+			if (score.improved(best, s))
 			{
 				best = s;
 				id = i;
@@ -2110,7 +2110,7 @@ void physx::Ext::optimize(DelaunayTetrahedralizer& del, PxArray<PxArray<PxI32>>&
 		optimizeByCollapsing(del, edges, pointToOriginalTriangle, numFixPoints, &qualityAnalyzer);
 			
 		//(4) Smoothing
-		//Note done here - seems not to imprwpe the quality that much
+		//Note done here - seems not to improve the quality that much
 
 		PxF64 energy = maxEnergy(del.points(), del.tetrahedra());
 		PxF64 minVol = minAbsTetVolume(del.points(), del.tetrahedra());

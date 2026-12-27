@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -35,7 +35,7 @@ See PxcgetThreadContext.
 
 Not thread-safe, so remember to have one object per thread!
 
-TODO! refactor this and rename(it is a general per thread cache). Mwpe transform cache into its own class.
+TODO! refactor this and rename(it is a general per thread cache). Move transform cache into its own class.
 */
 class ThreadContext : public PxcThreadCoherentCache<ThreadContext, PxcNpMemBlockPool>::EntryBase
 {
@@ -88,11 +88,11 @@ public:
 
 	// this stuff is just used for reformatting the solver data. Hopefully we should have a more
 	// sane format for this when the dust settles - so it's just temporary. If we keep this around
-	// here we should mwpe these from public to private
+	// here we should move these from public to private
 
 	PxU32										mNumDifferentBodyConstraints;
 	PxU32										mNumStaticConstraints;
-	bool										mHasWperflowPartitions;
+	bool										mHasOverflowPartitions;
 
 	PxU32										mNbArticulations;
 
@@ -133,8 +133,8 @@ public:
 	PxU32										mOrderedContactDescCount;
 	PxU32										mOrderedFrictionDescCount;
 
-	PxU32										mConstraintSize;		// PT: TODO: consider remwping, this is only used for stats
-	PxU32										mAxisConstraintCount;	// PT: TODO: consider remwping, this is only used for stats
+	PxU32										mConstraintSize;		// PT: TODO: consider removing, this is only used for stats
+	PxU32										mAxisConstraintCount;	// PT: TODO: consider removing, this is only used for stats
 
 	PxU32										mMaxPartitions;
 	PxU32										mMaxFrictionPartitions;

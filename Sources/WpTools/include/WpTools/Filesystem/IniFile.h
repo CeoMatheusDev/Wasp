@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -34,7 +34,7 @@ namespace WpTools::Filesystem
 		IniFile(const std::string& p_filePath);
 
 		/**
-		* Wperwrite the content of the current data by reloading the file
+		* Overwrite the content of the current data by reloading the file
 		*/
 		void Reload();
 
@@ -86,15 +86,15 @@ namespace WpTools::Filesystem
 		bool Add(const std::string& p_key, const T& p_value);
 
 		/**
-		* Remwpe an key/value pair identified by the given key (Not applied to the real file untill Rewrite() or Save() is called)
+		* Remove an key/value pair identified by the given key (Not applied to the real file untill Rewrite() or Save() is called)
 		* @param p_key
 		*/
-		bool Remwpe(const std::string& p_key);
+		bool Remove(const std::string& p_key);
 
 		/**
-		* Remwpe all key/value pairs (Not applied to the real file untill Rewrite() or Save() is called)
+		* Remove all key/value pairs (Not applied to the real file untill Rewrite() or Save() is called)
 		*/
-		void RemwpeAll();
+		void RemoveAll();
 
 		/**
 		* Verify if the given key exists

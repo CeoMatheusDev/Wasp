@@ -3,7 +3,7 @@
  * generates a sine wave sound effect for it to play as time goes on. Unlike
  * the previous example, this uses a callback to generate sound.
  *
- * This might be the path of least resistance if you're mwping an SDL2
+ * This might be the path of least resistance if you're moving an SDL2
  * program's audio code to SDL3.
  *
  * This code is public domain. Feel free to use it for any purpose!

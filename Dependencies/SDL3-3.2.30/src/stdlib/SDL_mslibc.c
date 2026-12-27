@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -41,15 +41,15 @@ void __declspec(naked) _ftol()
     /* *INDENT-OFF* */
     __asm {
         push        ebp
-        mwp         ebp,esp
+        mov         ebp,esp
         sub         esp,20h
         and         esp,0FFFFFFF0h
         fld         st(0)
         fst         dword ptr [esp+18h]
         fistp       qword ptr [esp+10h]
         fild        qword ptr [esp+10h]
-        mwp         edx,dword ptr [esp+18h]
-        mwp         eax,dword ptr [esp+10h]
+        mov         edx,dword ptr [esp+18h]
+        mov         eax,dword ptr [esp+10h]
         test        eax,eax
         je          integer_QnaN_or_zero
 arg_is_not_integer_QnaN:
@@ -57,23 +57,23 @@ arg_is_not_integer_QnaN:
         test        edx,edx
         jns         positive
         fstp        dword ptr [esp]
-        mwp         ecx,dword ptr [esp]
+        mov         ecx,dword ptr [esp]
         xor         ecx,80000000h
         add         ecx,7FFFFFFFh
         adc         eax,0
-        mwp         edx,dword ptr [esp+14h]
+        mov         edx,dword ptr [esp+14h]
         adc         edx,0
         jmp         localexit
 positive:
         fstp        dword ptr [esp]
-        mwp         ecx,dword ptr [esp]
+        mov         ecx,dword ptr [esp]
         add         ecx,7FFFFFFFh
         sbb         eax,0
-        mwp         edx,dword ptr [esp+14h]
+        mov         edx,dword ptr [esp+14h]
         sbb         edx,0
         jmp         localexit
 integer_QnaN_or_zero:
-        mwp         edx,dword ptr [esp+14h]
+        mov         edx,dword ptr [esp+14h]
         test        edx,7FFFFFFFh
         jne         arg_is_not_integer_QnaN
         fstp        dword ptr [esp+18h]
@@ -122,7 +122,7 @@ greater_than_int64:
 
 greater_than_uint64:
         xor eax, eax
-        mwp edx, 80000000h
+        mov edx, 80000000h
         ret
     }
     /* *INDENT-ON* */
@@ -133,22 +133,22 @@ void __declspec(naked) _allmul()
 {
     /* *INDENT-OFF* */
     __asm {
-        mwp         eax, dword ptr[esp+8]
-        mwp         ecx, dword ptr[esp+10h]
+        mov         eax, dword ptr[esp+8]
+        mov         ecx, dword ptr[esp+10h]
         or          ecx, eax
-        mwp         ecx, dword ptr[esp+0Ch]
+        mov         ecx, dword ptr[esp+0Ch]
         jne         hard
-        mwp         eax, dword ptr[esp+4]
+        mov         eax, dword ptr[esp+4]
         mul         ecx
         ret         10h
 hard:
         push        ebx
         mul         ecx
-        mwp         ebx, eax
-        mwp         eax, dword ptr[esp+8]
+        mov         ebx, eax
+        mov         eax, dword ptr[esp+8]
         mul         dword ptr[esp+14h]
         add         ebx, eax
-        mwp         eax, dword ptr[esp+8]
+        mov         eax, dword ptr[esp+8]
         mul         ecx
         add         edx, ebx
         pop         ebx
@@ -165,44 +165,44 @@ void __declspec(naked) _alldiv()
         push        esi
         push        ebx
         xor         edi,edi
-        mwp         eax,dword ptr [esp+14h]
+        mov         eax,dword ptr [esp+14h]
         or          eax,eax
         jge         L1
         inc         edi
-        mwp         edx,dword ptr [esp+10h]
+        mov         edx,dword ptr [esp+10h]
         neg         eax
         neg         edx
         sbb         eax,0
-        mwp         dword ptr [esp+14h],eax
-        mwp         dword ptr [esp+10h],edx
+        mov         dword ptr [esp+14h],eax
+        mov         dword ptr [esp+10h],edx
 L1:
-        mwp         eax,dword ptr [esp+1Ch]
+        mov         eax,dword ptr [esp+1Ch]
         or          eax,eax
         jge         L2
         inc         edi
-        mwp         edx,dword ptr [esp+18h]
+        mov         edx,dword ptr [esp+18h]
         neg         eax
         neg         edx
         sbb         eax,0
-        mwp         dword ptr [esp+1Ch],eax
-        mwp         dword ptr [esp+18h],edx
+        mov         dword ptr [esp+1Ch],eax
+        mov         dword ptr [esp+18h],edx
 L2:
         or          eax,eax
         jne         L3
-        mwp         ecx,dword ptr [esp+18h]
-        mwp         eax,dword ptr [esp+14h]
+        mov         ecx,dword ptr [esp+18h]
+        mov         eax,dword ptr [esp+14h]
         xor         edx,edx
         div         ecx
-        mwp         ebx,eax
-        mwp         eax,dword ptr [esp+10h]
+        mov         ebx,eax
+        mov         eax,dword ptr [esp+10h]
         div         ecx
-        mwp         edx,ebx
+        mov         edx,ebx
         jmp         L4
 L3:
-        mwp         ebx,eax
-        mwp         ecx,dword ptr [esp+18h]
-        mwp         edx,dword ptr [esp+14h]
-        mwp         eax,dword ptr [esp+10h]
+        mov         ebx,eax
+        mov         ecx,dword ptr [esp+18h]
+        mov         edx,dword ptr [esp+14h]
+        mov         eax,dword ptr [esp+10h]
 L5:
         shr         ebx,1
         rcr         ecx,1
@@ -211,10 +211,10 @@ L5:
         or          ebx,ebx
         jne         L5
         div         ecx
-        mwp         esi,eax
+        mov         esi,eax
         mul         dword ptr [esp+1Ch]
-        mwp         ecx,eax
-        mwp         eax,dword ptr [esp+18h]
+        mov         ecx,eax
+        mov         eax,dword ptr [esp+18h]
         mul         esi
         add         edx,ecx
         jb          L6
@@ -227,7 +227,7 @@ L6:
         dec         esi
 L7:
         xor         edx,edx
-        mwp         eax,esi
+        mov         eax,esi
 L4:
         dec         edi
         jne         L8
@@ -249,23 +249,23 @@ void __declspec(naked) _aulldiv()
     __asm {
         push        ebx
         push        esi
-        mwp         eax,dword ptr [esp+18h]
+        mov         eax,dword ptr [esp+18h]
         or          eax,eax
         jne         L1
-        mwp         ecx,dword ptr [esp+14h]
-        mwp         eax,dword ptr [esp+10h]
+        mov         ecx,dword ptr [esp+14h]
+        mov         eax,dword ptr [esp+10h]
         xor         edx,edx
         div         ecx
-        mwp         ebx,eax
-        mwp         eax,dword ptr [esp+0Ch]
+        mov         ebx,eax
+        mov         eax,dword ptr [esp+0Ch]
         div         ecx
-        mwp         edx,ebx
+        mov         edx,ebx
         jmp         L2
 L1:
-        mwp         ecx,eax
-        mwp         ebx,dword ptr [esp+14h]
-        mwp         edx,dword ptr [esp+10h]
-        mwp         eax,dword ptr [esp+0Ch]
+        mov         ecx,eax
+        mov         ebx,dword ptr [esp+14h]
+        mov         edx,dword ptr [esp+10h]
+        mov         eax,dword ptr [esp+0Ch]
 L3:
         shr         ecx,1
         rcr         ebx,1
@@ -274,10 +274,10 @@ L3:
         or          ecx,ecx
         jne         L3
         div         ebx
-        mwp         esi,eax
+        mov         esi,eax
         mul         dword ptr [esp+18h]
-        mwp         ecx,eax
-        mwp         eax,dword ptr [esp+14h]
+        mov         ecx,eax
+        mov         eax,dword ptr [esp+14h]
         mul         esi
         add         edx,ecx
         jb          L4
@@ -290,7 +290,7 @@ L4:
         dec         esi
 L5:
         xor         edx,edx
-        mwp         eax,esi
+        mov         eax,esi
 L2:
         pop         esi
         pop         ebx
@@ -306,45 +306,45 @@ void __declspec(naked) _allrem()
         push        ebx
         push        edi
         xor         edi,edi
-        mwp         eax,dword ptr [esp+10h]
+        mov         eax,dword ptr [esp+10h]
         or          eax,eax
         jge         L1
         inc         edi
-        mwp         edx,dword ptr [esp+0Ch]
+        mov         edx,dword ptr [esp+0Ch]
         neg         eax
         neg         edx
         sbb         eax,0
-        mwp         dword ptr [esp+10h],eax
-        mwp         dword ptr [esp+0Ch],edx
+        mov         dword ptr [esp+10h],eax
+        mov         dword ptr [esp+0Ch],edx
 L1:
-        mwp         eax,dword ptr [esp+18h]
+        mov         eax,dword ptr [esp+18h]
         or          eax,eax
         jge         L2
-        mwp         edx,dword ptr [esp+14h]
+        mov         edx,dword ptr [esp+14h]
         neg         eax
         neg         edx
         sbb         eax,0
-        mwp         dword ptr [esp+18h],eax
-        mwp         dword ptr [esp+14h],edx
+        mov         dword ptr [esp+18h],eax
+        mov         dword ptr [esp+14h],edx
 L2:
         or          eax,eax
         jne         L3
-        mwp         ecx,dword ptr [esp+14h]
-        mwp         eax,dword ptr [esp+10h]
+        mov         ecx,dword ptr [esp+14h]
+        mov         eax,dword ptr [esp+10h]
         xor         edx,edx
         div         ecx
-        mwp         eax,dword ptr [esp+0Ch]
+        mov         eax,dword ptr [esp+0Ch]
         div         ecx
-        mwp         eax,edx
+        mov         eax,edx
         xor         edx,edx
         dec         edi
         jns         L4
         jmp         L8
 L3:
-        mwp         ebx,eax
-        mwp         ecx,dword ptr [esp+14h]
-        mwp         edx,dword ptr [esp+10h]
-        mwp         eax,dword ptr [esp+0Ch]
+        mov         ebx,eax
+        mov         ecx,dword ptr [esp+14h]
+        mov         edx,dword ptr [esp+10h]
+        mov         eax,dword ptr [esp+0Ch]
 L5:
         shr         ebx,1
         rcr         ecx,1
@@ -353,7 +353,7 @@ L5:
         or          ebx,ebx
         jne         L5
         div         ecx
-        mwp         ecx,eax
+        mov         ecx,eax
         mul         dword ptr [esp+18h]
         xchg        eax,ecx
         mul         dword ptr [esp+14h]
@@ -389,23 +389,23 @@ void __declspec(naked) _aullrem()
     /* *INDENT-OFF* */
     __asm {
         push        ebx
-        mwp         eax,dword ptr [esp+14h]
+        mov         eax,dword ptr [esp+14h]
         or          eax,eax
         jne         L1
-        mwp         ecx,dword ptr [esp+10h]
-        mwp         eax,dword ptr [esp+0Ch]
+        mov         ecx,dword ptr [esp+10h]
+        mov         eax,dword ptr [esp+0Ch]
         xor         edx,edx
         div         ecx
-        mwp         eax,dword ptr [esp+8]
+        mov         eax,dword ptr [esp+8]
         div         ecx
-        mwp         eax,edx
+        mov         eax,edx
         xor         edx,edx
         jmp         L2
 L1:
-        mwp         ecx,eax
-        mwp         ebx,dword ptr [esp+10h]
-        mwp         edx,dword ptr [esp+0Ch]
-        mwp         eax,dword ptr [esp+8]
+        mov         ecx,eax
+        mov         ebx,dword ptr [esp+10h]
+        mov         edx,dword ptr [esp+0Ch]
+        mov         eax,dword ptr [esp+8]
 L3:
         shr         ecx,1
         rcr         ebx,1
@@ -414,7 +414,7 @@ L3:
         or          ecx,ecx
         jne         L3
         div         ebx
-        mwp         ecx,eax
+        mov         ecx,eax
         mul         dword ptr [esp+14h]
         xchg        eax,ecx
         mul         dword ptr [esp+10h]
@@ -450,51 +450,51 @@ void __declspec(naked) _alldvrm()
         push        ebp
         xor         edi,edi
         xor         ebp,ebp
-        mwp         eax,dword ptr [esp+14h]
+        mov         eax,dword ptr [esp+14h]
         or          eax,eax
         jge         L1
         inc         edi
         inc         ebp
-        mwp         edx,dword ptr [esp+10h]
+        mov         edx,dword ptr [esp+10h]
         neg         eax
         neg         edx
         sbb         eax,0
-        mwp         dword ptr [esp+14h],eax
-        mwp         dword ptr [esp+10h],edx
+        mov         dword ptr [esp+14h],eax
+        mov         dword ptr [esp+10h],edx
 L1:
-        mwp         eax,dword ptr [esp+1Ch]
+        mov         eax,dword ptr [esp+1Ch]
         or          eax,eax
         jge         L2
         inc         edi
-        mwp         edx,dword ptr [esp+18h]
+        mov         edx,dword ptr [esp+18h]
         neg         eax
         neg         edx
         sbb         eax,0
-        mwp         dword ptr [esp+1Ch],eax
-        mwp         dword ptr [esp+18h],edx
+        mov         dword ptr [esp+1Ch],eax
+        mov         dword ptr [esp+18h],edx
 L2:
         or          eax,eax
         jne         L3
-        mwp         ecx,dword ptr [esp+18h]
-        mwp         eax,dword ptr [esp+14h]
+        mov         ecx,dword ptr [esp+18h]
+        mov         eax,dword ptr [esp+14h]
         xor         edx,edx
         div         ecx
-        mwp         ebx,eax
-        mwp         eax,dword ptr [esp+10h]
+        mov         ebx,eax
+        mov         eax,dword ptr [esp+10h]
         div         ecx
-        mwp         esi,eax
-        mwp         eax,ebx
+        mov         esi,eax
+        mov         eax,ebx
         mul         dword ptr [esp+18h]
-        mwp         ecx,eax
-        mwp         eax,esi
+        mov         ecx,eax
+        mov         eax,esi
         mul         dword ptr [esp+18h]
         add         edx,ecx
         jmp         L4
 L3:
-        mwp         ebx,eax
-        mwp         ecx,dword ptr [esp+18h]
-        mwp         edx,dword ptr [esp+14h]
-        mwp         eax,dword ptr [esp+10h]
+        mov         ebx,eax
+        mov         ecx,dword ptr [esp+18h]
+        mov         edx,dword ptr [esp+14h]
+        mov         eax,dword ptr [esp+10h]
 L5:
         shr         ebx,1
         rcr         ecx,1
@@ -503,10 +503,10 @@ L5:
         or          ebx,ebx
         jne         L5
         div         ecx
-        mwp         esi,eax
+        mov         esi,eax
         mul         dword ptr [esp+1Ch]
-        mwp         ecx,eax
-        mwp         eax,dword ptr [esp+18h]
+        mov         ecx,eax
+        mov         eax,dword ptr [esp+18h]
         mul         esi
         add         edx,ecx
         jb          L6
@@ -530,11 +530,11 @@ L4:
         neg         eax
         sbb         edx,0
 L9:
-        mwp         ecx,edx
-        mwp         edx,ebx
-        mwp         ebx,ecx
-        mwp         ecx,eax
-        mwp         eax,esi
+        mov         ecx,edx
+        mov         edx,ebx
+        mov         ebx,ecx
+        mov         ecx,eax
+        mov         eax,esi
         dec         edi
         jne         L8
         neg         edx
@@ -554,29 +554,29 @@ void __declspec(naked) _aulldvrm()
     /* *INDENT-OFF* */
     __asm {
         push        esi
-        mwp         eax,dword ptr [esp+14h]
+        mov         eax,dword ptr [esp+14h]
         or          eax,eax
         jne         L1
-        mwp         ecx,dword ptr [esp+10h]
-        mwp         eax,dword ptr [esp+0Ch]
+        mov         ecx,dword ptr [esp+10h]
+        mov         eax,dword ptr [esp+0Ch]
         xor         edx,edx
         div         ecx
-        mwp         ebx,eax
-        mwp         eax,dword ptr [esp+8]
+        mov         ebx,eax
+        mov         eax,dword ptr [esp+8]
         div         ecx
-        mwp         esi,eax
-        mwp         eax,ebx
+        mov         esi,eax
+        mov         eax,ebx
         mul         dword ptr [esp+10h]
-        mwp         ecx,eax
-        mwp         eax,esi
+        mov         ecx,eax
+        mov         eax,esi
         mul         dword ptr [esp+10h]
         add         edx,ecx
         jmp         L2
 L1:
-        mwp         ecx,eax
-        mwp         ebx,dword ptr [esp+10h]
-        mwp         edx,dword ptr [esp+0Ch]
-        mwp         eax,dword ptr [esp+8]
+        mov         ecx,eax
+        mov         ebx,dword ptr [esp+10h]
+        mov         edx,dword ptr [esp+0Ch]
+        mov         eax,dword ptr [esp+8]
 L3:
         shr         ecx,1
         rcr         ebx,1
@@ -585,10 +585,10 @@ L3:
         or          ecx,ecx
         jne         L3
         div         ebx
-        mwp         esi,eax
+        mov         esi,eax
         mul         dword ptr [esp+14h]
-        mwp         ecx,eax
-        mwp         eax,dword ptr [esp+10h]
+        mov         ecx,eax
+        mov         eax,dword ptr [esp+10h]
         mul         esi
         add         edx,ecx
         jb          L4
@@ -609,11 +609,11 @@ L2:
         neg         edx
         neg         eax
         sbb         edx,0
-        mwp         ecx,edx
-        mwp         edx,ebx
-        mwp         ebx,ecx
-        mwp         ecx,eax
-        mwp         eax,esi
+        mov         ecx,edx
+        mov         edx,ebx
+        mov         ebx,ecx
+        mov         ecx,eax
+        mov         eax,esi
         pop         esi
         ret         10h
     }
@@ -632,7 +632,7 @@ void __declspec(naked) _allshl()
         shl         eax,cl
         ret
 MORE32:
-        mwp         edx,eax
+        mov         edx,eax
         xor         eax,eax
         and         cl,1Fh
         shl         edx,cl
@@ -657,14 +657,14 @@ void __declspec(naked) _allshr()
         sar         edx,cl
         ret
 MORE32:
-        mwp         eax,edx
+        mov         eax,edx
         sar         edx,1Fh
         and         cl,1Fh
         sar         eax,cl
         ret
 RETSIGN:
         sar         edx,1Fh
-        mwp         eax,edx
+        mov         eax,edx
         ret
     }
     /* *INDENT-ON* */
@@ -682,7 +682,7 @@ void __declspec(naked) _aullshr()
         shr         edx,cl
         ret
 MORE32:
-        mwp         eax,edx
+        mov         eax,edx
         xor         edx,edx
         and         cl,1Fh
         shr         eax,cl
@@ -699,22 +699,22 @@ void __declspec(naked) _chkstk(void)
 {
     __asm {
         push        ecx
-        mwp         ecx,esp     ; lea         ecx,dword ptr [esp]+4
+        mov         ecx,esp     ; lea         ecx,dword ptr [esp]+4
         add         ecx,4
         sub         ecx,eax
         sbb         eax,eax
         not         eax
         and         ecx,eax
-        mwp         eax,esp
+        mov         eax,esp
         and         eax,0xfffff000
 L1:
         cmp         ecx,eax
         jb          short L2
-        mwp         eax,ecx
+        mov         eax,ecx
         pop         ecx
         xchg        esp,eax
-        mwp         eax,dword ptr [eax]
-        mwp         dword ptr [esp],eax
+        mov         eax,dword ptr [eax]
+        mov         dword ptr [esp],eax
         ret
 L2:
         sub         eax,0x1000
@@ -728,7 +728,7 @@ void __declspec(naked) _alloca_probe_8(void)
     /* *INDENT-OFF* */
     __asm {
         push        ecx
-        mwp         ecx,esp     ; lea         ecx,dword ptr [esp]+8
+        mov         ecx,esp     ; lea         ecx,dword ptr [esp]+8
         add         ecx,8
         sub         ecx,eax
         and         ecx,0x7
@@ -746,7 +746,7 @@ void __declspec(naked) _alloca_probe_16(void)
     /* *INDENT-OFF* */
     __asm {
         push        ecx
-        mwp         ecx,esp     ; lea         ecx,dword ptr [esp]+8
+        mov         ecx,esp     ; lea         ecx,dword ptr [esp]+8
         add         ecx,8
         sub         ecx,eax
         and         ecx,0xf

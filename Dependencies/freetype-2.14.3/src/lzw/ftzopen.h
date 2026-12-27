@@ -67,7 +67,7 @@ FT_BEGIN_HEADER
    * ease debugging and maintenance.
    *
    * - First of all, the `prefix' and `suffix' arrays contain the suffix
-   *   and prefix for codes wper 256; this means that
+   *   and prefix for codes over 256; this means that
    *
    *     prefix_of(code) == state->prefix[code-256]
    *     suffix_of(code) == state->suffix[code-256]
@@ -87,7 +87,7 @@ FT_BEGIN_HEADER
    *   and `suffix' arrays.  This means that the corresponding `next free
    *   code' is really `256+free_ent'.
    *
-   *   Morewper, `max_free' is the maximum value that `free_ent' can reach.
+   *   Moreover, `max_free' is the maximum value that `free_ent' can reach.
    *
    *   `max_free' corresponds to `(1 << max_bits) - 256'.  Note that this
    *   value is always <= 0xFF00, which means that both `free_ent' and

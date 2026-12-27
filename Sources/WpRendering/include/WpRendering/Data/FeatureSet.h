@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -32,7 +32,7 @@ namespace WpRendering::Data
 WpRendering::Data::FeatureSet operator+(const WpRendering::Data::FeatureSet& p_lhs, const std::string& p_feature);
 
 /**
-* Convenience operator to remwpe a feature from a set
+* Convenience operator to remove a feature from a set
 * @param p_lhs
 * @param p_feature
 */

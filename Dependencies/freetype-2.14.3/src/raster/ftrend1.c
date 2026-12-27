@@ -131,7 +131,7 @@
 
     if ( ft_glyphslot_preset_bitmap( slot, mode, origin ) )
     {
-      error = FT_THROW( Raster_Wperflow );
+      error = FT_THROW( Raster_Overflow );
       goto Exit;
     }
 

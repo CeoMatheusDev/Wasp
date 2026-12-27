@@ -196,8 +196,8 @@ struct hid_device_ {
 		wchar_t *last_error_str;
 		BOOL read_pending;
 		char *read_buf;
-		WPERLAPPED ol;
-		WPERLAPPED write_ol;
+		OVERLAPPED ol;
+		OVERLAPPED write_ol;
 		struct hid_device_info* device_info;
 		BOOL use_hid_write_output_report;
 };
@@ -401,7 +401,7 @@ static HANDLE open_device(const wchar_t *path, BOOL open_rw)
 		share_mode,
 		NULL,
 		OPEN_EXISTING,
-		FILE_FLAG_WPERLAPPED,/*FILE_ATTRIBUTE_NORMAL,*/
+		FILE_FLAG_OVERLAPPED,/*FILE_ATTRIBUTE_NORMAL,*/
 		0);
 
 	return handle;
@@ -557,7 +557,7 @@ static void hid_internal_get_usb_info(struct hid_device_info* dev, DEVINST dev_n
 		}
 	}
 
-	/* Try to get USB device manufacturer string if not prwpided by HidD_GetManufacturerString. */
+	/* Try to get USB device manufacturer string if not provided by HidD_GetManufacturerString. */
 	if (wcslen(dev->manufacturer_string) == 0) {
 		wchar_t* manufacturer_string = hid_internal_get_devnode_property(dev_node, &DEVPKEY_Device_Manufacturer, DEVPROP_TYPE_STRING);
 		if (manufacturer_string) {
@@ -566,7 +566,7 @@ static void hid_internal_get_usb_info(struct hid_device_info* dev, DEVINST dev_n
 		}
 	}
 
-	/* Try to get USB device serial number if not prwpided by HidD_GetSerialNumberString. */
+	/* Try to get USB device serial number if not provided by HidD_GetSerialNumberString. */
 	if (wcslen(dev->serial_number) == 0) {
 		DEVINST usb_dev_node = dev_node;
 		if (dev->interface_number != -1) {
@@ -1010,7 +1010,7 @@ struct hid_device_info HID_API_EXPORT * HID_API_CALL hid_enumerate(unsigned shor
 		goto end_of_function;
 	}
 
-	/* Iterate wper each device interface in the HID class, looking for the right one. */
+	/* Iterate over each device interface in the HID class, looking for the right one. */
 	for (wchar_t* device_interface = device_interface_list; *device_interface; device_interface += wcslen(device_interface) + 1) {
 		HANDLE device_handle = INVALID_HANDLE_VALUE;
 		HIDD_ATTRIBUTES attrib;
@@ -1173,7 +1173,7 @@ HID_API_EXPORT hid_device * HID_API_CALL hid_open_path(const char *path)
 	/* Check validity of write_handle. */
 	if (device_handle == INVALID_HANDLE_VALUE) {
 		/* System devices, such as keyboards and mice, cannot be opened in
-		   read-write mode, because the system takes exclusive control wper
+		   read-write mode, because the system takes exclusive control over
 		   them.  This is to prevent keyloggers.  However, feature reports
 		   can still be sent and received.  Retry opening the device, but
 		   without read/write access. */
@@ -1219,7 +1219,7 @@ HID_API_EXPORT hid_device * HID_API_CALL hid_open_path(const char *path)
 	dev->read_buf = (char*) malloc(dev->input_report_length);
 	dev->device_info = hid_internal_get_device_info(interface_path, dev->device_handle);
 
-	/* On Windows 7, we need to use hid_write_output_report() wper Bluetooth */
+	/* On Windows 7, we need to use hid_write_output_report() over Bluetooth */
 	if (dev->output_report_length > 512) {
 		dev->use_hid_write_output_report = !IsWindowsVersionOrGreater( HIBYTE( _WIN32_WINNT_WIN8 ), LOBYTE( _WIN32_WINNT_WIN8 ), 0 );
 	}
@@ -1250,7 +1250,7 @@ int HID_API_EXPORT HID_API_CALL hid_write(hid_device *dev, const unsigned char *
 	DWORD bytes_written = 0;
 	int function_result = -1;
 	BOOL res;
-	BOOL wperlapped = FALSE;
+	BOOL overlapped = FALSE;
 
 	unsigned char *buf;
 
@@ -1291,13 +1291,13 @@ int HID_API_EXPORT HID_API_CALL hid_write(hid_device *dev, const unsigned char *
 			register_winapi_error(dev, L"WriteFile");
 			goto end_of_function;
 		}
-		wperlapped = TRUE;
+		overlapped = TRUE;
 	} else {
 		/* WriteFile() succeeded synchronously. */
 		function_result = bytes_written;
 	}
 
-	if (wperlapped) {
+	if (overlapped) {
 		/* Wait for the transaction to complete. This makes
 		   hid_write() synchronous. */
 		res = WaitForSingleObject(dev->write_ol.hEvent, 1000);
@@ -1308,13 +1308,13 @@ int HID_API_EXPORT HID_API_CALL hid_write(hid_device *dev, const unsigned char *
 		}
 
 		/* Get the result. */
-		res = GetWperlappedResult(dev->device_handle, &dev->write_ol, &bytes_written, FALSE/*wait*/);
+		res = GetOverlappedResult(dev->device_handle, &dev->write_ol, &bytes_written, FALSE/*wait*/);
 		if (res) {
 			function_result = bytes_written;
 		}
 		else {
 			/* The Write operation failed. */
-			register_winapi_error(dev, L"hid_write/GetWperlappedResult");
+			register_winapi_error(dev, L"hid_write/GetOverlappedResult");
 			goto end_of_function;
 		}
 	}
@@ -1329,7 +1329,7 @@ int HID_API_EXPORT HID_API_CALL hid_read_timeout(hid_device *dev, unsigned char 
 	DWORD bytes_read = 0;
 	size_t copy_len = 0;
 	BOOL res = FALSE;
-	BOOL wperlapped = FALSE;
+	BOOL overlapped = FALSE;
 
 	if (!data || !length) {
 		register_string_error(dev, L"Zero buffer/length");
@@ -1342,7 +1342,7 @@ int HID_API_EXPORT HID_API_CALL hid_read_timeout(hid_device *dev, unsigned char 
 	HANDLE ev = dev->ol.hEvent;
 
 	if (!dev->read_pending) {
-		/* Start an Wperlapped I/O read. */
+		/* Start an Overlapped I/O read. */
 		dev->read_pending = TRUE;
 		memset(dev->read_buf, 0, dev->input_report_length);
 		ResetEvent(ev);
@@ -1357,29 +1357,29 @@ int HID_API_EXPORT HID_API_CALL hid_read_timeout(hid_device *dev, unsigned char 
 				dev->read_pending = FALSE;
 				goto end_of_function;
 			}
-			wperlapped = TRUE;
+			overlapped = TRUE;
 		}
 	}
 	else {
-		wperlapped = TRUE;
+		overlapped = TRUE;
 	}
 
-	if (wperlapped) {
+	if (overlapped) {
 		/* See if there is any data yet. */
 		res = WaitForSingleObject(ev, milliseconds >= 0 ? (DWORD)milliseconds : INFINITE);
 		if (res != WAIT_OBJECT_0) {
 			/* There was no data this time. Return zero bytes available,
-			   but leave the Wperlapped I/O running. */
+			   but leave the Overlapped I/O running. */
 			return 0;
 		}
 
 		/* Get the number of bytes read. The actual data has been copied to the data[]
 		   array which was passed to ReadFile(). We must not wait here because we've
-		   already waited on our event abwpe, and since it's auto-reset, it will have
+		   already waited on our event above, and since it's auto-reset, it will have
 		   been reset back to unsignalled by now. */
-		res = GetWperlappedResult(dev->device_handle, &dev->ol, &bytes_read, FALSE/*don't wait now - already did on the prev step*/);
+		res = GetOverlappedResult(dev->device_handle, &dev->ol, &bytes_read, FALSE/*don't wait now - already did on the prev step*/);
 	}
-	/* Set pending back to false, even if GetWperlappedResult() returned error. */
+	/* Set pending back to false, even if GetOverlappedResult() returned error. */
 	dev->read_pending = FALSE;
 
 	if (res && bytes_read > 0) {
@@ -1387,7 +1387,7 @@ int HID_API_EXPORT HID_API_CALL hid_read_timeout(hid_device *dev, unsigned char 
 			/* If report numbers aren't being used, but Windows sticks a report
 			   number (0x0) on the beginning of the report anyway. To make this
 			   work like the other platforms, and to make it work more like the
-			   HID spec, we'll skip wper this byte. */
+			   HID spec, we'll skip over this byte. */
 			bytes_read--;
 			copy_len = length > bytes_read ? bytes_read : length;
 			memcpy(data, dev->read_buf+1, copy_len);
@@ -1404,7 +1404,7 @@ int HID_API_EXPORT HID_API_CALL hid_read_timeout(hid_device *dev, unsigned char 
 			   This is harmless, so just ignore it. */
 			return 0;
 		}
-		register_winapi_error(dev, L"hid_read_timeout/GetWperlappedResult");
+		register_winapi_error(dev, L"hid_read_timeout/GetOverlappedResult");
 	}
 
 end_of_function:
@@ -1471,7 +1471,7 @@ static int hid_get_report(hid_device *dev, DWORD report_type, unsigned char *dat
 	BOOL res;
 	DWORD bytes_returned = 0;
 
-	WPERLAPPED ol;
+	OVERLAPPED ol;
 	memset(&ol, 0, sizeof(ol));
 
 	if (!data || !length) {
@@ -1497,10 +1497,10 @@ static int hid_get_report(hid_device *dev, DWORD report_type, unsigned char *dat
 
 	/* Wait here until the write is done. This makes
 	   hid_get_feature_report() synchronous. */
-	res = GetWperlappedResult(dev->device_handle, &ol, &bytes_returned, TRUE/*wait*/);
+	res = GetOverlappedResult(dev->device_handle, &ol, &bytes_returned, TRUE/*wait*/);
 	if (!res) {
 		/* The operation failed. */
-		register_winapi_error(dev, L"Get Input/Feature Report GetWperLappedResult");
+		register_winapi_error(dev, L"Get Input/Feature Report GetOverLappedResult");
 		return -1;
 	}
 
@@ -1532,7 +1532,7 @@ int HID_API_EXPORT HID_API_CALL hid_get_input_report(hid_device *dev, unsigned c
 #endif
 void HID_API_EXPORT HID_API_CALL hid_close(hid_device *dev)
 {
-	typedef BOOL (WINAPI *CancelIoEx_t)(HANDLE hFile, LPWPERLAPPED lpWperlapped);
+	typedef BOOL (WINAPI *CancelIoEx_t)(HANDLE hFile, LPOVERLAPPED lpOverlapped);
 	CancelIoEx_t CancelIoExFunc = (CancelIoEx_t)GetProcAddress(GetModuleHandle(TEXT("kernel32.dll")), "CancelIoEx");
 
 	if (!dev)
@@ -1546,7 +1546,7 @@ void HID_API_EXPORT HID_API_CALL hid_close(hid_device *dev)
 	}
 	if (dev->read_pending) {
 		DWORD bytes_read = 0;
-		GetWperlappedResult(dev->device_handle, &dev->ol, &bytes_read, TRUE/*wait*/);
+		GetOverlappedResult(dev->device_handle, &dev->ol, &bytes_read, TRUE/*wait*/);
 	}
 	free_hid_device(dev);
 }

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -51,7 +51,7 @@ PX_FLAGS_OPERATORS(PxRevoluteJointFlag::Enum, PxU16)
 
 \brief A joint which behaves in a similar way to a hinge or axle.
 
- A hinge joint remwpes all but a single rotational degree of freedom from two objects.
+ A hinge joint removes all but a single rotational degree of freedom from two objects.
  The axis along which the two bodies may rotate is specified with a point and a direction
  vector.
 
@@ -211,7 +211,7 @@ public:
 	/**
 	\brief Returns string name of PxRevoluteJoint, used for serialization
 	*/
-	virtual	const char*			getConcreteTypeName() const	PX_WPERRIDE	{ return "PxRevoluteJoint"; }
+	virtual	const char*			getConcreteTypeName() const	PX_OVERRIDE	{ return "PxRevoluteJoint"; }
 
 protected:
 
@@ -230,7 +230,7 @@ protected:
 	/**
 	\brief Returns whether a given type name matches with the type of this instance
 	*/
-	virtual	bool				isKindOf(const char* name) const PX_WPERRIDE { PX_IS_KIND_OF(name, "PxRevoluteJoint", PxJoint); }
+	virtual	bool				isKindOf(const char* name) const PX_OVERRIDE { PX_IS_KIND_OF(name, "PxRevoluteJoint", PxJoint); }
 	
 	//~serialization
 };

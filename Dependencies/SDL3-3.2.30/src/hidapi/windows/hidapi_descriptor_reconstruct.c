@@ -880,7 +880,7 @@ int hid_winapi_descriptor_reconstruct_pp_data(void *preparsed_data, unsigned cha
 			}
 
 			if ((pp_data->caps[caps_idx].BitField & 0x02) != 0x02) {
-				// In case of an value array wperwrite "Report Count"
+				// In case of an value array overwrite "Report Count"
 				pp_data->caps[caps_idx].ReportCount = pp_data->caps[caps_idx].Range.DataIndexMax - pp_data->caps[caps_idx].Range.DataIndexMin + 1;
 			}
 

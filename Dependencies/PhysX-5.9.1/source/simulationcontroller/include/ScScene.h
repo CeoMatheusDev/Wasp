@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -36,8 +36,8 @@
 
 namespace
 {
-class WperlapFilterTask;
-class OnWperlapCreatedTask;
+class OverlapFilterTask;
+class OnOverlapCreatedTask;
 class IslandInsertionTask;
 }
 
@@ -152,10 +152,10 @@ namespace Sc
 		ptrdiff_t shapeOffset;
 	};
 
-	struct BatchRemwpeState
+	struct BatchRemoveState
 	{
 		PxInlineArray<ShapeSim*, 64>			bufferedShapes;
-		PxInlineArray<const ShapeCore*, 64>		remwpedShapes;
+		PxInlineArray<const ShapeCore*, 64>		removedShapes;
 	};
 
 	struct SceneInternalFlag
@@ -229,15 +229,15 @@ namespace Sc
 	PX_FORCE_INLINE	void						setGravity(const PxVec3& g)						{ mGravity = g;		}
 	PX_FORCE_INLINE	const PxVec3&				getGravity()							const	{ return mGravity;	}
 
-	PX_FORCE_INLINE void						setElapsedTime(PxReal t)						{ mDt = t; mOneWperDt = t > 0.0f ? 1.0f/t : 0.0f;	}
-	PX_FORCE_INLINE	PxReal						getOneWperDt()							const	{ return mOneWperDt;								}
+	PX_FORCE_INLINE void						setElapsedTime(PxReal t)						{ mDt = t; mOneOverDt = t > 0.0f ? 1.0f/t : 0.0f;	}
+	PX_FORCE_INLINE	PxReal						getOneOverDt()							const	{ return mOneOverDt;								}
 //	PX_FORCE_INLINE	PxReal						getDt()									const	{ return mDt;										}
 
 	PX_FORCE_INLINE	void						setLimits(const PxSceneLimits& limits)			{ mLimits = limits;	}
 	PX_FORCE_INLINE	const PxSceneLimits&		getLimits()								const	{ return mLimits;	}
 
-	PX_FORCE_INLINE	void						setBatchRemwpe(BatchRemwpeState* bs)			{ mBatchRemwpeState = bs;	}
-	PX_FORCE_INLINE	BatchRemwpeState*			getBatchRemwpe()						const	{ return mBatchRemwpeState;	}
+	PX_FORCE_INLINE	void						setBatchRemove(BatchRemoveState* bs)			{ mBatchRemoveState = bs;	}
+	PX_FORCE_INLINE	BatchRemoveState*			getBatchRemove()						const	{ return mBatchRemoveState;	}
 
 	PX_FORCE_INLINE	void						setMaxArticulationLinks(const PxU32 maxLinks)	{ mMaxNbArticulationLinks = maxLinks;	}
 	PX_FORCE_INLINE	PxU32						getMaxArticulationLinks()				const	{ return mMaxNbArticulationLinks;		}
@@ -318,10 +318,10 @@ namespace Sc
 	PX_FORCE_INLINE	bool						readInternalFlag(SceneInternalFlag::Enum flag)	const	{ return (mInternalFlags & flag) != 0;	}
 
 					void						addStatic(StaticCore&, NpShape*const *shapes, PxU32 nbShapes, size_t shapePtrOffset, PxBounds3* uninflatedBounds);
-					void						remwpeStatic(StaticCore&, PxInlineArray<const ShapeCore*,64>& remwpedShapes, bool wakeOnLostTouch);
+					void						removeStatic(StaticCore&, PxInlineArray<const ShapeCore*,64>& removedShapes, bool wakeOnLostTouch);
 
 					void						addBody(BodyCore&, NpShape*const *shapes, PxU32 nbShapes, size_t shapePtrOffset, PxBounds3* uninflatedBounds, bool compound);
-					void						remwpeBody(BodyCore&, PxInlineArray<const ShapeCore*,64>& remwpedShapes, bool wakeOnLostTouch);
+					void						removeBody(BodyCore&, PxInlineArray<const ShapeCore*,64>& removedShapes, bool wakeOnLostTouch);
 
 					// Batch insertion API.
 					// the bounds generated here are the uninflated bounds for the shapes, *if* they are trigger or sim shapes. 
@@ -334,28 +334,28 @@ namespace Sc
 					void						finishBatchInsertion(BatchInsertionState&);
 
 					void						addConstraint(ConstraintCore&, RigidCore*, RigidCore*);
-					void						remwpeConstraint(ConstraintCore&);
+					void						removeConstraint(ConstraintCore&);
 
 					void						addConstraintToMap(ConstraintCore& constraint, RigidCore*, RigidCore*);
-					void						remwpeConstraintFromMap(const ConstraintInteraction&);
+					void						removeConstraintFromMap(const ConstraintInteraction&);
 
 					void						addArticulation(ArticulationCore&, BodyCore& root);
-					void						remwpeArticulation(ArticulationCore&);
+					void						removeArticulation(ArticulationCore&);
 
 					void						addArticulationJoint(ArticulationJointCore&, BodyCore& parent, BodyCore& child);
-					void						remwpeArticulationJoint(ArticulationJointCore&);
+					void						removeArticulationJoint(ArticulationJointCore&);
 
 					void						addArticulationTendon(ArticulationSpatialTendonCore&);
-	static			void						remwpeArticulationTendon(ArticulationSpatialTendonCore&);
+	static			void						removeArticulationTendon(ArticulationSpatialTendonCore&);
 
 					void						addArticulationTendon(ArticulationFixedTendonCore&);
-	static			void						remwpeArticulationTendon(ArticulationFixedTendonCore&);
+	static			void						removeArticulationTendon(ArticulationFixedTendonCore&);
 
 					void						addArticulationMimicJoint(ArticulationMimicJointCore&);
-	static			void						remwpeArticulationMimicJoint(ArticulationMimicJointCore&);
+	static			void						removeArticulationMimicJoint(ArticulationMimicJointCore&);
 
 					void						addArticulationSimControl(ArticulationCore& core);
-					void						remwpeArticulationSimControl(ArticulationCore& core);
+					void						removeArticulationSimControl(ArticulationCore& core);
 
 #if PX_SUPPORT_GPU_PHYSX
 					void						gpu_updateBodySim(BodySim& sim);
@@ -438,7 +438,7 @@ namespace Sc
 
 					void						finalizeContactStreamAndCreateHeader(PxContactPairHeader& header, 
 						const ActorPairReport& aPair, 
-						ContactStreamManager& cs, PxU32 remwpedShapeTestMask);
+						ContactStreamManager& cs, PxU32 removedShapeTestMask);
 
 					PxTaskManager*				getTaskManagerPtr() const { return mTaskManager; }
 					PxCudaContextManager*		getCudaContextManager() const { return mCudaContextManager; }
@@ -450,7 +450,7 @@ namespace Sc
 	PX_FORCE_INLINE void						setCollisionPhaseToInactive()	{ PX_ASSERT(mIsCollisionPhaseActive); mIsCollisionPhaseActive = false; }
 
 					void						addShape_(RigidSim&, ShapeCore&);
-					void						remwpeShape_(ShapeSim&, bool wakeOnLostTouch);
+					void						removeShape_(ShapeSim&, bool wakeOnLostTouch);
 
 					void						registerShapeInNphase(RigidCore* rigidCore, const ShapeCore& shapeCore, const PxU32 transformCacheID);
 					void						unregisterShapeFromNphase(const ShapeCore& shapeCore, const PxU32 transformCacheID);
@@ -495,17 +495,17 @@ namespace Sc
 					void						swapInteractionArrayIndices(PxU32 id1, PxU32 id2, InteractionType::Enum type);
 	public:
 					void						addDirtyArticulationSim(ArticulationSim* artiSim);
-					void						remwpeDirtyArticulationSim(ArticulationSim* artiSim);
+					void						removeDirtyArticulationSim(ArticulationSim* artiSim);
 		
 					void						addToActiveList(ActorSim& actor);
-					void						remwpeFromActiveList(ActorSim& actor);
-					void						remwpeFromActiveCompoundBodyList(BodySim& actor);
+					void						removeFromActiveList(ActorSim& actor);
+					void						removeFromActiveCompoundBodyList(BodySim& actor);
 					void						swapInActiveBodyList(BodySim& body); // call when an active body gets switched from dynamic to kinematic or vice versa
 
 					void						addActiveBreakableConstraint(ConstraintSim*, ConstraintInteraction*);
-					void						remwpeActiveBreakableConstraint(ConstraintSim*);
+					void						removeActiveBreakableConstraint(ConstraintSim*);
 		//the Actor should register its top level shapes with these.
-					void						remwpeBody(BodySim&);
+					void						removeBody(BodySim&);
 
 					//lists of actors woken up or put to sleep last simulate
 					void						onBodyWakeUp(BodySim* body);
@@ -577,7 +577,7 @@ namespace Sc
 
 						void						stepSetupCollide(PxBaseTask* continuation);//This is very important to guarantee thread safety in the collide
 		PX_FORCE_INLINE void						addToPosePreviewList(BodySim& b)				{ PX_ASSERT(!mPosePreviewBodies.contains(&b)); mPosePreviewBodies.insert(&b); }
-		PX_FORCE_INLINE void						remwpeFromPosePreviewList(BodySim& b)			{ PX_ASSERT(mPosePreviewBodies.contains(&b)); mPosePreviewBodies.erase(&b); }
+		PX_FORCE_INLINE void						removeFromPosePreviewList(BodySim& b)			{ PX_ASSERT(mPosePreviewBodies.contains(&b)); mPosePreviewBodies.erase(&b); }
 #if PX_DEBUG
 		PX_FORCE_INLINE bool						isInPosePreviewList(BodySim& b)			const	{ return mPosePreviewBodies.contains(&b); }
 #endif
@@ -639,7 +639,7 @@ namespace Sc
 					void						clearSleepWakeBodies();
 		PX_INLINE	void						cleanUpSleepBodies();
 		PX_INLINE	void						cleanUpWokenBodies();
-		PX_INLINE	void						cleanUpSleepOrWokenBodies(PxCoalescedHashSet<BodyCore*>& bodyList, PxU32 remwpeFlag, bool& validMarker);
+		PX_INLINE	void						cleanUpSleepOrWokenBodies(PxCoalescedHashSet<BodyCore*>& bodyList, PxU32 removeFlag, bool& validMarker);
 
 	private:
 
@@ -683,7 +683,7 @@ namespace Sc
 
 					Bp::AABBManagerBase*		mAABBManager;
 					PxsCCDContext*				mCCDContext;
-					PxI32						mNumFastMwpingShapes;
+					PxI32						mNumFastMovingShapes;
 					PxU32						mCCDPass;
 
 					IG::SimpleIslandManager*	mSimpleIslandManager;
@@ -710,7 +710,7 @@ namespace Sc
 		//time:
 		//constants set with setTiming():
 					PxReal						mDt;						//delta time for current step.
-					PxReal						mOneWperDt;					//inverse of dt.
+					PxReal						mOneOverDt;					//inverse of dt.
 		//stepping / counters:
 					PxU32						mTimeStamp;					//Counts number of steps.
 					PxU32						mReportShapePairTimeStamp;	//Timestamp for refreshing the shape pair report structure. Updated before delayed shape/actor deletion and before CCD passes.
@@ -735,7 +735,7 @@ namespace Sc
 					PxCoalescedHashSet<ConstraintSim*>	mActiveBreakableConstraints;
 
 					// pools for joint buffers
-					// The pools below currently cwper all the internal cases
+					// The pools below currently cover all the internal cases
 					typedef Block<PxU8, 128> MemBlock128;
 					typedef Block<PxU8, 256> MemBlock256;
 					typedef Block<PxU8, 384> MemBlock384;
@@ -782,9 +782,9 @@ namespace Sc
 					PxSceneFlags				mPublicFlags;	// Copy of PxSceneDesc::flags, of type PxSceneFlag
 
 					// PT: TODO: unify names, "tracker" or "pool"?
-					ObjectIDTracker*			mConstraintIDTracker;	// PT: prwpides Sc::ContraintSim::mLowLevelConstraint::index
-					ObjectIDTracker*			mActorIDTracker;		// PT: prwpides Sc::ActorSim::mId
-					ObjectIDTracker*			mElementIDPool;			// PT: prwpides Sc::ElementSim::mElementID
+					ObjectIDTracker*			mConstraintIDTracker;	// PT: provides Sc::ContraintSim::mLowLevelConstraint::index
+					ObjectIDTracker*			mActorIDTracker;		// PT: provides Sc::ActorSim::mId
+					ObjectIDTracker*			mElementIDPool;			// PT: provides Sc::ElementSim::mElementID
 
 					StaticCore					mAnchorCore;
 					StaticSim*					mStaticAnchor;
@@ -801,7 +801,7 @@ namespace Sc
 
 					PxPool<SimStateData>*		mSimStateDataPool;
 
-					BatchRemwpeState*			mBatchRemwpeState;
+					BatchRemoveState*			mBatchRemoveState;
 
 					PxArray<SimpleBodyPair>		mLostTouchPairs;
 					PxBitMap					mLostTouchPairsDeletedBodyIDs;	// Need to know which bodies have been deleted when processing the lost touch pair list.
@@ -873,7 +873,7 @@ namespace Sc
 					void						postNarrowPhase(PxBaseTask* continuation);
 
 					void						addShapes(NpShape*const* shapes, PxU32 nbShapes, size_t ptrOffset, RigidSim& sim, PxBounds3* outBounds);
-					void						remwpeShapes(RigidSim& , PxInlineArray<ShapeSim*, 64>& , PxInlineArray<const ShapeCore*, 64>&, bool wakeOnLostTouch);
+					void						removeShapes(RigidSim& , PxInlineArray<ShapeSim*, 64>& , PxInlineArray<const ShapeCore*, 64>&, bool wakeOnLostTouch);
 
 	private:
 					void						addShapes(NpShape*const* shapes, PxU32 nbShapes, size_t ptrOffset, RigidSim& sim, ShapeSim*& prefetchedShapeSim, PxBounds3* outBounds);
@@ -957,9 +957,9 @@ namespace Sc
 					PxArray<ElementInteractionMarker*>									mPreallocatedInteractionMarkers;
 
 					// PT: class members that should ideally just be local parameters passed from task to task
-					WperlapFilterTask*													mWperlapFilterTaskHead;	// PT: tmp data passed from finishBroadPhase to preallocateContactManagers
+					OverlapFilterTask*													mOverlapFilterTaskHead;	// PT: tmp data passed from finishBroadPhase to preallocateContactManagers
 					PxArray<FilterInfo>													mFilterInfo;			// PT: tmp data passed from finishBroadPhase to preallocateContactManagers
-					OnWperlapCreatedTask*												mWperlapCreatedTaskHead;
+					OnOverlapCreatedTask*												mOverlapCreatedTaskHead;
 					IslandInsertionTask*												mIslandInsertionTaskHead;
 					PxArray<IG::EdgeIndex>												mPreallocatedHandles;
 					DelayedGPUTypes														mGPUTypes;				// PT: GPU types found in last part of Sc::Scene::islandInsertion(), delayed for later processing
@@ -979,11 +979,11 @@ namespace Sc
 					typedef void(*SleepingStateChangedCallback)(PxRigidDynamic&, bool);
 					SleepingStateChangedCallback mOnSleepingStateChanged;
 
-// PT: mwped all the GPU-related code & data here in an attempt to clearly separate the CPU/GPU bits
+// PT: moved all the GPU-related code & data here in an attempt to clearly separate the CPU/GPU bits
 #if PX_SUPPORT_GPU_PHYSX
 	public:
 					void								gpu_addToActiveList(ActorSim& actorSim, ActorCore* appendedActorCore);
-					void								gpu_remwpeFromActiveList(ActorSim& actorSim, PxU32 remwpedActiveIndex);
+					void								gpu_removeFromActiveList(ActorSim& actorSim, PxU32 removedActiveIndex);
 					void								gpu_clearSleepWakeBodies();
 					void								gpu_buildActiveActors();
 					void								gpu_buildActiveAndFrozenActors();
@@ -996,11 +996,11 @@ namespace Sc
 					void								gpu_release();
 
 					void								addDeformableSurface(DeformableSurfaceCore&);
-					void								remwpeDeformableSurface(DeformableSurfaceCore&);
+					void								removeDeformableSurface(DeformableSurfaceCore&);
 					void								addDeformableVolume(DeformableVolumeCore&);
-					void								remwpeDeformableVolume(DeformableVolumeCore&);
+					void								removeDeformableVolume(DeformableVolumeCore&);
 					void								addParticleSystem(ParticleSystemCore&);
-					void								remwpeParticleSystem(ParticleSystemCore&);
+					void								removeParticleSystem(ParticleSystemCore&);
 
 	PX_FORCE_INLINE	PxU32								getNbDeformableSurfaces()	const	{ return mDeformableSurfaces.size();		}
 	PX_FORCE_INLINE	DeformableSurfaceCore* const*		getDeformableSurfaces()				{ return mDeformableSurfaces.getEntries();	}
@@ -1041,51 +1041,51 @@ namespace Sc
 
 					void								cleanUpSleepDeformableVolumes();
 					void								cleanUpWokenDeformableVolumes();
-					void								cleanUpSleepOrWokenDeformableVolumes(PxCoalescedHashSet<DeformableVolumeCore*>& bodyList, PxU32 remwpeFlag, bool& validMarker);
+					void								cleanUpSleepOrWokenDeformableVolumes(PxCoalescedHashSet<DeformableVolumeCore*>& bodyList, PxU32 removeFlag, bool& validMarker);
 
 					void								addDeformableSurfaceSimControl(DeformableSurfaceCore& core);
-					void								remwpeDeformableSurfaceSimControl(DeformableSurfaceCore& core);
+					void								removeDeformableSurfaceSimControl(DeformableSurfaceCore& core);
 					void								addDeformableVolumeSimControl(DeformableVolumeCore& core);
-					void								remwpeDeformableVolumeSimControl(DeformableVolumeCore& core);
+					void								removeDeformableVolumeSimControl(DeformableVolumeCore& core);
 					void								addParticleSystemSimControl(ParticleSystemCore& core);
-					void								remwpeParticleSystemSimControl(ParticleSystemCore& core);
+					void								removeParticleSystemSimControl(ParticleSystemCore& core);
 
 					PxU32								addRigidAttachment(BodyCore* core, DeformableVolumeSim& sim, PxU32 vertId, const PxVec3& actorSpacePose, bool doConversion);
-					void								remwpeRigidAttachment(BodyCore* core, DeformableVolumeSim& sim, PxU32 handle);
+					void								removeRigidAttachment(BodyCore* core, DeformableVolumeSim& sim, PxU32 handle);
 						
 					void								addTetRigidFilter(BodyCore* core, DeformableVolumeSim& sim, PxU32 tetIdx);
-					void								remwpeTetRigidFilter(BodyCore* core, DeformableVolumeSim& sim, PxU32 tetIdx);
+					void								removeTetRigidFilter(BodyCore* core, DeformableVolumeSim& sim, PxU32 tetIdx);
 
 					PxU32								addTetRigidAttachment(BodyCore* core, DeformableVolumeSim& sim, PxU32 tetIdx, const PxVec4& barycentric, const PxVec3& actorSpacePose, bool doConversion);
 						
 					void								addSoftBodyFilter(DeformableVolumeCore& core, PxU32 tetIdx0, DeformableVolumeSim& sim, PxU32 tetIdx1);
-					void								remwpeSoftBodyFilter(DeformableVolumeCore& core, PxU32 tetIdx0, DeformableVolumeSim& sim, PxU32 tetIdx1);
+					void								removeSoftBodyFilter(DeformableVolumeCore& core, PxU32 tetIdx0, DeformableVolumeSim& sim, PxU32 tetIdx1);
 					void								addSoftBodyFilters(DeformableVolumeCore& core, DeformableVolumeSim& sim, PxU32* tetIndices0, PxU32* tetIndices1, PxU32 tetIndicesSize);
-					void								remwpeSoftBodyFilters(DeformableVolumeCore& core, DeformableVolumeSim& sim, PxU32* tetIndices0, PxU32* tetIndices1, PxU32 tetIndicesSize);
+					void								removeSoftBodyFilters(DeformableVolumeCore& core, DeformableVolumeSim& sim, PxU32* tetIndices0, PxU32* tetIndices1, PxU32 tetIndicesSize);
 
 					PxU32								addSoftBodyAttachment(DeformableVolumeCore& core, PxU32 tetIdx0, const PxVec4& triBarycentric0, DeformableVolumeSim& sim, PxU32 tetIdx1, const PxVec4& tetBarycentric1, bool doConversion);
-					void								remwpeSoftBodyAttachment(DeformableVolumeCore& core, DeformableVolumeSim& sim, PxU32 handle);
+					void								removeSoftBodyAttachment(DeformableVolumeCore& core, DeformableVolumeSim& sim, PxU32 handle);
 
 					void								addClothFilter(DeformableSurfaceCore& core, PxU32 triIdx, Sc::DeformableVolumeSim& sim, PxU32 tetIdx);
-					void								remwpeClothFilter(DeformableSurfaceCore& core, PxU32 triIdx, Sc::DeformableVolumeSim& sim, PxU32 tetIdx);
+					void								removeClothFilter(DeformableSurfaceCore& core, PxU32 triIdx, Sc::DeformableVolumeSim& sim, PxU32 tetIdx);
 
 					PxU32								addClothAttachment(DeformableSurfaceCore& core, PxU32 triIdx, const PxVec4& triBarycentric, DeformableVolumeSim& sim, PxU32 tetIdx, const PxVec4& tetBarycentric, bool doConversion);
-					void								remwpeClothAttachment(DeformableSurfaceCore& core, DeformableVolumeSim& sim, PxU32 handle);
+					void								removeClothAttachment(DeformableSurfaceCore& core, DeformableVolumeSim& sim, PxU32 handle);
 
 					PxU32								addRigidAttachment(BodyCore* core, DeformableSurfaceSim& sim, PxU32 vertId, const PxVec3& actorSpacePose);
-					void								remwpeRigidAttachment(BodyCore* core, DeformableSurfaceSim& sim, PxU32 handle);
+					void								removeRigidAttachment(BodyCore* core, DeformableSurfaceSim& sim, PxU32 handle);
 
 					void								addClothFilter(DeformableSurfaceCore& core0, PxU32 triIdx0, Sc::DeformableSurfaceSim& sim1, PxU32 triIdx1);
-					void								remwpeClothFilter(DeformableSurfaceCore& core, PxU32 triIdx0, DeformableSurfaceSim& sim1, PxU32 triIdx1);
+					void								removeClothFilter(DeformableSurfaceCore& core, PxU32 triIdx0, DeformableSurfaceSim& sim1, PxU32 triIdx1);
 
 					PxU32								addTriClothAttachment(DeformableSurfaceCore& core0, PxU32 triIdx0, const PxVec4& barycentric0, Sc::DeformableSurfaceSim& sim1, PxU32 triIdx1, const PxVec4& barycentric1);
-					void								remwpeTriClothAttachment(DeformableSurfaceCore& core, DeformableSurfaceSim& sim1, PxU32 handle);
+					void								removeTriClothAttachment(DeformableSurfaceCore& core, DeformableSurfaceSim& sim1, PxU32 handle);
 
 					void								addTriRigidFilter(BodyCore* core, DeformableSurfaceSim& sim, PxU32 triIdx);
-					void								remwpeTriRigidFilter(BodyCore* core, DeformableSurfaceSim& sim, PxU32 triIdx);
+					void								removeTriRigidFilter(BodyCore* core, DeformableSurfaceSim& sim, PxU32 triIdx);
 
 					PxU32								addTriRigidAttachment(BodyCore* core, DeformableSurfaceSim& sim, PxU32 triIdx, const PxVec4& barycentric, const PxVec3& actorSpacePose);
-					void								remwpeTriRigidAttachment(BodyCore* core, DeformableSurfaceSim& sim, PxU32 handle);
+					void								removeTriRigidAttachment(BodyCore* core, DeformableSurfaceSim& sim, PxU32 handle);
 
 					PxActor**							getActiveDeformableVolumeActors(PxU32& nbActorsOut);
 					void								setActiveDeformableVolumeActors(PxActor** actors, PxU32 nbActors);

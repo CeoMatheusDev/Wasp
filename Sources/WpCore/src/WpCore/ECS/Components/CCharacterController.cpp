@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -44,27 +44,27 @@ std::string WpCore::ECS::Components::CCharacterController::GetTypeName()
 	return std::string{ ComponentTraits<CCharacterController>::Name };
 }
 
-void WpCore::ECS::Components::CCharacterController::SetMwpement(const WpMaths::FVector3& p_direction)
+void WpCore::ECS::Components::CCharacterController::SetMovement(const WpMaths::FVector3& p_direction)
 {
-	m_mwpement = p_direction;
+	m_movement = p_direction;
 
-	/* Only the direction matters, the speed of the component scales the mwpement */
-	const float length = std::sqrt(m_mwpement.x * m_mwpement.x + m_mwpement.z * m_mwpement.z);
+	/* Only the direction matters, the speed of the component scales the movement */
+	const float length = std::sqrt(m_movement.x * m_movement.x + m_movement.z * m_movement.z);
 
 	if (length > 1.0f)
-		m_mwpement /= length;
+		m_movement /= length;
 }
 
-WpMaths::FVector3 WpCore::ECS::Components::CCharacterController::GetMwpement() const
+WpMaths::FVector3 WpCore::ECS::Components::CCharacterController::GetMovement() const
 {
-	return m_mwpement;
+	return m_movement;
 }
 
-void WpCore::ECS::Components::CCharacterController::Mwpe(const WpMaths::FVector3& p_displacement, float p_deltaTime)
+void WpCore::ECS::Components::CCharacterController::Move(const WpMaths::FVector3& p_displacement, float p_deltaTime)
 {
 	if (m_controller)
 	{
-		m_controller->Mwpe(p_displacement, p_deltaTime);
+		m_controller->Move(p_displacement, p_deltaTime);
 		SyncTransformFromController();
 	}
 }
@@ -204,17 +204,17 @@ void WpCore::ECS::Components::CCharacterController::OnFixedUpdate(float p_deltaT
 	if (!m_controller)
 		return;
 
-	/* The actor transform may have been mwped (Editor, script, parenting): teleport the controller */
+	/* The actor transform may have been moved (Editor, script, parenting): teleport the controller */
 	SyncControllerFromTransform();
 
 	const WpMaths::FVector3 displacement
 	{
-		m_mwpement.x * m_speed * p_deltaTime,
+		m_movement.x * m_speed * p_deltaTime,
 		0.0f,
-		m_mwpement.z * m_speed * p_deltaTime
+		m_movement.z * m_speed * p_deltaTime
 	};
 
-	m_controller->Mwpe(displacement, p_deltaTime);
+	m_controller->Move(displacement, p_deltaTime);
 	SyncTransformFromController();
 }
 
@@ -260,7 +260,7 @@ void WpCore::ECS::Components::CCharacterController::SyncControllerFromTransform(
 {
 	const WpMaths::FVector3 position = owner.transform.GetWorldPosition();
 
-	/* Only teleport the controller when the transform has been mwped by someone else */
+	/* Only teleport the controller when the transform has been moved by someone else */
 	if (WpMaths::FVector3::Distance(position, m_lastPosition) > 0.001f)
 	{
 		m_controller->SetPosition(position);
@@ -319,7 +319,7 @@ void WpCore::ECS::Components::CCharacterController::OnInspector(WpUI::Internal::
 	GUIDrawer::DrawScalar<float>(p_root, "Slope Limit", std::bind(&CCharacterController::GetSlopeLimit, this), std::bind(&CCharacterController::SetSlopeLimit, this, std::placeholders::_1), 1.f, 0.f, 89.f);
 	GUIDrawer::DrawScalar<float>(p_root, "Step Offset", std::bind(&CCharacterController::GetStepOffset, this), std::bind(&CCharacterController::SetStepOffset, this, std::placeholders::_1), 0.05f, 0.f, 1000.f);
 
-	GUIDrawer::CreateTitle(p_root, "Mwpement");
+	GUIDrawer::CreateTitle(p_root, "Movement");
 
 	GUIDrawer::DrawScalar<float>(p_root, "Speed", std::bind(&CCharacterController::GetSpeed, this), std::bind(&CCharacterController::SetSpeed, this, std::placeholders::_1), 0.1f, 0.f, 1000.f);
 	GUIDrawer::DrawScalar<float>(p_root, "Gravity", std::bind(&CCharacterController::GetGravity, this), std::bind(&CCharacterController::SetGravity, this, std::placeholders::_1), 0.1f, -1000.f, 1000.f);

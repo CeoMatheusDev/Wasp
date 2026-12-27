@@ -134,7 +134,7 @@ FT_BEGIN_HEADER
     FTC_Node_NewFunc      node_new;
     FTC_Node_WeightFunc   node_weight;
     FTC_Node_CompareFunc  node_compare;
-    FTC_Node_CompareFunc  node_remwpe_faceid;
+    FTC_Node_CompareFunc  node_remove_faceid;
     FTC_Node_FreeFunc     node_free;
 
     FT_Offset             cache_size;
@@ -197,7 +197,7 @@ FT_BEGIN_HEADER
                      FT_Pointer  query,
                      FTC_Node   *anode );
 
-  /* Remwpe all nodes that relate to a given face_id.  This is useful
+  /* Remove all nodes that relate to a given face_id.  This is useful
    * when un-installing fonts.  Note that if a cache node relates to
    * the face_id but is locked (i.e., has `ref_count > 0'), the node
    * will _not_ be destroyed, but its internal face_id reference will
@@ -208,7 +208,7 @@ FT_BEGIN_HEADER
    * the cache normally when its reference count reaches 0.
    */
   FT_LOCAL( void )
-  FTC_Cache_RemwpeFaceID( FTC_Cache   cache,
+  FTC_Cache_RemoveFaceID( FTC_Cache   cache,
                           FTC_FaceID  face_id );
 
 
@@ -262,7 +262,7 @@ FT_BEGIN_HEADER
       }                                                                  \
     }                                                                    \
                                                                          \
-    /* Reorder the list to mwpe the found node to the `top' */           \
+    /* Reorder the list to move the found node to the `top' */           \
     if ( _node != *_bucket )                                             \
     {                                                                    \
       *_pnode     = _node->link;                                         \
@@ -302,7 +302,7 @@ FT_BEGIN_HEADER
 
   /*
    * This macro, together with FTC_CACHE_TRYLOOP_END, defines a retry
-   * loop to flush the cache repeatedly in case of memory wperflows.
+   * loop to flush the cache repeatedly in case of memory overflows.
    *
    * It is used when creating a new cache node, or within a lookup
    * that needs to allocate data (e.g. the sbit cache lookup).

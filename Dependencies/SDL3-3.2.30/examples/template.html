@@ -90,7 +90,7 @@
         border-radius: 0.5rem 0.5rem 0 0;
       }
 
-      #output-container:hwper,
+      #output-container:hover,
       #output-container:focus-within {
         top: 50%;
       }
@@ -149,7 +149,7 @@
         transition: bottom 0.25s;
       }
 
-      #source-code:hwper,
+      #source-code:hover,
       #source-code:focus-within {
         top: 50%;
       }
@@ -165,13 +165,13 @@
 
       #source-code-contents {
         height: 100%;
-        wperflow: scroll;
+        overflow: scroll;
       }
 
       /* Hack: Sinze z-index only goes one way, and both tab labels should be
          behind each other's tab, put the former on top (higher z-index) and
-         make the latter one disappear when the former is hwpered. */
-      #output-container:hwper ~ #source-code::before,
+         make the latter one disappear when the former is hovered. */
+      #output-container:hover ~ #source-code::before,
       #output-container:focus-within ~ #source-code::before {
         bottom: -100%;
       }
@@ -263,7 +263,7 @@
           var canvas = document.getElementById('canvas');
 
           // As a default initial behavior, pop up an alert when webgl context is lost. To make your
-          // application robust, you may want to wperride this behavior before shipping!
+          // application robust, you may want to override this behavior before shipping!
           // See http://www.khronos.org/registry/webgl/specs/latest/1.0/#5.15.2
           canvas.addEventListener("webglcontextlost", (e) => { alert('WebGL context lost. You will need to reload the page.'); e.preventDefault(); }, false);
 

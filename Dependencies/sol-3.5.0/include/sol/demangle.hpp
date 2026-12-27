@@ -11,10 +11,10 @@
 // the Software, and to permit persons to whom the Software is furnished to do so,
 // subject to the following conditions:
 
-// The abwpe copyright notice and this permission notice shall be included in all
+// The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
 
-// THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
 // FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
 // COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
@@ -36,7 +36,7 @@ extern "C" {
 #include <locale>
 
 namespace sol { namespace detail {
-	inline constexpr std::array<string_view, 9> remwpals { { "{anonymous}",
+	inline constexpr std::array<string_view, 9> removals { { "{anonymous}",
 		"(anonymous namespace)",
 		"public:",
 		"private:",
@@ -70,11 +70,11 @@ namespace sol { namespace detail {
 		while (!name.empty() && isblank(name.back()))
 			name.pop_back();
 
-		for (std::size_t r = 0; r < remwpals.size(); ++r) {
-			auto found = name.find(remwpals[r]);
+		for (std::size_t r = 0; r < removals.size(); ++r) {
+			auto found = name.find(removals[r]);
 			while (found != std::string::npos) {
-				name.erase(found, remwpals[r].size());
-				found = name.find(remwpals[r]);
+				name.erase(found, removals[r].size());
+				found = name.find(removals[r]);
 			}
 		}
 
@@ -107,11 +107,11 @@ namespace sol { namespace detail {
 		while (!name.empty() && isblank(name.back()))
 			name.pop_back();
 
-		for (std::size_t r = 0; r < remwpals.size(); ++r) {
-			auto found = name.find(remwpals[r]);
+		for (std::size_t r = 0; r < removals.size(); ++r) {
+			auto found = name.find(removals[r]);
 			while (found != std::string::npos) {
-				name.erase(found, remwpals[r].size());
-				found = name.find(remwpals[r]);
+				name.erase(found, removals[r].size());
+				found = name.find(removals[r]);
 			}
 		}
 

@@ -28,7 +28,7 @@ ifeq ($(origin AR), default)
   AR = ar
 endif
 RESCOMP = windres
-INCLUDES += -I../../Dependencies/Vulkan-Headers/include -I../../Dependencies/SDL3/include -I../../Dependencies/glslang -I../../premake/glslang/include -I../../Dependencies/ImGui/include -I../../Dependencies/tinyxml2/include -I../../Dependencies/PhysX/physx/include -I../../Dependencies/PhysX/physx/source/common/include -I../../Dependencies/tracy -I../WpAudio/include -I../WpCore/include -I../WpDebug/include -I../WpMaths/include -I../WpPhysics/include -I../WpRendering/include -I../WpTools/include -I../WpUI/include -I../WpWindowing/include -Iinclude -I../../premake/SDL3/linux
+INCLUDES += -I../../Dependencies/Vulkan-Headers-1.4.372/include -I../../Dependencies/SDL3-3.2.30/include -I../../Dependencies/glslang-16.7.0 -I../../premake/glslang/include -I../../Dependencies/ImGui-1.92.7/include -I../../Dependencies/tinyxml2-7.0.1/include -I../../Dependencies/PhysX-5.9.1/include -I../../Dependencies/PhysX-5.9.1/source/common/include -I../../Dependencies/tracy-0.11.1 -I../WpAudio/include -I../WpCore/include -I../WpDebug/include -I../WpMaths/include -I../WpPhysics/include -I../WpRendering/include -I../WpTools/include -I../WpUI/include -I../WpWindowing/include -Iinclude -I../../premake/SDL3/linux
 FORCE_INCLUDE +=
 ALL_CPPFLAGS += $(CPPFLAGS) -MD -MP $(DEFINES) $(INCLUDES)
 ALL_RESFLAGS += $(RESFLAGS) $(DEFINES) $(INCLUDES)
@@ -45,9 +45,9 @@ OBJDIR = ../../Bin-Int/Debug/WpEditor
 DEFINES += -DLUA_SCRIPTING -DWASPENGINE_VERSION=\"1.9\" -DSOL_NO_LUA_HPP -DTRACY_ENABLE -DTRACY_ON_DEMAND -DTRACY_MEMORY_ENABLE -DDEBUG -D_DEBUG
 ALL_CFLAGS += $(CFLAGS) $(ALL_CPPFLAGS) -m64 -Werror -g
 ALL_CXXFLAGS += $(CXXFLAGS) $(ALL_CPPFLAGS) -m64 -Werror -g -std=c++20
-LIBS += ../../Bin/Debug/PhysX/libPhysX.a ../../Bin/Debug/freetype/libfreetype.a ../../Bin/Debug/ImGui/libImGui.a ../../Bin/Debug/lua/liblua.a ../../Bin/Debug/soloud/libsoloud.a ../../Bin/Debug/tinyxml2/libtinyxml2.a ../../Bin/Debug/tracy/libtracy.a ../../Bin/Debug/WpAudio/libWpAudio.a ../../Bin/Debug/WpCore/libWpCore.a ../../Bin/Debug/WpDebug/libWpDebug.a ../../Bin/Debug/WpMaths/libWpMaths.a ../../Bin/Debug/WpPhysics/libWpPhysics.a ../../Bin/Debug/WpRendering/libWpRendering.a ../../Bin/Debug/WpTools/libWpTools.a ../../Bin/Debug/WpUI/libWpUI.a ../../Bin/Debug/WpWindowing/libWpWindowing.a ../../Bin/Debug/assimp/libassimp.a ../../Bin/Debug/SDL3/libSDL3.a ../../Bin/Debug/VulkanLoader/libVulkanLoader.a ../../Bin/Debug/glslang/libglslang.a -ldl -lpthread
-LDDEPS += ../../Bin/Debug/PhysX/libPhysX.a ../../Bin/Debug/freetype/libfreetype.a ../../Bin/Debug/ImGui/libImGui.a ../../Bin/Debug/lua/liblua.a ../../Bin/Debug/soloud/libsoloud.a ../../Bin/Debug/tinyxml2/libtinyxml2.a ../../Bin/Debug/tracy/libtracy.a ../../Bin/Debug/WpAudio/libWpAudio.a ../../Bin/Debug/WpCore/libWpCore.a ../../Bin/Debug/WpDebug/libWpDebug.a ../../Bin/Debug/WpMaths/libWpMaths.a ../../Bin/Debug/WpPhysics/libWpPhysics.a ../../Bin/Debug/WpRendering/libWpRendering.a ../../Bin/Debug/WpTools/libWpTools.a ../../Bin/Debug/WpUI/libWpUI.a ../../Bin/Debug/WpWindowing/libWpWindowing.a ../../Bin/Debug/assimp/libassimp.a ../../Bin/Debug/SDL3/libSDL3.a ../../Bin/Debug/VulkanLoader/libVulkanLoader.a ../../Bin/Debug/glslang/libglslang.a
-ALL_LDFLAGS += $(LDFLAGS) -L/usr/lib64 -m64 -Wl,--whole-archive ../../Bin/Debug/SDL3/libSDL3.a ../../Bin/Debug/VulkanLoader/libVulkanLoader.a ../../Bin/Debug/glslang/libglslang.a ../../Bin/Debug/ImGui/libImGui.a ../../Bin/Debug/PhysX/libPhysX.a ../../Bin/Debug/lua/liblua.a ../../Bin/Debug/soloud/libsoloud.a ../../Bin/Debug/WpAudio/libWpAudio.a ../../Bin/Debug/assimp/libassimp.a ../../Bin/Debug/tinyxml2/libtinyxml2.a -Wl,--no-whole-archive -Wl,--allow-multiple-definition
+LIBS += ../../Bin/Debug/PhysX/libPhysX.a ../../Bin/Debug/freetype/libfreetype.a ../../Bin/Debug/ImGui/libImGui.a ../../Bin/Debug/lua/liblua.a ../../Bin/Debug/soloud/libsoloud.a ../../Bin/Debug/tinyxml2/libtinyxml2.a ../../Bin/Debug/tracy/libtracy.a ../../Bin/Debug/WpAudio/libWpAudio.a ../../Bin/Debug/WpCore/libWpCore.a ../../Bin/Debug/WpDebug/libWpDebug.a ../../Bin/Debug/WpMaths/libWpMaths.a ../../Bin/Debug/WpPhysics/libWpPhysics.a ../../Bin/Debug/WpRendering/libWpRendering.a ../../Bin/Debug/WpTools/libWpTools.a ../../Bin/Debug/WpUI/libWpUI.a ../../Bin/Debug/WpWindowing/libWpWindowing.a ../../Bin/Debug/assimp/libassimp.a ../../Bin/Debug/SDL3/libSDL3.a ../../Bin/Debug/VulkanLoader/libvulkan.so.1 ../../Bin/Debug/glslang/libglslang.a -ldl -lpthread
+LDDEPS += ../../Bin/Debug/PhysX/libPhysX.a ../../Bin/Debug/freetype/libfreetype.a ../../Bin/Debug/ImGui/libImGui.a ../../Bin/Debug/lua/liblua.a ../../Bin/Debug/soloud/libsoloud.a ../../Bin/Debug/tinyxml2/libtinyxml2.a ../../Bin/Debug/tracy/libtracy.a ../../Bin/Debug/WpAudio/libWpAudio.a ../../Bin/Debug/WpCore/libWpCore.a ../../Bin/Debug/WpDebug/libWpDebug.a ../../Bin/Debug/WpMaths/libWpMaths.a ../../Bin/Debug/WpPhysics/libWpPhysics.a ../../Bin/Debug/WpRendering/libWpRendering.a ../../Bin/Debug/WpTools/libWpTools.a ../../Bin/Debug/WpUI/libWpUI.a ../../Bin/Debug/WpWindowing/libWpWindowing.a ../../Bin/Debug/assimp/libassimp.a ../../Bin/Debug/SDL3/libSDL3.a ../../Bin/Debug/VulkanLoader/libvulkan.so.1 ../../Bin/Debug/glslang/libglslang.a
+ALL_LDFLAGS += $(LDFLAGS) -L/usr/lib64 -Wl,-rpath,'$$ORIGIN/../VulkanLoader' -m64 -Wl,--whole-archive ../../Bin/Debug/SDL3/libSDL3.a ../../Bin/Debug/glslang/libglslang.a ../../Bin/Debug/ImGui/libImGui.a ../../Bin/Debug/PhysX/libPhysX.a ../../Bin/Debug/lua/liblua.a ../../Bin/Debug/soloud/libsoloud.a ../../Bin/Debug/WpAudio/libWpAudio.a ../../Bin/Debug/assimp/libassimp.a ../../Bin/Debug/tinyxml2/libtinyxml2.a -Wl,--no-whole-archive -Wl,--allow-multiple-definition -Wl,-rpath,'$$ORIGIN'
 define POSTBUILDCMDS
 	@echo Running postbuild commands
 	rm -rf ../../Build/Debug/Data
@@ -59,10 +59,11 @@ define POSTBUILDCMDS
 	cp -r ../../Resources/Engine ../../Build/Debug/Data/Engine
 	cp -r ../../Resources/Editor ../../Build/Debug/Data/Editor
 	cp ./layout.ini ../../Build/Debug/Config/ 2>/dev/null || true
+	cp ../../Bin/Debug/VulkanLoader/libvulkan.so.1 ../../Bin/Debug/WpEditor/
 	cp ../../Bin/Debug/WpEditor/Wasp ../../Build/Debug/
-	cp ../../Bin/Debug/WpGame/WpGame ../../Build/Debug/Builder/Debug/WpGame 2>/dev/null || true
-	cp ../../Bin/Release/WpGame/WpGame ../../Build/Debug/Builder/Release/WpGame 2>/dev/null || true
-	cp ../../Bin/Publish/WpGame/WpGame ../../Build/Debug/Builder/Publish/WpGame 2>/dev/null || true
+	cp ../../Bin/Debug/VulkanLoader/libvulkan.so.1 ../../Build/Debug/
+	cp ../../Bin/Debug/WpGame/WpGame ../../Build/Debug/Builder/Debug/WpGame
+	cp ../../Bin/Debug/VulkanLoader/libvulkan.so.1 ../../Build/Debug/Builder/Debug/
 	true
 endef
 
@@ -73,9 +74,9 @@ OBJDIR = ../../Bin-Int/Release/WpEditor
 DEFINES += -DLUA_SCRIPTING -DWASPENGINE_VERSION=\"1.9\" -DSOL_NO_LUA_HPP -DTRACY_ENABLE -DTRACY_ON_DEMAND -DTRACY_MEMORY_ENABLE -DNDEBUG
 ALL_CFLAGS += $(CFLAGS) $(ALL_CPPFLAGS) -m64 -Werror -O3
 ALL_CXXFLAGS += $(CXXFLAGS) $(ALL_CPPFLAGS) -m64 -Werror -O3 -std=c++20
-LIBS += ../../Bin/Release/PhysX/libPhysX.a ../../Bin/Release/freetype/libfreetype.a ../../Bin/Release/ImGui/libImGui.a ../../Bin/Release/lua/liblua.a ../../Bin/Release/soloud/libsoloud.a ../../Bin/Release/tinyxml2/libtinyxml2.a ../../Bin/Release/tracy/libtracy.a ../../Bin/Release/WpAudio/libWpAudio.a ../../Bin/Release/WpCore/libWpCore.a ../../Bin/Release/WpDebug/libWpDebug.a ../../Bin/Release/WpMaths/libWpMaths.a ../../Bin/Release/WpPhysics/libWpPhysics.a ../../Bin/Release/WpRendering/libWpRendering.a ../../Bin/Release/WpTools/libWpTools.a ../../Bin/Release/WpUI/libWpUI.a ../../Bin/Release/WpWindowing/libWpWindowing.a ../../Bin/Release/assimp/libassimp.a ../../Bin/Release/SDL3/libSDL3.a ../../Bin/Release/VulkanLoader/libVulkanLoader.a ../../Bin/Release/glslang/libglslang.a -ldl -lpthread
-LDDEPS += ../../Bin/Release/PhysX/libPhysX.a ../../Bin/Release/freetype/libfreetype.a ../../Bin/Release/ImGui/libImGui.a ../../Bin/Release/lua/liblua.a ../../Bin/Release/soloud/libsoloud.a ../../Bin/Release/tinyxml2/libtinyxml2.a ../../Bin/Release/tracy/libtracy.a ../../Bin/Release/WpAudio/libWpAudio.a ../../Bin/Release/WpCore/libWpCore.a ../../Bin/Release/WpDebug/libWpDebug.a ../../Bin/Release/WpMaths/libWpMaths.a ../../Bin/Release/WpPhysics/libWpPhysics.a ../../Bin/Release/WpRendering/libWpRendering.a ../../Bin/Release/WpTools/libWpTools.a ../../Bin/Release/WpUI/libWpUI.a ../../Bin/Release/WpWindowing/libWpWindowing.a ../../Bin/Release/assimp/libassimp.a ../../Bin/Release/SDL3/libSDL3.a ../../Bin/Release/VulkanLoader/libVulkanLoader.a ../../Bin/Release/glslang/libglslang.a
-ALL_LDFLAGS += $(LDFLAGS) -L/usr/lib64 -m64 -Wl,--whole-archive ../../Bin/Release/SDL3/libSDL3.a ../../Bin/Release/VulkanLoader/libVulkanLoader.a ../../Bin/Release/glslang/libglslang.a ../../Bin/Release/ImGui/libImGui.a ../../Bin/Release/PhysX/libPhysX.a ../../Bin/Release/lua/liblua.a ../../Bin/Release/soloud/libsoloud.a ../../Bin/Release/WpAudio/libWpAudio.a ../../Bin/Release/assimp/libassimp.a ../../Bin/Release/tinyxml2/libtinyxml2.a -Wl,--no-whole-archive -Wl,--allow-multiple-definition
+LIBS += ../../Bin/Release/PhysX/libPhysX.a ../../Bin/Release/freetype/libfreetype.a ../../Bin/Release/ImGui/libImGui.a ../../Bin/Release/lua/liblua.a ../../Bin/Release/soloud/libsoloud.a ../../Bin/Release/tinyxml2/libtinyxml2.a ../../Bin/Release/tracy/libtracy.a ../../Bin/Release/WpAudio/libWpAudio.a ../../Bin/Release/WpCore/libWpCore.a ../../Bin/Release/WpDebug/libWpDebug.a ../../Bin/Release/WpMaths/libWpMaths.a ../../Bin/Release/WpPhysics/libWpPhysics.a ../../Bin/Release/WpRendering/libWpRendering.a ../../Bin/Release/WpTools/libWpTools.a ../../Bin/Release/WpUI/libWpUI.a ../../Bin/Release/WpWindowing/libWpWindowing.a ../../Bin/Release/assimp/libassimp.a ../../Bin/Release/SDL3/libSDL3.a ../../Bin/Release/VulkanLoader/libvulkan.so.1 ../../Bin/Release/glslang/libglslang.a -ldl -lpthread
+LDDEPS += ../../Bin/Release/PhysX/libPhysX.a ../../Bin/Release/freetype/libfreetype.a ../../Bin/Release/ImGui/libImGui.a ../../Bin/Release/lua/liblua.a ../../Bin/Release/soloud/libsoloud.a ../../Bin/Release/tinyxml2/libtinyxml2.a ../../Bin/Release/tracy/libtracy.a ../../Bin/Release/WpAudio/libWpAudio.a ../../Bin/Release/WpCore/libWpCore.a ../../Bin/Release/WpDebug/libWpDebug.a ../../Bin/Release/WpMaths/libWpMaths.a ../../Bin/Release/WpPhysics/libWpPhysics.a ../../Bin/Release/WpRendering/libWpRendering.a ../../Bin/Release/WpTools/libWpTools.a ../../Bin/Release/WpUI/libWpUI.a ../../Bin/Release/WpWindowing/libWpWindowing.a ../../Bin/Release/assimp/libassimp.a ../../Bin/Release/SDL3/libSDL3.a ../../Bin/Release/VulkanLoader/libvulkan.so.1 ../../Bin/Release/glslang/libglslang.a
+ALL_LDFLAGS += $(LDFLAGS) -L/usr/lib64 -Wl,-rpath,'$$ORIGIN/../VulkanLoader' -m64 -Wl,--whole-archive ../../Bin/Release/SDL3/libSDL3.a ../../Bin/Release/glslang/libglslang.a ../../Bin/Release/ImGui/libImGui.a ../../Bin/Release/PhysX/libPhysX.a ../../Bin/Release/lua/liblua.a ../../Bin/Release/soloud/libsoloud.a ../../Bin/Release/WpAudio/libWpAudio.a ../../Bin/Release/assimp/libassimp.a ../../Bin/Release/tinyxml2/libtinyxml2.a -Wl,--no-whole-archive -Wl,--allow-multiple-definition -Wl,-rpath,'$$ORIGIN'
 define POSTBUILDCMDS
 	@echo Running postbuild commands
 	rm -rf ../../Build/Release/Data
@@ -87,10 +88,11 @@ define POSTBUILDCMDS
 	cp -r ../../Resources/Engine ../../Build/Release/Data/Engine
 	cp -r ../../Resources/Editor ../../Build/Release/Data/Editor
 	cp ./layout.ini ../../Build/Release/Config/ 2>/dev/null || true
+	cp ../../Bin/Release/VulkanLoader/libvulkan.so.1 ../../Bin/Release/WpEditor/
 	cp ../../Bin/Release/WpEditor/Wasp ../../Build/Release/
-	cp ../../Bin/Debug/WpGame/WpGame ../../Build/Release/Builder/Debug/WpGame 2>/dev/null || true
-	cp ../../Bin/Release/WpGame/WpGame ../../Build/Release/Builder/Release/WpGame 2>/dev/null || true
-	cp ../../Bin/Publish/WpGame/WpGame ../../Build/Release/Builder/Publish/WpGame 2>/dev/null || true
+	cp ../../Bin/Release/VulkanLoader/libvulkan.so.1 ../../Build/Release/
+	cp ../../Bin/Release/WpGame/WpGame ../../Build/Release/Builder/Release/WpGame
+	cp ../../Bin/Release/VulkanLoader/libvulkan.so.1 ../../Build/Release/Builder/Release/
 	true
 endef
 
@@ -101,9 +103,9 @@ OBJDIR = ../../Bin-Int/Publish/WpEditor
 DEFINES += -DLUA_SCRIPTING -DWASPENGINE_VERSION=\"1.9\" -DSOL_NO_LUA_HPP -DNDEBUG
 ALL_CFLAGS += $(CFLAGS) $(ALL_CPPFLAGS) -m64 -Werror -O3
 ALL_CXXFLAGS += $(CXXFLAGS) $(ALL_CPPFLAGS) -m64 -Werror -O3 -std=c++20
-LIBS += ../../Bin/Publish/PhysX/libPhysX.a ../../Bin/Publish/freetype/libfreetype.a ../../Bin/Publish/ImGui/libImGui.a ../../Bin/Publish/lua/liblua.a ../../Bin/Publish/soloud/libsoloud.a ../../Bin/Publish/tinyxml2/libtinyxml2.a ../../Bin/Publish/tracy/libtracy.a ../../Bin/Publish/WpAudio/libWpAudio.a ../../Bin/Publish/WpCore/libWpCore.a ../../Bin/Publish/WpDebug/libWpDebug.a ../../Bin/Publish/WpMaths/libWpMaths.a ../../Bin/Publish/WpPhysics/libWpPhysics.a ../../Bin/Publish/WpRendering/libWpRendering.a ../../Bin/Publish/WpTools/libWpTools.a ../../Bin/Publish/WpUI/libWpUI.a ../../Bin/Publish/WpWindowing/libWpWindowing.a ../../Bin/Publish/assimp/libassimp.a ../../Bin/Publish/SDL3/libSDL3.a ../../Bin/Publish/VulkanLoader/libVulkanLoader.a ../../Bin/Publish/glslang/libglslang.a -ldl -lpthread
-LDDEPS += ../../Bin/Publish/PhysX/libPhysX.a ../../Bin/Publish/freetype/libfreetype.a ../../Bin/Publish/ImGui/libImGui.a ../../Bin/Publish/lua/liblua.a ../../Bin/Publish/soloud/libsoloud.a ../../Bin/Publish/tinyxml2/libtinyxml2.a ../../Bin/Publish/tracy/libtracy.a ../../Bin/Publish/WpAudio/libWpAudio.a ../../Bin/Publish/WpCore/libWpCore.a ../../Bin/Publish/WpDebug/libWpDebug.a ../../Bin/Publish/WpMaths/libWpMaths.a ../../Bin/Publish/WpPhysics/libWpPhysics.a ../../Bin/Publish/WpRendering/libWpRendering.a ../../Bin/Publish/WpTools/libWpTools.a ../../Bin/Publish/WpUI/libWpUI.a ../../Bin/Publish/WpWindowing/libWpWindowing.a ../../Bin/Publish/assimp/libassimp.a ../../Bin/Publish/SDL3/libSDL3.a ../../Bin/Publish/VulkanLoader/libVulkanLoader.a ../../Bin/Publish/glslang/libglslang.a
-ALL_LDFLAGS += $(LDFLAGS) -L/usr/lib64 -m64 -Wl,--whole-archive ../../Bin/Publish/SDL3/libSDL3.a ../../Bin/Publish/VulkanLoader/libVulkanLoader.a ../../Bin/Publish/glslang/libglslang.a ../../Bin/Publish/ImGui/libImGui.a ../../Bin/Publish/PhysX/libPhysX.a ../../Bin/Publish/lua/liblua.a ../../Bin/Publish/soloud/libsoloud.a ../../Bin/Publish/WpAudio/libWpAudio.a ../../Bin/Publish/assimp/libassimp.a ../../Bin/Publish/tinyxml2/libtinyxml2.a -Wl,--no-whole-archive -Wl,--allow-multiple-definition
+LIBS += ../../Bin/Publish/PhysX/libPhysX.a ../../Bin/Publish/freetype/libfreetype.a ../../Bin/Publish/ImGui/libImGui.a ../../Bin/Publish/lua/liblua.a ../../Bin/Publish/soloud/libsoloud.a ../../Bin/Publish/tinyxml2/libtinyxml2.a ../../Bin/Publish/tracy/libtracy.a ../../Bin/Publish/WpAudio/libWpAudio.a ../../Bin/Publish/WpCore/libWpCore.a ../../Bin/Publish/WpDebug/libWpDebug.a ../../Bin/Publish/WpMaths/libWpMaths.a ../../Bin/Publish/WpPhysics/libWpPhysics.a ../../Bin/Publish/WpRendering/libWpRendering.a ../../Bin/Publish/WpTools/libWpTools.a ../../Bin/Publish/WpUI/libWpUI.a ../../Bin/Publish/WpWindowing/libWpWindowing.a ../../Bin/Publish/assimp/libassimp.a ../../Bin/Publish/SDL3/libSDL3.a ../../Bin/Publish/VulkanLoader/libvulkan.so.1 ../../Bin/Publish/glslang/libglslang.a -ldl -lpthread
+LDDEPS += ../../Bin/Publish/PhysX/libPhysX.a ../../Bin/Publish/freetype/libfreetype.a ../../Bin/Publish/ImGui/libImGui.a ../../Bin/Publish/lua/liblua.a ../../Bin/Publish/soloud/libsoloud.a ../../Bin/Publish/tinyxml2/libtinyxml2.a ../../Bin/Publish/tracy/libtracy.a ../../Bin/Publish/WpAudio/libWpAudio.a ../../Bin/Publish/WpCore/libWpCore.a ../../Bin/Publish/WpDebug/libWpDebug.a ../../Bin/Publish/WpMaths/libWpMaths.a ../../Bin/Publish/WpPhysics/libWpPhysics.a ../../Bin/Publish/WpRendering/libWpRendering.a ../../Bin/Publish/WpTools/libWpTools.a ../../Bin/Publish/WpUI/libWpUI.a ../../Bin/Publish/WpWindowing/libWpWindowing.a ../../Bin/Publish/assimp/libassimp.a ../../Bin/Publish/SDL3/libSDL3.a ../../Bin/Publish/VulkanLoader/libvulkan.so.1 ../../Bin/Publish/glslang/libglslang.a
+ALL_LDFLAGS += $(LDFLAGS) -L/usr/lib64 -Wl,-rpath,'$$ORIGIN/../VulkanLoader' -m64 -Wl,--whole-archive ../../Bin/Publish/SDL3/libSDL3.a ../../Bin/Publish/glslang/libglslang.a ../../Bin/Publish/ImGui/libImGui.a ../../Bin/Publish/PhysX/libPhysX.a ../../Bin/Publish/lua/liblua.a ../../Bin/Publish/soloud/libsoloud.a ../../Bin/Publish/WpAudio/libWpAudio.a ../../Bin/Publish/assimp/libassimp.a ../../Bin/Publish/tinyxml2/libtinyxml2.a -Wl,--no-whole-archive -Wl,--allow-multiple-definition -Wl,-rpath,'$$ORIGIN'
 define POSTBUILDCMDS
 	@echo Running postbuild commands
 	rm -rf ../../Build/Publish/Data
@@ -115,10 +117,11 @@ define POSTBUILDCMDS
 	cp -r ../../Resources/Engine ../../Build/Publish/Data/Engine
 	cp -r ../../Resources/Editor ../../Build/Publish/Data/Editor
 	cp ./layout.ini ../../Build/Publish/Config/ 2>/dev/null || true
+	cp ../../Bin/Publish/VulkanLoader/libvulkan.so.1 ../../Bin/Publish/WpEditor/
 	cp ../../Bin/Publish/WpEditor/Wasp ../../Build/Publish/
-	cp ../../Bin/Debug/WpGame/WpGame ../../Build/Publish/Builder/Debug/WpGame 2>/dev/null || true
-	cp ../../Bin/Release/WpGame/WpGame ../../Build/Publish/Builder/Release/WpGame 2>/dev/null || true
-	cp ../../Bin/Publish/WpGame/WpGame ../../Build/Publish/Builder/Publish/WpGame 2>/dev/null || true
+	cp ../../Bin/Publish/VulkanLoader/libvulkan.so.1 ../../Build/Publish/
+	cp ../../Bin/Publish/WpGame/WpGame ../../Build/Publish/Builder/Publish/WpGame
+	cp ../../Bin/Publish/VulkanLoader/libvulkan.so.1 ../../Build/Publish/Builder/Publish/
 	true
 endef
 
@@ -238,7 +241,7 @@ $(TARGETDIR):
 ifeq (posix,$(SHELLTYPE))
 	$(SILENT) mkdir -p $(TARGETDIR)
 else
-	$(SILENT) mkdir $(subst /,\\,$(TARGETDIR))
+	$(SILENT) mkdir $(subst /,\\,$(TARGETDIR)) 2>nul || if exist $(subst /,\\,$(TARGETDIR))\\NUL (exit /b 0) else (exit /b 1)
 endif
 
 $(OBJDIR):
@@ -246,7 +249,7 @@ $(OBJDIR):
 ifeq (posix,$(SHELLTYPE))
 	$(SILENT) mkdir -p $(OBJDIR)
 else
-	$(SILENT) mkdir $(subst /,\\,$(OBJDIR))
+	$(SILENT) mkdir $(subst /,\\,$(OBJDIR)) 2>nul || if exist $(subst /,\\,$(OBJDIR))\\NUL (exit /b 0) else (exit /b 1)
 endif
 
 clean:
@@ -257,7 +260,7 @@ ifeq (posix,$(SHELLTYPE))
 	$(SILENT) rm -rf $(OBJDIR)
 else
 	$(SILENT) if exist $(subst /,\\,$(TARGET)) del $(subst /,\\,$(TARGET))
-	$(SILENT) if exist $(subst /,\\,$(GENERATED)) del /s /q $(subst /,\\,$(GENERATED))
+	$(SILENT) $(foreach f,$(subst /,\\,$(GENERATED)),if exist $(f) del /s /q $(f) >nul &)
 	$(SILENT) if exist $(subst /,\\,$(OBJDIR)) rmdir /s /q $(subst /,\\,$(OBJDIR))
 endif
 

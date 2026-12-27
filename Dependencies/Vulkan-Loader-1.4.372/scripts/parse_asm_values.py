@@ -12,7 +12,7 @@
 # Unless required by applicable law or agreed to in writing, software
 # distributed under the License is distributed on an "AS IS" BASIS,
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language gwperning permissions and
+# See the License for the specific language governing permissions and
 # limitations under the License.
 #
 # Author: Charles Giessen <charles@lunarg.com>
@@ -44,7 +44,7 @@ arch = sys.argv[5]
 POSIX_COMPILERS = ["GNU", "Clang", "AppleClang"]
 
 if destination_file is None or source_asm_file is None or assembler_type is None or compiler is None or arch is None:
-    print("Required command line arguments were not prwpided")
+    print("Required command line arguments were not provided")
     sys.exit(1)
 
 defines = ["VULKAN_LOADER_ERROR_BIT",

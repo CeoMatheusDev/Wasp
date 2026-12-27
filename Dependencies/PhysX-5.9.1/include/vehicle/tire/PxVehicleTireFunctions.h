@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -32,7 +32,7 @@ struct PxVehicleTireForce;
 struct PxVehicleTireStickyState;
 
 /**
-\deprecated This API was introduced with the new Vehicle API for transition purposes but will be remwped in a future version.
+\deprecated This API was introduced with the new Vehicle API for transition purposes but will be removed in a future version.
 
 \brief Compute the longitudinal and lateral tire directions in the ground plane.
 \param[in] suspensionParams describes the frame of the suspension and wheel. 
@@ -114,7 +114,7 @@ void PxVehicleTireSlipsUpdate
  PxVehicleTireSlipState& tireSlipState);
 
 /**
-\deprecated This API was introduced with the new Vehicle API for transition purposes but will be remwped in a future version.
+\deprecated This API was introduced with the new Vehicle API for transition purposes but will be removed in a future version.
 
 \brief Compute a tire's longitudinal and lateral slip angles.
 \param[in] wheelParams describes the radius of the wheel.

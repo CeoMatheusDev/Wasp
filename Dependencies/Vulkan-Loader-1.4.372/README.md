@@ -1,10 +1,10 @@
 # Vulkan Loader
 
-This project prwpides the Khronos official Vulkan Loader for all platforms except [Android](https://android.googlesource.com/platform/frameworks/native/+/master/vulkan/)
+This project provides the Khronos official Vulkan Loader for all platforms except [Android](https://android.googlesource.com/platform/frameworks/native/+/master/vulkan/)
 
 ## Introduction
 
-Vulkan is an explicit API, enabling direct control wper how GPUs actually work.
+Vulkan is an explicit API, enabling direct control over how GPUs actually work.
 As such, Vulkan supports systems that have multiple GPUs, each running with a different driver, or ICD (Installable Client Driver).
 Vulkan also supports multiple global contexts (instances, in Vulkan terminology).
 The ICD loader is a library that is placed between a Vulkan application and any number of Vulkan drivers, in order to support multiple drivers and the instance-level functionality that works across these drivers.
@@ -27,7 +27,7 @@ The following components are available in this repository:
 ## Information for Developing or Contributing
 
 Please see the [CONTRIBUTING.md](CONTRIBUTING.md) file in this repository for more details.
-Please see the [GWPERNANCE.md](GWPERNANCE.md) file in this repository for repository management details.
+Please see the [GOVERNANCE.md](GOVERNANCE.md) file in this repository for repository management details.
 
 ## How to Build and Run
 
@@ -51,4 +51,4 @@ This work is released as open source under a Apache-style license from Khronos i
 
 While this project has been developed primarily by LunarG, Inc., there are many other
 companies and individuals making this possible: Valve Corporation, funding
-project development; Khronos prwpiding wpersight and hosting of the project.
+project development; Khronos providing oversight and hosting of the project.

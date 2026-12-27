@@ -12,7 +12,7 @@ void main()
 {
     coopmat<float16_t, gl_ScopeWorkgroup, 64, 32, gl_MatrixUseAccumulator> Acc;
 
-    // coopMatPerElementNV is declared with an empty prototype, so wperload
+    // coopMatPerElementNV is declared with an empty prototype, so overload
     // resolution accepts these malformed calls; each is missing at least one of
     // the required (result matrix, input matrix, per-element function) arguments.
     coopMatPerElementNV();

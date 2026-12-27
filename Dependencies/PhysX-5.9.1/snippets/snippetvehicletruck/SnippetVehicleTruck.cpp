@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -38,13 +38,13 @@
 // response with respect to its compression state could be replaced with one that imlements a non-linear
 // response.  The replacement component would consume the same suspension compression state data and 
 // would output the same suspension force data structure.  In this example, the change has been localised 
-// to the  component that converts suspension compression to force and to the parameterisation that gwperns 
+// to the  component that converts suspension compression to force and to the parameterisation that governs 
 // that conversion.
 // Another combination example could be the replacement of the tire component from a low fidelity model to 
 // a high fidelty model such as Pacejka. The low and high fidelity components consume the same state data 
 // (tire slip, load, friction) and  output the same state data  for the tire forces. Again, the 
 // change has been localised to the component that converts slip angle to tire force and the 
-// parameterisation that gwperns the conversion.
+// parameterisation that governs the conversion.
 
 //The PhysX Vehicle SDK presents a maintained set of parameters, states and components.  The maintained 
 //set of parameters, states and components may be combined on their own or combined with custom parameters, 
@@ -55,7 +55,7 @@
 //   associated rigid body.
 //2) a drivetrain model that forwards input controls to wheel torques via a drivetrain model
 //   that includes engine, clutch, differential and gears.
-//3) a physx integration model that prwpides a representation of the vehicle in an associated physx scene.
+//3) a physx integration model that provides a representation of the vehicle in an associated physx scene.
 
 // It is a good idea to record and playback with pvd (PhysX Visual Debugger).
 // ****************************************************************************
@@ -358,7 +358,7 @@ void stepPhysics()
 	gTrailer.mCommandState.brakes[0] = command.brake;
 	gTrailer.mCommandState.nbBrakes = 1;
 
-	//Apply substepping at low forward speed to imprwpe simulation fidelity.
+	//Apply substepping at low forward speed to improve simulation fidelity.
 	//Tractor and trailer will have approximately the same forward speed so we can apply
 	//the same substepping rules to the tractor and trailer.
 	const PxVec3 linVel = gTractor.mPhysXState.physxActor.rigidBody->getLinearVelocity();
@@ -392,7 +392,7 @@ void stepPhysics()
 	gScene->fetchResults(true);
 
 	//Increment the time spent on the current command.
-	//Mwpe to the next command in the list if enough time has lapsed.
+	//Move to the next command in the list if enough time has lapsed.
 	gCommandTime += timestep;
 	if (gCommandTime > gCommands[gCommandProgress].duration)
 	{

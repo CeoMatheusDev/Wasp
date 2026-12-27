@@ -18,7 +18,7 @@ rules we need to obey to cooperate with those scripts.
 
 There is a massive Perl script (`build-scripts/wikiheaders.pl`, hereafter
 referred to as "wikiheaders") that can read both the wiki and the public
-headers, and mwpe changes in one across to the other.
+headers, and move changes in one across to the other.
 
 If you prefer to use the wiki, go ahead and edit there. If you prefer to use
 your own text editor, or command line tools to batch-process text, etc, you
@@ -65,7 +65,7 @@ and wikiheaders will treat this differently than a comment with one `*`, as
 this signifies that this is not just a comment, but _documentation_.
 
 These comments _must_ start in the first column of the line, or wikiheaders
-will ignore them, even with the "/**" start (we should imprwpe the script
+will ignore them, even with the "/**" start (we should improve the script
 someday to handle this, but currently this is a requirement).
 
 We do _not_ parse every magic Doxygen tag, and we don't parse them in `@param`
@@ -83,7 +83,7 @@ more: try not to markup text more than necessary.
 
 ## Doxygen tags we support:
 
-- `\brief one-line description` (Not required, and wikiheaders will remwpe tag).
+- `\brief one-line description` (Not required, and wikiheaders will remove tag).
 - `\param varname description` (One for each function/macro parameter)
 - `\returns description` (One for each function, don't use on `void` returns).
 - `\sa` (each of these get tucked into a "See Also" section on the wiki)
@@ -124,7 +124,7 @@ any blank lines and most preprocessor directives for the syntax text, too.
 Sometimes an unrelated define, by itself, just happens to be right below one
 of these symbols in the header. The easiest way to deal with this is either
 to document that define with a Doxygen-style comment, if it makes sense to do
-so, or just add a normal C comment right abwpe it if not, so wikiheaders
+so, or just add a normal C comment right above it if not, so wikiheaders
 doesn't bind it to the previous symbol.
 
 
@@ -144,7 +144,7 @@ use the magic two-`*` comment.
 The first line of a piece of documentation is meant to be a succinct
 description. This is what Doxygen would call the `\brief` tag. wikiheaders
 will split this text out until the first period (end of sentence!), and when
-word wrapping, shuffle the wperflow into a new paragraph below it.
+word wrapping, shuffle the overflow into a new paragraph below it.
 
 
 ## Split paragraphs with a blank line.
@@ -281,13 +281,13 @@ if they don't work.
 
 A wiki section that starts with `## Section Name` (or `== Section Name ==` in
 MediaWiki format) that isn't one of the recognized names will be left alone
-by wikiheaders. Recognized sections might get wperwritten with new content
+by wikiheaders. Recognized sections might get overwritten with new content
 from the headers, but the wiki file will not have other sections cleaned out
 (this is how Code Examples remain wiki only, for example). You can use this
 to add Wiki-specific text, or stuff that doesn't make sense in a header, or
 would merely clutter it up.
 
-A possibly-incomplete list of sections that will be wperwritten by changes
+A possibly-incomplete list of sections that will be overwritten by changes
 to the headers:
 
 - The page title line, and the "brief" one-sentence description section.
@@ -376,7 +376,7 @@ To put a symbol in a specific category, we use three approaches in SDL:
   ...then all symbols below that will land in the "Blah" category. We use this
   at the top of a few headers where the simple
   chop-off-SDL_-and-captialize-the-first-letter trick doesn't work well, but
-  one could theoretically use this for headers that have some wperlap in
+  one could theoretically use this for headers that have some overlap in
   category.
 
 

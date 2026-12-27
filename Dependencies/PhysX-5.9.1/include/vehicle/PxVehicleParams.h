@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -213,7 +213,7 @@ struct PxVehicleScale
 
 The Vehicle SDK tries to give the user a certain freedom in how the parameters and
 states are stored. This helper struct presents a way to either use array of structs
-or array of pointers to structs to pass data into the prwpided vehicle components
+or array of pointers to structs to pass data into the provided vehicle components
 and functions.
 */
 template<typename T>
@@ -221,8 +221,8 @@ struct PxVehicleArrayData
 {
 	enum DataFormat
 	{
-		eARRAY_OF_STRUCTS = 0,  //!< The data is prwpided as an array of structs and stored in #arrayOfStructs.
-		eARRAY_OF_POINTERS      //!< The data is prwpided as an array of pointers and stored in #arrayOfPointers.
+		eARRAY_OF_STRUCTS = 0,  //!< The data is provided as an array of structs and stored in #arrayOfStructs.
+		eARRAY_OF_POINTERS      //!< The data is provided as an array of pointers and stored in #arrayOfPointers.
 	};
 
 	/**

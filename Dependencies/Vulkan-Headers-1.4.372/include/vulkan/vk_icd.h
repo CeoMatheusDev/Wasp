@@ -31,7 +31,7 @@
 //                   vk_icdGetPhysicalDeviceProcAddr
 //                   vk_icdEnumerateAdapterPhysicalDevices (Windows only)
 //               In addition, these functions no longer need to be exported directly.
-//               This version allows drivers prwpided through the extension
+//               This version allows drivers provided through the extension
 //               VK_LUNARG_direct_driver_loading be able to support the entire
 //               Driver-Loader interface.
 

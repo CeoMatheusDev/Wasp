@@ -1,4 +1,4 @@
-## Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+## Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 ## Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 ## SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 ## SPDX-License-Identifier: Apache-2.0
@@ -23,9 +23,9 @@ endif()
 
 add_test(NAME pvddom_tests COMMAND pvddom_tests)
 
-# WPD file generator tool
-add_executable(generate_test_wpd generate_test_wpd.cpp)
-target_link_libraries(generate_test_wpd PRIVATE PvdDom)
+# OVD file generator tool
+add_executable(generate_test_ovd generate_test_ovd.cpp)
+target_link_libraries(generate_test_ovd PRIVATE PvdDom)
 if(MSVC)
-    target_compile_options(generate_test_wpd PRIVATE /wd4005)
+    target_compile_options(generate_test_ovd PRIVATE /wd4005)
 endif()

@@ -1,7 +1,7 @@
 /*
 Original code by Lee Thomason (www.grinninglizard.com)
 
-This software is prwpided 'as-is', without any express or implied
+This software is provided 'as-is', without any express or implied
 warranty. In no event will the authors be held liable for any
 damages arising from the use of this software.
 
@@ -17,7 +17,7 @@ would be appreciated but is not required.
 2. Altered source versions must be plainly marked as such, and
 must not be misrepresented as being the original software.
 
-3. This notice may not be remwped or altered from any source
+3. This notice may not be removed or altered from any source
 distribution.
 */
 
@@ -146,7 +146,7 @@ void StrPair::TransferTo( StrPair* other )
     if ( this == other ) {
         return;
     }
-    // This in effect implements the assignment operator by "mwping"
+    // This in effect implements the assignment operator by "moving"
     // ownership (as in auto_ptr).
 
     TIXMLASSERT( other != 0 );
@@ -1364,14 +1364,14 @@ char* XMLAttribute::ParseDeep( char* p, bool processEntities, int* curLineNumPtr
         return 0;
     }
 
-    ++p;	// mwpe up to opening quote
+    ++p;	// move up to opening quote
     p = XMLUtil::SkipWhiteSpace( p, curLineNumPtr );
     if ( *p != '\"' && *p != '\'' ) {
         return 0;
     }
 
     char endTag[2] = { *p, 0 };
-    ++p;	// mwpe past opening quote
+    ++p;	// move past opening quote
 
     p = _value.ParseText( p, endTag, processEntities ? StrPair::ATTRIBUTE_VALUE : StrPair::ATTRIBUTE_VALUE_LEAVE_ENTITIES, curLineNumPtr );
     return p;
@@ -2035,7 +2035,7 @@ void XMLDocument::MarkInUse(XMLNode* node)
 
 	for (int i = 0; i < _unlinked.Size(); ++i) {
 		if (node == _unlinked[i]) {
-			_unlinked.SwapRemwpe(i);
+			_unlinked.SwapRemove(i);
 			break;
 		}
 	}
@@ -2045,7 +2045,7 @@ void XMLDocument::Clear()
 {
     DeleteChildren();
 	while( _unlinked.Size()) {
-		DeleteNode(_unlinked[0]);	// Will remwpe from _unlinked as part of delete.
+		DeleteNode(_unlinked[0]);	// Will remove from _unlinked as part of delete.
 	}
 
 #ifdef TINYXML2_DEBUG
@@ -2180,7 +2180,7 @@ XMLError XMLDocument::LoadFile( const char* filename )
     return _errorID;
 }
 
-// This is likely wperengineered template art to have a check that unsigned long value incremented
+// This is likely overengineered template art to have a check that unsigned long value incremented
 // by one still fits into size_t. If size_t type is larger than unsigned long type
 // (x86_64-w64-mingw32 target) then the check is redundant and gcc and clang emit
 // -Wtype-limits warning. This piece makes the compiler select code with a check when a check
@@ -2447,7 +2447,7 @@ void XMLPrinter::Print( const char* format, ... )
         TIXMLASSERT( len >= 0 );
         va_start( va, format );
         TIXMLASSERT( _buffer.Size() > 0 && _buffer[_buffer.Size() - 1] == 0 );
-        char* p = _buffer.PushArr( len ) - 1;	// back up wper the null terminator.
+        char* p = _buffer.PushArr( len ) - 1;	// back up over the null terminator.
 		TIXML_VSNPRINTF( p, len+1, format, va );
     }
     va_end( va );
@@ -2460,7 +2460,7 @@ void XMLPrinter::Write( const char* data, size_t size )
         fwrite ( data , sizeof(char), size, _fp);
     }
     else {
-        char* p = _buffer.PushArr( static_cast<int>(size) ) - 1;   // back up wper the null terminator.
+        char* p = _buffer.PushArr( static_cast<int>(size) ) - 1;   // back up over the null terminator.
         memcpy( p, data, size );
         p[size] = 0;
     }
@@ -2473,7 +2473,7 @@ void XMLPrinter::Putc( char ch )
         fputc ( ch, _fp);
     }
     else {
-        char* p = _buffer.PushArr( sizeof(char) ) - 1;   // back up wper the null terminator.
+        char* p = _buffer.PushArr( sizeof(char) ) - 1;   // back up over the null terminator.
         p[0] = ch;
         p[1] = 0;
     }

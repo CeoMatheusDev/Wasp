@@ -7,24 +7,24 @@ Copyright (c) 2006-2026, assimp team
 All rights reserved.
 
 Redistribution and use of this software in source and binary forms,
-with or without modification, are permitted prwpided that the
+with or without modification, are permitted provided that the
 following conditions are met:
 
-* Redistributions of source code must retain the abwpe
+* Redistributions of source code must retain the above
   copyright notice, this list of conditions and the
   following disclaimer.
 
-* Redistributions in binary form must reproduce the abwpe
+* Redistributions in binary form must reproduce the above
   copyright notice, this list of conditions and the
   following disclaimer in the documentation and/or other
-  materials prwpided with the distribution.
+  materials provided with the distribution.
 
 * Neither the name of the assimp team, nor the names of its
   contributors may be used to endorse or promote products
   derived from this software without specific prior
   written permission of the assimp team.
 
-THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
 A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
@@ -85,7 +85,7 @@ using ByteBuffer = std::vector<int8_t>;
  * The interface defines two functions: CanRead() is used to check if the
  * importer can handle the format of the given file. If an implementation of
  * this function returns true, the importer then calls ReadFile() which
- * imports the given file. ReadFile is not wperridable, it just calls
+ * imports the given file. ReadFile is not overridable, it just calls
  * InternReadFile() and catches any ImportErrorException that might occur.
  */
 class ASSIMP_API BaseImporter {
@@ -130,7 +130,7 @@ public:
      * human-readable error description can be retrieved by calling
      * GetErrorText()
      *
-     * @note This function is not intended to be wperridden. Implement
+     * @note This function is not intended to be overridden. Implement
      * InternReadFile() to do the import. If an exception is thrown somewhere
      * in InternReadFile(), this function will catch it and transform it into
      *  a suitable response to the caller.
@@ -172,7 +172,7 @@ public:
 
     // -------------------------------------------------------------------
     /** Called by #Importer::GetImporterInfo to get a description of
-     *  some loader features. Importers must prwpide this information. */
+     *  some loader features. Importers must provide this information. */
     virtual const aiImporterDesc *GetInfo() const = 0;
 
     /**
@@ -308,8 +308,8 @@ public:
             TextFileMode mode = FORBID_EMPTY);
 
     // -------------------------------------------------------------------
-    /** Utility function to mwpe a std::vector into a aiScene array
-    *  @param vec The vector to be mwped
+    /** Utility function to move a std::vector into a aiScene array
+    *  @param vec The vector to be moved
     *  @param out The output pointer to the allocated array.
     *  @param numOut The output count of elements copied. */
     template <typename T>
@@ -325,8 +325,8 @@ public:
     }
 
     // -------------------------------------------------------------------
-    /** Utility function to mwpe a std::vector of unique_ptrs into a aiScene array
-    *  @param vec The vector of unique_ptrs to be mwped
+    /** Utility function to move a std::vector of unique_ptrs into a aiScene array
+    *  @param vec The vector of unique_ptrs to be moved
     *  @param out The output pointer to the allocated array.
     *  @param numOut The output count of elements copied. */
     template <typename T>
@@ -350,7 +350,7 @@ protected:
     /** Imports the given file into the given scene structure. The
      * function is expected to throw an ImportErrorException if there is
      * an error. If it terminates normally, the data in aiScene is
-     * expected to be correct. Wperride this function to implement the
+     * expected to be correct. Override this function to implement the
      * actual importing.
      * <br>
      *  The output scene must meet the following requirements:<br>

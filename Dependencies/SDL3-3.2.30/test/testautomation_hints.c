@@ -150,16 +150,16 @@ static int SDLCALL hints_setHint(void *arg)
         "testValue = %s, expected \"original\"",
         testValue);
 
-    SDLTest_AssertPass("Call to SDL_SetHintWithPriority(\"temp\", SDL_HINT_WPERRIDE)");
-    SDL_SetHintWithPriority(testHint, "temp", SDL_HINT_WPERRIDE);
+    SDLTest_AssertPass("Call to SDL_SetHintWithPriority(\"temp\", SDL_HINT_OVERRIDE)");
+    SDL_SetHintWithPriority(testHint, "temp", SDL_HINT_OVERRIDE);
     testValue = SDL_GetHint(testHint);
     SDLTest_AssertCheck(
         testValue && SDL_strcmp(testValue, "temp") == 0,
         "testValue = %s, expected \"temp\"",
         testValue);
 
-    SDLTest_AssertPass("Call to SDL_SetHintWithPriority(NULL, SDL_HINT_WPERRIDE)");
-    SDL_SetHintWithPriority(testHint, NULL, SDL_HINT_WPERRIDE);
+    SDLTest_AssertPass("Call to SDL_SetHintWithPriority(NULL, SDL_HINT_OVERRIDE)");
+    SDL_SetHintWithPriority(testHint, NULL, SDL_HINT_OVERRIDE);
     testValue = SDL_GetHint(testHint);
     SDLTest_AssertCheck(
         testValue == NULL,
@@ -184,9 +184,9 @@ static int SDLCALL hints_setHint(void *arg)
         callbackValue);
     SDL_free(callbackValue);
 
-    SDLTest_AssertPass("Call to SDL_SetHintWithPriority(\"temp\", SDL_HINT_WPERRIDE), using callback");
+    SDLTest_AssertPass("Call to SDL_SetHintWithPriority(\"temp\", SDL_HINT_OVERRIDE), using callback");
     callbackValue = NULL;
-    SDL_SetHintWithPriority(testHint, "temp", SDL_HINT_WPERRIDE);
+    SDL_SetHintWithPriority(testHint, "temp", SDL_HINT_OVERRIDE);
     SDLTest_AssertCheck(
         callbackValue && SDL_strcmp(callbackValue, "temp") == 0,
         "callbackValue = %s, expected \"temp\"",
@@ -202,9 +202,9 @@ static int SDLCALL hints_setHint(void *arg)
         callbackValue);
     SDL_free(callbackValue);
 
-    SDLTest_AssertPass("Call to SDL_SetHintWithPriority(\"temp\", SDL_HINT_WPERRIDE), using callback after reset");
+    SDLTest_AssertPass("Call to SDL_SetHintWithPriority(\"temp\", SDL_HINT_OVERRIDE), using callback after reset");
     callbackValue = NULL;
-    SDL_SetHintWithPriority(testHint, "temp", SDL_HINT_WPERRIDE);
+    SDL_SetHintWithPriority(testHint, "temp", SDL_HINT_OVERRIDE);
     SDLTest_AssertCheck(
         callbackValue && SDL_strcmp(callbackValue, "temp") == 0,
         "callbackValue = %s, expected \"temp\"",
@@ -213,7 +213,7 @@ static int SDLCALL hints_setHint(void *arg)
 
     SDLTest_AssertPass("Call to SDL_ResetHint(), after clearing callback");
     callbackValue = NULL;
-    SDL_RemwpeHintCallback(testHint, hints_testHintChanged, &callbackValue);
+    SDL_RemoveHintCallback(testHint, hints_testHintChanged, &callbackValue);
     SDL_ResetHint(testHint);
     SDLTest_AssertCheck(
         callbackValue == NULL,

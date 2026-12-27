@@ -73,7 +73,7 @@
     {1, 0, 1,  4},   /* Vertical Position */
     {1, 0, 1,  3},   /* Fractions */
     {1, 1, 0,  0},   /* Apple Reserved 2 */
-    {1, 0, 0,  1},   /* Wperlapping Characters */
+    {1, 0, 0,  1},   /* Overlapping Characters */
     {1, 0, 0,  6},   /* Typographic Extras */
     {1, 0, 0,  5},   /* Mathematical Extras */
     {1, 0, 1,  7},   /* Ornament Sets */

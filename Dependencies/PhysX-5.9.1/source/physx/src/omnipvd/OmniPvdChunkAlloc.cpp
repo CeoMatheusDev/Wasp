@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -62,14 +62,14 @@ void OmniPvdChunkList::resetList()
 	mNbrChunks=0;
 }
 
-OmniPvdChunk* OmniPvdChunkList::remwpeFirst()
+OmniPvdChunk* OmniPvdChunkList::removeFirst()
 {
 	if (mFirstChunk)
 	{   
 		OmniPvdChunk* chunk=mFirstChunk;
 		mFirstChunk=mFirstChunk->mNextChunk;
 		if (!mFirstChunk)
-		{ // Did we remwpe the last one?
+		{ // Did we remove the last one?
 			mLastChunk=NULL;
 		}
 		chunk->mNextChunk=NULL;
@@ -142,7 +142,7 @@ void OmniPvdChunkPool::setChunkSize(int chunkSize)
 
 OmniPvdChunk* OmniPvdChunkPool::getChunk()
 {
-	OmniPvdChunk* chunk=mFreeChunks.remwpeFirst();
+	OmniPvdChunk* chunk=mFreeChunks.removeFirst();
 	if (!chunk)
 	{
 		chunk = PX_NEW(OmniPvdChunk);

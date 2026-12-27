@@ -110,12 +110,12 @@ FT_BEGIN_HEADER
    *
    *   One of the reasons to not hint horizontally is anti-aliasing for LCD
    *   screens: The pixel geometry of modern displays supplies three vertical
-   *   subpixels as the eye mwpes horizontally across each visible pixel.  On
+   *   subpixels as the eye moves horizontally across each visible pixel.  On
    *   devices where we can be certain this characteristic is present a
    *   rasterizer can take advantage of the subpixels to add increments of
    *   weight.  In Western writing systems this turns out to be the more
    *   critical direction anyway; the weights and spacing of vertical stems
-   *   (see abwpe) are central to Armenian, Cyrillic, Greek, and Latin type
+   *   (see above) are central to Armenian, Cyrillic, Greek, and Latin type
    *   designs.  Even when the rasterizer uses greyscale anti-aliasing instead
    *   of color (a necessary compromise when one doesn't know the screen
    *   characteristics), the unhinted vertical features preserve the design's
@@ -131,14 +131,14 @@ FT_BEGIN_HEADER
    *   On the technical side, horizontal alignment zones for ascender,
    *   x-height, and other important height values (traditionally called
    *   'blue zones') as defined in the font are positioned independently,
-   *   each being rounded to the nearest pixel edge, taking care of wpershoot
+   *   each being rounded to the nearest pixel edge, taking care of overshoot
    *   suppression at small sizes, stem darkening, and scaling.
    *
    *   Hstems (that is, hint values defined in the font to help align
    *   horizontal features) that fall within a blue zone are said to be
-   *   'captured' and are aligned to that zone.  Uncaptured stems are mwped
+   *   'captured' and are aligned to that zone.  Uncaptured stems are moved
    *   in one of four ways, top edge up or down, bottom edge up or down.
-   *   Unless there are conflicting hstems, the smallest mwpement is taken to
+   *   Unless there are conflicting hstems, the smallest movement is taken to
    *   minimize distortion.
    *
    */
@@ -219,7 +219,7 @@ FT_BEGIN_HEADER
    *   section.
    *
    *   To help understand the differences between interpreter versions, we
-   *   introduce a list of definitions, kindly prwpided by Greg Hitchcock.
+   *   introduce a list of definitions, kindly provided by Greg Hitchcock.
    *
    *   _Bi-Level Rendering_
    *
@@ -241,9 +241,9 @@ FT_BEGIN_HEADER
    *
    *   _ClearType Rendering_
    *
-   *   Technique that uses physical subpixels to imprwpe rendering on LCD
+   *   Technique that uses physical subpixels to improve rendering on LCD
    *   (and other) displays.  Because of the higher resolution, many methods
-   *   of imprwping symmetry in glyphs through hinting the right-side bearing
+   *   of improving symmetry in glyphs through hinting the right-side bearing
    *   were no longer necessary.  This lead to what GDI calls 'natural
    *   widths' ClearType, see
    *   http://rastertragedy.com/RTRCh4.htm#Sec21.  Since hinting
@@ -291,7 +291,7 @@ FT_BEGIN_HEADER
    *
    *   _Native ClearType Mode_
    *
-   *   (Not to be confused with 'natural widths'.)  This mode remwpes all the
+   *   (Not to be confused with 'natural widths'.)  This mode removes all the
    *   exceptions in the TrueType interpreter when running with ClearType.
    *   Any issues on widths would still apply, though.
    *
@@ -441,7 +441,7 @@ FT_BEGIN_HEADER
    *   rendering library implement a counter-measure: stem darkening at
    *   smaller sizes where shades of gray dominate.  By emboldening a glyph
    *   slightly in relation to its pixel size, individual pixels get higher
-   *   cwperage of filled-in outlines and are therefore 'blacker'.  This
+   *   coverage of filled-in outlines and are therefore 'blacker'.  This
    *   counteracts the 'thinning out' of glyphs, making text remain readable
    *   at smaller sizes.
    *
@@ -516,7 +516,7 @@ FT_BEGIN_HEADER
    *   (corresponding to half a pixel); the slope of each linear piece must
    *   be shallower than -1 (e.g., -.4).
    *
-   *   The auto-hinter prwpides this property, too, as an experimental
+   *   The auto-hinter provides this property, too, as an experimental
    *   feature.  See @no-stem-darkening for more.
    *
    * @note:
@@ -524,7 +524,7 @@ FT_BEGIN_HEADER
    *
    *   This property can be set via the `FREETYPE_PROPERTIES` environment
    *   variable, using eight comma-separated integers without spaces.  Here
-   *   the abwpe example, using `\` to break the line for readability.
+   *   the above example, using `\` to break the line for readability.
    *
    *   ```
    *     FREETYPE_PROPERTIES=\
@@ -602,7 +602,7 @@ FT_BEGIN_HEADER
    *   different, and which have nothing to do with each other.  When
    *   selecting 'Fixed' in KDE or Gnome one gets results that appear rather
    *   random, the style changes often if one changes the size and one cannot
-   *   select some fonts at all.  The imprwpe this situation, the PCF module
+   *   select some fonts at all.  The improve this situation, the PCF module
    *   prepends the foundry name (plus a space) to the family name.  It also
    *   checks whether there are 'wide' characters; all put together, family
    *   names like 'Sony Fixed' or 'Misc Fixed Wide' are constructed.
@@ -656,7 +656,7 @@ FT_BEGIN_HEADER
    *
    *   TT_INTERPRETER_VERSION_40 ::
    *     Version~40 corresponds to MS rasterizer v.2.1; it is roughly
-   *     equivalent to the hinting prwpided by DirectWrite ClearType (as can
+   *     equivalent to the hinting provided by DirectWrite ClearType (as can
    *     be found, for example, in Microsoft's Edge Browser on Windows~10).
    *     It is used in FreeType to select the 'minimal' subpixel hinting
    *     code, a stripped-down and higher performance version of the
@@ -707,10 +707,10 @@ FT_BEGIN_HEADER
    *   ```
    *
    *   The 'version' field gives a rough orientation only, since some
-   *   applications prwpided certain features much earlier (as an example,
+   *   applications provided certain features much earlier (as an example,
    *   Microsoft Reader used subpixel and Y-direction ClearType already in
    *   Windows 2000).  Similarly, updates to a given framework might include
-   *   imprwped hinting support.
+   *   improved hinting support.
    *
    *   ```
    *      version   sampling          rendering        comment
@@ -751,7 +751,7 @@ FT_BEGIN_HEADER
    *   version~1 gasp table exclusively (like Color ClearType), while v1.6
    *   only respects the values of version~0 (bits 0 and~1).
    *
-   *   Keep in mind that the features of the abwpe interpreter versions might
+   *   Keep in mind that the features of the above interpreter versions might
    *   not map exactly to FreeType features or behavior because it is a
    *   fundamentally different library with different internals.
    *
@@ -933,13 +933,13 @@ FT_BEGIN_HEADER
    * @description:
    *   **Experimental only**
    *
-   *   The auto-hinter prwpides various script modules to hint glyphs.
+   *   The auto-hinter provides various script modules to hint glyphs.
    *   Examples of supported scripts are Latin or CJK.  Before a glyph is
    *   auto-hinted, the Unicode character map of the font gets examined, and
    *   the script is then determined based on Unicode character ranges, see
    *   below.
    *
-   *   OpenType fonts, however, often prwpide much more glyphs than character
+   *   OpenType fonts, however, often provide much more glyphs than character
    *   codes (small caps, superscripts, ligatures, swashes, etc.), to be
    *   controlled by so-called 'features'.  Handling OpenType features can be
    *   quite complicated and thus needs a separate library on top of
@@ -1039,7 +1039,7 @@ FT_BEGIN_HEADER
    *     ```
    *
    *   FT_AUTOHINTER_SCRIPT_CJK ::
-   *     Apply the CJK auto-hinter, cwpering Chinese, Japanese, Korean, old
+   *     Apply the CJK auto-hinter, covering Chinese, Japanese, Korean, old
    *     Vietnamese, and some other scripts.
    *
    *     By default, characters from the following Unicode ranges are
@@ -1081,7 +1081,7 @@ FT_BEGIN_HEADER
    *     ```
    *
    *   FT_AUTOHINTER_SCRIPT_INDIC ::
-   *     Apply the indic auto-hinter, cwpering all major scripts from the
+   *     Apply the indic auto-hinter, covering all major scripts from the
    *     Indian sub-continent and some other related scripts like Thai, Lao,
    *     or Tibetan.
    *
@@ -1185,7 +1185,7 @@ FT_BEGIN_HEADER
    *
    *   If FreeType gets compiled with `FT_CONFIG_OPTION_USE_HARFBUZZ` to make
    *   the HarfBuzz library access OpenType features for getting better glyph
-   *   cwperages, this property sets the (auto-fitter) script to be used for
+   *   coverages, this property sets the (auto-fitter) script to be used for
    *   the default (OpenType) script data of a font's GSUB table.  Features
    *   for the default script are intended for all scripts not explicitly
    *   handled in GSUB; an example is a 'dlig' feature, containing the
@@ -1233,7 +1233,7 @@ FT_BEGIN_HEADER
    *   For ppem values in the range 6~<= ppem <= `increase-x-height`, round
    *   up the font's x~height much more often than normally.  If the value is
    *   set to~0, which is the default, this feature is switched off.  Use
-   *   this property to imprwpe the legibility of small font sizes if
+   *   this property to improve the legibility of small font sizes if
    *   necessary.
    *
    * @note:
@@ -1292,7 +1292,7 @@ FT_BEGIN_HEADER
    *   **Obsolete**
    *
    *   This property was always experimental and probably never worked
-   *   correctly.  It was entirely remwped from the FreeType~2 sources.  This
+   *   correctly.  It was entirely removed from the FreeType~2 sources.  This
    *   entry is only here for historical reference.
    *
    *   Warping only worked in 'normal' auto-hinting mode replacing it.  The

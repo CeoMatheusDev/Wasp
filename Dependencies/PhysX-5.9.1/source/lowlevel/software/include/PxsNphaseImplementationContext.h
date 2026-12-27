@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -64,78 +64,78 @@ public:
 											{}
 
 	// PxvNphaseImplementationContext
-	virtual void							destroy()	PX_WPERRIDE	PX_FINAL;
+	virtual void							destroy()	PX_OVERRIDE	PX_FINAL;
 	virtual void							updateContactManager(PxReal dt, bool hasContactDistanceChanged, PxBaseTask* continuation, 
-																PxBaseTask* firstPassContinuation, Cm::FanoutTask* updateBoundAndShape)	PX_WPERRIDE	PX_FINAL;
-	virtual void							postBroadPhaseUpdateContactManager(PxBaseTask*) PX_WPERRIDE	PX_FINAL	{}
-	virtual void							secondPassUpdateContactManager(PxReal dt, PxBaseTask* continuation)	PX_WPERRIDE	PX_FINAL;
-	virtual void							fetchUpdateContactManager() PX_WPERRIDE	PX_FINAL	{}
-	virtual void							registerContactManager(PxsContactManager* cm, const Sc::ShapeInteraction* shapeInteraction, PxI32 touching, PxU32 numPatches)	PX_WPERRIDE	PX_FINAL;
+																PxBaseTask* firstPassContinuation, Cm::FanoutTask* updateBoundAndShape)	PX_OVERRIDE	PX_FINAL;
+	virtual void							postBroadPhaseUpdateContactManager(PxBaseTask*) PX_OVERRIDE	PX_FINAL	{}
+	virtual void							secondPassUpdateContactManager(PxReal dt, PxBaseTask* continuation)	PX_OVERRIDE	PX_FINAL;
+	virtual void							fetchUpdateContactManager() PX_OVERRIDE	PX_FINAL	{}
+	virtual void							registerContactManager(PxsContactManager* cm, const Sc::ShapeInteraction* shapeInteraction, PxI32 touching, PxU32 numPatches)	PX_OVERRIDE	PX_FINAL;
 //	virtual void							registerContactManagers(PxsContactManager** cm, Sc::ShapeInteraction** shapeInteractions, PxU32 nbContactManagers, PxU32 maxContactManagerId);
-	virtual void							unregisterContactManager(PxsContactManager* cm)	PX_WPERRIDE	PX_FINAL;
-	virtual void							refreshContactManager(PxsContactManager* cm)	PX_WPERRIDE	PX_FINAL;
+	virtual void							unregisterContactManager(PxsContactManager* cm)	PX_OVERRIDE	PX_FINAL;
+	virtual void							refreshContactManager(PxsContactManager* cm)	PX_OVERRIDE	PX_FINAL;
 
-	virtual void							registerShape(const PxNodeIndex& /*nodeIndex*/, const PxsShapeCore& /*shapeCore*/, const PxU32 /*transformCacheID*/, PxActor* /*actor*/, const bool /*isDeformableSurface*/) PX_WPERRIDE	PX_FINAL	{}
-	virtual void							unregisterShape(const PxsShapeCore& /*shapeCore*/, const PxU32 /*transformCacheID*/, const bool /*isDeformableSurface*/)	PX_WPERRIDE	PX_FINAL		{}
+	virtual void							registerShape(const PxNodeIndex& /*nodeIndex*/, const PxsShapeCore& /*shapeCore*/, const PxU32 /*transformCacheID*/, PxActor* /*actor*/, const bool /*isDeformableSurface*/) PX_OVERRIDE	PX_FINAL	{}
+	virtual void							unregisterShape(const PxsShapeCore& /*shapeCore*/, const PxU32 /*transformCacheID*/, const bool /*isDeformableSurface*/)	PX_OVERRIDE	PX_FINAL		{}
 
-	virtual void							registerAggregate(const PxU32 /*transformCacheID*/)		PX_WPERRIDE	PX_FINAL	{}
+	virtual void							registerAggregate(const PxU32 /*transformCacheID*/)		PX_OVERRIDE	PX_FINAL	{}
 
-	virtual void							registerMaterial(const PxsMaterialCore&)				PX_WPERRIDE	PX_FINAL	{}
-	virtual void							updateMaterial(const PxsMaterialCore&)					PX_WPERRIDE	PX_FINAL	{}
-	virtual void							unregisterMaterial(const PxsMaterialCore&)				PX_WPERRIDE	PX_FINAL	{}
+	virtual void							registerMaterial(const PxsMaterialCore&)				PX_OVERRIDE	PX_FINAL	{}
+	virtual void							updateMaterial(const PxsMaterialCore&)					PX_OVERRIDE	PX_FINAL	{}
+	virtual void							unregisterMaterial(const PxsMaterialCore&)				PX_OVERRIDE	PX_FINAL	{}
 
-	virtual void							registerMaterial(const PxsDeformableSurfaceMaterialCore&)		PX_WPERRIDE	PX_FINAL	{}
-	virtual void							updateMaterial(const PxsDeformableSurfaceMaterialCore&)			PX_WPERRIDE	PX_FINAL	{}
-	virtual void							unregisterMaterial(const PxsDeformableSurfaceMaterialCore&)		PX_WPERRIDE	PX_FINAL	{}
+	virtual void							registerMaterial(const PxsDeformableSurfaceMaterialCore&)		PX_OVERRIDE	PX_FINAL	{}
+	virtual void							updateMaterial(const PxsDeformableSurfaceMaterialCore&)			PX_OVERRIDE	PX_FINAL	{}
+	virtual void							unregisterMaterial(const PxsDeformableSurfaceMaterialCore&)		PX_OVERRIDE	PX_FINAL	{}
 
-	virtual void							registerMaterial(const PxsDeformableVolumeMaterialCore&)		PX_WPERRIDE	PX_FINAL	{}
-	virtual void							updateMaterial(const PxsDeformableVolumeMaterialCore&)			PX_WPERRIDE	PX_FINAL	{}
-	virtual void							unregisterMaterial(const PxsDeformableVolumeMaterialCore&)		PX_WPERRIDE	PX_FINAL	{}
+	virtual void							registerMaterial(const PxsDeformableVolumeMaterialCore&)		PX_OVERRIDE	PX_FINAL	{}
+	virtual void							updateMaterial(const PxsDeformableVolumeMaterialCore&)			PX_OVERRIDE	PX_FINAL	{}
+	virtual void							unregisterMaterial(const PxsDeformableVolumeMaterialCore&)		PX_OVERRIDE	PX_FINAL	{}
 
-	virtual void							registerMaterial(const PxsPBDMaterialCore&)				PX_WPERRIDE	PX_FINAL	{}
-	virtual void							updateMaterial(const PxsPBDMaterialCore&)				PX_WPERRIDE	PX_FINAL	{}
-	virtual void							unregisterMaterial(const PxsPBDMaterialCore&)			PX_WPERRIDE	PX_FINAL	{}
+	virtual void							registerMaterial(const PxsPBDMaterialCore&)				PX_OVERRIDE	PX_FINAL	{}
+	virtual void							updateMaterial(const PxsPBDMaterialCore&)				PX_OVERRIDE	PX_FINAL	{}
+	virtual void							unregisterMaterial(const PxsPBDMaterialCore&)			PX_OVERRIDE	PX_FINAL	{}
 
-	virtual void							updateShapeMaterial(const PxsShapeCore&)				PX_WPERRIDE	PX_FINAL	{}
+	virtual void							updateShapeMaterial(const PxsShapeCore&)				PX_OVERRIDE	PX_FINAL	{}
 
-	virtual void							startNarrowPhaseTasks()									PX_WPERRIDE	PX_FINAL	{}
+	virtual void							startNarrowPhaseTasks()									PX_OVERRIDE	PX_FINAL	{}
 
-	virtual void							appendContactManagers()	PX_WPERRIDE	PX_FINAL;
+	virtual void							appendContactManagers()	PX_OVERRIDE	PX_FINAL;
 
-	virtual PxsContactManagerOutput&		getNewContactManagerOutput(PxU32 npIndex)	PX_WPERRIDE	PX_FINAL;
+	virtual PxsContactManagerOutput&		getNewContactManagerOutput(PxU32 npIndex)	PX_OVERRIDE	PX_FINAL;
 
-	virtual PxsContactManagerOutputIterator getContactManagerOutputs()	PX_WPERRIDE	PX_FINAL;
-	virtual void							setContactModifyCallback(PxContactModifyCallback* callback) PX_WPERRIDE	PX_FINAL	{ mModifyCallback = callback; }
+	virtual PxsContactManagerOutputIterator getContactManagerOutputs()	PX_OVERRIDE	PX_FINAL;
+	virtual void							setContactModifyCallback(PxContactModifyCallback* callback) PX_OVERRIDE	PX_FINAL	{ mModifyCallback = callback; }
 
-	virtual void							acquireContext()	PX_WPERRIDE	PX_FINAL	{}
-	virtual void							releaseContext()	PX_WPERRIDE	PX_FINAL	{}
-	virtual void							preallocateNewBuffers(PxU32 /*nbNewPairs*/, PxU32 /*maxIndex*/) PX_WPERRIDE	PX_FINAL	{ /*TODO - implement if it's useful to do so*/}
-	virtual void							lock()		PX_WPERRIDE	PX_FINAL	{ mContactManagerMutex.lock();		}
-	virtual void							unlock()	PX_WPERRIDE	PX_FINAL	{ mContactManagerMutex.unlock();	}
+	virtual void							acquireContext()	PX_OVERRIDE	PX_FINAL	{}
+	virtual void							releaseContext()	PX_OVERRIDE	PX_FINAL	{}
+	virtual void							preallocateNewBuffers(PxU32 /*nbNewPairs*/, PxU32 /*maxIndex*/) PX_OVERRIDE	PX_FINAL	{ /*TODO - implement if it's useful to do so*/}
+	virtual void							lock()		PX_OVERRIDE	PX_FINAL	{ mContactManagerMutex.lock();		}
+	virtual void							unlock()	PX_OVERRIDE	PX_FINAL	{ mContactManagerMutex.unlock();	}
 
-	virtual PxsContactManagerOutputCounts*	getLostFoundPatchOutputCounts()	PX_WPERRIDE	PX_FINAL	{ return mGPU ? mGPU_CmFoundLostOutputCounts.begin() : NULL; }
-	virtual PxsContactManager**				getLostFoundPatchManagers()		PX_WPERRIDE	PX_FINAL	{ return mGPU ? mGPU_CmFoundLost.begin() : NULL; }
-	virtual PxU32							getNbLostFoundPatchManagers()	PX_WPERRIDE	PX_FINAL	{ return mGPU ? mGPU_CmFoundLost.size() : 0; }
+	virtual PxsContactManagerOutputCounts*	getLostFoundPatchOutputCounts()	PX_OVERRIDE	PX_FINAL	{ return mGPU ? mGPU_CmFoundLostOutputCounts.begin() : NULL; }
+	virtual PxsContactManager**				getLostFoundPatchManagers()		PX_OVERRIDE	PX_FINAL	{ return mGPU ? mGPU_CmFoundLost.begin() : NULL; }
+	virtual PxU32							getNbLostFoundPatchManagers()	PX_OVERRIDE	PX_FINAL	{ return mGPU ? mGPU_CmFoundLost.size() : 0; }
 
-	virtual PxsContactManagerOutput*		getGPUContactManagerOutputBase()	PX_WPERRIDE	PX_FINAL	{ return NULL; }
-	virtual PxReal*							getGPURestDistances()				PX_WPERRIDE	PX_FINAL	{ return NULL; }
-	virtual Sc::ShapeInteraction**			getGPUShapeInteractions()			PX_WPERRIDE	PX_FINAL	{ return NULL; }
-	virtual PxsTorsionalFrictionData*		getGPUTorsionalData()				PX_WPERRIDE	PX_FINAL	{ return NULL; }
+	virtual PxsContactManagerOutput*		getGPUContactManagerOutputBase()	PX_OVERRIDE	PX_FINAL	{ return NULL; }
+	virtual PxReal*							getGPURestDistances()				PX_OVERRIDE	PX_FINAL	{ return NULL; }
+	virtual Sc::ShapeInteraction**			getGPUShapeInteractions()			PX_OVERRIDE	PX_FINAL	{ return NULL; }
+	virtual PxsTorsionalFrictionData*		getGPUTorsionalData()				PX_OVERRIDE	PX_FINAL	{ return NULL; }
 	//~PxvNphaseImplementationContext
 
 	// PxvNphaseImplementationFallback
-	virtual	void							processContactManager(PxReal dt, PxsContactManagerOutput* cmOutputs, PxBaseTask* continuation)	PX_WPERRIDE	PX_FINAL;
-	virtual	void							processContactManagerSecondPass(PxReal dt, PxBaseTask* continuation)	PX_WPERRIDE	PX_FINAL;
-	virtual void							unregisterContactManagerFallback(PxsContactManager* cm, PxsContactManagerOutput* cmOutputs)	PX_WPERRIDE	PX_FINAL;
-	virtual void							refreshContactManagerFallback(PxsContactManager* cm, PxsContactManagerOutput* cmOutputs)	PX_WPERRIDE	PX_FINAL;
-	virtual void							appendContactManagersFallback(PxsContactManagerOutput* cmOutputs)	PX_WPERRIDE	PX_FINAL;
-	virtual void							remwpeContactManagersFallback(PxsContactManagerOutput* cmOutputs)	PX_WPERRIDE	PX_FINAL;
-	virtual const Sc::ShapeInteraction*const*	getShapeInteractionsGPU()	const	PX_WPERRIDE	PX_FINAL	{ return mNarrowPhasePairs.mShapeInteractionsGPU.begin();	}
-	virtual const PxReal*						getRestDistancesGPU()		const	PX_WPERRIDE	PX_FINAL	{ return mNarrowPhasePairs.mRestDistancesGPU.begin();		}
-	virtual const PxsTorsionalFrictionData*		getTorsionalDataGPU()		const	PX_WPERRIDE	PX_FINAL	{ return mNarrowPhasePairs.mTorsionalPropertiesGPU.begin();	}
+	virtual	void							processContactManager(PxReal dt, PxsContactManagerOutput* cmOutputs, PxBaseTask* continuation)	PX_OVERRIDE	PX_FINAL;
+	virtual	void							processContactManagerSecondPass(PxReal dt, PxBaseTask* continuation)	PX_OVERRIDE	PX_FINAL;
+	virtual void							unregisterContactManagerFallback(PxsContactManager* cm, PxsContactManagerOutput* cmOutputs)	PX_OVERRIDE	PX_FINAL;
+	virtual void							refreshContactManagerFallback(PxsContactManager* cm, PxsContactManagerOutput* cmOutputs)	PX_OVERRIDE	PX_FINAL;
+	virtual void							appendContactManagersFallback(PxsContactManagerOutput* cmOutputs)	PX_OVERRIDE	PX_FINAL;
+	virtual void							removeContactManagersFallback(PxsContactManagerOutput* cmOutputs)	PX_OVERRIDE	PX_FINAL;
+	virtual const Sc::ShapeInteraction*const*	getShapeInteractionsGPU()	const	PX_OVERRIDE	PX_FINAL	{ return mNarrowPhasePairs.mShapeInteractionsGPU.begin();	}
+	virtual const PxReal*						getRestDistancesGPU()		const	PX_OVERRIDE	PX_FINAL	{ return mNarrowPhasePairs.mRestDistancesGPU.begin();		}
+	virtual const PxsTorsionalFrictionData*		getTorsionalDataGPU()		const	PX_OVERRIDE	PX_FINAL	{ return mNarrowPhasePairs.mTorsionalPropertiesGPU.begin();	}
 	//~PxvNphaseImplementationFallback
 
-			PxArray<PxU32>					mRemwpedContactManagers;
+			PxArray<PxU32>					mRemovedContactManagers;
 			PxsContactManagers				mNarrowPhasePairs;
 			PxsContactManagers				mNewNarrowPhasePairs;
 

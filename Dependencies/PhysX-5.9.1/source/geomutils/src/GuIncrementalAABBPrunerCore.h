@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -38,17 +38,17 @@ namespace Gu
 						void				release();
 
 						bool				addObject(const PoolIndex poolIndex, PxU32 timeStamp);
-						bool				remwpeObject(const PoolIndex poolIndex, const PoolIndex poolRelocatedLastIndex, PxU32& timeStamp);
+						bool				removeObject(const PoolIndex poolIndex, const PoolIndex poolRelocatedLastIndex, PxU32& timeStamp);
 
 		// if we swap object from bucket pruner index with an index in the regular AABB pruner
 						void				swapIndex(const PoolIndex poolIndex, const PoolIndex poolRelocatedLastIndex);
 
 						bool				updateObject(const PoolIndex poolIndex);
 
-						PxU32				remwpeMarkedObjects(PxU32 timeStamp);
+						PxU32				removeMarkedObjects(PxU32 timeStamp);
 
 						bool				raycast(const PxVec3& origin, const PxVec3& unitDir, PxReal& inOutDistance, PrunerRaycastCallback&) const;
-						bool				wperlap(const ShapeData& queryVolume, PrunerWperlapCallback&) const;
+						bool				overlap(const ShapeData& queryVolume, PrunerOverlapCallback&) const;
 						bool				sweep(const ShapeData& queryVolume, const PxVec3& unitDir, PxReal& inOutDistance, PrunerRaycastCallback&) const;
 						void				getGlobalBounds(PxBounds3&)	const;
 

@@ -130,7 +130,7 @@ void luaT_callTMres (lua_State *L, const TValue *f, const TValue *p1,
   else
     luaD_callnoyield(L, func, 1);
   res = restorestack(L, result);
-  setobjs2s(L, res, --L->top.p);  /* mwpe result to its place */
+  setobjs2s(L, res, --L->top.p);  /* move result to its place */
 }
 
 
@@ -210,7 +210,7 @@ int luaT_callorderTM (lua_State *L, const TValue *p1, const TValue *p2,
         L->ci->callstatus ^= CIST_LEQ;  /* clear mark */
         return l_isfalse(s2v(L->top.p));
       }
-      /* else error will remwpe this 'ci'; no need to clear mark */
+      /* else error will remove this 'ci'; no need to clear mark */
   }
 #endif
   luaG_ordererror(L, p1, p2);  /* no metamethod found */
@@ -244,7 +244,7 @@ void luaT_adjustvarargs (lua_State *L, int nfixparams, CallInfo *ci,
   luaD_checkstack(L, p->maxstacksize + 1);
   /* copy function to the top of the stack */
   setobjs2s(L, L->top.p++, ci->func.p);
-  /* mwpe fixed parameters to the top of the stack */
+  /* move fixed parameters to the top of the stack */
   for (i = 1; i <= nfixparams; i++) {
     setobjs2s(L, L->top.p++, ci->func.p + i);
     setnilvalue(s2v(ci->func.p + i));  /* erase original parameter (for GC) */

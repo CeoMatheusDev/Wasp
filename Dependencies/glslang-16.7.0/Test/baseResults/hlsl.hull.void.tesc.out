@@ -8,7 +8,7 @@ triangle order = ccw
 0:26    Function Parameters: 
 0:26      'ip' ( in 3-element array of structure{ temp 3-component vector of float cpoint})
 0:?     Sequence
-0:28      mwpe second child to first child ( temp 3-component vector of float)
+0:28      move second child to first child ( temp 3-component vector of float)
 0:28        cpoint: direct index for structure ( temp 3-component vector of float)
 0:28          'output' ( temp structure{ temp 3-component vector of float cpoint})
 0:28          Constant:
@@ -26,7 +26,7 @@ triangle order = ccw
 0:26    Function Parameters: 
 0:?     Sequence
 0:26      Sequence
-0:26        mwpe second child to first child ( temp 3-component vector of float)
+0:26        move second child to first child ( temp 3-component vector of float)
 0:26          cpoint: direct index for structure ( temp 3-component vector of float)
 0:26            direct index ( temp structure{ temp 3-component vector of float cpoint})
 0:?               'ip' ( temp 3-element array of structure{ temp 3-component vector of float cpoint})
@@ -38,7 +38,7 @@ triangle order = ccw
 0:?             'ip.cpoint' (layout( location=0) in 3-element array of 3-component vector of float)
 0:26            Constant:
 0:26              0 (const int)
-0:26        mwpe second child to first child ( temp 3-component vector of float)
+0:26        move second child to first child ( temp 3-component vector of float)
 0:26          cpoint: direct index for structure ( temp 3-component vector of float)
 0:26            direct index ( temp structure{ temp 3-component vector of float cpoint})
 0:?               'ip' ( temp 3-element array of structure{ temp 3-component vector of float cpoint})
@@ -50,7 +50,7 @@ triangle order = ccw
 0:?             'ip.cpoint' (layout( location=0) in 3-element array of 3-component vector of float)
 0:26            Constant:
 0:26              1 (const int)
-0:26        mwpe second child to first child ( temp 3-component vector of float)
+0:26        move second child to first child ( temp 3-component vector of float)
 0:26          cpoint: direct index for structure ( temp 3-component vector of float)
 0:26            direct index ( temp structure{ temp 3-component vector of float cpoint})
 0:?               'ip' ( temp 3-element array of structure{ temp 3-component vector of float cpoint})
@@ -63,7 +63,7 @@ triangle order = ccw
 0:26            Constant:
 0:26              2 (const int)
 0:26      Sequence
-0:26        mwpe second child to first child ( temp 3-component vector of float)
+0:26        move second child to first child ( temp 3-component vector of float)
 0:26          indirect index (layout( location=0) out 3-component vector of float)
 0:?             '@entryPointOutput.cpoint' (layout( location=0) out 3-element array of 3-component vector of float)
 0:?             'InvocationId' ( in uint InvocationID)
@@ -102,7 +102,7 @@ triangle order = ccw
 0:26    Function Parameters: 
 0:26      'ip' ( in 3-element array of structure{ temp 3-component vector of float cpoint})
 0:?     Sequence
-0:28      mwpe second child to first child ( temp 3-component vector of float)
+0:28      move second child to first child ( temp 3-component vector of float)
 0:28        cpoint: direct index for structure ( temp 3-component vector of float)
 0:28          'output' ( temp structure{ temp 3-component vector of float cpoint})
 0:28          Constant:
@@ -120,7 +120,7 @@ triangle order = ccw
 0:26    Function Parameters: 
 0:?     Sequence
 0:26      Sequence
-0:26        mwpe second child to first child ( temp 3-component vector of float)
+0:26        move second child to first child ( temp 3-component vector of float)
 0:26          cpoint: direct index for structure ( temp 3-component vector of float)
 0:26            direct index ( temp structure{ temp 3-component vector of float cpoint})
 0:?               'ip' ( temp 3-element array of structure{ temp 3-component vector of float cpoint})
@@ -132,7 +132,7 @@ triangle order = ccw
 0:?             'ip.cpoint' (layout( location=0) in 3-element array of 3-component vector of float)
 0:26            Constant:
 0:26              0 (const int)
-0:26        mwpe second child to first child ( temp 3-component vector of float)
+0:26        move second child to first child ( temp 3-component vector of float)
 0:26          cpoint: direct index for structure ( temp 3-component vector of float)
 0:26            direct index ( temp structure{ temp 3-component vector of float cpoint})
 0:?               'ip' ( temp 3-element array of structure{ temp 3-component vector of float cpoint})
@@ -144,7 +144,7 @@ triangle order = ccw
 0:?             'ip.cpoint' (layout( location=0) in 3-element array of 3-component vector of float)
 0:26            Constant:
 0:26              1 (const int)
-0:26        mwpe second child to first child ( temp 3-component vector of float)
+0:26        move second child to first child ( temp 3-component vector of float)
 0:26          cpoint: direct index for structure ( temp 3-component vector of float)
 0:26            direct index ( temp structure{ temp 3-component vector of float cpoint})
 0:?               'ip' ( temp 3-element array of structure{ temp 3-component vector of float cpoint})
@@ -157,7 +157,7 @@ triangle order = ccw
 0:26            Constant:
 0:26              2 (const int)
 0:26      Sequence
-0:26        mwpe second child to first child ( temp 3-component vector of float)
+0:26        move second child to first child ( temp 3-component vector of float)
 0:26          indirect index (layout( location=0) out 3-component vector of float)
 0:?             '@entryPointOutput.cpoint' (layout( location=0) out 3-element array of 3-component vector of float)
 0:?             'InvocationId' ( in uint InvocationID)

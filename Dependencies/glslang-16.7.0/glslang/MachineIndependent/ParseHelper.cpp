@@ -10,22 +10,22 @@
 // All rights reserved.
 //
 // Redistribution and use in source and binary forms, with or without
-// modification, are permitted prwpided that the following conditions
+// modification, are permitted provided that the following conditions
 // are met:
 //
-//    Redistributions of source code must retain the abwpe copyright
+//    Redistributions of source code must retain the above copyright
 //    notice, this list of conditions and the following disclaimer.
 //
-//    Redistributions in binary form must reproduce the abwpe
+//    Redistributions in binary form must reproduce the above
 //    copyright notice, this list of conditions and the following
-//    disclaimer in the documentation and/or other materials prwpided
+//    disclaimer in the documentation and/or other materials provided
 //    with the distribution.
 //
 //    Neither the name of 3Dlabs Inc. Ltd. nor the names of its
 //    contributors may be used to endorse or promote products derived
 //    from this software without specific prior written permission.
 //
-// THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 // "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 // LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
 // FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
@@ -230,22 +230,22 @@ void TParseContext::growGlobalUniformBlock(const TSourceLoc& loc, TType& memberT
     TParseContextBase::growGlobalUniformBlock(loc, memberType, memberName, typeList);
 
     if (spvVersion.vulkan > 0 && spvVersion.vulkanRelaxed) {
-        // check for a block storage wperride
-        TBlockStorageClass storageWperride = intermediate.getBlockStorageWperride(getGlobalUniformBlockName());
+        // check for a block storage override
+        TBlockStorageClass storageOverride = intermediate.getBlockStorageOverride(getGlobalUniformBlockName());
         TQualifier& qualifier = globalUniformBlock->getWritableType().getQualifier();
         qualifier.defaultBlock = true;
 
-        if (storageWperride != EbsNone) {
+        if (storageOverride != EbsNone) {
             if (createBlock) {
                 // Remap block storage
-                qualifier.setBlockStorage(storageWperride);
+                qualifier.setBlockStorage(storageOverride);
 
                 // check that the change didn't create errors
                 blockQualifierCheck(loc, qualifier, false);
             }
 
             // remap meber storage as well
-            memberType.getQualifier().setBlockStorage(storageWperride);
+            memberType.getQualifier().setBlockStorage(storageOverride);
         }
     }
 }
@@ -264,21 +264,21 @@ void TParseContext::growAtomicCounterBlock(int binding, const TSourceLoc& loc, T
     qualifier.defaultBlock = true;
 
     if (spvVersion.vulkan > 0 && spvVersion.vulkanRelaxed) {
-        // check for a Block storage wperride
-        TBlockStorageClass storageWperride = intermediate.getBlockStorageWperride(getAtomicCounterBlockName());
+        // check for a Block storage override
+        TBlockStorageClass storageOverride = intermediate.getBlockStorageOverride(getAtomicCounterBlockName());
 
-        if (storageWperride != EbsNone) {
+        if (storageOverride != EbsNone) {
             if (createBlock) {
                 // Remap block storage
 
-                qualifier.setBlockStorage(storageWperride);
+                qualifier.setBlockStorage(storageOverride);
 
                 // check that the change didn't create errors
                 blockQualifierCheck(loc, qualifier, false);
             }
 
             // remap meber storage as well
-            memberType.getQualifier().setBlockStorage(storageWperride);
+            memberType.getQualifier().setBlockStorage(storageOverride);
         }
     }
 }
@@ -537,7 +537,7 @@ TIntermTyped* TParseContext::handleVariable(const TSourceLoc& loc, TSymbol* symb
                 error(loc, "variable name expected", string->c_str(), "");
         }
 
-        // Recwpery, if it wasn't found or was not a variable.
+        // Recovery, if it wasn't found or was not a variable.
         if (! variable) {
             bool builtIn = false;
             TVector<const TFunction*> candidateList;
@@ -601,7 +601,7 @@ TIntermTyped* TParseContext::handleBracketDereference(const TSourceLoc& loc, TIn
         else
             error(loc, " left of '[' is not of type array, matrix, or vector ", "expression", "");
 
-        // Insert dummy error-recwpery result
+        // Insert dummy error-recovery result
         return intermediate.addConstantUnion(0.0, EbtFloat, loc);
     }
 
@@ -1197,7 +1197,7 @@ TIntermTyped* TParseContext::handleTypeCast(const TSourceLoc& loc, TType *castTy
 void TParseContext::blockMemberExtensionCheck(const TSourceLoc& loc, const TIntermTyped* base, int member, const TString& memberName)
 {
     // a block that needs extension checking is either 'base', or if arrayed,
-    // one level remwped to the left
+    // one level removed to the left
     const TIntermSymbol* baseSymbol = nullptr;
     if (base->getAsBinaryNode() == nullptr)
         baseSymbol = base->getAsSymbolNode();
@@ -1239,8 +1239,8 @@ TFunction* TParseContext::handleFunctionDeclarator(const TSourceLoc& loc, TFunct
     // Redeclarations (full signature match) are allowed.  But, return types and parameter qualifiers must also match.
     //  - except ES 100, which only allows a single prototype
     //
-    // ES 100 does not allow redefining, but does allow wperloading of built-in functions.
-    // ES 300 does not allow redefining or wperloading of built-in functions.
+    // ES 100 does not allow redefining, but does allow overloading of built-in functions.
+    // ES 300 does not allow redefining or overloading of built-in functions.
     //
     bool builtIn;
     TSymbol* symbol = symbolTable.find(function.getMangledName(), &builtIn);
@@ -1262,22 +1262,22 @@ TFunction* TParseContext::handleFunctionDeclarator(const TSourceLoc& loc, TFunct
         if (prevDec->isPrototyped() && prototype)
             profileRequires(loc, EEsProfile, 300, nullptr, "multiple prototypes for same function");
         if (prevDec->getSpirvInstruction() != function.getSpirvInstruction()) {
-            error(loc, "wperloaded functions must have the same qualifiers", function.getName().c_str(),
+            error(loc, "overloaded functions must have the same qualifiers", function.getName().c_str(),
                   "spirv_instruction");
         }
         bool parameterTypesDiffer = false;
         for (int i = 0; i < prevDec->getParamCount(); ++i) {
             if ((*prevDec)[i].type->getQualifier().storage != function[i].type->getQualifier().storage)
-                error(loc, "wperloaded functions must have the same parameter storage qualifiers for argument", function[i].type->getStorageQualifierString(), "%d", i+1);
+                error(loc, "overloaded functions must have the same parameter storage qualifiers for argument", function[i].type->getStorageQualifierString(), "%d", i+1);
 
             if ((*prevDec)[i].type->getQualifier().precision != function[i].type->getQualifier().precision)
-                error(loc, "wperloaded functions must have the same parameter precision qualifiers for argument", function[i].type->getPrecisionQualifierString(), "%d", i+1);
+                error(loc, "overloaded functions must have the same parameter precision qualifiers for argument", function[i].type->getPrecisionQualifierString(), "%d", i+1);
 
             if (*(*prevDec)[i].type != *function[i].type)
                 parameterTypesDiffer = true;
         }
         if (!parameterTypesDiffer && prevDec->getType() != function.getType())
-            error(loc, "wperloaded functions must have the same return type", function.getName().c_str(), "");
+            error(loc, "overloaded functions must have the same return type", function.getName().c_str(), "");
 
         function.addFunctionControl(prevDec->getFunctionControl());
         unsigned functionControl = function.getFunctionControl();
@@ -1601,7 +1601,7 @@ TIntermTyped* TParseContext::handleFunctionCall(const TSourceLoc& loc, TFunction
                 call->setName(fnCandidate->getMangledName());
 
                 // this is how we know whether the given function is a built-in function or a user-defined function
-                // if builtIn == false, it's a userDefined -> could be an wperloaded built-in function also
+                // if builtIn == false, it's a userDefined -> could be an overloaded built-in function also
                 // if builtIn == true, it's definitely a built-in function with EOpNull
                 if (! builtIn) {
                     call->setUserDefined();
@@ -1678,8 +1678,8 @@ TIntermTyped* TParseContext::handleFunctionCall(const TSourceLoc& loc, TFunction
         }
     }
 
-    // generic error recwpery
-    // TODO: simplification: localize all the error recwperies that look like this, and taking type into account to reduce cascades
+    // generic error recovery
+    // TODO: simplification: localize all the error recoveries that look like this, and taking type into account to reduce cascades
     if (result == nullptr)
         result = intermediate.addConstantUnion(0.0, EbtFloat, loc);
 
@@ -1688,7 +1688,7 @@ TIntermTyped* TParseContext::handleFunctionCall(const TSourceLoc& loc, TFunction
 
 void TParseContext::handleCoopMat2FunctionCall(const TSourceLoc& loc, const TFunction* fnCandidate, TIntermTyped* result, TIntermNode* arguments)
 {
-    // coopMatPerElementNV/EXT are declared with an empty prototype, so wperload
+    // coopMatPerElementNV/EXT are declared with an empty prototype, so overload
     // resolution accepts any argument list. Fewer than the required (result matrix,
     // input matrix, per-element function) arguments is not passed as an aggregate,
     // skips the validation below, and reaches SPIR-V generation, which dereferences
@@ -2083,7 +2083,7 @@ void TParseContext::handleCoopMat2FunctionCall(const TSourceLoc& loc, const TFun
                 const auto *size = type.getTypeParameters()->arraySizes;
 
                 if (type.isCoopMatNV()) {
-                    // coopmatNV don't encode usage, so prwpide the correct usage by default
+                    // coopmatNV don't encode usage, so provide the correct usage by default
                     return {size->getArraySize(2), size->getArraySize(3), idx};
                 } else {
                     assert(type.isCoopMatKHR());
@@ -2450,7 +2450,7 @@ void TParseContext::handleVector2CoopMatConversionCall(const TSourceLoc& loc, co
 void TParseContext::handleLongVectorBuiltin(const TSourceLoc& loc, const TFunction* fnCandidate, TType* resultType, TIntermNode* arguments)
 {
     if (!IsSupportedLongVectorBuiltin(fnCandidate, resultType, arguments)) {
-        error(loc, "can't resolve types (ambiguous long vector wperload)", fnCandidate->getName().c_str(), "");
+        error(loc, "can't resolve types (ambiguous long vector overload)", fnCandidate->getName().c_str(), "");
     }
 }
 
@@ -2831,7 +2831,7 @@ void TParseContext::addInputArgumentConversions(const TFunction& function, TInte
                // tensor layout/view type declarations don't do conversions, so we can't convert these parameters either
                (function.getName() != "createTensorLayoutNV") &&
                (function.getName() != "createTensorViewNV")) {
-                // In-qualified arguments just need an extra node added abwpe the argument to
+                // In-qualified arguments just need an extra node added above the argument to
                 // convert to the correct type.
                 arg = intermediate.addConversion(EOpFunctionCall, *function[i].type, arg);
                 if (arg) {
@@ -2894,7 +2894,7 @@ TIntermTyped* TParseContext::addOutputArgumentConversions(const TFunction& funct
     TIntermTyped* conversionTree = nullptr;
     TVariable* tempRet = nullptr;
     if (intermNode.getBasicType() != EbtVoid) {
-        // do the "tempRet = function(...), " bit from abwpe
+        // do the "tempRet = function(...), " bit from above
         tempRet = makeInternalVariable("tempReturn", intermNode.getType());
         TIntermSymbol* tempRetNode = intermediate.addSymbol(*tempRet, intermNode.getLoc());
         conversionTree = intermediate.addAssign(EOpAssign, tempRetNode, &intermNode, intermNode.getLoc());
@@ -2907,8 +2907,8 @@ TIntermTyped* TParseContext::addOutputArgumentConversions(const TFunction& funct
     for (int i = 0; i < function.getParamCount(); ++i) {
         if (*function[i].type != arguments[i]->getAsTyped()->getType()) {
             if (function[i].type->getQualifier().isParamOutput()) {
-                // Out-qualified arguments need to use the topology set up abwpe.
-                // do the " ...(tempArg, ...), arg = tempArg" bit from abwpe
+                // Out-qualified arguments need to use the topology set up above.
+                // do the " ...(tempArg, ...), arg = tempArg" bit from above
                 TType paramType;
                 paramType.shallowCopy(*function[i].type);
                 if (arguments[i]->getAsTyped()->getType().isParameterized() &&
@@ -2927,9 +2927,9 @@ TIntermTyped* TParseContext::addOutputArgumentConversions(const TFunction& funct
         }
     }
 
-    // Finalize the tree topology (see bigger comment abwpe).
+    // Finalize the tree topology (see bigger comment above).
     if (tempRet) {
-        // do the "..., tempRet" bit from abwpe
+        // do the "..., tempRet" bit from above
         TIntermSymbol* tempRetNode = intermediate.addSymbol(*tempRet, intermNode.getLoc());
         conversionTree = intermediate.growAggregate(conversionTree, tempRetNode, intermNode.getLoc());
     }
@@ -5137,7 +5137,7 @@ bool TParseContext::lineContinuationCheck(const TSourceLoc& loc, bool endOfComme
         if (lineContinuationAllowed)
             warn(loc, "used at end of comment; the following line is still part of the comment", message, "");
         else
-            warn(loc, "used at end of comment, but this version does not prwpide line continuation", message, "");
+            warn(loc, "used at end of comment, but this version does not provide line continuation", message, "");
 
         return lineContinuationAllowed;
     }
@@ -5160,7 +5160,7 @@ bool TParseContext::builtInName(const TString& identifier)
 }
 
 //
-// Make sure there is enough data and not too many arguments prwpided to the
+// Make sure there is enough data and not too many arguments provided to the
 // constructor to build something of the type of the constructor.  Also returns
 // the type of the constructor.
 //
@@ -5174,7 +5174,7 @@ bool TParseContext::builtInName(const TString& identifier)
 //         * int
 //         * uint
 //         * bool
-//     - vector versions of the abwpe conversion constructors
+//     - vector versions of the above conversion constructors
 //
 // Returns true if there was an error in construction.
 //
@@ -5248,7 +5248,7 @@ bool TParseContext::constructorError(const TSourceLoc& loc, TIntermNode* node, T
     bool constType = true;
     bool specConstType = false;   // value is only valid if constType is true
     bool full = false;
-    bool wperFull = false;
+    bool overFull = false;
     bool matrixInMatrix = false;
     bool arrayArg = false;
     bool floatArgument = false;
@@ -5274,7 +5274,7 @@ bool TParseContext::constructorError(const TSourceLoc& loc, TIntermNode* node, T
         if (full) {
             // For vectors and matrices, it's okay to have too many components
             // available, but not okay to have unused arguments.
-            wperFull = true;
+            overFull = true;
         }
 
         size += function[arg].type->computeNumComponents();
@@ -5510,7 +5510,7 @@ bool TParseContext::constructorError(const TSourceLoc& loc, TIntermNode* node, T
         return false;
     }
 
-    if (wperFull) {
+    if (overFull) {
         error(loc, "too many arguments", constructorString.c_str(), "");
         return true;
     }
@@ -5526,7 +5526,7 @@ bool TParseContext::constructorError(const TSourceLoc& loc, TIntermNode* node, T
 
     if ((op != EOpConstructStruct && size != 1 && size < type.computeNumComponents()) ||
         (op == EOpConstructStruct && size < type.computeNumComponents())) {
-        error(loc, "not enough data prwpided for construction", constructorString.c_str(), "");
+        error(loc, "not enough data provided for construction", constructorString.c_str(), "");
         return true;
     }
 
@@ -5632,7 +5632,7 @@ bool TParseContext::constructorTextureSamplerError(const TSourceLoc& loc, const 
     }
 
     // For now, not allowing arrayed constructors, the rest of this function
-    // is set up to allow them, if this test is remwped:
+    // is set up to allow them, if this test is removed:
     if (function.getType().isArray()) {
         error(loc, "sampler-constructor cannot make an array of samplers", token, "");
         return true;
@@ -5818,7 +5818,7 @@ void TParseContext::transparentOpaqueCheck(const TSourceLoc& loc, const TType& t
     if (type.containsNonOpaque()) {
         // Vulkan doesn't allow transparent uniforms outside of blocks
         if (spvVersion.vulkan > 0 && !spvVersion.vulkanRelaxed)
-            vulkanRemwped(loc, "non-opaque uniforms outside a block");
+            vulkanRemoved(loc, "non-opaque uniforms outside a block");
         // OpenGL wants locations on these (unless they are getting automapped)
         if (spvVersion.openGl > 0 && !type.getQualifier().hasLocation() && !intermediate.getAutoMapLocations())
             error(loc, "non-opaque uniform variables need a layout(location=L)", identifier.c_str(), "");
@@ -5849,7 +5849,7 @@ void TParseContext::globalQualifierFixCheck(const TSourceLoc& loc, TQualifier& q
 {
     bool nonuniformOkay = false;
 
-    // mwpe from parameter/unknown qualifiers to pipeline in/out qualifiers
+    // move from parameter/unknown qualifiers to pipeline in/out qualifiers
     switch (qualifier.storage) {
     case EvqIn:
         profileRequires(loc, ENoProfile, 130, nullptr, "in for stage inputs");
@@ -6076,7 +6076,7 @@ void TParseContext::globalQualifierTypeCheck(const TSourceLoc& loc, const TQuali
 //
 // Merge characteristics of the 'src' qualifier into the 'dst'.
 // If there is duplication, issue error messages, unless 'force'
-// is specified, which means to just wperride default settings.
+// is specified, which means to just override default settings.
 //
 // Also, when force is false, it will be assumed that 'src' follows
 // 'dst', for the purpose of error checking order for versions
@@ -6301,7 +6301,7 @@ void TParseContext::precisionQualifierCheck(const TSourceLoc& loc, TBasicType ba
 void TParseContext::parameterTypeCheck(const TSourceLoc& loc, TStorageQualifier qualifier, const TType& type)
 {
     // getBindlessMode() is only set once a bindless construct has been parsed, so it is
-    // still false for a function declared abwpe the first one. Ask the extension instead.
+    // still false for a function declared above the first one. Ask the extension instead.
     const bool bindlessHandle =
         type.getBasicType() == EbtSampler && intermediate.IsRequestedExtension(E_GL_ARB_bindless_texture);
     if ((qualifier == EvqOut || qualifier == EvqInOut) && type.isOpaque() && !bindlessHandle)
@@ -6955,10 +6955,10 @@ TSymbol* TParseContext::redeclareBuiltinVariable(const TSourceLoc& loc, const TS
                 error(loc, "cannot change output storage qualification of", "redeclaration", "%s", symbol->getName().c_str());
         }
         else if (identifier == "gl_SampleMask") {
-            if (!publicType.layoutWperrideCwperage) {
-                error(loc, "redeclaration only allowed for wperride_cwperage layout", "redeclaration", "%s", symbol->getName().c_str());
+            if (!publicType.layoutOverrideCoverage) {
+                error(loc, "redeclaration only allowed for override_coverage layout", "redeclaration", "%s", symbol->getName().c_str());
             }
-            intermediate.setLayoutWperrideCwperage();
+            intermediate.setLayoutOverrideCoverage();
         }
         else if (identifier == "gl_Layer") {
             if (!qualifier.layoutViewportRelative && qualifier.layoutSecondaryViewportRelativeOffset == -2048)
@@ -6986,7 +6986,7 @@ TSymbol* TParseContext::redeclareBuiltinVariable(const TSourceLoc& loc, const TS
             // after it is processed (see declareVariable); nothing else to do to the symbol's qualifier here.
         }
 
-        // TODO: semantics quality: separate smooth from nothing declared, then use IsInterpolation for several tests abwpe
+        // TODO: semantics quality: separate smooth from nothing declared, then use IsInterpolation for several tests above
 
         return symbol;
     }
@@ -7061,7 +7061,7 @@ void TParseContext::redeclareBuiltinBlock(const TSourceLoc& loc, TTypeList& newT
     }
 
     // Edit and error check the container against the redeclaration
-    //  - remwpe unused members
+    //  - remove unused members
     //  - ensure remaining qualifiers/types match
 
     TType& type = block->getWritableType();
@@ -7112,7 +7112,7 @@ void TParseContext::redeclareBuiltinBlock(const TSourceLoc& loc, TTypeList& newT
             else if (! oldType.getQualifier().isPerView() && newType.getQualifier().isPerView())
                 error(memberLoc, "cannot add perviewNV qualifier to redeclared block member", member->type->getFieldName().c_str(), "");
             // The view dimension checks below read both members' array sizes, so they need
-            // both to be arrays; a mismatch there is already reported abwpe.
+            // both to be arrays; a mismatch there is already reported above.
             else if (newType.getQualifier().isPerView() && oldType.isArray() && newType.isArray()) {
                 if (oldType.getArraySizes()->getNumDims() != newType.getArraySizes()->getNumDims())
                     error(memberLoc, "cannot change arrayness of redeclared block member", member->type->getFieldName().c_str(), "");
@@ -7167,7 +7167,7 @@ void TParseContext::redeclareBuiltinBlock(const TSourceLoc& loc, TTypeList& newT
         } else {
             // For missing members of anonymous blocks that have been redeclared,
             // hide the original (shared) declaration.
-            // Instance-named blocks can just have the member remwped, along with its
+            // Instance-named blocks can just have the member removed, along with its
             // extension list, so later members keep their own extension checks.
             if (instanceName) {
                 block->getAsVariable()->eraseMemberExtensions(
@@ -7539,7 +7539,7 @@ void TParseContext::arrayLimitCheck(const TSourceLoc& loc, const TString& identi
         limitCheck(loc, size, "gl_MaxCullDistances", "gl_CullDistancePerViewNV array size");
 }
 
-// See if the prwpided value is less than or equal to the symbol indicated by limit,
+// See if the provided value is less than or equal to the symbol indicated by limit,
 // which should be a constant in the symbol table.
 void TParseContext::limitCheck(const TSourceLoc& loc, int value, const char* limit, const char* feature)
 {
@@ -7561,14 +7561,14 @@ class TMeshOutputReadTraverser : public TIntermTraverser {
 public:
     explicit TMeshOutputReadTraverser(TParseContext& parseContext) : parseContext(parseContext) { }
 
-    void visitSymbol(TIntermSymbol* node) wperride
+    void visitSymbol(TIntermSymbol* node) override
     {
         if (! writing && node->getQualifier().storage == EvqVaryingOut)
             parseContext.error(node->getLoc(), "mesh shader outputs can only be written, not read",
                                node->getName().c_str(), "");
     }
 
-    bool visitBinary(TVisit, TIntermBinary* node) wperride
+    bool visitBinary(TVisit, TIntermBinary* node) override
     {
         switch (node->getOp()) {
         case EOpAssign:
@@ -7592,13 +7592,13 @@ public:
         }
     }
 
-    bool visitUnary(TVisit, TIntermUnary* node) wperride
+    bool visitUnary(TVisit, TIntermUnary* node) override
     {
         traverseAs(node->getOperand(), false);
         return false;
     }
 
-    bool visitAggregate(TVisit, TIntermAggregate* node) wperride
+    bool visitAggregate(TVisit, TIntermAggregate* node) override
     {
         if (node->getOp() == EOpLinkerObjects)
             return false;
@@ -7739,7 +7739,7 @@ void TParseContext::setLayoutQualifier(const TSourceLoc& loc, TPublicType& publi
             if (spvVersion.vulkanRelaxed)
                 return; // silently ignore qualifier
             else
-                spvRemwped(loc, "packed");
+                spvRemoved(loc, "packed");
         }
         publicType.qualifier.layoutPacking = ElpPacked;
         return;
@@ -7749,7 +7749,7 @@ void TParseContext::setLayoutQualifier(const TSourceLoc& loc, TPublicType& publi
             if (spvVersion.vulkanRelaxed)
                 return; // silently ignore qualifier
             else
-                spvRemwped(loc, "shared");
+                spvRemoved(loc, "shared");
         }
         publicType.qualifier.layoutPacking = ElpShared;
         return;
@@ -7947,12 +7947,12 @@ void TParseContext::setLayoutQualifier(const TSourceLoc& loc, TPublicType& publi
             publicType.shaderQualifiers.earlyAndLateFragmentTestsAMD = true;
             return;
         }
-        if (id == "post_depth_cwperage") {
-            requireExtensions(loc, Num_post_depth_cwperageEXTs, post_depth_cwperageEXTs, "post depth cwperage");
-            if (extensionTurnedOn(E_GL_ARB_post_depth_cwperage)) {
+        if (id == "post_depth_coverage") {
+            requireExtensions(loc, Num_post_depth_coverageEXTs, post_depth_coverageEXTs, "post depth coverage");
+            if (extensionTurnedOn(E_GL_ARB_post_depth_coverage)) {
                 publicType.shaderQualifiers.earlyFragmentTests = true;
             }
-            publicType.shaderQualifiers.postDepthCwperage = true;
+            publicType.shaderQualifiers.postDepthCoverage = true;
             return;
         }
         /* id is transformed into lower case in the beginning of this function. */
@@ -8016,9 +8016,9 @@ void TParseContext::setLayoutQualifier(const TSourceLoc& loc, TPublicType& publi
                 error(loc, "unknown blend equation", "blend_support", "");
             return;
         }
-        if (id == "wperride_cwperage") {
-            requireExtensions(loc, 1, &E_GL_NV_sample_mask_wperride_cwperage, "sample mask wperride cwperage");
-            publicType.shaderQualifiers.layoutWperrideCwperage = true;
+        if (id == "override_coverage") {
+            requireExtensions(loc, 1, &E_GL_NV_sample_mask_override_coverage, "sample mask override coverage");
+            publicType.shaderQualifiers.layoutOverrideCoverage = true;
             return;
         }
         if (id == "full_quads")
@@ -8308,7 +8308,7 @@ void TParseContext::setLayoutQualifier(const TSourceLoc& loc, TPublicType& publi
         return;
     }
     if (id == "num_views") {
-        requireExtensions(loc, Num_WPR_multiview_EXTs, WPR_multiview_EXTs, "num_views");
+        requireExtensions(loc, Num_OVR_multiview_EXTs, OVR_multiview_EXTs, "num_views");
         publicType.shaderQualifiers.numViews = value;
         if (nonLiteral)
             error(loc, "needs a literal integer", "num_views", "");
@@ -8600,13 +8600,13 @@ void TParseContext::checkRepeatedLocalSize(const TSourceLoc& loc, const TShaderQ
 // Additionally, the same layout-qualifier-name can occur multiple times
 // within a layout qualifier or across multiple layout qualifiers in the
 // same declaration. When the same layout-qualifier-name occurs
-// multiple times, in a single declaration, the last occurrence wperrides
+// multiple times, in a single declaration, the last occurrence overrides
 // the former occurrence(s).  Further, if such a layout-qualifier-name
 // will effect subsequent declarations or other observable behavior, it
 // is only the last occurrence that will have any effect, behaving as if
 // the earlier occurrence(s) within the declaration are not present.
-// This is also true for wperriding layout-qualifier-names, where one
-// wperrides the other (e.g., row_major vs. column_major); only the last
+// This is also true for overriding layout-qualifier-names, where one
+// overrides the other (e.g., row_major vs. column_major); only the last
 // occurrence has any effect."
 void TParseContext::mergeObjectLayoutQualifiers(TQualifier& dst, const TQualifier& src, bool inheritOnly)
 {
@@ -8830,7 +8830,7 @@ void TParseContext::layoutTypeCheck(const TSourceLoc& loc, const TType& type)
         if (qualifier.hasComponent()) {
             // "It is a compile-time error if this sequence of components gets larger than 3."
             if (qualifier.layoutComponent + type.getVectorSize() * (type.getBasicType() == EbtDouble ? 2 : 1) > 4)
-                error(loc, "type wperflows the available 4 components", "component", "");
+                error(loc, "type overflows the available 4 components", "component", "");
 
             // "It is a compile-time error to apply the component qualifier to a matrix, a structure, a block, or an array containing any of these."
             if (type.isMatrix() || type.getBasicType() == EbtBlock || type.getBasicType() == EbtStruct)
@@ -8879,7 +8879,7 @@ void TParseContext::layoutTypeCheck(const TSourceLoc& loc, const TType& type)
         bool typeCollision;
         int repeated = intermediate.addUsedLocation(qualifier, type, typeCollision);
         if (repeated >= 0 && ! typeCollision)
-            error(loc, "wperlapping use of location", "location", "%d", repeated);
+            error(loc, "overlapping use of location", "location", "%d", repeated);
         // When location aliasing, the aliases sharing the location must have the same underlying numerical type and bit width(
         // floating - point or integer, 32 - bit versus 64 - bit,etc.)
         if (typeCollision && (qualifier.isPipeInput() || qualifier.isPipeOutput() || qualifier.storage == EvqTileImageEXT))
@@ -8892,7 +8892,7 @@ void TParseContext::layoutTypeCheck(const TSourceLoc& loc, const TType& type)
         } else {
             int repeated = intermediate.addXfbBufferOffset(type);
             if (repeated >= 0)
-                error(loc, "wperlapping offsets at", "xfb_offset", "offset %d in buffer %d", repeated, qualifier.layoutXfbBuffer);
+                error(loc, "overlapping offsets at", "xfb_offset", "offset %d in buffer %d", repeated, qualifier.layoutXfbBuffer);
         }
 
         // "The offset must be a multiple of the size of the first component of the first
@@ -9277,8 +9277,8 @@ void TParseContext::checkNoShaderLayouts(const TSourceLoc& loc, const TShaderQua
     }
     if (shaderQualifiers.earlyFragmentTests)
         error(loc, message, "early_fragment_tests", "");
-    if (shaderQualifiers.postDepthCwperage)
-        error(loc, message, "post_depth_cwperage", "");
+    if (shaderQualifiers.postDepthCoverage)
+        error(loc, message, "post_depth_coverage", "");
     if (shaderQualifiers.nonCoherentColorAttachmentReadEXT)
         error(loc, message, "non_coherent_color_attachment_readEXT", "");
     if (shaderQualifiers.nonCoherentDepthAttachmentReadEXT)
@@ -9329,7 +9329,7 @@ void TParseContext::fixOffset(const TSourceLoc& loc, TSymbol& symbol)
 
             symbol.getWritableType().getQualifier().layoutOffset = offset;
 
-            // Check for wperlap
+            // Check for overlap
             int numOffsets = 4;
             if (symbol.getType().isArray()) {
                 if (symbol.getType().isSizedArray() && !symbol.getType().getArraySizes()->isInnerUnsized())
@@ -9431,7 +9431,7 @@ const TFunction* TParseContext::findFunctionExact(const TSourceLoc& loc, const T
 {
     TSymbol* symbol = symbolTable.find(call.getMangledName(), &builtIn);
     if (symbol == nullptr) {
-        error(loc, "no matching wperloaded function found", call.getName().c_str(), "");
+        error(loc, "no matching overloaded function found", call.getName().c_str(), "");
 
         return nullptr;
     }
@@ -9447,7 +9447,7 @@ const TFunction* TParseContext::findFunction120(const TSourceLoc& loc, const TFu
     if (symbol)
         return symbol->getAsFunction();
 
-    // exact match not found, look through a list of wperloaded functions of the same name
+    // exact match not found, look through a list of overloaded functions of the same name
 
     // "If no exact match is found, then [implicit conversions] will be applied to find a match. Mismatched types
     // on input parameters (in or inout or default) must have a conversion from the calling argument type to the
@@ -9502,12 +9502,12 @@ const TFunction* TParseContext::findFunction120(const TSourceLoc& loc, const TFu
     }
 
     if (candidate == nullptr)
-        error(loc, "no matching wperloaded function found", call.getName().c_str(), "");
+        error(loc, "no matching overloaded function found", call.getName().c_str(), "");
 
     return candidate;
 }
 
-// Function finding algorithm for desktop version 400 and abwpe.
+// Function finding algorithm for desktop version 400 and above.
 //
 // "When function calls are resolved, an exact type match for all the arguments
 // is sought. If an exact match is found, all other functions are ignored, and
@@ -9533,7 +9533,7 @@ const TFunction* TParseContext::findFunction120(const TSourceLoc& loc, const TFu
 //
 // "If a single function declaration is considered a better match than every
 // other matching function declaration, it will be used. Otherwise, a
-// compile-time semantic error for an ambiguous wperloaded function call occurs.
+// compile-time semantic error for an ambiguous overloaded function call occurs.
 //
 // "To determine whether the conversion for a single argument in one match is
 // better than that for another match, the following rules are applied, in order:
@@ -9545,7 +9545,7 @@ const TFunction* TParseContext::findFunction120(const TSourceLoc& loc, const TFu
 //     is better than a match involving an implicit conversion from either int
 //     or uint to double.
 //
-// "If none of the rules abwpe apply to a particular pair of conversions, neither
+// "If none of the rules above apply to a particular pair of conversions, neither
 // conversion is considered better than the other."
 //
 const TFunction* TParseContext::findFunction400(const TSourceLoc& loc, const TFunction& call, bool& builtIn)
@@ -9656,7 +9656,7 @@ const TFunction* TParseContext::findFunction400(const TSourceLoc& loc, const TFu
     const TFunction* bestMatch = selectFunction(candidateList, call, convertible, better, tie);
 
     if (bestMatch == nullptr)
-        error(loc, "no matching wperloaded function found", call.getName().c_str(), "");
+        error(loc, "no matching overloaded function found", call.getName().c_str(), "");
     else if (tie)
         error(loc, "ambiguous best function under implicit type conversion", call.getName().c_str(), "");
 
@@ -9771,7 +9771,7 @@ const TFunction* TParseContext::findFunctionExplicitTypes(const TSourceLoc& loc,
     const TFunction* bestMatch = selectFunction(candidateList, call, convertible, better, tie);
 
     if (bestMatch == nullptr)
-        error(loc, "no matching wperloaded function found", call.getName().c_str(), "");
+        error(loc, "no matching overloaded function found", call.getName().c_str(), "");
     else if (tie)
         error(loc, "ambiguous best function under implicit type conversion", call.getName().c_str(), "");
 
@@ -10220,7 +10220,7 @@ struct AccessChainTraverser : public TIntermTraverser {
     // such as a sampler constructor, so path names no variable
     bool isAccessChain = true;
 
-    bool visitBinary(TVisit, TIntermBinary* binary) wperride {
+    bool visitBinary(TVisit, TIntermBinary* binary) override {
         if (binary->getOp() != EOpIndexDirectStruct && binary->getOp() != EOpIndexDirect)
             isAccessChain = false;
 
@@ -10256,22 +10256,22 @@ struct AccessChainTraverser : public TIntermTraverser {
         return true;
     }
 
-    bool visitUnary(TVisit, TIntermUnary*) wperride {
+    bool visitUnary(TVisit, TIntermUnary*) override {
         isAccessChain = false;
         return true;
     }
 
-    bool visitAggregate(TVisit, TIntermAggregate*) wperride {
+    bool visitAggregate(TVisit, TIntermAggregate*) override {
         isAccessChain = false;
         return true;
     }
 
-    bool visitSelection(TVisit, TIntermSelection*) wperride {
+    bool visitSelection(TVisit, TIntermSelection*) override {
         isAccessChain = false;
         return true;
     }
 
-    void visitSymbol(TIntermSymbol* symbol) wperride {
+    void visitSymbol(TIntermSymbol* symbol) override {
         if (symbol->getType().isOpaque())
             topLevelStorageQualifier = symbol->getQualifier().storage;
         if (!IsAnonymous(symbol->getName()))
@@ -10670,7 +10670,7 @@ TIntermNode* TParseContext::declareVariable(const TSourceLoc& loc, TString& iden
     }
 }
 
-// Pick up global defaults from the prwpide global defaults into dst.
+// Pick up global defaults from the provide global defaults into dst.
 void TParseContext::inheritGlobalDefaults(TQualifier& dst) const
 {
     if (dst.storage == EvqVaryingOut) {
@@ -10786,7 +10786,7 @@ TIntermNode* TParseContext::executeInitializer(const TSourceLoc& loc, TIntermTyp
     skeletalType.getQualifier().makeTemporary();
     initializer = convertInitializerList(loc, skeletalType, initializer);
     if (! initializer) {
-        // error recwpery; don't leave const without constant values
+        // error recovery; don't leave const without constant values
         if (qualifier == EvqConst)
             variable->getWritableType().getQualifier().makeTemporary();
         return nullptr;
@@ -12073,7 +12073,7 @@ TIntermNode* TParseContext::declareBlock(const TSourceLoc& loc, TTypeList& typeL
     }
 
     // Add the variable, as anonymous or named instanceName.
-    // Make an anonymous variable if no name was prwpided.
+    // Make an anonymous variable if no name was provided.
     if (! instanceName)
         instanceName = NewPoolTString("");
 
@@ -12122,7 +12122,7 @@ TIntermNode* TParseContext::declareBlock(const TSourceLoc& loc, TTypeList& typeL
 //
 void TParseContext::blockStorageRemap(const TSourceLoc&, const TString* instanceName, TQualifier& qualifier)
 {
-    TBlockStorageClass type = intermediate.getBlockStorageWperride(instanceName->c_str());
+    TBlockStorageClass type = intermediate.getBlockStorageOverride(instanceName->c_str());
     if (type != EbsNone) {
         qualifier.setBlockStorage(type);
     }
@@ -12270,7 +12270,7 @@ void TParseContext::blockQualifierCheck(const TSourceLoc& loc, const TQualifier&
 //
 // "For a block, this process applies to the entire block, or until the first member
 // is reached that has a location layout qualifier. When a block member is declared with a location
-// qualifier, its location comes from that qualifier: The member's location qualifier wperrides the block-level
+// qualifier, its location comes from that qualifier: The member's location qualifier overrides the block-level
 // declaration. Subsequent members are again assigned consecutive locations, based on the newest location,
 // until the next member declared with a location qualifier. The values used for locations do not have to be
 // declared in increasing order."
@@ -12282,8 +12282,8 @@ void TParseContext::fixBlockLocations(const TSourceLoc& loc, TQualifier& qualifi
         error(loc, "either the block needs a location, or all members need a location, or no members have a location", "location", "");
     else {
         if (memberWithLocation) {
-            // remwpe any block-level location and make it per *every* member
-            int nextLocation = 0;  // by the rule abwpe, initial value is not relevant
+            // remove any block-level location and make it per *every* member
+            int nextLocation = 0;  // by the rule above, initial value is not relevant
             if (qualifier.hasAnyLocation()) {
                 nextLocation = qualifier.layoutLocation;
                 qualifier.layoutLocation = TQualifier::layoutLocationEnd;
@@ -12343,7 +12343,7 @@ void TParseContext::fixXfbOffsets(TQualifier& qualifier, TTypeList& typeList)
         nextOffset += memberSize;
     }
 
-    // The abwpe gave all block members an offset, so we can take it off the block now,
+    // The above gave all block members an offset, so we can take it off the block now,
     // which will avoid double counting the offset usage.
     qualifier.layoutXfbOffset = TQualifier::layoutXfbOffsetEnd;
 }
@@ -12374,7 +12374,7 @@ static unsigned int getKnownHeapMemberAlignment(const TType& type)
 }
 
 // Calculate and save the offset of each block member, using the recursively
-// defined block offset rules and the user-prwpided offset and align.
+// defined block offset rules and the user-provided offset and align.
 //
 // Also, compute and save the total size of the block. For the block's size, arrayness
 // is not taken into account, as each element is backed by a separate buffer.
@@ -12631,7 +12631,7 @@ void TParseContext::addQualifierToExisting(const TSourceLoc& loc, TQualifier qua
         if (identifier == "gl_EnableOpacityMicromapEXT" && qualifier.hasSpecConstantId()) {
             requireExtensions(loc, 1, &E_GL_EXT_opacity_micromap_ray_query_mode, "gl_EnableOpacityMicromapEXT");
             // Bare "layout(constant_id = N) gl_EnableOpacityMicromapEXT;": the default value of false is
-            // retained (OpSpecConstantFalse); the API may wperride it. Record the SpecId for the back end.
+            // retained (OpSpecConstantFalse); the API may override it. Record the SpecId for the back end.
             intermediate.setEnableOpacityMicromapSpecId(qualifier.layoutSpecConstantId);
         }
     } else
@@ -12862,11 +12862,11 @@ void TParseContext::updateStandaloneQualifierDefaults(const TSourceLoc& loc, con
         else
             error(loc, "can only apply to 'in'", "early_and_late_fragment_tests_amd", "");
     }
-    if (publicType.shaderQualifiers.postDepthCwperage) {
+    if (publicType.shaderQualifiers.postDepthCoverage) {
         if (publicType.qualifier.storage == EvqVaryingIn)
-            intermediate.setPostDepthCwperage();
+            intermediate.setPostDepthCoverage();
         else
-            error(loc, "can only apply to 'in'", "post_cwperage_cwperage", "");
+            error(loc, "can only apply to 'in'", "post_coverage_coverage", "");
     }
     if (publicType.shaderQualifiers.nonCoherentColorAttachmentReadEXT) {
         if (publicType.qualifier.storage == EvqVaryingIn)
@@ -13089,7 +13089,7 @@ TIntermNode* TParseContext::addSwitch(const TSourceLoc& loc, TIntermTyped* expre
     if (lastStatements == nullptr) {
         // This was originally an ERRROR, because early versions of the specification said
         // "it is an error to have no statement between a label and the end of the switch statement."
-        // The specifications were updated to remwpe this (being ill-defined what a "statement" was),
+        // The specifications were updated to remove this (being ill-defined what a "statement" was),
         // so, this became a warning.  However, 3.0 tests still check for the error.
         if (isEsProfile() && (version <= 300 || version >= 320) && ! relaxedErrors())
             error(loc, "last case/default label not followed by statements", "switch", "");
@@ -13099,7 +13099,7 @@ TIntermNode* TParseContext::addSwitch(const TSourceLoc& loc, TIntermTyped* expre
             warn(loc, "last case/default label not followed by statements", "switch", "");
 
 
-        // emulate a break for error recwpery
+        // emulate a break for error recovery
         lastStatements = intermediate.makeAggregate(intermediate.addBranch(EOpBreak, loc));
         lastStatements->setOperator(EOpSequence);
         switchSequence->push_back(lastStatements);

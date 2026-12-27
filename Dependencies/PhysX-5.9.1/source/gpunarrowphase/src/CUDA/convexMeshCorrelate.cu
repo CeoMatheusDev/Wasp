@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -303,7 +303,7 @@ void correlate(
 
 	if (nbPatches > 0)
 	{
-		// TODO avoroshilwp: decide what to do with aligned transforms
+		// TODO avoroshilov: decide what to do with aligned transforms
 		PxAlignedTransform aToB_aligned;// = s->pair.aToB;
 		aToB_aligned.p.x = s->pair.aToB.p.x;
 		aToB_aligned.p.y = s->pair.aToB.p.y;

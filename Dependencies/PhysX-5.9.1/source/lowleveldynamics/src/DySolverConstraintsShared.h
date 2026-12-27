@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -113,7 +113,7 @@ PX_FORCE_INLINE static FloatV solveStaticContacts(const SolverContactPoint* PX_R
 		const FloatV biasedErr = c.getBiasedErr();//FScaleAdd(targetVel, velMultiplier, nScaledBias);
 
 		// still lots to do here: using loop pipelining we can interweave this code with the
-		// abwpe - the code here has a lot of stalls that we would thereby eliminate
+		// above - the code here has a lot of stalls that we would thereby eliminate
 		const FloatV _deltaF = FMax(FNegScaleSub(normalVel, velMultiplier, biasedErr), FNeg(appliedForce));
 		const FloatV _newForce = FAdd(FMul(appliedForce, impulseMultiplier), _deltaF);
 		const FloatV newForce = FMin(_newForce, maxImpulse);

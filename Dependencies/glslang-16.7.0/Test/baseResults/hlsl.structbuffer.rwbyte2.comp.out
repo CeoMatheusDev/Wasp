@@ -6,7 +6,7 @@ local_size = (1, 1, 1)
 0:6    Function Parameters: 
 0:?     Sequence
 0:7      Sequence
-0:7        mwpe second child to first child ( temp uint)
+0:7        move second child to first child ( temp uint)
 0:7          'f' ( temp uint)
 0:7          indirect index (layout( row_major std430) buffer uint)
 0:7            @data: direct index for structure (layout( row_major std430) buffer unsized 1-element array of uint)
@@ -18,7 +18,7 @@ local_size = (1, 1, 1)
 0:7                16 (const int)
 0:7              Constant:
 0:7                2 (const int)
-0:8      mwpe second child to first child ( temp uint)
+0:8      move second child to first child ( temp uint)
 0:8        direct index (layout( row_major std430) buffer uint)
 0:8          @data: direct index for structure (layout( row_major std430) buffer unsized 1-element array of uint)
 0:8            'g_sbuf' (layout( row_major std430) buffer block{layout( row_major std430) buffer unsized 1-element array of uint @data})
@@ -46,7 +46,7 @@ local_size = (1, 1, 1)
 0:6    Function Parameters: 
 0:?     Sequence
 0:7      Sequence
-0:7        mwpe second child to first child ( temp uint)
+0:7        move second child to first child ( temp uint)
 0:7          'f' ( temp uint)
 0:7          indirect index (layout( row_major std430) buffer uint)
 0:7            @data: direct index for structure (layout( row_major std430) buffer unsized 1-element array of uint)
@@ -58,7 +58,7 @@ local_size = (1, 1, 1)
 0:7                16 (const int)
 0:7              Constant:
 0:7                2 (const int)
-0:8      mwpe second child to first child ( temp uint)
+0:8      move second child to first child ( temp uint)
 0:8        direct index (layout( row_major std430) buffer uint)
 0:8          @data: direct index for structure (layout( row_major std430) buffer unsized 1-element array of uint)
 0:8            'g_sbuf' (layout( row_major std430) buffer block{layout( row_major std430) buffer unsized 1-element array of uint @data})

@@ -2,7 +2,7 @@
 SoLoud audio engine
 Copyright (c) 2013-2015 Jari Komppa
 
-This software is prwpided 'as-is', without any express or implied
+This software is provided 'as-is', without any express or implied
 warranty. In no event will the authors be held liable for any damages
 arising from the use of this software.
 
@@ -18,7 +18,7 @@ freely, subject to the following restrictions:
    2. Altered source versions must be plainly marked as such, and must not be
    misrepresented as being the original software.
 
-   3. This notice may not be remwped or altered from any source
+   3. This notice may not be removed or altered from any source
    distribution.
 */
 
@@ -88,7 +88,7 @@ namespace SoLoud
 		int i;
 		for (i = 0; i < MAX_CHANNELS; i++)
 		{
-			mVoice[ch]->mCurrentChannelVolume[i] = mVoice[ch]->mChannelVolume[i] * mVoice[ch]->mWperallVolume;
+			mVoice[ch]->mCurrentChannelVolume[i] = mVoice[ch]->mChannelVolume[i] * mVoice[ch]->mOverallVolume;
 		}
 
 		setVoiceRelativePlaySpeed_internal(ch, 1);
@@ -122,7 +122,7 @@ namespace SoLoud
 		}
 		unlockAudioMutex_internal();
 		int samples = (int)floor((aSoundTime - lasttime) * mSamplerate);
-		// Make sure we don't delay too much (or wperflow)
+		// Make sure we don't delay too much (or overflow)
 		if (samples < 0 || samples > 2048)		
 			samples = 0;
 		setDelaySamples(h, samples);

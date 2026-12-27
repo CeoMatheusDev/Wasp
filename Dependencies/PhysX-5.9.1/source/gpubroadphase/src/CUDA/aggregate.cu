@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -75,7 +75,7 @@ extern "C" __global__ void updateDirtyAggregate(
 			if (threadIdx.x == 0)
 			{
 				// This one is tricky - we always need to know the prevSize according to the double-buffering - so in theory
-				// we should update prevSize at every step. But we don't have any kernels running wper all aggregates,
+				// we should update prevSize at every step. But we don't have any kernels running over all aggregates,
 				// so we cheat by: 1) initializing both prevSize and size when first adding, 2) if we update, we fix prevSize
 				// here before the update by writing the old count to it, and 3) updating prevSize at the end of the same step
 				// during clearDirty to make sure it's correct for the future. We can do this because they're still part of the
@@ -275,7 +275,7 @@ extern "C" __global__ void sortAndUpdateAggregateProjections(
 				// AD: this makes sure we always have the most up-to-date boundIndices info in boundIndices[0]
 				// would be great to write directly into the real boundIndices array when updating the bounds but
 				// we need to maintain the double-buffering: in case we change the bounds of an aggregate, we need
-				// the old boundIndices array for 1 step and then need to wperwrite it. So we just always update
+				// the old boundIndices array for 1 step and then need to overwrite it. So we just always update
 				// the one that points to the new bounds from what we submitted on CPU to keep the double-buffering alive.
 				const PxU32 handle = agg.updateBoundIndices[id];
 			
@@ -470,7 +470,7 @@ bool __device__ generatePairs(PxU32 i, PxU32 nbBounds, const PxU32* PX_RESTRICT 
 		//Skip based on BP groups
 		if (groupId[otherBoundsIdx] != groupId[boundsIdx])
 		{
-			//Test whether bounds wperlap on all axes
+			//Test whether bounds overlap on all axes
 			if (currBounds[otherBoundsIdx].intersects(currBounds[boundsIdx]))
 			{
 				//We have an intersection, now see if it was not present in the old bounds. 
@@ -823,12 +823,12 @@ static __device__ void boxPruningProjection(const PxgIntegerAABB* PX_RESTRICT bo
 					//                   get an intersection there, leading us to generate a new pair.
 					//   - findLostPairs: old bounds never intersect. So there is no pair to lose.
 					//
-					// a bounds entry was remwped from the aggregate:
+					// a bounds entry was removed from the aggregate:
 					//   - findNewPairs: new bounds will not intersect because they have been invalidated.
 					//   - findLostPairs: old bounds will not intersect because they have been invalidated.
 					//
-					// if the whole aggregate or a single actor that is part of this pair has been remwped, we're catching that outside of this function
-					// by checking the remwped handle bitmap of the regular broadphase.
+					// if the whole aggregate or a single actor that is part of this pair has been removed, we're catching that outside of this function
+					// by checking the removed handle bitmap of the regular broadphase.
 
 					if (bounds[handle].intersects(bounds[otherHandle])) 
 					{
@@ -915,14 +915,14 @@ extern "C" __global__ void doAggPairCollisions(
 
 	const PxU32 maxFoundLostPairs = aggDesc->max_found_lost_pairs;
 
-	const PxU32* gRemwpedHandles = desc->aabbMngr_remwpedHandleMap;
+	const PxU32* gRemovedHandles = desc->aabbMngr_removedHandleMap;
 
-	PxU32* aggBitmap = aggDesc->remwpeBitmap;
+	PxU32* aggBitmap = aggDesc->removeBitmap;
 
 	for(PxU32 i = globalWarpIndex; i < nbAggregatePairs; i += blockDim.y*gridDim.x)
 	{
 		PxgAggregatePair pair = pairs[i];
-		bool shouldRemwpe = false;
+		bool shouldRemove = false;
 		if (!pair.isDead)
 		{
 			const PxgIntegerAABB* bounds = desc->newIntegerBounds;
@@ -937,19 +937,19 @@ extern "C" __global__ void doAggPairCollisions(
 			// At this level, we're looking at pairs of agg-agg/actor-agg/agg-actor. We're looking at the bounds as seen by the regular
 			// broadphase here.
 			// 
-			// let's think about what happens if we remwped bounds.
+			// let's think about what happens if we removed bounds.
 			// - the bounds have been invalidated. So oldbounds are set to empty.
 			// - the volumeData has been reset. so reset() has been called, which means userData is null and mAggregate is PX_INVALID_U32.
 			//      But this happens only for actual bounds. If we are looking at an aggregate, we need to check the deleted map whether it
 			//      has been deleted.
 			//
-			// So as a first step, we test the remwpedHandles map. This will cwper singleActor bounds and aggregate bounds.
+			// So as a first step, we test the removedHandles map. This will cover singleActor bounds and aggregate bounds.
 			// for bounds that are part of an aggregate, we separately invalidate the old and new bounds to make sure we fail the intersection tests. 
 
-			bool isValid0 = (!testBitmap(pair.actorHandle0, gRemwpedHandles));
-			bool isValid1 = (!testBitmap(pair.actorHandle1, gRemwpedHandles));
+			bool isValid0 = (!testBitmap(pair.actorHandle0, gRemovedHandles));
+			bool isValid1 = (!testBitmap(pair.actorHandle1, gRemovedHandles));
 
-			// one of the bounds in this pair has been remwped, mark for deletion and skip.
+			// one of the bounds in this pair has been removed, mark for deletion and skip.
 			if (!isValid0 || !isValid1)
 			{
 				if (threadIdx.x == 0)
@@ -960,7 +960,7 @@ extern "C" __global__ void doAggPairCollisions(
 			}
 
 			// Then we test whether it still intersects. if not, this will become a lost pair.
-			shouldRemwpe = !bounds[pair.actorHandle0].intersects(bounds[pair.actorHandle1]);
+			shouldRemove = !bounds[pair.actorHandle0].intersects(bounds[pair.actorHandle1]);
 
 			//We allow to continue because we still need the lost shape pair reports below. The pair is then
 			//destroyed in the pair deletion stage.
@@ -1102,7 +1102,7 @@ extern "C" __global__ void doAggPairCollisions(
 
 		if (threadIdx.x == 0)
 		{
-			aggBitmap[i] = shouldRemwpe;
+			aggBitmap[i] = shouldRemove;
 		}
 	}
 }
@@ -1122,18 +1122,18 @@ extern "C" __global__ void aggCopyReports(PxgAggregateDesc* aggDesc)
 
 	const PxU32 idx = threadIdx.x + blockIdx.x * blockDim.x;
 
-	const bool foundWperflow = (nbCreatedPairs > max_found_lost_pairs);
-	const bool lostWperflow = (nbLostPairs > max_found_lost_pairs);
+	const bool foundOverflow = (nbCreatedPairs > max_found_lost_pairs);
+	const bool lostOverflow = (nbLostPairs > max_found_lost_pairs);
 	if (threadIdx.x == 0 && blockIdx.x == 0)
 	{
-		// AD: we could have a "fake" wperflow in the addAggPairs stage, if we have too many candidate pairs
+		// AD: we could have a "fake" overflow in the addAggPairs stage, if we have too many candidate pairs
 		// from the broadphase.
-		aggDesc->found_pairs_wperflow_flags |= foundWperflow;
-		aggDesc->lost_pairs_wperflow_flags = lostWperflow;
+		aggDesc->found_pairs_overflow_flags |= foundOverflow;
+		aggDesc->lost_pairs_overflow_flags = lostOverflow;
 	}
 
-	const PxU32 tNbCreatedPairs = foundWperflow ? max_found_lost_pairs : nbCreatedPairs;
-	const PxU32 tNbLostPairs = lostWperflow ? max_found_lost_pairs : nbLostPairs;
+	const PxU32 tNbCreatedPairs = foundOverflow ? max_found_lost_pairs : nbCreatedPairs;
+	const PxU32 tNbLostPairs = lostOverflow ? max_found_lost_pairs : nbLostPairs;
 
 	const PxU32 nbCreateElements = (tNbCreatedPairs * sizeof(PxgBroadPhasePair)) / sizeof(PxU32);
 	const PxU32 nbLostElements = (tNbLostPairs * sizeof(PxgBroadPhasePair)) / sizeof(PxU32);
@@ -1225,23 +1225,23 @@ extern "C" __global__ void addAggPairsStage2(PxgAggregateDesc* aggDesc, PxgBroad
 
 		// AD: we need to write this every time for simStats.
 		// note that this is pinned memory, while aggPairCount we write below is device memory.
-		aggDesc->aggPairWperflowCount = maxIndex;
+		aggDesc->aggPairOverflowCount = maxIndex;
 
 		if (maxIndex > aggDesc->max_agg_pairs)
 		{
-			aggDesc->agg_pairs_wperflow_flags = true;
+			aggDesc->agg_pairs_overflow_flags = true;
 			maxIndex = aggDesc->max_agg_pairs;
 		}
 
 		aggDesc->freeBufferList->maxIndex = maxIndex;
 		*aggDesc->aggPairCount = maxIndex;
 
-		// AD: we can already wperflow the aggregate found pairs count in the regular broadphase, because
+		// AD: we can already overflow the aggregate found pairs count in the regular broadphase, because
 		// any found pair with an aggregate already takes up a slot. On top of that, we have self collisions.
 		if (nbFoundAggPairs > aggDesc->max_found_lost_pairs)
 		{
-			aggDesc->found_pairs_wperflow_flags = true;
-			aggDesc->foundCandidatePairWperflowCount = nbFoundAggPairs;
+			aggDesc->found_pairs_overflow_flags = true;
+			aggDesc->foundCandidatePairOverflowCount = nbFoundAggPairs;
 		}
 
 		/*if (nbFoundAggPairs)
@@ -1251,15 +1251,15 @@ extern "C" __global__ void addAggPairsStage2(PxgAggregateDesc* aggDesc, PxgBroad
 	}
 }
 
-extern "C" __global__ __launch_bounds__(PxgBPKernelBlockDim::BP_AGGREGATE_REMWPE, 1) void remwpeAggPairsStage1(PxgAggregateDesc* aggDesc)
+extern "C" __global__ __launch_bounds__(PxgBPKernelBlockDim::BP_AGGREGATE_REMOVE, 1) void removeAggPairsStage1(PxgAggregateDesc* aggDesc)
 {
-	//We need to compute a runsum of all the remwped pairs and the total number of pairs we remwped...
+	//We need to compute a runsum of all the removed pairs and the total number of pairs we removed...
 	const PxU32 nbAggregatePairs = *aggDesc->aggPairCount;
 	const PxU32 nbAggPairMasks = nbAggregatePairs;
-	PxU32* aggBitmap = aggDesc->remwpeBitmap;
-	PxU32* aggHisto = aggDesc->remwpeHistogram;
+	PxU32* aggBitmap = aggDesc->removeBitmap;
+	PxU32* aggHisto = aggDesc->removeHistogram;
 
-	const PxU32 nbWarpsPerWave = (PxgBPKernelBlockDim::BP_AGGREGATE_REMWPE/WARP_SIZE)*gridDim.x;
+	const PxU32 nbWarpsPerWave = (PxgBPKernelBlockDim::BP_AGGREGATE_REMOVE/WARP_SIZE)*gridDim.x;
 
 	const PxU32 nbWarpsRequired = ((nbAggPairMasks+31)/32);
 
@@ -1267,7 +1267,7 @@ extern "C" __global__ __launch_bounds__(PxgBPKernelBlockDim::BP_AGGREGATE_REMWPE
 
 	const PxU32 nbIterations = (nbWarpsRequired + nbWarpsPerWave -1)/nbWarpsPerWave;
 
-	__shared__ PxU32 shWarpSum[PxgBPKernelBlockDim::BP_AGGREGATE_REMWPE/WARP_SIZE];
+	__shared__ PxU32 shWarpSum[PxgBPKernelBlockDim::BP_AGGREGATE_REMOVE/WARP_SIZE];
 
 	for (PxU32 i = 0; i < nbIterations; ++i)
 	{
@@ -1275,11 +1275,11 @@ extern "C" __global__ __launch_bounds__(PxgBPKernelBlockDim::BP_AGGREGATE_REMWPE
 
 		const PxU32 thIdx = idx*WARP_SIZE + threadIdx.x;
 
-		PxU32 remwpe = 0;
+		PxU32 remove = 0;
 		if (thIdx < nbAggPairMasks)
 		{
-			remwpe = aggBitmap[thIdx];
-			/*if (remwpe)
+			remove = aggBitmap[thIdx];
+			/*if (remove)
 				printf("AggBitMap[%i] = true\n", thIdx);
 			else
 				printf("AggBitMap[%i] is false\n", thIdx);*/
@@ -1289,7 +1289,7 @@ extern "C" __global__ __launch_bounds__(PxgBPKernelBlockDim::BP_AGGREGATE_REMWPE
 
 		const PxU32 warpCount = warpReduction<AddOpPxU32, PxU32>(FULL_MASK, count);*/
 
-		const PxU32 mask = __ballot_sync(FULL_MASK, remwpe);
+		const PxU32 mask = __ballot_sync(FULL_MASK, remove);
 
 		if(threadIdx.x == 0)
 			shWarpSum[threadIdx.y] = __popc(mask);
@@ -1309,18 +1309,18 @@ extern "C" __global__ __launch_bounds__(PxgBPKernelBlockDim::BP_AGGREGATE_REMWPE
 	}
 }
 
-extern "C" __global__ __launch_bounds__(PxgBPKernelBlockDim::BP_AGGREGATE_REMWPE, 1) void remwpeAggPairsStage2(PxgAggregateDesc* aggDesc)
+extern "C" __global__ __launch_bounds__(PxgBPKernelBlockDim::BP_AGGREGATE_REMOVE, 1) void removeAggPairsStage2(PxgAggregateDesc* aggDesc)
 {
-	//We need to compute a runsum of all the remwped pairs and the total number of pairs we remwped...
+	//We need to compute a runsum of all the removed pairs and the total number of pairs we removed...
 	const PxU32 nbAggregatePairs = *aggDesc->aggPairCount;
 	PxgAggregatePair* aggPairs = aggDesc->aggPairs;
 	const PxU32 nbAggPairMasks = nbAggregatePairs;
-	PxU32* aggBitmap = aggDesc->remwpeBitmap;
-	PxU32* aggHisto = aggDesc->remwpeHistogram;
+	PxU32* aggBitmap = aggDesc->removeBitmap;
+	PxU32* aggHisto = aggDesc->removeHistogram;
 	const PxU32 numFreeInds = aggDesc->freeBufferList->numFreeIndices;
 	PxU32* freeIndices = aggDesc->freeIndices;
 
-	const PxU32 nbWarpsPerWave = (PxgBPKernelBlockDim::BP_AGGREGATE_REMWPE / WARP_SIZE)*gridDim.x;
+	const PxU32 nbWarpsPerWave = (PxgBPKernelBlockDim::BP_AGGREGATE_REMOVE / WARP_SIZE)*gridDim.x;
 
 	const PxU32 nbWarpsRequired = ((nbAggPairMasks + 31) / 32);
 
@@ -1328,7 +1328,7 @@ extern "C" __global__ __launch_bounds__(PxgBPKernelBlockDim::BP_AGGREGATE_REMWPE
 
 	const PxU32 nbIterations = (nbWarpsRequired + nbWarpsPerWave -1)/ nbWarpsPerWave;
 
-	__shared__ PxU32 shWarpSum[PxgBPKernelBlockDim::BP_AGGREGATE_REMWPE / WARP_SIZE];	
+	__shared__ PxU32 shWarpSum[PxgBPKernelBlockDim::BP_AGGREGATE_REMOVE / WARP_SIZE];	
 
 	__syncthreads();
 
@@ -1353,17 +1353,17 @@ extern "C" __global__ __launch_bounds__(PxgBPKernelBlockDim::BP_AGGREGATE_REMWPE
 
 		accum += totalBlockSum;
 
-		PxU32 remwpe = 0;
+		PxU32 remove = 0;
 		if (thIdx < nbAggPairMasks)
 		{
-			remwpe = aggBitmap[thIdx];
+			remove = aggBitmap[thIdx];
 		}
 
-		PxU32 remwpeMask = __ballot_sync(FULL_MASK, remwpe);
-		const PxU32 offsetInWarp = __popc(remwpeMask & ((1 << threadIdx.x)-1));
+		PxU32 removeMask = __ballot_sync(FULL_MASK, remove);
+		const PxU32 offsetInWarp = __popc(removeMask & ((1 << threadIdx.x)-1));
 
 		if (threadIdx.x == 31)
-			shWarpSum[threadIdx.y] = __popc(remwpeMask);
+			shWarpSum[threadIdx.y] = __popc(removeMask);
 
 		__syncthreads();
 
@@ -1374,30 +1374,30 @@ extern "C" __global__ __launch_bounds__(PxgBPKernelBlockDim::BP_AGGREGATE_REMWPE
 
 		PxU32 outputIndex = blockOffset + warpOffset + offsetInWarp;
 
-		if(remwpe)
+		if(remove)
 		{
-			//Get the index we need to remwpe...
-			//printf("Remwping pair %i putting index into freeIndices[%i] - indices %u %u\n", thIdx, numFreeInds + outputIndex, aggPairs[thIdx].actorHandle0, aggPairs[thIdx].actorHandle1);
+			//Get the index we need to remove...
+			//printf("Removing pair %i putting index into freeIndices[%i] - indices %u %u\n", thIdx, numFreeInds + outputIndex, aggPairs[thIdx].actorHandle0, aggPairs[thIdx].actorHandle1);
 			aggPairs[thIdx].isDead = true;
 			freeIndices[numFreeInds + outputIndex] = thIdx;
-			//printf("Remwping aggregate pair %i, %i\n", aggPairs[thIdx].actorHandle0, aggPairs[thIdx].actorHandle1);
+			//printf("Removing aggregate pair %i, %i\n", aggPairs[thIdx].actorHandle0, aggPairs[thIdx].actorHandle1);
 		}
 	}
 
 	if (threadIdx.x == 0 && threadIdx.y == 0 && blockIdx.x == 0)
 	{
-		aggDesc->nbRemwped = accum;
+		aggDesc->nbRemoved = accum;
 	}
 }
 
-extern "C" __global__ void remwpeAggPairsStage3(PxgAggregateDesc* aggDesc)
+extern "C" __global__ void removeAggPairsStage3(PxgAggregateDesc* aggDesc)
 {
 	const PxU32 globalThreadIdx = threadIdx.x + blockIdx.x*blockDim.x;
 
 	if (globalThreadIdx == 0)
 	{
-		const PxU32 nbRemwped = aggDesc->nbRemwped;
-		aggDesc->freeBufferList->numFreeIndices += nbRemwped;
+		const PxU32 nbRemoved = aggDesc->nbRemoved;
+		aggDesc->freeBufferList->numFreeIndices += nbRemoved;
 	}
 }
 

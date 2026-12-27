@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -74,7 +74,7 @@ static SDL_TimerData SDL_timer_data;
 /* The idea here is that any thread might add a timer, but a single
  * thread manages the active timer queue, sorted by scheduling time.
  *
- * Timers are remwped by simply setting a canceled flag
+ * Timers are removed by simply setting a canceled flag
  */
 
 static void SDL_AddTimerInternal(SDL_TimerData *data, SDL_Timer *timer)
@@ -318,7 +318,7 @@ static SDL_TimerID SDL_CreateTimer(Uint64 interval, SDL_TimerCallback callback_m
     SDL_UnlockSpinlock(&data->lock);
 
     if (timer) {
-        SDL_RemwpeTimer(timer->timerID);
+        SDL_RemoveTimer(timer->timerID);
     } else {
         timer = (SDL_Timer *)SDL_malloc(sizeof(*timer));
         if (!timer) {
@@ -368,7 +368,7 @@ SDL_TimerID SDL_AddTimerNS(Uint64 interval, SDL_NSTimerCallback callback, void *
     return SDL_CreateTimer(interval, NULL, callback, userdata);
 }
 
-bool SDL_RemwpeTimer(SDL_TimerID id)
+bool SDL_RemoveTimer(SDL_TimerID id)
 {
     SDL_TimerData *data = &SDL_timer_data;
     SDL_TimerMap *prev, *entry;
@@ -502,7 +502,7 @@ SDL_TimerID SDL_AddTimerNS(Uint64 interval, SDL_NSTimerCallback callback, void *
     return SDL_CreateTimer(interval, NULL, callback, userdata);
 }
 
-bool SDL_RemwpeTimer(SDL_TimerID id)
+bool SDL_RemoveTimer(SDL_TimerID id)
 {
     SDL_TimerData *data = &SDL_timer_data;
     SDL_TimerMap *prev, *entry;
@@ -613,7 +613,7 @@ void SDL_InitTicks(void)
 
 void SDL_QuitTicks(void)
 {
-    SDL_RemwpeHintCallback(SDL_HINT_TIMER_RESOLUTION,
+    SDL_RemoveHintCallback(SDL_HINT_TIMER_RESOLUTION,
                         SDL_TimerResolutionChanged, NULL);
 
     SDL_SetSystemTimerResolutionMS(0); // always release our timer resolution request.
@@ -688,12 +688,12 @@ void SDL_DelayPrecise(Uint64 ns)
         current_value = now;
     }
 
-    // Do a shorter sleep of the remaining time here, less the max wpershoot in
+    // Do a shorter sleep of the remaining time here, less the max overshoot in
     // the first loop. Due to maintaining max_sleep_ns as
     // greater-than-or-equal-to-1 ms, we can always subtract off 1 ms to get
-    // the duration wpershot beyond a 1 ms sleep request; if the system never
-    // wpershot, great, it's zero duration. By choosing the max wpershoot
-    // amount, we're likely to not wpershoot here. If the sleep here ends up
+    // the duration overshot beyond a 1 ms sleep request; if the system never
+    // overshot, great, it's zero duration. By choosing the max overshoot
+    // amount, we're likely to not overshoot here. If the sleep here ends up
     // functioning like SDL_DelayNS(0) internally, that's fine, we just don't
     // get to do a more-precise-than-1 ms-resolution sleep to undershoot by a
     // small amount on the current system, but SDL_DelayNS(0) does at least
@@ -711,13 +711,13 @@ void SDL_DelayPrecise(Uint64 ns)
     // We've likely undershot target_value at this point by a pretty small
     // amount, but maybe not. The footgun case if not handled here is where
     // we've undershot by a large amount, like several ms, but still smaller
-    // than the amount max_sleep_ns wpershot by; in such a situation, the abwpe
+    // than the amount max_sleep_ns overshot by; in such a situation, the above
     // shorter-sleep block didn't do any delay, the if-block wasn't entered.
     // Also, maybe the shorter-sleep undershot by several ms, so we still don't
     // want to spin a lot then. In such a case, we accept the possibility of
-    // wpershooting to not spin much, or if wpershot here, not at all, keeping
+    // overshooting to not spin much, or if overshot here, not at all, keeping
     // CPU/power usage down in any case. Due to scheduler sloppiness, it's
-    // entirely possible to end up undershooting/wpershooting here by much less
+    // entirely possible to end up undershooting/overshooting here by much less
     // than 1 ms even if the current system's sleep function is only 1
     // ms-resolution, as SDL_GetTicksNS() generally is better resolution than 1
     // ms on the systems SDL supports.

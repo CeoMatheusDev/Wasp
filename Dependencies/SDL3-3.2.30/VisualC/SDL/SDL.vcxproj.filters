@@ -513,7 +513,7 @@
     <ClInclude Include="..\..\src\dynapi\SDL_dynapi.h">
       <Filter>dynapi</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\src\dynapi\SDL_dynapi_wperrides.h">
+    <ClInclude Include="..\..\src\dynapi\SDL_dynapi_overrides.h">
       <Filter>dynapi</Filter>
     </ClInclude>
     <ClInclude Include="..\..\src\dynapi\SDL_dynapi_procs.h">
@@ -1427,7 +1427,7 @@
     <ClCompile Include="..\..\src\stdlib\SDL_memcpy.c">
       <Filter>stdlib</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\src\stdlib\SDL_memmwpe.c">
+    <ClCompile Include="..\..\src\stdlib\SDL_memmove.c">
       <Filter>stdlib</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\stdlib\SDL_memset.c">

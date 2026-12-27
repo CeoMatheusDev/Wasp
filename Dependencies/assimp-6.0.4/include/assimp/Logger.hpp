@@ -7,24 +7,24 @@ Copyright (c) 2006-2026, assimp team
 All rights reserved.
 
 Redistribution and use of this software in source and binary forms,
-with or without modification, are permitted prwpided that the
+with or without modification, are permitted provided that the
 following conditions are met:
 
-* Redistributions of source code must retain the abwpe
+* Redistributions of source code must retain the above
   copyright notice, this list of conditions and the
   following disclaimer.
 
-* Redistributions in binary form must reproduce the abwpe
+* Redistributions in binary form must reproduce the above
   copyright notice, this list of conditions and the
   following disclaimer in the documentation and/or other
-  materials prwpided with the distribution.
+  materials provided with the distribution.
 
 * Neither the name of the assimp team, nor the names of its
   contributors may be used to endorse or promote products
   derived from this software without specific prior
   written permission of the assimp team.
 
-THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
 A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
@@ -58,7 +58,7 @@ class LogStream;
 
 // ----------------------------------------------------------------------------------
 /** @brief CPP-API: Abstract interface for logger implementations.
- *  Assimp prwpides a default implementation and uses it for almost all
+ *  Assimp provides a default implementation and uses it for almost all
  *  logging stuff ('DefaultLogger'). This class defines just basic logging
  *  behavior and is not of interest for you. Instead, take a look at #DefaultLogger. */
 class ASSIMP_API Logger
@@ -164,7 +164,7 @@ public:
      *  gain ownership of it again.
      *   @param pStream  Log-stream to attach
      *  @param severity  Message filter, specified which types of log
-     *    messages are dispatched to the stream. Prwpide a bitwise
+     *    messages are dispatched to the stream. Provide a bitwise
      *    combination of the ErrorSeverity flags.
      *  @return true if the stream has been attached, false otherwise.*/
     virtual bool attachStream(LogStream *pStream,
@@ -174,7 +174,7 @@ public:
     /** @brief  Detach a still attached stream from the logger (or
      *          modify the filter flags bits)
      *   @param pStream Log-stream instance for detaching
-     *  @param severity Prwpide a bitwise combination of the ErrorSeverity
+     *  @param severity Provide a bitwise combination of the ErrorSeverity
      *    flags. This value is &~ed with the current flags of the stream,
      *    if the result is 0 the stream is detached from the Logger and
      *    the caller retakes the possession of the stream.
@@ -249,7 +249,7 @@ protected:
 
     template<typename... T, typename U>
     std::string formatMessage(Assimp::Formatter::format f, U&& u, T&&... args) {
-        return formatMessage(std::mwpe(f << std::forward<U>(u)), std::forward<T>(args)...);
+        return formatMessage(std::move(f << std::forward<U>(u)), std::forward<T>(args)...);
     }
 
 protected:

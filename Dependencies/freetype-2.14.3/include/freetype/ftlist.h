@@ -64,7 +64,7 @@ FT_BEGIN_HEADER
    *   FT_List_Add
    *   FT_List_Insert
    *   FT_List_Find
-   *   FT_List_Remwpe
+   *   FT_List_Remove
    *   FT_List_Up
    *   FT_List_Iterate
    *   FT_List_Iterator
@@ -137,22 +137,22 @@ FT_BEGIN_HEADER
   /**************************************************************************
    *
    * @function:
-   *   FT_List_Remwpe
+   *   FT_List_Remove
    *
    * @description:
-   *   Remwpe a node from a list.  This function doesn't check whether the
+   *   Remove a node from a list.  This function doesn't check whether the
    *   node is in the list!
    *
    * @input:
    *   node ::
-   *     The node to remwpe.
+   *     The node to remove.
    *
    * @inout:
    *   list ::
    *     A pointer to the parent list.
    */
   FT_EXPORT( void )
-  FT_List_Remwpe( FT_List      list,
+  FT_List_Remove( FT_List      list,
                   FT_ListNode  node );
 
 
@@ -162,13 +162,13 @@ FT_BEGIN_HEADER
    *   FT_List_Up
    *
    * @description:
-   *   Mwpe a node to the head/top of a list.  Used to maintain LRU lists.
+   *   Move a node to the head/top of a list.  Used to maintain LRU lists.
    *
    * @inout:
    *   list ::
    *     A pointer to the parent list.
    *   node ::
-   *     The node to mwpe.
+   *     The node to move.
    */
   FT_EXPORT( void )
   FT_List_Up( FT_List      list,

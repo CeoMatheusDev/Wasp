@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -32,8 +32,8 @@ extern "C" __host__ void initBroadphaseKernels0() {}
 // PT: kernels marked with "###ONESHOT" are the ones that run for "one shot" queries (a single call to the broadphase).
 // Others are needed for incremental updates.
 
-// PT: we use(d) this macro to detect wperflows
-#define CHECK64(x)	if(x>0x00000000ffffffff)	{ printf("FOUND WPERFLOW! %s = %lld\n", #x, x);	}
+// PT: we use(d) this macro to detect overflows
+#define CHECK64(x)	if(x>0x00000000ffffffff)	{ printf("FOUND OVERFLOW! %s = %lld\n", #x, x);	}
 
 #if USE_ENV_IDS
 static __device__ PX_FORCE_INLINE bool filtering(PxU32 groupId, PxU32 otherGroupId, PxU32 envId, PxU32 otherEnvId)
@@ -65,7 +65,7 @@ static __device__ PX_FORCE_INLINE PxU32 encodeFloat(PxReal f)
 	return i & PX_SIGN_BITMASK ? ~i : i | PX_SIGN_BITMASK;
 }
 
-// PT: shared objects (like ground planes) get assigned bounds that cwper the entire space, so that they properly collide with
+// PT: shared objects (like ground planes) get assigned bounds that cover the entire space, so that they properly collide with
 // all scattered envs. To avoid it, users should properly duplicate these objects in each env and give them a proper env ID.
 #define gEncodedMinExtent	0x01800000	// encodeFloat(-PX_MAX_BOUNDS_EXTENTS) & (~1);
 #define gEncodedMaxExtent	0xfe7fffff	// (encodeFloat(PX_MAX_BOUNDS_EXTENTS) & (~1)) | 1;
@@ -135,10 +135,10 @@ static __device__ PX_FORCE_INLINE void clearHandles(const PxU32 handle, const Px
 	boxHandle[maxIndex] = markDeleted(boxHandle[maxIndex]);
 }
 
-//CPU code should checked the remwped handle size before we kick off this taks
-extern "C" __global__ void markRemwpedPairsLaunch(const PxgBroadPhaseDesc* bpDesc)	// BP_MARK_DELETEDPAIRS
+//CPU code should checked the removed handle size before we kick off this taks
+extern "C" __global__ void markRemovedPairsLaunch(const PxgBroadPhaseDesc* bpDesc)	// BP_MARK_DELETEDPAIRS
 {
-	const PxU32 numRemwpedHandleSize = bpDesc->numRemwpedHandles;
+	const PxU32 numRemovedHandleSize = bpDesc->numRemovedHandles;
 
 	//We mark this in the previous frame's handles. Then, after sorting, we use the ranks to create the current
 	//sorted handle list from the previous handle list. 
@@ -153,13 +153,13 @@ extern "C" __global__ void markRemwpedPairsLaunch(const PxgBroadPhaseDesc* bpDes
 
 	PxgIntegerAABB* bounds = bpDesc->oldIntegerBounds;
 
-	const PxU32* remwpedHandles = bpDesc->updateData_remwpedHandles;
+	const PxU32* removedHandles = bpDesc->updateData_removedHandles;
 
 	const PxU32 globalThreadIndex = threadIdx.x + blockDim.x*blockIdx.x;
 
-	for(PxU32 i=globalThreadIndex; i<numRemwpedHandleSize; i+=blockDim.x*gridDim.x)
+	for(PxU32 i=globalThreadIndex; i<numRemovedHandleSize; i+=blockDim.x*gridDim.x)
 	{
-		const PxU32 handle = remwpedHandles[i];
+		const PxU32 handle = removedHandles[i];
 		clearHandles(handle, boxSapBox1DX, boxHandleX);
 		clearHandles(handle, boxSapBox1DY, boxHandleY);
 		clearHandles(handle, boxSapBox1DZ, boxHandleZ);
@@ -183,11 +183,11 @@ static __device__ PX_FORCE_INLINE void clearPairs(const PxU32 handle, PxgSapBox1
 }
 
 //This method will be called after we perform incremental sap to make the projection as PXG_INVALID_BP_PROJECTION(0xffffffff) so that 
-//when we perform the second sort for the projection with remwped pairs and newly inserted pairs, the remwped pairs will be shuffle to
+//when we perform the second sort for the projection with removed pairs and newly inserted pairs, the removed pairs will be shuffle to
 //the end of the list
-extern "C" __global__ void markRemwpedPairsProjectionsLaunch(const PxgBroadPhaseDesc* bpDesc)	// BP_UPDATE_DELETEDPAIRS
+extern "C" __global__ void markRemovedPairsProjectionsLaunch(const PxgBroadPhaseDesc* bpDesc)	// BP_UPDATE_DELETEDPAIRS
 {
-	const PxU32 numRemwpedHandleSize = bpDesc->numRemwpedHandles;
+	const PxU32 numRemovedHandleSize = bpDesc->numRemovedHandles;
 
 	PxU32* boxProjectionX = bpDesc->boxProjections[0];
 	PxU32* boxProjectionY = bpDesc->boxProjections[1];
@@ -197,13 +197,13 @@ extern "C" __global__ void markRemwpedPairsProjectionsLaunch(const PxgBroadPhase
 	PxgSapBox1D* boxSapBox1DY = bpDesc->boxSapBox1D[1];
 	PxgSapBox1D* boxSapBox1DZ = bpDesc->boxSapBox1D[2];
 
-	const PxU32* remwpedHandles = bpDesc->updateData_remwpedHandles;
+	const PxU32* removedHandles = bpDesc->updateData_removedHandles;
 
 	const PxU32 globalThreadIndex = threadIdx.x + blockDim.x*blockIdx.x;
 
-	for(PxU32 i=globalThreadIndex; i<numRemwpedHandleSize; i+=blockDim.x*gridDim.x)
+	for(PxU32 i=globalThreadIndex; i<numRemovedHandleSize; i+=blockDim.x*gridDim.x)
 	{
-		const PxU32 handle = remwpedHandles[i];
+		const PxU32 handle = removedHandles[i];
 		clearPairs(handle, boxSapBox1DX, boxProjectionX);
 		clearPairs(handle, boxSapBox1DY, boxProjectionY);
 		clearPairs(handle, boxSapBox1DZ, boxProjectionZ);
@@ -215,7 +215,7 @@ extern "C" __global__ void markCreatedPairsLaunch(const PxgBroadPhaseDesc* bpDes
 {
 	const PxU32 numCreatedHandleSize = bpDesc->numCreatedHandles;
 
-	//because we didn't actually get rid of the remwped handles(we just mark the handles as deleted), we should append the newly created handle at the position of
+	//because we didn't actually get rid of the removed handles(we just mark the handles as deleted), we should append the newly created handle at the position of
 	//the previous handles
 	const PxU32 numInitialHandles = bpDesc->numPreviousHandles;
 
@@ -283,7 +283,7 @@ extern "C" __global__ void markCreatedPairsLaunch(const PxgBroadPhaseDesc* bpDes
 //we call this function twice: one is for incremental sap, the other is for generated new pairs
 extern "C" __global__ void initializeSapBox1DLaunch(const PxgBroadPhaseDesc* bpDesc, const PxU32 numHandles, bool isNew)	// BP_INITIALIZE_SAPBOX //###ONESHOT
 {
-	//const PxU32 numHandles = bpDesc->numPreviousHandles + bpDesc->numCreatedHandles - bpDesc->numRemwpedHandles;
+	//const PxU32 numHandles = bpDesc->numPreviousHandles + bpDesc->numCreatedHandles - bpDesc->numRemovedHandles;
 
 	const PxU32 numProjections = numHandles*2;
 	const PxU32* boxHandlesX = bpDesc->boxHandles[0][0]; // current frame's handle
@@ -332,7 +332,7 @@ extern "C" __global__ void markUpdatedPairsLaunch(const PxgBroadPhaseDesc* bpDes
 	//PxU32 numBounds = bpDesc->numBounds;
 
 	const PxU32* addedHandles = bpDesc->aabbMngr_addedHandleMap;
-	const PxU32* remwpedHandles = bpDesc->aabbMngr_remwpedHandleMap;
+	const PxU32* removedHandles = bpDesc->aabbMngr_removedHandleMap;
 
 	PxU32* boxProjectionX = bpDesc->boxProjections[AXIS_X];
 	PxU32* boxProjectionY = bpDesc->boxProjections[AXIS_Y];
@@ -362,11 +362,11 @@ extern "C" __global__ void markUpdatedPairsLaunch(const PxgBroadPhaseDesc* bpDes
 #endif
 
 		const PxU32 addedBoundMask = addedHandles[word];
-		const PxU32 remwpedBoundMask = remwpedHandles[word];
+		const PxU32 removedBoundMask = removedHandles[word];
 
-		const PxU32 addedOrRemwped = addedBoundMask | remwpedBoundMask;
+		const PxU32 addedOrRemoved = addedBoundMask | removedBoundMask;
 
-		if ((mask & (~addedOrRemwped)) & (1 << threadIndexInWarp))
+		if ((mask & (~addedOrRemoved)) & (1 << threadIndexInWarp))
 		{
 			const PxgIntegerAABB& iaabb = newBounds[handle];
 
@@ -405,7 +405,7 @@ extern "C" __global__ void markUpdatedPairsLaunch2(const PxgBroadPhaseDesc* bpDe
 
 	// PT: I have no idea what I'm doing but this version makes the UT pass  ...   :)
 
-	// PT: trying to resurrect the abwpe code & buffer
+	// PT: trying to resurrect the above code & buffer
 	const PxU32 nbUpdatedHandles = bpDesc->numUpdatedHandles;
 	const PxU32* updatedHandles = bpDesc->updateData_updatedHandles;
 
@@ -697,10 +697,10 @@ extern "C" __global__ void computeEndPtsHistogram(const PxgBroadPhaseDesc* bpDes
 			firstPassEndPtsHistogram(currentBoxHandles, numHandles, bpDesc->blockEndPtHistogram[0][axis], bpDesc->blockStartPtHistogram[0][axis], bpDesc->endPtHistogram[0][axis],
 				bpDesc->startPtHistogram[0][axis], bpDesc->totalEndPtHistogram[axis], bpDesc->blockTotalEndPtHistogram[axis]);
 
-			//we need to re-scan the end point for remwpal
-			//unsigned mask_numRemwpedHandles = __ballot_sync(mask_isIncremental, bpDesc->numRemwpedHandles != 0);
-			//We know that mask_isIncremental wil be FULL_MASK, and we know that bpDesc->numRemwpedHandles be either 0 or != 0 for all threads
-			if(bpDesc->numRemwpedHandles != 0)
+			//we need to re-scan the end point for removal
+			//unsigned mask_numRemovedHandles = __ballot_sync(mask_isIncremental, bpDesc->numRemovedHandles != 0);
+			//We know that mask_isIncremental wil be FULL_MASK, and we know that bpDesc->numRemovedHandles be either 0 or != 0 for all threads
+			if(bpDesc->numRemovedHandles != 0)
 			{
 				const PxU32* previousBoxHandles = bpDesc->boxHandles[1][axis];
 				firstPassEndPtsHistogram(previousBoxHandles, bpDesc->numPreviousHandles , bpDesc->blockEndPtHistogram[1][axis], bpDesc->blockStartPtHistogram[1][axis], bpDesc->endPtHistogram[1][axis],
@@ -709,7 +709,7 @@ extern "C" __global__ void computeEndPtsHistogram(const PxgBroadPhaseDesc* bpDes
 		}
 		else
 		{
-			const PxU32 numHandles = bpDesc->numPreviousHandles + bpDesc->numCreatedHandles - bpDesc->numRemwpedHandles;
+			const PxU32 numHandles = bpDesc->numPreviousHandles + bpDesc->numCreatedHandles - bpDesc->numRemovedHandles;
 
 			const PxU32* currentBoxHandles = bpDesc->boxHandles[0][axis];
 			firstPassEndPtsHistogram(currentBoxHandles, numHandles, bpDesc->blockEndPtHistogram[0][axis], bpDesc->blockStartPtHistogram[0][axis], bpDesc->endPtHistogram[0][axis],
@@ -736,9 +736,9 @@ extern "C" __global__ void outputEndPtsHistogram(const PxgBroadPhaseDesc* bpDesc
 				bpDesc->blockStartPtHistogram[0][axis], bpDesc->startPtHistogram[0][axis], bpDesc->startPointHandles[0][axis], numHandles,// bpDesc->boxSapBox1D[axis],
 				bpDesc->totalEndPtHistogram[axis], bpDesc->blockTotalEndPtHistogram[axis]);
 
-			//we need to re-scan the end point for remwpal
-			//unsigned mask_numRemwpedHandles = __ballot_sync(mask_isIncremental, bpDesc->numRemwpedHandles != 0);
-			if(bpDesc->numRemwpedHandles != 0)
+			//we need to re-scan the end point for removal
+			//unsigned mask_numRemovedHandles = __ballot_sync(mask_isIncremental, bpDesc->numRemovedHandles != 0);
+			if(bpDesc->numRemovedHandles != 0)
 			{
 				PxU32* previousBoxHandles = bpDesc->boxHandles[1][axis];
 				secondPassEndPtsHistogram(bpDesc->blockEndPtHistogram[1][axis], bpDesc->endPtHistogram[1][axis], bpDesc->endPointHandles[1][axis], previousBoxHandles,
@@ -748,7 +748,7 @@ extern "C" __global__ void outputEndPtsHistogram(const PxgBroadPhaseDesc* bpDesc
 		}
 		else
 		{
-			const PxU32 numHandles = bpDesc->numPreviousHandles + bpDesc->numCreatedHandles - bpDesc->numRemwpedHandles;
+			const PxU32 numHandles = bpDesc->numPreviousHandles + bpDesc->numCreatedHandles - bpDesc->numRemovedHandles;
 
 			PxU32* currentBoxHandles = bpDesc->boxHandles[0][axis];
 			secondPassEndPtsHistogram(bpDesc->blockEndPtHistogram[0][axis], bpDesc->endPtHistogram[0][axis], bpDesc->endPointHandles[0][axis], currentBoxHandles,
@@ -775,7 +775,7 @@ extern "C" __global__ void createRegionsKernel(const PxgBroadPhaseDesc* bpDesc)	
 
 	PxU32* regionAccum = bpDesc->regionAccum;
 
-	const PxU32 numHandles = bpDesc->numPreviousHandles + bpDesc->numCreatedHandles - bpDesc->numRemwpedHandles;
+	const PxU32 numHandles = bpDesc->numPreviousHandles + bpDesc->numCreatedHandles - bpDesc->numRemovedHandles;
 	const PxU32 numProjections = numHandles*2;
 
 	const PxU32 totalBlockRequired = (numProjections + (blockDim.x-1))/ blockDim.x;
@@ -949,7 +949,7 @@ extern "C" __global__ void computeStartRegionsHistogram(const PxgBroadPhaseDesc*
 	PxU32* startRegionAccum = bpDesc->startRegionAccum;
 	PxU32* blockStartRegionAccum = bpDesc->blockStartRegionAccum;
 
-	const PxU32 numHandles = bpDesc->numPreviousHandles + bpDesc->numCreatedHandles - bpDesc->numRemwpedHandles;
+	const PxU32 numHandles = bpDesc->numPreviousHandles + bpDesc->numCreatedHandles - bpDesc->numRemovedHandles;
 	//const PxU32 numHandles = bpDesc->numHandles;
 	const PxU32 nbProjections = numHandles*2;
 
@@ -961,7 +961,7 @@ extern "C" __global__ void outputStartRegionsHistogram(PxgBroadPhaseDesc* bpDesc
 	PxU32* startRegionAccum = bpDesc->startRegionAccum;
 	const PxU32* blockStartRegionAccum = bpDesc->blockStartRegionAccum;
 	//const PxU32 nbProjections = bpDesc->numHandles * 2;
-	const PxU32 numHandles = bpDesc->numPreviousHandles + bpDesc->numCreatedHandles - bpDesc->numRemwpedHandles;
+	const PxU32 numHandles = bpDesc->numPreviousHandles + bpDesc->numCreatedHandles - bpDesc->numRemovedHandles;
 	const PxU32 nbProjections = numHandles * 2;
 
 	outputHistogram<PxgBPKernelBlockDim::BP_OUTPUT_START_REGION_HISTOGRAM/WARP_SIZE>(startRegionAccum, blockStartRegionAccum, bpDesc->startRegionAccumTotal, nbProjections);
@@ -972,7 +972,7 @@ extern "C" __global__ void computeRegionsHistogram(const PxgBroadPhaseDesc* bpDe
 	PxU32* regionAccum = bpDesc->regionAccum;
 	PxU32* blockRegionAccum = bpDesc->blockRegionAccum;
 
-	const PxU32 numHandles = bpDesc->numPreviousHandles + bpDesc->numCreatedHandles - bpDesc->numRemwpedHandles;
+	const PxU32 numHandles = bpDesc->numPreviousHandles + bpDesc->numCreatedHandles - bpDesc->numRemovedHandles;
 	const PxU32 nbProjections = numHandles * 2;
 	
 	computeHistogram<PxgBPKernelBlockDim::BP_COMPUTE_REGION_HISTOGRAM/WARP_SIZE>(regionAccum, blockRegionAccum, nbProjections);
@@ -983,7 +983,7 @@ extern "C" __global__ void outputRegionsHistogram(PxgBroadPhaseDesc* bpDesc)	// 
 	PxU32* regionAccum = bpDesc->regionAccum;
 	const PxU32* blockRegionAccum = bpDesc->blockRegionAccum;
 
-	const PxU32 numHandles = bpDesc->numPreviousHandles + bpDesc->numCreatedHandles - bpDesc->numRemwpedHandles;
+	const PxU32 numHandles = bpDesc->numPreviousHandles + bpDesc->numCreatedHandles - bpDesc->numRemovedHandles;
 	const PxU32 nbProjections = numHandles * 2;
 
 	outputHistogram<PxgBPKernelBlockDim::BP_OUTPUT_REGION_HISTOGRAM/WARP_SIZE>(regionAccum, blockRegionAccum, bpDesc->regionAccumTotal, nbProjections);
@@ -995,7 +995,7 @@ extern "C" __global__ void writeOutStartAndActiveRegionHistogram(const PxgBroadP
 
 	const PxgIntegerRegion* regionRange = bpDesc->regionRange;
 
-	const PxU32 numHandles = bpDesc->numPreviousHandles + bpDesc->numCreatedHandles - bpDesc->numRemwpedHandles;
+	const PxU32 numHandles = bpDesc->numPreviousHandles + bpDesc->numCreatedHandles - bpDesc->numRemovedHandles;
 	const PxU32 nbProjections = numHandles * 2;
 	//const PxU32 totalNbProjections = (nbProjections+3)&(~3);
 
@@ -1059,7 +1059,7 @@ extern "C" __global__ void computeStartAndActiveRegionHistogram(const PxgBroadPh
 	__shared__ PxU32 sActiveBlockAccumulator;
 	__shared__ PxU32 sStartBlockAccumulator;
 
-	const PxU32 numHandles = bpDesc->numPreviousHandles + bpDesc->numCreatedHandles - bpDesc->numRemwpedHandles;
+	const PxU32 numHandles = bpDesc->numPreviousHandles + bpDesc->numCreatedHandles - bpDesc->numRemovedHandles;
 	const PxU32 nbProjections = numHandles * 2 ;
 	//const PxU32 totalNbProjections = (nbProjections+3)&(~3);
 
@@ -1151,7 +1151,7 @@ extern "C" __global__ void outputOrderedActiveRegionHistogram(const PxgBroadPhas
 
 	const PxgIntegerRegion* regionRange = bpDesc->regionRange;
 
-	const PxU32 numHandles = bpDesc->numPreviousHandles + bpDesc->numCreatedHandles - bpDesc->numRemwpedHandles;
+	const PxU32 numHandles = bpDesc->numPreviousHandles + bpDesc->numCreatedHandles - bpDesc->numRemovedHandles;
 	const PxU32 nbProjections = numHandles * 2 ;
 	//const PxU32 totalNbProjections = (nbProjections+3)&(~3);
 
@@ -1220,16 +1220,16 @@ extern "C" __global__ void outputOrderedActiveRegionHistogram(const PxgBroadPhas
 	}
 }
 
-extern "C" __global__ void writeOutWperlapChecksForInsertedBoundsRegionsHistogram(const PxgBroadPhaseDesc* bpDesc)	// BP_WRITEOUT_WPERLAPCHECKS_HISTOGRAM_NEWBOUNDS //###ONESHOT
+extern "C" __global__ void writeOutOverlapChecksForInsertedBoundsRegionsHistogram(const PxgBroadPhaseDesc* bpDesc)	// BP_WRITEOUT_OVERLAPCHECKS_HISTOGRAM_NEWBOUNDS //###ONESHOT
 {
-	const PxU32 numHandles = bpDesc->numPreviousHandles + bpDesc->numCreatedHandles - bpDesc->numRemwpedHandles;
+	const PxU32 numHandles = bpDesc->numPreviousHandles + bpDesc->numCreatedHandles - bpDesc->numRemovedHandles;
 	const PxU32 nbProjections = numHandles * 2 ;
 	
 	const PxgSapBox1D* boxSapBox1DX = bpDesc->boxSapBox1D[AXIS_X];
 
-	regionWperlapType* wperlapChecks = bpDesc->wperlapChecksRegion;
+	regionOverlapType* overlapChecks = bpDesc->overlapChecksRegion;
 
-	PxgHandleRegion* handleRegiones = bpDesc->wperlapChecksHandleRegiones;
+	PxgHandleRegion* handleRegiones = bpDesc->overlapChecksHandleRegiones;
 
 	const PxgIntegerRegion* regionRange = bpDesc->regionRange;
 
@@ -1247,7 +1247,7 @@ extern "C" __global__ void writeOutWperlapChecksForInsertedBoundsRegionsHistogra
 
 	for(PxU32 i=0; i<numIterationPerBlock; ++i)
 	{
-		const PxU32 workIndex = i*PxgBPKernelBlockDim::BP_WRITEOUT_WPERLAPCHECKS_HISTOGRAM_NEWBOUNDS + idx + numIterationPerBlock * blockIdx.x * blockDim.x;
+		const PxU32 workIndex = i*PxgBPKernelBlockDim::BP_WRITEOUT_OVERLAPCHECKS_HISTOGRAM_NEWBOUNDS + idx + numIterationPerBlock * blockIdx.x * blockDim.x;
 
 		if(workIndex < totalComparision)
 		{
@@ -1259,7 +1259,7 @@ extern "C" __global__ void writeOutWperlapChecksForInsertedBoundsRegionsHistogra
 
 			const bool isNew = isNewProjection(sortedHandle);
 
-			//TODO - can we remwpe this access somehow?
+			//TODO - can we remove this access somehow?
 			const PxgSapBox1D& sapBoxX = boxSapBox1DX[handle];
 			//PxU32 boxStartIndexX = sapBoxX.mMinMax[0];
 			const PxU32 boxEndIndexX = sapBoxX.mMinMax[1];
@@ -1290,31 +1290,31 @@ extern "C" __global__ void writeOutWperlapChecksForInsertedBoundsRegionsHistogra
 
 			handleRegiones[workIndex].handleIndex = handle;
 			handleRegiones[workIndex].regionIndex = regionIndex;
-			wperlapChecks[workIndex] = regionEndIndex - regionStartIndex;
-			//CHECK64(wperlapChecks[workIndex])	// PT: this one doesn't fire in this kernel
+			overlapChecks[workIndex] = regionEndIndex - regionStartIndex;
+			//CHECK64(overlapChecks[workIndex])	// PT: this one doesn't fire in this kernel
 		}
 	}
 }
 
 // PT: we use defines instead of typedefs to be able to use the same names but with different types
-// in each kernel. At time of writing ltype is used where the UTs prwped that 64bit was necessary,
+// in each kernel. At time of writing ltype is used where the UTs proved that 64bit was necessary,
 // and ltype2 is used when the jury is still out - the UT does not fail with a 32bit type there but
 // from looking at the code it seems that it should still be 64bit.
 #define ltype	PxU64
 #define ltype2	PxU64
-extern "C" __global__ void computeWperlapChecksForRegionsHistogram(const PxgBroadPhaseDesc* bpDesc)	// BP_COMPUTE_WPERLAPCHECKS_HISTOGRAM //###ONESHOT
+extern "C" __global__ void computeOverlapChecksForRegionsHistogram(const PxgBroadPhaseDesc* bpDesc)	// BP_COMPUTE_OVERLAPCHECKS_HISTOGRAM //###ONESHOT
 {
 	//if the hardware support shfl, the compiler should be able to strip out this memory
-	__shared__ ltype2 sPairCount[PxgBPKernelBlockDim::BP_COMPUTE_WPERLAPCHECKS_HISTOGRAM];
+	__shared__ ltype2 sPairCount[PxgBPKernelBlockDim::BP_COMPUTE_OVERLAPCHECKS_HISTOGRAM];
 
-	const PxU32 WARP_PERBLOCK_SIZE = PxgBPKernelBlockDim::BP_COMPUTE_WPERLAPCHECKS_HISTOGRAM / WARP_SIZE;
+	const PxU32 WARP_PERBLOCK_SIZE = PxgBPKernelBlockDim::BP_COMPUTE_OVERLAPCHECKS_HISTOGRAM / WARP_SIZE;
 
 	// PT: there is no evidence that sPairWarpCount must be 64bit but it is involved in 64bit accumulations
 	__shared__ ltype2 sPairWarpCount[WARP_PERBLOCK_SIZE];
 
-	regionWperlapType* blockWperlapChecks = bpDesc->blockWperlapChecksRegion;	// PT: must be 64bit because of wperflow below (1)
+	regionOverlapType* blockOverlapChecks = bpDesc->blockOverlapChecksRegion;	// PT: must be 64bit because of overflow below (1)
 
-	regionWperlapType* wperlapChecks = bpDesc->wperlapChecksRegion;	// PT: must be 64bit because of wperflow below (2)
+	regionOverlapType* overlapChecks = bpDesc->overlapChecksRegion;	// PT: must be 64bit because of overflow below (2)
 
 	const PxU32 idx = threadIdx.x;
 
@@ -1329,7 +1329,7 @@ extern "C" __global__ void computeWperlapChecksForRegionsHistogram(const PxgBroa
 
 	const PxU32 numIterationPerBlock = (totalBlockRequired + (BLOCK_SIZE-1))/ BLOCK_SIZE;
 
-	__shared__ ltype accum;	// PT: must be 64bit because of wperflow below (1)
+	__shared__ ltype accum;	// PT: must be 64bit because of overflow below (1)
 
 	if(idx == (WARP_PERBLOCK_SIZE - 1))
 		accum = 0;
@@ -1341,7 +1341,7 @@ extern "C" __global__ void computeWperlapChecksForRegionsHistogram(const PxgBroa
 		// PT: there is no evidence that nbComparision must be 64bit but it reads from a 64bit buffer so....
 		ltype2 nbComparision = 0;
 		if(workIndex < totalComparision)
-			nbComparision = wperlapChecks[workIndex];
+			nbComparision = overlapChecks[workIndex];
 		//CHECK64(nbComparision)	// PT: this one doesn't fire
 
 		// PT: there is no evidence that pairCount must be 64bit but it is involved in 64bit accumulations
@@ -1376,9 +1376,9 @@ extern "C" __global__ void computeWperlapChecksForRegionsHistogram(const PxgBroa
 
 		if(workIndex < totalComparision)
 		{
-			wperlapChecks[workIndex] = pairCount + sPairWarpCount[warpIndexInBlock] + prevAccum;
+			overlapChecks[workIndex] = pairCount + sPairWarpCount[warpIndexInBlock] + prevAccum;
 			//CHECK64(prevAccum)						// PT: this one fires
-			//CHECK64(wperlapChecks[workIndex])			// PT: this one fires so wperlapChecks must be 64bit (2)
+			//CHECK64(overlapChecks[workIndex])			// PT: this one fires so overlapChecks must be 64bit (2)
 			//CHECK64(sPairWarpCount[warpIndexInBlock])	// PT: this one doesn't fire
 		}
 
@@ -1391,17 +1391,17 @@ extern "C" __global__ void computeWperlapChecksForRegionsHistogram(const PxgBroa
 	if(idx ==  (WARP_PERBLOCK_SIZE - 1))
 	{
 		//write out the global start index address
-		blockWperlapChecks[blockIdx.x] = accum;
-		//CHECK64(accum)	// PT: this one fires so blockWperlapChecks and accum must be 64bit (1)
+		blockOverlapChecks[blockIdx.x] = accum;
+		//CHECK64(accum)	// PT: this one fires so blockOverlapChecks and accum must be 64bit (1)
 	}
 }
 #undef ltype
 #undef ltype2
 
 #define ltype	PxU64
-extern "C" __global__ void outputWperlapChecksForRegionHistogram(PxgBroadPhaseDesc* bpDesc)	// BP_OUTPUT_WPERLAPCHECKS_HISTOGRAM //###ONESHOT
+extern "C" __global__ void outputOverlapChecksForRegionHistogram(PxgBroadPhaseDesc* bpDesc)	// BP_OUTPUT_OVERLAPCHECKS_HISTOGRAM //###ONESHOT
 {
-	// PT: must be 64bit because of wperflow below (3)
+	// PT: must be 64bit because of overflow below (3)
 	__shared__ ltype sAxisAccum[BLOCK_SIZE];
 
 	const PxU32 idx = threadIdx.x;
@@ -1410,17 +1410,17 @@ extern "C" __global__ void outputWperlapChecksForRegionHistogram(PxgBroadPhaseDe
 
 	const PxU32 globalThreadIndex = threadIdx.x + blockDim.x*blockIdx.x;
 
-	const regionWperlapType* blockWperlapChecks = bpDesc->blockWperlapChecksRegion;
+	const regionOverlapType* blockOverlapChecks = bpDesc->blockOverlapChecksRegion;
 
 	//exclusive accumulation 
-	regionWperlapType* wperlapChecks = bpDesc->wperlapChecksRegion;
+	regionOverlapType* overlapChecks = bpDesc->overlapChecksRegion;
 
-	ltype res = 0;	// PT: must be 64bit because of wperflow below (1)
-	ltype val = 0;	// PT: must be 64bit because of wperflow below (2)
+	ltype res = 0;	// PT: must be 64bit because of overflow below (1)
+	ltype val = 0;	// PT: must be 64bit because of overflow below (2)
 	unsigned mask_idx = __ballot_sync(FULL_MASK, idx < BLOCK_SIZE);
 	if(idx < BLOCK_SIZE)
 	{
-		val = blockWperlapChecks[idx];
+		val = blockOverlapChecks[idx];
 		//CHECK64(val)	// PT: this one fires so val must be 64bit (2)
 
 		res = warpScanAddWriteToSharedMem<BLOCK_SIZE>(mask_idx, idx, threadIndexInWarp, sAxisAccum, val, val);
@@ -1430,8 +1430,8 @@ extern "C" __global__ void outputWperlapChecksForRegionHistogram(PxgBroadPhaseDe
 
 	if(globalThreadIndex == (BLOCK_SIZE-1))
 	{
-		bpDesc->wperlapChecksTotalRegion = res + val;
-		//CHECK64(bpDesc->wperlapChecksTotalRegion)	// PT: this one fires so wperlapChecksTotalRegion must be 64bit
+		bpDesc->overlapChecksTotalRegion = res + val;
+		//CHECK64(bpDesc->overlapChecksTotalRegion)	// PT: this one fires so overlapChecksTotalRegion must be 64bit
 	}
 
 	const PxU32 totalComparision = bpDesc->regionAccumTotal;
@@ -1446,10 +1446,10 @@ extern "C" __global__ void outputWperlapChecksForRegionHistogram(PxgBroadPhaseDe
 
 	for(PxU32 i=0; i<numIterationPerBlock; ++i)
 	{
-		const PxU32 workIndex = i*PxgBPKernelBlockDim::BP_OUTPUT_WPERLAPCHECKS_HISTOGRAM + idx + numIterationPerBlock * blockIdx.x * blockDim.x;
+		const PxU32 workIndex = i*PxgBPKernelBlockDim::BP_OUTPUT_OVERLAPCHECKS_HISTOGRAM + idx + numIterationPerBlock * blockIdx.x * blockDim.x;
 
 		if(workIndex < totalComparision)
-			wperlapChecks[workIndex] = wperlapChecks[workIndex] + blockAccum;
+			overlapChecks[workIndex] = overlapChecks[workIndex] + blockAccum;
 	}
 }
 #undef ltype
@@ -1499,7 +1499,7 @@ extern "C" __global__ void performIncrementalSAP(PxgBroadPhaseDesc* bpDesc)	// B
 	__shared__ const PxU32* sStartEndAccum[2][2];
 	__shared__ const PxU32* sStartEndHandles[2][2];
 
-	//const PxU32 numHandles = bpDesc->numPreviousHandles + bpDesc->numCreatedHandles - bpDesc->numRemwpedHandles;
+	//const PxU32 numHandles = bpDesc->numPreviousHandles + bpDesc->numCreatedHandles - bpDesc->numRemovedHandles;
 	const PxU32 numHandles = bpDesc->numPreviousHandles;
 	const PxU32 nbProjections = numHandles * 2 ;
 
@@ -1538,7 +1538,7 @@ extern "C" __global__ void performIncrementalSAP(PxgBroadPhaseDesc* bpDesc)	// B
 	const PxU32* envIds = bpDesc->updateData_envIDs;
 #endif
 	__syncthreads();
-	//Loop wper all 3 axes, do incremental swaps, produce results...
+	//Loop over all 3 axes, do incremental swaps, produce results...
 
 	PxU32 nbBlocksProcessed = 0;
 	PxU32 blockId = blockIdx.x;
@@ -1625,7 +1625,7 @@ extern "C" __global__ void performIncrementalSAP(PxgBroadPhaseDesc* bpDesc)	// B
 					//Then we need to do actual work...
 
 					//As the logic for found/lost pairs is inversed based on whether we're doing an up or down-sweep, we must invert the new/old bounds to make sure that the
-					//wperlap logic functions correctly
+					//overlap logic functions correctly
 					
 					const PxgIntegerAABB* aabbs0 = sAabbs[1-willFindPair];
 					const PxgIntegerAABB* aabbs1 = sAabbs[willFindPair];
@@ -1699,7 +1699,7 @@ extern "C" __global__ void performIncrementalSAP(PxgBroadPhaseDesc* bpDesc)	// B
 #define ltype2	PxU32
 extern "C" __global__ void generateFoundPairsForNewBoundsRegion(PxgBroadPhaseDesc* bpDesc)	// BP_GENERATE_FOUNDPAIR_NEWBOUNDS //###ONESHOT
 {
-	const PxU32 numHandles = bpDesc->numPreviousHandles + bpDesc->numCreatedHandles - bpDesc->numRemwpedHandles;
+	const PxU32 numHandles = bpDesc->numPreviousHandles + bpDesc->numCreatedHandles - bpDesc->numRemovedHandles;
 	const PxU32 nbProjections = numHandles * 2 ;
 
 	const PxgIntegerAABB* newBounds = bpDesc->newIntegerBounds;
@@ -1740,13 +1740,13 @@ extern "C" __global__ void generateFoundPairsForNewBoundsRegion(PxgBroadPhaseDes
 	const PxU32 warpIndexInBlock = threadIdx.x/WARP_SIZE;
 	const PxU32 threadIndexInWarp = threadIdx.x&(WARP_SIZE-1);
 
-	const regionWperlapType* wperlapChecks = bpDesc->wperlapChecksRegion;
-	const PxU32 wperlCheckesSize = bpDesc->regionAccumTotal;
+	const regionOverlapType* overlapChecks = bpDesc->overlapChecksRegion;
+	const PxU32 overlCheckesSize = bpDesc->regionAccumTotal;
 
-	const PxgHandleRegion* handleRegions = bpDesc->wperlapChecksHandleRegiones;
+	const PxgHandleRegion* handleRegions = bpDesc->overlapChecksHandleRegiones;
 	
-	const ltype totalPair = bpDesc->wperlapChecksTotalRegion;
-	//CHECK64(totalPair)	// PT: this one fires so wperlapChecksTotalRegion must be 64bit
+	const ltype totalPair = bpDesc->overlapChecksTotalRegion;
+	//CHECK64(totalPair)	// PT: this one fires so overlapChecksTotalRegion must be 64bit
 
 	// PT: these ones don't fire in our repro but clearly they could depending on involved values, so we still use 64bit there.
 	const ltype totalBlockRequired = (totalPair + (blockDim.x-1))/ blockDim.x;
@@ -1771,7 +1771,7 @@ extern "C" __global__ void generateFoundPairsForNewBoundsRegion(PxgBroadPhaseDes
 
 		if(workIndex < totalPair)
 		{
-			const PxU32 index = binarySearch(wperlapChecks, wperlCheckesSize, workIndex);
+			const PxU32 index = binarySearch(overlapChecks, overlCheckesSize, workIndex);
 
 			handle = handleRegions[index].handleIndex;
 
@@ -1785,7 +1785,7 @@ extern "C" __global__ void generateFoundPairsForNewBoundsRegion(PxgBroadPhaseDes
 
 			const bool isNew = isNewProjection(boxHandles[boxStartIndexX]);
 
-			const ltype offset = workIndex - wperlapChecks[index];
+			const ltype offset = workIndex - overlapChecks[index];
 			//CHECK64(offset)	// PT: this one doesn't fire
 
 			const PxU32* startEndPtHistogramRegion = &sStartEndPtHistograms[isNew][regionIndex];
@@ -1862,11 +1862,11 @@ extern "C" __global__ void generateFoundPairsForNewBoundsRegion(PxgBroadPhaseDes
 
 		__syncthreads();
 
-		const ltype2 totalWperlapPairs = totalRes + value;
-		//CHECK64(totalWperlapPairs)	// PT: this one does not fire
+		const ltype2 totalOverlapPairs = totalRes + value;
+		//CHECK64(totalOverlapPairs)	// PT: this one does not fire
 		//write it out to global memory
-		if(threadIdx.x == (WARP_PERBLOCK_SIZE-1) && totalWperlapPairs > 0)
-			sFoundStartIndex = atomicAdd(&shareReportIndex, totalWperlapPairs);
+		if(threadIdx.x == (WARP_PERBLOCK_SIZE-1) && totalOverlapPairs > 0)
+			sFoundStartIndex = atomicAdd(&shareReportIndex, totalOverlapPairs);
 
 		__syncthreads();
 
@@ -1925,7 +1925,7 @@ extern "C" __global__ void computeIncrementalComparisonHistograms_Stage1(const P
 {
 	const PxU32 WARP_PERBLOCK_SIZE = PxgBPKernelBlockDim::BP_COMPUTE_INCREMENTAL_CMP_COUNTS1/WARP_SIZE;
 	
-	//const PxU32 numHandles = bpDesc->numPreviousHandles + bpDesc->numCreatedHandles - bpDesc->numRemwpedHandles;
+	//const PxU32 numHandles = bpDesc->numPreviousHandles + bpDesc->numCreatedHandles - bpDesc->numRemovedHandles;
 	const PxU32 numHandles = bpDesc->numPreviousHandles;
 	PxU32 nbProjections = numHandles * 2;
 
@@ -2009,7 +2009,7 @@ extern "C" __global__ void computeIncrementalComparisonHistograms_Stage1(const P
 			const PxU32 isStartHandle2 = isStartProjection(sortedHandle2);
 
 			//KS - when processing the previous list, we need to clamp rank to within the size of the previous list to
-			//avoid wperrunning a buffer
+			//avoid overrunning a buffer
 			const PxU32 start0 = isDownPass0 ? readIdx : rank0+1;
 			const PxU32 end0 = isDownPass0 ? PxMin(rank0, nbProjections-1) : readIdx;
 			const PxU32 start1 = isDownPass1 ? readIdx : rank1+1;
@@ -2115,7 +2115,7 @@ extern "C" __global__ void computeIncrementalComparisonHistograms_Stage1(const P
 extern "C" __global__ void computeIncrementalComparisonHistograms_Stage2(PxgBroadPhaseDesc* bpDesc)	// BP_COMPUTE_INCREMENTAL_CMP_COUNTS2
 {
 	const PxU32 numHandles = bpDesc->numPreviousHandles;
-	//const PxU32 numHandles = bpDesc->numPreviousHandles + bpDesc->numCreatedHandles - bpDesc->numRemwpedHandles;
+	//const PxU32 numHandles = bpDesc->numPreviousHandles + bpDesc->numCreatedHandles - bpDesc->numRemovedHandles;
 	PxU32 nbProjections = numHandles * 2;
 
 	PxU32* incComparisons0 = bpDesc->incrementalComparisons[0];
@@ -2197,14 +2197,14 @@ extern "C" __global__ void computeIncrementalComparisonHistograms_Stage2(PxgBroa
 //This method is called before radix sort to initialize the ranks
 extern "C" __global__ void initializeRadixRanks(const PxgBroadPhaseDesc* bpDesc)	// BP_INITIALIZE_RANKS
 {
-	//Pad for remwped handles because they are present in the array right now
+	//Pad for removed handles because they are present in the array right now
 
 	//PxU32 nbProjections = (bpDesc->numPreviousHandles + bpDesc->numCreatedHandles) *2*3;
 	//const PxU32 preProjections = bpDesc->numPreviousHandles * 2 *3;
 	//const PxU32 nbProjections = (bpDesc->numPreviousHandles + bpDesc->numCreatedHandles) *2*3;
 	const PxU32 nbProjections = bpDesc->numPreviousHandles  *2;
 
-	const PxU32 nbProjectionsWper4 = (nbProjections + 3)/4;
+	const PxU32 nbProjectionsOver4 = (nbProjections + 3)/4;
 
 	const PxU32 globalThreadIdx = threadIdx.x + blockIdx.x * blockDim.x;
 
@@ -2212,7 +2212,7 @@ extern "C" __global__ void initializeRadixRanks(const PxgBroadPhaseDesc* bpDesc)
 	uint4* projectionRanksY = reinterpret_cast<uint4*>(bpDesc->boxProjectionRanks[1]);
 	uint4* projectionRanksZ = reinterpret_cast<uint4*>(bpDesc->boxProjectionRanks[2]);
 
-	for(PxU32 i = globalThreadIdx; i < nbProjectionsWper4; i+=(blockDim.x*gridDim.x))
+	for(PxU32 i = globalThreadIdx; i < nbProjectionsOver4; i+=(blockDim.x*gridDim.x))
 	{
 		const PxU32 fourI = 4*i;
 		projectionRanksX[i] = make_uint4(fourI, fourI + 1, fourI + 2, fourI + 3);
@@ -2557,10 +2557,10 @@ extern "C" __global__ void copyReports(PxgBroadPhaseDesc* bpDesc)	// BP_COPY_REP
 
 	const PxU32 idx = threadIdx.x + blockIdx.x * blockDim.x;
 
-	const bool foundWperflow = (bpDesc->sharedFoundPairIndex > max_found_lost_pairs);
-	const bool lostWperflow = (bpDesc->sharedLostPairIndex > max_found_lost_pairs);
+	const bool foundOverflow = (bpDesc->sharedFoundPairIndex > max_found_lost_pairs);
+	const bool lostOverflow = (bpDesc->sharedLostPairIndex > max_found_lost_pairs);
 	if (threadIdx.x == 0 && blockIdx.x == 0)
-		bpDesc->found_lost_pairs_wperflow_flags = foundWperflow || lostWperflow;
+		bpDesc->found_lost_pairs_overflow_flags = foundOverflow || lostOverflow;
 
 	const PxU32 nbCreateElements = (nbCreatedPairs * sizeof(PxgBroadPhasePair)) / sizeof(PxU32);
 	const PxU32 nbLostElements = (nbLostPairs * sizeof(PxgBroadPhasePair)) / sizeof(PxU32);

@@ -20,7 +20,7 @@ class SysPower
     struct Domain
     {
         uint64_t value;
-        uint64_t wperflow;
+        uint64_t overflow;
         FILE* handle;
         const char* name;
     };

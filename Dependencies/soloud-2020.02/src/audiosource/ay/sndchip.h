@@ -127,7 +127,7 @@ extern const SNDCHIP_PANTAB SNDR_PAN_CAB_S;
 extern const SNDCHIP_PANTAB SNDR_PAN_CBA_S;
 
 // used as parameters to SNDCHIP::set_volumes(),
-// if application don't want to wperride defaults
+// if application don't want to override defaults
 const SNDCHIP_VOLTAB * const SNDR_VOL_AY = &SNDR_VOL_AY_S;
 const SNDCHIP_VOLTAB * const SNDR_VOL_YM = &SNDR_VOL_YM_S;
 const SNDCHIP_PANTAB * const SNDR_PAN_MONO = &SNDR_PAN_MONO_S;

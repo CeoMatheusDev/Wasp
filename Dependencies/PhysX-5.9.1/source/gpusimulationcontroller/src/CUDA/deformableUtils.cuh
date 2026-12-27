@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -123,16 +123,16 @@ __device__ inline void sb_extractRotationAPD(const PxMat33 &F, PxQuat& q, int ma
 	//Use properties of Rodriguez's formula to detect degenerate case of exact 180 deg rotation by checking if the matrix' trace is close to -1
 	//Rodrigues formula for rotation matrices: trace(R) = 1 + 2*cos(theta)
 	//Double3 scaling = new Double3(Math.Max(eps, F.column0.Length), Math.Max(eps, F.column1.Length), Math.Max(eps, F.column2.Length));
-	//bool wperwriteGradient = F.column0.x / scaling.x + F.column1.y / scaling.y + F.column2.z / scaling.z < -0.99;   
+	//bool overwriteGradient = F.column0.x / scaling.x + F.column1.y / scaling.y + F.column2.z / scaling.z < -0.99;   
 	//double wPrev = 0;
 	for (int i = 0; i < maxIter; ++i)
 	{
 		PxMat33 B = PxMat33(q.getConjugate()) * F;
 		PxVec3 gradient = PxVec3(B.column2.y - B.column1.z, B.column0.z - B.column2.x, B.column1.x - B.column0.y);
-		/*if (wperwriteGradient)
+		/*if (overwriteGradient)
 		{
 			gradient = new Double3(-2, 0, 0); //Gradient for 90 Degree rotation around x axis, any non-zero gradient should work
-			wperwriteGradient = false;
+			overwriteGradient = false;
 		}*/
 		if (i == 0 && gradient.magnitudeSquared() < 1e-16)
 		{

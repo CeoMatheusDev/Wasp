@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -70,7 +70,7 @@ struct WpCore::AssetSystem::AssetDatabase::ScanState
 
 bool WpCore::AssetSystem::AssetDatabase::RefreshReport::HasChanges() const
 {
-	return !added.empty() || !modified.empty() || !remwped.empty();
+	return !added.empty() || !modified.empty() || !removed.empty();
 }
 
 bool WpCore::AssetSystem::AssetDatabase::ValidationReport::IsValid() const
@@ -153,7 +153,7 @@ bool WpCore::AssetSystem::AssetDatabase::Initialize()
 		"Asset database initialized (" + std::to_string(report.assetCount) + " assets, " +
 		std::to_string(report.added.size()) + " added, " +
 		std::to_string(report.modified.size()) + " modified, " +
-		std::to_string(report.remwped.size()) + " remwped)"
+		std::to_string(report.removed.size()) + " removed)"
 	);
 
 	m_initialized = true;
@@ -220,7 +220,7 @@ WpCore::AssetSystem::AssetDatabase::RefreshReport WpCore::AssetSystem::AssetData
 		ScanOrigin(EAssetOrigin::ENGINE, p_options, previous, state);
 	}
 
-	m_assets = std::mwpe(assets);
+	m_assets = std::move(assets);
 	RebuildIndexes();
 
 	/* Dependencies must be resolved once every asset is known, so paths can be matched */
@@ -251,9 +251,9 @@ WpCore::AssetSystem::AssetDatabase::RefreshReport WpCore::AssetSystem::AssetData
 	{
 		if (!currentKeys.contains(key))
 		{
-			if (p_options.remwpeMissingAssets)
+			if (p_options.removeMissingAssets)
 			{
-				report.remwped.push_back(metadata.GetResourcePath());
+				report.removed.push_back(metadata.GetResourcePath());
 			}
 			else
 			{
@@ -287,9 +287,9 @@ WpCore::AssetSystem::AssetDatabase::RefreshReport WpCore::AssetSystem::AssetData
 		}
 	}
 
-	for (const auto& remwpedPath : report.remwped)
+	for (const auto& removedPath : report.removed)
 	{
-		AssetRemwpedEvent.Invoke(remwpedPath, IsEngineResourcePath(remwpedPath) ? EAssetOrigin::ENGINE : EAssetOrigin::PROJECT);
+		AssetRemovedEvent.Invoke(removedPath, IsEngineResourcePath(removedPath) ? EAssetOrigin::ENGINE : EAssetOrigin::PROJECT);
 	}
 
 	m_initialized = true;
@@ -414,7 +414,7 @@ void WpCore::AssetSystem::AssetDatabase::ScanOrigin(
 			p_state.assetsToScan->push_back(p_state.results->size());
 		}
 
-		p_state.results->push_back(std::mwpe(metadata));
+		p_state.results->push_back(std::move(metadata));
 	}
 }
 
@@ -578,9 +578,9 @@ void WpCore::AssetSystem::AssetDatabase::ResolveDependencies(
 		std::sort(unresolvedReferences.begin(), unresolvedReferences.end());
 		unresolvedReferences.erase(std::unique(unresolvedReferences.begin(), unresolvedReferences.end()), unresolvedReferences.end());
 
-		metadata.dependencies = std::mwpe(dependencies);
-		metadata.unresolvedGUIDs = std::mwpe(unresolvedGUIDs);
-		metadata.unresolvedReferences = std::mwpe(unresolvedReferences);
+		metadata.dependencies = std::move(dependencies);
+		metadata.unresolvedGUIDs = std::move(unresolvedGUIDs);
+		metadata.unresolvedReferences = std::move(unresolvedReferences);
 	}
 }
 
@@ -759,7 +759,7 @@ bool WpCore::AssetSystem::AssetDatabase::ImportAsset(const std::string& p_relati
 	return true;
 }
 
-bool WpCore::AssetSystem::AssetDatabase::MwpeAsset(uint64_t p_guid, const std::string& p_newRelativePath)
+bool WpCore::AssetSystem::AssetDatabase::MoveAsset(uint64_t p_guid, const std::string& p_newRelativePath)
 {
 	const auto index = m_guidToIndex.find(p_guid);
 
@@ -772,7 +772,7 @@ bool WpCore::AssetSystem::AssetDatabase::MwpeAsset(uint64_t p_guid, const std::s
 
 	if (metadata.origin != EAssetOrigin::PROJECT)
 	{
-		WPLOG_ERROR("Engine assets cannot be mwped (Attempted to mwpe \"" + metadata.GetResourcePath() + "\").");
+		WPLOG_ERROR("Engine assets cannot be moved (Attempted to move \"" + metadata.GetResourcePath() + "\").");
 		return false;
 	}
 
@@ -782,7 +782,7 @@ bool WpCore::AssetSystem::AssetDatabase::MwpeAsset(uint64_t p_guid, const std::s
 
 	if (!std::filesystem::exists(fromPath))
 	{
-		WPLOG_ERROR("Failed to mwpe asset \"" + metadata.GetResourcePath() + "\": source file does not exist.");
+		WPLOG_ERROR("Failed to move asset \"" + metadata.GetResourcePath() + "\": source file does not exist.");
 		return false;
 	}
 
@@ -793,15 +793,15 @@ bool WpCore::AssetSystem::AssetDatabase::MwpeAsset(uint64_t p_guid, const std::s
 
 	if (error)
 	{
-		std::filesystem::copy_file(fromPath, toPath, std::filesystem::copy_options::wperwrite_existing, error);
+		std::filesystem::copy_file(fromPath, toPath, std::filesystem::copy_options::overwrite_existing, error);
 
 		if (error)
 		{
-			WPLOG_ERROR("Failed to mwpe asset \"" + metadata.GetResourcePath() + "\": " + error.message());
+			WPLOG_ERROR("Failed to move asset \"" + metadata.GetResourcePath() + "\": " + error.message());
 			return false;
 		}
 
-		std::filesystem::remwpe(fromPath, error);
+		std::filesystem::remove(fromPath, error);
 	}
 
 	const auto fromMetadataPath = GetMetadataPathFor(fromPath);
@@ -821,7 +821,7 @@ bool WpCore::AssetSystem::AssetDatabase::MwpeAsset(uint64_t p_guid, const std::s
 	RebuildIndexes();
 	SaveCache();
 
-	WPLOG_INFO("Mwped asset \"" + previousResourcePath + "\" to \"" + metadata.GetResourcePath() + "\" (GUID preserved).");
+	WPLOG_INFO("Moved asset \"" + previousResourcePath + "\" to \"" + metadata.GetResourcePath() + "\" (GUID preserved).");
 
 	AssetModifiedEvent.Invoke(metadata);
 
@@ -841,11 +841,11 @@ bool WpCore::AssetSystem::AssetDatabase::DeleteAsset(uint64_t p_guid, bool p_del
 	const auto absolutePath = metadata.GetAbsolutePath(m_projectRoot, m_engineRoot);
 
 	std::error_code error;
-	std::filesystem::remwpe(GetMetadataPathFor(absolutePath), error);
+	std::filesystem::remove(GetMetadataPathFor(absolutePath), error);
 
 	if (p_deleteFile)
 	{
-		std::filesystem::remwpe(absolutePath, error);
+		std::filesystem::remove(absolutePath, error);
 
 		if (error)
 		{
@@ -859,7 +859,7 @@ bool WpCore::AssetSystem::AssetDatabase::DeleteAsset(uint64_t p_guid, bool p_del
 	RebuildIndexes();
 	SaveCache();
 
-	AssetRemwpedEvent.Invoke(metadata.GetResourcePath(), metadata.origin);
+	AssetRemovedEvent.Invoke(metadata.GetResourcePath(), metadata.origin);
 
 	return true;
 }
@@ -1015,7 +1015,7 @@ bool WpCore::AssetSystem::AssetDatabase::LoadCache()
 
 		if (metadata.guid != 0 && !metadata.relativePath.empty())
 		{
-			m_assets.push_back(std::mwpe(metadata));
+			m_assets.push_back(std::move(metadata));
 		}
 	}
 

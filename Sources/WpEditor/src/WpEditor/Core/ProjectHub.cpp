@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -38,7 +38,7 @@ namespace WpEditor::Core
 		ProjectHubPanel() : PanelWindow("Wasp - Project Hub", true)
 		{
 			resizable = false;
-			mwpable = false;
+			movable = false;
 			titleBar = false;
 
 			std::filesystem::create_directories(Utils::FileSystem::kEditorDataPath);
@@ -66,10 +66,10 @@ namespace WpEditor::Core
 			_UpdateGoButton({});
 
 			openProjectButton.backgroundColor = WPUI_STYLE(WarningButton);
-			openProjectButton.hwperedBackgroundColor = WPUI_STYLE(WarningButtonHwpered);
+			openProjectButton.hoveredBackgroundColor = WPUI_STYLE(WarningButtonHovered);
 			openProjectButton.clickedBackgroundColor = WPUI_STYLE(WarningButtonActive);
 			newProjectButton.backgroundColor = WPUI_STYLE(SuccessButton);
-			newProjectButton.hwperedBackgroundColor = WPUI_STYLE(SuccessButtonHwpered);
+			newProjectButton.hoveredBackgroundColor = WPUI_STYLE(SuccessButtonHovered);
 			newProjectButton.clickedBackgroundColor = WPUI_STYLE(SuccessButtonActive);
 
 			openProjectButton.ClickedEvent += [this] {
@@ -142,10 +142,10 @@ namespace WpEditor::Core
 				auto& deleteButton = actions.CreateWidget<WpUI::Widgets::Buttons::Button>("Delete");
 
 				openButton.backgroundColor = WPUI_STYLE(WarningButton);
-				openButton.hwperedBackgroundColor = WPUI_STYLE(WarningButtonHwpered);
+				openButton.hoveredBackgroundColor = WPUI_STYLE(WarningButtonHovered);
 				openButton.clickedBackgroundColor = WPUI_STYLE(WarningButtonActive);
 				deleteButton.backgroundColor = WPUI_STYLE(DangerButton);
-				deleteButton.hwperedBackgroundColor = WPUI_STYLE(DangerButtonHwpered);
+				deleteButton.hoveredBackgroundColor = WPUI_STYLE(DangerButtonHovered);
 				deleteButton.clickedBackgroundColor = WPUI_STYLE(DangerButtonActive);
 
 				openButton.ClickedEvent += [this, &text, &actions, project] {
@@ -172,7 +172,7 @@ namespace WpEditor::Core
 			return m_result;
 		}
 
-		void Draw() wperride
+		void Draw() override
 		{
 			ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, { 50.f, 50.f });
 			WpUI::Panels::PanelWindow::Draw();
@@ -184,7 +184,7 @@ namespace WpEditor::Core
 		{
 			const bool validPath = !p_path.empty();
 			m_goButton->backgroundColor = validPath ? WPUI_STYLE(SuccessButton) : WPUI_STYLE(Button);
-			m_goButton->hwperedBackgroundColor = validPath ? WPUI_STYLE(SuccessButtonHwpered) : WPUI_STYLE(ButtonHwpered);
+			m_goButton->hoveredBackgroundColor = validPath ? WPUI_STYLE(SuccessButtonHovered) : WPUI_STYLE(ButtonHovered);
 			m_goButton->clickedBackgroundColor = validPath ? WPUI_STYLE(SuccessButtonActive) : WPUI_STYLE(ButtonActive);
 			m_goButton->disabled = !validPath;
 		}
@@ -258,8 +258,8 @@ std::optional<WpEditor::Core::ProjectHubResult> WpEditor::Core::ProjectHub::Run(
 	{
 		m_device->PollEvents();
 		m_uiManager->Render();
-		m_driver->OnFrameCompleted();
 		m_window->SwapBuffers();
+		m_driver->OnFrameCompleted();
 
 		if (!panel.IsOpened())
 		{
@@ -292,7 +292,10 @@ void WpEditor::Core::ProjectHub::SetupContext()
 	m_window->SetPosition(monWidth / 2 - winWidth / 2, monHeight / 2 - winHeight / 2);
 
 	/* Graphics context creation */
-	m_driver = std::make_unique<WpRendering::Context::Driver>(WpRendering::Settings::DriverSettings{ false });
+	WpRendering::Settings::DriverSettings driverSettings;
+	driverSettings.debugMode = false;
+	driverSettings.window = m_window.get();
+	m_driver = std::make_unique<WpRendering::Context::Driver>(driverSettings);
 
 	// DPI awareness BETA option
 	const auto windowContentScale = m_window->GetContentScale();

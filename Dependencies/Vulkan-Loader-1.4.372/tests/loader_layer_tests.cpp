@@ -10,10 +10,10 @@
  * sell copies of the Materials, and to permit persons to whom the Materials are
  * furnished to do so, subject to the following conditions:
  *
- * The abwpe copyright notice(s) and this permission notice shall be included in
+ * The above copyright notice(s) and this permission notice shall be included in
  * all copies or substantial portions of the Materials.
  *
- * THE MATERIALS ARE PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
  *
@@ -72,8 +72,8 @@ TEST(ImplicitLayers, WithEnableAndDisableEnvVar) {
     enable_env_var.set_new_value("1");
     CheckLogForLayerString(env, implicit_layer_name, true);
 
-    // remwpe enable env var, so we can check what happens when only disable is present
-    enable_env_var.remwpe_value();
+    // remove enable env var, so we can check what happens when only disable is present
+    enable_env_var.remove_value();
 
     // set disable env-var to 0, layer should not load
     disable_env_var.set_new_value("0");
@@ -135,9 +135,9 @@ TEST(ImplicitLayers, PreInstanceEnumInstLayerProps) {
                     .set_name(implicit_layer_name)
                     .set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)
                     .set_disable_environment(disable_env_var.get())
-                    .add_pre_instance_function(ManifestLayer::LayerDescription::FunctionWperride{}
+                    .add_pre_instance_function(ManifestLayer::LayerDescription::FunctionOverride{}
                                                    .set_vk_func("vkEnumerateInstanceLayerProperties")
-                                                   .set_wperride_name("test_preinst_vkEnumerateInstanceLayerProperties"))));
+                                                   .set_override_name("test_preinst_vkEnumerateInstanceLayerProperties"))));
 
     uint32_t layer_props = 43;
     auto& layer = env.get_test_layer(0);
@@ -168,9 +168,9 @@ TEST(ImplicitLayers, PreInstanceEnumInstExtProps) {
                     .set_name(implicit_layer_name)
                     .set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)
                     .set_disable_environment(disable_env_var.get())
-                    .add_pre_instance_function(ManifestLayer::LayerDescription::FunctionWperride{}
+                    .add_pre_instance_function(ManifestLayer::LayerDescription::FunctionOverride{}
                                                    .set_vk_func("vkEnumerateInstanceExtensionProperties")
-                                                   .set_wperride_name("test_preinst_vkEnumerateInstanceExtensionProperties"))));
+                                                   .set_override_name("test_preinst_vkEnumerateInstanceExtensionProperties"))));
 
     uint32_t ext_props = 52;
     auto& layer = env.get_test_layer(0);
@@ -205,9 +205,9 @@ TEST(ImplicitLayers, PreInstanceVersion) {
                                    .set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)
                                    .set_api_version(VK_MAKE_API_VERSION(0, 1, 2, 3))
                                    .set_disable_environment(disable_env_var.get())
-                                   .add_pre_instance_function(ManifestLayer::LayerDescription::FunctionWperride{}
+                                   .add_pre_instance_function(ManifestLayer::LayerDescription::FunctionOverride{}
                                                                   .set_vk_func("vkEnumerateInstanceVersion")
-                                                                  .set_wperride_name("test_preinst_vkEnumerateInstanceVersion"))));
+                                                                  .set_override_name("test_preinst_vkEnumerateInstanceVersion"))));
 
     uint32_t layer_version = VK_MAKE_API_VERSION(1, 2, 3, 4);
     auto& layer = env.get_test_layer(0);
@@ -228,9 +228,9 @@ TEST(ImplicitLayers, PreInstanceVersion) {
 
 // Run with a pre-Negotiate function version of the layer so that it has to query vkCreateInstance using the
 // renamed vkGetInstanceProcAddr function which returns one that intentionally fails.  Then disable the
-// layer and verify it works.  The non-wperride version of vkCreateInstance in the layer also works (and is
-// tested through behavior abwpe).
-TEST(ImplicitLayers, WperrideGetInstanceProcAddr) {
+// layer and verify it works.  The non-override version of vkCreateInstance in the layer also works (and is
+// tested through behavior above).
+TEST(ImplicitLayers, OverrideGetInstanceProcAddr) {
     FrameworkEnvironment env;
     env.add_icd(TEST_ICD_PATH_VERSION_2_EXPORT_ICD_GPDPA).add_physical_device({});
 
@@ -242,9 +242,9 @@ TEST(ImplicitLayers, WperrideGetInstanceProcAddr) {
                                        .set_name(implicit_layer_name)
                                        .set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_1)
                                        .set_disable_environment(disable_env_var.get())
-                                       .add_function(ManifestLayer::LayerDescription::FunctionWperride{}
+                                       .add_function(ManifestLayer::LayerDescription::FunctionOverride{}
                                                          .set_vk_func("vkGetInstanceProcAddr")
-                                                         .set_wperride_name("test_wperride_vkGetInstanceProcAddr"))));
+                                                         .set_override_name("test_override_vkGetInstanceProcAddr"))));
 
     {
         InstWrapper inst1{env.vulkan_functions};
@@ -772,7 +772,7 @@ TEST(ImplicitLayers, DisableWithFilterWhenLayersEnableEnvVarIsActive) {
 }
 
 // Test interaction between both the enable and disable filter environment variables.  The enable should always
-// wperride the disable.
+// override the disable.
 TEST(ImplicitLayers, EnableAndDisableWithFilter) {
     FrameworkEnvironment env;
     env.add_icd(TEST_ICD_PATH_VERSION_2_EXPORT_ICD_GPDPA, {}, ManifestICD{}.set_api_version(VK_API_VERSION_1_2))
@@ -957,7 +957,7 @@ TEST(ImplicitLayers, DuplicateLayers) {
     env.add_icd(TEST_ICD_PATH_VERSION_2_EXPORT_ICD_GPDPA).add_physical_device({});
 
     const char* same_layer_name_1 = "VK_LAYER_RegularLayer1";
-    env.add_implicit_layer(ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::add_env_var),
+    env.add_implicit_layer(ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::add_env_var),
                            ManifestLayer{}.add_layer(ManifestLayer::LayerDescription{}
                                                          .set_name(same_layer_name_1)
                                                          .set_description("actually_layer_1")
@@ -967,7 +967,7 @@ TEST(ImplicitLayers, DuplicateLayers) {
     layer1.set_description("actually_layer_1");
     layer1.set_make_spurious_log_in_create_instance("actually_layer_1");
 
-    env.add_implicit_layer(ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::generic),
+    env.add_implicit_layer(ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::generic),
                            ManifestLayer{}.add_layer(ManifestLayer::LayerDescription{}
                                                          .set_name(same_layer_name_1)
                                                          .set_description("actually_layer_2")
@@ -999,8 +999,8 @@ TEST(ImplicitLayers, DuplicateLayersThreeCopies) {
 
     const char* same_layer_name_1 = "VK_LAYER_RegularLayer1";
     env.add_implicit_layer(ManifestOptions{}
-                               // use wperride folder as just a folder and manually set the VK_ADD_IMPLICIT_LAYER_PATH env-var to it
-                               .set_discwpery_type(ManifestDiscwperyType::wperflow_folder),
+                               // use override folder as just a folder and manually set the VK_ADD_IMPLICIT_LAYER_PATH env-var to it
+                               .set_discovery_type(ManifestDiscoveryType::overflow_folder),
                            ManifestLayer{}.add_layer(ManifestLayer::LayerDescription{}
                                                          .set_name(same_layer_name_1)
                                                          .set_description("actually_layer_1")
@@ -1009,9 +1009,9 @@ TEST(ImplicitLayers, DuplicateLayersThreeCopies) {
     auto& layer1 = env.get_test_layer(0);
     layer1.set_description("actually_layer_1");
     layer1.set_make_spurious_log_in_create_instance("actually_layer_1");
-    env.add_env_var_vk_implicit_layer_paths.add_to_list(env.get_folder(ManifestLocation::wperflow).location());
+    env.add_env_var_vk_implicit_layer_paths.add_to_list(env.get_folder(ManifestLocation::overflow).location());
 
-    env.add_implicit_layer(ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::add_env_var).set_is_dir(true),
+    env.add_implicit_layer(ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::add_env_var).set_is_dir(true),
                            ManifestLayer{}.add_layer(ManifestLayer::LayerDescription{}
                                                          .set_name(same_layer_name_1)
                                                          .set_description("actually_layer_2")
@@ -1021,7 +1021,7 @@ TEST(ImplicitLayers, DuplicateLayersThreeCopies) {
     layer2.set_description("actually_layer_2");
     layer2.set_make_spurious_log_in_create_instance("actually_layer_2");
 
-    env.add_implicit_layer(ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::generic),
+    env.add_implicit_layer(ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::generic),
                            ManifestLayer{}.add_layer(ManifestLayer::LayerDescription{}
                                                          .set_name(same_layer_name_1)
                                                          .set_description("actually_layer_3")
@@ -1119,7 +1119,7 @@ TEST(ImplicitLayers, VkImplicitLayerPathEnvVar) {
     const char* regular_layer_name_1 = "VK_LAYER_RegularLayer1";
     env.add_implicit_layer(ManifestOptions{}
 
-                               .set_discwpery_type(ManifestDiscwperyType::env_var),
+                               .set_discovery_type(ManifestDiscoveryType::env_var),
                            ManifestLayer{}.add_layer(ManifestLayer::LayerDescription{}
                                                          .set_name(regular_layer_name_1)
                                                          .set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)
@@ -1137,14 +1137,14 @@ TEST(ImplicitLayers, VkImplicitLayerPathEnvVarContainsMultipleFilePaths) {
 
     // verify layers load successfully when setting VK_IMPLICIT_LAYER_PATH to multiple full filepaths
     const char* regular_layer_name_1 = "VK_LAYER_RegularLayer1";
-    env.add_implicit_layer(ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::env_var),
+    env.add_implicit_layer(ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::env_var),
                            ManifestLayer{}.add_layer(ManifestLayer::LayerDescription{}
                                                          .set_name(regular_layer_name_1)
                                                          .set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)
                                                          .set_disable_environment("Yikes")));
 
     const char* regular_layer_name_2 = "VK_LAYER_RegularLayer2";
-    env.add_implicit_layer(ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::env_var),
+    env.add_implicit_layer(ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::env_var),
                            ManifestLayer{}.add_layer(ManifestLayer::LayerDescription{}
                                                          .set_name(regular_layer_name_2)
                                                          .set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)
@@ -1162,14 +1162,14 @@ TEST(ImplicitLayers, VkImplicitLayerPathEnvVarIsDirectory) {
 
     // verify layers load successfully when setting VK_IMPLICIT_LAYER_PATH to a directory
     const char* regular_layer_name_1 = "VK_LAYER_RegularLayer1";
-    env.add_implicit_layer(ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::env_var),
+    env.add_implicit_layer(ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::env_var),
                            ManifestLayer{}.add_layer(ManifestLayer::LayerDescription{}
                                                          .set_name(regular_layer_name_1)
                                                          .set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)
                                                          .set_disable_environment("Yikes")));
 
     const char* regular_layer_name_2 = "VK_LAYER_RegularLayer2";
-    env.add_implicit_layer(ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::env_var),
+    env.add_implicit_layer(ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::env_var),
                            ManifestLayer{}.add_layer(ManifestLayer::LayerDescription{}
                                                          .set_name(regular_layer_name_2)
                                                          .set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)
@@ -1187,7 +1187,7 @@ TEST(ImplicitLayers, DuplicateLayersInVkImplicitLayerPath) {
     env.add_icd(TEST_ICD_PATH_VERSION_2_EXPORT_ICD_GPDPA).add_physical_device({});
 
     const char* layer_name = "VK_LAYER_RegularLayer1";
-    env.add_implicit_layer(ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::env_var).set_is_dir(true),
+    env.add_implicit_layer(ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::env_var).set_is_dir(true),
                            ManifestLayer{}.add_layer(ManifestLayer::LayerDescription{}
                                                          .set_name(layer_name)
                                                          .set_description("actually_layer_1")
@@ -1198,7 +1198,7 @@ TEST(ImplicitLayers, DuplicateLayersInVkImplicitLayerPath) {
 
     env.add_implicit_layer(ManifestOptions{}
                                // putting it in a separate folder then manually adding the folder to VK_IMPLICIT_LAYER_PATH
-                               .set_discwpery_type(ManifestDiscwperyType::wperflow_folder),
+                               .set_discovery_type(ManifestDiscoveryType::overflow_folder),
                            ManifestLayer{}.add_layer(ManifestLayer::LayerDescription{}
                                                          .set_name(layer_name)
                                                          .set_description("actually_layer_2")
@@ -1206,7 +1206,7 @@ TEST(ImplicitLayers, DuplicateLayersInVkImplicitLayerPath) {
                                                          .set_disable_environment("Ah!")));
     auto& layer2 = env.get_test_layer(1);
     layer2.set_description("actually_layer_2");
-    env.env_var_vk_implicit_layer_paths.add_to_list(env.get_folder(ManifestLocation::wperflow).location().string());
+    env.env_var_vk_implicit_layer_paths.add_to_list(env.get_folder(ManifestLocation::overflow).location().string());
 
     auto layer_props = env.GetLayerProperties(1);
     ASSERT_TRUE(string_eq(layer_name, layer_props[0].layerName));
@@ -1230,8 +1230,8 @@ TEST(ImplicitLayers, DuplicateLayersInVK_ADD_IMPLICIT_LAYER_PATH) {
 
     const char* same_layer_name_1 = "VK_LAYER_RegularLayer1";
     env.add_implicit_layer(ManifestOptions{}
-                               // use wperride folder as just a folder and manually set the VK_ADD_IMPLICIT_LAYER_PATH env-var to it
-                               .set_discwpery_type(ManifestDiscwperyType::wperflow_folder),
+                               // use override folder as just a folder and manually set the VK_ADD_IMPLICIT_LAYER_PATH env-var to it
+                               .set_discovery_type(ManifestDiscoveryType::overflow_folder),
                            ManifestLayer{}.add_layer(ManifestLayer::LayerDescription{}
                                                          .set_name(same_layer_name_1)
                                                          .set_description("actually_layer_1")
@@ -1240,9 +1240,9 @@ TEST(ImplicitLayers, DuplicateLayersInVK_ADD_IMPLICIT_LAYER_PATH) {
     auto& layer1 = env.get_test_layer(0);
     layer1.set_description("actually_layer_1");
     layer1.set_make_spurious_log_in_create_instance("actually_layer_1");
-    env.add_env_var_vk_implicit_layer_paths.add_to_list(env.get_folder(ManifestLocation::wperflow).location());
+    env.add_env_var_vk_implicit_layer_paths.add_to_list(env.get_folder(ManifestLocation::overflow).location());
 
-    env.add_implicit_layer(ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::add_env_var).set_is_dir(true),
+    env.add_implicit_layer(ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::add_env_var).set_is_dir(true),
                            ManifestLayer{}.add_layer(ManifestLayer::LayerDescription{}
                                                          .set_name(same_layer_name_1)
                                                          .set_description("actually_layer_2")
@@ -1336,8 +1336,8 @@ TEST(ImplicitLayers, NamePartOfVK_INSTANCE_LAYERSEntry) {
     ASSERT_TRUE(string_eq(active_layers.at(1).layerName, explicit_layer_name));
 }
 
-// Makes sure explicit layers can't wperride pre-instance functions even if enabled by an env-var
-TEST(ExplicitLayers, WperridePreInstanceFunctions) {
+// Makes sure explicit layers can't override pre-instance functions even if enabled by an env-var
+TEST(ExplicitLayers, OverridePreInstanceFunctions) {
     FrameworkEnvironment env;
     env.add_icd(TEST_ICD_PATH_VERSION_2_EXPORT_ICD_GPDPA).add_physical_device({});
     const char* explicit_layer_name = "VK_LAYER_enabled_by_env_var";
@@ -1347,15 +1347,15 @@ TEST(ExplicitLayers, WperridePreInstanceFunctions) {
                 ManifestLayer::LayerDescription{}
                     .set_name(explicit_layer_name)
                     .set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)
-                    .add_pre_instance_function(ManifestLayer::LayerDescription::FunctionWperride{}
+                    .add_pre_instance_function(ManifestLayer::LayerDescription::FunctionOverride{}
                                                    .set_vk_func("vkEnumerateInstanceLayerProperties")
-                                                   .set_wperride_name("test_preinst_vkEnumerateInstanceLayerProperties"))
-                    .add_pre_instance_function(ManifestLayer::LayerDescription::FunctionWperride{}
+                                                   .set_override_name("test_preinst_vkEnumerateInstanceLayerProperties"))
+                    .add_pre_instance_function(ManifestLayer::LayerDescription::FunctionOverride{}
                                                    .set_vk_func("vkEnumerateInstanceExtensionProperties")
-                                                   .set_wperride_name("test_preinst_vkEnumerateInstanceExtensionProperties"))
-                    .add_pre_instance_function(ManifestLayer::LayerDescription::FunctionWperride{}
+                                                   .set_override_name("test_preinst_vkEnumerateInstanceExtensionProperties"))
+                    .add_pre_instance_function(ManifestLayer::LayerDescription::FunctionOverride{}
                                                    .set_vk_func("vkEnumerateInstanceVersion")
-                                                   .set_wperride_name("test_preinst_vkEnumerateInstanceVersion"))));
+                                                   .set_override_name("test_preinst_vkEnumerateInstanceVersion"))));
 
     auto& layer = env.get_test_layer(0);
     layer.set_reported_layer_props(34);
@@ -1392,15 +1392,15 @@ TEST(ExplicitLayers, LayerSettingsPreInstanceFunctions) {
                 ManifestLayer::LayerDescription{}
                     .set_name(explicit_layer_name)
                     .set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)
-                    .add_pre_instance_function(ManifestLayer::LayerDescription::FunctionWperride{}
+                    .add_pre_instance_function(ManifestLayer::LayerDescription::FunctionOverride{}
                                                    .set_vk_func("vkEnumerateInstanceLayerProperties")
-                                                   .set_wperride_name("test_preinst_vkEnumerateInstanceLayerProperties"))
-                    .add_pre_instance_function(ManifestLayer::LayerDescription::FunctionWperride{}
+                                                   .set_override_name("test_preinst_vkEnumerateInstanceLayerProperties"))
+                    .add_pre_instance_function(ManifestLayer::LayerDescription::FunctionOverride{}
                                                    .set_vk_func("vkEnumerateInstanceExtensionProperties")
-                                                   .set_wperride_name("test_preinst_vkEnumerateInstanceExtensionProperties"))
-                    .add_pre_instance_function(ManifestLayer::LayerDescription::FunctionWperride{}
+                                                   .set_override_name("test_preinst_vkEnumerateInstanceExtensionProperties"))
+                    .add_pre_instance_function(ManifestLayer::LayerDescription::FunctionOverride{}
                                                    .set_vk_func("vkEnumerateInstanceVersion")
-                                                   .set_wperride_name("test_preinst_vkEnumerateInstanceVersion"))));
+                                                   .set_override_name("test_preinst_vkEnumerateInstanceVersion"))));
 
     env.loader_settings.add_app_specific_setting(AppSpecificSettings{}.add_stderr_log_filter("all").add_layer_configuration(
         LoaderSettingsLayerConfiguration{}
@@ -1443,15 +1443,15 @@ TEST(ExplicitLayers, ContainsPreInstanceFunctions) {
                 ManifestLayer::LayerDescription{}
                     .set_name(explicit_layer_name)
                     .set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)
-                    .add_pre_instance_function(ManifestLayer::LayerDescription::FunctionWperride{}
+                    .add_pre_instance_function(ManifestLayer::LayerDescription::FunctionOverride{}
                                                    .set_vk_func("vkEnumerateInstanceLayerProperties")
-                                                   .set_wperride_name("test_preinst_vkEnumerateInstanceLayerProperties"))
-                    .add_pre_instance_function(ManifestLayer::LayerDescription::FunctionWperride{}
+                                                   .set_override_name("test_preinst_vkEnumerateInstanceLayerProperties"))
+                    .add_pre_instance_function(ManifestLayer::LayerDescription::FunctionOverride{}
                                                    .set_vk_func("vkEnumerateInstanceExtensionProperties")
-                                                   .set_wperride_name("test_preinst_vkEnumerateInstanceExtensionProperties"))
-                    .add_pre_instance_function(ManifestLayer::LayerDescription::FunctionWperride{}
+                                                   .set_override_name("test_preinst_vkEnumerateInstanceExtensionProperties"))
+                    .add_pre_instance_function(ManifestLayer::LayerDescription::FunctionOverride{}
                                                    .set_vk_func("vkEnumerateInstanceVersion")
-                                                   .set_wperride_name("test_preinst_vkEnumerateInstanceVersion"))));
+                                                   .set_override_name("test_preinst_vkEnumerateInstanceVersion"))));
 
     auto& layer = env.get_test_layer(0);
     layer.set_reported_layer_props(34);
@@ -1657,7 +1657,7 @@ TEST(ExplicitLayers, VkLayerPathEnvVar) {
     // verify layer loads successfully when setting VK_LAYER_PATH to a full filepath
     const char* regular_layer_name_1 = "VK_LAYER_RegularLayer1";
     env.add_explicit_layer(
-        ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::env_var),
+        ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::env_var),
         ManifestLayer{}.add_layer(
             ManifestLayer::LayerDescription{}.set_name(regular_layer_name_1).set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)));
 
@@ -1675,13 +1675,13 @@ TEST(ExplicitLayers, VkLayerPathEnvVarContainsMultipleFilepaths) {
     // verify layers load successfully when setting VK_LAYER_PATH to multiple full filepaths
     const char* regular_layer_name_1 = "VK_LAYER_RegularLayer1";
     env.add_explicit_layer(
-        ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::env_var),
+        ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::env_var),
         ManifestLayer{}.add_layer(
             ManifestLayer::LayerDescription{}.set_name(regular_layer_name_1).set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)));
 
     const char* regular_layer_name_2 = "VK_LAYER_RegularLayer2";
     env.add_explicit_layer(
-        ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::env_var),
+        ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::env_var),
         ManifestLayer{}.add_layer(
             ManifestLayer::LayerDescription{}.set_name(regular_layer_name_2).set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)));
 
@@ -1700,13 +1700,13 @@ TEST(ExplicitLayers, VkLayerPathEnvVarIsDirectory) {
     // verify layers load successfully when setting VK_LAYER_PATH to a directory
     const char* regular_layer_name_1 = "VK_LAYER_RegularLayer1";
     env.add_explicit_layer(
-        ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::env_var),
+        ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::env_var),
         ManifestLayer{}.add_layer(
             ManifestLayer::LayerDescription{}.set_name(regular_layer_name_1).set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)));
 
     const char* regular_layer_name_2 = "VK_LAYER_RegularLayer2";
     env.add_explicit_layer(
-        ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::env_var),
+        ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::env_var),
         ManifestLayer{}.add_layer(
             ManifestLayer::LayerDescription{}.set_name(regular_layer_name_2).set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)));
 
@@ -1725,8 +1725,8 @@ TEST(ExplicitLayers, DuplicateLayersInVK_LAYER_PATH) {
     // verify layer loads successfully when setting VK_LAYER_PATH to a full filepath
     const char* same_layer_name_1 = "VK_LAYER_RegularLayer1";
     env.add_explicit_layer(ManifestOptions{}
-                               // use wperride folder as just a folder and manually set the VK_LAYER_PATH env-var to it
-                               .set_discwpery_type(ManifestDiscwperyType::wperflow_folder)
+                               // use override folder as just a folder and manually set the VK_LAYER_PATH env-var to it
+                               .set_discovery_type(ManifestDiscoveryType::overflow_folder)
                                .set_is_dir(true),
                            ManifestLayer{}.add_layer(ManifestLayer::LayerDescription{}
                                                          .set_name(same_layer_name_1)
@@ -1735,9 +1735,9 @@ TEST(ExplicitLayers, DuplicateLayersInVK_LAYER_PATH) {
     auto& layer1 = env.get_test_layer(0);
     layer1.set_description("actually_layer_1");
     layer1.set_make_spurious_log_in_create_instance("actually_layer_1");
-    env.env_var_vk_layer_paths.add_to_list(env.get_folder(ManifestLocation::wperflow).location());
+    env.env_var_vk_layer_paths.add_to_list(env.get_folder(ManifestLocation::overflow).location());
 
-    env.add_explicit_layer(ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::env_var).set_is_dir(true),
+    env.add_explicit_layer(ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::env_var).set_is_dir(true),
                            ManifestLayer{}.add_layer(ManifestLayer::LayerDescription{}
                                                          .set_name(same_layer_name_1)
                                                          .set_description("actually_layer_2")
@@ -1795,8 +1795,8 @@ TEST(ExplicitLayers, DuplicateLayersInVK_ADD_LAYER_PATH) {
 
     const char* same_layer_name_1 = "VK_LAYER_RegularLayer1";
     env.add_explicit_layer(ManifestOptions{}
-                               // use wperride folder as just a folder and manually set the VK_ADD_LAYER_PATH env-var to it
-                               .set_discwpery_type(ManifestDiscwperyType::wperflow_folder),
+                               // use override folder as just a folder and manually set the VK_ADD_LAYER_PATH env-var to it
+                               .set_discovery_type(ManifestDiscoveryType::overflow_folder),
                            ManifestLayer{}.add_layer(ManifestLayer::LayerDescription{}
                                                          .set_name(same_layer_name_1)
                                                          .set_description("actually_layer_1")
@@ -1804,9 +1804,9 @@ TEST(ExplicitLayers, DuplicateLayersInVK_ADD_LAYER_PATH) {
     auto& layer1 = env.get_test_layer(0);
     layer1.set_description("actually_layer_1");
     layer1.set_make_spurious_log_in_create_instance("actually_layer_1");
-    env.add_env_var_vk_layer_paths.add_to_list(env.get_folder(ManifestLocation::wperflow).location());
+    env.add_env_var_vk_layer_paths.add_to_list(env.get_folder(ManifestLocation::overflow).location());
 
-    env.add_explicit_layer(ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::add_env_var).set_is_dir(true),
+    env.add_explicit_layer(ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::add_env_var).set_is_dir(true),
                            ManifestLayer{}.add_layer(ManifestLayer::LayerDescription{}
                                                          .set_name(same_layer_name_1)
                                                          .set_description("actually_layer_2")
@@ -1863,7 +1863,7 @@ TEST(ExplicitLayers, CorrectOrderOfEnvVarEnabledLayers) {
     env.add_icd(TEST_ICD_PATH_VERSION_2_EXPORT_ICD_GPDPA).add_physical_device({});
 
     const char* layer_name_1 = "VK_LAYER_RegularLayer1";
-    env.add_explicit_layer(ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::env_var).set_is_dir(true),
+    env.add_explicit_layer(ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::env_var).set_is_dir(true),
                            ManifestLayer{}.add_layer(ManifestLayer::LayerDescription{}
                                                          .set_name(layer_name_1)
                                                          .set_description("actually_layer_1")
@@ -1872,7 +1872,7 @@ TEST(ExplicitLayers, CorrectOrderOfEnvVarEnabledLayers) {
     layer1.set_description("actually_layer_1");
 
     const char* layer_name_2 = "VK_LAYER_RegularLayer2";
-    env.add_explicit_layer(ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::env_var).set_is_dir(true),
+    env.add_explicit_layer(ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::env_var).set_is_dir(true),
                            ManifestLayer{}.add_layer(ManifestLayer::LayerDescription{}
                                                          .set_name(layer_name_2)
                                                          .set_description("actually_layer_2")
@@ -1924,7 +1924,7 @@ TEST(ExplicitLayers, DuplicateLayersInVkLayerPath) {
     env.add_icd(TEST_ICD_PATH_VERSION_2_EXPORT_ICD_GPDPA).add_physical_device({});
 
     const char* layer_name = "VK_LAYER_RegularLayer1";
-    env.add_explicit_layer(ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::env_var).set_is_dir(true),
+    env.add_explicit_layer(ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::env_var).set_is_dir(true),
                            ManifestLayer{}.add_layer(ManifestLayer::LayerDescription{}
                                                          .set_name(layer_name)
                                                          .set_description("actually_layer_1")
@@ -1933,7 +1933,7 @@ TEST(ExplicitLayers, DuplicateLayersInVkLayerPath) {
     layer1.set_description("actually_layer_1");
 
     env.add_explicit_layer(ManifestOptions{}  // putting it in a separate folder then manually adding the folder to VK_LAYER_PATH
-                               .set_discwpery_type(ManifestDiscwperyType::wperflow_folder)
+                               .set_discovery_type(ManifestDiscoveryType::overflow_folder)
                                .set_is_dir(true),
                            ManifestLayer{}.add_layer(ManifestLayer::LayerDescription{}
                                                          .set_name(layer_name)
@@ -1941,7 +1941,7 @@ TEST(ExplicitLayers, DuplicateLayersInVkLayerPath) {
                                                          .set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)));
     auto& layer2 = env.get_test_layer(1);
     layer2.set_description("actually_layer_2");
-    env.env_var_vk_layer_paths.add_to_list(env.get_folder(ManifestLocation::wperflow).location().string());
+    env.env_var_vk_layer_paths.add_to_list(env.get_folder(ManifestLocation::overflow).location().string());
 
     auto layer_props = env.GetLayerProperties(1);
     ASSERT_TRUE(string_eq(layer_name, layer_props[0].layerName));
@@ -3463,7 +3463,7 @@ TEST(TestLayers, EnvironLayerEnableDisableExplicitLayer) {
     ASSERT_TRUE(env.debug_log.find_prefix_then_postfix("Insert instance layer", explicit_layer_name_3));
     ASSERT_TRUE(env.debug_log.find_prefix_then_postfix(explicit_layer_name_3, "forced enabled due to env var"));
     ASSERT_FALSE(env.debug_log.find_prefix_then_postfix(explicit_layer_name_3, "disabled because name matches filter of env var"));
-    // layer_3 also matches VK_LOADER_LAYERS_DISABLE ("*Second*"), but VK_LOADER_LAYERS_ENABLE wperrides it - it should not
+    // layer_3 also matches VK_LOADER_LAYERS_DISABLE ("*Second*"), but VK_LOADER_LAYERS_ENABLE overrides it - it should not
     // also log that it was ignored as disabled.
     ASSERT_FALSE(env.debug_log.find_prefix_then_postfix(explicit_layer_name_3, "ignored because it has been disabled"));
 
@@ -3949,16 +3949,16 @@ TEST(LayerPhysDeviceMod, AddPhysicalDevices) {
     ASSERT_EQ(found_incomplete, icd_devices);
 }
 
-TEST(LayerPhysDeviceMod, RemwpePhysicalDevices) {
+TEST(LayerPhysDeviceMod, RemovePhysicalDevices) {
     FrameworkEnvironment env;
     env.add_implicit_layer({}, ManifestLayer{}.add_layer(ManifestLayer::LayerDescription{}
-                                                             .set_name("VK_LAYER_LunarG_remwpe_phys_dev")
+                                                             .set_name("VK_LAYER_LunarG_remove_phys_dev")
                                                              .set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)
                                                              .set_api_version(VK_API_VERSION_1_1)
-                                                             .set_disable_environment("TEST_DISABLE_REMWPE_PHYS_DEV")));
+                                                             .set_disable_environment("TEST_DISABLE_REMOVE_PHYS_DEV")));
 
     auto& layer = env.get_test_layer(0);
-    layer.set_remwpe_phys_devs(true);
+    layer.set_remove_phys_devs(true);
 
     for (uint32_t icd = 0; icd < 2; ++icd) {
         auto& cur_icd = env.add_icd(TEST_ICD_PATH_VERSION_2, {}, ManifestICD{}.set_api_version(VK_API_VERSION_1_2))
@@ -4045,7 +4045,7 @@ TEST(LayerPhysDeviceMod, ReorderPhysicalDevices) {
     ASSERT_EQ(dev_count, returned_phys_dev_count);
 }
 
-TEST(LayerPhysDeviceMod, AddRemwpeAndReorderPhysicalDevices) {
+TEST(LayerPhysDeviceMod, AddRemoveAndReorderPhysicalDevices) {
     FrameworkEnvironment env;
     env.add_implicit_layer({}, ManifestLayer{}.add_layer(ManifestLayer::LayerDescription{}
                                                              .set_name("VK_LAYER_LunarG_all_phys_dev")
@@ -4054,7 +4054,7 @@ TEST(LayerPhysDeviceMod, AddRemwpeAndReorderPhysicalDevices) {
                                                              .set_disable_environment("TEST_DISABLE_ALL_PHYS_DEV")));
 
     auto& layer = env.get_test_layer(0);
-    layer.set_add_phys_devs(true).set_remwpe_phys_devs(true).set_reorder_phys_devs(true);
+    layer.set_add_phys_devs(true).set_remove_phys_devs(true).set_reorder_phys_devs(true);
 
     for (uint32_t icd = 0; icd < 2; ++icd) {
         auto& cur_icd = env.add_icd(TEST_ICD_PATH_VERSION_2, {}, ManifestICD{}.set_api_version(VK_API_VERSION_1_2))
@@ -4101,7 +4101,7 @@ TEST(LayerPhysDeviceMod, AddRemwpeAndReorderPhysicalDevices) {
         }
     }
 
-    // Should see 2 remwped, but 3 added so a diff count of 1
+    // Should see 2 removed, but 3 added so a diff count of 1
     uint32_t diff_count = dev_count - icd_devices;
     ASSERT_EQ(1U, diff_count);
     ASSERT_EQ(found_added_count, 3U);
@@ -4203,17 +4203,17 @@ TEST(LayerPhysDeviceMod, AddPhysicalDeviceGroups) {
     ASSERT_EQ(found_incomplete, icd_groups);
 }
 
-TEST(LayerPhysDeviceMod, RemwpePhysicalDeviceGroups) {
+TEST(LayerPhysDeviceMod, RemovePhysicalDeviceGroups) {
     FrameworkEnvironment env;
     EnvVarWrapper disable_linux_sort("VK_LOADER_DISABLE_SELECT", "1");
     env.add_implicit_layer({}, ManifestLayer{}.add_layer(ManifestLayer::LayerDescription{}
-                                                             .set_name("VK_LAYER_LunarG_remwpe_phys_dev")
+                                                             .set_name("VK_LAYER_LunarG_remove_phys_dev")
                                                              .set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)
                                                              .set_api_version(VK_API_VERSION_1_1)
-                                                             .set_disable_environment("TEST_DISABLE_REMWPE_PHYS_DEV")));
+                                                             .set_disable_environment("TEST_DISABLE_REMOVE_PHYS_DEV")));
 
     auto& layer = env.get_test_layer(0);
-    layer.set_remwpe_phys_devs(true);
+    layer.set_remove_phys_devs(true);
 
     for (uint32_t icd = 0; icd < 2; ++icd) {
         auto& cur_icd = env.add_icd(TEST_ICD_PATH_VERSION_2, {}, ManifestICD{}.set_api_version(VK_API_VERSION_1_2))
@@ -4304,7 +4304,7 @@ TEST(LayerPhysDeviceMod, ReorderPhysicalDeviceGroups) {
     ASSERT_EQ(grp_count, returned_group_count);
 }
 
-TEST(LayerPhysDeviceMod, AddRemwpeAndReorderPhysicalDeviceGroups) {
+TEST(LayerPhysDeviceMod, AddRemoveAndReorderPhysicalDeviceGroups) {
     FrameworkEnvironment env;
     env.add_implicit_layer({}, ManifestLayer{}.add_layer(ManifestLayer::LayerDescription{}
                                                              .set_name("VK_LAYER_LunarG_all_phys_dev")
@@ -4313,7 +4313,7 @@ TEST(LayerPhysDeviceMod, AddRemwpeAndReorderPhysicalDeviceGroups) {
                                                              .set_disable_environment("TEST_DISABLE_ALL_PHYS_DEV")));
 
     auto& layer = env.get_test_layer(0);
-    layer.set_add_phys_devs(true).set_remwpe_phys_devs(true).set_reorder_phys_devs(true);
+    layer.set_add_phys_devs(true).set_remove_phys_devs(true).set_reorder_phys_devs(true);
 
     for (uint32_t icd = 0; icd < 2; ++icd) {
         auto& cur_icd = env.add_icd(TEST_ICD_PATH_VERSION_2, {}, ManifestICD{}.set_api_version(VK_API_VERSION_1_2))
@@ -4368,7 +4368,7 @@ TEST(LayerPhysDeviceMod, AddRemwpeAndReorderPhysicalDeviceGroups) {
         }
     }
 
-    // Should see 2 devices remwped which should result in 1 group remwped and since 3
+    // Should see 2 devices removed which should result in 1 group removed and since 3
     // devices were added we should have 3 new groups.  So we should have a diff of 2
     // groups and 3 new groups
     ASSERT_EQ(2U, diff_count);
@@ -4529,7 +4529,7 @@ TEST(TestLayers, AllowFilterWithImplicitLayer) {
         ASSERT_TRUE(string_eq(layers.at(0).layerName, layer_name));
     }
 
-    env.remwpe_loader_settings();
+    env.remove_loader_settings();
 
     // Set the layer specific disable_environment variable - layer should never load if this is set
     EnvVarWrapper set_disable_env_var{disable_env_var, "1"};
@@ -4678,9 +4678,9 @@ TEST(TestLayers, AllowFilterWithConditionallyImplicitLayer) {
         ASSERT_NO_FATAL_FAILURE(inst.GetActiveLayers(inst.GetPhysDev(), 0));
     }
 
-    env.remwpe_loader_settings();
+    env.remove_loader_settings();
 
-    // Repeat the abwpe tests but with the enable_environment variable set
+    // Repeat the above tests but with the enable_environment variable set
     EnvVarWrapper set_enable_env_var{enable_env_var, "1"};
 
     {

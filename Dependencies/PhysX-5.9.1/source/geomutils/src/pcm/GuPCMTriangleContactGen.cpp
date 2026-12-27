@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -22,9 +22,9 @@ using namespace Gu;
 using namespace aos;
 
 static bool testPolyFaceNormal(const PolygonalData& polyData, const SupportLocalImpl<TriangleV>* triMap, const SupportLocal* polyMap, const FloatVArg contactDist, 
-	FloatV& minWperlap, PxU32& feature, Vec3V& faceNormal, FeatureStatus faceStatus, FeatureStatus& status)
+	FloatV& minOverlap, PxU32& feature, Vec3V& faceNormal, FeatureStatus faceStatus, FeatureStatus& status)
 {
-	FloatV _minWperlap = FMax();
+	FloatV _minOverlap = FMax();
 	PxU32 _feature = 0;
 	Vec3V _faceNormal = faceNormal;
 	FloatV min0, max0;
@@ -54,11 +54,11 @@ static bool testPolyFaceNormal(const PolygonalData& polyData, const SupportLocal
 			if(BAllEqTTTT(con))
 				return false;
 
-			const FloatV tempWperlap = FSub(max0, min1);
+			const FloatV tempOverlap = FSub(max0, min1);
 
-			if(FAllGrtr(_minWperlap, tempWperlap))
+			if(FAllGrtr(_minOverlap, tempOverlap))
 			{
-				_minWperlap = tempWperlap;
+				_minOverlap = tempOverlap;
 				_feature = i;
 				_faceNormal = planeNormal;
 			}
@@ -93,21 +93,21 @@ static bool testPolyFaceNormal(const PolygonalData& polyData, const SupportLocal
 			if(BAllEqTTTT(con))
 				return false;
 
-			const FloatV tempWperlap = FSub(max0, min1);
+			const FloatV tempOverlap = FSub(max0, min1);
 
-			if(FAllGrtr(_minWperlap, tempWperlap))
+			if(FAllGrtr(_minOverlap, tempOverlap))
 			{
-				_minWperlap = tempWperlap;
+				_minOverlap = tempOverlap;
 				_feature = i;
 				_faceNormal = planeN;
 			}
 		} 
 	}
 
-	if(FAllGrtr(minWperlap, FAdd(_minWperlap, eps)))
+	if(FAllGrtr(minOverlap, FAdd(_minOverlap, eps)))
 	{
 		faceNormal = _faceNormal;
-		minWperlap = _minWperlap;
+		minOverlap = _minOverlap;
 		status = faceStatus;
 	}
 
@@ -118,7 +118,7 @@ static bool testPolyFaceNormal(const PolygonalData& polyData, const SupportLocal
 
 //triangle is in the local space of polyData
 static bool testTriangleFaceNormal(const TriangleV& triangle, const PolygonalData& /*polyData*/, const SupportLocalImpl<TriangleV>* /*triMap*/, const SupportLocal* polyMap, const FloatVArg contactDist, 
-	FloatV& minWperlap, PxU32& feature, Vec3V& faceNormal, FeatureStatus faceStatus, FeatureStatus& status)
+	FloatV& minOverlap, PxU32& feature, Vec3V& faceNormal, FeatureStatus faceStatus, FeatureStatus& status)
 {
 	FloatV min1, max1;
 	const FloatV eps = FEps();
@@ -136,7 +136,7 @@ static bool testTriangleFaceNormal(const TriangleV& triangle, const PolygonalDat
 	if(BAllEqTTTT(con))
 		return false;
 
-	minWperlap = FSub(FSub(max0, min1), eps);
+	minOverlap = FSub(FSub(max0, min1), eps);
 	status = faceStatus;
 	feature = 0;
 	faceNormal = triangleLocNormal;
@@ -145,9 +145,9 @@ static bool testTriangleFaceNormal(const TriangleV& triangle, const PolygonalDat
 }
 
 static bool testPolyEdgeNormal(const TriangleV& triangle, const PxU8 triFlags, const PolygonalData& polyData, const SupportLocalImpl<TriangleV>* triMap, const SupportLocal* polyMap, const FloatVArg contactDist,
-	FloatV& minWperlap, Vec3V& minNormal, FeatureStatus edgeStatus, FeatureStatus& status)
+	FloatV& minOverlap, Vec3V& minNormal, FeatureStatus edgeStatus, FeatureStatus& status)
 {
-	FloatV wperlap = minWperlap;
+	FloatV overlap = minOverlap;
 	FloatV min0, max0;
 	FloatV min1, max1;
 	const FloatV zero = FZero();
@@ -215,19 +215,19 @@ static bool testPolyEdgeNormal(const TriangleV& triangle, const PxU8 triFlags, c
 					if(BAllEqTTTT(con))
 						return false;
 
-					const FloatV tempWperlap0 = FSub(max0, min1);
-					const FloatV tempWperlap1 = FSub(max1, min0);
+					const FloatV tempOverlap0 = FSub(max0, min1);
+					const FloatV tempOverlap1 = FSub(max1, min0);
 
-					if(FAllGrtr(wperlap, tempWperlap0))
+					if(FAllGrtr(overlap, tempOverlap0))
 					{
-						wperlap = tempWperlap0;
+						overlap = tempOverlap0;
 						minNormal = n0;
 						status = edgeStatus;
 					}
 
-					if(FAllGrtr(wperlap, tempWperlap1))
+					if(FAllGrtr(overlap, tempOverlap1))
 					{
-						wperlap = tempWperlap1;
+						overlap = tempOverlap1;
 						minNormal = V3Neg(n0);
 						status = edgeStatus;
 					}
@@ -235,14 +235,14 @@ static bool testPolyEdgeNormal(const TriangleV& triangle, const PxU8 triFlags, c
 			}
 		}
 	}
-	minWperlap = wperlap;
+	minOverlap = overlap;
 		
 	return true;
 }
 
 #if BRUTE_FORCE_EDGE_EDGE
 static bool testPolyEdgeNormalBruteForce(const TriangleV& triangle, PxU8 triFlags, const PolygonalData& polyData, const SupportLocalImpl<TriangleV>* triMap, const SupportLocal* polyMap, const FloatVArg contactDist,
-	FloatV& minWperlap, Vec3V& minNormal, FeatureStatus edgeStatus, FeatureStatus& status)
+	FloatV& minOverlap, Vec3V& minNormal, FeatureStatus edgeStatus, FeatureStatus& status)
 {
 	PX_UNUSED(triFlags);
 	FloatV min0, max0;
@@ -295,11 +295,11 @@ static bool testPolyEdgeNormalBruteForce(const TriangleV& triangle, PxU8 triFlag
 					if(BAllEqTTTT(con))
 						return false;
 
-					const FloatV tempWperlap = FSub(max0, min1);
+					const FloatV tempOverlap = FSub(max0, min1);
 
-					if (FAllGrtr(bestDist, tempWperlap))
+					if (FAllGrtr(bestDist, tempOverlap))
 					{
-						bestDist = tempWperlap;
+						bestDist = tempOverlap;
 						bestAxis = n0;
 						bestPolyIndex = i;
 						bestStart = lStart;
@@ -312,9 +312,9 @@ static bool testPolyEdgeNormalBruteForce(const TriangleV& triangle, PxU8 triFlag
 		}
 	}
 
-	if (FAllGrtr(minWperlap, bestDist))
+	if (FAllGrtr(minOverlap, bestDist))
 	{
-		minWperlap = bestDist;
+		minOverlap = bestDist;
 		minNormal = bestAxis;
 		status = edgeStatus;
 	}
@@ -323,7 +323,7 @@ static bool testPolyEdgeNormalBruteForce(const TriangleV& triangle, PxU8 triFlag
 }
 
 static bool testPolyEdgeNormalBruteForceVertsByEdges(const TriangleV& triangle, PxU8 triFlags, const PolygonalData& polyData, const SupportLocalImpl<TriangleV>* triMap, const SupportLocal* polyMap, const FloatVArg contactDist,
-	FloatV& minWperlap, Vec3V& minNormal, FeatureStatus edgeStatus, FeatureStatus& status, PxU32& bestEdgeIndex, PxI8& bestTriStart, PxI8& bestTriEnd)
+	FloatV& minOverlap, Vec3V& minNormal, FeatureStatus edgeStatus, FeatureStatus& status, PxU32& bestEdgeIndex, PxI8& bestTriStart, PxI8& bestTriEnd)
 {
 	PX_UNUSED(triFlags);
 
@@ -388,9 +388,9 @@ static bool testPolyEdgeNormalBruteForceVertsByEdges(const TriangleV& triangle, 
 		}
 	}
 
-	if (FAllGrtr(minWperlap, bestDist))
+	if (FAllGrtr(minOverlap, bestDist))
 	{
-		minWperlap = bestDist;
+		minOverlap = bestDist;
 		minNormal = bestAxis;
 		status = edgeStatus;
 
@@ -423,7 +423,7 @@ static bool isMinkowskiFace(const Vec3V& A, const Vec3V& B, const Vec3V& B_x_A, 
 
 #define SAT_VARIFY	0
 static bool testPolyEdgeNormalGaussMap(const TriangleV& triangle, PxU8 /*triFlags*/, const PolygonalData& polyData, const SupportLocalImpl<TriangleV>* /*triMap*/, const SupportLocal* polyMap, const FloatVArg contactDist,
-	FloatV& minWperlap, Vec3V& minNormal, FeatureStatus edgeStatus, FeatureStatus& status, PxU32& gaussMapBestEdgeIndex, PxI8& gaussMapBestTriStart, PxI8& gaussMapBestTriEnd)
+	FloatV& minOverlap, Vec3V& minNormal, FeatureStatus edgeStatus, FeatureStatus& status, PxU32& gaussMapBestEdgeIndex, PxI8& gaussMapBestTriStart, PxI8& gaussMapBestTriEnd)
 {
 	const FloatV zero = FZero();
 
@@ -538,9 +538,9 @@ static bool testPolyEdgeNormalGaussMap(const TriangleV& triangle, PxU8 /*triFlag
 		}
 	}
 
-	if (FAllGrtr(minWperlap, bestDist))
+	if (FAllGrtr(minOverlap, bestDist))
 	{
-		minWperlap = bestDist;
+		minOverlap = bestDist;
 		minNormal = bestAxis;
 		status = edgeStatus;
 	}
@@ -996,19 +996,19 @@ bool Gu::PCMConvexVsMeshContactGeneration::generateTriangleFullContactManifold(c
 	const FloatVArg contactDist, Vec3V& patchNormal)
 {
 	FeatureStatus status = POLYDATA0;
-	FloatV minWperlap = FMax();
+	FloatV minOverlap = FMax();
 	//minNormal will be in the local space of polyData
 	Vec3V minNormal = V3Zero();
 
 	PxU32 feature0;
-	if(!testTriangleFaceNormal(localTriangle, polyData, localTriMap, polyMap, contactDist, minWperlap, feature0, minNormal, POLYDATA0, status))
+	if(!testTriangleFaceNormal(localTriangle, polyData, localTriMap, polyMap, contactDist, minOverlap, feature0, minNormal, POLYDATA0, status))
 		return false;
 
 	PxU32 feature1;
-	if(!testPolyFaceNormal(polyData, localTriMap, polyMap, contactDist, minWperlap, feature1, minNormal, POLYDATA1, status))
+	if(!testPolyFaceNormal(polyData, localTriMap, polyMap, contactDist, minOverlap, feature1, minNormal, POLYDATA1, status))
 		return false;
 
-	if(!testPolyEdgeNormal(localTriangle, triFlags, polyData, localTriMap, polyMap, contactDist, minWperlap, minNormal, EDGE, status))
+	if(!testPolyEdgeNormal(localTriangle, triFlags, polyData, localTriMap, polyMap, contactDist, minOverlap, minNormal, EDGE, status))
 		return false;
 
 	const Vec3V triNormal = localTriangle.normal();
@@ -1096,19 +1096,19 @@ bool Gu::PCMConvexVsMeshContactGeneration::generateTriangleFullContactManifold(c
 	PX_UNUSED(threshold);
 	{
 		FeatureStatus status = POLYDATA0;
-		FloatV minWperlap = FMax();
+		FloatV minOverlap = FMax();
 		//minNormal will be in the local space of polyData
 		Vec3V minNormal = V3Zero();
 
 		PxU32 feature0;
-		if(!testTriangleFaceNormal(localTriangle, polyData, localTriMap, polyMap, contactDist, minWperlap, feature0, minNormal, POLYDATA0, status))
+		if(!testTriangleFaceNormal(localTriangle, polyData, localTriMap, polyMap, contactDist, minOverlap, feature0, minNormal, POLYDATA0, status))
 			return false;
 			
 		PxU32 feature1;
-		if(!testPolyFaceNormal(polyData, localTriMap, polyMap, contactDist, minWperlap, feature1, minNormal, POLYDATA1, status))
+		if(!testPolyFaceNormal(polyData, localTriMap, polyMap, contactDist, minOverlap, feature1, minNormal, POLYDATA1, status))
 			return false;
 
-		if(!testPolyEdgeNormal(localTriangle, triFlags, polyData, localTriMap, polyMap, contactDist, minWperlap, minNormal, EDGE, status))
+		if(!testPolyEdgeNormal(localTriangle, triFlags, polyData, localTriMap, polyMap, contactDist, minOverlap, minNormal, EDGE, status))
 			return false;
 
 		const Vec3V triNormal = localTriangle.normal();

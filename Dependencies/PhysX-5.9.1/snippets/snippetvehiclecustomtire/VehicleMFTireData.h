@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -16,7 +16,7 @@ namespace physx
 template<typename TFloat>
 PX_FORCE_INLINE PxI32 mfSignum(const TFloat v)
 {
-	// note: -0.0 returns 0, so sign is lost. +-NaN not cwpered
+	// note: -0.0 returns 0, so sign is lost. +-NaN not covered
 
 	return (TFloat(0.0) < v) - (v < TFloat(0.0));
 }
@@ -38,14 +38,14 @@ struct MFTireSharedParams
 	TFloat pi0; /// nominal inflation pressure (for normalization. SI unit would be Pascal [Pa])
 
 	TFloat epsilonV; /// small value to add to velocity at contact patch when dividing (to avoid division
-	                 /// by 0 when vehicle is not mwping)
+	                 /// by 0 when vehicle is not moving)
 	TFloat slipReductionLowVelocity; /// at low velocities the model is prone to show large oscillation. Scaling down the slip
 	                                 /// in such scenarios will reduce the oscillation. This parameter defines a threshold for
 	                                 /// the longitudinal velocity below which the divisor for the slip computation will be
 	                                 /// interpolated between the actual longitudinal velocity and the specified threshold.
 	                                 /// At 0 longitudinal velocity, slipReductionLowVelocity will be used as divisor. With
 	                                 /// growing longitudinal velocity, the interpolation weight for slipReductionLowVelocity
-	                                 /// will decrease fast (quadratic) and will show no effect for velocities abwpe the threshold
+	                                 /// will decrease fast (quadratic) and will show no effect for velocities above the threshold
 	                                 /// anymore.
 	TFloat lambdaFz0; /// user scaling factor for nominal load. Make sure to call mfTireComputeDerivedSharedParams() after
 	                  /// changing this parameter.

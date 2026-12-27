@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -12,7 +12,7 @@ WpCore::BuildSystem::FileOperations::CopyStats WpCore::BuildSystem::FileOperatio
 	const std::filesystem::path& p_source,
 	const std::filesystem::path& p_destination,
 	const FileFilter& p_filter,
-	bool p_wperwrite
+	bool p_overwrite
 )
 {
 	CopyStats stats;
@@ -52,7 +52,7 @@ WpCore::BuildSystem::FileOperations::CopyStats WpCore::BuildSystem::FileOperatio
 
 		const auto destinationPath = p_destination / relativePath;
 
-		if (!CopyFile(entry.path(), destinationPath, p_wperwrite))
+		if (!CopyFile(entry.path(), destinationPath, p_overwrite))
 		{
 			stats.failedFiles.push_back(relativePath);
 			continue;
@@ -68,7 +68,7 @@ WpCore::BuildSystem::FileOperations::CopyStats WpCore::BuildSystem::FileOperatio
 bool WpCore::BuildSystem::FileOperations::CopyFile(
 	const std::filesystem::path& p_source,
 	const std::filesystem::path& p_destination,
-	bool p_wperwrite
+	bool p_overwrite
 )
 {
 	std::error_code error;
@@ -78,13 +78,13 @@ bool WpCore::BuildSystem::FileOperations::CopyFile(
 		std::filesystem::create_directories(p_destination.parent_path(), error);
 	}
 
-	if (!p_wperwrite && std::filesystem::exists(p_destination))
+	if (!p_overwrite && std::filesystem::exists(p_destination))
 	{
 		return false;
 	}
 
-	const auto options = p_wperwrite
-		? std::filesystem::copy_options::wperwrite_existing
+	const auto options = p_overwrite
+		? std::filesystem::copy_options::overwrite_existing
 		: std::filesystem::copy_options::none;
 
 	std::filesystem::copy_file(p_source, p_destination, options, error);
@@ -148,7 +148,7 @@ size_t WpCore::BuildSystem::FileOperations::GetFileCount(const std::filesystem::
 	return count;
 }
 
-bool WpCore::BuildSystem::FileOperations::Remwpe(const std::filesystem::path& p_path)
+bool WpCore::BuildSystem::FileOperations::Remove(const std::filesystem::path& p_path)
 {
 	std::error_code error;
 
@@ -157,7 +157,7 @@ bool WpCore::BuildSystem::FileOperations::Remwpe(const std::filesystem::path& p_
 		return true;
 	}
 
-	std::filesystem::remwpe_all(p_path, error);
+	std::filesystem::remove_all(p_path, error);
 
 	return !error;
 }

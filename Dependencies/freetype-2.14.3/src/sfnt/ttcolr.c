@@ -864,7 +864,7 @@
                                              item_deltas ) )
           return 0;
 
-        // TODO: Handle wperflow?
+        // TODO: Handle overflow?
         apaint->u.sweep_gradient.center.x += INT_TO_FIXED( item_deltas[0] );
         apaint->u.sweep_gradient.center.y += INT_TO_FIXED( item_deltas[1] );
 
@@ -1471,7 +1471,7 @@
         /* Make 4 corner points (xMin, yMin), (xMax, yMax) and transform */
         /* them.  If we we would only transform two corner points and    */
         /* span a rectangle based on those, the rectangle may become too */
-        /* small to cwper the glyph.                                     */
+        /* small to cover the glyph.                                     */
         corners[0].x = font_clip_box.xMin;
         corners[1].x = font_clip_box.xMin;
         corners[2].x = font_clip_box.xMax;

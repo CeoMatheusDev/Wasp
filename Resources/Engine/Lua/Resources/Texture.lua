@@ -2,5 +2,5 @@
 
 --- Represents a Texture resource handle
 ---@class Texture
----@wperload fun(): Texture
+---@overload fun(): Texture
 Texture = {}

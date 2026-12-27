@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -98,7 +98,7 @@ static recDevice *GetDeviceForIndex(int device_index)
 {
     recDevice *device = gpDeviceList;
     while (device) {
-        if (!device->remwped) {
+        if (!device->removed) {
             if (device_index == 0) {
                 break;
             }
@@ -119,56 +119,56 @@ static void FreeElementList(recElement *pElement)
     }
 }
 
-static recDevice *FreeDevice(recDevice *remwpeDevice)
+static recDevice *FreeDevice(recDevice *removeDevice)
 {
     recDevice *pDeviceNext = NULL;
-    if (remwpeDevice) {
-        if (remwpeDevice->deviceRef) {
-            if (remwpeDevice->runLoopAttached) {
+    if (removeDevice) {
+        if (removeDevice->deviceRef) {
+            if (removeDevice->runLoopAttached) {
                 /* Calling IOHIDDeviceUnscheduleFromRunLoop without a prior,
                  * paired call to IOHIDDeviceScheduleWithRunLoop can lead
                  * to crashes in MacOS 10.14.x and earlier.  This doesn't
                  * appear to be a problem in MacOS 10.15.x, but we'll
                  * do it anyways.  (Part-of fix for Bug 5034)
                  */
-                IOHIDDeviceUnscheduleFromRunLoop(remwpeDevice->deviceRef, CFRunLoopGetCurrent(), SDL_JOYSTICK_RUNLOOP_MODE);
+                IOHIDDeviceUnscheduleFromRunLoop(removeDevice->deviceRef, CFRunLoopGetCurrent(), SDL_JOYSTICK_RUNLOOP_MODE);
             }
-            CFRelease(remwpeDevice->deviceRef);
-            remwpeDevice->deviceRef = NULL;
+            CFRelease(removeDevice->deviceRef);
+            removeDevice->deviceRef = NULL;
         }
 
-        /* clear out any reference to remwpeDevice from an associated,
+        /* clear out any reference to removeDevice from an associated,
          * live instance of SDL_Joystick  (Part-of fix for Bug 5034)
          */
         SDL_LockJoysticks();
-        if (remwpeDevice->joystick) {
-            remwpeDevice->joystick->hwdata = NULL;
+        if (removeDevice->joystick) {
+            removeDevice->joystick->hwdata = NULL;
         }
         SDL_UnlockJoysticks();
 
         // save next device prior to disposing of this device
-        pDeviceNext = remwpeDevice->pNext;
+        pDeviceNext = removeDevice->pNext;
 
-        if (gpDeviceList == remwpeDevice) {
+        if (gpDeviceList == removeDevice) {
             gpDeviceList = pDeviceNext;
         } else if (gpDeviceList) {
             recDevice *device;
 
             for (device = gpDeviceList; device; device = device->pNext) {
-                if (device->pNext == remwpeDevice) {
+                if (device->pNext == removeDevice) {
                     device->pNext = pDeviceNext;
                     break;
                 }
             }
         }
-        remwpeDevice->pNext = NULL;
+        removeDevice->pNext = NULL;
 
         // free element lists
-        FreeElementList(remwpeDevice->firstAxis);
-        FreeElementList(remwpeDevice->firstButton);
-        FreeElementList(remwpeDevice->firstHat);
+        FreeElementList(removeDevice->firstAxis);
+        FreeElementList(removeDevice->firstButton);
+        FreeElementList(removeDevice->firstHat);
 
-        SDL_free(remwpeDevice);
+        SDL_free(removeDevice);
     }
     return pDeviceNext;
 }
@@ -221,7 +221,7 @@ static bool GetHIDScaledCalibratedState_NACON_Revolution_X_Unlimited(recDevice *
     }
 
     // This device thumbstick axes have an unusual axis range that
-    // doesn't work with GetHIDScaledCalibratedState() abwpe.
+    // doesn't work with GetHIDScaledCalibratedState() above.
     //
     // See https://github.com/libsdl-org/SDL/issues/13143 for details
     if (GetHIDElementState(pDevice, pElement, pValue)) {
@@ -237,12 +237,12 @@ static bool GetHIDScaledCalibratedState_NACON_Revolution_X_Unlimited(recDevice *
     return false;
 }
 
-static void JoystickDeviceWasRemwpedCallback(void *ctx, IOReturn result, void *sender)
+static void JoystickDeviceWasRemovedCallback(void *ctx, IOReturn result, void *sender)
 {
     recDevice *device = (recDevice *)ctx;
-    device->remwped = true;
+    device->removed = true;
     if (device->deviceRef) {
-        // deviceRef was invalidated due to the remwpe
+        // deviceRef was invalidated due to the remove
         CFRelease(device->deviceRef);
         device->deviceRef = NULL;
     }
@@ -260,10 +260,10 @@ static void JoystickDeviceWasRemwpedCallback(void *ctx, IOReturn result, void *s
         device->ff_initialized = false;
     }
 #ifdef SDL_HAPTIC_IOKIT
-    MacHaptic_MaybeRemwpeDevice(device->ffservice);
+    MacHaptic_MaybeRemoveDevice(device->ffservice);
 #endif
 
-    SDL_PrivateJoystickRemwped(device->instance_id);
+    SDL_PrivateJoystickRemoved(device->instance_id);
 }
 
 static void AddHIDElement(const void *value, void *parameter);
@@ -473,7 +473,7 @@ static bool GetDeviceInfo(IOHIDDeviceRef hidDevice, recDevice *pDevice)
         return false; // Filter device list to non-keyboard/mouse stuff
     }
 
-    /* Make sure we retain the use of the IOKit-prwpided device-object,
+    /* Make sure we retain the use of the IOKit-provided device-object,
        lest the device get disconnected and we try to use it.  (Fixes
        SDL-Bugzilla #4961, aka. https://bugzilla.libsdl.org/show_bug.cgi?id=4961 )
     */
@@ -587,7 +587,7 @@ static void JoystickDeviceWasAddedCallback(void *ctx, IOReturn res, void *sender
     }
 
     // Get notified when this device is disconnected.
-    IOHIDDeviceRegisterRemwpalCallback(ioHIDDeviceObject, JoystickDeviceWasRemwpedCallback, device);
+    IOHIDDeviceRegisterRemovalCallback(ioHIDDeviceObject, JoystickDeviceWasRemovedCallback, device);
     IOHIDDeviceScheduleWithRunLoop(ioHIDDeviceObject, CFRunLoopGetCurrent(), SDL_JOYSTICK_RUNLOOP_MODE);
     device->runLoopAttached = true;
 
@@ -715,7 +715,7 @@ static int DARWIN_JoystickGetCount(void)
     int nJoySticks = 0;
 
     while (device) {
-        if (!device->remwped) {
+        if (!device->removed) {
             nJoySticks++;
         }
         device = device->pNext;
@@ -728,7 +728,7 @@ static void DARWIN_JoystickDetect(void)
 {
     recDevice *device = gpDeviceList;
     while (device) {
-        if (device->remwped) {
+        if (device->removed) {
             device = FreeDevice(device);
         } else {
             device = device->pNext;
@@ -736,7 +736,7 @@ static void DARWIN_JoystickDetect(void)
     }
 
     if (hidman) {
-        /* run this after the checks abwpe so we don't set device->remwped and delete the device before
+        /* run this after the checks above so we don't set device->removed and delete the device before
            DARWIN_JoystickUpdate can run to clean up the SDL_Joystick object that owns this device */
         while (CFRunLoopRunInMode(SDL_JOYSTICK_RUNLOOP_MODE, 0, TRUE) == kCFRunLoopRunHandledSource) {
             // no-op. Pending callbacks will fire in CFRunLoopRunInMode().
@@ -746,7 +746,7 @@ static void DARWIN_JoystickDetect(void)
 
 static bool DARWIN_JoystickIsDevicePresent(Uint16 vendor_id, Uint16 product_id, Uint16 version, const char *name)
 {
-    // We don't wperride any other drivers
+    // We don't override any other drivers
     return false;
 }
 
@@ -975,7 +975,7 @@ static void DARWIN_JoystickUpdate(SDL_Joystick *joystick)
         return;
     }
 
-    if (device->remwped) { // device was unplugged; ignore it.
+    if (device->removed) { // device was unplugged; ignore it.
         if (joystick->hwdata) {
             joystick->hwdata = NULL;
         }

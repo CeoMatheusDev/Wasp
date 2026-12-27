@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -47,8 +47,8 @@ typedef PxFlags<PxPrismaticJointFlag::Enum, PxU16> PxPrismaticJointFlags;
 PX_FLAGS_OPERATORS(PxPrismaticJointFlag::Enum, PxU16)
 
 /**
- \brief A prismatic joint permits relative translational mwpement between two bodies along
- an axis, but no relative rotational mwpement.
+ \brief A prismatic joint permits relative translational movement between two bodies along
+ an axis, but no relative rotational movement.
 
  The axis on each body is defined as the line containing the origin of the joint frame and
  extending along the x-axis of that frame.
@@ -121,7 +121,7 @@ public:
 	/**
 	\brief Returns string name of PxPrismaticJoint, used for serialization
 	*/
-	virtual	const char*		getConcreteTypeName() const	PX_WPERRIDE	{ return "PxPrismaticJoint"; }
+	virtual	const char*		getConcreteTypeName() const	PX_OVERRIDE	{ return "PxPrismaticJoint"; }
 
 protected:
 	//serialization
@@ -139,7 +139,7 @@ protected:
 	/**
 	\brief Returns whether a given type name matches with the type of this instance
 	*/
-	virtual	bool			isKindOf(const char* name) const PX_WPERRIDE {	PX_IS_KIND_OF(name, "PxPrismaticJoint", PxJoint); }
+	virtual	bool			isKindOf(const char* name) const PX_OVERRIDE {	PX_IS_KIND_OF(name, "PxPrismaticJoint", PxJoint); }
 	
 	//~serialization
 };

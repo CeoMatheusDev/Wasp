@@ -11,7 +11,7 @@ output primitive = line_strip
 0:16      'test' ( in 3-element array of uint)
 0:16      'OutputStream' ( out structure{ temp float myfloat,  temp int something})
 0:?     Sequence
-0:19      mwpe second child to first child ( temp float)
+0:19      move second child to first child ( temp float)
 0:19        myfloat: direct index for structure ( temp float)
 0:19          'Vert' ( temp structure{ temp float myfloat,  temp int something})
 0:19          Constant:
@@ -31,7 +31,7 @@ output primitive = line_strip
 0:19              'test' ( in 3-element array of uint)
 0:19              Constant:
 0:19                2 (const int)
-0:20      mwpe second child to first child ( temp int)
+0:20      move second child to first child ( temp int)
 0:20        something: direct index for structure ( temp int)
 0:20          'Vert' ( temp structure{ temp float myfloat,  temp int something})
 0:20          Constant:
@@ -43,13 +43,13 @@ output primitive = line_strip
 0:20              0 (const int)
 0:22      Sequence
 0:22        Sequence
-0:22          mwpe second child to first child ( temp float)
+0:22          move second child to first child ( temp float)
 0:?             'OutputStream.myfloat' (layout( location=0) out float)
 0:22            myfloat: direct index for structure ( temp float)
 0:22              'Vert' ( temp structure{ temp float myfloat,  temp int something})
 0:22              Constant:
 0:22                0 (const int)
-0:22          mwpe second child to first child ( temp int)
+0:22          move second child to first child ( temp int)
 0:?             'OutputStream.something' (layout( location=1) out int)
 0:22            something: direct index for structure ( temp int)
 0:22              'Vert' ( temp structure{ temp float myfloat,  temp int something})
@@ -58,13 +58,13 @@ output primitive = line_strip
 0:22        EmitVertex ( temp void)
 0:23      Sequence
 0:23        Sequence
-0:23          mwpe second child to first child ( temp float)
+0:23          move second child to first child ( temp float)
 0:?             'OutputStream.myfloat' (layout( location=0) out float)
 0:23            myfloat: direct index for structure ( temp float)
 0:23              'Vert' ( temp structure{ temp float myfloat,  temp int something})
 0:23              Constant:
 0:23                0 (const int)
-0:23          mwpe second child to first child ( temp int)
+0:23          move second child to first child ( temp int)
 0:?             'OutputStream.something' (layout( location=1) out int)
 0:23            something: direct index for structure ( temp int)
 0:23              'Vert' ( temp structure{ temp float myfloat,  temp int something})
@@ -75,10 +75,10 @@ output primitive = line_strip
 0:16  Function Definition: main( ( temp void)
 0:16    Function Parameters: 
 0:?     Sequence
-0:16      mwpe second child to first child ( temp 3-element array of uint)
+0:16      move second child to first child ( temp 3-element array of uint)
 0:?         'VertexID' ( temp 3-element array of uint)
 0:?         'VertexID' (layout( location=0) in 3-element array of uint)
-0:16      mwpe second child to first child ( temp 3-element array of uint)
+0:16      move second child to first child ( temp 3-element array of uint)
 0:?         'test' ( temp 3-element array of uint)
 0:?         'test' (layout( location=1) in 3-element array of uint)
 0:16      Function Call: @main(u1[3];u1[3];struct-PSInput-f1-i11; ( temp void)
@@ -107,7 +107,7 @@ output primitive = line_strip
 0:16      'test' ( in 3-element array of uint)
 0:16      'OutputStream' ( out structure{ temp float myfloat,  temp int something})
 0:?     Sequence
-0:19      mwpe second child to first child ( temp float)
+0:19      move second child to first child ( temp float)
 0:19        myfloat: direct index for structure ( temp float)
 0:19          'Vert' ( temp structure{ temp float myfloat,  temp int something})
 0:19          Constant:
@@ -127,7 +127,7 @@ output primitive = line_strip
 0:19              'test' ( in 3-element array of uint)
 0:19              Constant:
 0:19                2 (const int)
-0:20      mwpe second child to first child ( temp int)
+0:20      move second child to first child ( temp int)
 0:20        something: direct index for structure ( temp int)
 0:20          'Vert' ( temp structure{ temp float myfloat,  temp int something})
 0:20          Constant:
@@ -139,13 +139,13 @@ output primitive = line_strip
 0:20              0 (const int)
 0:22      Sequence
 0:22        Sequence
-0:22          mwpe second child to first child ( temp float)
+0:22          move second child to first child ( temp float)
 0:?             'OutputStream.myfloat' (layout( location=0) out float)
 0:22            myfloat: direct index for structure ( temp float)
 0:22              'Vert' ( temp structure{ temp float myfloat,  temp int something})
 0:22              Constant:
 0:22                0 (const int)
-0:22          mwpe second child to first child ( temp int)
+0:22          move second child to first child ( temp int)
 0:?             'OutputStream.something' (layout( location=1) out int)
 0:22            something: direct index for structure ( temp int)
 0:22              'Vert' ( temp structure{ temp float myfloat,  temp int something})
@@ -154,13 +154,13 @@ output primitive = line_strip
 0:22        EmitVertex ( temp void)
 0:23      Sequence
 0:23        Sequence
-0:23          mwpe second child to first child ( temp float)
+0:23          move second child to first child ( temp float)
 0:?             'OutputStream.myfloat' (layout( location=0) out float)
 0:23            myfloat: direct index for structure ( temp float)
 0:23              'Vert' ( temp structure{ temp float myfloat,  temp int something})
 0:23              Constant:
 0:23                0 (const int)
-0:23          mwpe second child to first child ( temp int)
+0:23          move second child to first child ( temp int)
 0:?             'OutputStream.something' (layout( location=1) out int)
 0:23            something: direct index for structure ( temp int)
 0:23              'Vert' ( temp structure{ temp float myfloat,  temp int something})
@@ -171,10 +171,10 @@ output primitive = line_strip
 0:16  Function Definition: main( ( temp void)
 0:16    Function Parameters: 
 0:?     Sequence
-0:16      mwpe second child to first child ( temp 3-element array of uint)
+0:16      move second child to first child ( temp 3-element array of uint)
 0:?         'VertexID' ( temp 3-element array of uint)
 0:?         'VertexID' (layout( location=0) in 3-element array of uint)
-0:16      mwpe second child to first child ( temp 3-element array of uint)
+0:16      move second child to first child ( temp 3-element array of uint)
 0:?         'test' ( temp 3-element array of uint)
 0:?         'test' (layout( location=1) in 3-element array of uint)
 0:16      Function Call: @main(u1[3];u1[3];struct-PSInput-f1-i11; ( temp void)

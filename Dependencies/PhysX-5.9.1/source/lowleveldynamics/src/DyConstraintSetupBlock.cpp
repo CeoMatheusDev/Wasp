@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -103,7 +103,7 @@ PxConstraintAllocator& allocator, PxU32 maxRows)
 
 		preprocessRows(sorted, desc.rows, angSqrtInvInertia0 + numRows, angSqrtInvInertia1 + numRows, desc.numRows, 
 			desc.data0->sqrtInvInertia, desc.data1->sqrtInvInertia, desc.data0->invMass, desc.data1->invMass, 
-			desc.invMassScales, desc.disablePreprocessing, desc.imprwpedSlerp);
+			desc.invMassScales, desc.disablePreprocessing, desc.improvedSlerp);
 
 		numRows += desc.numRows;
 	}
@@ -248,7 +248,7 @@ PxConstraintAllocator& allocator, PxU32 maxRows)
 		header->count2 = PxTo8(constraintDescs[2].numRows);
 		header->count3 = PxTo8(constraintDescs[3].numRows);
 
-		//Now we loop wper the constraints and build the results...
+		//Now we loop over the constraints and build the results...
 
 		PxU32 index0 = 0;
 		PxU32 endIndex0 = constraintDescs[0].numRows - 1;

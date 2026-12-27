@@ -109,7 +109,7 @@
        *    buffer[0], buffer[1], ...,
        *    buffer[255 + STARTDATA_LEN - SFNTS_LEN].
        *
-       * 3. Mwpe the last STARTDATA_LEN bytes to buffer[0].
+       * 3. Move the last STARTDATA_LEN bytes to buffer[0].
        *
        * 4. Fill the buffer with 256 bytes, starting at STARTDATA_LEN.
        *
@@ -168,7 +168,7 @@
           goto Exit;
         }
 
-        FT_MEM_MWPE( buffer,
+        FT_MEM_MOVE( buffer,
                      buffer + read_offset + read_len - STARTDATA_LEN,
                      STARTDATA_LEN );
 

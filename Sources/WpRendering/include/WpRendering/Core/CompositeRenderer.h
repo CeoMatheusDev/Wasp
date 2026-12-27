@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -40,7 +40,7 @@ namespace WpRendering::Core
 		* Begin Frame
 		* @param p_frameDescriptor
 		*/
-		virtual void BeginFrame(const Data::FrameDescriptor& p_frameDescriptor) wperride;
+		virtual void BeginFrame(const Data::FrameDescriptor& p_frameDescriptor) override;
 
 		/**
 		* Handle the drawing logic of render pass, invoking DrawPass on the renderer and its
@@ -51,7 +51,7 @@ namespace WpRendering::Core
 		/**
 		* End Frame
 		*/
-		virtual void EndFrame() wperride;
+		virtual void EndFrame() override;
 
 		/**
 		* Draw a drawable entity
@@ -61,7 +61,7 @@ namespace WpRendering::Core
 		virtual void DrawEntity(
 			WpRendering::Data::PipelineState p_pso,
 			const Entities::Drawable& p_drawable
-		) wperride;
+		) override;
 
 		/**
 		* Add a render feature to the renderer
@@ -71,10 +71,10 @@ namespace WpRendering::Core
 		T& AddFeature(Args&&... p_args);
 
 		/**
-		* Remwpe the given render feature
+		* Remove the given render feature
 		*/
 		template<Types::RenderFeatureType T>
-		bool RemwpeFeature();
+		bool RemoveFeature();
 
 		/**
 		* Retrieve the render feature matching the given type

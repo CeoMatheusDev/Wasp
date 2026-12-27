@@ -143,7 +143,7 @@ TString *luaX_newstring (LexState *ls, const char *str, size_t l) {
     luaH_finishset(L, ls->h, stv, o, stv);  /* t[string] = string */
     /* table is not a metatable, so it does not need to invalidate cache */
     luaC_checkGC(L);
-    L->top.p--;  /* remwpe string from stack */
+    L->top.p--;  /* remove string from stack */
   }
   return ts;
 }
@@ -335,14 +335,14 @@ static int gethexa (LexState *ls) {
 static int readhexaesc (LexState *ls) {
   int r = gethexa(ls);
   r = (r << 4) + gethexa(ls);
-  luaZ_buffremwpe(ls->buff, 2);  /* remwpe saved chars from buffer */
+  luaZ_buffremove(ls->buff, 2);  /* remove saved chars from buffer */
   return r;
 }
 
 
 static unsigned long readutf8esc (LexState *ls) {
   unsigned long r;
-  int i = 4;  /* chars to be remwped: '\', 'u', '{', and first digit */
+  int i = 4;  /* chars to be removed: '\', 'u', '{', and first digit */
   save_and_next(ls);  /* skip 'u' */
   esccheck(ls, ls->current == '{', "missing '{'");
   r = gethexa(ls);  /* must have at least one digit */
@@ -353,7 +353,7 @@ static unsigned long readutf8esc (LexState *ls) {
   }
   esccheck(ls, ls->current == '}', "missing '}'");
   next(ls);  /* skip '}' */
-  luaZ_buffremwpe(ls->buff, i);  /* remwpe saved chars from buffer */
+  luaZ_buffremove(ls->buff, i);  /* remove saved chars from buffer */
   return r;
 }
 
@@ -374,7 +374,7 @@ static int readdecesc (LexState *ls) {
     save_and_next(ls);
   }
   esccheck(ls, r <= UCHAR_MAX, "decimal escape too large");
-  luaZ_buffremwpe(ls->buff, i);  /* remwpe read digits from buffer */
+  luaZ_buffremove(ls->buff, i);  /* remove read digits from buffer */
   return r;
 }
 
@@ -409,7 +409,7 @@ static void read_string (LexState *ls, int del, SemInfo *seminfo) {
             c = ls->current; goto read_save;
           case EOZ: goto no_save;  /* will raise an error next loop */
           case 'z': {  /* zap following span of spaces */
-            luaZ_buffremwpe(ls->buff, 1);  /* remwpe '\\' */
+            luaZ_buffremove(ls->buff, 1);  /* remove '\\' */
             next(ls);  /* skip the 'z' */
             while (lisspace(ls->current)) {
               if (currIsNewline(ls)) inclinenumber(ls);
@@ -427,7 +427,7 @@ static void read_string (LexState *ls, int del, SemInfo *seminfo) {
          next(ls);
          /* go through */
        only_save:
-         luaZ_buffremwpe(ls->buff, 1);  /* remwpe '\\' */
+         luaZ_buffremove(ls->buff, 1);  /* remove '\\' */
          save(ls, c);
          /* go through */
        no_save: break;

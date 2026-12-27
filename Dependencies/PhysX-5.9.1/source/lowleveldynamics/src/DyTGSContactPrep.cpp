@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -38,7 +38,7 @@ namespace Dy
 		PX_ASSERT(0 == _numFrictionPatches);
 		PX_ASSERT(0 == _axisConstraintCount);
 
-		// PT: use local vars to remwpe LHS
+		// PT: use local vars to remove LHS
 		PxU32 solverConstraintByteSize = 0;
 		PxU32 numFrictionPatches = 0;
 		PxU32 axisConstraintCount = 0;
@@ -208,7 +208,7 @@ namespace Dy
 
 	Cm::SpatialVectorV createImpulseResponseVector(const aos::Vec3V& linear, const aos::Vec3V& angular, const SolverExtBodyStep& body)
 	{
-		// See comment in non-SIMD version abwpe
+		// See comment in non-SIMD version above
 		if (body.isRigidDynamic())
 		{
 			return Cm::SpatialVectorV(linear, M33MulV3(M33Load(body.mTxI->sqrtInvInertia), angular));
@@ -281,7 +281,7 @@ namespace Dy
 			}
 			else
 			{
-				// See comment in non-SIMD version further abwpe
+				// See comment in non-SIMD version further above
 
 				deltaV.linear = V3Zero();
 				deltaV.angular = V3Zero();
@@ -1314,7 +1314,7 @@ namespace Dy
 
 		const bool useExtContacts = (desc.linkIndexA != PxSolverConstraintDesc::RIGID_BODY || desc.linkIndexB != PxSolverConstraintDesc::RIGID_BODY);
 
-		desc.constraintLengthWper16 = 0;
+		desc.constraintLengthOver16 = 0;
 
 		if (contactDesc.numContacts == 0)
 		{
@@ -1329,12 +1329,12 @@ namespace Dy
 			getFrictionPatches(c, contactDesc.frictionPtr, contactDesc.frictionCount, contactDesc.bodyFrame0, contactDesc.bodyFrame1, correlationDistance);
 		}
 
-		bool wperflow = !createContactPatches(c, contactDesc.contacts, contactDesc.numContacts, PXC_SAME_NORMAL);
-		wperflow = correlatePatches(c, contactDesc.contacts, contactDesc.bodyFrame0, contactDesc.bodyFrame1, PXC_SAME_NORMAL, 0, 0) || wperflow;
-		PX_UNUSED(wperflow);
+		bool overflow = !createContactPatches(c, contactDesc.contacts, contactDesc.numContacts, PXC_SAME_NORMAL);
+		overflow = correlatePatches(c, contactDesc.contacts, contactDesc.bodyFrame0, contactDesc.bodyFrame1, PXC_SAME_NORMAL, 0, 0) || overflow;
+		PX_UNUSED(overflow);
 
 #if PX_CHECKED
-		if (wperflow)
+		if (overflow)
 			PxGetFoundation().error(physx::PxErrorCode::eDEBUG_WARNING, PX_FL, "Dropping contacts in solver because we exceeded limit of 32 friction patches.");
 #endif
 
@@ -1361,7 +1361,7 @@ namespace Dy
 		contactDesc.frictionPtr = NULL;
 		contactDesc.frictionCount = 0;
 		desc.constraint = NULL;
-		desc.constraintLengthWper16 = 0;
+		desc.constraintLengthOver16 = 0;
 		// patch up the work unit with the reserved buffers and set the reserved buffer data as appropriate.
 
 		if (successfulReserve)
@@ -1372,7 +1372,7 @@ namespace Dy
 			//output.nbContacts = PxTo8(numContacts);
 			contactDesc.frictionCount = PxTo8(numFrictionPatches);
 			PX_ASSERT((solverConstraintByteSize & 0xf) == 0);
-			desc.constraintLengthWper16 = PxTo16(solverConstraintByteSize / 16);
+			desc.constraintLengthOver16 = PxTo16(solverConstraintByteSize / 16);
 			desc.writeBack = contactDesc.contactForces;
 
 			//Initialise friction buffer.
@@ -1447,7 +1447,7 @@ namespace Dy
 
 		buffer.count = 0;
 
-		// We pull the friction patches out of the cache to remwpe the dependency on how
+		// We pull the friction patches out of the cache to remove the dependency on how
 		// the cache is organized. Remember original addrs so we can write them back 
 		// efficiently.
 
@@ -1537,13 +1537,13 @@ namespace Dy
 			const FloatV biasNV = FMul(bias, FLoad(c.recipResponse));
 
 			// combine impulse from position and velocity error.
-			// lambda is the impulse (before clamping) to be applied wper this substep.
+			// lambda is the impulse (before clamping) to be applied over this substep.
 			const FloatV lambda = FNegScaleSub(FSub(normalVel, targetVel), velMultiplier, biasNV);
 
 			const FloatV appliedForce = FLoad(forceBuffer[i]);
 			const FloatV maxImpulse = FLoad(c.maxImpulse); //KS - todo - hook up!
 
-			// clamp the lambda from below and abwpe
+			// clamp the lambda from below and above
 			const FloatV _deltaF = FMax(lambda, FNeg(appliedForce)); // unilateral constraint: no pulling
 			const FloatV _newForce = FAdd(appliedForce, _deltaF);
 			const FloatV newForce = FMin(_newForce, maxImpulse);
@@ -1845,7 +1845,7 @@ namespace Dy
 		PxU8* PX_RESTRICT cPtr = desc.constraint;
 		PxReal* PX_RESTRICT vForceWriteback = reinterpret_cast<PxReal*>(desc.writeBack);
 		PxVec3* PX_RESTRICT vFrictionWriteback = reinterpret_cast<PxVec3*>(desc.writeBackFriction);
-		PxU8* PX_RESTRICT last = desc.constraint + desc.constraintLengthWper16 * 16;
+		PxU8* PX_RESTRICT last = desc.constraint + desc.constraintLengthOver16 * 16;
 
 		bool forceThreshold = false;
 
@@ -1924,7 +1924,7 @@ PxU32 setupSolverConstraintStep(
 	{
 		prepDesc.desc->constraint = NULL;
 		prepDesc.desc->writeBack = NULL;
-		prepDesc.desc->constraintLengthWper16 = 0;
+		prepDesc.desc->constraintLengthOver16 = 0;
 		return 0;
 	}
 
@@ -1951,7 +1951,7 @@ PxU32 setupSolverConstraintStep(
 
 	//setConstraintLength(desc, constraintLength);
 	PX_ASSERT((constraintLength & 0xf) == 0);
-	desc.constraintLengthWper16 = PxTo16(constraintLength / 16);
+	desc.constraintLengthOver16 = PxTo16(constraintLength / 16);
 
 	desc.writeBack = prepDesc.writeback;
 	desc.writeBackFriction = NULL; // VR: unused
@@ -1994,7 +1994,7 @@ PxU32 setupSolverConstraintStep(
 
 	preprocessRows(sorted, prepDesc.rows, angSqrtInvInertia0, angSqrtInvInertia1, prepDesc.numRows,
 		prepDesc.body0TxI->sqrtInvInertia, prepDesc.body1TxI->sqrtInvInertia, prepDesc.bodyData0->invMass, prepDesc.bodyData1->invMass,
-		prepDesc.invMassScales, isExtended || prepDesc.disablePreprocessing, prepDesc.imprwpedSlerp);
+		prepDesc.invMassScales, isExtended || prepDesc.disablePreprocessing, prepDesc.improvedSlerp);
 
 	const PxReal erp = biasCoefficient;
 
@@ -2154,7 +2154,7 @@ PxU32 SetupSolverConstraintStep(SolverConstraintShaderPrepDesc& shaderDesc,
 
 	PX_ASSERT(!(reinterpret_cast<ConstraintWriteback*>(prepDesc.writeback)->broken));
 
-	prepDesc.desc->constraintLengthWper16 = 0;
+	prepDesc.desc->constraintLengthOver16 = 0;
 	//setConstraintLength(*prepDesc.desc, 0);
 
 	if (!shaderDesc.solverPrep)
@@ -2514,9 +2514,9 @@ void solve1DStep(const PxSolverConstraintDesc& desc, const PxTGSSolverBodyTxIner
 
 	//
 	// [lin0Ortho, ang0Ortho, lin1Ortho, ang1Ortho] are the orthogonalized base vectors. Note that
-	// the code here only takes ang0Ortho, ang1Ortho into account. Projecting the angular mwpement
+	// the code here only takes ang0Ortho, ang1Ortho into account. Projecting the angular movement
 	// (integrated angular momocity) onto these base vectors and adding the original geometric error
-	// gives the start error as it would have been given the angular mwpement (assuming a target
+	// gives the start error as it would have been given the angular movement (assuming a target
 	// velocity of 0, which is true for eEQUALITY type constraints that this is targeted for, see
 	// usage of DY_SC_FLAG_ORTHO_TARGET).
 	// 
@@ -2565,7 +2565,7 @@ void solve1DStep(const PxSolverConstraintDesc& desc, const PxTGSSolverBodyTxIner
 		//We will want to recompute the angular parts of the Jacobian to reflect the updated values of r0 and r1.
 		//To do this, we actually set the angular parts of the Jacbian of linear 1d constraints to (0,0,0)
 		//prior to running the solver iterations.  We then use a different and more current value for the angular
-		//parts of the Jacobian under the assumption that they have the cross product form given abwpe.
+		//parts of the Jacobian under the assumption that they have the cross product form given above.
 		//If cangVel0_ and cangVel1_ have already been set to (0,0,0) we can just add them to the cross product terms that we compute
 		//at each iteration.
 		//For angular constraints we assume the linear part of the Jacobian to be (0,0,0).
@@ -2599,7 +2599,7 @@ void solve1DStep(const PxSolverConstraintDesc& desc, const PxTGSSolverBodyTxIner
 
 			//
 			// [c.lin0, ang0Ortho, c.lin1, ang1Ortho] are the orthogonalized base vectors.
-			// Since the angular constraint terms (raXnI, rbXnI) of the Jacobian get modified further abwpe
+			// Since the angular constraint terms (raXnI, rbXnI) of the Jacobian get modified further above
 			// (see cangVel0, cangVel1), they might not be orthogonal to the base vectors.
 			//
 			// To orthogonalize a vector c with respect to a set of orthogonal base vectors b0, b1, b2, ...:
@@ -2612,7 +2612,7 @@ void solve1DStep(const PxSolverConstraintDesc& desc, const PxTGSSolverBodyTxIner
 			// 
 			// dot(b,b) = dot(M^(-1/2) * J, M^(-1/2) * J) = J * M^-1 * J^T
 			// 
-			// This is the unit response, thus recipResponse is used below to cwper the 1/dot(b,b) part. The
+			// This is the unit response, thus recipResponse is used below to cover the 1/dot(b,b) part. The
 			// variables in the code match as follows:
 			// recipResponse0, ... = 1/dot(b0,b0), ...
 			// proj0, ... = dot(c,b0)/dot(b0,b0), ...
@@ -2620,7 +2620,7 @@ void solve1DStep(const PxSolverConstraintDesc& desc, const PxTGSSolverBodyTxIner
 			// c = [raXnI, rbXnI]
 			// 
 			// The initial geometric error has to be adjusted too, by subtracting the parts of the error
-			// cwpered by the base vectors.
+			// covered by the base vectors.
 			//
 
 			const FloatV proj0 = FMul(V3SumElems(V3MulAdd(raXnI, ang0Ortho0,
@@ -2835,7 +2835,7 @@ void writeBack1DStep(const PxSolverConstraintDesc& desc)
 
 		//KS - the amount of memory we allocated may now be significantly larger than the number of constraint rows. This is because
 		//we discard degenerate rows in the articulation constraint prep code.
-		//PX_ASSERT(desc.constraint + (desc.constraintLengthWper16 * 16) == base);
+		//PX_ASSERT(desc.constraint + (desc.constraintLengthOver16 * 16) == base);
 	}
 }
 
@@ -2923,7 +2923,7 @@ bool /*doFriction*/, const PxReal minPenetration, const PxReal elapsedTimeF32)
 
 	const FloatV zero = FZero();
 
-	const PxU8* PX_RESTRICT last = desc.constraint + desc.constraintLengthWper16 * 16;
+	const PxU8* PX_RESTRICT last = desc.constraint + desc.constraintLengthOver16 * 16;
 
 	//hopefully pointer aliasing doesn't bite.
 	PxU8* PX_RESTRICT currPtr = desc.constraint;

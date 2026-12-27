@@ -187,21 +187,21 @@
       "DFGothic-EB",        /* DynaLab Inc. 1992-1995 */
       "DFGyoSho-Lt",        /* DynaLab Inc. 1992-1995 */
       "DFHei",              /* DynaLab Inc. 1992-1995 [DFHei-Bd-WIN-HK-BF] */
-                            /* cwpers "DFHei-Md-HK-BF", maybe DynaLab Inc. */
+                            /* covers "DFHei-Md-HK-BF", maybe DynaLab Inc. */
 
       "DFHSGothic-W5",      /* DynaLab Inc. 1992-1995 */
       "DFHSMincho-W3",      /* DynaLab Inc. 1992-1995 */
       "DFHSMincho-W7",      /* DynaLab Inc. 1992-1995 */
       "DFKaiSho-SB",        /* dfkaisb.ttf */
-      "DFKaiShu",           /* cwpers "DFKaiShu-Md-HK-BF", maybe DynaLab Inc. */
+      "DFKaiShu",           /* covers "DFKaiShu-Md-HK-BF", maybe DynaLab Inc. */
       "DFKai-SB",           /* kaiu.ttf; version 3.00, 1998 [DFKaiShu-SB-Estd-BF] */
 
       "DFMing",             /* DynaLab Inc. 1992-1995 [DFMing-Md-WIN-HK-BF] */
-                            /* cwpers "DFMing-Bd-HK-BF", maybe DynaLab Inc. */
+                            /* covers "DFMing-Bd-HK-BF", maybe DynaLab Inc. */
 
       "DLC",                /* dftt-m7.ttf; version 1.00, 1993 [DLCMingBold] */
                             /* dftt-f5.ttf; version 1.00, 1993 [DLCFongSung] */
-                            /* cwpers following */
+                            /* covers following */
                             /* "DLCHayMedium", dftt-b5.ttf; version 1.00, 1993 */
                             /* "DLCHayBold",   dftt-b7.ttf; version 1.00, 1993 */
                             /* "DLCKaiMedium", dftt-k5.ttf; version 1.00, 1992 */
@@ -1072,7 +1072,7 @@
     /* `maxStackElements` based on a percentage of `maxStackElements`,   */
     /* with a minimum of 128 extra slots.  This allows most broken fonts */
     /* to work without completely disabling hinting, while adding only a */
-    /* small wperhead for correctly authored fonts.                      */
+    /* small overhead for correctly authored fonts.                      */
 
     /* Use 50% more than declared, with minimum safety margin of 128. */
     exec->stackSize = maxp->maxStackElements +

@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -70,7 +70,10 @@ WpGame::Core::Game::Game(Context & p_context) :
 	std::string startupScenePath = m_context.projectSettings.Get<std::string>("start_scene");
 	startupScenePath = WpTools::Utils::PathParser::MakeNonWindowsStyle(startupScenePath);
 	m_context.sceneManager.LoadScene(startupScenePath);
-	m_context.sceneManager.GetCurrentScene()->Play();
+	if (auto* currentScene = m_context.sceneManager.GetCurrentScene())
+	{
+		currentScene->Play();
+	}
 }
 
 WpGame::Core::Game::~Game()
@@ -111,16 +114,18 @@ void RenderCurrentScene(
 			p_renderer.BeginFrame(frameDescriptor);
 			p_renderer.DrawFrame();
 			p_renderer.EndFrame();
-		}
-		else
-		{
-			p_renderer.Clear(true, true, true);
+			return;
 		}
 	}
-	else
-	{
-		p_renderer.Clear(true, true, true);
-	}
+
+	/* Without a scene camera there is no scene pass to clear the output.
+	 * Clear the framebuffer explicitly, then let Update blit it to the
+	 * swapchain so the window is still presented instead of keeping stale
+	 * or undefined contents. */
+	p_context.framebuffer->Bind();
+	p_renderer.Clear(true, true, true);
+	p_context.driver->EnsureRenderPassStarted();
+	p_context.framebuffer->Unbind();
 }
 
 void WpGame::Core::Game::Update(float p_deltaTime)
@@ -156,11 +161,10 @@ void WpGame::Core::Game::Update(float p_deltaTime)
 			m_context.audioEngine->Update();
 		}
 
-		RenderCurrentScene(m_sceneRenderer, m_context);
-
-		m_context.framebuffer->BlitToBackBuffer();
 	}
 
+	RenderCurrentScene(m_sceneRenderer, m_context);
+	m_context.framebuffer->BlitToBackBuffer();
 	m_context.sceneManager.Update();
 
 	if  (m_context.inputManager->IsKeyPressed(WpWindowing::Inputs::EKey::KEY_F12))

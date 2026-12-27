@@ -7,22 +7,22 @@ gl_FragCoord origin is upper left
 0:?     Sequence
 0:?       Sequence
 0:8        Sequence
-0:8          mwpe second child to first child ( temp structure{})
+0:8          move second child to first child ( temp structure{})
 0:8            'b' ( temp structure{})
 0:8            'a' ( temp structure{})
 0:?       Sequence
 0:13        Sequence
-0:13          mwpe second child to first child ( temp structure{ temp float f})
+0:13          move second child to first child ( temp structure{ temp float f})
 0:13            'b' ( temp structure{ temp float f})
 0:13            'a' ( temp structure{ temp float f})
 0:?       Sequence
 0:18        Sequence
-0:18          mwpe second child to first child ( temp 2-element array of structure{})
+0:18          move second child to first child ( temp 2-element array of structure{})
 0:18            'b' ( temp 2-element array of structure{})
 0:18            'a' ( temp 2-element array of structure{})
 0:?       Sequence
 0:23        Sequence
-0:23          mwpe second child to first child ( temp 2-element array of structure{ temp float f})
+0:23          move second child to first child ( temp 2-element array of structure{ temp float f})
 0:23            'b' ( temp 2-element array of structure{ temp float f})
 0:23            'a' ( temp 2-element array of structure{ temp float f})
 0:5  Function Definition: main( ( temp void)
@@ -43,22 +43,22 @@ gl_FragCoord origin is upper left
 0:?     Sequence
 0:?       Sequence
 0:8        Sequence
-0:8          mwpe second child to first child ( temp structure{})
+0:8          move second child to first child ( temp structure{})
 0:8            'b' ( temp structure{})
 0:8            'a' ( temp structure{})
 0:?       Sequence
 0:13        Sequence
-0:13          mwpe second child to first child ( temp structure{ temp float f})
+0:13          move second child to first child ( temp structure{ temp float f})
 0:13            'b' ( temp structure{ temp float f})
 0:13            'a' ( temp structure{ temp float f})
 0:?       Sequence
 0:18        Sequence
-0:18          mwpe second child to first child ( temp 2-element array of structure{})
+0:18          move second child to first child ( temp 2-element array of structure{})
 0:18            'b' ( temp 2-element array of structure{})
 0:18            'a' ( temp 2-element array of structure{})
 0:?       Sequence
 0:23        Sequence
-0:23          mwpe second child to first child ( temp 2-element array of structure{ temp float f})
+0:23          move second child to first child ( temp 2-element array of structure{ temp float f})
 0:23            'b' ( temp 2-element array of structure{ temp float f})
 0:23            'a' ( temp 2-element array of structure{ temp float f})
 0:5  Function Definition: main( ( temp void)

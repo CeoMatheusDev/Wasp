@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -110,22 +110,22 @@ namespace physx { namespace profile {
 		{
 		}
 
-		virtual void onAllocation( size_t size, const char* typeName, const char* filename, int line, void* allocatedMemory ) PX_WPERRIDE
+		virtual void onAllocation( size_t size, const char* typeName, const char* filename, int line, void* allocatedMemory ) PX_OVERRIDE
 		{
 			mBuffer.onAllocation( size, typeName, filename, uint32_t(line), static_cast<uint64_t>(reinterpret_cast<size_t>(allocatedMemory)) );
 		}
-		virtual void onDeallocation( void* allocatedMemory ) PX_WPERRIDE
+		virtual void onDeallocation( void* allocatedMemory ) PX_OVERRIDE
 		{
 			mBuffer.onDeallocation(static_cast<uint64_t>(reinterpret_cast<size_t>(allocatedMemory)) );
 		}
 		
-		virtual void addClient( PxProfileEventBufferClient& inClient ) PX_WPERRIDE { mBuffer.addClient( inClient ); }
-		virtual void remwpeClient( PxProfileEventBufferClient& inClient ) PX_WPERRIDE { mBuffer.remwpeClient( inClient ); }
-		virtual bool hasClients() const PX_WPERRIDE { return mBuffer.hasClients(); }
+		virtual void addClient( PxProfileEventBufferClient& inClient ) PX_OVERRIDE { mBuffer.addClient( inClient ); }
+		virtual void removeClient( PxProfileEventBufferClient& inClient ) PX_OVERRIDE { mBuffer.removeClient( inClient ); }
+		virtual bool hasClients() const PX_OVERRIDE { return mBuffer.hasClients(); }
 
-		virtual void flushProfileEvents() PX_WPERRIDE { mBuffer.flushProfileEvents(); }
+		virtual void flushProfileEvents() PX_OVERRIDE { mBuffer.flushProfileEvents(); }
 
-		virtual void release() PX_WPERRIDE { PX_PROFILE_DELETE( mBuffer.getWrapper().getAllocator(), this ); }
+		virtual void release() PX_OVERRIDE { PX_PROFILE_DELETE( mBuffer.getWrapper().getAllocator(), this ); }
 	};
 }}
 

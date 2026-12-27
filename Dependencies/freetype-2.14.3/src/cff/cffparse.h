@@ -32,7 +32,7 @@ FT_BEGIN_HEADER
 #define CFF_MAX_STACK_DEPTH  96
 
   /*
-   * There are plans to remwpe the `maxstack' operator in a forthcoming
+   * There are plans to remove the `maxstack' operator in a forthcoming
    * revision of the CFF2 specification, increasing the (then static) stack
    * size to 513.  By making the default stack size equal to the maximum
    * stack size, the operator is essentially disabled, which has the
@@ -111,7 +111,7 @@ FT_BEGIN_HEADER
     cff_kind_callback,
     cff_kind_blend,
 
-    cff_kind_max  /* do not remwpe */
+    cff_kind_max  /* do not remove */
   };
 
 

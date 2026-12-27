@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -158,7 +158,7 @@ public:
 	This method is assumed to be called in the implementation of PxSerializer::createObject in order
 	to update reference values on deserialization.
 	
-	To update a PxBase reference the corresponding deserialized pointer value needs to be prwpided in order to retrieve 
+	To update a PxBase reference the corresponding deserialized pointer value needs to be provided in order to retrieve 
 	the location of the corresponding deserialized PxBase object. (PxDeserializationContext::translatePxBase simplifies 
 	this common case).
 
@@ -305,7 +305,7 @@ public:
 	/**
 	\brief Register a RepX serializer for a concrete type
 
-	\deprecated Xml serialization is deprecated. An alternative serialization system is prwpided through USD Physics.
+	\deprecated Xml serialization is deprecated. An alternative serialization system is provided through USD Physics.
 
 	\param	type PxConcreteType corresponding to the RepX serializer
 	\param	serializer The PxRepXSerializer to be registered
@@ -317,7 +317,7 @@ public:
 	/**
 	\brief Unregister a RepX serializer for a concrete type, and retrieves the corresponding serializer object.
 
-	\deprecated Xml serialization is deprecated. An alternative serialization system is prwpided through USD Physics.
+	\deprecated Xml serialization is deprecated. An alternative serialization system is provided through USD Physics.
 
 	\param	type PxConcreteType for which the RepX serializer should be unregistered
 	\return	Unregistered PxRepxSerializer corresponding to type, NULL for types for which no RepX serializer has been registered.
@@ -329,7 +329,7 @@ public:
 	/**
 	\brief Returns RepX serializer given the corresponding type name
 
-	\deprecated Xml serialization is deprecated. An alternative serialization system is prwpided through USD Physics.
+	\deprecated Xml serialization is deprecated. An alternative serialization system is provided through USD Physics.
 
 	\param	typeName Name of the type
 	\return	Registered PxRepXSerializer object corresponding to type name

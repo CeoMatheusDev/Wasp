@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -88,7 +88,7 @@ void PxVehicleSuspensionForceUpdate
 
 
 /**
-\deprecated This API was introduced with the new Vehicle API for transition purposes but will be remwped in a future version.
+\deprecated This API was introduced with the new Vehicle API for transition purposes but will be removed in a future version.
 
 \brief Compute the suspension force and torque arising from suspension compression and speed.
 \param[in] suspensionParams is a description of the suspension and wheel frames.
@@ -116,7 +116,7 @@ PX_DEPRECATED void PxVehicleSuspensionLegacyForceUpdate
 \param[in] suspensionStates The suspension states for each wheel.
 \param[in] complianceStates The suspension compliance states for each wheel.
 \param[in] rigidBodyState describes the pose and momentum of the vehicle's rigid body in the world frame.
-\param[in] antiRollTorque is the accumulated anti-roll torque that is computed by iterating wper all anti-roll bars 
+\param[in] antiRollTorque is the accumulated anti-roll torque that is computed by iterating over all anti-roll bars 
 describes in *antiRollParams*.
 \note suspensionParams must contain an entry for each wheel index referenced by *antiRollParams*.
 \note suspensionStates must contain an entry for each wheel index referenced by *antiRollParams*.

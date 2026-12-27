@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -608,7 +608,7 @@ static WIN_DialogData *CreateDialogData(int w, int h, const char *caption)
 }
 
 /* Escaping ampersands is necessary to disable mnemonics in dialog controls.
- * The caller prwpides a char** for dst and a size_t* for dstlen where the
+ * The caller provides a char** for dst and a size_t* for dstlen where the
  * address of the work buffer and its size will be stored. Their values must be
  * NULL and 0 on the first call. src is the string to be escaped. On error, the
  * function returns NULL and, on success, returns a pointer to the escaped
@@ -822,7 +822,7 @@ static bool WIN_ShowOldMessageBox(const SDL_MessageBoxData *messageboxdata, int 
     Size.cx += TextMargin * 2;
     Size.cy += TextMargin * 2;
 
-    // Make dialog wider and shift text wper for the icon.
+    // Make dialog wider and shift text over for the icon.
     if (icon) {
         Size.cx += IconMargin + IconWidth;
         TextSize.left += IconMargin + IconWidth;
@@ -882,7 +882,7 @@ static bool WIN_ShowOldMessageBox(const SDL_MessageBoxData *messageboxdata, int 
         }
 
         buttontext = EscapeAmpersands(&ampescape, &ampescapesize, sdlButton->text);
-        /* Make sure to prwpide the correct ID to keep buttons indexed in the
+        /* Make sure to provide the correct ID to keep buttons indexed in the
          * same order as how they are in messageboxdata. */
         if (!buttontext || !AddDialogButton(dialog, x, y, ButtonWidth, ButtonHeight, buttontext, IDBUTTONINDEX0 + (int)(sdlButton - messageboxdata->buttons), isdefault)) {
             FreeDialogData(dialog);

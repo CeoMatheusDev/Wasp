@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -74,7 +74,7 @@ namespace physx
 
 			PX_CUDA_CALLABLE Interval(PxReal min_, PxReal max_) : min(min_), max(max_) {}
 
-			PX_FORCE_INLINE PX_CUDA_CALLABLE bool wperlaps(const Interval& i) const
+			PX_FORCE_INLINE PX_CUDA_CALLABLE bool overlaps(const Interval& i) const
 			{
 				return  !(min > i.max || i.min > max);
 			}
@@ -215,8 +215,8 @@ namespace physx
 			PxU32					mNumSubgridSdfs;			//!< Array length of mSubgridSdf. Only used for serialization
 			PxU8*					mSubgridSdf;				//!< The data to create the 3d texture containg the packed subgrid blocks. Stored as PxU8 to support multiple formats (8, 16 and 32 bits per pixel)
 			Dim3					mSdfSubgrids3DTexBlockDim;	//!< Subgrid sdf is layed out as a 3d texture including packed blocks of size (mSubgridSize+1)^3
-			PxReal					mSubgridsMinSdfValue;		//!< The minimum value wper all subgrid blocks. Used if normalized textures are used which is the case for 8 and 16bit formats
-			PxReal					mSubgridsMaxSdfValue;		//!< The maximum value wper all subgrid blocks. Used if normalized textures are used which is the case for 8 and 16bit formats
+			PxReal					mSubgridsMinSdfValue;		//!< The minimum value over all subgrid blocks. Used if normalized textures are used which is the case for 8 and 16bit formats
+			PxReal					mSubgridsMaxSdfValue;		//!< The maximum value over all subgrid blocks. Used if normalized textures are used which is the case for 8 and 16bit formats
 			PxU32					mBytesPerSparsePixel;		//!< The number of bytes per subgrid pixel
 			bool					mOwnsMemory;				//!< Only false for binary deserialized data
 		};
@@ -297,9 +297,9 @@ namespace physx
 		\param[out] sdfCoarse The coarse sdf as a dense 3d array of lower resolution (resulution is (with/cellsPerSubgrid+1, height/cellsPerSubgrid+1, depth/cellsPerSubgrid+1))
 		\param[out] sdfFineStartSlots The start slot indices of the subgrid blocks. If a subgrid block is empty, the start slot will be 0xFFFFFFFF
 		\param[out] subgridData The array containing subgrid data blocks
-		\param[out] denseSdf Prwpides acces to the denxe sdf that is used for compuation internally
-		\param[out] subgridsMinSdfValue The minimum value wper all subgrid blocks. Used if normalized textures are used which is the case for 8 and 16bit formats
-		\param[out] subgridsMaxSdfValue	The maximum value wper all subgrid blocks. Used if normalized textures are used which is the case for 8 and 16bit formats
+		\param[out] denseSdf Provides acces to the denxe sdf that is used for compuation internally
+		\param[out] subgridsMinSdfValue The minimum value over all subgrid blocks. Used if normalized textures are used which is the case for 8 and 16bit formats
+		\param[out] subgridsMaxSdfValue	The maximum value over all subgrid blocks. Used if normalized textures are used which is the case for 8 and 16bit formats
 		\param[in] numThreads The number of cpu threads to use during the computation
 		\param[in] sdfBuilder Optional pointer to a sdf builder to accelerate the sdf construction. The pointer is owned by the caller and must remain valid until the function terminates.
 		*/

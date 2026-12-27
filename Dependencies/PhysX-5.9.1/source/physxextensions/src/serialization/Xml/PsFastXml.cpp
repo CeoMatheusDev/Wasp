@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -306,7 +306,7 @@ class MyFastXml : public physx::shdfnd::FastXml
 		return scan;
 	}
 
-	virtual bool processXml(physx::PxInputData& fileBuf, bool streamFromMemory) PX_WPERRIDE
+	virtual bool processXml(physx::PxInputData& fileBuf, bool streamFromMemory) PX_OVERRIDE
 	{
 		releaseMemory();
 		mFileBuf = &fileBuf;
@@ -360,7 +360,7 @@ class MyFastXml : public physx::shdfnd::FastXml
 			if(copyLen)
 			{
 				PX_ASSERT(scan >= mReadBuffer);
-				memmwpe(mReadBuffer, scan, copyLen);
+				memmove(mReadBuffer, scan, copyLen);
 				mReadBuffer[copyLen] = 0;
 				readLen = mReadBufferSize - copyLen;
 			}
@@ -645,7 +645,7 @@ class MyFastXml : public physx::shdfnd::FastXml
 		return ret;
 	}
 
-	virtual const char* getError(int32_t& lineno)	PX_WPERRIDE
+	virtual const char* getError(int32_t& lineno)	PX_OVERRIDE
 	{
 		const char* ret = mError;
 		lineno = mLineNo;
@@ -653,7 +653,7 @@ class MyFastXml : public physx::shdfnd::FastXml
 		return ret;
 	}
 
-	virtual void release() PX_WPERRIDE
+	virtual void release() PX_OVERRIDE
 	{
 		Callback* c = mCallback; // get the user allocator interface
 		MyFastXml* f = this;     // cast the this pointer

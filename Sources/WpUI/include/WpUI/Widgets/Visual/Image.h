@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -27,7 +27,7 @@ namespace WpUI::Widgets::Visual
 		Image(uint32_t p_textureID, const WpMaths::FVector2& p_size);
 
 	protected:
-		void _Draw_Impl() wperride;
+		void _Draw_Impl() override;
 
 	public:
 		Internal::TextureID textureID;

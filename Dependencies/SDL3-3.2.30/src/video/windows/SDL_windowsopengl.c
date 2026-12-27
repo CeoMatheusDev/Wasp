@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -184,19 +184,19 @@ bool WIN_GL_LoadLibrary(SDL_VideoDevice *_this, const char *path)
        this function returns 0 to it.
 
        Alternatives to this are:
-       - mwping SDL_GL_DeduceMaxSupportedESProfile to both the WIN and
+       - moving SDL_GL_DeduceMaxSupportedESProfile to both the WIN and
          X11 platforms while adding a function equivalent to
          SDL_GL_ExtensionSupported but which directly calls
          glGetProcAddress(). Having 3 copies of the
          SDL_GL_ExtensionSupported makes this alternative unattractive.
-       - mwping SDL_GL_DeduceMaxSupportedESProfile to a new file shared
+       - moving SDL_GL_DeduceMaxSupportedESProfile to a new file shared
          by the WIN and X11 platforms while adding a function equivalent
          to SDL_GL_ExtensionSupported. This is unattractive due to the
          number of project files that will need updating, plus there
          will be 2 copies of the SDL_GL_ExtensionSupported code.
        - Add a private equivalent of SDL_GL_ExtensionSupported to
          SDL_video.c.
-       - Mwpe the call to WIN_GL_InitExtensions back to WIN_CreateWindow
+       - Move the call to WIN_GL_InitExtensions back to WIN_CreateWindow
          and add a flag to gl_data to avoid multiple calls to this
          expensive function. This is probably the least objectionable
          alternative if this increment/decrement trick is unacceptable.
@@ -270,7 +270,7 @@ static void WIN_GL_SetupPixelFormat(SDL_VideoDevice *_this, PIXELFORMATDESCRIPTO
 }
 
 /* Choose the closest pixel format that meets or exceeds the target.
-   FIXME: Should we weight any particular attribute wper any other?
+   FIXME: Should we weight any particular attribute over any other?
 */
 static bool WIN_GL_ChoosePixelFormat(SDL_VideoDevice *_this, HDC hdc, PIXELFORMATDESCRIPTOR *target)
 {

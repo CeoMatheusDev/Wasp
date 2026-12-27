@@ -10,10 +10,10 @@
  * sell copies of the Materials, and to permit persons to whom the Materials are
  * furnished to do so, subject to the following conditions:
  *
- * The abwpe copyright notice(s) and this permission notice shall be included in
+ * The above copyright notice(s) and this permission notice shall be included in
  * all copies or substantial portions of the Materials.
  *
- * THE MATERIALS ARE PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
  *
@@ -38,8 +38,8 @@ extern "C" {
 // loader/generated/vk_loader_extensions.c). Every call site dispatches on the hash via `switch (name_hash)`
 // and confirms the match with strcmp() inside the matching `case` before returning - never a bare
 // hash-only dispatch - so a hash collision can, at worst, cost one extra strcmp; it can never produce a
-// wrong lookup result. These tests don't try to prwpe real Vulkan command names never collide (the code
-// generator's build-time collision check does that) - they prwpe the hash-then-strcmp *pattern* stays safe
+// wrong lookup result. These tests don't try to prove real Vulkan command names never collide (the code
+// generator's build-time collision check does that) - they prove the hash-then-strcmp *pattern* stays safe
 // even when two different strings are engineered to collide.
 
 TEST(HashString, Deterministic) {
@@ -58,7 +58,7 @@ TEST(HashString, DifferentStringsUsuallyHashDifferently) {
 // scripts/generators/loader_extension_generator.py has its own copy of this hash function, used to
 // precompute the hash constants embedded in the four switch statements those constants live in (generated
 // and hand-written alike). The pairs below are copied verbatim from those switches, so this test fails
-// directly if the Python and C implementations ever disagree - no need to invoke Python to prwpe it.
+// directly if the Python and C implementations ever disagree - no need to invoke Python to prove it.
 //
 // Not every switch hashes the same input for a given command, so the "name" column below is exactly the
 // string each one passes to loader_hash_string(), not always the full "vk"-prefixed name:

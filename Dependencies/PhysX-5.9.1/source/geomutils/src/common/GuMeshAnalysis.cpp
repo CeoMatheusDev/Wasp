@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -196,7 +196,7 @@ bool MeshAnalyzer::orientTrianglesOutward(Triangle* tris, PxU32 numTriangles, co
 	}
 
 	// Orient outward: flip the whole mesh if it encloses a negative signed volume. The volume is accumulated in
-	// double precision and relative to a reference vertex, so the magnitude of the individual terms is gwperned
+	// double precision and relative to a reference vertex, so the magnitude of the individual terms is governed
 	// by the extent of the mesh rather than by its distance from the origin. For a closed mesh the reference
 	// point cancels out and does not change the result. The factor of 6 is dropped since only the sign matters.
 	const PxVec3d ref = toVec3d(vertices[tris[0][0]]);

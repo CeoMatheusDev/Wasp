@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -27,9 +27,9 @@ void WpCore::ECS::Components::CTransform::SetParent(CTransform& p_parent)
 	m_transform.SetParent(p_parent.GetFTransform());
 }
 
-bool WpCore::ECS::Components::CTransform::RemwpeParent()
+bool WpCore::ECS::Components::CTransform::RemoveParent()
 {
-	return m_transform.RemwpeParent();
+	return m_transform.RemoveParent();
 }
 
 bool WpCore::ECS::Components::CTransform::HasParent() const

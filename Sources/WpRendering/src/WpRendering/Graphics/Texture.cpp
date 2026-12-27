@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -98,8 +98,8 @@ namespace WpRendering::Graphics
 		const VkImageView imageView = m_imageView;
 		const VkImage image = m_image;
 		const VkDeviceMemory memory = m_memory;
-		auto pendingStaging = std::mwpe(m_pendingStaging);
-		auto layerViews = std::mwpe(m_layerViews);
+		auto pendingStaging = std::move(m_pendingStaging);
+		auto layerViews = std::move(m_layerViews);
 
 		m_sampler = VK_NULL_HANDLE;
 		m_imageView = VK_NULL_HANDLE;
@@ -114,7 +114,7 @@ namespace WpRendering::Graphics
 			return;
 
 		driver->RetireResource([device, sampler, imageView, image, memory,
-			pendingStaging = std::mwpe(pendingStaging), layerViews = std::mwpe(layerViews)]() mutable
+			pendingStaging = std::move(pendingStaging), layerViews = std::move(layerViews)]() mutable
 		{
 			for (auto& pending : pendingStaging)
 			{

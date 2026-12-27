@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -1031,7 +1031,7 @@ PX_FORCE_INLINE void computeBlockStreamFrictionByteSizes(const CorrelationBuffer
 														 PxU32& _frictionPatchByteSize, PxU32& _numFrictionPatches,
 														 PxU32 frictionPatchStartIndex, PxU32 frictionPatchEndIndex)
 {
-	// PT: use local vars to remwpe LHS
+	// PT: use local vars to remove LHS
 	PxU32 numFrictionPatches = 0;
 
 	for(PxU32 i = frictionPatchStartIndex; i < frictionPatchEndIndex; i++)
@@ -1242,16 +1242,16 @@ SolverConstraintPrepState::Enum createFinalizeSolverContacts4(
 			return SolverConstraintPrepState::eUNBATCHABLE;
 		blockDesc.numContactPatches = PxU16(c.contactPatchCount - blockDesc.startContactPatchIndex);
 
-		bool wperflow = correlatePatches(c, blockDesc.contacts, blockDesc.bodyFrame0, blockDesc.bodyFrame1, PXC_SAME_NORMAL,
+		bool overflow = correlatePatches(c, blockDesc.contacts, blockDesc.bodyFrame0, blockDesc.bodyFrame1, PXC_SAME_NORMAL,
 			blockDesc.startContactPatchIndex, blockDesc.startFrictionPatchIndex);
 
-		if (wperflow)
+		if (overflow)
 			return SolverConstraintPrepState::eUNBATCHABLE;
 
 		growPatches(c, blockDesc.contacts, blockDesc.bodyFrame0, blockDesc.bodyFrame1, blockDesc.startFrictionPatchIndex,
 			frictionOffsetThreshold + blockDescs[a].restDistance);
 
-		//Remwpe the empty friction patches - do we actually need to do this?
+		//Remove the empty friction patches - do we actually need to do this?
 		for (PxU32 p = c.frictionPatchCount; p > blockDesc.startFrictionPatchIndex; --p)
 		{
 			if (c.correlationListHeads[p - 1] == 0xffff)
@@ -1281,13 +1281,13 @@ SolverConstraintPrepState::Enum createFinalizeSolverContacts4(
 			frictionPatchArray[a],
 			frictionPatchCounts[a]);
 
-		//KS - TODO - how can we recwper if we failed to allocate this memory?
+		//KS - TODO - how can we recover if we failed to allocate this memory?
 		if (!successfulReserve)
 		{
 			return SolverConstraintPrepState::eOUT_OF_MEMORY;
 		}
 	}
-	//At this point, all the friction data has been calculated, the correlation has been done. Prwpided this was all successful, 
+	//At this point, all the friction data has been calculated, the correlation has been done. Provided this was all successful, 
 	//we are ready to create the batched constraints
 
 	PxU8* solverConstraint = NULL;
@@ -1331,7 +1331,7 @@ SolverConstraintPrepState::Enum createFinalizeSolverContacts4(
 			blockDesc.axisConstraintCount += PxTo16(axisConstraintCount[a]);
 
 			desc.constraint = solverConstraint;
-			desc.constraintLengthWper16 = PxTo16(solverConstraintByteSize / 16);
+			desc.constraintLengthOver16 = PxTo16(solverConstraintByteSize / 16);
 			desc.writeBack = blockDesc.contactForces;
 		}
 
@@ -1366,7 +1366,7 @@ SolverConstraintPrepState::Enum createFinalizeSolverContacts4(
 {
 	for (PxU32 a = 0; a < 4; ++a)
 	{
-		blockDescs[a].desc->constraintLengthWper16 = 0;
+		blockDescs[a].desc->constraintLengthOver16 = 0;
 	}
 
 #if PGS_SUPPORT_COMPOUND_CONSTRAINTS

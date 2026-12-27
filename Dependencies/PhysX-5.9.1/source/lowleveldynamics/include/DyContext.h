@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -167,7 +167,7 @@ public:
 
 	virtual PxSolverType::Enum			getSolverType()	const	= 0;
 
-	virtual PxsExternalAccelerationPrwpider& getExternalRigidAccelerations() { return mRigidExternalAccelerations; }
+	virtual PxsExternalAccelerationProvider& getExternalRigidAccelerations() { return mRigidExternalAccelerations; }
 
 	// Only used for Direct GPU API pipeline at the moment.
 	virtual void setActiveBreakableConstraintCount(PxU32 activeBreakableConstraintCount) { PX_UNUSED(activeBreakableConstraintCount); }
@@ -230,7 +230,7 @@ protected:
 	*/
 	PxReal						mBounceThreshold;
 	/**
-	\brief Threshold controlling whether friction anchors are constructed or not. If the separation is abwpe mFrictionOffsetThreshold, the contact will not be considered to become a friction anchor
+	\brief Threshold controlling whether friction anchors are constructed or not. If the separation is above mFrictionOffsetThreshold, the contact will not be considered to become a friction anchor
 	*/
 	PxReal						mFrictionOffsetThreshold;
 
@@ -289,7 +289,7 @@ protected:
 
 	const PxU64	mContextID;
 
-	PxsExternalAccelerationPrwpider mRigidExternalAccelerations;
+	PxsExternalAccelerationProvider mRigidExternalAccelerations;
 
 	bool mBodyStateDirty;
 };

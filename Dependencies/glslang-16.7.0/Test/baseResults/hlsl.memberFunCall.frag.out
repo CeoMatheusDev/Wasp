@@ -53,7 +53,7 @@ gl_FragCoord origin is upper left
 0:12  Function Definition: @main( ( temp 4-component vector of float)
 0:12    Function Parameters: 
 0:?     Sequence
-0:14      mwpe second child to first child ( temp float)
+0:14      move second child to first child ( temp float)
 0:14        f: direct index for structure ( temp float)
 0:14          'context' ( temp structure{ temp float f})
 0:14          Constant:
@@ -67,7 +67,7 @@ gl_FragCoord origin is upper left
 0:12  Function Definition: main( ( temp void)
 0:12    Function Parameters: 
 0:?     Sequence
-0:12      mwpe second child to first child ( temp 4-component vector of float)
+0:12      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:12        Function Call: @main( ( temp 4-component vector of float)
 0:?   Linker Objects
@@ -131,7 +131,7 @@ gl_FragCoord origin is upper left
 0:12  Function Definition: @main( ( temp 4-component vector of float)
 0:12    Function Parameters: 
 0:?     Sequence
-0:14      mwpe second child to first child ( temp float)
+0:14      move second child to first child ( temp float)
 0:14        f: direct index for structure ( temp float)
 0:14          'context' ( temp structure{ temp float f})
 0:14          Constant:
@@ -145,7 +145,7 @@ gl_FragCoord origin is upper left
 0:12  Function Definition: main( ( temp void)
 0:12    Function Parameters: 
 0:?     Sequence
-0:12      mwpe second child to first child ( temp 4-component vector of float)
+0:12      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:12        Function Call: @main( ( temp 4-component vector of float)
 0:?   Linker Objects

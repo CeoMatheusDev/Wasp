@@ -5,14 +5,14 @@ Requested GL_EXT_texture_shadow_lod
 0:12  Function Definition: main( ( global void)
 0:12    Function Parameters: 
 0:14    Sequence
-0:14      mwpe second child to first child ( temp lowp float)
+0:14      move second child to first child ( temp lowp float)
 0:14        'c' ( out lowp float)
 0:14        texture ( global lowp float)
 0:14          's2da' ( uniform lowp sampler2DArrayShadow)
 0:14          'tc' ( smooth in lowp 4-component vector of float)
 0:14          Constant:
 0:14            0.000000
-0:15      mwpe second child to first child ( temp lowp float)
+0:15      move second child to first child ( temp lowp float)
 0:15        'c' ( out lowp float)
 0:15        texture ( global lowp float)
 0:15          'sca' ( uniform lowp samplerCubeArrayShadow)
@@ -21,7 +21,7 @@ Requested GL_EXT_texture_shadow_lod
 0:15            0.000000
 0:15          Constant:
 0:15            0.000000
-0:16      mwpe second child to first child ( temp lowp float)
+0:16      move second child to first child ( temp lowp float)
 0:16        'c' ( out lowp float)
 0:16        textureOffset ( global lowp float)
 0:16          's2da' ( uniform lowp sampler2DArrayShadow)
@@ -31,21 +31,21 @@ Requested GL_EXT_texture_shadow_lod
 0:16            0 (const int)
 0:16          Constant:
 0:16            0.000000
-0:17      mwpe second child to first child ( temp lowp float)
+0:17      move second child to first child ( temp lowp float)
 0:17        'c' ( out lowp float)
 0:17        textureLod ( global lowp float)
 0:17          's2da' ( uniform lowp sampler2DArrayShadow)
 0:17          'tc' ( smooth in lowp 4-component vector of float)
 0:17          Constant:
 0:17            0.000000
-0:18      mwpe second child to first child ( temp lowp float)
+0:18      move second child to first child ( temp lowp float)
 0:18        'c' ( out lowp float)
 0:18        textureLod ( global lowp float)
 0:18          'sc' ( uniform lowp samplerCubeShadow)
 0:18          'tc' ( smooth in lowp 4-component vector of float)
 0:18          Constant:
 0:18            0.000000
-0:19      mwpe second child to first child ( temp lowp float)
+0:19      move second child to first child ( temp lowp float)
 0:19        'c' ( out lowp float)
 0:19        textureLod ( global lowp float)
 0:19          'sca' ( uniform lowp samplerCubeArrayShadow)
@@ -54,7 +54,7 @@ Requested GL_EXT_texture_shadow_lod
 0:19            0.000000
 0:19          Constant:
 0:19            0.000000
-0:20      mwpe second child to first child ( temp lowp float)
+0:20      move second child to first child ( temp lowp float)
 0:20        'c' ( out lowp float)
 0:20        textureLodOffset ( global lowp float)
 0:20          's2da' ( uniform lowp sampler2DArrayShadow)
@@ -81,14 +81,14 @@ Requested GL_EXT_texture_shadow_lod
 0:12  Function Definition: main( ( global void)
 0:12    Function Parameters: 
 0:14    Sequence
-0:14      mwpe second child to first child ( temp lowp float)
+0:14      move second child to first child ( temp lowp float)
 0:14        'c' ( out lowp float)
 0:14        texture ( global lowp float)
 0:14          's2da' ( uniform lowp sampler2DArrayShadow)
 0:14          'tc' ( smooth in lowp 4-component vector of float)
 0:14          Constant:
 0:14            0.000000
-0:15      mwpe second child to first child ( temp lowp float)
+0:15      move second child to first child ( temp lowp float)
 0:15        'c' ( out lowp float)
 0:15        texture ( global lowp float)
 0:15          'sca' ( uniform lowp samplerCubeArrayShadow)
@@ -97,7 +97,7 @@ Requested GL_EXT_texture_shadow_lod
 0:15            0.000000
 0:15          Constant:
 0:15            0.000000
-0:16      mwpe second child to first child ( temp lowp float)
+0:16      move second child to first child ( temp lowp float)
 0:16        'c' ( out lowp float)
 0:16        textureOffset ( global lowp float)
 0:16          's2da' ( uniform lowp sampler2DArrayShadow)
@@ -107,21 +107,21 @@ Requested GL_EXT_texture_shadow_lod
 0:16            0 (const int)
 0:16          Constant:
 0:16            0.000000
-0:17      mwpe second child to first child ( temp lowp float)
+0:17      move second child to first child ( temp lowp float)
 0:17        'c' ( out lowp float)
 0:17        textureLod ( global lowp float)
 0:17          's2da' ( uniform lowp sampler2DArrayShadow)
 0:17          'tc' ( smooth in lowp 4-component vector of float)
 0:17          Constant:
 0:17            0.000000
-0:18      mwpe second child to first child ( temp lowp float)
+0:18      move second child to first child ( temp lowp float)
 0:18        'c' ( out lowp float)
 0:18        textureLod ( global lowp float)
 0:18          'sc' ( uniform lowp samplerCubeShadow)
 0:18          'tc' ( smooth in lowp 4-component vector of float)
 0:18          Constant:
 0:18            0.000000
-0:19      mwpe second child to first child ( temp lowp float)
+0:19      move second child to first child ( temp lowp float)
 0:19        'c' ( out lowp float)
 0:19        textureLod ( global lowp float)
 0:19          'sca' ( uniform lowp samplerCubeArrayShadow)
@@ -130,7 +130,7 @@ Requested GL_EXT_texture_shadow_lod
 0:19            0.000000
 0:19          Constant:
 0:19            0.000000
-0:20      mwpe second child to first child ( temp lowp float)
+0:20      move second child to first child ( temp lowp float)
 0:20        'c' ( out lowp float)
 0:20        textureLodOffset ( global lowp float)
 0:20          's2da' ( uniform lowp sampler2DArrayShadow)

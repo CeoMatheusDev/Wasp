@@ -1489,7 +1489,7 @@
  }
 },
 
-{"WP",   2, 8, 6,0x55,"U","U",ELM_FEATURE_BCK|ELM_FEATURE_RND|ELM_FEATURE_SMH|ELM_FEATURE_VWL,
+{"OV",   2, 8, 6,0x55,"U","U",ELM_FEATURE_BCK|ELM_FEATURE_RND|ELM_FEATURE_SMH|ELM_FEATURE_VWL,
  {
   {   270,    135,  50,  0,  0}, /* ELM_FN       0 */
   {   370,    170,  50,  4,  4}, /* ELM_F1     -15 */

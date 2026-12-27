@@ -248,7 +248,7 @@ void PxgIncrementalPartition::getPreviousAndNextReferencesInSlab(NodeEntryDecode
 #endif
 
 	// PT: I think that AND gets back the id between 0 and 31 that we started from when writing mPartitionIndex in the
-	// first place, from "baseId + id". We have to do it this way to reuse that function for both the add & remwpe cases.
+	// first place, from "baseId + id". We have to do it this way to reuse that function for both the add & remove cases.
 	// In the add case we could directly pass the proper partitionId to the function.
 	const PxU32 partitionMask = PXG_BATCH_SIZE - 1;
 	partitionId = partitionId & partitionMask;
@@ -441,10 +441,10 @@ void PxgIncrementalPartition::addEdgeInternal(const PartitionEdge* PX_RESTRICT p
 }
 
 // PT: this function does the actual edge coloring + maintain a linked list of partition edges in PartitionNodeData
-void PxgIncrementalPartition::remwpeEdgeInternal(PartitionSlab* PX_RESTRICT slab, const PartitionEdge* PX_RESTRICT edge, PxU32 id)
+void PxgIncrementalPartition::removeEdgeInternal(PartitionSlab* PX_RESTRICT slab, const PartitionEdge* PX_RESTRICT edge, PxU32 id)
 {
 	const PxU32 uniqueId = edge->mUniqueIndex;
-	slab->mPartitions[id].remwpeFromPartition(uniqueId, mPartitionIndexArray);
+	slab->mPartitions[id].removeFromPartition(uniqueId, mPartitionIndexArray);
 	
 	const PxU32 node0Index = edge->mNode0.index();
 	const PxU32 node1Index = edge->mNode1.index();
@@ -602,7 +602,7 @@ bool PxgIncrementalPartition::addContactManager(PartitionEdge* edge, const PxcNp
 #if RIGID_STATIC_EDGE_SOLVER
 	if (!edge->isArticulation0())
 	{
-		if(edge->hasInfiniteMass1())	// PT: cwpers both statics & kinematics
+		if(edge->hasInfiniteMass1())	// PT: covers both statics & kinematics
 			return manager.addStaticRBContactManager(edge->mUniqueIndex, edge->mNode0);
 	}
 #endif
@@ -652,7 +652,7 @@ static PX_FORCE_INLINE void updateDirtyNodeBitmap(PxBitMap& isDirtyNode, const P
 static PX_FORCE_INLINE void updateDirtyNodeBitmap(PxBitMap&, const PartitionEdge*, PxU32, PxU32, bool)	{}
 #endif
 
-static PX_FORCE_INLINE bool remwpeSpecialHandled(PartitionEdge* edge, PxU32 uniqueId, PxgBodySimManager& manager, PxU32 hasInfiniteMass0, PxU32 hasInfiniteMass1)
+static PX_FORCE_INLINE bool removeSpecialHandled(PartitionEdge* edge, PxU32 uniqueId, PxgBodySimManager& manager, PxU32 hasInfiniteMass0, PxU32 hasInfiniteMass1)
 {
 	PX_UNUSED(hasInfiniteMass0);
 	PX_UNUSED(hasInfiniteMass1);
@@ -675,9 +675,9 @@ static PX_FORCE_INLINE bool remwpeSpecialHandled(PartitionEdge* edge, PxU32 uniq
 		if(hasInfiniteMass1)
 		{
 			if (isContact)
-				specialHandled = manager.remwpeStaticRBContactManager(uniqueId, edge->mNode0);
+				specialHandled = manager.removeStaticRBContactManager(uniqueId, edge->mNode0);
 			else
-				specialHandled = manager.remwpeStaticRBJoint(uniqueId, edge->mNode0);
+				specialHandled = manager.removeStaticRBJoint(uniqueId, edge->mNode0);
 		}
 	}
 	else
@@ -688,9 +688,9 @@ static PX_FORCE_INLINE bool remwpeSpecialHandled(PartitionEdge* edge, PxU32 uniq
 	{
 		selfConstraint = true;
 		if (!isContact)
-			specialHandled = manager.remwpeSelfArticulationJoint(uniqueId, edge->mNode0, edge->mNode1);
+			specialHandled = manager.removeSelfArticulationJoint(uniqueId, edge->mNode0, edge->mNode1);
 		else
-			specialHandled = manager.remwpeSelfArticulationContactManager(uniqueId, edge->mNode0, edge->mNode1);
+			specialHandled = manager.removeSelfArticulationContactManager(uniqueId, edge->mNode0, edge->mNode1);
 	}
 	else
 #endif
@@ -698,16 +698,16 @@ static PX_FORCE_INLINE bool remwpeSpecialHandled(PartitionEdge* edge, PxU32 uniq
 	if (isArticulation0 && hasInfiniteMass1)
 	{
 		if (!isContact)
-			specialHandled = manager.remwpeStaticArticulationJoint(uniqueId, edge->mNode0);
+			specialHandled = manager.removeStaticArticulationJoint(uniqueId, edge->mNode0);
 		else
-			specialHandled = manager.remwpeStaticArticulationContactManager(uniqueId, edge->mNode0);
+			specialHandled = manager.removeStaticArticulationContactManager(uniqueId, edge->mNode0);
 	}
 	else if (isArticulation1 && hasInfiniteMass0)
 	{
 		if (!isContact)
-			specialHandled = manager.remwpeStaticArticulationJoint(uniqueId, edge->mNode1);
+			specialHandled = manager.removeStaticArticulationJoint(uniqueId, edge->mNode1);
 		else
-			specialHandled = manager.remwpeStaticArticulationContactManager(uniqueId, edge->mNode1);
+			specialHandled = manager.removeStaticArticulationContactManager(uniqueId, edge->mNode1);
 	}
 #endif
 #endif
@@ -717,10 +717,10 @@ static PX_FORCE_INLINE bool remwpeSpecialHandled(PartitionEdge* edge, PxU32 uniq
 	return selfConstraint;
 }
 
-void PxgIncrementalPartition::remwpeEdge(PartitionEdge* edge, IG::GPUExternalData& islandSimGpuData, PxgBodySimManager& manager)
+void PxgIncrementalPartition::removeEdge(PartitionEdge* edge, IG::GPUExternalData& islandSimGpuData, PxgBodySimManager& manager)
 {
 #if USE_FINE_GRAINED_PROFILE_ZONES
-	PX_PROFILE_ZONE("PxgIncrementalPartition::remwpeEdge", mContextID);
+	PX_PROFILE_ZONE("PxgIncrementalPartition::removeEdge", mContextID);
 #endif
 	PX_UNUSED(manager);
 
@@ -735,16 +735,16 @@ void PxgIncrementalPartition::remwpeEdge(PartitionEdge* edge, IG::GPUExternalDat
 	// PT: in this new design we encode in the partition edge itself whether it's "special handled" or not. We recorded the real state rather than the
 	// theoretical state: an edge can be a special case in theory, but a regular case in practice, when the PxgBodySimManager/PxgJointManager are full.
 	// The benefits are the following:
-	// - there cannot be a mismatch anymore between the add & remwpe parts. Potentially the "add" part could have added the edge to the external buffers
-	//   (i.e. it's "special handled") but the "remwpe" part could have failed, making the code fallback to the regular case. This would break the edge
-	//   coloring since we would remwpe an edge that would not have taken the regular codepath before. This mismatch is not possible anymore.
+	// - there cannot be a mismatch anymore between the add & remove parts. Potentially the "add" part could have added the edge to the external buffers
+	//   (i.e. it's "special handled") but the "remove" part could have failed, making the code fallback to the regular case. This would break the edge
+	//   coloring since we would remove an edge that would not have taken the regular codepath before. This mismatch is not possible anymore.
 	// - the code immediately knows whether an edge is special or not, without doing all the tests to determine in which bucket it falls. That's faster.
 	// - we know the state ahead of time, so it makes multithreading easier.
 
 	bool selfConstraint = false;
 	if(edge->isSpecialHandled())
 	{
-		selfConstraint = remwpeSpecialHandled(edge, uniqueId, manager, hasInfiniteMass0, hasInfiniteMass1);
+		selfConstraint = removeSpecialHandled(edge, uniqueId, manager, hasInfiniteMass0, hasInfiniteMass1);
 	}
 	else
 	{
@@ -759,7 +759,7 @@ void PxgIncrementalPartition::remwpeEdge(PartitionEdge* edge, IG::GPUExternalDat
 
 		PX_ASSERT(slab);
 
-		remwpeEdgeInternal(slab, edge, id);
+		removeEdgeInternal(slab, edge, id);
 	}
 
 	{
@@ -1015,12 +1015,12 @@ namespace
 			mJointManager				(jointManager)
 			{}
 
-		virtual const char* getName() const	PX_WPERRIDE	PX_FINAL
+		virtual const char* getName() const	PX_OVERRIDE	PX_FINAL
 		{
 			return "PxgIncrementalPartitioning_ProcessPatchesTask";
 		}
 
-		virtual void runInternal()	PX_WPERRIDE	PX_FINAL
+		virtual void runInternal()	PX_OVERRIDE	PX_FINAL
 		{
 			mIncrementalPartition.processLostPatches_Reference(mIslandSim, mBodySimManager, mJointManager, mLostFoundPatchManagers, mNbLostFoundPatchManagers, mLostFoundPairOutputs);
 			mIncrementalPartition.processFoundPatches_Reference(mIslandSim, mBodySimManager, mLostFoundPatchManagers, mNbLostFoundPatchManagers, mLostFoundPairOutputs);
@@ -1105,12 +1105,12 @@ namespace
 			Cm::Task(contextID), mContext(context), mStartIndex(startIndex), mNbToProcess(nbToProcess), mBatch(NULL), mNext(NULL)
 			{}
 
-		virtual const char* getName() const	PX_WPERRIDE	PX_FINAL
+		virtual const char* getName() const	PX_OVERRIDE	PX_FINAL
 		{
 			return "PxgIncrementalPartitioning_PreprocessTask";
 		}
 
-		virtual void runInternal()	PX_WPERRIDE	PX_FINAL
+		virtual void runInternal()	PX_OVERRIDE	PX_FINAL
 		{
 			PX_ASSERT(mContext.mIslandSim.mGpuData);
 			IG::GPUExternalData& islandSimGpuData = *mContext.mIslandSim.mGpuData;
@@ -1170,7 +1170,7 @@ namespace
 					if(!partitionEdge)
 						break;
 
-					// PT: fom remwpeEdge()
+					// PT: fom removeEdge()
 					{
 						if(partitionEdge->hasThreshold())
 							localNbForceThresholds++;	// PT: accumulate in local variable for now
@@ -1198,14 +1198,14 @@ namespace
 
 						if(partitionEdge->isSpecialHandled())
 						{
-							// PT: we cannot remwpe edges from external managers directly, it's not thread safe. We also
+							// PT: we cannot remove edges from external managers directly, it's not thread safe. We also
 							// would like to avoid re-parsing the whole input array another time so we'd like to batch
 							// special edges for later processing.
 							//
 							// How do we batch this? We want a system that avoids reallocations and preserve determinism.
 							// Each pair can have N edges because of the patch linked list so we cannot use a static buffer
 							// with a known max number of entries in each task. Naively we could just have a PxArray per task,
-							// push to it, and then the next process would loop wper the tasks in order and process their array
+							// push to it, and then the next process would loop over the tasks in order and process their array
 							// in order. Not perfect but still better than redoing the full costly loop from scratch. We
 							// don't want a real PxArray per task of course so we could have a pool of PxArrays (or, gasp,
 							// a PxArray of PxArrays) and we pick one up and assign it to each task we start. Not great but
@@ -1230,9 +1230,9 @@ namespace
 
 							PX_ASSERT(slab);
 
-							// PT: from remwpeEdgeInternal(slab, edge, id);
+							// PT: from removeEdgeInternal(slab, edge, id);
 							{
-								// PT: we cannot remwpeFromPartition here. We will do that later (REMWPE_EDGES_FROM_PARTITIONS).
+								// PT: we cannot removeFromPartition here. We will do that later (REMOVE_EDGES_FROM_PARTITIONS).
 								// We can however update the edge coloring:
 
 								if(!hasInfiniteMass0)
@@ -1261,26 +1261,26 @@ namespace
 		}
 	};
 
-	class RemwpeBatchedSpecialEdgesTask : public Cm::Task
+	class RemoveBatchedSpecialEdgesTask : public Cm::Task
 	{
-		PX_NOCOPY(RemwpeBatchedSpecialEdgesTask)
+		PX_NOCOPY(RemoveBatchedSpecialEdgesTask)
 		SharedContext&	mContext;
 
 	public:
-		RemwpeBatchedSpecialEdgesTask(PxU64 contextID, SharedContext& context) :
+		RemoveBatchedSpecialEdgesTask(PxU64 contextID, SharedContext& context) :
 			Cm::Task(contextID), mContext(context)
 			{}
 
-		virtual const char* getName() const	PX_WPERRIDE	PX_FINAL
+		virtual const char* getName() const	PX_OVERRIDE	PX_FINAL
 		{
-			return "RemwpeBatchedSpecialEdgesTask";
+			return "RemoveBatchedSpecialEdgesTask";
 		}
 
-		virtual void runInternal()	PX_WPERRIDE	PX_FINAL
+		virtual void runInternal()	PX_OVERRIDE	PX_FINAL
 		{
 			PxgBodySimManager& bodySimManager = mContext.mBodySimManager;
 
-			// PT: go wper batched data sequentially in a single task, but at least in a separate thread. Better than nothing.
+			// PT: go over batched data sequentially in a single task, but at least in a separate thread. Better than nothing.
 
 			PreprocessTask* currentTask = mContext.mTaskHead;
 			while(currentTask)
@@ -1298,8 +1298,8 @@ namespace
 
 					const PxU32 uniqueId = partitionEdge->mUniqueIndex;
 
-					// PT: part of remwpeEdge() that we skipped in PreprocessTask
-					remwpeSpecialHandled(partitionEdge, uniqueId, bodySimManager, hasInfiniteMass0, hasInfiniteMass1);
+					// PT: part of removeEdge() that we skipped in PreprocessTask
+					removeSpecialHandled(partitionEdge, uniqueId, bodySimManager, hasInfiniteMass0, hasInfiniteMass1);
 				}
 
 				currentTask = nextTask;
@@ -1310,16 +1310,16 @@ namespace
 	enum Codepath
 	{
 		DESTROY_EDGES_PROCESS_FOUND_PATCHES,
-		REMWPE_EDGES_FROM_PARTITIONS,
+		REMOVE_EDGES_FROM_PARTITIONS,
 		UPDATE_EDGE_LL,
 	};
 
 	static const char* gTaskNames[] = 
 	{
 		"PxgPartitioning_DestroyEdgesAndProcessFoundPatches",
-		"PxgPartitioning_RemwpeEdgesFromPartitions",
+		"PxgPartitioning_RemoveEdgesFromPartitions",
 		"PxgPartitioning_UpdateEgeLL",
-		"PxgPartitioning_RemwpeSpecialEdges",
+		"PxgPartitioning_RemoveSpecialEdges",
 	};
 
 	class ControlTask : public Cm::Task
@@ -1335,12 +1335,12 @@ namespace
 			Cm::Task(contextID), mContext(context), mCodepath(codepath), mStartIndex(startIndex), mNbToProcess(nbToProcess)
 			{}
 
-		virtual const char* getName() const	PX_WPERRIDE	PX_FINAL
+		virtual const char* getName() const	PX_OVERRIDE	PX_FINAL
 		{
 			return gTaskNames[mCodepath];
 		}
 
-		virtual void runInternal()	PX_WPERRIDE	PX_FINAL
+		virtual void runInternal()	PX_OVERRIDE	PX_FINAL
 		{
 			parse();
 
@@ -1406,7 +1406,7 @@ namespace
 					if(partitionEdge->isSpecialHandled())
 					{
 					}
-					else if(mCodepath == REMWPE_EDGES_FROM_PARTITIONS)
+					else if(mCodepath == REMOVE_EDGES_FROM_PARTITIONS)
 					{
 						// PT: TODO: the IDs here are now computed twice. Maybe we could do better.
 
@@ -1422,8 +1422,8 @@ namespace
 
 						PX_ASSERT(slab);
 
-						// PT: part of remwpeEdgeInternal() we skipped in PreprocessTask.
-						slab->mPartitions[id].remwpeFromPartition(uniqueId, partitionIndexArray);
+						// PT: part of removeEdgeInternal() we skipped in PreprocessTask.
+						slab->mPartitions[id].removeFromPartition(uniqueId, partitionIndexArray);
 					}
 					else if(mCodepath == UPDATE_EDGE_LL)
 					{
@@ -1433,7 +1433,7 @@ namespace
 
 						PartitionSlab* slab = partitionSlabs[slabId];
 
-						// PT: part of remwpeEdgeInternal() we skipped in PreprocessTask.
+						// PT: part of removeEdgeInternal() we skipped in PreprocessTask.
 						{
 							// PT: at this point mNodeBitmap has already been fully updated but the mNodeEntries haven't,
 							// so we can still use them to find the prev & next edges.
@@ -1485,7 +1485,7 @@ namespace
 
 					if(mCodepath==DESTROY_EDGES_PROCESS_FOUND_PATCHES)
 					{
-						// PT: part of remwpeEdge() we couldn't run before
+						// PT: part of removeEdge() we couldn't run before
 						{
 							const IG::EdgeIndex edgeIndex = partitionEdge->getEdgeIndex();
 							PartitionEdge* pEdge = islandSimGpuData.getFirstPartitionEdge(edgeIndex);
@@ -1510,24 +1510,24 @@ namespace
 			Cm::Task(contextID), mContext(context)
 			{}
 
-		virtual const char* getName() const	PX_WPERRIDE	PX_FINAL
+		virtual const char* getName() const	PX_OVERRIDE	PX_FINAL
 		{
 			return "PxgIncrementalPartitioning_PreprocessEpilogueTask";
 		}
 
-		virtual void runInternal()	PX_WPERRIDE	PX_FINAL
+		virtual void runInternal()	PX_OVERRIDE	PX_FINAL
 		{
 			Cm::FlushPool& flushPool = mContext.mFlushPool;
 
-			ControlTask* remwpeEdgesFromPartitionsTask = PX_PLACEMENT_NEW(flushPool.allocate(sizeof(ControlTask)), ControlTask)(mContextID, mContext, REMWPE_EDGES_FROM_PARTITIONS);
-			RemwpeBatchedSpecialEdgesTask* remwpeSpecialEdgesTask = PX_PLACEMENT_NEW(flushPool.allocate(sizeof(RemwpeBatchedSpecialEdgesTask)), RemwpeBatchedSpecialEdgesTask)(mContextID, mContext);
-			ControlTask* remwpeSerialContinuationTask = PX_PLACEMENT_NEW(flushPool.allocate(sizeof(ControlTask)), ControlTask)(mContextID, mContext, DESTROY_EDGES_PROCESS_FOUND_PATCHES);
+			ControlTask* removeEdgesFromPartitionsTask = PX_PLACEMENT_NEW(flushPool.allocate(sizeof(ControlTask)), ControlTask)(mContextID, mContext, REMOVE_EDGES_FROM_PARTITIONS);
+			RemoveBatchedSpecialEdgesTask* removeSpecialEdgesTask = PX_PLACEMENT_NEW(flushPool.allocate(sizeof(RemoveBatchedSpecialEdgesTask)), RemoveBatchedSpecialEdgesTask)(mContextID, mContext);
+			ControlTask* removeSerialContinuationTask = PX_PLACEMENT_NEW(flushPool.allocate(sizeof(ControlTask)), ControlTask)(mContextID, mContext, DESTROY_EDGES_PROCESS_FOUND_PATCHES);
 
-			remwpeSerialContinuationTask->setContinuation(mContext.mContinuation);
-			remwpeEdgesFromPartitionsTask->setContinuation(remwpeSerialContinuationTask);
-			remwpeSpecialEdgesTask->setContinuation(remwpeSerialContinuationTask);
-			remwpeSpecialEdgesTask->remwpeReference();
-			remwpeEdgesFromPartitionsTask->remwpeReference();
+			removeSerialContinuationTask->setContinuation(mContext.mContinuation);
+			removeEdgesFromPartitionsTask->setContinuation(removeSerialContinuationTask);
+			removeSpecialEdgesTask->setContinuation(removeSerialContinuationTask);
+			removeSpecialEdgesTask->removeReference();
+			removeEdgesFromPartitionsTask->removeReference();
 
 			// PT: TODO: the split could be better here
 			const PxU32 nbToGo = mContext.mNbLostFoundPatchManagers;
@@ -1542,11 +1542,11 @@ namespace
 			for(PxU32 a=0; a<nbToGo; a+=nbPerTask)
 			{
 				const PxU32 nbToProcess = PxMin(nbToGo - a, nbPerTask);
-				ControlTask* remwpeUpdateEdgeLLTask = PX_PLACEMENT_NEW(flushPool.allocate(sizeof(ControlTask)), ControlTask)(mContextID, mContext, UPDATE_EDGE_LL, a, nbToProcess);
-				startTask(remwpeUpdateEdgeLLTask, remwpeSerialContinuationTask);
+				ControlTask* removeUpdateEdgeLLTask = PX_PLACEMENT_NEW(flushPool.allocate(sizeof(ControlTask)), ControlTask)(mContextID, mContext, UPDATE_EDGE_LL, a, nbToProcess);
+				startTask(removeUpdateEdgeLLTask, removeSerialContinuationTask);
 			}
 
-			remwpeSerialContinuationTask->remwpeReference();
+			removeSerialContinuationTask->removeReference();
 
 		}
 	};
@@ -1574,8 +1574,8 @@ void PxgIncrementalPartition::processLostPatchesMT(	IG::IslandSim& islandSim, Cm
 	// This version uses 2*N + 4 tasks:
 	// - N initial "preprocess" tasks that parse the input data and do as much as possible in parallel (various buffer updates, edge coloring, etc).
 	// - an epilogue task that runs after these N initial tasks. This epilogue task then spawns:
-	//    - a task that remwpes edges from partitions. (*)
-	//    - a task that remwpes "special handled" edges from external buffers. (*)
+	//    - a task that removes edges from partitions. (*)
+	//    - a task that removes "special handled" edges from external buffers. (*)
 	//    - N tasks to update the partition edge linked list.
 	//    - a continuation task for the N + 2 previous tasks that runs whatever serial code is left.
 	// (*) must remain single-threaded / serial to preserve determinism
@@ -1630,7 +1630,7 @@ void PxgIncrementalPartition::processLostPatchesMT(	IG::IslandSim& islandSim, Cm
 		nbTasks++;
 	}
 	sharedContext->mTaskHead = taskHead;
-	preprocessEpilogueTask->remwpeReference();
+	preprocessEpilogueTask->removeReference();
 }
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -1686,8 +1686,8 @@ void PxgIncrementalPartition::processLostPatches_Reference(
 							break;
 
 						PartitionEdge* nextEdge = partitionEdge->mNextPatch;
-						//Patches are stored last->first in the Edge structure, so we can just iterate wper the edges
-						remwpeEdge(partitionEdge, islandSimGpuData, bodySimManager);
+						//Patches are stored last->first in the Edge structure, so we can just iterate over the edges
+						removeEdge(partitionEdge, islandSimGpuData, bodySimManager);
 						partitionEdge = nextEdge;
 					}
 				}
@@ -1757,13 +1757,13 @@ void PxgIncrementalPartition::processFoundPatches_Reference(IG::IslandSim& islan
 	}
 }
 
-// PT: walk the patch linked list and remwpe all related edges
-PX_FORCE_INLINE void PxgIncrementalPartition::remwpeAllEdges(IG::GPUExternalData& islandSimGpuData, PxgBodySimManager& bodySimManager, PartitionEdge* partitionEdge)
+// PT: walk the patch linked list and remove all related edges
+PX_FORCE_INLINE void PxgIncrementalPartition::removeAllEdges(IG::GPUExternalData& islandSimGpuData, PxgBodySimManager& bodySimManager, PartitionEdge* partitionEdge)
 {
 	while(partitionEdge)
 	{
 		PartitionEdge* nextEdge = partitionEdge->mNextPatch;
-		remwpeEdge(partitionEdge, islandSimGpuData, bodySimManager);
+		removeEdge(partitionEdge, islandSimGpuData, bodySimManager);
 		partitionEdge = nextEdge;
 	}
 }
@@ -1793,11 +1793,11 @@ void PxgIncrementalPartition::destroyEdges(const IG::CPUExternalData& islandSimC
 			const PxU8 edgeType = mPartitionIndexArray[partitionEdge->mUniqueIndex].mCType;
 
 			if (edgeType == PxgEdgeType::eCONSTRAINT || edgeType == PxgEdgeType::eARTICULATION_CONSTRAINT)
-				jointManager.remwpeJoint(partitionEdge->getEdgeIndex(), mNpIndexArray, islandSimCpuData, islandSimGpuData);
+				jointManager.removeJoint(partitionEdge->getEdgeIndex(), mNpIndexArray, islandSimCpuData, islandSimGpuData);
 			else if(recordDestroyedEdges)
 				mDestroyedContactEdgeIndices.pushBack(partitionEdge->getEdgeIndex());
 
-			remwpeAllEdges(islandSimGpuData, bodySimManager, partitionEdge);
+			removeAllEdges(islandSimGpuData, bodySimManager, partitionEdge);
 		}
 	}
 
@@ -1851,12 +1851,12 @@ namespace
 			mNbToProcess			(0xffffffff)
 			{}
 
-		virtual const char* getName() const	PX_WPERRIDE	PX_FINAL
+		virtual const char* getName() const	PX_OVERRIDE	PX_FINAL
 		{
 			return "PxgIncrementalPartitioning_UpdateIncrementalIslandsTask";
 		}
 	
-		virtual void runInternal()	PX_WPERRIDE	PX_FINAL
+		virtual void runInternal()	PX_OVERRIDE	PX_FINAL
 		{
 			const Codepath codepath = mCodepath;
 			if(codepath == REFERENCE_VERSION)
@@ -1912,16 +1912,16 @@ namespace
 			UpdateIncrementalIslandsTask& task2
 		) : Cm::Task(contextID), mTask0(task0), mTask1(task1), mTask2(task2)	{}
 
-		virtual const char* getName() const	PX_WPERRIDE	PX_FINAL
+		virtual const char* getName() const	PX_OVERRIDE	PX_FINAL
 		{
 			return "UnlockLastIncrementalIslandsTasks";
 		}
 	
-		virtual void runInternal()	PX_WPERRIDE	PX_FINAL
+		virtual void runInternal()	PX_OVERRIDE	PX_FINAL
 		{
-			mTask0.remwpeReference();
-			mTask1.remwpeReference();
-			mTask2.remwpeReference();
+			mTask0.removeReference();
+			mTask1.removeReference();
+			mTask2.removeReference();
 		}
 	};
 }
@@ -2034,8 +2034,8 @@ void PxgIncrementalPartition::updateIncrementalIslands(
 				startTask(task, unlockTask);
 			}
 
-			unlockTask->remwpeReference();
-			part3task->remwpeReference();
+			unlockTask->removeReference();
+			part3task->removeReference();
 		}
 	}
 	else
@@ -2126,7 +2126,7 @@ void PxgIncrementalPartition::updateIncrementalIslands_Part1(
 	mIsDirtyNode.resize(islandSim.getNbNodes());
 
 	//(1) Process destroyed edges. Note that these would have been destroyed last frame so there is a chance that they might have been recreated this frame
-	// (in the event of the AABBs temporarily not wperlapping in the BP). To simplify logic, we just remwpe and recreate these later...
+	// (in the event of the AABBs temporarily not overlapping in the BP). To simplify logic, we just remove and recreate these later...
 	// PT: that comment about AABBs tells me this code was initially based on the speculative island manager...
 
 	destroyEdges(islandSimCpuData, islandSimGpuData, bodySimManager, jointManager, false, true);
@@ -2137,15 +2137,15 @@ void PxgIncrementalPartition::updateIncrementalIslands_Part1(
 
 		for (PxU32 a = 0; a < deactivatingJointCount; ++a)
 		{
-			//remwpe it from the PxgJointManager
-			jointManager.remwpeJoint(deactivatingJoints[a], mNpIndexArray, islandSimCpuData, islandSimGpuData);
+			//remove it from the PxgJointManager
+			jointManager.removeJoint(deactivatingJoints[a], mNpIndexArray, islandSimCpuData, islandSimGpuData);
 
 			PartitionEdge* partitionEdge = islandSimGpuData.getFirstPartitionEdge(deactivatingJoints[a]);
 			if (partitionEdge)
 			{
 				decreaseNodeInteractionCounts(mNodeInteractionCountArray, partitionEdge->mNode0, partitionEdge->mNode1);
 
-				remwpeAllEdges(islandSimGpuData, bodySimManager, partitionEdge);
+				removeAllEdges(islandSimGpuData, bodySimManager, partitionEdge);
 			}
 			islandSimGpuData.setFirstPartitionEdge(deactivatingJoints[a], NULL);
 		}
@@ -2168,7 +2168,7 @@ void PxgIncrementalPartition::updateIncrementalIslands_Part1(
 			{
 				decreaseNodeInteractionCounts(mNodeInteractionCountArray, partitionEdge->mNode0, partitionEdge->mNode1);
 
-				remwpeAllEdges(islandSimGpuData, bodySimManager, partitionEdge);
+				removeAllEdges(islandSimGpuData, bodySimManager, partitionEdge);
 
 				islandSimGpuData.setFirstPartitionEdge(edgeId, NULL);
 
@@ -2422,9 +2422,9 @@ void PxgIncrementalPartition::updateIncrementalIslands_Part2_2(IG::IslandSim& is
 		{
 			const IG::EdgeIndex edgeId = workItems[i].mEdgeID;
 			PartitionEdge* edge = workItems[i].mPartitionEdge;
-			// PT: TODO: we could probably imprwpe that part:
+			// PT: TODO: we could probably improve that part:
 			// - the special case bit could have been set before
-			// - the edge coloring & LL computation could perhaps be split like we did in the remwpe case
+			// - the edge coloring & LL computation could perhaps be split like we did in the remove case
 			// but the current version will be hard enough to review, so, later maybe.
 			addEdge_Stage2(islandSimGpuData, edgeId, edge, workItems[i].mSpecialCase != SpecialCase::SPECIAL_CASE_NONE, true, false);
 		}
@@ -2465,8 +2465,8 @@ void PxgIncrementalPartition::updateIncrementalIslands_Part2_2_ProcessEdgeCases(
 		const IG::EdgeIndex edgeId = workItems[index].mEdgeID;
 		PartitionEdge* edge = workItems[index].mPartitionEdge;
 		addEdge_Stage2(islandSimGpuData, edgeId, edge, specialHandled, true, false);
-		// PT: subtle: we must also undo what addEdge_Stage2 did while we were discwpering the buffer wperflow,
-		// otherwise this edge will still be seen as special-handled during remwpal.
+		// PT: subtle: we must also undo what addEdge_Stage2 did while we were discovering the buffer overflow,
+		// otherwise this edge will still be seen as special-handled during removal.
 		edge->clearSpecialHandled();
 	}
 }
@@ -2550,7 +2550,7 @@ void PxgIncrementalPartition::updateIncrementalIslands_Part3(IG::IslandSim& isla
 	PX_PROFILE_ZONE("PxgIncrementalPartition::updateIncrementalIslands_Part3", mContextID);
 
 	{
-		// remwped edges can result in partitions with 0 constraints. If such a partition
+		// removed edges can result in partitions with 0 constraints. If such a partition
 		// is in the middle of the partitions array, subsequent partitions might get
 		// ignored (see the break statement in the partition for-loop further below).
 		// To avoid this, compaction is needed such that all consecutive partition entries
@@ -2821,7 +2821,7 @@ void PxgIncrementalPartition::pullForwardConstraints(PxU32 nodeIndex)
 						if (i < a || newId < currId)
 						{
 							//replaceEdge can be brought forward to an earlier partition
-							remwpeEdgeInternal(slab, replaceEdge, currId);
+							removeEdgeInternal(slab, replaceEdge, currId);
 							addEdgeInternal(replaceEdge, writeSlab, PxTo16(newId), (PxU16)(i*PXG_BATCH_SIZE));
 
 							if (node0Index != nodeIndex && !replaceEdge->hasInfiniteMass0() && !mIsDirtyNode.test(node0Index))
@@ -2904,7 +2904,7 @@ void PxgIncrementalPartition::doCompaction()
 					for (PxU32 a = partition.mPartitionIndices[PxgEdgeType::Enum(edgeType)].size(); a > 0; --a)
 					{
 						const PartitionEdge* edge = mEdgeManager.getPartitionEdge(partition.mPartitionIndices[PxgEdgeType::Enum(edgeType)][a - 1]);
-						remwpeEdgeInternal(slab, edge, PxU32(r & 31));
+						removeEdgeInternal(slab, edge, PxU32(r & 31));
 						addEdgeInternal(edge, writeSlab, PxU16(l & 31), PxU16(l&(~31)));
 					}
 				}

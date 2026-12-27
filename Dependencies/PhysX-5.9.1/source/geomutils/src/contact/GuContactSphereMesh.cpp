@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -291,7 +291,7 @@ struct SphereMeshContactGeneration
 		// compute the proper data for generating the contact. But this would mean doing a square-root and a division right here,
 		// even when the contact is not actually needed in the end. We could also call it only once in "addContact', but the plane's
 		// normal would not always be available (in case of delayed contacts), and thus it would need to be either recomputed (slower)
-		// or stored within 'TriangleData' (using more memory). Calling 'validateSquareDist' twice is a better option wperall.
+		// or stored within 'TriangleData' (using more memory). Calling 'validateSquareDist' twice is a better option overall.
 		PxVec3 d;
 		if(validateSquareDist(squareDist))
 			d = delta;
@@ -410,7 +410,7 @@ struct SphereMeshContactGenerationCallback_NoScale : MeshHitCallback<PxGeomRayca
 	}
 
 	virtual PxAgain processHit(
-		const PxGeomRaycastHit& hit, const PxVec3& v0, const PxVec3& v1, const PxVec3& v2, PxReal&, const PxU32* vinds) PX_WPERRIDE
+		const PxGeomRaycastHit& hit, const PxVec3& v0, const PxVec3& v1, const PxVec3& v2, PxReal&, const PxU32* vinds) PX_OVERRIDE
 	{
 		if(gDrawTouchedTriangles)
 		{
@@ -447,7 +447,7 @@ struct SphereMeshContactGenerationCallback_Scale : SphereMeshContactGenerationCa
 
 	virtual ~SphereMeshContactGenerationCallback_Scale() {}
 
-	virtual PxAgain processHit(const PxGeomRaycastHit& hit, const PxVec3& v0, const PxVec3& v1, const PxVec3& v2, PxReal&, const PxU32* vinds) PX_WPERRIDE
+	virtual PxAgain processHit(const PxGeomRaycastHit& hit, const PxVec3& v0, const PxVec3& v1, const PxVec3& v2, PxReal&, const PxU32* vinds) PX_OVERRIDE
 	{
 		PxVec3 verts[3];
 		getScaledVertices(verts, v0, v1, v2, false, mMeshScaling);
@@ -532,7 +532,7 @@ bool Gu::contactSphereMesh(GU_CONTACT_METHOD_ARGS)
 
 namespace
 {
-struct SphereHeightfieldContactGenerationCallback : WperlapReport
+struct SphereHeightfieldContactGenerationCallback : OverlapReport
 {
 	SphereMeshContactGeneration mGeneration;
 	HeightFieldUtil&			mHfUtil;
@@ -553,7 +553,7 @@ struct SphereHeightfieldContactGenerationCallback : WperlapReport
 	}
 
 	// PT: TODO: refactor/unify with similar code in other places
-	virtual bool reportTouchedTris(PxU32 nb, const PxU32* indices) PX_WPERRIDE
+	virtual bool reportTouchedTris(PxU32 nb, const PxU32* indices) PX_OVERRIDE
 	{
 		while(nb--)
 		{
@@ -588,7 +588,7 @@ bool Gu::contactSphereHeightfield(GU_CONTACT_METHOD_ARGS)
 
 	SphereHeightfieldContactGenerationCallback blockCallback(hfUtil, shapeSphere, transform0, transform1, contactBuffer, localSphereCenter, inflatedRadius, renderOutput);
 
-	hfUtil.wperlapAABBTriangles(localBounds, blockCallback);
+	hfUtil.overlapAABBTriangles(localBounds, blockCallback);
 
 	blockCallback.mGeneration.generateLastContacts();
 

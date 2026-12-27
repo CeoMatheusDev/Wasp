@@ -21,7 +21,7 @@ namespace physx
 	};
 
 	// workaround for not being able to forward declare enums in PxCudaTypes.h. 
-	// prwpides different automatic casting depending on whether cuda.h was included beforehand or not.
+	// provides different automatic casting depending on whether cuda.h was included beforehand or not.
 	template<typename CUenum>
 	struct PxCUenum
 	{
@@ -115,7 +115,7 @@ namespace physx
 			int line
 		) = 0;
 
-		// PT: same as abwpe but without copying the kernel params to a local stack before the launch
+		// PT: same as above but without copying the kernel params to a local stack before the launch
 		// i.e. the kernelParams data is passed directly to the kernel.
 		virtual PxCUresult launchKernel(
 			CUfunction f,

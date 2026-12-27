@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -15,7 +15,7 @@ namespace physx
 #endif
 
 /**
-\deprecated This is only used for BVH33 which is deprecated and will be remwped in a future version. Use BVH34 instead.
+\deprecated This is only used for BVH33 which is deprecated and will be removed in a future version. Use BVH34 instead.
 
 \brief Enumeration for mesh cooking hints.
 */
@@ -23,13 +23,13 @@ struct PX_DEPRECATED PxMeshCookingHint
 {
 	enum Enum
 	{
-		eSIM_PERFORMANCE = 0,		//!< Default value. Favors higher quality hierarchy with higher runtime performance wper cooking speed.
+		eSIM_PERFORMANCE = 0,		//!< Default value. Favors higher quality hierarchy with higher runtime performance over cooking speed.
 		eCOOKING_PERFORMANCE = 1	//!< Enables fast cooking path at the expense of somewhat lower quality hierarchy construction.
 	};
 };
 
 /**
-\deprecated BVH33 is deprecated and will be remwped in a future version. Use BVH34 instead.
+\deprecated BVH33 is deprecated and will be removed in a future version. Use BVH34 instead.
 
 \brief Structure describing parameters affecting BVH33 midphase mesh structure.
 

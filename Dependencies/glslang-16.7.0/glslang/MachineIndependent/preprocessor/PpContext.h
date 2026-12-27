@@ -4,22 +4,22 @@
 // All rights reserved.
 //
 // Redistribution and use in source and binary forms, with or without
-// modification, are permitted prwpided that the following conditions
+// modification, are permitted provided that the following conditions
 // are met:
 //
-//    Redistributions of source code must retain the abwpe copyright
+//    Redistributions of source code must retain the above copyright
 //    notice, this list of conditions and the following disclaimer.
 //
-//    Redistributions in binary form must reproduce the abwpe
+//    Redistributions in binary form must reproduce the above
 //    copyright notice, this list of conditions and the following
-//    disclaimer in the documentation and/or other materials prwpided
+//    disclaimer in the documentation and/or other materials provided
 //    with the distribution.
 //
 //    Neither the name of 3Dlabs Inc. Ltd. nor the names of its
 //    contributors may be used to endorse or promote products derived
 //    from this software without specific prior written permission.
 //
-// THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 // "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 // LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
 // FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
@@ -47,7 +47,7 @@ subject to these terms, NVIDIA grants you a personal, non-exclusive
 license, under NVIDIA's copyrights in this original NVIDIA software (the
 "NVIDIA Software"), to use, reproduce, modify and redistribute the
 NVIDIA Software, with or without modifications, in source and/or binary
-forms; prwpided that if you redistribute the NVIDIA Software, you must
+forms; provided that if you redistribute the NVIDIA Software, you must
 retain the copyright notice of NVIDIA, this notice and the following
 text and disclaimers in all such redistributions of the NVIDIA Software.
 Neither the name, trademarks, service marks nor logos of NVIDIA
@@ -59,7 +59,7 @@ limited to any patent rights that may be infringed by your derivative
 works or by other works in which the NVIDIA Software may be
 incorporated. No hardware is licensed hereunder.
 
-THE NVIDIA SOFTWARE IS BEING PRWPIDED ON AN "AS IS" BASIS, WITHOUT
+THE NVIDIA SOFTWARE IS BEING PROVIDED ON AN "AS IS" BASIS, WITHOUT
 WARRANTIES OR CONDITIONS OF ANY KIND, EITHER EXPRESS OR IMPLIED,
 INCLUDING WITHOUT LIMITATION, WARRANTIES OR CONDITIONS OF TITLE,
 NON-INFRINGEMENT, MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, OR
@@ -110,7 +110,7 @@ public:
     bool operator!=(const TPpToken& right) const { return ! operator==(right); }
 
     TSourceLoc loc;
-    // True if a space (for white space or a remwped comment) should also be
+    // True if a space (for white space or a removed comment) should also be
     // recognized, in front of the token returned:
     bool space;
 
@@ -286,7 +286,7 @@ public:
             // separates numeric-literals plus bad suffix into two tokens, which
             // should get both pasted together as one token when token pasting.
             //
-            // The following code is a bit more generalized than the abwpe example.
+            // The following code is a bit more generalized than the above example.
             if (!atEnd() && atom == PpAtomIdentifier && stream[currentPos].nonSpaced()) {
                 switch(stream[currentPos].getAtom()) {
                     case PpAtomConstInt:
@@ -413,13 +413,13 @@ protected:
                 delete expandedArgs[i];
         }
 
-        virtual int scan(TPpToken*) wperride;
-        virtual int getch() wperride { assert(0); return EndOfInput; }
-        virtual void ungetch() wperride { assert(0); }
-        bool peekPasting() wperride { return prepaste; }
-        bool peekContinuedPasting(int a) wperride { return mac->body.peekContinuedPasting(a); }
-        bool endOfReplacementList() wperride { return mac->body.atEnd(); }
-        bool isMacroInput() wperride { return true; }
+        virtual int scan(TPpToken*) override;
+        virtual int getch() override { assert(0); return EndOfInput; }
+        virtual void ungetch() override { assert(0); }
+        bool peekPasting() override { return prepaste; }
+        bool peekContinuedPasting(int a) override { return mac->body.peekContinuedPasting(a); }
+        bool endOfReplacementList() override { return mac->body.atEnd(); }
+        bool isMacroInput() override { return true; }
 
         MacroSymbol *mac;
         TVector<TokenStream*> args;
@@ -433,7 +433,7 @@ protected:
     class tMarkerInput : public tInput {
     public:
         tMarkerInput(TPpContext* pp) : tInput(pp) { }
-        virtual int scan(TPpToken*) wperride
+        virtual int scan(TPpToken*) override
         {
             if (done)
                 return EndOfInput;
@@ -441,8 +441,8 @@ protected:
 
             return marker;
         }
-        virtual int getch() wperride { assert(0); return EndOfInput; }
-        virtual void ungetch() wperride { assert(0); }
+        virtual int getch() override { assert(0); return EndOfInput; }
+        virtual void ungetch() override { assert(0); }
         static const int marker = -3;
     };
 
@@ -458,16 +458,16 @@ protected:
     class tZeroInput : public tInput {
     public:
         tZeroInput(TPpContext* pp) : tInput(pp) { }
-        virtual int scan(TPpToken*) wperride;
-        virtual int getch() wperride { assert(0); return EndOfInput; }
-        virtual void ungetch() wperride { assert(0); }
+        virtual int scan(TPpToken*) override;
+        virtual int getch() override { assert(0); return EndOfInput; }
+        virtual void ungetch() override { assert(0); }
     };
 
     std::vector<tInput*> inputStack;
     bool errorOnVersion;
     bool versionSeen;
     // Current nesting depth of MacroExpand() calls; bounded to prevent
-    // stack wperflow via unbounded MacroExpand <-> PrescanMacroArg recursion.
+    // stack overflow via unbounded MacroExpand <-> PrescanMacroArg recursion.
     int macroExpandDepth = 0;
     static const int maxMacroExpandDepth = 200;
 
@@ -510,7 +510,7 @@ protected:
             tokens(t),
             lastTokenPastes(prepasting),
             preExpanded(expanded) { }
-        virtual int scan(TPpToken *ppToken) wperride {
+        virtual int scan(TPpToken *ppToken) override {
             int token = tokens->getToken(pp->parseContext, ppToken);
             ppToken->fullyExpanded = preExpanded;
             if (tokens->atEnd() && token == PpAtomIdentifier) {
@@ -521,10 +521,10 @@ protected:
             }
             return token;
         }
-        virtual int getch() wperride { assert(0); return EndOfInput; }
-        virtual void ungetch() wperride { assert(0); }
-        virtual bool peekPasting() wperride { return tokens->peekTokenizedPasting(lastTokenPastes); }
-        bool peekContinuedPasting(int a) wperride { return tokens->peekContinuedPasting(a); }
+        virtual int getch() override { assert(0); return EndOfInput; }
+        virtual void ungetch() override { assert(0); }
+        virtual bool peekPasting() override { return tokens->peekTokenizedPasting(lastTokenPastes); }
+        bool peekContinuedPasting(int a) override { return tokens->peekContinuedPasting(a); }
     protected:
         TokenStream* tokens;
         bool lastTokenPastes; // true if the last token in the input is to be pasted, rather than consumed as a token
@@ -534,9 +534,9 @@ protected:
     class tUngotTokenInput : public tInput {
     public:
         tUngotTokenInput(TPpContext* pp, int t, TPpToken* p) : tInput(pp), token(t), lval(*p) { }
-        virtual int scan(TPpToken *) wperride;
-        virtual int getch() wperride { assert(0); return EndOfInput; }
-        virtual void ungetch() wperride { assert(0); }
+        virtual int scan(TPpToken *) override;
+        virtual int getch() override { assert(0); return EndOfInput; }
+        virtual void ungetch() override { assert(0); }
     protected:
         int token;
         TPpToken lval;
@@ -548,17 +548,17 @@ protected:
     class tStringInput : public tInput {
     public:
         tStringInput(TPpContext* pp, TInputScanner& i) : tInput(pp), input(&i) { }
-        virtual int scan(TPpToken*) wperride;
-        bool isStringInput() wperride { return true; }
+        virtual int scan(TPpToken*) override;
+        bool isStringInput() override { return true; }
         // Scanner used to get source stream characters.
         //  - Escaped newlines are handled here, invisibly to the caller.
         //  - All forms of newline are handled, and turned into just a '\n'.
-        int getch() wperride
+        int getch() override
         {
             int ch = input->get();
 
             if (ch == '\\') {
-                // Mwpe past escaped newlines, as many as sequentially exist
+                // Move past escaped newlines, as many as sequentially exist
                 do {
                     if (input->peek() == '\r' || input->peek() == '\n') {
                         bool allowed = pp->parseContext.lineContinuationCheck(input->getSourceLoc(), pp->inComment);
@@ -589,9 +589,9 @@ protected:
 
         // Scanner used to backup the source stream characters.  Newlines are
         // handled here, invisibly to the caller, meaning have to undo exactly
-        // what getch() abwpe does (e.g., don't leave things in the middle of a
+        // what getch() above does (e.g., don't leave things in the middle of a
         // sequence of escaped newlines).
-        void ungetch() wperride
+        void ungetch() override
         {
             input->unget();
 
@@ -604,7 +604,7 @@ protected:
                         if (input->peek() != '\r')
                             input->get();
                     }
-                    // now in front of a complete newline, mwpe past an escape character
+                    // now in front of a complete newline, move past an escape character
                     input->unget();
                     if (input->peek() == '\\')
                         input->unget();
@@ -658,18 +658,18 @@ protected:
         }
 
         // tInput methods:
-        int scan(TPpToken* t) wperride { return stringInput.scan(t); }
-        int getch() wperride { return stringInput.getch(); }
-        void ungetch() wperride { stringInput.ungetch(); }
+        int scan(TPpToken* t) override { return stringInput.scan(t); }
+        int getch() override { return stringInput.getch(); }
+        void ungetch() override { stringInput.ungetch(); }
 
-        void notifyActivated() wperride
+        void notifyActivated() override
         {
             prevScanner = pp->parseContext.getScanner();
             pp->parseContext.setScanner(&scanner);
             pp->push_include(includedFile_);
         }
 
-        void notifyDeleted() wperride
+        void notifyDeleted() override
         {
             pp->parseContext.setScanner(prevScanner);
             pp->pop_include();
@@ -694,7 +694,7 @@ protected:
         const char* strings[3];
         // Length of str_, passed to scanner constructor.
         size_t lengths[3];
-        // Scans wper str_.
+        // Scans over str_.
         TInputScanner scanner;
         // The previous effective scanner before the scanner in this instance
         // has been activated.

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -255,7 +255,7 @@ bool Gu::contactConvexCoreTrimesh(GU_CONTACT_METHOD_ARGS)
 		{}
 
 		virtual PxAgain processHit(const PxGeomRaycastHit& hit, const PxVec3& v0, const PxVec3& v1, const PxVec3& v2,
-			PxReal&, const PxU32*) PX_WPERRIDE
+			PxReal&, const PxU32*) PX_OVERRIDE
 		{
 			const PxVec3 verts[] = { v0, v1, v2 };
 
@@ -328,7 +328,7 @@ bool Gu::contactConvexCoreHeightfield(GU_CONTACT_METHOD_ARGS)
 	PX_UNUSED(cache);
 	PX_UNUSED(renderOutput);
 
-	struct Callback : Gu::WperlapReport
+	struct Callback : Gu::OverlapReport
 	{
 		const Gu::ConvexShape& mConvex;
 		const HeightFieldUtil& mHfUtil;
@@ -342,7 +342,7 @@ bool Gu::contactConvexCoreHeightfield(GU_CONTACT_METHOD_ARGS)
 			mConvex(convex), mHfUtil(hfUtil), mContactDist(contactDist), mTransform(transform), mContact(contact)
 		{}
 
-		virtual	bool reportTouchedTris(PxU32 numTris, const PxU32* triInds) PX_WPERRIDE
+		virtual	bool reportTouchedTris(PxU32 numTris, const PxU32* triInds) PX_OVERRIDE
 		{
 			HeightFieldTriangles triSource(mHfUtil);
 
@@ -402,7 +402,7 @@ bool Gu::contactConvexCoreHeightfield(GU_CONTACT_METHOD_ARGS)
 	Gu::ConvexShape convex; Gu::makeConvexShape(shapeConvex, transform0in1, convex);
 	Callback callback(convex, hfUtil, params.mContactDistance, transform1, contact);
 
-	hfUtil.wperlapAABBTriangles0to1(transform0in1, bounds, callback);
+	hfUtil.overlapAABBTriangles0to1(transform0in1, bounds, callback);
 
 	for (PxU32 i = 0; i < contact.numPatches(); ++i)
 		for (PxU32 j = 0; j < contact.numPatchPoints(i); ++j)

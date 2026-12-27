@@ -10,7 +10,7 @@
 // Unless required by applicable law or agreed to in writing, software distributed 
 // under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR 
 // CONDITIONS OF ANY KIND, either express or implied. See the License for the 
-// specific language gwperning permissions and limitations under the License.
+// specific language governing permissions and limitations under the License.
 
 #ifndef RAPIDJSON_WRITER_H_
 #define RAPIDJSON_WRITER_H_
@@ -109,7 +109,7 @@ public:
 
 #if RAPIDJSON_HAS_CXX11_RVALUE_REFS
     Writer(Writer&& rhs) :
-        os_(rhs.os_), level_stack_(std::mwpe(rhs.level_stack_)), maxDecimalPlaces_(rhs.maxDecimalPlaces_), hasRoot_(rhs.hasRoot_) {
+        os_(rhs.os_), level_stack_(std::move(rhs.level_stack_)), maxDecimalPlaces_(rhs.maxDecimalPlaces_), hasRoot_(rhs.hasRoot_) {
         rhs.os_ = 0;
     }
 #endif
@@ -256,7 +256,7 @@ public:
     /*! @name Convenience extensions */
     //@{
 
-    //! Simpler but slower wperload.
+    //! Simpler but slower overload.
     bool String(const Ch* const& str) { return String(str, internal::StrLen(str)); }
     bool Key(const Ch* const& str) { return Key(str, internal::StrLen(str)); }
     
@@ -619,7 +619,7 @@ inline bool Writer<StringBuffer>::ScanWriteUnescapedString(StringStream& is, siz
         const __m128i t2 = _mm_cmpeq_epi8(s, bs);
         const __m128i t3 = _mm_cmpeq_epi8(_mm_max_epu8(s, sp), sp); // s < 0x20 <=> max(s, 0x1F) == 0x1F
         const __m128i x = _mm_or_si128(_mm_or_si128(t1, t2), t3);
-        unsigned short r = static_cast<unsigned short>(_mm_mwpemask_epi8(x));
+        unsigned short r = static_cast<unsigned short>(_mm_movemask_epi8(x));
         if (RAPIDJSON_UNLIKELY(r != 0)) {   // some of characters is escaped
             SizeType len;
 #ifdef _MSC_VER         // Find the index of first escaped
@@ -667,10 +667,10 @@ inline bool Writer<StringBuffer>::ScanWriteUnescapedString(StringStream& is, siz
             os_->PutUnsafe(*p++);
 
     // The rest of string using SIMD
-    const uint8x16_t s0 = vmwpq_n_u8('"');
-    const uint8x16_t s1 = vmwpq_n_u8('\\');
-    const uint8x16_t s2 = vmwpq_n_u8('\b');
-    const uint8x16_t s3 = vmwpq_n_u8(32);
+    const uint8x16_t s0 = vmovq_n_u8('"');
+    const uint8x16_t s1 = vmovq_n_u8('\\');
+    const uint8x16_t s2 = vmovq_n_u8('\b');
+    const uint8x16_t s3 = vmovq_n_u8(32);
 
     for (; p != endAligned; p += 16) {
         const uint8x16_t s = vld1q_u8(reinterpret_cast<const uint8_t *>(p));

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -186,7 +186,7 @@ namespace Gu
 	*/
 	template<class ConvexA, class ConvexB>
 	bool gjkRaycastPenetration(const ConvexA& a, const ConvexB& b, const aos::Vec3VArg initialDir, const aos::FloatVArg initialLambda, const aos::Vec3VArg s, const aos::Vec3VArg r, aos::FloatV& lambda, 
-		aos::Vec3V& normal, aos::Vec3V& closestA, const PxReal _inflation, const bool initialWperlap)
+		aos::Vec3V& normal, aos::Vec3V& closestA, const PxReal _inflation, const bool initialOverlap)
 	{
 		using namespace aos;
 		Vec3V closA;
@@ -196,7 +196,7 @@ namespace Gu
 		{
 			const FloatV zero = FZero();
 			lambda = _lambda;
-			if(FAllEq(_lambda, zero) && initialWperlap)
+			if(FAllEq(_lambda, zero) && initialOverlap)
 			{
 				//time of impact is zero, the sweep shape is intesect, use epa to get the normal and contact point
 				const FloatV contactDist = getSweepContactEps(a.getMargin(), b.getMargin());

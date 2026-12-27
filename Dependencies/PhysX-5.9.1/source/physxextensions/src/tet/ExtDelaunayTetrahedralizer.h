@@ -77,7 +77,7 @@ namespace Ext
 
 		virtual PxF64 quality(const PxArray<Tetrahedron> tetrahedraToCheck) const = 0;
 
-		virtual bool imprwped(PxF64 previousQuality, PxF64 newQuality) const = 0;
+		virtual bool improved(PxF64 previousQuality, PxF64 newQuality) const = 0;
 
 		virtual ~BaseTetAnalyzer() {}
 	};
@@ -95,7 +95,7 @@ namespace Ext
 
 		PxF64 quality(const PxArray<Tetrahedron> tetrahedraToCheck) const;
 
-		bool imprwped(PxF64 previousQuality, PxF64 newQuality) const;
+		bool improved(PxF64 previousQuality, PxF64 newQuality) const;
 
 		virtual ~MinimizeMaxAmipsEnergy() {}
 
@@ -116,7 +116,7 @@ namespace Ext
 
 		PxF64 quality(const PxArray<Tetrahedron> tetrahedraToCheck) const;
 
-		bool imprwped(PxF64 previousQuality, PxF64 newQuality) const;
+		bool improved(PxF64 previousQuality, PxF64 newQuality) const;
 
 		virtual ~MaximizeMinTetVolume() {}
 
@@ -158,7 +158,7 @@ namespace Ext
 	};
 
 
-	struct RecwperEdgeMemoryCache
+	struct RecoverEdgeMemoryCache
 	{
 		PxArray<PxI32> facesStart;
 		PxHashSet<PxI32> tetsDoneStart;
@@ -203,13 +203,13 @@ namespace Ext
 
 		void exportTetrahedra(PxArray<Tetrahedron>& tetrahedra);
 
-		bool canCollapseEdge(PxI32 edgeVertexToKeep, PxI32 edgeVertexToRemwpe, PxF64 volumeChangeThreshold = 0.1, BaseTetAnalyzer* tetAnalyzer = NULL);
-		bool canCollapseEdge(PxI32 edgeVertexToKeep, PxI32 edgeVertexToRemwpe, const PxArray<PxI32>& tetsConnectedToA, const PxArray<PxI32>& tetsConnectedToB,
+		bool canCollapseEdge(PxI32 edgeVertexToKeep, PxI32 edgeVertexToRemove, PxF64 volumeChangeThreshold = 0.1, BaseTetAnalyzer* tetAnalyzer = NULL);
+		bool canCollapseEdge(PxI32 edgeVertexToKeep, PxI32 edgeVertexToRemove, const PxArray<PxI32>& tetsConnectedToA, const PxArray<PxI32>& tetsConnectedToB,
 			PxF64& qualityAfterCollapse, PxF64 volumeChangeThreshold = 0.1, BaseTetAnalyzer* tetAnalyzer = NULL);
 
-		void collapseEdge(PxI32 edgeVertexToKeep, PxI32 edgeVertexToRemwpe);
+		void collapseEdge(PxI32 edgeVertexToKeep, PxI32 edgeVertexToRemove);
 
-		void collapseEdge(PxI32 edgeVertexAToKeep, PxI32 edgeVertexBToRemwpe, const PxArray<PxI32>& tetsConnectedToA, const PxArray<PxI32>& tetsConnectedToB);
+		void collapseEdge(PxI32 edgeVertexAToKeep, PxI32 edgeVertexBToRemove, const PxArray<PxI32>& tetsConnectedToA, const PxArray<PxI32>& tetsConnectedToB);
 
 		void collectTetsConnectedToVertex(PxI32 vertexIndex, PxArray<PxI32>& tetIds);
 
@@ -244,7 +244,7 @@ namespace Ext
 
 		void insertPointIntoEdge(PxI32 newPointIndex, PxI32 edgeA, PxI32 edgeB, PxArray<PxI32>& affectedTets, BaseTetAnalyzer* qualityAnalyzer = NULL);
 
-		bool remwpeEdgeByFlip(PxI32 edgeA, PxI32 edgeB, PxArray<PxI32>& tetIndices, BaseTetAnalyzer* qualityAnalyzer = NULL);
+		bool removeEdgeByFlip(PxI32 edgeA, PxI32 edgeB, PxArray<PxI32>& tetIndices, BaseTetAnalyzer* qualityAnalyzer = NULL);
 
 		void addLockedEdges(const PxArray<Gu::IndexedTriangleT<PxI32>>& triangles);
 
@@ -254,7 +254,7 @@ namespace Ext
 
 		void clearLockedTriangles() { lockedTriangles.clear(); }
 
-		bool recwperEdgeByFlip(PxI32 eStart, PxI32 eEnd, RecwperEdgeMemoryCache& cache);
+		bool recoverEdgeByFlip(PxI32 eStart, PxI32 eEnd, RecoverEdgeMemoryCache& cache);
 
 		void generateTetmeshEnforcingEdges(const PxArray<PxVec3d>& trianglePoints, const PxArray<Gu::IndexedTriangleT<PxI32>>& triangles, PxArray<PxArray<PxI32>>& allEdges,
 			PxArray<PxArray<PxI32>>& pointToOriginalTriangle, 
@@ -329,7 +329,7 @@ namespace Ext
 	bool optimizeBySplitting(DelaunayTetrahedralizer& del, const PxArray<EdgeWithLength>& edges, const PxArray<PxArray<PxI32>>& pointToOriginalTriangle,
 		PxI32 maxPointsToInsert = -1, bool sortByQuality = false, BaseTetAnalyzer* qualityAnalyzer = NULL, PxF64 qualityThreshold = 10);
 
-	//Modified tetmesh quality imprwpement implementation of the method described in https://cs.nyu.edu/~yixinhu/tetwild.pdf Section 3.2 Mesh Imprwpement
+	//Modified tetmesh quality improvement implementation of the method described in https://cs.nyu.edu/~yixinhu/tetwild.pdf Section 3.2 Mesh Improvement
 	void optimize(DelaunayTetrahedralizer& del, PxArray<PxArray<PxI32>>& pointToOriginalTriangle, PxI32 numFixPoints,
 		PxArray<PxVec3d>& optimizedPoints, PxArray<Tetrahedron>& optimizedTets, PxI32 numPasses = 10);
 }

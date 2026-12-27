@@ -16,7 +16,7 @@ project "WpTools"
 
 	includedirs {
 		-- Dependencies
-		dependdir .. "tracy",
+		dependdir .. "tracy-0.11.1",
 
 		-- Current Project
 		"include"

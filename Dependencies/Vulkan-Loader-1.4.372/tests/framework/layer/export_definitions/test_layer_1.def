@@ -6,4 +6,4 @@ EXPORTS
     vkEnumerateDeviceExtensionProperties
     vkGetInstanceProcAddr
     vkGetDeviceProcAddr
-    test_wperride_vkGetInstanceProcAddr
+    test_override_vkGetInstanceProcAddr

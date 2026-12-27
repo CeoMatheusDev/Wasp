@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -26,7 +26,7 @@ namespace physx {
 		*	An event buffer maintains an in-memory buffer of events.  When this buffer is full
 		*	it sends to buffer to all handlers registered and resets the buffer.
 		*
-		*	It is parameterized in four ways.  The first is a context prwpider that prwpides
+		*	It is parameterized in four ways.  The first is a context provider that provides
 		*	both thread id and context id.
 		*
 		*	The second is the mutex (which may be null) and a scoped locking mechanism.  Thus the buffer
@@ -42,16 +42,16 @@ namespace physx {
 		*	Buffers may be chained together as this buffer has a handleBufferFlush method that
 		*	will grab the mutex and add the data to this event buffer.
 		*
-		*	Wperall, lets look at the PhysX SDK an how all the pieces fit together.
+		*	Overall, lets look at the PhysX SDK an how all the pieces fit together.
 		*	The SDK should have a mutex-protected event buffer where actual devs or users of PhysX
 		*	can register handlers.  This buffer has slow but correct implementations of the
-		*	context prwpider interface.
+		*	context provider interface.
 		*
 		*	The SDK object should also have a concrete event filter which was used in the
 		*	construction of the event buffer and which it exposes through opaque interfaces.
 		*
 		*	The SDK should protect its event buffer and its event filter from multithreaded
-		*	access and thus this prwpides the safest and slowest way to log events and to
+		*	access and thus this provides the safest and slowest way to log events and to
 		*	enable/disable events.
 		*
 		*	Each scene should also have a concrete event filter.  This filter is updated from
@@ -61,7 +61,7 @@ namespace physx {
 		*
 		*	Furthermore the scene should have an event buffer that always sets the context id
 		*	on each event to the scene.  This allows PVD and other systems to correlate events
-		*	to scenes.  Scenes should prwpide access only to a relative event sending system
+		*	to scenes.  Scenes should provide access only to a relative event sending system
 		*	that looks up thread id upon each event but uses the scene id.
 		*
 		*	The SDK's event buffer should be setup as an EventBufferClient for each scene's
@@ -81,11 +81,11 @@ namespace physx {
 		*	believe you can get faster event production than this; the events are as small as possible (all
 		*	relative events) and they are all produced inline resulting in one 4 byte header and one
 		*	8 byte timestamp per event.  Reducing the memory pressure in this way reduces the communication
-		*	wperhead, the mutex grabs, basically everything that makes profiling expensive at the cost
+		*	overhead, the mutex grabs, basically everything that makes profiling expensive at the cost
 		*	of a per-scene,per-thread event buffer (which could easily be reduced to a per-thread event
 		*	buffer.
 		*/
-		template<typename TContextPrwpider,
+		template<typename TContextProvider,
 			typename TMutex,
 			typename TScopedLock,			
 			typename TEventFilter>
@@ -93,7 +93,7 @@ namespace physx {
 		{
 		public:
 			typedef DataBuffer<TMutex, TScopedLock> TBaseType;
-			typedef TContextPrwpider	TContextPrwpiderType;
+			typedef TContextProvider	TContextProviderType;
 			typedef TEventFilter		TEventFilterType;
 			typedef typename TBaseType::TMutexType TMutexType;
 			typedef typename TBaseType::TScopedLockType TScopedLockType;
@@ -102,7 +102,7 @@ namespace physx {
 			typedef typename TBaseType::TBufferClientArray TBufferClientArray;
 
 		private:						
-			TContextPrwpider					mContextPrwpider;
+			TContextProvider					mContextProvider;
 			TEventFilterType					mEventFilter;
 			volatile int32_t					mReserved;
 			volatile int32_t					mWritten;
@@ -110,18 +110,18 @@ namespace physx {
 		public:
 			EventBufferAtomic(PxAllocatorCallback* inFoundation
 				, uint32_t inBufferFullAmount
-				, const TContextPrwpider& inPrwpider
+				, const TContextProvider& inProvider
 				, TMutexType* inBufferMutex
 				, const TEventFilterType& inEventFilter)
 				: TBaseType(inFoundation, inBufferFullAmount, inBufferMutex, "struct physx::profile::ProfileEvent")				
-				, mContextPrwpider(inPrwpider)
+				, mContextProvider(inProvider)
 				, mEventFilter(inEventFilter)
 				, mReserved(0)
 				, mWritten(0)		 
 			{
 			}
 
-			TContextPrwpider& getContextPrwpider() { return mContextPrwpider; }
+			TContextProvider& getContextProvider() { return mContextProvider; }
 
 			PX_FORCE_INLINE void startEvent(uint16_t inId, uint32_t threadId, uint64_t contextId, uint8_t cpuId, uint8_t threadPriority, uint64_t inTimestamp)
 			{
@@ -135,7 +135,7 @@ namespace physx {
 
 			PX_FORCE_INLINE void startEvent(uint16_t inId, uint64_t contextId)
 			{
-				PxProfileEventExecutionContext ctx(mContextPrwpider.getExecutionContext());
+				PxProfileEventExecutionContext ctx(mContextProvider.getExecutionContext());
 				startEvent(inId, ctx.mThreadId, contextId, ctx.mCpuId, static_cast<uint8_t>(ctx.mThreadPriority), PxTime::getCurrentCounterValue());
 			}
 
@@ -156,7 +156,7 @@ namespace physx {
 
 			PX_FORCE_INLINE void stopEvent(uint16_t inId, uint64_t contextId)
 			{
-				PxProfileEventExecutionContext ctx(mContextPrwpider.getExecutionContext());
+				PxProfileEventExecutionContext ctx(mContextProvider.getExecutionContext());
 				stopEvent(inId, ctx.mThreadId, contextId, ctx.mCpuId, static_cast<uint8_t>(ctx.mThreadPriority), PxTime::getCurrentCounterValue());
 			}
 
@@ -167,7 +167,7 @@ namespace physx {
 
 			inline void eventValue(uint16_t inId, uint64_t contextId, int64_t inValue)
 			{
-				eventValue(inId, mContextPrwpider.getThreadId(), contextId, inValue);
+				eventValue(inId, mContextProvider.getThreadId(), contextId, inValue);
 			}
 
 			inline void eventValue(uint16_t inId, uint32_t threadId, uint64_t contextId, int64_t inValue)
@@ -218,7 +218,7 @@ namespace physx {
 			}
 		protected:
 			//Clears the cache meaning event compression
-			//starts wper again.
+			//starts over again.
 			//only called when the buffer mutex is held
 			void clearCachedData()
 			{
@@ -251,7 +251,7 @@ namespace physx {
 				{
 					while (reserved - sizeToWrite >= int32_t(TBaseType::mBufferFullAmount))
 					{
-						// I32 wperflow 
+						// I32 overflow 
 						if (mReserved < int32_t(TBaseType::mBufferFullAmount))
 						{
 							reserved = PxAtomicAdd(&mReserved, sizeToWrite);

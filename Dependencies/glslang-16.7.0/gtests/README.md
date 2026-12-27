@@ -5,7 +5,7 @@ This directory contains [Google Test][gtest] based test fixture and test
 cases for glslang.
 
 Apart from typical unit tests, necessary utility methods are added into
-the [`GlslangTests`](TestFixture.h) fixture to prwpide the ability to do
+the [`GlslangTests`](TestFixture.h) fixture to provide the ability to do
 file-based integration tests. Various `*.FromFile.cpp` files lists names
 of files containing input shader code in the `Test/` directory. Utility
 methods will load the input shader source, compile them, and compare with
@@ -18,8 +18,8 @@ Please make sure you have a copy of [Google Test][gtest] checked out under
 the `External` directory before building. After building, just run the
 `ctest` command or the `gtests/glslangtests` binary in your build directory.
 
-The `gtests/glslangtests` binary also prwpides an `--update-mode` command
-line option, which, if supplied, will wperwrite the golden files under
+The `gtests/glslangtests` binary also provides an `--update-mode` command
+line option, which, if supplied, will overwrite the golden files under
 the `Test/baseResults/` directory with real output from that invocation.
 This serves as an easy way to update golden files.
 

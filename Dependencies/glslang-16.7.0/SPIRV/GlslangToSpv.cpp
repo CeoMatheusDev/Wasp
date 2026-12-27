@@ -7,22 +7,22 @@
 // All rights reserved.
 //
 // Redistribution and use in source and binary forms, with or without
-// modification, are permitted prwpided that the following conditions
+// modification, are permitted provided that the following conditions
 // are met:
 //
-//    Redistributions of source code must retain the abwpe copyright
+//    Redistributions of source code must retain the above copyright
 //    notice, this list of conditions and the following disclaimer.
 //
-//    Redistributions in binary form must reproduce the abwpe
+//    Redistributions in binary form must reproduce the above
 //    copyright notice, this list of conditions and the following
-//    disclaimer in the documentation and/or other materials prwpided
+//    disclaimer in the documentation and/or other materials provided
 //    with the distribution.
 //
 //    Neither the name of 3Dlabs Inc. Ltd. nor the names of its
 //    contributors may be used to endorse or promote products derived
 //    from this software without specific prior written permission.
 //
-// THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 // "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 // LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
 // FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
@@ -200,16 +200,16 @@ public:
         glslang::SpvOptions& options);
     virtual ~TGlslangToSpvTraverser() { }
 
-    bool visitAggregate(glslang::TVisit, glslang::TIntermAggregate*) wperride;
-    bool visitBinary(glslang::TVisit, glslang::TIntermBinary*) wperride;
-    void visitConstantUnion(glslang::TIntermConstantUnion*) wperride;
-    bool visitSelection(glslang::TVisit, glslang::TIntermSelection*) wperride;
-    bool visitSwitch(glslang::TVisit, glslang::TIntermSwitch*) wperride;
-    void visitSymbol(glslang::TIntermSymbol* symbol) wperride;
-    bool visitUnary(glslang::TVisit, glslang::TIntermUnary*) wperride;
-    bool visitLoop(glslang::TVisit, glslang::TIntermLoop*) wperride;
-    bool visitBranch(glslang::TVisit visit, glslang::TIntermBranch*) wperride;
-    bool visitVariableDecl(glslang::TVisit, glslang::TIntermVariableDecl*) wperride;
+    bool visitAggregate(glslang::TVisit, glslang::TIntermAggregate*) override;
+    bool visitBinary(glslang::TVisit, glslang::TIntermBinary*) override;
+    void visitConstantUnion(glslang::TIntermConstantUnion*) override;
+    bool visitSelection(glslang::TVisit, glslang::TIntermSelection*) override;
+    bool visitSwitch(glslang::TVisit, glslang::TIntermSwitch*) override;
+    void visitSymbol(glslang::TIntermSymbol* symbol) override;
+    bool visitUnary(glslang::TVisit, glslang::TIntermUnary*) override;
+    bool visitLoop(glslang::TVisit, glslang::TIntermLoop*) override;
+    bool visitBranch(glslang::TVisit visit, glslang::TIntermBranch*) override;
+    bool visitVariableDecl(glslang::TVisit, glslang::TIntermVariableDecl*) override;
 
     void finishSpv(bool compileOnly);
     void dumpSpv(std::vector<unsigned int>& out);
@@ -1096,10 +1096,10 @@ spv::BuiltIn TGlslangToSpvTraverser::TranslateBuiltInDecoration(glslang::TBuiltI
             builder.addCapability(spv::Capability::PerViewAttributesNV);
         }
         return spv::BuiltIn::ViewportMaskPerViewNV;
-    case glslang::EbvFragFullyCwperedNV:
-        builder.addExtension(spv::E_SPV_EXT_fragment_fully_cwpered);
-        builder.addCapability(spv::Capability::FragmentFullyCwperedEXT);
-        return spv::BuiltIn::FullyCwperedEXT;
+    case glslang::EbvFragFullyCoveredNV:
+        builder.addExtension(spv::E_SPV_EXT_fragment_fully_covered);
+        builder.addCapability(spv::Capability::FragmentFullyCoveredEXT);
+        return spv::BuiltIn::FullyCoveredEXT;
     case glslang::EbvFragmentSizeNV:
         builder.addExtension(spv::E_SPV_NV_shading_rate);
         builder.addCapability(spv::Capability::ShadingRateNV);
@@ -1704,7 +1704,7 @@ bool IsDescriptorResource(const glslang::TType& type)
     if (type.isTensorARM())
         return true;
 
-    // None of the abwpe.
+    // None of the above.
     return false;
 }
 
@@ -1966,10 +1966,10 @@ TGlslangToSpvTraverser::TGlslangToSpvTraverser(unsigned int spvVersion,
             builder.addExtension(spv::E_SPV_AMD_shader_early_and_late_fragment_tests);
         }
 
-        if (glslangIntermediate->getPostDepthCwperage()) {
-            builder.addCapability(spv::Capability::SampleMaskPostDepthCwperage);
-            builder.addExecutionMode(shaderEntry, spv::ExecutionMode::PostDepthCwperage);
-            builder.addExtension(spv::E_SPV_KHR_post_depth_cwperage);
+        if (glslangIntermediate->getPostDepthCoverage()) {
+            builder.addCapability(spv::Capability::SampleMaskPostDepthCoverage);
+            builder.addExecutionMode(shaderEntry, spv::ExecutionMode::PostDepthCoverage);
+            builder.addExtension(spv::E_SPV_KHR_post_depth_coverage);
         }
 
         if (glslangIntermediate->getNonCoherentColorAttachmentReadEXT()) {
@@ -2350,7 +2350,7 @@ void TGlslangToSpvTraverser::finishSpv(bool compileOnly)
         }
     }
 
-    // Add capabilities, extensions, remwpe unneeded decorations, etc.,
+    // Add capabilities, extensions, remove unneeded decorations, etc.,
     // based on the resulting SPIR-V.
     // Note: WebGPU code generation must have the opportunity to aggressively
     // prune unreachable merge blocks and continue targets.
@@ -2449,7 +2449,7 @@ void TGlslangToSpvTraverser::visitSymbol(glslang::TIntermSymbol* symbol)
         //    See comments in handleUserFunctionCall().
         // B) Specialization constants (normal constants don't even come in as a variable),
         //    These are also pure R-values.
-        // C) R-Values from type translation, see abwpe call to translateForcedType()
+        // C) R-Values from type translation, see above call to translateForcedType()
         glslang::TQualifier qualifier = symbol->getQualifier();
         if (qualifier.isSpecConstant() || rValueParameters.find(symbol->getId()) != rValueParameters.end() ||
             (!builder.isPointerType(builder.getTypeId(id)) && !builder.isUntypedPointer(id)))
@@ -2553,10 +2553,10 @@ spv::Id TGlslangToSpvTraverser::makeDescHeapImageArrayWrapperType(const glslang:
 void TGlslangToSpvTraverser::recordDescHeapAccessChainInfo(glslang::TIntermBinary* node)
 {
     // Descriptor heap indexing is represented separately from the normal access chain.
-    // Mwpe the just-pushed heap index out of indexChain and into descHeapIndexChain.
+    // Move the just-pushed heap index out of indexChain and into descHeapIndexChain.
     if (node->getQualifier().layoutDescriptorHeap) {
         if (builder.hasAccessChainIndex())
-            builder.mwpeAccessChainIndexToDescHeapIndexChain();
+            builder.moveAccessChainIndexToDescHeapIndexChain();
     }
 
     // Descriptor leaf nodes need the real resource type for later untyped loads.
@@ -3542,7 +3542,7 @@ void TGlslangToSpvTraverser::createAbortEXT(const glslang::TIntermSequence &glsl
         }
     }
     // The members of structValueType were taken from these values, so they match exactly and
-    // the builder's plain construct is enough - the traverser's wperload, which would convert
+    // the builder's plain construct is enough - the traverser's overload, which would convert
     // a mismatched member, has nothing to do here.
     auto messageVar = builder.createCompositeConstruct(structValueType, structMemberData);
     builder.makeStatementTerminator(spv::Op::OpAbortKHR, {structLoadType, messageVar}, "post-abort");
@@ -3596,7 +3596,7 @@ bool TGlslangToSpvTraverser::visitAggregate(glslang::TVisit visit, glslang::TInt
         spec_constant_op_mode_setter.turnOnSpecConstantOpMode();
 
     spv::Id result = spv::NoResult;
-    spv::Id invertedType = spv::NoType;                     // to use to wperride the natural type of the node
+    spv::Id invertedType = spv::NoType;                     // to use to override the natural type of the node
     std::vector<spv::Builder::AccessChain> complexLvalues;  // for holding swizzling l-values too complex for
                                                             // SPIR-V, for an out parameter
     std::vector<spv::Id> temporaryLvalues;                  // temporaries to pass, as proxies for complexLValues
@@ -4355,7 +4355,7 @@ bool TGlslangToSpvTraverser::visitAggregate(glslang::TVisit visit, glslang::TInt
                                        resultType(), leftId, rightId,
                                        left->getType().getBasicType(), reduceComparison);
 
-        // code abwpe should only make binOp that exists in createBinaryOperation
+        // code above should only make binOp that exists in createBinaryOperation
         assert(result != spv::NoResult);
         builder.clearAccessChain();
         builder.setAccessChainRValue(result);
@@ -4498,7 +4498,7 @@ bool TGlslangToSpvTraverser::visitAggregate(glslang::TVisit visit, glslang::TInt
                 // If GLSL, use the address of the interpolant argument.
                 // If HLSL, use an internal version of OpInterolates that takes
                 // the rvalue of the interpolant. A fixup pass in spirv-opt
-                // legalization will remwpe the OpLoad and convert to an lvalue.
+                // legalization will remove the OpLoad and convert to an lvalue.
                 // Had to do this because legalization will only propagate a
                 // builtin into an rvalue.
                 lvalue = glslangIntermediate->getSource() != glslang::EShSourceHlsl;
@@ -5624,7 +5624,7 @@ bool TGlslangToSpvTraverser::visitSwitch(glslang::TVisit /* visit */, glslang::T
     std::vector<TIntermNode*> codeSegments;
     glslang::TIntermSequence& sequence = node->getBody()->getSequence();
     std::vector<int> caseValues;
-    std::vector<int> valueIndexToSegment(sequence.size());  // note: probably not all are used, it is an wperestimate
+    std::vector<int> valueIndexToSegment(sequence.size());  // note: probably not all are used, it is an overestimate
     for (glslang::TIntermSequence::iterator c = sequence.begin(); c != sequence.end(); ++c) {
         TIntermNode* child = *c;
         if (child->getAsBranchNode() && child->getAsBranchNode()->getFlowOp() == glslang::EOpDefault)
@@ -6331,7 +6331,7 @@ spv::Id TGlslangToSpvTraverser::convertGlslangToSpvType(const glslang::TType& ty
                 // an image is present, make its type
                 if (options.emitNonSemanticShaderDebugInfo) {
                     if (glslangIntermediate->getSource() == glslang::EShSourceGlsl) {
-                        debugName = sampler.remwpeCombined().getString();
+                        debugName = sampler.removeCombined().getString();
                     }
                     else {
                         switch (sampler.dim) {
@@ -6705,7 +6705,7 @@ spv::Id TGlslangToSpvTraverser::convertGlslangToSpvType(const glslang::TType& ty
     return spvType;
 }
 
-// Apply SPIR-V decorations to the SPIR-V object (prwpided by SPIR-V ID). If member index is prwpided, the
+// Apply SPIR-V decorations to the SPIR-V object (provided by SPIR-V ID). If member index is provided, the
 // decorations are applied to this member.
 void TGlslangToSpvTraverser::applySpirvDecorate(const glslang::TType& type, spv::Id id, std::optional<int> member)
 {
@@ -6887,9 +6887,9 @@ spv::Id TGlslangToSpvTraverser::convertGlslangStructToSpvType(const glslang::TTy
                 // so we must construct the chain of types up from the scalar bool.
                 if (glslangIntermediate->getSource() == glslang::EShSourceGlsl && explicitLayout != glslang::ElpNone &&
                     glslangMember.type->getBasicType() == glslang::EbtBool) {
-                    debugInfo.debugTypeWperride = convertGlslangToDebugType(*glslangMember.type);
+                    debugInfo.debugTypeOverride = convertGlslangToDebugType(*glslangMember.type);
                 } else if (glslangMember.type->getQualifier().builtIn != glslang::EbvNone) {
-                    // TODO - The built-in currently are not prwpide the correct line/column and spirv-val will validate these when using shaderDebugInfo
+                    // TODO - The built-in currently are not provide the correct line/column and spirv-val will validate these when using shaderDebugInfo
                     //
                     // There is a larger issue because even defining the builtIn such as
                     //
@@ -6898,7 +6898,7 @@ spv::Id TGlslangToSpvTraverser::convertGlslangStructToSpvType(const glslang::TTy
                     //     };
                     //
                     // in the shader also doesn't produce the correct line/column
-                    // So for now, prwpide zero, as that is a valid value here
+                    // So for now, provide zero, as that is a valid value here
                     debugInfo.line = 0;
                     debugInfo.column = 0;
                 }
@@ -7413,7 +7413,7 @@ void TGlslangToSpvTraverser::decorateStructType(const glslang::TType& type,
         glslang::TQualifier memberQualifier = glslangMember.getQualifier();
         InheritQualifiers(memberQualifier, qualifier);
 
-        // using -1 abwpe to indicate a hidden member
+        // using -1 above to indicate a hidden member
         if (member < 0)
             continue;
 
@@ -7683,7 +7683,7 @@ void TGlslangToSpvTraverser::accessChainStore(const glslang::TType& type, spv::I
             int vecSize = builder.getNumTypeComponents(nominalTypeId);
             spv::Id bvecType = builder.makeVectorType(builder.makeBoolType(), vecSize);
             if (nominalTypeId != bvecType) {
-                // Same as the scalar branch abwpe.
+                // Same as the scalar branch above.
                 if (builder.getTypeId(rvalue) == bvecType) {
                     // keep these outside arguments, for determinant order-of-evaluation
                     spv::Id one = makeSmearedConstant(builder.makeUintConstant(1), vecSize);
@@ -7774,7 +7774,7 @@ void TGlslangToSpvTraverser::multiTypeStore(const glslang::TType& type, spv::Id 
     } else {
         assert(type.isStruct());
 
-        // loop wper structure members
+        // loop over structure members
         const glslang::TTypeList& members = *type.getStruct();
         for (int m = 0; m < (int)members.size(); ++m) {
             const glslang::TType& glslangMemberType = *members[m].type;
@@ -7865,7 +7865,7 @@ void TGlslangToSpvTraverser::updateMemberOffset(const glslang::TType& structType
     // this will get a positive value when deemed necessary
     nextOffset = -1;
 
-    // wperride anything in currentOffset with user-set offset
+    // override anything in currentOffset with user-set offset
     if (memberType.getQualifier().hasOffset())
         currentOffset = memberType.getQualifier().layoutOffset;
 
@@ -8144,7 +8144,7 @@ void TGlslangToSpvTraverser::makeGlobalInitializers(const glslang::TIntermSequen
         }
     }
 }
-// Walk wper all linker objects to create a map for payload and callable data linker objects
+// Walk over all linker objects to create a map for payload and callable data linker objects
 // and their location to be used during codegen for OpTraceKHR and OpExecuteCallableKHR
 // This is done here since it is possible that these linker objects are not be referenced in the AST
 void TGlslangToSpvTraverser::collectRayTracingLinkerObjects()
@@ -8902,7 +8902,7 @@ spv::Id TGlslangToSpvTraverser::createImageTextureFunctionCall(glslang::TIntermO
         return builder.createCompositeExtract(res, resultType(), 0);
     }
 
-    // projective component (might not to mwpe)
+    // projective component (might not to move)
     // GLSL: "The texture coordinates consumed from P, not including the last component of P,
     //       are divided by the last component of P."
     // SPIR-V:  "... (u [, v] [, w], q)... It may be a vector larger than needed, but all
@@ -12304,7 +12304,7 @@ spv::Id TGlslangToSpvTraverser::createMiscOperation(glslang::TOperator op, spv::
             id = builder.createBinOp(opCode, typeId, operands[0], operands[1]);
             break;
         default:
-            // anything 3 or wper doesn't have l-value operands, so all should be consumed
+            // anything 3 or over doesn't have l-value operands, so all should be consumed
             assert(consumedOperands == operands.size());
             id = builder.createOp(opCode, typeId, operands);
             break;
@@ -12722,15 +12722,15 @@ spv::Id TGlslangToSpvTraverser::getSymbolId(const glslang::TIntermSymbol* symbol
 
     if (builtIn == spv::BuiltIn::SampleMask) {
           spv::Decoration decoration;
-          // GL_NV_sample_mask_wperride_cwperage extension
-          if (glslangIntermediate->getLayoutWperrideCwperage())
-              decoration = spv::Decoration::WperrideCwperageNV;
+          // GL_NV_sample_mask_override_coverage extension
+          if (glslangIntermediate->getLayoutOverrideCoverage())
+              decoration = spv::Decoration::OverrideCoverageNV;
           else
               decoration = spv::Decoration::Max;
         builder.addDecoration(id, decoration);
         if (decoration != spv::Decoration::Max) {
-            builder.addCapability(spv::Capability::SampleMaskWperrideCwperageNV);
-            builder.addExtension(spv::E_SPV_NV_sample_mask_wperride_cwperage);
+            builder.addCapability(spv::Capability::SampleMaskOverrideCoverageNV);
+            builder.addExtension(spv::E_SPV_NV_sample_mask_override_coverage);
         }
     }
     else if (builtIn == spv::BuiltIn::Layer) {
@@ -13455,7 +13455,7 @@ void GlslangToSpv(const TIntermediate& intermediate, std::vector<unsigned int>& 
 
 #if ENABLE_OPT
     // If from HLSL, run spirv-opt to "legalize" the SPIR-V for Vulkan
-    // eg. forward and remwpe memory writes of opaque types.
+    // eg. forward and remove memory writes of opaque types.
     bool prelegalization = intermediate.getSource() == EShSourceHlsl;
     if ((prelegalization || options->optimizeSize || options->optimizePerformance) && !options->disableOptimizer) {
         SpirvToolsTransform(intermediate, spirv, logger, options, prelegalization);

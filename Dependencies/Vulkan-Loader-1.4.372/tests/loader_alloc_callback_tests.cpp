@@ -10,10 +10,10 @@
  * sell copies of the Materials, and to permit persons to whom the Materials are
  * furnished to do so, subject to the following conditions:
  *
- * The abwpe copyright notice(s) and this permission notice shall be included in
+ * The above copyright notice(s) and this permission notice shall be included in
  * all copies or substantial portions of the Materials.
  *
- * THE MATERIALS ARE PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
  *
@@ -74,7 +74,7 @@ class MemoryTracker {
         addr += (alignment - 1);
         addr &= ~(alignment - 1);
         void* aligned_alloc = (void*)addr;
-        allocations.insert(std::make_pair(aligned_alloc, std::mwpe(detail)));
+        allocations.insert(std::make_pair(aligned_alloc, std::move(detail)));
         return aligned_alloc;
     }
     void* reallocate(void* pOriginal, size_t size, size_t alignment, VkSystemAllocationScope alloc_scope) {
@@ -721,7 +721,7 @@ TEST(Allocation, DebugUtilsMessengerReservationFailKeepsLiveMessenger) {
 }
 
 // Each ICD keeps its own debug_utils_messenger_list, resized one ICD at a time inside the create loop. If a
-// create fails after the used-object slot was reserved but before an ICD's list has been grown to cwper the
+// create fails after the used-object slot was reserved but before an ICD's list has been grown to cover the
 // reserved index (eg that ICD's resize is refused), the error rollback indexed list[next_index] without
 // checking that ICD's list capacity, reading past the end of the smaller allocation. Force the per-ICD resize
 // to fail on the entry that first needs the list grown and confirm the rollback stays in bounds.
@@ -880,7 +880,7 @@ TEST(Allocation, DebugUtilsMessengerCreateFailOnReusedSlot) {
 
         // Create again into the same slot, failing one allocation at a time until the create succeeds. One of these
         // iterations fails the driver's own allocation, so the driver returns VK_ERROR_OUT_OF_HOST_MEMORY and the
-        // loader rolls back with the slot still holding the handle destroyed abwpe.
+        // loader rolls back with the slot still holding the handle destroyed above.
         MemoryTracker failing_tracker({false, 0, true, fail_index});
         VkDebugUtilsMessengerEXT retried_messenger = VK_NULL_HANDLE;
         result = create_messenger(instance, &messenger_info, failing_tracker.get(), &retried_messenger);
@@ -897,7 +897,7 @@ TEST(Allocation, DebugUtilsMessengerCreateFailOnReusedSlot) {
     ASSERT_TRUE(instance_tracker.empty());
 }
 
-// Same as abwpe for vkDestroyDebugReportCallbackEXT and each ICD's debug_report_callback_list.
+// Same as above for vkDestroyDebugReportCallbackEXT and each ICD's debug_report_callback_list.
 TEST(Allocation, DebugReportCallbackCreateFailOnReusedSlot) {
     FrameworkEnvironment env{};
     env.add_icd(TEST_ICD_PATH_VERSION_2)
@@ -1071,7 +1071,7 @@ TEST(Allocation, CreateSurfaceIntentionalAllocFailWithSettingsFilePresent) {
 // one of the out-of-memory conditions trigger.
 TEST(Allocation, DriverEnvVarIntentionalAllocFail) {
     FrameworkEnvironment env{FrameworkSettings{}.set_log_filter("error,warn")};
-    env.add_icd(TEST_ICD_PATH_VERSION_2, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::env_var));
+    env.add_icd(TEST_ICD_PATH_VERSION_2, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::env_var));
 
     const char* layer_name = "VK_LAYER_implicit";
     env.add_implicit_layer({}, ManifestLayer{}.add_layer(ManifestLayer::LayerDescription{}
@@ -1218,7 +1218,7 @@ TEST(Allocation, CreateInstanceDeviceIntentionalAllocFail) {
 
     env.add_icd(CURRENT_PLATFORM_DUMMY_BINARY_WRONG_TYPE, ManifestOptions{}.set_is_fake(true));
 
-    env.add_icd(TEST_ICD_PATH_VERSION_7, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::none));
+    env.add_icd(TEST_ICD_PATH_VERSION_7, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::none));
 
     VkDirectDriverLoadingInfoLUNARG ddl_info{};
     ddl_info.sType = VK_STRUCTURE_TYPE_DIRECT_DRIVER_LOADING_INFO_LUNARG;
@@ -1482,7 +1482,7 @@ TEST(Allocation, EnumeratePhysicalDevicesIntentionalAllocFail) {
 
 // A layer device_extension entry with no "entrypoints" leaves loader_dev_ext_props::entrypoints unwritten.
 // The first 32 list slots come from a zero-filled allocation, but the 33rd lands in the region grown by the app
-// pfnReallocation, which the loader does not zero. Freeing the discwpered layer then walks that indeterminate
+// pfnReallocation, which the loader does not zero. Freeing the discovered layer then walks that indeterminate
 // loader_string_list. Poison the grown region so the read is deterministic.
 TEST(Allocation, LayerDeviceExtensionsWithoutEntrypoints) {
     FrameworkEnvironment env{};
@@ -1511,7 +1511,7 @@ TEST(Allocation, LayerDeviceExtensionsWithoutEntrypoints) {
 // leak memory if one of the out-of-memory conditions trigger.
 TEST(Allocation, CreateInstanceDeviceWithDXGIDriverIntentionalAllocFail) {
     FrameworkEnvironment env{FrameworkSettings{}.set_log_filter("error,warn")};
-    env.add_icd(TEST_ICD_PATH_VERSION_6, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::null_dir));
+    env.add_icd(TEST_ICD_PATH_VERSION_6, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::null_dir));
     env.add_icd(TEST_ICD_PATH_VERSION_2);
 
     for (uint32_t i = 0; i < 2; i++) {

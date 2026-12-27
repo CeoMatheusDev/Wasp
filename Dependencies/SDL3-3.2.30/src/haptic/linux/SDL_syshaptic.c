@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -40,7 +40,7 @@
 
 static bool MaybeAddDevice(const char *path);
 #ifdef SDL_USE_LIBUDEV
-static bool MaybeRemwpeDevice(const char *path);
+static bool MaybeRemoveDevice(const char *path);
 static void haptic_udev_callback(SDL_UDEV_deviceevent udev_type, int udev_class, const char *devpath);
 #endif // SDL_USE_LIBUDEV
 
@@ -218,8 +218,8 @@ static void haptic_udev_callback(SDL_UDEV_deviceevent udev_type, int udev_class,
         MaybeAddDevice(devpath);
         break;
 
-    case SDL_UDEV_DEVICEREMWPED:
-        MaybeRemwpeDevice(devpath);
+    case SDL_UDEV_DEVICEREMOVED:
+        MaybeRemoveDevice(devpath);
         break;
 
     default:
@@ -300,7 +300,7 @@ static bool MaybeAddDevice(const char *path)
 }
 
 #ifdef SDL_USE_LIBUDEV
-static bool MaybeRemwpeDevice(const char *path)
+static bool MaybeRemoveDevice(const char *path)
 {
     SDL_hapticlist_item *item;
     SDL_hapticlist_item *prev = NULL;
@@ -310,7 +310,7 @@ static bool MaybeRemwpeDevice(const char *path)
     }
 
     for (item = SDL_hapticlist; item; item = item->next) {
-        // found it, remwpe it.
+        // found it, remove it.
         if (SDL_strcmp(path, item->fname) == 0) {
             const bool result = item->haptic ? true : false;
 
@@ -326,7 +326,7 @@ static bool MaybeRemwpeDevice(const char *path)
 
             // Need to decrement the haptic count
             --numhaptics;
-            // !!! TODO: Send a haptic remwpe event?
+            // !!! TODO: Send a haptic remove event?
 
             SDL_free(item->fname);
             SDL_free(item);
@@ -714,7 +714,7 @@ static bool SDL_SYS_ToDirection(Uint16 *dest, const SDL_HapticDirection *src)
 #define CLAMP(x) (((x) > 32767) ? 32767 : x)
 /*
  * Initializes the Linux effect struct from a haptic_effect.
- * Values abwpe 32767 (for unsigned) are unspecified so we must clamp.
+ * Values above 32767 (for unsigned) are unspecified so we must clamp.
  */
 static bool SDL_SYS_ToFFEffect(struct ff_effect *dest, const SDL_HapticEffect *src)
 {
@@ -1028,7 +1028,7 @@ bool SDL_SYS_HapticStopEffect(SDL_Haptic *haptic, struct haptic_effect *effect)
 void SDL_SYS_HapticDestroyEffect(SDL_Haptic *haptic, struct haptic_effect *effect)
 {
     if (ioctl(haptic->hwdata->fd, EVIOCRMFF, effect->hweffect->effect.id) < 0) {
-        SDL_SetError("Haptic: Error remwping the effect from the device: %s",
+        SDL_SetError("Haptic: Error removing the effect from the device: %s",
                      strerror(errno));
     }
     SDL_free(effect->hweffect);

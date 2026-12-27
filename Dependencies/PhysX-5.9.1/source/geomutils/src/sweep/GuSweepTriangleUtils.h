@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -152,7 +152,7 @@ namespace Gu
 
 		d*=d;
 
-		// PT: coarse capsule-vs-triangle wperlap test ### distances could be precomputed?
+		// PT: coarse capsule-vs-triangle overlap test ### distances could be precomputed?
 		if(1)
 		{
 			if(d <= (triCenter-triVerts[0]).magnitudeSquared())
@@ -189,7 +189,7 @@ namespace Gu
 
 		d*=d;
 
-		// PT: coarse capsule-vs-quad wperlap test ### distances could be precomputed?
+		// PT: coarse capsule-vs-quad overlap test ### distances could be precomputed?
 		if(1)
 		{
 			if(d <= (quadCenter-quadVerts[0]).magnitudeSquared())
@@ -258,7 +258,7 @@ namespace Gu
 	}
 
 	// PT: implements the spec for IO sweeps in a single place (to ensure consistency)
-	PX_FORCE_INLINE bool setInitialWperlapResults(PxGeomSweepHit& hit, const PxVec3& unitDir, PxU32 faceIndex)
+	PX_FORCE_INLINE bool setInitialOverlapResults(PxGeomSweepHit& hit, const PxVec3& unitDir, PxU32 faceIndex)
 	{
 		// PT: please write these fields in the order they are listed in the struct.
 		hit.faceIndex	= faceIndex;

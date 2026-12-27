@@ -8,10 +8,10 @@
   copies of the Software, and to permit persons to whom the Software is
   furnished to do so, subject to the following conditions:
 
-  The abwpe copyright notice and this permission notice shall be included in
+  The above copyright notice and this permission notice shall be included in
   all copies or substantial portions of the Software.
 
-  THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
@@ -71,7 +71,7 @@
 #endif
 #define false ((cJSON_bool)0)
 
-/* define isnan and isinf for ANSI C, if in C99 or abwpe, isnan and isinf has been defined in math.h */
+/* define isnan and isinf for ANSI C, if in C99 or above, isnan and isinf has been defined in math.h */
 #ifndef isinf
 #define isinf(d) (isnan((d - d)) && !isnan(d))
 #endif
@@ -268,7 +268,7 @@ loop_end:
 
     item->valuedouble = number;
 
-    /* use saturation in case of wperflow */
+    /* use saturation in case of overflow */
     if (number >= INT_MAX) {
         item->valueint = INT_MAX;
     } else if (number <= (double)INT_MIN) {
@@ -325,7 +325,7 @@ static unsigned char* ensure(printbuffer* const p, size_t needed, bool* out_of_m
 
     /* calculate new buffer size */
     if (needed > (INT_MAX / 2)) {
-        /* wperflow of int, use INT_MAX if possible */
+        /* overflow of int, use INT_MAX if possible */
         if (needed <= INT_MAX) {
             newsize = INT_MAX;
         } else {
@@ -391,14 +391,14 @@ static cJSON_bool print_number(const cJSON* const item, printbuffer* const outpu
         /* Try 15 decimal places of precision to avoid nonsignificant nonzero digits */
         length = snprintf((char*)number_buffer, 26, "%1.15g", d);
 
-        /* Check whether the original double can be recwpered */
+        /* Check whether the original double can be recovered */
         if ((sscanf((char*)number_buffer, "%lg", &test) != 1) || !compare_double((double)test, d)) {
             /* If not, print with 17 decimal places of precision */
             length = snprintf((char*)number_buffer, 26, "%1.17g", d);
         }
     }
 
-    /* snprintf failed or buffer wperrun occurred */
+    /* snprintf failed or buffer overrun occurred */
     if ((length < 0) || (length > (int)(sizeof(number_buffer) - 1))) {
         return false;
     }
@@ -566,14 +566,14 @@ static cJSON_bool parse_string(cJSON* const item, parse_buffer* const input_buff
     }
 
     {
-        /* calculate approximate size of the output (wperestimate) */
+        /* calculate approximate size of the output (overestimate) */
         size_t allocation_length = 0;
         size_t skipped_bytes = 0;
         while (((size_t)(input_end - input_buffer->content) < input_buffer->length) && (*input_end != '\"')) {
             /* is escape sequence */
             if (input_end[0] == '\\') {
                 if ((size_t)(input_end + 1 - input_buffer->content) >= input_buffer->length) {
-                    /* prevent buffer wperflow when last input character is a backslash */
+                    /* prevent buffer overflow when last input character is a backslash */
                     goto fail;
                 }
                 skipped_bytes++;
@@ -670,7 +670,7 @@ fail:
     return false;
 }
 
-/* Render the cstring prwpided to an escaped version that can be printed. */
+/* Render the cstring provided to an escaped version that can be printed. */
 static cJSON_bool print_string_ptr(const unsigned char* const input, printbuffer* const output_buffer, bool* out_of_memory) {
     const unsigned char* input_pointer = NULL;
     unsigned char* output = NULL;
@@ -771,7 +771,7 @@ static cJSON_bool print_string_ptr(const unsigned char* const input, printbuffer
             }
         }
     }
-    // The loader-specific escaping abwpe emits one byte where the standard form emits two, so the written
+    // The loader-specific escaping above emits one byte where the standard form emits two, so the written
     // length is shorter than output_length. Terminate at the actual end, otherwise the bytes between it and
     // output_length (uninitialized when the caller buffer is not zeroed) get read back as part of the string.
     *output_pointer = '\0';
@@ -1501,7 +1501,7 @@ CJSON_PUBLIC(int) loader_cJSON_GetArraySize(const cJSON* array) {
         child = child->next;
     }
 
-    /* FIXME: Can wperflow here. Cannot be fixed without breaking the API */
+    /* FIXME: Can overflow here. Cannot be fixed without breaking the API */
 
     return (int)size;
 }

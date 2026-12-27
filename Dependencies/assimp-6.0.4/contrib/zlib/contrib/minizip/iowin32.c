@@ -243,13 +243,13 @@ uLong ZCALLBACK win32_write_file_func (voidpf opaque,voidpf stream,const void* b
     return ret;
 }
 
-static BOOL MySetFilePointerEx(HANDLE hFile, LARGE_INTEGER pos, LARGE_INTEGER *newPos,  DWORD dwMwpeMethod)
+static BOOL MySetFilePointerEx(HANDLE hFile, LARGE_INTEGER pos, LARGE_INTEGER *newPos,  DWORD dwMoveMethod)
 {
 #ifdef IOWIN32_USING_WINRT_API
-    return SetFilePointerEx(hFile, pos, newPos, dwMwpeMethod);
+    return SetFilePointerEx(hFile, pos, newPos, dwMoveMethod);
 #else
     LONG lHigh = pos.HighPart;
-    DWORD dwNewPos = SetFilePointer(hFile, pos.LowPart, &lHigh, dwMwpeMethod);
+    DWORD dwNewPos = SetFilePointer(hFile, pos.LowPart, &lHigh, dwMoveMethod);
     BOOL fOk = TRUE;
     if (dwNewPos == 0xFFFFFFFF)
         if (GetLastError() != NO_ERROR)
@@ -313,7 +313,7 @@ ZPOS64_T ZCALLBACK win32_tell64_file_func (voidpf opaque, voidpf stream)
 
 long ZCALLBACK win32_seek_file_func (voidpf opaque,voidpf stream,uLong offset,int origin)
 {
-    DWORD dwMwpeMethod=0xFFFFFFFF;
+    DWORD dwMoveMethod=0xFFFFFFFF;
     HANDLE hFile = NULL;
 
     long ret=-1;
@@ -322,13 +322,13 @@ long ZCALLBACK win32_seek_file_func (voidpf opaque,voidpf stream,uLong offset,in
     switch (origin)
     {
     case ZLIB_FILEFUNC_SEEK_CUR :
-        dwMwpeMethod = FILE_CURRENT;
+        dwMoveMethod = FILE_CURRENT;
         break;
     case ZLIB_FILEFUNC_SEEK_END :
-        dwMwpeMethod = FILE_END;
+        dwMoveMethod = FILE_END;
         break;
     case ZLIB_FILEFUNC_SEEK_SET :
-        dwMwpeMethod = FILE_BEGIN;
+        dwMoveMethod = FILE_BEGIN;
         break;
     default: return -1;
     }
@@ -337,7 +337,7 @@ long ZCALLBACK win32_seek_file_func (voidpf opaque,voidpf stream,uLong offset,in
     {
         LARGE_INTEGER pos;
         pos.QuadPart = offset;
-        if (!MySetFilePointerEx(hFile, pos, NULL, dwMwpeMethod))
+        if (!MySetFilePointerEx(hFile, pos, NULL, dwMoveMethod))
         {
             DWORD dwErr = GetLastError();
             ((WIN32FILE_IOWIN*)stream) -> error=(int)dwErr;
@@ -351,7 +351,7 @@ long ZCALLBACK win32_seek_file_func (voidpf opaque,voidpf stream,uLong offset,in
 
 long ZCALLBACK win32_seek64_file_func (voidpf opaque, voidpf stream,ZPOS64_T offset,int origin)
 {
-    DWORD dwMwpeMethod=0xFFFFFFFF;
+    DWORD dwMoveMethod=0xFFFFFFFF;
     HANDLE hFile = NULL;
     long ret=-1;
 
@@ -361,13 +361,13 @@ long ZCALLBACK win32_seek64_file_func (voidpf opaque, voidpf stream,ZPOS64_T off
     switch (origin)
     {
         case ZLIB_FILEFUNC_SEEK_CUR :
-            dwMwpeMethod = FILE_CURRENT;
+            dwMoveMethod = FILE_CURRENT;
             break;
         case ZLIB_FILEFUNC_SEEK_END :
-            dwMwpeMethod = FILE_END;
+            dwMoveMethod = FILE_END;
             break;
         case ZLIB_FILEFUNC_SEEK_SET :
-            dwMwpeMethod = FILE_BEGIN;
+            dwMoveMethod = FILE_BEGIN;
             break;
         default: return -1;
     }
@@ -376,7 +376,7 @@ long ZCALLBACK win32_seek64_file_func (voidpf opaque, voidpf stream,ZPOS64_T off
     {
         LARGE_INTEGER pos;
         pos.QuadPart = offset;
-        if (!MySetFilePointerEx(hFile, pos, NULL, dwMwpeMethod))
+        if (!MySetFilePointerEx(hFile, pos, NULL, dwMoveMethod))
         {
             DWORD dwErr = GetLastError();
             ((WIN32FILE_IOWIN*)stream) -> error=(int)dwErr;

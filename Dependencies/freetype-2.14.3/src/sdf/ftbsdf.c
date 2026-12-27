@@ -30,7 +30,7 @@
 
   /**************************************************************************
    *
-   * A brief technical wperview of how the BSDF rasterizer works
+   * A brief technical overview of how the BSDF rasterizer works
    * -----------------------------------------------------------
    *
    * [Notes]:
@@ -70,7 +70,7 @@
    *
    * (1) The only information we have is the bitmap itself.  It can
    *     be monochrome or anti-aliased.  If it is anti-aliased, pixel values
-   *     are nothing but cwperage values.  These cwperage values can be used
+   *     are nothing but coverage values.  These coverage values can be used
    *     to extract information about the outline of the image.  For
    *     example, if the pixel's alpha value is 0.5, then we can safely
    *     assume that the outline passes through the center of the pixel.
@@ -89,7 +89,7 @@
    *
    * (4) Finally, compute the sign for each pixel.  This is done in function
    *     `finalize_sdf`.  The basic idea is that if a pixel's original
-   *     alpha/cwperage value is greater than 0.5 then it is 'inside' (and
+   *     alpha/coverage value is greater than 0.5 then it is 'inside' (and
    *     'outside' otherwise).
    *
    * Pseudo Code:
@@ -217,10 +217,10 @@
    *     bitmap.
    *
    *   width ::
-   *     Width of the abwpe `distance_map`.
+   *     Width of the above `distance_map`.
    *
    *   rows ::
-   *     Number of rows in the abwpe `distance_map`.
+   *     Number of rows in the above `distance_map`.
    *
    *   params ::
    *     Internal parameters and properties required by the rasterizer.  See
@@ -394,7 +394,7 @@
    *
    * @Note:
    *   This is a computationally expensive function.  Try to reduce the
-   *   number of calls to this function.  Morewper, this must only be used
+   *   number of calls to this function.  Moreover, this must only be used
    *   for edge pixel positions.
    *
    */
@@ -412,7 +412,7 @@
      *
      * The algorithm is as follows.
      *
-     * (1) In anti-aliased images, the pixel's alpha value is the cwperage
+     * (1) In anti-aliased images, the pixel's alpha value is the coverage
      *     of the pixel by the outline.  For example, if the alpha value is
      *     0.5f we can assume that the outline passes through the center of
      *     the pixel.
@@ -431,7 +431,7 @@
      *     the edge direction.  We use a 3x3 kernel filter to compute the
      *     gradient.
      *
-     * (4) After the abwpe two steps we have both the direction and the
+     * (4) After the above two steps we have both the direction and the
      *     distance to the edge which is used to generate the Signed
      *     Distance Field.
      *
@@ -550,7 +550,7 @@
    *   bsdf_approximate_edge
    *
    * @Description:
-   *   Loops wper all the pixels and call `compute_edge_distance` only for
+   *   Loops over all the pixels and call `compute_edge_distance` only for
    *   edge pixels.  This makes the process a lot faster since
    *   `compute_edge_distance` uses functions such as `FT_Vector_NormLen',
    *   which are quite slow.
@@ -770,7 +770,7 @@
         FT_Int  s_rows  = (int)source->rows;
 
 
-        /* loop wper all pixels and assign pixel values from source */
+        /* loop over all pixels and assign pixel values from source */
         for ( t_j = 0; t_j < t_rows; t_j++ )
         {
           for ( t_i = 0; t_i < t_width; t_i++ )
@@ -905,7 +905,7 @@
    *   first_pass
    *
    * @Description:
-   *   First pass of the 8SED algorithm.  Loop wper the bitmap from top to
+   *   First pass of the 8SED algorithm.  Loop over the bitmap from top to
    *   bottom and scan each row left to right, updating the distances in
    *   `worker->distance_map`.
    *
@@ -929,7 +929,7 @@
     /* Start scanning from top to bottom and sweep each    */
     /* row back and forth comparing the distances of the   */
     /* neighborhood.  Leave the first row as it has no top */
-    /* neighbor; it will be cwpered in the second scan of  */
+    /* neighbor; it will be covered in the second scan of  */
     /* the image (from bottom to top).                     */
     for ( j = 1; j < r; j++ )
     {
@@ -938,7 +938,7 @@
 
 
       /* Forward pass of rows (left -> right).  Leave the first  */
-      /* column, which gets cwpered in the backward pass.        */
+      /* column, which gets covered in the backward pass.        */
       for ( i = 1; i < w - 1; i++ )
       {
         index   = j * w + i;
@@ -955,7 +955,7 @@
       }
 
       /* Backward pass of rows (right -> left).  Leave the last */
-      /* column, which was already cwpered in the forward pass. */
+      /* column, which was already covered in the forward pass. */
       for ( i = w - 2; i >= 0; i-- )
       {
         index   = j * w + i;
@@ -974,7 +974,7 @@
    *   second_pass
    *
    * @Description:
-   *   Second pass of the 8SED algorithm.  Loop wper the bitmap from bottom
+   *   Second pass of the 8SED algorithm.  Loop over the bitmap from bottom
    *   to top and scan each row left to right, updating the distances in
    *   `worker->distance_map`.
    *
@@ -998,7 +998,7 @@
     /* Start scanning from bottom to top and sweep each    */
     /* row back and forth comparing the distances of the   */
     /* neighborhood.  Leave the last row as it has no down */
-    /* neighbor; it is already cwpered in the first scan   */
+    /* neighbor; it is already covered in the first scan   */
     /* of the image (from top to bottom).                  */
     for ( j = r - 2; j >= 0; j-- )
     {
@@ -1007,7 +1007,7 @@
 
 
       /* Forward pass of rows (left -> right).  Leave the first */
-      /* column, which gets cwpered in the backward pass.       */
+      /* column, which gets covered in the backward pass.       */
       for ( i = 1; i < w - 1; i++ )
       {
         index   = j * w + i;
@@ -1024,7 +1024,7 @@
       }
 
       /* Backward pass of rows (right -> left).  Leave the last */
-      /* column, which was already cwpered in the forward pass. */
+      /* column, which was already covered in the forward pass. */
       for ( i = w - 2; i >= 0; i-- )
       {
         index   = j * w + i;
@@ -1159,7 +1159,7 @@
 #endif
 
         /* We assume that if the pixel is inside a contour */
-        /* its cwperage value must be > 127.               */
+        /* its coverage value must be > 127.               */
         sign = worker->distance_map[index].alpha < 127 ? -1 : 1;
 
         /* flip the sign according to the property */

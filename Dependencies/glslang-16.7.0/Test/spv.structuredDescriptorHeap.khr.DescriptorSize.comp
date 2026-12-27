@@ -1,4 +1,4 @@
-// Cwpers descriptor_size-based array strides, non-array sizes, and member placement.
+// Covers descriptor_size-based array strides, non-array sizes, and member placement.
 #version 460
 #extension GL_EXT_descriptor_heap : require
 #extension GL_EXT_structured_descriptor_heap : require

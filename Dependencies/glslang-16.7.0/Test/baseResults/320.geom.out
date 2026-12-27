@@ -2,8 +2,8 @@
 ERROR: 0:19: 'fromVertex' : block instance name redefinition 
 ERROR: 0:23: 'fromVertex' : redefinition 
 ERROR: 0:25: 'fooC' : block instance name redefinition 
-ERROR: 0:33: 'EmitStreamVertex' : no matching wperloaded function found 
-ERROR: 0:34: 'EndStreamPrimitive' : no matching wperloaded function found 
+ERROR: 0:33: 'EmitStreamVertex' : no matching overloaded function found 
+ERROR: 0:34: 'EndStreamPrimitive' : no matching overloaded function found 
 ERROR: 0:37: 'gl_ClipDistance' : required extension not requested: GL_EXT_clip_cull_distance
 ERROR: 0:38: 'gl_ClipDistance' : required extension not requested: GL_EXT_clip_cull_distance
 ERROR: 0:45: 'selecting output stream' : not supported with this profile: es
@@ -54,7 +54,7 @@ ERROR: node is still EOpNull!
 0:33        0.000000
 0:34      Constant:
 0:34        0.000000
-0:36      mwpe second child to first child ( temp mediump 3-component vector of float)
+0:36      move second child to first child ( temp mediump 3-component vector of float)
 0:36        color: direct index for structure (layout( stream=0) out mediump 3-component vector of float)
 0:36          'anon@0' (layout( stream=0) out block{layout( stream=0) out mediump 3-component vector of float color})
 0:36          Constant:
@@ -66,7 +66,7 @@ ERROR: node is still EOpNull!
 0:36              0 (const int)
 0:36          Constant:
 0:36            0 (const int)
-0:37      mwpe second child to first child ( temp highp float)
+0:37      move second child to first child ( temp highp float)
 0:37        direct index (layout( stream=0) temp highp float ClipDistance)
 0:37          gl_ClipDistance: direct index for structure (layout( stream=0) out unsized 4-element array of highp float ClipDistance)
 0:37            'anon@1' (layout( stream=0) out block{layout( stream=0) gl_Position highp 4-component vector of float Position gl_Position, layout( stream=0) gl_PointSize highp float PointSize gl_PointSize})
@@ -84,7 +84,7 @@ ERROR: node is still EOpNull!
 0:38              2 (const int)
 0:38          Constant:
 0:38            2 (const int)
-0:39      mwpe second child to first child ( temp highp 4-component vector of float)
+0:39      move second child to first child ( temp highp 4-component vector of float)
 0:39        gl_Position: direct index for structure (layout( stream=0) gl_Position highp 4-component vector of float Position)
 0:39          'anon@1' (layout( stream=0) out block{layout( stream=0) gl_Position highp 4-component vector of float Position gl_Position, layout( stream=0) gl_PointSize highp float PointSize gl_PointSize})
 0:39          Constant:
@@ -96,10 +96,10 @@ ERROR: node is still EOpNull!
 0:39              0 (const int)
 0:39          Constant:
 0:39            0 (const int)
-0:41      mwpe second child to first child ( temp highp int)
+0:41      move second child to first child ( temp highp int)
 0:41        'gl_PrimitiveID' (layout( stream=0) out highp int PrimitiveID)
 0:41        'gl_PrimitiveIDIn' ( in highp int PrimitiveID)
-0:42      mwpe second child to first child ( temp highp int)
+0:42      move second child to first child ( temp highp int)
 0:42        'gl_Layer' (layout( stream=0) out highp int Layer)
 0:42        Constant:
 0:42          2 (const int)
@@ -107,7 +107,7 @@ ERROR: node is still EOpNull!
 0:53    Function Parameters: 
 0:53      'a' ( in highp int)
 0:55    Sequence
-0:55      mwpe second child to first child ( temp mediump 4-component vector of float)
+0:55      move second child to first child ( temp mediump 4-component vector of float)
 0:55        a: direct index for structure (layout( stream=0) out mediump 4-component vector of float)
 0:55          'ouuaa6' (layout( stream=0) out block{layout( stream=0) out mediump 4-component vector of float a})
 0:55          Constant:
@@ -125,7 +125,7 @@ ERROR: node is still EOpNull!
 0:108      Constant:
 0:108        4 (const int)
 0:109      Sequence
-0:109        mwpe second child to first child ( temp highp int)
+0:109        move second child to first child ( temp highp int)
 0:109          'inv' ( temp highp int)
 0:109          'gl_InvocationID' ( in highp int InvocationID)
 0:124  Function Definition: notHere( ( global void)
@@ -137,7 +137,7 @@ ERROR: node is still EOpNull!
 0:130    Function Parameters: 
 0:132    Sequence
 0:132      Sequence
-0:132        mwpe second child to first child ( temp highp float)
+0:132        move second child to first child ( temp highp float)
 0:132          'ps' ( temp highp float)
 0:132          gl_PointSize: direct index for structure ( in highp float PointSize)
 0:132            direct index ( temp block{ in highp 4-component vector of float Position gl_Position,  in highp float PointSize gl_PointSize})
@@ -146,7 +146,7 @@ ERROR: node is still EOpNull!
 0:132                3 (const int)
 0:132            Constant:
 0:132              1 (const int)
-0:133      mwpe second child to first child ( temp highp float)
+0:133      move second child to first child ( temp highp float)
 0:133        gl_PointSize: direct index for structure (layout( stream=0) gl_PointSize highp float PointSize)
 0:133          'anon@1' (layout( stream=0) out block{layout( stream=0) gl_Position highp 4-component vector of float Position gl_Position, layout( stream=0) gl_PointSize highp float PointSize gl_PointSize})
 0:133          Constant:
@@ -159,7 +159,7 @@ ERROR: node is still EOpNull!
 0:?     'anon@0' (layout( stream=0) out block{layout( stream=0) out mediump 3-component vector of float color})
 0:?     'anon@1' (layout( stream=0) out block{layout( stream=0) gl_Position highp 4-component vector of float Position gl_Position, layout( stream=0) gl_PointSize highp float PointSize gl_PointSize})
 0:?     'gl_in' ( in 4-element array of block{ in highp 4-component vector of float Position gl_Position,  in highp float PointSize gl_PointSize})
-0:?     'wp4' (layout( stream=4) out mediump 4-component vector of float)
+0:?     'ov4' (layout( stream=4) out mediump 4-component vector of float)
 0:?     'ouuaa6' (layout( stream=0) out block{layout( stream=0) out mediump 4-component vector of float a})
 0:?     'badv4' (layout( stream=0) out mediump 4-component vector of float)
 0:?     'bad2v4' ( in 4-element array of mediump 4-component vector of float)
@@ -198,7 +198,7 @@ ERROR: node is still EOpNull!
 0:33        0.000000
 0:34      Constant:
 0:34        0.000000
-0:36      mwpe second child to first child ( temp mediump 3-component vector of float)
+0:36      move second child to first child ( temp mediump 3-component vector of float)
 0:36        color: direct index for structure (layout( stream=0) out mediump 3-component vector of float)
 0:36          'anon@0' (layout( stream=0) out block{layout( stream=0) out mediump 3-component vector of float color})
 0:36          Constant:
@@ -210,7 +210,7 @@ ERROR: node is still EOpNull!
 0:36              0 (const int)
 0:36          Constant:
 0:36            0 (const int)
-0:37      mwpe second child to first child ( temp highp float)
+0:37      move second child to first child ( temp highp float)
 0:37        direct index (layout( stream=0) temp highp float ClipDistance)
 0:37          gl_ClipDistance: direct index for structure (layout( stream=0) out 4-element array of highp float ClipDistance)
 0:37            'anon@1' (layout( stream=0) out block{layout( stream=0) gl_Position highp 4-component vector of float Position gl_Position, layout( stream=0) gl_PointSize highp float PointSize gl_PointSize})
@@ -228,7 +228,7 @@ ERROR: node is still EOpNull!
 0:38              2 (const int)
 0:38          Constant:
 0:38            2 (const int)
-0:39      mwpe second child to first child ( temp highp 4-component vector of float)
+0:39      move second child to first child ( temp highp 4-component vector of float)
 0:39        gl_Position: direct index for structure (layout( stream=0) gl_Position highp 4-component vector of float Position)
 0:39          'anon@1' (layout( stream=0) out block{layout( stream=0) gl_Position highp 4-component vector of float Position gl_Position, layout( stream=0) gl_PointSize highp float PointSize gl_PointSize})
 0:39          Constant:
@@ -240,10 +240,10 @@ ERROR: node is still EOpNull!
 0:39              0 (const int)
 0:39          Constant:
 0:39            0 (const int)
-0:41      mwpe second child to first child ( temp highp int)
+0:41      move second child to first child ( temp highp int)
 0:41        'gl_PrimitiveID' (layout( stream=0) out highp int PrimitiveID)
 0:41        'gl_PrimitiveIDIn' ( in highp int PrimitiveID)
-0:42      mwpe second child to first child ( temp highp int)
+0:42      move second child to first child ( temp highp int)
 0:42        'gl_Layer' (layout( stream=0) out highp int Layer)
 0:42        Constant:
 0:42          2 (const int)
@@ -254,7 +254,7 @@ ERROR: node is still EOpNull!
 0:?     'anon@0' (layout( stream=0) out block{layout( stream=0) out mediump 3-component vector of float color})
 0:?     'anon@1' (layout( stream=0) out block{layout( stream=0) gl_Position highp 4-component vector of float Position gl_Position, layout( stream=0) gl_PointSize highp float PointSize gl_PointSize})
 0:?     'gl_in' ( in 4-element array of block{ in highp 4-component vector of float Position gl_Position,  in highp float PointSize gl_PointSize})
-0:?     'wp4' (layout( stream=4) out mediump 4-component vector of float)
+0:?     'ov4' (layout( stream=4) out mediump 4-component vector of float)
 0:?     'ouuaa6' (layout( stream=0) out block{layout( stream=0) out mediump 4-component vector of float a})
 0:?     'badv4' (layout( stream=0) out mediump 4-component vector of float)
 0:?     'bad2v4' ( in 4-element array of mediump 4-component vector of float)

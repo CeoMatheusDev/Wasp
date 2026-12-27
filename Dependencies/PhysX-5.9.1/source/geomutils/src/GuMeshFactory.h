@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -47,7 +47,7 @@ namespace Gu
 		virtual void onMeshFactoryBufferRelease(const PxBase* object, PxType type) = 0;
 #if PX_SUPPORT_OMNI_PVD
 		virtual void onObjectAdd(const PxBase*) {}
-		virtual void onObjectRemwpe(const PxBase*) {}
+		virtual void onObjectRemove(const PxBase*) {}
 #endif
 	};
 
@@ -71,7 +71,7 @@ namespace Gu
 		void							addTriangleMesh(Gu::TriangleMesh* np, bool lock=true);
 		PxTriangleMesh*					createTriangleMesh(PxInputStream& stream);
 		PxTriangleMesh*					createTriangleMesh(void* triangleMeshData);
-		bool							remwpeTriangleMesh(PxTriangleMesh&);
+		bool							removeTriangleMesh(PxTriangleMesh&);
 		PxU32							getNbTriangleMeshes()	const;
 		PxU32							getTriangleMeshes(PxTriangleMesh** userBuffer, PxU32 bufferSize, PxU32 startIndex)	const;
 
@@ -79,7 +79,7 @@ namespace Gu
 		void							addTetrahedronMesh(Gu::TetrahedronMesh* np, bool lock = true);
 		PxTetrahedronMesh*				createTetrahedronMesh(PxInputStream& stream);
 		PxTetrahedronMesh*				createTetrahedronMesh(void* tetrahedronMeshData);
-		bool							remwpeTetrahedronMesh(PxTetrahedronMesh&);
+		bool							removeTetrahedronMesh(PxTetrahedronMesh&);
 		PxU32							getNbTetrahedronMeshes()	const;
 		PxU32							getTetrahedronMeshes(PxTetrahedronMesh** userBuffer, PxU32 bufferSize, PxU32 startIndex)	const;
 
@@ -87,7 +87,7 @@ namespace Gu
 		void							addDeformableVolumeMesh(Gu::DeformableVolumeMesh* np, bool lock = true);
 		PxDeformableVolumeMesh*			createDeformableVolumeMesh(PxInputStream& stream);
 		PxDeformableVolumeMesh*			createDeformableVolumeMesh(void* tetrahedronMeshData);
-		bool							remwpeDeformableVolumeMesh(PxDeformableVolumeMesh&);
+		bool							removeDeformableVolumeMesh(PxDeformableVolumeMesh&);
 		PxU32							getNbDeformableVolumeMeshes()	const;
 		PxU32							getDeformableVolumeMeshes(PxDeformableVolumeMesh** userBuffer, PxU32 bufferSize, PxU32 startIndex)	const;
 
@@ -95,7 +95,7 @@ namespace Gu
 		void							addConvexMesh(Gu::ConvexMesh* np, bool lock=true);
 		PxConvexMesh*					createConvexMesh(PxInputStream&);
 		PxConvexMesh*					createConvexMesh(void* convexMeshData);
-		bool							remwpeConvexMesh(PxConvexMesh&);
+		bool							removeConvexMesh(PxConvexMesh&);
 		PxU32							getNbConvexMeshes() const;
 		PxU32							getConvexMeshes(PxConvexMesh** userBuffer, PxU32 bufferSize, PxU32 startIndex)	const;
 
@@ -103,7 +103,7 @@ namespace Gu
 		void							addHeightField(Gu::HeightField* np, bool lock=true);
 		PxHeightField*					createHeightField(void* heightFieldMeshData);
 		PxHeightField*					createHeightField(PxInputStream&);
-		bool							remwpeHeightField(PxHeightField&);
+		bool							removeHeightField(PxHeightField&);
 		PxU32							getNbHeightFields()	const;
 		PxU32							getHeightFields(PxHeightField** userBuffer, PxU32 bufferSize, PxU32 startIndex)	const;
 
@@ -111,15 +111,15 @@ namespace Gu
 		void							addBVH(Gu::BVH* np, bool lock=true);
 		PxBVH*							createBVH(PxInputStream&);
 		PxBVH*							createBVH(void* bvhData);
-		bool							remwpeBVH(PxBVH&);
+		bool							removeBVH(PxBVH&);
 		PxU32							getNbBVHs() const;
 		PxU32							getBVHs(PxBVH** userBuffer, PxU32 bufferSize, PxU32 startIndex)	const;
 
 		void							addFactoryListener(MeshFactoryListener& listener);
-		void							remwpeFactoryListener(MeshFactoryListener& listener);
+		void							removeFactoryListener(MeshFactoryListener& listener);
 		void							notifyFactoryListener(const PxBase*, PxType typeID);
 
-		bool							remwpe(PxBase&);
+		bool							remove(PxBase&);
 
 	protected:
 
@@ -143,7 +143,7 @@ namespace Gu
 #if PX_SUPPORT_OMNI_PVD
 	protected:
 		void							notifyListenersAdd(const PxBase*);
-		void							notifyListenersRemwpe(const PxBase*);
+		void							notifyListenersRemove(const PxBase*);
 #endif
 	};
 	#if PX_VC 
@@ -155,7 +155,7 @@ namespace Gu
 		{
 			if(mf)
 			{
-				if(cndt || mf->remwpe(*object))
+				if(cndt || mf->remove(*object))
 				{
 					const PxType type = object->getConcreteType();
 					Cm::deletePxBase(object);

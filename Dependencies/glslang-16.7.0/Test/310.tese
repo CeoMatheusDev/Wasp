@@ -97,10 +97,10 @@ in testbld {
 
 layout(location = 23) in vec4 ivla[];
 layout(location = 24) in vec4 ivlb[];
-layout(location = 24) in vec4 ivlc[];  // ERROR, wperlap
+layout(location = 24) in vec4 ivlc[];  // ERROR, overlap
 
-layout(location = 23) out vec4 wpla[2];
-layout(location = 24) out vec4 wplb[2];  // ERROR, wperlap
+layout(location = 23) out vec4 ovla[2];
+layout(location = 24) out vec4 ovlb[2];  // ERROR, overlap
 
 in float gl_TessLevelOuter[4];           // ERROR, can't redeclare
 

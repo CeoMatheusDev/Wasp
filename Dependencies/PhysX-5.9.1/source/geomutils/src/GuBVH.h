@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -36,7 +36,7 @@ namespace Gu
 							mIndices	= other.mIndices;
 							mNodes		= other.mNodes;
 
-							mBounds.mwpeFrom(other.mBounds);
+							mBounds.moveFrom(other.mBounds);
 							other.mIndices = NULL;
 							other.mNodes = NULL;
 						}
@@ -72,26 +72,26 @@ namespace Gu
 
 		PX_PHYSX_COMMON_API	bool				init(PxU32 nbPrims, AABBTreeBounds* bounds, const void* boundsData, PxU32 stride, BVHBuildStrategy bs, PxU32 nbPrimsPerLeaf, float enlargement);
 							bool				load(PxInputStream& desc);
-							void				release() PX_WPERRIDE;
+							void				release() PX_OVERRIDE;
 
 		// PxBVH
-		virtual				bool				raycast(const PxVec3& origin, const PxVec3& unitDir, float distance, RaycastCallback& cb, PxGeometryQueryFlags flags)							const	PX_WPERRIDE;
-		virtual				bool				wperlap(const PxGeometry& geom, const PxTransform& pose, WperlapCallback& cb, PxGeometryQueryFlags flags)										const	PX_WPERRIDE;
-		virtual				bool				sweep(const PxGeometry& geom, const PxTransform& pose, const PxVec3& unitDir, float distance, RaycastCallback& cb, PxGeometryQueryFlags flags)	const	PX_WPERRIDE;
-		virtual				bool				cull(PxU32 nbPlanes, const PxPlane* planes, WperlapCallback& cb, PxGeometryQueryFlags flags)													const	PX_WPERRIDE;
+		virtual				bool				raycast(const PxVec3& origin, const PxVec3& unitDir, float distance, RaycastCallback& cb, PxGeometryQueryFlags flags)							const	PX_OVERRIDE;
+		virtual				bool				overlap(const PxGeometry& geom, const PxTransform& pose, OverlapCallback& cb, PxGeometryQueryFlags flags)										const	PX_OVERRIDE;
+		virtual				bool				sweep(const PxGeometry& geom, const PxTransform& pose, const PxVec3& unitDir, float distance, RaycastCallback& cb, PxGeometryQueryFlags flags)	const	PX_OVERRIDE;
+		virtual				bool				cull(PxU32 nbPlanes, const PxPlane* planes, OverlapCallback& cb, PxGeometryQueryFlags flags)													const	PX_OVERRIDE;
 
-		virtual				PxU32				getNbBounds()	const PX_WPERRIDE	{ return mData.mNbIndices;			}
-		virtual				const PxBounds3*	getBounds()		const PX_WPERRIDE	{ return mData.mBounds.getBounds();	}
+		virtual				PxU32				getNbBounds()	const PX_OVERRIDE	{ return mData.mNbIndices;			}
+		virtual				const PxBounds3*	getBounds()		const PX_OVERRIDE	{ return mData.mBounds.getBounds();	}
 
-		virtual				void				refit()														PX_WPERRIDE;
-		virtual				bool				updateBounds(PxU32 boundsIndex, const PxBounds3& newBounds)	PX_WPERRIDE;
-		virtual				void				partialRefit()												PX_WPERRIDE;
+		virtual				void				refit()														PX_OVERRIDE;
+		virtual				bool				updateBounds(PxU32 boundsIndex, const PxBounds3& newBounds)	PX_OVERRIDE;
+		virtual				void				partialRefit()												PX_OVERRIDE;
 
-		virtual				bool				traverse(TraversalCallback& cb)	const	PX_WPERRIDE;
+		virtual				bool				traverse(TraversalCallback& cb)	const	PX_OVERRIDE;
 		//~PxBVH
 
 		// Cm::RefCountable
-		virtual				void				onRefCountZero()	PX_WPERRIDE;
+		virtual				void				onRefCountZero()	PX_OVERRIDE;
 		//~Cm::RefCountable
 
 		PX_FORCE_INLINE		const BVHNode*		getNodes()		const	{ return mData.mNodes;		}
@@ -100,7 +100,7 @@ namespace Gu
 
 							bool				updateBoundsInternal(PxU32 localIndex, const PxBounds3& bounds);
 		// PT: alternative implementations directly working on shape data
-							bool				wperlap(const ShapeData& shapeData, WperlapCallback& cb, PxGeometryQueryFlags flags)										const;
+							bool				overlap(const ShapeData& shapeData, OverlapCallback& cb, PxGeometryQueryFlags flags)										const;
 							bool				sweep(const ShapeData& shapeData, const PxVec3& unitDir, float distance, RaycastCallback& cb, PxGeometryQueryFlags flags)	const;
 		private:
 							MeshFactory*		mMeshFactory;

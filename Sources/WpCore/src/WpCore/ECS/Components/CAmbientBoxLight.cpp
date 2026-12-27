@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -73,7 +73,7 @@ void WpCore::ECS::Components::CAmbientBoxLight::OnInspector(WpUI::Internal::Widg
 	CLight::OnInspector(p_root);
 
 	auto sizeGatherer = [this]() -> WpMaths::FVector3 { return { m_data.constant, m_data.linear, m_data.quadratic }; };
-	auto sizePrwpider = [this](const WpMaths::FVector3& p_data) { m_data.constant = p_data.x; m_data.linear = p_data.y, m_data.quadratic = p_data.z; };
+	auto sizeProvider = [this](const WpMaths::FVector3& p_data) { m_data.constant = p_data.x; m_data.linear = p_data.y, m_data.quadratic = p_data.z; };
 
-	GUIDrawer::DrawVec3(p_root, "Size", sizeGatherer, sizePrwpider, 0.1f, 0.f);
+	GUIDrawer::DrawVec3(p_root, "Size", sizeGatherer, sizeProvider, 0.1f, 0.f);
 }

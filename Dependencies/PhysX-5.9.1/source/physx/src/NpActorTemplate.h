@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -45,22 +45,22 @@ public:
 	// The rule is: If an API method is used somewhere in here, it has to be redeclared, else GCC whines
 
 	// PxActor
-	virtual		void				release() PX_WPERRIDE	= 0;
-	virtual		PxActorType::Enum	getType()	const PX_WPERRIDE = 0;
-	virtual		PxScene*			getScene()	const	PX_WPERRIDE PX_FINAL;
-	virtual		void				setName(const char*)	PX_WPERRIDE PX_FINAL;
-	virtual		const char*			getName()	const	PX_WPERRIDE PX_FINAL;
-	virtual		PxBounds3			getWorldBounds(float inflation=1.01f)	const PX_WPERRIDE = 0;
-	virtual		void				setActorFlag(PxActorFlag::Enum flag, bool value)	PX_WPERRIDE;
-	virtual		void				setActorFlags(PxActorFlags inFlags)	PX_WPERRIDE;
-	virtual		PxActorFlags		getActorFlags()	const	PX_WPERRIDE PX_FINAL;
-	virtual		void				setDominanceGroup(PxDominanceGroup dominanceGroup)	PX_WPERRIDE PX_FINAL;
-	virtual		PxDominanceGroup	getDominanceGroup()	const	PX_WPERRIDE PX_FINAL;
-	virtual		void				setOwnerClient( PxClientID inClient )	PX_WPERRIDE PX_FINAL;
-	virtual		PxClientID			getOwnerClient()	const	PX_WPERRIDE PX_FINAL;
-	virtual		PxAggregate*		getAggregate()	const	PX_WPERRIDE PX_FINAL { return NpActor::getAggregate();	}
-	virtual		bool				setEnvironmentID(PxU32 envID)	PX_WPERRIDE PX_FINAL;
-	virtual		PxU32				getEnvironmentID()		const	PX_WPERRIDE PX_FINAL;
+	virtual		void				release() PX_OVERRIDE	= 0;
+	virtual		PxActorType::Enum	getType()	const PX_OVERRIDE = 0;
+	virtual		PxScene*			getScene()	const	PX_OVERRIDE PX_FINAL;
+	virtual		void				setName(const char*)	PX_OVERRIDE PX_FINAL;
+	virtual		const char*			getName()	const	PX_OVERRIDE PX_FINAL;
+	virtual		PxBounds3			getWorldBounds(float inflation=1.01f)	const PX_OVERRIDE = 0;
+	virtual		void				setActorFlag(PxActorFlag::Enum flag, bool value)	PX_OVERRIDE;
+	virtual		void				setActorFlags(PxActorFlags inFlags)	PX_OVERRIDE;
+	virtual		PxActorFlags		getActorFlags()	const	PX_OVERRIDE PX_FINAL;
+	virtual		void				setDominanceGroup(PxDominanceGroup dominanceGroup)	PX_OVERRIDE PX_FINAL;
+	virtual		PxDominanceGroup	getDominanceGroup()	const	PX_OVERRIDE PX_FINAL;
+	virtual		void				setOwnerClient( PxClientID inClient )	PX_OVERRIDE PX_FINAL;
+	virtual		PxClientID			getOwnerClient()	const	PX_OVERRIDE PX_FINAL;
+	virtual		PxAggregate*		getAggregate()	const	PX_OVERRIDE PX_FINAL { return NpActor::getAggregate();	}
+	virtual		bool				setEnvironmentID(PxU32 envID)	PX_OVERRIDE PX_FINAL;
+	virtual		PxU32				getEnvironmentID()		const	PX_OVERRIDE PX_FINAL;
 	//~PxActor
 
 protected:

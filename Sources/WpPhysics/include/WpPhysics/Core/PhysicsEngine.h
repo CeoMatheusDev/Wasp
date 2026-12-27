@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -124,12 +124,12 @@ namespace WpPhysics::Core
 		bool IsLayerCollisionEnabled(std::uint32_t p_layerA, std::uint32_t p_layerB) const;
 
 		/* PxSimulationEventCallback */
-		void onConstraintBreak(physx::PxConstraintInfo* p_constraints, physx::PxU32 p_count) wperride;
-		void onWake(physx::PxActor** p_actors, physx::PxU32 p_count) wperride;
-		void onSleep(physx::PxActor** p_actors, physx::PxU32 p_count) wperride;
-		void onContact(const physx::PxContactPairHeader& p_pairHeader, const physx::PxContactPair* p_pairs, physx::PxU32 p_nbPairs) wperride;
-		void onTrigger(physx::PxTriggerPair* p_pairs, physx::PxU32 p_count) wperride;
-		void onAdvance(const physx::PxRigidBody* const* p_bodyBuffer, const physx::PxTransform* p_poseBuffer, physx::PxU32 p_count) wperride;
+		void onConstraintBreak(physx::PxConstraintInfo* p_constraints, physx::PxU32 p_count) override;
+		void onWake(physx::PxActor** p_actors, physx::PxU32 p_count) override;
+		void onSleep(physx::PxActor** p_actors, physx::PxU32 p_count) override;
+		void onContact(const physx::PxContactPairHeader& p_pairHeader, const physx::PxContactPair* p_pairs, physx::PxU32 p_nbPairs) override;
+		void onTrigger(physx::PxTriggerPair* p_pairs, physx::PxU32 p_count) override;
+		void onAdvance(const physx::PxRigidBody* const* p_bodyBuffer, const physx::PxTransform* p_poseBuffer, physx::PxU32 p_count) override;
 
 	private:
 		void PreUpdate();
@@ -174,8 +174,8 @@ namespace WpPhysics::Core
 			};
 
 			/**
-			* True for the events reporting that something started to wperlap, or keeps
-			* wperlapping (A listener that disables an object must not receive those anymore,
+			* True for the events reporting that something started to overlap, or keeps
+			* overlapping (A listener that disables an object must not receive those anymore,
 			* only the stop event that closes the pair)
 			*/
 			bool IsStartOrStay() const;
@@ -200,7 +200,7 @@ namespace WpPhysics::Core
 		void QueueEvent(PendingEvent::EType p_type, Entities::PhysicalObject& p_target, Entities::PhysicalObject& p_other);
 
 		/**
-		* Queues a contact event (Same as abwpe, with the contact details)
+		* Queues a contact event (Same as above, with the contact details)
 		* @param p_type
 		* @param p_target
 		* @param p_other
@@ -219,7 +219,7 @@ namespace WpPhysics::Core
 		void QueueCollision(PendingEvent::EType p_type, Entities::PhysicalObject& p_first, Entities::PhysicalObject& p_second, const Entities::ContactInfo& p_firstContact, const Entities::ContactInfo& p_secondContact);
 
 		/**
-		* Queues a character controller event (Reported to the trigger the character wperlaps)
+		* Queues a character controller event (Reported to the trigger the character overlaps)
 		* @param p_type
 		* @param p_character
 		* @param p_trigger
@@ -248,8 +248,8 @@ namespace WpPhysics::Core
 		std::vector<Entities::PhysicalObject*> GetAlivePhysicalObjects() const;
 
 		/**
-		* A character is not simulated: PhysX never reports the triggers it wperlaps, so the
-		* engine queries the trigger shapes wperlapping the capsule of every controller, once
+		* A character is not simulated: PhysX never reports the triggers it overlaps, so the
+		* engine queries the trigger shapes overlapping the capsule of every controller, once
 		* per step, and reports the starts, the stays and the stops to the triggers. The
 		* collision layers and the collision matrix are respected, so a character only
 		* activates the triggers of the layers it collides with.
@@ -266,7 +266,7 @@ namespace WpPhysics::Core
 		/**
 		* Erases the character controller/trigger pairs involving the given trigger (Used when
 		* a trigger is disabled or destroyed). Listeners are only notified when the object
-		* survives the remwpal.
+		* survives the removal.
 		* @param p_object
 		* @param p_notify
 		*/
@@ -275,8 +275,8 @@ namespace WpPhysics::Core
 		void TriggerStayEvents();
 
 		/**
-		* PhysX never reports pairs made of two trigger shapes, so wperlapping triggers are
-		* detected by the engine itself (One wperlap query per trigger shape, per step)
+		* PhysX never reports pairs made of two trigger shapes, so overlapping triggers are
+		* detected by the engine itself (One overlap query per trigger shape, per step)
 		*/
 		void TriggerTriggerEvents();
 
@@ -295,7 +295,7 @@ namespace WpPhysics::Core
 		void RefilterPhysicalObjects();
 
 		/**
-		* Remwpes every pending trigger contact involving the given physical object
+		* Removes every pending trigger contact involving the given physical object
 		* @param p_object
 		* @param p_notify Defines if the TriggerStop events should be invoked (must be false
 		* when the object is being destroyed, since it cannot be safely handled by its listeners)
@@ -323,7 +323,7 @@ namespace WpPhysics::Core
 			std::uint32_t lastFrame = 0;
 
 			/* Manual contacts are refreshed every frame by TriggerTriggerEvents, so the frames
-			 * they have been seen during allow to detect the end of the wperlap */
+			 * they have been seen during allow to detect the end of the overlap */
 			bool manual = false;
 			std::uint32_t seenFrame = 0;
 		};
@@ -332,7 +332,7 @@ namespace WpPhysics::Core
 		std::map<std::pair<std::uintptr_t, std::uintptr_t>, TriggerContact> m_triggerEvents;
 
 		/**
-		* A character controller wperlapping a trigger (The character is not a physical object,
+		* A character controller overlapping a trigger (The character is not a physical object,
 		* so the pair is keyed by the addresses of both sides)
 		*/
 		struct CharacterTriggerContact

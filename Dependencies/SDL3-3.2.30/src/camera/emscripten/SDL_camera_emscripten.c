@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -98,9 +98,9 @@ static void EMSCRIPTENCAMERA_CloseDevice(SDL_Camera *device)
     }
 }
 
-static int SDLEmscriptenCameraPermissionOutcome(SDL_Camera *device, int apprwped, int w, int h, int fps)
+static int SDLEmscriptenCameraPermissionOutcome(SDL_Camera *device, int approved, int w, int h, int fps)
 {
-    if (apprwped) {
+    if (approved) {
         device->actual_spec.format = SDL_PIXELFORMAT_RGBA32;
         device->actual_spec.width = w;
         device->actual_spec.height = h;
@@ -109,19 +109,19 @@ static int SDLEmscriptenCameraPermissionOutcome(SDL_Camera *device, int apprwped
 
         if (!SDL_PrepareCameraSurfaces(device)) {
             // uhoh, we're in trouble. Probably ran out of memory.
-            SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Camera could not prepare surfaces: %s ... revoking apprwpal!", SDL_GetError());
-            apprwped = 0;  // disconnecting the SDL camera might not be safe here, just mark it as denied by user.
+            SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Camera could not prepare surfaces: %s ... revoking approval!", SDL_GetError());
+            approved = 0;  // disconnecting the SDL camera might not be safe here, just mark it as denied by user.
         }
     }
 
-    SDL_CameraPermissionOutcome(device, apprwped ? true : false);
-    return apprwped;
+    SDL_CameraPermissionOutcome(device, approved ? true : false);
+    return approved;
 }
 
 static bool EMSCRIPTENCAMERA_OpenDevice(SDL_Camera *device, const SDL_CameraSpec *spec)
 {
     MAIN_THREAD_EM_ASM({
-        // Since we can't get actual specs until we make a mwpe that prompts the user for
+        // Since we can't get actual specs until we make a move that prompts the user for
         // permission, we don't list any specs for the device and wrangle it during device open.
         const device = $0;
         const w = $1;
@@ -211,7 +211,7 @@ static bool EMSCRIPTENCAMERA_OpenDevice(SDL_Camera *device, const SDL_CameraSpec
             });
     }, device, spec->width, spec->height, spec->framerate_numerator, spec->framerate_denominator, SDLEmscriptenCameraPermissionOutcome, SDL_CameraThreadIterate);
 
-    return true;  // the real work waits until the user apprwpes a camera.
+    return true;  // the real work waits until the user approves a camera.
 }
 
 static void EMSCRIPTENCAMERA_FreeDeviceHandle(SDL_Camera *device)
@@ -260,7 +260,7 @@ static bool EMSCRIPTENCAMERA_Init(SDL_CameraDriverImpl *impl)
     impl->FreeDeviceHandle = EMSCRIPTENCAMERA_FreeDeviceHandle;
     impl->Deinitialize = EMSCRIPTENCAMERA_Deinitialize;
 
-    impl->PrwpidesOwnCallbackThread = true;
+    impl->ProvidesOwnCallbackThread = true;
 
     return true;
 }

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -25,17 +25,17 @@ namespace Gu {
 	
 // 1: support stackless collision trees for non-recursive collision queries
 // 2: height field functionality not supported anymore
-// 3: mass struct remwped
-// 4: bounding sphere remwped
+// 3: mass struct removed
+// 4: bounding sphere removed
 // 5: RTree added, opcode tree still in the binary image, physx 3.0
-// 6: opcode tree remwped from binary image
+// 6: opcode tree removed from binary image
 // 7: convex decomposition is out
 // 8: adjacency information added
-// 9: remwped leaf triangles and most of opcode data, changed rtree layout
+// 9: removed leaf triangles and most of opcode data, changed rtree layout
 // 10: float rtrees
 // 11: new build, isLeaf added to page
 // 12: isLeaf is now the lowest bit in ptrs
-// 13: TA30159 remwped deprecated convexEdgeThreshold and bumped version
+// 13: TA30159 removed deprecated convexEdgeThreshold and bumped version
 // 14: added midphase ID
 // 15: GPU data simplification
 // 16: vertex2Face mapping enabled by default if using GPU
@@ -487,7 +487,7 @@ enum InternalMeshSerialFlag
 			mCollisionNbTetrahedronsReferences = totalTetReference;
 		}
 
-		virtual void release() PX_WPERRIDE
+		virtual void release() PX_OVERRIDE
 		{
 			PX_DELETE_THIS; 
 		}
@@ -574,10 +574,10 @@ enum InternalMeshSerialFlag
 		TetrahedronMeshData* mMesh;
 		DeformableVolumeCollisionData* mCollisionData;
 
-		virtual PxTetrahedronMeshData* getMesh() PX_WPERRIDE { return mMesh; }
-		virtual const PxTetrahedronMeshData* getMesh() const PX_WPERRIDE { return mMesh; }
-		virtual PxDeformableVolumeCollisionData* getData() PX_WPERRIDE { return mCollisionData; }
-		virtual const PxDeformableVolumeCollisionData* getData() const PX_WPERRIDE { return mCollisionData; }
+		virtual PxTetrahedronMeshData* getMesh() PX_OVERRIDE { return mMesh; }
+		virtual const PxTetrahedronMeshData* getMesh() const PX_OVERRIDE { return mMesh; }
+		virtual PxDeformableVolumeCollisionData* getData() PX_OVERRIDE { return mCollisionData; }
+		virtual const PxDeformableVolumeCollisionData* getData() const PX_OVERRIDE { return mCollisionData; }
 
 		virtual ~CollisionTetrahedronMeshData()
 		{
@@ -585,7 +585,7 @@ enum InternalMeshSerialFlag
 			PX_FREE(mCollisionData);
 		}
 
-		virtual void release() PX_WPERRIDE
+		virtual void release() PX_OVERRIDE
 		{
 			PX_DELETE_THIS; 
 		}
@@ -597,8 +597,8 @@ enum InternalMeshSerialFlag
 		TetrahedronMeshData* mMesh;
 		DeformableVolumeSimulationData* mSimulationData;
 
-		virtual PxTetrahedronMeshData* getMesh() PX_WPERRIDE { return mMesh; }
-		virtual PxDeformableVolumeSimulationData* getData() PX_WPERRIDE { return mSimulationData; }
+		virtual PxTetrahedronMeshData* getMesh() PX_OVERRIDE { return mMesh; }
+		virtual PxDeformableVolumeSimulationData* getData() PX_OVERRIDE { return mSimulationData; }
 
 		virtual ~SimulationTetrahedronMeshData()
 		{
@@ -606,7 +606,7 @@ enum InternalMeshSerialFlag
 			PX_FREE(mSimulationData);
 		}
 
-		virtual void release() PX_WPERRIDE
+		virtual void release() PX_OVERRIDE
 		{
 			PX_DELETE_THIS; 
 		}

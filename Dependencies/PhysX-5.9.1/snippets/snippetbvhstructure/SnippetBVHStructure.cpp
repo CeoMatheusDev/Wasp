@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -86,7 +86,7 @@ static void createLargeSphere(const PxTransform& t, PxU32 density, PxReal largeR
 	else
 		printf("Adding actor + BVH structure to scene...\n");
 
-	// add the actor to the scene and prwpide the bvh structure (regular path without aggregate usage)
+	// add the actor to the scene and provide the bvh structure (regular path without aggregate usage)
 	if(!useAggregate)
 		gScene->addActor(*body, bvh);
 

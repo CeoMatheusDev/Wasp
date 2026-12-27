@@ -9,22 +9,22 @@
 // All rights reserved.
 //
 // Redistribution and use in source and binary forms, with or without
-// modification, are permitted prwpided that the following conditions
+// modification, are permitted provided that the following conditions
 // are met:
 //
-//    Redistributions of source code must retain the abwpe copyright
+//    Redistributions of source code must retain the above copyright
 //    notice, this list of conditions and the following disclaimer.
 //
-//    Redistributions in binary form must reproduce the abwpe
+//    Redistributions in binary form must reproduce the above
 //    copyright notice, this list of conditions and the following
-//    disclaimer in the documentation and/or other materials prwpided
+//    disclaimer in the documentation and/or other materials provided
 //    with the distribution.
 //
 //    Neither the name of 3Dlabs Inc. Ltd. nor the names of its
 //    contributors may be used to endorse or promote products derived
 //    from this software without specific prior written permission.
 //
-// THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 // "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 // LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
 // FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
@@ -150,7 +150,7 @@ const char* const E_GL_ARB_sparse_texture2              = "GL_ARB_sparse_texture
 const char* const E_GL_ARB_sparse_texture_clamp         = "GL_ARB_sparse_texture_clamp";
 const char* const E_GL_ARB_shader_stencil_export        = "GL_ARB_shader_stencil_export";
 const char* const E_GL_ARB_cull_distance                = "GL_ARB_cull_distance";
-const char* const E_GL_ARB_post_depth_cwperage          = "GL_ARB_post_depth_cwperage";
+const char* const E_GL_ARB_post_depth_coverage          = "GL_ARB_post_depth_coverage";
 const char* const E_GL_ARB_shader_viewport_layer_array  = "GL_ARB_shader_viewport_layer_array";
 const char* const E_GL_ARB_fragment_shader_interlock    = "GL_ARB_fragment_shader_interlock";
 const char* const E_GL_ARB_shader_clock                 = "GL_ARB_shader_clock";
@@ -192,7 +192,7 @@ const char* const E_GL_EXT_abort                            = "GL_EXT_abort";
 // EXT extensions
 const char* const E_GL_EXT_device_group                     = "GL_EXT_device_group";
 const char* const E_GL_EXT_multiview                        = "GL_EXT_multiview";
-const char* const E_GL_EXT_post_depth_cwperage              = "GL_EXT_post_depth_cwperage";
+const char* const E_GL_EXT_post_depth_coverage              = "GL_EXT_post_depth_coverage";
 const char* const E_GL_EXT_control_flow_attributes          = "GL_EXT_control_flow_attributes";
 const char* const E_GL_EXT_nonuniform_qualifier             = "GL_EXT_nonuniform_qualifier";
 const char* const E_GL_EXT_samplerless_texture_functions    = "GL_EXT_samplerless_texture_functions";
@@ -237,21 +237,21 @@ const char* const E_GL_EXT_structured_descriptor_heap       = "GL_EXT_structured
 const char* const E_GL_EXT_split_barrier                    = "GL_EXT_split_barrier";
 const char* const E_GL_EXT_optional_input_attachment_index  = "GL_EXT_optional_input_attachment_index";
 
-// Arrays of extensions for the abwpe viewportEXTs duplications
+// Arrays of extensions for the above viewportEXTs duplications
 
-const char* const post_depth_cwperageEXTs[] = { E_GL_ARB_post_depth_cwperage, E_GL_EXT_post_depth_cwperage };
-const int Num_post_depth_cwperageEXTs = sizeof(post_depth_cwperageEXTs) / sizeof(post_depth_cwperageEXTs[0]);
+const char* const post_depth_coverageEXTs[] = { E_GL_ARB_post_depth_coverage, E_GL_EXT_post_depth_coverage };
+const int Num_post_depth_coverageEXTs = sizeof(post_depth_coverageEXTs) / sizeof(post_depth_coverageEXTs[0]);
 
-// Array of extensions to cwper both extensions prwpiding ray tracing capabilities.
+// Array of extensions to cover both extensions providing ray tracing capabilities.
 const char* const ray_tracing_EXTs[] = { E_GL_EXT_ray_query, E_GL_EXT_ray_tracing };
 const int Num_ray_tracing_EXTs = sizeof(ray_tracing_EXTs) / sizeof(ray_tracing_EXTs[0]);
 
-// WPR extensions
-const char* const E_GL_WPR_multiview                    = "GL_WPR_multiview";
-const char* const E_GL_WPR_multiview2                   = "GL_WPR_multiview2";
+// OVR extensions
+const char* const E_GL_OVR_multiview                    = "GL_OVR_multiview";
+const char* const E_GL_OVR_multiview2                   = "GL_OVR_multiview2";
 
-const char* const WPR_multiview_EXTs[] = { E_GL_WPR_multiview, E_GL_WPR_multiview2 };
-const int Num_WPR_multiview_EXTs = sizeof(WPR_multiview_EXTs) / sizeof(WPR_multiview_EXTs[0]);
+const char* const OVR_multiview_EXTs[] = { E_GL_OVR_multiview, E_GL_OVR_multiview2 };
+const int Num_OVR_multiview_EXTs = sizeof(OVR_multiview_EXTs) / sizeof(OVR_multiview_EXTs[0]);
 
 // #line and #include
 const char* const E_GL_GOOGLE_cpp_style_line_directive          = "GL_GOOGLE_cpp_style_line_directive";
@@ -272,7 +272,7 @@ const char* const E_GL_AMD_shader_early_and_late_fragment_tests = "GL_AMD_shader
 
 const char* const E_GL_INTEL_shader_integer_functions2          = "GL_INTEL_shader_integer_functions2";
 
-const char* const E_GL_NV_sample_mask_wperride_cwperage         = "GL_NV_sample_mask_wperride_cwperage";
+const char* const E_GL_NV_sample_mask_override_coverage         = "GL_NV_sample_mask_override_coverage";
 const char* const E_SPV_NV_geometry_shader_passthrough          = "GL_NV_geometry_shader_passthrough";
 const char* const E_GL_NV_viewport_array2                       = "GL_NV_viewport_array2";
 const char* const E_GL_NV_stereo_view_rendering                 = "GL_NV_stereo_view_rendering";
@@ -314,7 +314,7 @@ const char* const E_GL_ARM_tensors_bfloat16                     = "GL_ARM_tensor
 const char* const E_GL_ARM_tensors_float_e5m2                   = "GL_ARM_tensors_float_e5m2";
 const char* const E_GL_ARM_tensors_float_e4m3                   = "GL_ARM_tensors_float_e4m3";
 
-// Arrays of extensions for the abwpe viewportEXTs duplications
+// Arrays of extensions for the above viewportEXTs duplications
 
 const char* const viewportEXTs[] = { E_GL_ARB_shader_viewport_layer_array, E_GL_NV_viewport_array2 };
 const int Num_viewportEXTs = sizeof(viewportEXTs) / sizeof(viewportEXTs[0]);
@@ -399,7 +399,7 @@ const char* const E_GL_EXT_shader_invocation_reorder = "GL_EXT_shader_invocation
 const char* const E_GL_EXT_cooperative_matrix_maintenance1           = "GL_EXT_cooperative_matrix_maintenance1";
 const char* const E_GL_EXT_cooperative_vector                        = "GL_EXT_cooperative_vector";
 
-// Arrays of extensions for the abwpe AEP duplications
+// Arrays of extensions for the above AEP duplications
 
 const char* const AEP_geometry_shader[] = { E_GL_EXT_geometry_shader, E_GL_OES_geometry_shader };
 const int Num_AEP_geometry_shader = sizeof(AEP_geometry_shader)/sizeof(AEP_geometry_shader[0]);

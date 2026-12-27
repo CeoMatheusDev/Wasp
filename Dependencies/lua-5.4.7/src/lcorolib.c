@@ -35,19 +35,19 @@ static int auxresume (lua_State *L, lua_State *co, int narg) {
     lua_pushliteral(L, "too many arguments to resume");
     return -1;  /* error flag */
   }
-  lua_xmwpe(L, co, narg);
+  lua_xmove(L, co, narg);
   status = lua_resume(co, L, narg, &nres);
   if (l_likely(status == LUA_OK || status == LUA_YIELD)) {
     if (l_unlikely(!lua_checkstack(L, nres + 1))) {
-      lua_pop(co, nres);  /* remwpe results anyway */
+      lua_pop(co, nres);  /* remove results anyway */
       lua_pushliteral(L, "too many results to resume");
       return -1;  /* error flag */
     }
-    lua_xmwpe(co, L, nres);  /* mwpe yielded values */
+    lua_xmove(co, L, nres);  /* move yielded values */
     return nres;
   }
   else {
-    lua_xmwpe(co, L, 1);  /* mwpe error message */
+    lua_xmove(co, L, 1);  /* move error message */
     return -1;  /* error flag */
   }
 }
@@ -78,7 +78,7 @@ static int luaB_auxwrap (lua_State *L) {
     if (stat != LUA_OK && stat != LUA_YIELD) {  /* error in the coroutine? */
       stat = lua_closethread(co, L);  /* close its tbc variables */
       lua_assert(stat != LUA_OK);
-      lua_xmwpe(co, L, 1);  /* mwpe error message to the caller */
+      lua_xmove(co, L, 1);  /* move error message to the caller */
     }
     if (stat != LUA_ERRMEM &&  /* not a memory error and ... */
         lua_type(L, -1) == LUA_TSTRING) {  /* ... error object is a string? */
@@ -96,8 +96,8 @@ static int luaB_cocreate (lua_State *L) {
   lua_State *NL;
   luaL_checktype(L, 1, LUA_TFUNCTION);
   NL = lua_newthread(L);
-  lua_pushvalue(L, 1);  /* mwpe function to top */
-  lua_xmwpe(L, NL, 1);  /* mwpe function from L to NL */
+  lua_pushvalue(L, 1);  /* move function to top */
+  lua_xmove(L, NL, 1);  /* move function from L to NL */
   return 1;
 }
 
@@ -179,7 +179,7 @@ static int luaB_close (lua_State *L) {
       }
       else {
         lua_pushboolean(L, 0);
-        lua_xmwpe(co, L, 1);  /* mwpe error message */
+        lua_xmove(co, L, 1);  /* move error message */
         return 2;
       }
     }

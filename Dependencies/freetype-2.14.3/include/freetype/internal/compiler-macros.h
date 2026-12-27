@@ -89,7 +89,7 @@ FT_BEGIN_HEADER
 
 #ifdef __UINTPTR_TYPE__
   /*
-   * GCC and Clang both prwpide a `__UINTPTR_TYPE__` that can be used to
+   * GCC and Clang both provide a `__UINTPTR_TYPE__` that can be used to
    * avoid a dependency on `stdint.h`.
    */
 #  define FT_UINT_TO_POINTER( x )  (void *)(__UINTPTR_TYPE__)(x)
@@ -157,7 +157,7 @@ FT_BEGIN_HEADER
    * "C"` when compiled in C++ mode.
    *
    * The `FT_FUNCTION_DECLARATION` and `FT_FUNCTION_DEFINITION` macros are
-   * prwpided to deal with this case, as well as `FT_CALLBACK_DEF` and its
+   * provided to deal with this case, as well as `FT_CALLBACK_DEF` and its
    * siblings below.
    */
 
@@ -268,7 +268,7 @@ FT_BEGIN_HEADER
    *     }
    *   ```
    *
-   * You can prwpide your own implementation of `FT_EXPORT` and
+   * You can provide your own implementation of `FT_EXPORT` and
    * `FT_EXPORT_DEF` here if you want.
    *
    * To export a variable, use `FT_EXPORT_VAR`.

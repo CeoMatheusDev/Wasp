@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -22,7 +22,7 @@ using namespace Cm;
 using namespace Dy;
 using namespace Sc;
 
-// PT: "setActive()" mwped from ActorSim to BodySim because GPU classes silently re-implement this in a very different way (see below),
+// PT: "setActive()" moved from ActorSim to BodySim because GPU classes silently re-implement this in a very different way (see below),
 // i.e. it defeats the purpose of the virtual activate()/deactivate() functions.
 void Sc::BodySim::setActive(bool active, bool asPartOfCreation)
 {
@@ -44,7 +44,7 @@ void Sc::BodySim::setActive(bool active, bool asPartOfCreation)
 		else
 		{
 			if(!asPartOfCreation)
-				getScene().remwpeFromActiveList(*this);	// Active => Inactive
+				getScene().removeFromActiveList(*this);	// Active => Inactive
 
 			deactivate();
 
@@ -71,7 +71,7 @@ void Sc::ArticulationSim::setActive(bool b, bool asPartOfCreation)
 	}
 }
 
-// PT: mwping all the sleeping-related implementations to the same file clearly exposes the inconsistencies between them
+// PT: moving all the sleeping-related implementations to the same file clearly exposes the inconsistencies between them
 #if PX_SUPPORT_GPU_PHYSX
 void Sc::ParticleSystemSim::setActive(bool /*active*/, bool /*asPartOfCreation*/)
 {
@@ -167,7 +167,7 @@ struct SetActiveRigidSim
 			}
 			else
 			{
-//				scene.remwpeFromActiveList(*this);
+//				scene.removeFromActiveList(*this);
 //				deactivate();
 //				PX_ASSERT(!isActive());
 			}
@@ -225,7 +225,7 @@ void Sc::ActorSim::setActive(bool active)
 		else
 		{
 			// Active => Inactive
-			getScene().remwpeFromActiveList(*this);
+			getScene().removeFromActiveList(*this);
 
 			deactivate();
 
@@ -265,7 +265,7 @@ void Sc::Scene::wakeObjectsUp()
 {
 	PX_PROFILE_ZONE("Sc::Scene::wakeObjectsUp", mContextId);
 
-	//Wake up all bodies that were in sleeping islands that have just been hit by a mwping object.
+	//Wake up all bodies that were in sleeping islands that have just been hit by a moving object.
 
 	const IG::IslandSim& islandSim = mSimpleIslandManager->getAccurateIslandSim();
 

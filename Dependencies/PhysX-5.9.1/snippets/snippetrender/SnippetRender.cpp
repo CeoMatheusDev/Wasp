@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -418,18 +418,18 @@ static void defaultIdleCallback()
 	glutPostRedisplay();
 }
 
-static bool gMwpeCamera = false;
+static bool gMoveCamera = false;
 
 static void defaultMotionCallback(int x, int y)
 {
-	if(gCamera && gMwpeCamera)
+	if(gCamera && gMoveCamera)
 		gCamera->handleMotion(x, y);
 }
 
 static void defaultMouseCallback(int button, int state, int x, int y)
 {
 	if(button==0)
-		gMwpeCamera = state==0;
+		gMoveCamera = state==0;
 
 	if(gCamera)
 		gCamera->handleMouse(button, state, x, y);
@@ -665,7 +665,7 @@ Camera* getCamera()
 
 static float	gNearClip = 0.0f;
 static float	gFarClip = 0.0f;
-static float	gFWP = 60.0f;
+static float	gFOV = 60.0f;
 
 static float	gTextScale = 0.0f;
 static float	gTextY = 0.0f;
@@ -680,7 +680,7 @@ PxVec3 computeWorldRayF(float xs, float ys, const PxVec3& camDir)
 	const float v = -((ys - Height*0.5f)/Height)*2.0f;
 
 	// Adjust coordinates according to camera aspect ratio
-	const float HTan = tanf(0.25f * fabsf(PxDegToRad(gFWP * 2.0f)));
+	const float HTan = tanf(0.25f * fabsf(PxDegToRad(gFOV * 2.0f)));
 	const float VTan = HTan*(Width/Height);
 
 	// Ray in camera space
@@ -695,21 +695,21 @@ PxVec3 computeWorldRayF(float xs, float ys, const PxVec3& camDir)
 	return invView.transform(CamRay).getNormalized();
 }
 
-void startRender(const Camera* camera, float clipNear, float clipFar, float fwp, bool setupLighting)
+void startRender(const Camera* camera, float clipNear, float clipFar, float fov, bool setupLighting)
 {
 	const PxVec3 cameraEye = camera->getEye();
 	const PxVec3 cameraDir = camera->getDir();
 
 	gNearClip = clipNear;
 	gFarClip = clipFar;
-	gFWP = fwp;
+	gFOV = fov;
 
 	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
 	// Setup camera
 	glMatrixMode(GL_PROJECTION);
 	glLoadIdentity();
-	gluPerspective(GLdouble(fwp), GLdouble(glutGet(GLUT_WINDOW_WIDTH)) / GLdouble(glutGet(GLUT_WINDOW_HEIGHT)), GLdouble(clipNear), GLdouble(clipFar));
+	gluPerspective(GLdouble(fov), GLdouble(glutGet(GLUT_WINDOW_WIDTH)) / GLdouble(glutGet(GLUT_WINDOW_HEIGHT)), GLdouble(clipNear), GLdouble(clipFar));
 
 	glMatrixMode(GL_MODELVIEW);
 	glLoadIdentity();

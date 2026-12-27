@@ -12,10 +12,10 @@ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 copies of the Software, and to permit persons to whom the Software is
 furnished to do so, subject to the following conditions:
 
-The abwpe copyright notice and this permission notice shall be included in
+The above copyright notice and this permission notice shall be included in
 all copies or substantial portions of the Software.
 
-THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
@@ -138,7 +138,7 @@ THE SOFTWARE.
       tables++;
     }
 
-    /* Sort tables and check for wperlaps.  Because they are almost      */
+    /* Sort tables and check for overlaps.  Because they are almost      */
     /* always ordered already, an in-place bubble sort with simultaneous */
     /* boundary checking seems appropriate.                              */
     tables = face->toc.tables;
@@ -202,7 +202,7 @@ THE SOFTWARE.
 
     for ( n = 0; n < toc->count - 1; n++ )
     {
-      /* we need two checks to avoid wperflow */
+      /* we need two checks to avoid overflow */
       if ( ( tables->size   > size                ) ||
            ( tables->offset > size - tables->size ) )
       {
@@ -747,7 +747,7 @@ THE SOFTWARE.
      * widely used two-byte character sets for CJK scripts (Big 5, GB 2312,
      * JIS X 0208, etc.) did have at most 15000 characters.  Even the more
      * exotic CNS 11643 and CCCII standards, which were essentially
-     * three-byte character sets, prwpided less then 65536 assigned
+     * three-byte character sets, provided less then 65536 assigned
      * characters.
      *
      * While technically possible to have a larger number of glyphs in PCF
@@ -1109,7 +1109,7 @@ THE SOFTWARE.
     if ( FT_QNEW_ARRAY( enc->offset, nencoding ) )
       goto Bail;
 
-    /* now loop wper all values */
+    /* now loop over all values */
     offset = enc->offset;
     for ( i = enc->firstRow; i <= enc->lastRow; i++ )
     {
@@ -1143,7 +1143,7 @@ THE SOFTWARE.
 #define FT_STRUCTURE  PCF_AccelRec
 
     FT_FRAME_START( 20 ),
-      FT_FRAME_BYTE      ( noWperlap ),
+      FT_FRAME_BYTE      ( noOverlap ),
       FT_FRAME_BYTE      ( constantMetrics ),
       FT_FRAME_BYTE      ( terminalFont ),
       FT_FRAME_BYTE      ( constantWidth ),
@@ -1153,7 +1153,7 @@ THE SOFTWARE.
       FT_FRAME_SKIP_BYTES( 1 ),
       FT_FRAME_LONG_LE   ( fontAscent ),
       FT_FRAME_LONG_LE   ( fontDescent ),
-      FT_FRAME_LONG_LE   ( maxWperlap ),
+      FT_FRAME_LONG_LE   ( maxOverlap ),
     FT_FRAME_END
   };
 
@@ -1165,7 +1165,7 @@ THE SOFTWARE.
 #define FT_STRUCTURE  PCF_AccelRec
 
     FT_FRAME_START( 20 ),
-      FT_FRAME_BYTE      ( noWperlap ),
+      FT_FRAME_BYTE      ( noOverlap ),
       FT_FRAME_BYTE      ( constantMetrics ),
       FT_FRAME_BYTE      ( terminalFont ),
       FT_FRAME_BYTE      ( constantWidth ),
@@ -1175,7 +1175,7 @@ THE SOFTWARE.
       FT_FRAME_SKIP_BYTES( 1 ),
       FT_FRAME_LONG      ( fontAscent ),
       FT_FRAME_LONG      ( fontDescent ),
-      FT_FRAME_LONG      ( maxWperlap ),
+      FT_FRAME_LONG      ( maxOverlap ),
     FT_FRAME_END
   };
 
@@ -1226,9 +1226,9 @@ THE SOFTWARE.
         goto Bail;
     }
 
-    FT_TRACE5(( "  noWperlap=%s, constantMetrics=%s,"
+    FT_TRACE5(( "  noOverlap=%s, constantMetrics=%s,"
                 " terminalFont=%s, constantWidth=%s\n",
-                accel->noWperlap ? "yes" : "no",
+                accel->noOverlap ? "yes" : "no",
                 accel->constantMetrics ? "yes" : "no",
                 accel->terminalFont ? "yes" : "no",
                 accel->constantWidth ? "yes" : "no" ));
@@ -1236,10 +1236,10 @@ THE SOFTWARE.
                 accel->inkInside ? "yes" : "no",
                 accel->inkMetrics ? "yes" : "no",
                 accel->drawDirection ? "RTL" : "LTR" ));
-    FT_TRACE5(( "  fontAscent=%ld, fontDescent=%ld, maxWperlap=%ld\n",
+    FT_TRACE5(( "  fontAscent=%ld, fontDescent=%ld, maxOverlap=%ld\n",
                 accel->fontAscent,
                 accel->fontDescent,
-                accel->maxWperlap ));
+                accel->maxOverlap ));
 
     /* sanity checks */
     if ( FT_ABS( accel->fontAscent ) > 0x7FFF )

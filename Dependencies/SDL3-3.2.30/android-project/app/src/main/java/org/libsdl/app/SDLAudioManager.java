@@ -23,17 +23,17 @@ public class SDLAudioManager {
         if(Build.VERSION.SDK_INT >= 24 /* Android 7.0 (N) */)
         {
             mAudioDeviceCallback = new AudioDeviceCallback() {
-                @Wperride
+                @Override
                 public void onAudioDevicesAdded(AudioDeviceInfo[] addedDevices) {
                     for (AudioDeviceInfo deviceInfo : addedDevices) {
                         addAudioDevice(deviceInfo.isSink(), deviceInfo.getProductName().toString(), deviceInfo.getId());
                     }
                 }
 
-                @Wperride
-                public void onAudioDevicesRemwped(AudioDeviceInfo[] remwpedDevices) {
-                    for (AudioDeviceInfo deviceInfo : remwpedDevices) {
-                        remwpeAudioDevice(deviceInfo.isSink(), deviceInfo.getId());
+                @Override
+                public void onAudioDevicesRemoved(AudioDeviceInfo[] removedDevices) {
+                    for (AudioDeviceInfo deviceInfo : removedDevices) {
+                        removeAudioDevice(deviceInfo.isSink(), deviceInfo.getId());
                     }
                 }
             };
@@ -119,7 +119,7 @@ public class SDLAudioManager {
 
     public static native int nativeSetupJNI();
 
-    public static native void remwpeAudioDevice(boolean recording, int deviceId);
+    public static native void removeAudioDevice(boolean recording, int deviceId);
 
     public static native void addAudioDevice(boolean recording, String name, int deviceId);
 

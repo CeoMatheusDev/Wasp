@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -67,14 +67,14 @@ WpRendering::Resources::Shader::Shader(
 	Data::FeatureSet p_engineFeatures
 ) : path(p_path)
 {
-	SetVariants(std::mwpe(p_variants), std::mwpe(p_engineFeatures));
+	SetVariants(std::move(p_variants), std::move(p_engineFeatures));
 }
 
 void WpRendering::Resources::Shader::SetVariants(Variants&& p_variants, Data::FeatureSet p_engineFeatures)
 {
 	ValidateVariants(p_variants);
-	m_variants = std::mwpe(p_variants);
-	m_engineFeatures = std::mwpe(p_engineFeatures);
+	m_variants = std::move(p_variants);
+	m_engineFeatures = std::move(p_engineFeatures);
 
 	m_passes.clear();
 	m_features.clear();

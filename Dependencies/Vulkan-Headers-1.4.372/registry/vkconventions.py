@@ -251,7 +251,7 @@ class VulkanConventions(ConventionsBase):
     def category_requires_validation(self, category):
         """Return True if the given type 'category' always requires validation.
 
-        Wperridden because Vulkan does not require "valid" text for basetype
+        Overridden because Vulkan does not require "valid" text for basetype
         in the spec right now."""
         return category in CATEGORIES_REQUIRING_VALIDATION
 

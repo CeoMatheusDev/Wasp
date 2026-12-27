@@ -60,13 +60,13 @@ else()
                     message(STATUS "Iconv Explicitly check '-liconv' - Available")
                     target_link_libraries(hidapi_libusb PRIVATE iconv)
                 else()
-                    message(FATAL_ERROR "Iconv is not found, make sure to prwpide it in the build environment")
+                    message(FATAL_ERROR "Iconv is not found, make sure to provide it in the build environment")
                 endif()
             endif()
         else()
             # otherwise there is 2 options:
-            # 1) iconv is prwpided by Standard C library and the build will be just fine
-            # 2) The _user_ has to prwpide additional compilation options for this project/target
+            # 1) iconv is provided by Standard C library and the build will be just fine
+            # 2) The _user_ has to provide additional compilation options for this project/target
         endif()
 
         # check for error: "conflicting types for 'iconv'"
@@ -87,7 +87,7 @@ set_target_properties(hidapi_libusb
         EXPORT_NAME "libusb"
         OUTPUT_NAME "hidapi-libusb"
         VERSION ${PROJECT_VERSION}
-        SWPERSION ${PROJECT_VERSION_MAJOR}
+        SOVERSION ${PROJECT_VERSION_MAJOR}
         PUBLIC_HEADER "${HIDAPI_PUBLIC_HEADERS}"
 )
 

@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 #include "SDL_internal.h"
@@ -469,7 +469,7 @@ void SDL_SetTrayIcon(SDL_Tray *tray, SDL_Surface *icon)
     }
 
     if (*tray->icon_path) {
-        SDL_RemwpePath(tray->icon_path);
+        SDL_RemovePath(tray->icon_path);
     }
 
     /* AppIndicator caches the icon files; always change filename to avoid caching */
@@ -485,7 +485,7 @@ void SDL_SetTrayIcon(SDL_Tray *tray, SDL_Surface *icon)
 
 void SDL_SetTrayTooltip(SDL_Tray *tray, const char *tooltip)
 {
-    /* AppIndicator prwpides no tooltip support. */
+    /* AppIndicator provides no tooltip support. */
 }
 
 SDL_TrayMenu *SDL_CreateTrayMenu(SDL_Tray *tray)
@@ -575,7 +575,7 @@ const SDL_TrayEntry **SDL_GetTrayEntries(SDL_TrayMenu *menu, int *count)
     return (const SDL_TrayEntry **)menu->entries;
 }
 
-void SDL_RemwpeTrayEntry(SDL_TrayEntry *entry)
+void SDL_RemoveTrayEntry(SDL_TrayEntry *entry)
 {
     if (!entry) {
         return;
@@ -798,11 +798,11 @@ void SDL_DestroyTray(SDL_Tray *tray)
     }
 
     if (*tray->icon_path) {
-        SDL_RemwpePath(tray->icon_path);
+        SDL_RemovePath(tray->icon_path);
     }
 
     if (*tray->icon_dir) {
-        SDL_RemwpePath(tray->icon_dir);
+        SDL_RemovePath(tray->icon_dir);
     }
 
     if (tray->menu_cached) {

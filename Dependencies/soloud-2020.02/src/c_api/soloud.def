@@ -36,7 +36,7 @@ EXPORTS
 	Soloud_getStreamPosition
 	Soloud_getPause
 	Soloud_getVolume
-	Soloud_getWperallVolume
+	Soloud_getOverallVolume
 	Soloud_getPan
 	Soloud_getSamplerate
 	Soloud_getProtectVoice
@@ -178,15 +178,15 @@ EXPORTS
 	Bus_setLoopPoint
 	Bus_getLoopPoint
 	Bus_stop
-	DCRemwpalFilter_destroy
-	DCRemwpalFilter_create
-	DCRemwpalFilter_setParams
-	DCRemwpalFilter_setParamsEx
-	DCRemwpalFilter_getParamCount
-	DCRemwpalFilter_getParamName
-	DCRemwpalFilter_getParamType
-	DCRemwpalFilter_getParamMax
-	DCRemwpalFilter_getParamMin
+	DCRemovalFilter_destroy
+	DCRemovalFilter_create
+	DCRemovalFilter_setParams
+	DCRemovalFilter_setParamsEx
+	DCRemovalFilter_getParamCount
+	DCRemovalFilter_getParamName
+	DCRemovalFilter_getParamType
+	DCRemovalFilter_getParamMax
+	DCRemovalFilter_getParamMin
 	EchoFilter_destroy
 	EchoFilter_getParamCount
 	EchoFilter_getParamName

@@ -12,7 +12,7 @@ output primitive = triangle_strip
 0:?     Sequence
 0:9      Sequence
 0:9        Sequence
-0:9          mwpe second child to first child ( temp structure{})
+0:9          move second child to first child ( temp structure{})
 0:9            'TriStream' ( out structure{})
 0:9            'output' ( in structure{})
 0:9        EmitVertex ( temp void)
@@ -43,7 +43,7 @@ output primitive = triangle_strip
 0:14    Function Parameters: 
 0:?     Sequence
 0:14      Sequence
-0:14        mwpe second child to first child ( temp structure{})
+0:14        move second child to first child ( temp structure{})
 0:14          direct index ( temp structure{})
 0:?             'input' ( temp 3-element array of structure{})
 0:14            Constant:
@@ -52,7 +52,7 @@ output primitive = triangle_strip
 0:?             'input' ( in 3-element array of structure{})
 0:14            Constant:
 0:14              0 (const int)
-0:14        mwpe second child to first child ( temp structure{})
+0:14        move second child to first child ( temp structure{})
 0:14          direct index ( temp structure{})
 0:?             'input' ( temp 3-element array of structure{})
 0:14            Constant:
@@ -61,7 +61,7 @@ output primitive = triangle_strip
 0:?             'input' ( in 3-element array of structure{})
 0:14            Constant:
 0:14              1 (const int)
-0:14        mwpe second child to first child ( temp structure{})
+0:14        move second child to first child ( temp structure{})
 0:14          direct index ( temp structure{})
 0:?             'input' ( temp 3-element array of structure{})
 0:14            Constant:
@@ -92,7 +92,7 @@ output primitive = triangle_strip
 0:?     Sequence
 0:9      Sequence
 0:9        Sequence
-0:9          mwpe second child to first child ( temp structure{})
+0:9          move second child to first child ( temp structure{})
 0:9            'TriStream' ( out structure{})
 0:9            'output' ( in structure{})
 0:9        EmitVertex ( temp void)
@@ -123,7 +123,7 @@ output primitive = triangle_strip
 0:14    Function Parameters: 
 0:?     Sequence
 0:14      Sequence
-0:14        mwpe second child to first child ( temp structure{})
+0:14        move second child to first child ( temp structure{})
 0:14          direct index ( temp structure{})
 0:?             'input' ( temp 3-element array of structure{})
 0:14            Constant:
@@ -132,7 +132,7 @@ output primitive = triangle_strip
 0:?             'input' ( in 3-element array of structure{})
 0:14            Constant:
 0:14              0 (const int)
-0:14        mwpe second child to first child ( temp structure{})
+0:14        move second child to first child ( temp structure{})
 0:14          direct index ( temp structure{})
 0:?             'input' ( temp 3-element array of structure{})
 0:14            Constant:
@@ -141,7 +141,7 @@ output primitive = triangle_strip
 0:?             'input' ( in 3-element array of structure{})
 0:14            Constant:
 0:14              1 (const int)
-0:14        mwpe second child to first child ( temp structure{})
+0:14        move second child to first child ( temp structure{})
 0:14          direct index ( temp structure{})
 0:?             'input' ( temp 3-element array of structure{})
 0:14            Constant:

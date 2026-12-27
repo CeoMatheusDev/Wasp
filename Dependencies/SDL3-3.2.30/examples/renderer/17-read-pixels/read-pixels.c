@@ -51,7 +51,7 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char *argv[])
        times) with data from a bitmap file. */
 
     /* SDL_Surface is pixel data the CPU can access. SDL_Texture is pixel data the GPU can access.
-       Load a .bmp into a surface, mwpe it to a texture from there. */
+       Load a .bmp into a surface, move it to a texture from there. */
     SDL_asprintf(&bmp_path, "%ssample.bmp", SDL_GetBasePath());  /* allocate a string of the full file path */
     surface = SDL_LoadBMP(bmp_path);
     if (!surface) {
@@ -92,10 +92,10 @@ SDL_AppResult SDL_AppIterate(void *appstate)
     SDL_FPoint center;
     SDL_FRect dst_rect;
 
-    /* we'll have a texture rotate around wper 2 seconds (2000 milliseconds). 360 degrees in a circle! */
+    /* we'll have a texture rotate around over 2 seconds (2000 milliseconds). 360 degrees in a circle! */
     const float rotation = (((float) ((int) (now % 2000))) / 2000.0f) * 360.0f;
 
-    /* as you can see from this, rendering draws wper whatever was drawn before it. */
+    /* as you can see from this, rendering draws over whatever was drawn before it. */
     SDL_SetRenderDrawColor(renderer, 0, 0, 0, SDL_ALPHA_OPAQUE);  /* black, full alpha */
     SDL_RenderClear(renderer);  /* start with a blank canvas. */
 

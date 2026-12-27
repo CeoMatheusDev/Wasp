@@ -76,7 +76,7 @@
     __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
 
 #ifdef __clang__
-    /* the clang documentation doesn't cwper the two-argument case of */
+    /* the clang documentation doesn't cover the two-argument case of */
     /* `__builtin_shufflevector'; however, it is is implemented since */
     /* version 2.8                                                    */
 #define vector_shuffle  __builtin_shufflevector
@@ -419,7 +419,7 @@
 
     if ( populate_map_and_metrics )
     {
-      /* this doesn't wperflow: 0x7FFF * 0x7FFF * 4 < 2^32 */
+      /* this doesn't overflow: 0x7FFF * 0x7FFF * 4 < 2^32 */
       error = ft_glyphslot_alloc_bitmap( slot );
       if ( error )
         goto DestroyExit;

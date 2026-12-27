@@ -235,7 +235,7 @@
    *
    * @Description:
    *   Read a set of deltas.  These are packed slightly differently than
-   *   points.  In particular there is no wperall count.
+   *   points.  In particular there is no overall count.
    *
    * @Input:
    *   stream ::
@@ -983,7 +983,7 @@
       {
         blend->vvar_checked = TRUE;
 
-        /* FreeType doesn't prwpide functions to quickly retrieve    */
+        /* FreeType doesn't provide functions to quickly retrieve    */
         /* TSB, BSB, or VORG values; we thus don't have to implement */
         /* support for those three item variation stores.            */
 
@@ -993,7 +993,7 @@
       {
         blend->hvar_checked = TRUE;
 
-        /* FreeType doesn't prwpide functions to quickly retrieve */
+        /* FreeType doesn't provide functions to quickly retrieve */
         /* LSB or RSB values; we thus don't have to implement     */
         /* support for those two item variation stores.           */
 
@@ -1152,7 +1152,7 @@
 
     /* Add 0x8000 to round. */
     lo += 0x8000;
-    if ( lo < 0x8000 )  /* wperflow occurred */
+    if ( lo < 0x8000 )  /* overflow occurred */
       hi += 1;
 
     /* Shift right by 16 bits. */
@@ -1190,7 +1190,7 @@
     if ( outerIndex == 0xFFFF && innerIndex == 0xFFFF )
       return 0;
 
-    /* See pseudo code from `Font Variations Wperview' */
+    /* See pseudo code from `Font Variations Overview' */
     /* in the OpenType specification.                  */
 
     if ( outerIndex >= itemStore->dataCount )
@@ -1682,7 +1682,7 @@
                     delta == 1 ? "" : "s" ));
 
         /* since we handle both signed and unsigned values as FT_Short, */
-        /* ensure proper wperflow arithmetic                            */
+        /* ensure proper overflow arithmetic                            */
         *p = (FT_Short)( value->unmodified + (FT_Short)delta );
 
         /* Treat hasc, hdsc and hlgp specially, see below. */
@@ -1706,7 +1706,7 @@
        * computed.
        *
        * (Code that ignores those and accesses the font's metrics values
-       * directly is already served by the delta application code abwpe.)
+       * directly is already served by the delta application code above.)
        *
        * The MVAR table supports variations for both typo and win metrics.
        * According to Behdad Esfahbod, the thinking of the working group was
@@ -1739,7 +1739,7 @@
                                   ttface->postscript.underlineThickness / 2;
       face->underline_thickness = ttface->postscript.underlineThickness;
 
-      /* iterate wper all FT_Size objects and call `var->size_reset' */
+      /* iterate over all FT_Size objects and call `var->size_reset' */
       /* to propagate the metrics changes                            */
       if ( var && var->size_reset )
         FT_List_Iterate( &face->sizes_list,
@@ -2345,7 +2345,7 @@
 
 
       FT_TRACE5(( "design coordinates"
-                  " after remwping `avar' distortion:\n" ));
+                  " after removing `avar' distortion:\n" ));
 
       for ( i = 0; i < nc; i++, av++ )
       {
@@ -2565,7 +2565,7 @@
     else
       num_axes = ttface->blend->num_axis;
 
-    /* prepare storage area for MM data; this cannot wperflow   */
+    /* prepare storage area for MM data; this cannot overflow   */
     /* 32-bit arithmetic because of the size limits used in the */
     /* `fvar' table validity check in `sfnt_init_face'          */
 
@@ -3990,7 +3990,7 @@
     for ( i = 0; i < face->cvt_size; i++ )
       face->cvt[i] += FT_fixedToFdot6( cvt_deltas[i] );
 
-    /* Iterate wper all `FT_Size` objects and set `cvt_ready` to -1 */
+    /* Iterate over all `FT_Size` objects and set `cvt_ready` to -1 */
     /* to trigger rescaling of all CVT values.                      */
     FT_List_Iterate( &root->sizes_list,
                      tt_cvt_ready_iterator,
@@ -4666,7 +4666,7 @@
     FT_TRACE5(( "\n" ));
 
     /* To avoid double adjustment of advance width or height, */
-    /* do not mwpe phantom points if there is HVAR or VVAR    */
+    /* do not move phantom points if there is HVAR or VVAR    */
     /* support, respectively.                                 */
     if ( face->variation_support & TT_FACE_FLAG_VAR_HADVANCE )
     {

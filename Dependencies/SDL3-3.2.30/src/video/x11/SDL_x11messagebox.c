@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 #include "SDL_internal.h"
@@ -119,7 +119,7 @@ typedef struct SDL_MessageBoxDataX11
     int *pbuttonid; // Pointer to user return buttonID value.
 
     int button_press_index; // Index into buttondata/buttonpos for button which is pressed (or -1).
-    int mouse_wper_index;   // Index into buttondata/buttonpos for button mouse is wper (or -1).
+    int mouse_over_index;   // Index into buttondata/buttonpos for button mouse is over (or -1).
 
     int numbuttons; // Count of buttons.
     const SDL_MessageBoxButtonData *buttondata;
@@ -141,10 +141,10 @@ static void GetTextWidthHeight(SDL_MessageBoxDataX11 *data, const char *str, int
 {
 #ifdef X_HAVE_UTF8_STRING
     if (SDL_X11_HAVE_UTF8) {
-        XRectangle wperall_ink, wperall_logical;
-        X11_Xutf8TextExtents(data->font_set, str, nbytes, &wperall_ink, &wperall_logical);
-        *pwidth = wperall_logical.width;
-        *pheight = wperall_logical.height;
+        XRectangle overall_ink, overall_logical;
+        X11_Xutf8TextExtents(data->font_set, str, nbytes, &overall_ink, &overall_logical);
+        *pwidth = overall_logical.width;
+        *pheight = overall_logical.height;
     } else
 #endif
     {
@@ -265,7 +265,7 @@ static bool X11_MessageBoxInitPositions(SDL_MessageBoxDataX11 *data)
     int button_width = MIN_BUTTON_WIDTH;
     const SDL_MessageBoxData *messageboxdata = data->messageboxdata;
 
-    // Go wper text and break linefeeds into separate lines.
+    // Go over text and break linefeeds into separate lines.
     if (messageboxdata && messageboxdata->message[0]) {
         const char *text = messageboxdata->message;
         const int linecount = CountLinesOfText(text);
@@ -373,7 +373,7 @@ static bool X11_MessageBoxInitPositions(SDL_MessageBoxDataX11 *data)
             data->buttonpos[i].x = x + (button_width - data->buttonpos[i].text_width) / 2;
             data->buttonpos[i].y = y + (button_height - button_text_height - 1) / 2 + button_text_height;
 
-            // Scoot wper for next button.
+            // Scoot over for next button.
             if (messageboxdata->flags & SDL_MESSAGEBOX_BUTTONS_RIGHT_TO_LEFT) {
                 x -= button_width + button_spacing;
             } else {
@@ -522,7 +522,7 @@ static bool X11_MessageBoxCreateWindow(SDL_MessageBoxDataX11 *data)
             y = (DisplayHeight(display, data->screen) - data->dialog_height) / 3;
         }
     }
-    X11_XMwpeWindow(display, data->window, x, y);
+    X11_XMoveWindow(display, data->window, x, y);
 
     sizehints = X11_XAllocSizeHints();
     if (sizehints) {
@@ -597,7 +597,7 @@ static void X11_MessageBoxDraw(SDL_MessageBoxDataX11 *data, GC ctx)
         SDL_MessageBoxButtonDataX11 *buttondatax11 = &data->buttonpos[i];
         const SDL_MessageBoxButtonData *buttondata = buttondatax11->buttondata;
         int border = (buttondata->flags & SDL_MESSAGEBOX_BUTTON_RETURNKEY_DEFAULT) ? 2 : 0;
-        int offset = ((data->mouse_wper_index == i) && (data->button_press_index == data->mouse_wper_index)) ? 1 : 0;
+        int offset = ((data->mouse_over_index == i) && (data->button_press_index == data->mouse_over_index)) ? 1 : 0;
 
         X11_XSetForeground(display, ctx, data->color[SDL_MESSAGEBOX_COLOR_BUTTON_BACKGROUND]);
         X11_XFillRectangle(display, window, ctx,
@@ -609,7 +609,7 @@ static void X11_MessageBoxDraw(SDL_MessageBoxDataX11 *data, GC ctx)
                            buttondatax11->rect.x, buttondatax11->rect.y,
                            buttondatax11->rect.w, buttondatax11->rect.h);
 
-        X11_XSetForeground(display, ctx, (data->mouse_wper_index == i) ? data->color[SDL_MESSAGEBOX_COLOR_BUTTON_SELECTED] : data->color[SDL_MESSAGEBOX_COLOR_TEXT]);
+        X11_XSetForeground(display, ctx, (data->mouse_over_index == i) ? data->color[SDL_MESSAGEBOX_COLOR_BUTTON_SELECTED] : data->color[SDL_MESSAGEBOX_COLOR_TEXT]);
 
 #ifdef X_HAVE_UTF8_STRING
         if (SDL_X11_HAVE_UTF8) {
@@ -674,7 +674,7 @@ static bool X11_MessageBoxLoop(SDL_MessageBoxDataX11 *data)
     }
 
     data->button_press_index = -1; // Reset what button is currently depressed.
-    data->mouse_wper_index = -1;   // Reset what button the mouse is wper.
+    data->mouse_over_index = -1;   // Reset what button the mouse is over.
 
     while (!close_dialog) {
         XEvent e;
@@ -706,15 +706,15 @@ static bool X11_MessageBoxLoop(SDL_MessageBoxDataX11 *data)
             // lost focus. Reset button and mouse info.
             has_focus = false;
             data->button_press_index = -1;
-            data->mouse_wper_index = -1;
+            data->mouse_over_index = -1;
             break;
 
         case MotionNotify:
             if (has_focus) {
-                // Mouse mwped...
-                const int previndex = data->mouse_wper_index;
-                data->mouse_wper_index = GetHitButtonIndex(data, e.xbutton.x, e.xbutton.y);
-                if (data->mouse_wper_index == previndex) {
+                // Mouse moved...
+                const int previndex = data->mouse_over_index;
+                data->mouse_over_index = GetHitButtonIndex(data, e.xbutton.x, e.xbutton.y);
+                if (data->mouse_over_index == previndex) {
                     draw = false;
                 }
             }
@@ -775,7 +775,7 @@ static bool X11_MessageBoxLoop(SDL_MessageBoxDataX11 *data)
             break;
 
         case ButtonRelease:
-            // If button is released wper the same button that was clicked down on, then return it.
+            // If button is released over the same button that was clicked down on, then return it.
             if ((e.xbutton.button == Button1) && (data->button_press_index >= 0)) {
                 int button = GetHitButtonIndex(data, e.xbutton.x, e.xbutton.y);
 

@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -28,7 +28,7 @@ namespace WpUI::Panels
 		/**
 		* Draw the panel
 		*/
-		void Draw() wperride;
+		void Draw() override;
 
 		/**
 		* Returns the panel identifier

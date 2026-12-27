@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -115,7 +115,7 @@ CustomScene::CustomScene() : mNbObjects(0)
 	// of objects in the system. This is needed when the system automatically computes bounds for users.
 	// The geometry is not stored directly in the system to avoid duplication, and make it easy to reuse
 	// the system with PxShape-based objects. In this snippet the system will call the
-	// 'CustomScene::getGeometry' function abwpe to fetch an object's geometry.
+	// 'CustomScene::getGeometry' function above to fetch an object's geometry.
 	mQuerySystem = PX_NEW(QuerySystem)(contextID, gBoundsInflation, *this);
 
 	// PhysX uses a hardcoded number of pruners (one for static objects, one for dynamic objects,
@@ -240,10 +240,10 @@ void CustomScene::updateObjects()
 		}
 	}
 
-	// This is the per-pruner update (b) we mentioned just abwpe. It commits the
+	// This is the per-pruner update (b) we mentioned just above. It commits the
 	// updates we just made and reflects them into the internal data-structures.
 	//
-	// Note that this function must also be called after adding & remwping objects.
+	// Note that this function must also be called after adding & removing objects.
 	//
 	// Finally, this function also manages the incremental rebuild of internal structures
 	// if the 'buildStep' parameter is true. This is a convenience function that does

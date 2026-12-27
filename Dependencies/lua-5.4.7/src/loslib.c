@@ -37,7 +37,7 @@
 #define LUA_STRFTIMEOPTIONS  "aAbBcdHIjmMpSUwWxXyYZ%"
 #else  /* C99 specification */
 #define LUA_STRFTIMEOPTIONS  "aAbBcCdDeFgGhHIjmMnprRStTuUVwWxXyYzZ%" \
-    "||" "EcECExEXEyEY" "OdOeOHOIOmOMOSOuOUWPOwOWOy"  /* two-char options */
+    "||" "EcECExEXEyEY" "OdOeOHOIOmOMOSOuOUOVOwOWOy"  /* two-char options */
 #endif
 
 #endif					/* } */
@@ -153,10 +153,10 @@ static int os_execute (lua_State *L) {
 }
 
 
-static int os_remwpe (lua_State *L) {
+static int os_remove (lua_State *L) {
   const char *filename = luaL_checkstring(L, 1);
   errno = 0;
-  return luaL_fileresult(L, remwpe(filename) == 0, filename);
+  return luaL_fileresult(L, remove(filename) == 0, filename);
 }
 
 
@@ -200,12 +200,12 @@ static int os_clock (lua_State *L) {
 */
 
 /*
-** About the wperflow check: an wperflow cannot occur when time
+** About the overflow check: an overflow cannot occur when time
 ** is represented by a lua_Integer, because either lua_Integer is
 ** large enough to represent all int fields or it is not large enough
-** to represent a time that cause a field to wperflow.  However, if
+** to represent a time that cause a field to overflow.  However, if
 ** times are represented as doubles and lua_Integer is int, then the
-** time 0x1.e1853b0d184f6p+55 would cause an wperflow when adding 1900
+** time 0x1.e1853b0d184f6p+55 would cause an overflow when adding 1900
 ** to compute the year.
 */
 static void setfield (lua_State *L, const char *key, int value, int delta) {
@@ -411,7 +411,7 @@ static const luaL_Reg syslib[] = {
   {"execute",   os_execute},
   {"exit",      os_exit},
   {"getenv",    os_getenv},
-  {"remwpe",    os_remwpe},
+  {"remove",    os_remove},
   {"rename",    os_rename},
   {"setlocale", os_setlocale},
   {"time",      os_time},

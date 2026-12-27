@@ -4,19 +4,19 @@ Shader version: 460
 0:26  Function Definition: main( ( global void)
 0:26    Function Parameters: 
 0:28    Sequence
-0:28      mwpe second child to first child ( temp highp 4-component vector of float)
+0:28      move second child to first child ( temp highp 4-component vector of float)
 0:28        'vgo1' ( smooth out highp 4-component vector of float)
 0:28        Constant:
 0:28          0.000000
 0:28          0.000000
 0:28          0.000000
 0:28          0.000000
-0:29      mwpe second child to first child ( temp highp 2-component vector of float)
+0:29      move second child to first child ( temp highp 2-component vector of float)
 0:29        'vgo2' ( smooth out highp 2-component vector of float)
 0:29        Constant:
 0:29          0.000000
 0:29          0.000000
-0:30      mwpe second child to first child ( temp highp 4-component vector of float)
+0:30      move second child to first child ( temp highp 4-component vector of float)
 0:30        o3: direct index for structure ( out highp 4-component vector of float)
 0:30          'anon@0' (layout( location=5) out block{ out highp 4-component vector of float o3})
 0:30          Constant:
@@ -47,7 +47,7 @@ output primitive = triangle_strip
 0:27    Sequence
 0:27      Sequence
 0:27        Sequence
-0:27          mwpe second child to first child ( temp highp int)
+0:27          move second child to first child ( temp highp int)
 0:27            'i' ( temp highp int)
 0:27            Constant:
 0:27              0 (const int)
@@ -59,19 +59,19 @@ output primitive = triangle_strip
 0:27              3 (const int)
 0:27          Loop Body
 0:28          Sequence
-0:28            mwpe second child to first child ( temp highp 4-component vector of float)
+0:28            move second child to first child ( temp highp 4-component vector of float)
 0:28              'gfo1' (layout( stream=0) out highp 4-component vector of float)
 0:28              Constant:
 0:28                0.000000
 0:28                0.000000
 0:28                0.000000
 0:28                0.000000
-0:29            mwpe second child to first child ( temp highp 2-component vector of float)
+0:29            move second child to first child ( temp highp 2-component vector of float)
 0:29              'gfo2' (layout( stream=0) out highp 2-component vector of float)
 0:29              Constant:
 0:29                0.000000
 0:29                0.000000
-0:30            mwpe second child to first child ( temp highp 4-component vector of float)
+0:30            move second child to first child ( temp highp 4-component vector of float)
 0:30              o3: direct index for structure (layout( stream=0) out highp 4-component vector of float)
 0:30                'gf_out' (layout( location=5 stream=0) out block{layout( stream=0) out highp 4-component vector of float o3})
 0:30                Constant:
@@ -164,15 +164,15 @@ gl_FragCoord origin is upper left
 0:44    Function Parameters: 
 0:46    Sequence
 0:46      Sequence
-0:46        mwpe second child to first child ( temp highp 4-component vector of float)
+0:46        move second child to first child ( temp highp 4-component vector of float)
 0:46          'color' ( temp highp 4-component vector of float)
 0:46          'gfo1' ( smooth in highp 4-component vector of float)
-0:47      mwpe second child to first child ( temp highp 4-component vector of float)
+0:47      move second child to first child ( temp highp 4-component vector of float)
 0:47        'color' ( temp highp 4-component vector of float)
 0:47        add ( temp highp 4-component vector of float)
 0:47          'color' ( temp highp 4-component vector of float)
 0:47          Function Call: Foo( ( global highp 4-component vector of float)
-0:48      mwpe second child to first child ( temp highp 4-component vector of float)
+0:48      move second child to first child ( temp highp 4-component vector of float)
 0:48        'outColor' ( out highp 4-component vector of float)
 0:48        'color' ( temp highp 4-component vector of float)
 0:?   Linker Objects
@@ -203,19 +203,19 @@ Shader version: 460
 0:26  Function Definition: main( ( global void)
 0:26    Function Parameters: 
 0:28    Sequence
-0:28      mwpe second child to first child ( temp highp 4-component vector of float)
+0:28      move second child to first child ( temp highp 4-component vector of float)
 0:28        'vgo1' ( smooth out highp 4-component vector of float)
 0:28        Constant:
 0:28          0.000000
 0:28          0.000000
 0:28          0.000000
 0:28          0.000000
-0:29      mwpe second child to first child ( temp highp 2-component vector of float)
+0:29      move second child to first child ( temp highp 2-component vector of float)
 0:29        'vgo2' ( smooth out highp 2-component vector of float)
 0:29        Constant:
 0:29          0.000000
 0:29          0.000000
-0:30      mwpe second child to first child ( temp highp 4-component vector of float)
+0:30      move second child to first child ( temp highp 4-component vector of float)
 0:30        o3: direct index for structure ( out highp 4-component vector of float)
 0:30          'anon@0' (layout( location=5) out block{ out highp 4-component vector of float o3})
 0:30          Constant:
@@ -244,7 +244,7 @@ output primitive = triangle_strip
 0:27    Sequence
 0:27      Sequence
 0:27        Sequence
-0:27          mwpe second child to first child ( temp highp int)
+0:27          move second child to first child ( temp highp int)
 0:27            'i' ( temp highp int)
 0:27            Constant:
 0:27              0 (const int)
@@ -256,19 +256,19 @@ output primitive = triangle_strip
 0:27              3 (const int)
 0:27          Loop Body
 0:28          Sequence
-0:28            mwpe second child to first child ( temp highp 4-component vector of float)
+0:28            move second child to first child ( temp highp 4-component vector of float)
 0:28              'gfo1' (layout( stream=0) out highp 4-component vector of float)
 0:28              Constant:
 0:28                0.000000
 0:28                0.000000
 0:28                0.000000
 0:28                0.000000
-0:29            mwpe second child to first child ( temp highp 2-component vector of float)
+0:29            move second child to first child ( temp highp 2-component vector of float)
 0:29              'gfo2' (layout( stream=0) out highp 2-component vector of float)
 0:29              Constant:
 0:29                0.000000
 0:29                0.000000
-0:30            mwpe second child to first child ( temp highp 4-component vector of float)
+0:30            move second child to first child ( temp highp 4-component vector of float)
 0:30              o3: direct index for structure (layout( stream=0) out highp 4-component vector of float)
 0:30                'gf_out' (layout( location=5 stream=0) out block{layout( stream=0) out highp 4-component vector of float o3})
 0:30                Constant:
@@ -359,15 +359,15 @@ gl_FragCoord origin is upper left
 0:44    Function Parameters: 
 0:46    Sequence
 0:46      Sequence
-0:46        mwpe second child to first child ( temp highp 4-component vector of float)
+0:46        move second child to first child ( temp highp 4-component vector of float)
 0:46          'color' ( temp highp 4-component vector of float)
 0:46          'gfo1' ( smooth in highp 4-component vector of float)
-0:47      mwpe second child to first child ( temp highp 4-component vector of float)
+0:47      move second child to first child ( temp highp 4-component vector of float)
 0:47        'color' ( temp highp 4-component vector of float)
 0:47        add ( temp highp 4-component vector of float)
 0:47          'color' ( temp highp 4-component vector of float)
 0:47          Function Call: Foo( ( global highp 4-component vector of float)
-0:48      mwpe second child to first child ( temp highp 4-component vector of float)
+0:48      move second child to first child ( temp highp 4-component vector of float)
 0:48        'outColor' ( out highp 4-component vector of float)
 0:48        'color' ( temp highp 4-component vector of float)
 0:?   Linker Objects

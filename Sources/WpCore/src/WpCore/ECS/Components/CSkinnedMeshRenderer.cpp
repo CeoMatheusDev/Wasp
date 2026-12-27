@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -358,7 +358,7 @@ bool WpCore::ECS::Components::CSkinnedMeshRenderer::HasSkinningData() const
 
 	return HasCompatibleModel() &&
 		!m_boneMatrices.empty() &&
-		(hasAnimatedLayer || m_manualPoseWperride);
+		(hasAnimatedLayer || m_manualPoseOverride);
 }
 
 uint32_t WpCore::ECS::Components::CSkinnedMeshRenderer::GetLayerCount() const
@@ -373,7 +373,7 @@ uint32_t WpCore::ECS::Components::CSkinnedMeshRenderer::AddLayer()
 	return static_cast<uint32_t>(m_layers.size() - 1);
 }
 
-bool WpCore::ECS::Components::CSkinnedMeshRenderer::RemwpeLayer(uint32_t p_layer)
+bool WpCore::ECS::Components::CSkinnedMeshRenderer::RemoveLayer(uint32_t p_layer)
 {
 	if (p_layer >= m_layers.size() || m_layers.size() <= 1)
 	{
@@ -420,7 +420,7 @@ void WpCore::ECS::Components::CSkinnedMeshRenderer::Stop(uint32_t p_layer)
 	layer->playing = false;
 	layer->timeTicks = 0.0f;
 	m_poseEvaluationAccumulator = 0.0f;
-	m_manualPoseWperride = false;
+	m_manualPoseOverride = false;
 	EvaluatePose();
 }
 
@@ -582,7 +582,7 @@ bool WpCore::ECS::Components::CSkinnedMeshRenderer::SetAnimation(std::optional<u
 	layer->animationIndex = p_index;
 	layer->timeTicks = 0.0f;
 	m_poseEvaluationAccumulator = 0.0f;
-	m_manualPoseWperride = false;
+	m_manualPoseOverride = false;
 	EvaluatePose();
 	return true;
 }
@@ -764,7 +764,7 @@ bool WpCore::ECS::Components::CSkinnedMeshRenderer::SetBoneLocalPosition(uint32_
 
 	const WpMaths::FTransform transform(p_position, currentRotation, currentScale);
 	m_localPose[*nodeIndex] = transform.GetLocalMatrix();
-	m_manualPoseWperride = true;
+	m_manualPoseOverride = true;
 	RecomputeBoneMatricesFromLocalPose();
 	return true;
 }
@@ -784,7 +784,7 @@ bool WpCore::ECS::Components::CSkinnedMeshRenderer::SetBoneLocalRotation(uint32_
 
 	const WpMaths::FTransform transform(currentPosition, p_rotation, currentScale);
 	m_localPose[*nodeIndex] = transform.GetLocalMatrix();
-	m_manualPoseWperride = true;
+	m_manualPoseOverride = true;
 	RecomputeBoneMatricesFromLocalPose();
 	return true;
 }
@@ -804,7 +804,7 @@ bool WpCore::ECS::Components::CSkinnedMeshRenderer::SetBoneLocalScale(uint32_t p
 
 	const WpMaths::FTransform transform(currentPosition, currentRotation, p_scale);
 	m_localPose[*nodeIndex] = transform.GetLocalMatrix();
-	m_manualPoseWperride = true;
+	m_manualPoseOverride = true;
 	RecomputeBoneMatricesFromLocalPose();
 	return true;
 }
@@ -968,7 +968,7 @@ void WpCore::ECS::Components::CSkinnedMeshRenderer::OnInspector(WpUI::Internal::
 	});
 
 	// Layers live in their own full-width container so they can be rebuilt in place when one is
-	// added or remwped, without disturbing the settings abwpe
+	// added or removed, without disturbing the settings above
 	auto& layersRoot = p_root.CreateWidget<WpUI::Widgets::Layout::Group>();
 	layersRoot.fullWidth = true;
 	BuildLayerWidgets(layersRoot);
@@ -978,7 +978,7 @@ void WpCore::ECS::Components::CSkinnedMeshRenderer::BuildLayerWidgets(WpUI::Inte
 {
 	using namespace WpCore::Helpers;
 
-	// Widgets are destroyed rather than remwped, so this stays safe when called from the click
+	// Widgets are destroyed rather than removed, so this stays safe when called from the click
 	// handler of one of the widgets being replaced
 	for (auto& widget : p_container.GetWidgets())
 	{
@@ -997,10 +997,10 @@ void WpCore::ECS::Components::CSkinnedMeshRenderer::BuildLayerWidgets(WpUI::Inte
 		columns.widths[0] = 200 * WPUI_SCALE;
 
 		// The animation source is bound through the setter, so the widget holds no reference into
-		// the layer storage, which mwpes whenever a layer is added or remwped
+		// the layer storage, which moves whenever a layer is added or removed
 		GUIDrawer::DrawAsset(
 			columns,
-			"Animation Source Wperride",
+			"Animation Source Override",
 			[this, layerIndex]
 			{
 				const auto model = GetAnimationSourceModel(layerIndex);
@@ -1036,7 +1036,7 @@ void WpCore::ECS::Components::CSkinnedMeshRenderer::BuildLayerWidgets(WpUI::Inte
 			const auto gatheredIndex = GetActiveAnimationIndex(layerIndex);
 			return gatheredIndex.has_value() ? static_cast<int>(*gatheredIndex) : -1;
 		});
-		animDispatcher.RegisterPrwpider([this, layerIndex](int p_choice)
+		animDispatcher.RegisterProvider([this, layerIndex](int p_choice)
 		{
 			SetAnimation(p_choice >= 0 ? std::make_optional(static_cast<uint32_t>(p_choice)) : std::nullopt, layerIndex);
 		});
@@ -1155,10 +1155,10 @@ void WpCore::ECS::Components::CSkinnedMeshRenderer::BuildLayerWidgets(WpUI::Inte
 
 		if (m_layers.size() > 1)
 		{
-			auto& remwpeLayerButton = layerNode.CreateWidget<WpUI::Widgets::Buttons::Button>("Remwpe Layer");
-			remwpeLayerButton.ClickedEvent += [this, &p_container, layerIndex]
+			auto& removeLayerButton = layerNode.CreateWidget<WpUI::Widgets::Buttons::Button>("Remove Layer");
+			removeLayerButton.ClickedEvent += [this, &p_container, layerIndex]
 			{
-				RemwpeLayer(layerIndex);
+				RemoveLayer(layerIndex);
 				BuildLayerWidgets(p_container);
 			};
 		}
@@ -1218,7 +1218,7 @@ void WpCore::ECS::Components::CSkinnedMeshRenderer::RebuildRuntimeData()
 	m_boneMatrices.clear();
 	m_boneMatricesTransposed.clear();
 	m_poseEvaluationAccumulator = 0.0f;
-	m_manualPoseWperride = false;
+	m_manualPoseOverride = false;
 
 	for (auto& layer : m_layers)
 	{
@@ -1451,7 +1451,7 @@ void WpCore::ECS::Components::CSkinnedMeshRenderer::EvaluatePose()
 		}
 	}
 
-	m_manualPoseWperride = false;
+	m_manualPoseOverride = false;
 	RecomputeBoneMatricesFromLocalPose();
 }
 

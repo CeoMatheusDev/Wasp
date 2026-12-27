@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -16,8 +16,8 @@
 #include "omnipvd/NpOmniPvdSetData.h"
 
 #if PX_SUPPORT_PVD
-	// PT: updatePvdProperties() is wperloaded and the compiler needs to know 'this' type to do the right thing.
-	// Thus we can't just mwpe this as an inlined Base function.
+	// PT: updatePvdProperties() is overloaded and the compiler needs to know 'this' type to do the right thing.
+	// Thus we can't just move this as an inlined Base function.
 	#define UPDATE_PVD_PROPERTY_BODY																					\
 		{																												\
 			NpScene* sceneForPVD = RigidActorTemplateClass::getNpScene();	/* shared shapes also return zero here */	\
@@ -69,28 +69,28 @@ public:
 	// The rule is: If an API method is used somewhere in here, it has to be redeclared, else GCC whines
 
 	// PxRigidActor
-	virtual			PxTransform			getGlobalPose() const PX_WPERRIDE = 0;
-	virtual			bool				attachShape(PxShape& shape)	PX_WPERRIDE;
+	virtual			PxTransform			getGlobalPose() const PX_OVERRIDE = 0;
+	virtual			bool				attachShape(PxShape& shape)	PX_OVERRIDE;
 	//~PxRigidActor
 
 	// PxRigidBody
-	virtual			PxTransform 		getCMassLocalPose() const	PX_WPERRIDE PX_FINAL;
-	virtual			void				setMass(PxReal mass)	PX_WPERRIDE PX_FINAL;
-	virtual			PxReal				getMass() const	PX_WPERRIDE PX_FINAL;
-	virtual			PxReal				getInvMass() const	PX_WPERRIDE PX_FINAL;
-	virtual			void				setMassSpaceInertiaTensor(const PxVec3& m)	PX_WPERRIDE PX_FINAL;
-	virtual			PxVec3				getMassSpaceInertiaTensor() const	PX_WPERRIDE PX_FINAL;
-	virtual			PxVec3				getMassSpaceInvInertiaTensor() const	PX_WPERRIDE PX_FINAL;
-	virtual			void				setLinearDamping(PxReal linDamp)	PX_WPERRIDE PX_FINAL;
-	virtual			PxReal				getLinearDamping()	const	PX_WPERRIDE PX_FINAL;
-	virtual			void				setAngularDamping(PxReal angDamp)	PX_WPERRIDE PX_FINAL;
-	virtual			PxReal				getAngularDamping()		const	PX_WPERRIDE PX_FINAL;
-	virtual			PxVec3				getLinearVelocity()		const	PX_WPERRIDE PX_FINAL;
-	virtual			PxVec3				getAngularVelocity()	const	PX_WPERRIDE PX_FINAL;
-	virtual			void				setMaxLinearVelocity(PxReal maxLinVel)	PX_WPERRIDE PX_FINAL;
-	virtual			PxReal				getMaxLinearVelocity()	const	PX_WPERRIDE PX_FINAL;
-	virtual			void				setMaxAngularVelocity(PxReal maxAngVel)	PX_WPERRIDE PX_FINAL;
-	virtual			PxReal				getMaxAngularVelocity()	const	PX_WPERRIDE PX_FINAL;
+	virtual			PxTransform 		getCMassLocalPose() const	PX_OVERRIDE PX_FINAL;
+	virtual			void				setMass(PxReal mass)	PX_OVERRIDE PX_FINAL;
+	virtual			PxReal				getMass() const	PX_OVERRIDE PX_FINAL;
+	virtual			PxReal				getInvMass() const	PX_OVERRIDE PX_FINAL;
+	virtual			void				setMassSpaceInertiaTensor(const PxVec3& m)	PX_OVERRIDE PX_FINAL;
+	virtual			PxVec3				getMassSpaceInertiaTensor() const	PX_OVERRIDE PX_FINAL;
+	virtual			PxVec3				getMassSpaceInvInertiaTensor() const	PX_OVERRIDE PX_FINAL;
+	virtual			void				setLinearDamping(PxReal linDamp)	PX_OVERRIDE PX_FINAL;
+	virtual			PxReal				getLinearDamping()	const	PX_OVERRIDE PX_FINAL;
+	virtual			void				setAngularDamping(PxReal angDamp)	PX_OVERRIDE PX_FINAL;
+	virtual			PxReal				getAngularDamping()		const	PX_OVERRIDE PX_FINAL;
+	virtual			PxVec3				getLinearVelocity()		const	PX_OVERRIDE PX_FINAL;
+	virtual			PxVec3				getAngularVelocity()	const	PX_OVERRIDE PX_FINAL;
+	virtual			void				setMaxLinearVelocity(PxReal maxLinVel)	PX_OVERRIDE PX_FINAL;
+	virtual			PxReal				getMaxLinearVelocity()	const	PX_OVERRIDE PX_FINAL;
+	virtual			void				setMaxAngularVelocity(PxReal maxAngVel)	PX_OVERRIDE PX_FINAL;
+	virtual			PxReal				getMaxAngularVelocity()	const	PX_OVERRIDE PX_FINAL;
 	//~PxRigidBody
 
 	//---------------------------------------------------------------------------------
@@ -102,25 +102,25 @@ public:
 	PX_FORCE_INLINE	Sc::BodyCore&		getCore()				{ return mCore;			}
 
 	// Flags
-	virtual			void				setRigidBodyFlag(PxRigidBodyFlag::Enum, bool value)	PX_WPERRIDE PX_FINAL;
-	virtual			void				setRigidBodyFlags(PxRigidBodyFlags inFlags)	PX_WPERRIDE PX_FINAL;
+	virtual			void				setRigidBodyFlag(PxRigidBodyFlag::Enum, bool value)	PX_OVERRIDE PX_FINAL;
+	virtual			void				setRigidBodyFlags(PxRigidBodyFlags inFlags)	PX_OVERRIDE PX_FINAL;
 	PX_FORCE_INLINE	PxRigidBodyFlags	getRigidBodyFlagsFast() const	{ return mCore.getFlags();	}
-	virtual			PxRigidBodyFlags	getRigidBodyFlags() const	PX_WPERRIDE PX_FINAL
+	virtual			PxRigidBodyFlags	getRigidBodyFlags() const	PX_OVERRIDE PX_FINAL
 										{
 											NP_READ_CHECK(RigidActorTemplateClass::getNpScene());
 											return getRigidBodyFlagsFast() & ~PxRigidBodyFlag::eRESERVED;
 										}
 
-	virtual			void				setMinCCDAdvanceCoefficient(PxReal advanceCoefficient)	PX_WPERRIDE PX_FINAL;
-	virtual			PxReal				getMinCCDAdvanceCoefficient() const	PX_WPERRIDE PX_FINAL;
-	virtual			void				setMaxDepenetrationVelocity(PxReal maxDepenVel)	PX_WPERRIDE PX_FINAL;
-	virtual			PxReal				getMaxDepenetrationVelocity() const	PX_WPERRIDE PX_FINAL;
-	virtual			void				setMaxContactImpulse(PxReal maxDepenVel)	PX_WPERRIDE PX_FINAL;
-	virtual			PxReal				getMaxContactImpulse() const	PX_WPERRIDE PX_FINAL;
-	virtual			void				setContactSlopCoefficient(PxReal slopCoefficient)	PX_WPERRIDE PX_FINAL;
-	virtual			PxReal				getContactSlopCoefficient() const	PX_WPERRIDE PX_FINAL;
+	virtual			void				setMinCCDAdvanceCoefficient(PxReal advanceCoefficient)	PX_OVERRIDE PX_FINAL;
+	virtual			PxReal				getMinCCDAdvanceCoefficient() const	PX_OVERRIDE PX_FINAL;
+	virtual			void				setMaxDepenetrationVelocity(PxReal maxDepenVel)	PX_OVERRIDE PX_FINAL;
+	virtual			PxReal				getMaxDepenetrationVelocity() const	PX_OVERRIDE PX_FINAL;
+	virtual			void				setMaxContactImpulse(PxReal maxDepenVel)	PX_OVERRIDE PX_FINAL;
+	virtual			PxReal				getMaxContactImpulse() const	PX_OVERRIDE PX_FINAL;
+	virtual			void				setContactSlopCoefficient(PxReal slopCoefficient)	PX_OVERRIDE PX_FINAL;
+	virtual			PxReal				getContactSlopCoefficient() const	PX_OVERRIDE PX_FINAL;
 
-	virtual			PxNodeIndex			getInternalIslandNodeIndex() const	PX_WPERRIDE PX_FINAL;
+	virtual			PxNodeIndex			getInternalIslandNodeIndex() const	PX_OVERRIDE PX_FINAL;
 
 protected:
 					void				setCMassLocalPoseInternal(const PxTransform&);
@@ -707,11 +707,11 @@ PX_FORCE_INLINE void NpRigidBodyTemplate<APIClass>::setRigidBodyFlagsInternal(co
 			PxActorType::Enum aType = this->getType();
 			if (aType == PxActorType::eARTICULATION_LINK)
 			{
-				scene->getSceneWpdClientInternal().addArticulationFromLinkFlagChangeReset(reinterpret_cast<PxArticulationLink*>(this));
+				scene->getSceneOvdClientInternal().addArticulationFromLinkFlagChangeReset(reinterpret_cast<PxArticulationLink*>(this));
 			}
 			else if (aType==PxActorType::eRIGID_DYNAMIC)
 			{
-				scene->getSceneWpdClientInternal().addRigidDynamicReset(reinterpret_cast<PxRigidDynamic*>(this));
+				scene->getSceneOvdClientInternal().addRigidDynamicReset(reinterpret_cast<PxRigidDynamic*>(this));
 			}
 		}
 	}

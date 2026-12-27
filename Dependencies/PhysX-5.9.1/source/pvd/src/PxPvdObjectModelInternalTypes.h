@@ -109,7 +109,7 @@ struct BitMaskSetter
 	{
 		PX_ASSERT(inData < (1 << TNumBits));
 
-		// Create a mask to remwpe the current value.
+		// Create a mask to remove the current value.
 		TDataType theMask = ~(createOffsetMask());
 		// Clear out current value.
 		inCurrent = inCurrent & theMask;

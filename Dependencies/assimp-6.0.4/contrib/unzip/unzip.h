@@ -16,7 +16,7 @@
 
         Condition of use and distribution are the same than zlib :
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -30,7 +30,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 
   ---------------------------------------------------------------------------------
 
@@ -184,14 +184,14 @@ extern unzFile ZEXPORT unzOpen64(const void *path);
 extern unzFile ZEXPORT unzOpen2(const char *path,
                                 zlib_filefunc_def* pzlib_filefunc_def);
 /*
-   Open a Zip file, like unzOpen, but prwpide a set of file low level API
+   Open a Zip file, like unzOpen, but provide a set of file low level API
       for read/write the zip file (see ioapi.h)
 */
 
 extern unzFile ZEXPORT unzOpen2_64(const void *path,
                                    zlib_filefunc64_def* pzlib_filefunc_def);
 /*
-   Open a Zip file, like unz64Open, but prwpide a set of file low level API
+   Open a Zip file, like unz64Open, but provide a set of file low level API
       for read/write the zip file (see ioapi.h)
 */
 

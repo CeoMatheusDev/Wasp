@@ -13,14 +13,14 @@
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language gwperning permissions and
+ * See the License for the specific language governing permissions and
  * limitations under the License.
  *
  * Author: Lenny Komow <lenny@lunarg.com>
  * Author: Charles Giessen <charles@lunarg.com>
  */
 
-// This code generates an assembly file which prwpides offsets to get struct members from assembly code.
+// This code generates an assembly file which provides offsets to get struct members from assembly code.
 
 // __USE_MINGW_ANSI_STDIO is needed to use the %zu format specifier with mingw-w64.
 // Otherwise the compiler will complain about an unknown format specifier.

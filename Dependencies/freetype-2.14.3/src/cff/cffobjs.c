@@ -422,7 +422,7 @@
   /* have been seen in the wild.                                      */
 
   static void
-  remwpe_subset_prefix( FT_String*  name )
+  remove_subset_prefix( FT_String*  name )
   {
     FT_UInt32  i = 0, idx = 0;
 
@@ -440,26 +440,26 @@
     }
 
     if ( idx )
-      FT_MEM_MWPE( name, name + idx, ft_strlen( name + idx ) + 1 );
+      FT_MEM_MOVE( name, name + idx, ft_strlen( name + idx ) + 1 );
   }
 
 
-  /* Remwpe the style part from the family name (if present). */
+  /* Remove the style part from the family name (if present). */
 
   static void
-  remwpe_style( FT_String*        family_name,
+  remove_style( FT_String*        family_name,
                 const FT_String*  style_name )
   {
     FT_String*        f = family_name + ft_strlen( family_name );
     const FT_String*  s =  style_name + ft_strlen(  style_name );
 
 
-    /* compare strings mwping backwards */
+    /* compare strings moving backwards */
     while ( s > style_name )
       if ( f == family_name || *--s != *--f )
         return;
 
-    /* terminate and remwpe special characters */
+    /* terminate and remove special characters */
     do
       *f = '\0';
     while ( f-- > family_name                                    &&
@@ -866,7 +866,7 @@
                                    cff,
                                    (FT_UInt)( face_index & 0xFFFF ) );
           if ( cffface->family_name )
-            remwpe_subset_prefix( cffface->family_name );
+            remove_subset_prefix( cffface->family_name );
         }
 
         if ( cffface->family_name )
@@ -908,14 +908,14 @@
               if ( !*family && *fullp )
               {
                 /* The full name begins with the same characters as the  */
-                /* family name, with spaces and dashes remwped.  In this */
+                /* family name, with spaces and dashes removed.  In this */
                 /* case, the remaining string in `fullp' will be used as */
                 /* the style name.                                       */
                 style_name = cff_strcpy( memory, fullp );
 
-                /* remwpe the style part from the family name (if present) */
+                /* remove the style part from the family name (if present) */
                 if ( style_name )
-                  remwpe_style( cffface->family_name, style_name );
+                  remove_style( cffface->family_name, style_name );
               }
               break;
             }

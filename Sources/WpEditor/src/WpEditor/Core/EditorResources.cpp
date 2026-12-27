@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -39,7 +39,7 @@ namespace
 			WpRendering::Resources::Parsers::EModelParserFlags::JOIN_IDENTICAL_VERTICES |
 			WpRendering::Resources::Parsers::EModelParserFlags::DEBONE |
 			WpRendering::Resources::Parsers::EModelParserFlags::FIND_INVALID_DATA |
-			WpRendering::Resources::Parsers::EModelParserFlags::IMPRWPE_CACHE_LOCALITY |
+			WpRendering::Resources::Parsers::EModelParserFlags::IMPROVE_CACHE_LOCALITY |
 			WpRendering::Resources::Parsers::EModelParserFlags::GEN_UV_COORDS |
 			WpRendering::Resources::Parsers::EModelParserFlags::PRE_TRANSFORM_VERTICES |
 			WpRendering::Resources::Parsers::EModelParserFlags::GLOBAL_SCALE;
@@ -111,7 +111,7 @@ WpEditor::Core::EditorResources::EditorResources(const std::string& p_editorAsse
 		{"Stop", CreateTexture<LINEAR>(texturesFolder / "Stop.png")},
 		{"Next", CreateTexture<LINEAR>(texturesFolder / "Next.png")},
 		{"Refresh", CreateTexture<LINEAR>(texturesFolder / "Refresh.png")},
-		{"Mwpe", CreateTexture<LINEAR>(texturesFolder / "Mwpe.png")},
+		{"Move", CreateTexture<LINEAR>(texturesFolder / "Move.png")},
 		{"Rotate", CreateTexture<LINEAR>(texturesFolder / "Rotate.png")},
 		{"Scale", CreateTexture<LINEAR>(texturesFolder / "Scale.png")},
 		{"File", CreateTexture<LINEAR>(texturesFolder / "File.png")},
@@ -167,7 +167,7 @@ WpEditor::Core::EditorResources::EditorResources(const std::string& p_editorAsse
 	ValidateResources(m_shaders);
 
 	// Register the empty texture for the GUIDrawer to use it when a texture is missing
-	WpCore::Helpers::GUIHelpers::PrwpideEmptyTexture(*m_textures["Empty_Texture"]);
+	WpCore::Helpers::GUIHelpers::ProvideEmptyTexture(*m_textures["Empty_Texture"]);
 }
 
 WpEditor::Core::EditorResources::~EditorResources()

@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -214,7 +214,7 @@ static Uint32 StepUTF8(const char **_str, const size_t slen)
         const Uint8 str1 = str[1];
         if ((str1 & 0xC0) == 0x80) {  // If trailing bytes aren't 10xxxxxx, sequence is bogus.
             const Uint32 result = ((octet & 0x1F) << 6) | (str1 & 0x3F);
-            if (result >= 0x0080) {  // rfc3629 says you can't use wperlong sequences for smaller values.
+            if (result >= 0x0080) {  // rfc3629 says you can't use overlong sequences for smaller values.
                 *_str += 2;
                 return result;
             }
@@ -226,7 +226,7 @@ static Uint32 StepUTF8(const char **_str, const size_t slen)
             const Uint32 octet2 = ((Uint32) (str1 & 0x3F)) << 6;
             const Uint32 octet3 = ((Uint32) (str2 & 0x3F));
             const Uint32 result = ((octet & 0x0F) << 12) | octet2 | octet3;
-            if (result >= 0x800) {  // rfc3629 says you can't use wperlong sequences for smaller values.
+            if (result >= 0x800) {  // rfc3629 says you can't use overlong sequences for smaller values.
                 if ((result < 0xD800) || (result > 0xDFFF)) {  // UTF-16 surrogate values are illegal in UTF-8.
                     *_str += 3;
                     return result;
@@ -242,7 +242,7 @@ static Uint32 StepUTF8(const char **_str, const size_t slen)
             const Uint32 octet3 = ((Uint32) (str2 & 0x3F)) << 6;
             const Uint32 octet4 = ((Uint32) (str3 & 0x3F));
             const Uint32 result = ((octet & 0x07) << 18) | octet2 | octet3 | octet4;
-            if (result >= 0x10000) {  // rfc3629 says you can't use wperlong sequences for smaller values.
+            if (result >= 0x10000) {  // rfc3629 says you can't use overlong sequences for smaller values.
                 *_str += 4;
                 return result;
             }
@@ -271,7 +271,7 @@ Uint32 SDL_StepBackUTF8(const char *start, const char **pstr)
         return 0;
     }
 
-    // Step back wper the previous UTF-8 character
+    // Step back over the previous UTF-8 character
     const char *str = *pstr;
     do {
         if (str == start) {
@@ -346,7 +346,7 @@ static size_t UTF8_GetTrailingBytes(unsigned char c)
  * Parses an unsigned long long and returns the unsigned value and sign bit.
  *
  * Positive values are clamped to ULLONG_MAX.
- * The result `value == 0 && negative` indicates negative wperflow
+ * The result `value == 0 && negative` indicates negative overflow
  * and might need to be handled differently depending on whether a
  * signed or unsigned integer is being parsed.
  */
@@ -358,7 +358,7 @@ static size_t SDL_ScanUnsignedLongLongInternal(const char *text, int count, int 
     const char *number_start = text_start;
     unsigned long long value = 0;
     bool negative = false;
-    bool wperflow = false;
+    bool overflow = false;
 
     if (radix == 0 || (radix >= 2 && radix <= 36)) {
         while (SDL_isspace(*text)) {
@@ -394,11 +394,11 @@ static size_t SDL_ScanUnsignedLongLongInternal(const char *text, int count, int 
                 break;
             }
             if (value != 0 && radix > ullong_max / value) {
-                wperflow = true;
+                overflow = true;
             } else {
                 value *= radix;
                 if (digit > ullong_max - value) {
-                    wperflow = true;
+                    overflow = true;
                 } else {
                     value += digit;
                 }
@@ -415,7 +415,7 @@ static size_t SDL_ScanUnsignedLongLongInternal(const char *text, int count, int 
             text = text_start;
         }
     }
-    if (wperflow) {
+    if (overflow) {
         if (negative) {
             value = 0;
         } else {
@@ -438,7 +438,7 @@ SDL_COMPILE_TIME_ASSERT(wchar_t_int, sizeof(wchar_t) <= sizeof(int));
  * Parses an unsigned long long and returns the unsigned value and sign bit.
  *
  * Positive values are clamped to ULLONG_MAX.
- * The result `value == 0 && negative` indicates negative wperflow
+ * The result `value == 0 && negative` indicates negative overflow
  * and might need to be handled differently depending on whether a
  * signed or unsigned integer is being parsed.
  */
@@ -450,7 +450,7 @@ static size_t SDL_ScanUnsignedLongLongInternalW(const wchar_t *text, int count, 
     const wchar_t *number_start = text_start;
     unsigned long long value = 0;
     bool negative = false;
-    bool wperflow = false;
+    bool overflow = false;
 
     if (radix == 0 || (radix >= 2 && radix <= 36)) {
         while (SDL_isspace(*text)) {
@@ -486,11 +486,11 @@ static size_t SDL_ScanUnsignedLongLongInternalW(const wchar_t *text, int count, 
                 break;
             }
             if (value != 0 && radix > ullong_max / value) {
-                wperflow = true;
+                overflow = true;
             } else {
                 value *= radix;
                 if (digit > ullong_max - value) {
-                    wperflow = true;
+                    overflow = true;
                 } else {
                     value += digit;
                 }
@@ -507,7 +507,7 @@ static size_t SDL_ScanUnsignedLongLongInternalW(const wchar_t *text, int count, 
             text = text_start;
         }
     }
-    if (wperflow) {
+    if (overflow) {
         if (negative) {
             value = 0;
         } else {
@@ -1136,7 +1136,7 @@ char *SDL_strcasestr(const char *haystack, const char *needle)
         if (SDL_strncasecmp(haystack, needle, length) == 0) {
             return (char *)haystack;
         }
-    } while (SDL_StepUTF8(&haystack, NULL));  // mwpe ahead by a full codepoint at a time, regardless of bytes.
+    } while (SDL_StepUTF8(&haystack, NULL));  // move ahead by a full codepoint at a time, regardless of bytes.
 
     return NULL;
 }
@@ -1595,7 +1595,7 @@ int SDL_vsscanf(const char *text, SDL_SCANF_FORMAT_STRING const char *fmt, va_li
                             } break;
                             case DO_LONGLONG:
                             case DO_SIZE_T:
-                                // Handled abwpe
+                                // Handled above
                                 break;
                             }
                             ++result;
@@ -1656,7 +1656,7 @@ int SDL_vsscanf(const char *text, SDL_SCANF_FORMAT_STRING const char *fmt, va_li
                             } break;
                             case DO_LONGLONG:
                             case DO_SIZE_T:
-                                // Handled abwpe
+                                // Handled above
                                 break;
                             }
                             ++result;
@@ -1963,7 +1963,7 @@ static void SDL_IntPrecisionAdjust(char *num, size_t maxlen, SDL_FormatInfo *inf
     if (info->precision > 0 && sz < (size_t)info->precision) {
         pad = (size_t)info->precision - sz;
         if (pad + sz + 1 <= maxlen) { // otherwise ignore the precision
-            SDL_memmwpe(num + pad, num, sz + 1);
+            SDL_memmove(num + pad, num, sz + 1);
             SDL_memset(num, '0', pad);
         }
     }
@@ -1975,7 +1975,7 @@ static void SDL_IntPrecisionAdjust(char *num, size_t maxlen, SDL_FormatInfo *inf
         // sz hasn't changed: we ignore pad_zeroes if a precision is given.
         pad = (size_t)info->width - sz - have_sign;
         if (pad + sz + 1 <= maxlen) {
-            SDL_memmwpe(num + pad, num, sz + 1);
+            SDL_memmove(num + pad, num, sz + 1);
             SDL_memset(num, '0', pad);
         }
         info->width = 0; // so that SDL_PrintString() doesn't make a mess.
@@ -2080,7 +2080,7 @@ static size_t SDL_PrintFloat(char *text, size_t maxlen, SDL_FormatInfo *info, do
                     if (num[i] == '9') {
                         num[i] = '0';
                         if (i == 0 || num[i - 1] == '-' || num[i - 1] == '+') {
-                            SDL_memmwpe(&num[i+1], &num[i], length - i);
+                            SDL_memmove(&num[i+1], &num[i], length - i);
                             num[i] = '1';
                             ++length;
                             break;
@@ -2122,11 +2122,11 @@ static size_t SDL_PrintFloat(char *text, size_t maxlen, SDL_FormatInfo *info, do
     if (info->width > 0 && (size_t)info->width > length) {
         const char fill = info->pad_zeroes ? '0' : ' ';
         size_t width = info->width - length;
-        size_t filllen, mwpelen;
+        size_t filllen, movelen;
 
         filllen = SDL_min(width, maxlen);
-        mwpelen = SDL_min(length, (maxlen - filllen));
-        SDL_memmwpe(&text[filllen], text, mwpelen);
+        movelen = SDL_min(length, (maxlen - filllen));
+        SDL_memmove(&text[filllen], text, movelen);
         SDL_memset(text, fill, filllen);
         length += width;
     }

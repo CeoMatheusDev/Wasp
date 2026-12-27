@@ -5,7 +5,7 @@ Shader version: 460
 0:18    Function Parameters: 
 0:19    Sequence
 0:19      Sequence
-0:19        mwpe second child to first child ( temp highp uint)
+0:19        move second child to first child ( temp highp uint)
 0:19          'j' ( temp highp uint)
 0:19          add ( temp highp uint)
 0:19            AtomicAdd ( global highp uint)
@@ -26,7 +26,7 @@ Shader version: 460
 0:19              Constant:
 0:19                1 (const uint)
 0:20      Sequence
-0:20        mwpe second child to first child ( temp highp 4-component vector of float)
+0:20        move second child to first child ( temp highp 4-component vector of float)
 0:20          'v' ( temp highp 4-component vector of float)
 0:20          add ( temp highp 4-component vector of float)
 0:20            add ( temp highp 4-component vector of float)
@@ -81,10 +81,10 @@ Shader version: 460
 0:25    Function Parameters: 
 0:27    Sequence
 0:27      Sequence
-0:27        mwpe second child to first child ( temp highp 4-component vector of float)
+0:27        move second child to first child ( temp highp 4-component vector of float)
 0:27          'v' ( temp highp 4-component vector of float)
 0:27          Function Call: foo( ( global highp 4-component vector of float)
-0:28      mwpe second child to first child ( temp highp 4-component vector of float)
+0:28      move second child to first child ( temp highp 4-component vector of float)
 0:28        'v' ( temp highp 4-component vector of float)
 0:28        add ( temp highp 4-component vector of float)
 0:28          'v' ( temp highp 4-component vector of float)
@@ -96,7 +96,7 @@ Shader version: 460
 0:28            subtract ( temp int)
 0:28              'gl_VertexIndex' ( in int VertexIndex)
 0:28              'gl_VertexIndex' ( in int VertexIndex)
-0:29      mwpe second child to first child ( temp highp float)
+0:29      move second child to first child ( temp highp float)
 0:29        direct index ( temp highp float)
 0:29          'v' ( temp highp 4-component vector of float)
 0:29          Constant:
@@ -110,7 +110,7 @@ Shader version: 460
 0:29            subtract ( temp highp int)
 0:29              'gl_InstanceIndex' ( in highp int InstanceIndex)
 0:29              'gl_InstanceIndex' ( in highp int InstanceIndex)
-0:30      mwpe second child to first child ( temp highp 4-component vector of float)
+0:30      move second child to first child ( temp highp 4-component vector of float)
 0:30        'io' (layout( location=0) smooth out highp 4-component vector of float)
 0:30        'v' ( temp highp 4-component vector of float)
 0:?   Linker Objects
@@ -128,7 +128,7 @@ gl_FragCoord origin is upper left
 0:19    Function Parameters: 
 0:20    Sequence
 0:20      Sequence
-0:20        mwpe second child to first child ( temp highp uint)
+0:20        move second child to first child ( temp highp uint)
 0:20          'j' ( temp highp uint)
 0:20          add ( temp highp uint)
 0:20            AtomicAdd ( global highp uint)
@@ -149,7 +149,7 @@ gl_FragCoord origin is upper left
 0:20              Constant:
 0:20                1 (const uint)
 0:21      Sequence
-0:21        mwpe second child to first child ( temp highp 4-component vector of float)
+0:21        move second child to first child ( temp highp 4-component vector of float)
 0:21          'v' ( temp highp 4-component vector of float)
 0:21          add ( temp highp 4-component vector of float)
 0:21            add ( temp highp 4-component vector of float)
@@ -203,7 +203,7 @@ gl_FragCoord origin is upper left
 0:26  Function Definition: main( ( global void)
 0:26    Function Parameters: 
 0:27    Sequence
-0:27      mwpe second child to first child ( temp highp 4-component vector of float)
+0:27      move second child to first child ( temp highp 4-component vector of float)
 0:27        'o' ( out highp 4-component vector of float)
 0:27        add ( temp highp 4-component vector of float)
 0:27          'io' (layout( location=0) smooth in highp 4-component vector of float)
@@ -227,7 +227,7 @@ Shader version: 460
 0:18    Function Parameters: 
 0:19    Sequence
 0:19      Sequence
-0:19        mwpe second child to first child ( temp highp uint)
+0:19        move second child to first child ( temp highp uint)
 0:19          'j' ( temp highp uint)
 0:19          add ( temp highp uint)
 0:19            AtomicAdd ( global highp uint)
@@ -248,7 +248,7 @@ Shader version: 460
 0:19              Constant:
 0:19                1 (const uint)
 0:20      Sequence
-0:20        mwpe second child to first child ( temp highp 4-component vector of float)
+0:20        move second child to first child ( temp highp 4-component vector of float)
 0:20          'v' ( temp highp 4-component vector of float)
 0:20          add ( temp highp 4-component vector of float)
 0:20            add ( temp highp 4-component vector of float)
@@ -303,10 +303,10 @@ Shader version: 460
 0:25    Function Parameters: 
 0:27    Sequence
 0:27      Sequence
-0:27        mwpe second child to first child ( temp highp 4-component vector of float)
+0:27        move second child to first child ( temp highp 4-component vector of float)
 0:27          'v' ( temp highp 4-component vector of float)
 0:27          Function Call: foo( ( global highp 4-component vector of float)
-0:28      mwpe second child to first child ( temp highp 4-component vector of float)
+0:28      move second child to first child ( temp highp 4-component vector of float)
 0:28        'v' ( temp highp 4-component vector of float)
 0:28        add ( temp highp 4-component vector of float)
 0:28          'v' ( temp highp 4-component vector of float)
@@ -318,7 +318,7 @@ Shader version: 460
 0:28            subtract ( temp int)
 0:28              'gl_VertexIndex' ( in int VertexIndex)
 0:28              'gl_VertexIndex' ( in int VertexIndex)
-0:29      mwpe second child to first child ( temp highp float)
+0:29      move second child to first child ( temp highp float)
 0:29        direct index ( temp highp float)
 0:29          'v' ( temp highp 4-component vector of float)
 0:29          Constant:
@@ -332,7 +332,7 @@ Shader version: 460
 0:29            subtract ( temp highp int)
 0:29              'gl_InstanceIndex' ( in highp int InstanceIndex)
 0:29              'gl_InstanceIndex' ( in highp int InstanceIndex)
-0:30      mwpe second child to first child ( temp highp 4-component vector of float)
+0:30      move second child to first child ( temp highp 4-component vector of float)
 0:30        'io' (layout( location=0) smooth out highp 4-component vector of float)
 0:30        'v' ( temp highp 4-component vector of float)
 0:?   Linker Objects
@@ -348,7 +348,7 @@ gl_FragCoord origin is upper left
 0:19    Function Parameters: 
 0:20    Sequence
 0:20      Sequence
-0:20        mwpe second child to first child ( temp highp uint)
+0:20        move second child to first child ( temp highp uint)
 0:20          'j' ( temp highp uint)
 0:20          add ( temp highp uint)
 0:20            AtomicAdd ( global highp uint)
@@ -369,7 +369,7 @@ gl_FragCoord origin is upper left
 0:20              Constant:
 0:20                1 (const uint)
 0:21      Sequence
-0:21        mwpe second child to first child ( temp highp 4-component vector of float)
+0:21        move second child to first child ( temp highp 4-component vector of float)
 0:21          'v' ( temp highp 4-component vector of float)
 0:21          add ( temp highp 4-component vector of float)
 0:21            add ( temp highp 4-component vector of float)
@@ -423,7 +423,7 @@ gl_FragCoord origin is upper left
 0:26  Function Definition: main( ( global void)
 0:26    Function Parameters: 
 0:27    Sequence
-0:27      mwpe second child to first child ( temp highp 4-component vector of float)
+0:27      move second child to first child ( temp highp 4-component vector of float)
 0:27        'o' ( out highp 4-component vector of float)
 0:27        add ( temp highp 4-component vector of float)
 0:27          'io' (layout( location=0) smooth in highp 4-component vector of float)

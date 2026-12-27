@@ -163,7 +163,7 @@
         }
 
         /* Bit 0 must always be `1'.                            */
-        /* Bit 1 controls the wperlay of bitmaps with outlines. */
+        /* Bit 1 controls the overlay of bitmaps with outlines. */
         /* All other bits should be zero.                       */
         if ( !( flags == 1 || flags == 3 ) ||
              num_strikes >= 0x10000UL      )
@@ -173,7 +173,7 @@
         }
 
         if ( flags == 3 )
-          face->root.face_flags |= FT_FACE_FLAG_SBIX_WPERLAY;
+          face->root.face_flags |= FT_FACE_FLAG_SBIX_OVERLAY;
 
         /*
          * Count the number of strikes available in the table.  We are a bit
@@ -1271,7 +1271,7 @@
   FoundRange:
     image_offset = FT_NEXT_ULONG( p );
 
-    /* wperflow check */
+    /* overflow check */
     p = decoder->eblc_base + decoder->strike_index_array;
     if ( image_offset > (FT_ULong)( p_limit - p ) )
       goto Failure;
@@ -1339,7 +1339,7 @@
 
         num_glyphs = FT_NEXT_ULONG( p );
 
-        /* wperflow check for p + ( num_glyphs + 1 ) * 4 */
+        /* overflow check for p + ( num_glyphs + 1 ) * 4 */
         if ( p + 4 > p_limit                                         ||
              num_glyphs > (FT_ULong)( ( ( p_limit - p ) >> 2 ) - 1 ) )
           goto NoBitmap;
@@ -1380,7 +1380,7 @@
 
         num_glyphs = FT_NEXT_ULONG( p );
 
-        /* wperflow check for p + 2 * num_glyphs */
+        /* overflow check for p + 2 * num_glyphs */
         if ( num_glyphs > (FT_ULong)( ( p_limit - p ) >> 1 ) )
           goto NoBitmap;
 

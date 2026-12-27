@@ -2,22 +2,22 @@
 ERROR: 0:12: 'out' : cannot be bool 
 ERROR: 0:13: 'sampler2D' : sampler/image types can only be used in uniform variables or function parameters: outo
 ERROR: 0:30: '::' : not supported 
-ERROR: 0:31: 'atomicCounterAdd' : no matching wperloaded function found 
-ERROR: 0:32: 'atomicCounterSubtract' : no matching wperloaded function found 
-ERROR: 0:33: 'atomicCounterMin' : no matching wperloaded function found 
-ERROR: 0:34: 'atomicCounterMax' : no matching wperloaded function found 
-ERROR: 0:35: 'atomicCounterAnd' : no matching wperloaded function found 
-ERROR: 0:36: 'atomicCounterOr' : no matching wperloaded function found 
-ERROR: 0:37: 'atomicCounterXor' : no matching wperloaded function found 
-ERROR: 0:38: 'atomicCounterExchange' : no matching wperloaded function found 
-ERROR: 0:39: 'atomicCounterCompSwap' : no matching wperloaded function found 
+ERROR: 0:31: 'atomicCounterAdd' : no matching overloaded function found 
+ERROR: 0:32: 'atomicCounterSubtract' : no matching overloaded function found 
+ERROR: 0:33: 'atomicCounterMin' : no matching overloaded function found 
+ERROR: 0:34: 'atomicCounterMax' : no matching overloaded function found 
+ERROR: 0:35: 'atomicCounterAnd' : no matching overloaded function found 
+ERROR: 0:36: 'atomicCounterOr' : no matching overloaded function found 
+ERROR: 0:37: 'atomicCounterXor' : no matching overloaded function found 
+ERROR: 0:38: 'atomicCounterExchange' : no matching overloaded function found 
+ERROR: 0:39: 'atomicCounterCompSwap' : no matching overloaded function found 
 ERROR: 0:41: 'gl_BaseVertex' : undeclared identifier 
 ERROR: 0:41: 'gl_BaseInstance' : undeclared identifier 
 ERROR: 0:41: 'gl_DrawID' : undeclared identifier 
 ERROR: 0:41: '=' :  cannot convert from ' temp float' to ' temp int'
-ERROR: 0:44: 'anyInvocation' : no matching wperloaded function found 
-ERROR: 0:45: 'allInvocations' : no matching wperloaded function found 
-ERROR: 0:46: 'allInvocationsEqual' : no matching wperloaded function found 
+ERROR: 0:44: 'anyInvocation' : no matching overloaded function found 
+ERROR: 0:45: 'allInvocations' : no matching overloaded function found 
+ERROR: 0:46: 'allInvocationsEqual' : no matching overloaded function found 
 ERROR: 0:48: 'extraneous semicolon' : not supported for this version or the enabled extensions 
 ERROR: 0:50: 'location' : cannot apply to uniform or buffer block 
 ERROR: 0:54: 'location' : cannot apply to uniform or buffer block 
@@ -29,7 +29,7 @@ ERROR: node is still EOpNull!
 0:7  Function Definition: main( ( global void)
 0:7    Function Parameters: 
 0:9    Sequence
-0:9      mwpe second child to first child ( temp float)
+0:9      move second child to first child ( temp float)
 0:9        direct index ( temp float CullDistance)
 0:9          gl_CullDistance: direct index for structure ( out 3-element array of float CullDistance)
 0:9            'anon@0' ( out block{ out 3-element array of float CullDistance gl_CullDistance})
@@ -93,7 +93,7 @@ ERROR: node is still EOpNull!
 0:7  Function Definition: main( ( global void)
 0:7    Function Parameters: 
 0:9    Sequence
-0:9      mwpe second child to first child ( temp float)
+0:9      move second child to first child ( temp float)
 0:9        direct index ( temp float CullDistance)
 0:9          gl_CullDistance: direct index for structure ( out 3-element array of float CullDistance)
 0:9            'anon@0' ( out block{ out 3-element array of float CullDistance gl_CullDistance})

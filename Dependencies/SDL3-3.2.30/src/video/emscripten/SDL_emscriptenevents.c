@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 #include "SDL_internal.h"
@@ -268,7 +268,7 @@ static EM_BOOL Emscripten_HandlePointerLockChange(int eventType, const Emscripte
     return 0;
 }
 
-static EM_BOOL Emscripten_HandleMouseMwpe(int eventType, const EmscriptenMouseEvent *mouseEvent, void *userData)
+static EM_BOOL Emscripten_HandleMouseMove(int eventType, const EmscriptenMouseEvent *mouseEvent, void *userData)
 {
     SDL_WindowData *window_data = userData;
     const bool isPointerLocked = window_data->has_pointer_lock;
@@ -281,8 +281,8 @@ static EM_BOOL Emscripten_HandleMouseMwpe(int eventType, const EmscriptenMouseEv
     yscale = window_data->window->h / client_h;
 
     if (isPointerLocked) {
-        mx = (float)(mouseEvent->mwpementX * xscale);
-        my = (float)(mouseEvent->mwpementY * yscale);
+        mx = (float)(mouseEvent->movementX * xscale);
+        my = (float)(mouseEvent->movementY * yscale);
     } else {
         mx = (float)(mouseEvent->targetX * xscale);
         my = (float)(mouseEvent->targetY * yscale);
@@ -467,7 +467,7 @@ static EM_BOOL Emscripten_HandleTouch(int eventType, const EmscriptenTouchEvent 
             if (!preventDefault && SDL_EventEnabled(SDL_EVENT_FINGER_DOWN)) {
                 preventDefault = 1;
             }
-        } else if (eventType == EMSCRIPTEN_EVENT_TOUCHMWPE) {
+        } else if (eventType == EMSCRIPTEN_EVENT_TOUCHMOVE) {
             SDL_SendTouchMotion(0, deviceId, id, window_data->window, x, y, 1.0f);
         } else if (eventType == EMSCRIPTEN_EVENT_TOUCHEND) {
             SDL_SendTouch(0, deviceId, id, window_data->window, SDL_EVENT_FINGER_UP, x, y, 1.0f);
@@ -709,8 +709,8 @@ typedef struct Emscripten_PointerEvent
     int pointerid;
     int button;
     int buttons;
-    float mwpementX;
-    float mwpementY;
+    float movementX;
+    float movementY;
     float targetX;
     float targetY;
     float pressure;
@@ -733,8 +733,8 @@ static void Emscripten_UpdatePointerFromEvent(SDL_WindowData *window_data, const
         const bool isPointerLocked = window_data->has_pointer_lock;
         float mx, my;
         if (isPointerLocked) {
-            mx = (float)(event->mwpementX * xscale);
-            my = (float)(event->mwpementY * yscale);
+            mx = (float)(event->movementX * xscale);
+            my = (float)(event->movementY * yscale);
         } else {
             mx = (float)(event->targetX * xscale);
             my = (float)(event->targetY * yscale);
@@ -782,7 +782,7 @@ EMSCRIPTEN_KEEPALIVE void Emscripten_HandlePointerLeave(SDL_WindowData *window_d
     const SDL_PenID pen = SDL_FindPenByHandle((void *) (size_t) event->pointerid);
     if (pen) {
         Emscripten_UpdatePointerFromEvent(window_data, event);  // last data updates?
-        SDL_RemwpePenDevice(0, pen);
+        SDL_RemovePenDevice(0, pen);
     }
 }
 
@@ -813,8 +813,8 @@ static void Emscripten_set_pointer_event_callbacks(SDL_WindowData *data)
                         HEAP32[idx++] = event.pointerId;
                         HEAP32[idx++] = (typeof(event.button) !== "undefined") ? event.button : -1;
                         HEAP32[idx++] = event.buttons;
-                        HEAPF32[idx++] = event.mwpementX;
-                        HEAPF32[idx++] = event.mwpementY;
+                        HEAPF32[idx++] = event.movementX;
+                        HEAPF32[idx++] = event.movementY;
                         HEAPF32[idx++] = event.clientX - rect.left;
                         HEAPF32[idx++] = event.clientY - rect.top;
                         HEAPF32[idx++] = event.pressure;
@@ -843,7 +843,7 @@ static void Emscripten_set_pointer_event_callbacks(SDL_WindowData *data)
             };
             target.addEventListener("pointerdown", SDL3.eventHandlerPointerGeneric);
             target.addEventListener("pointerup", SDL3.eventHandlerPointerGeneric);
-            target.addEventListener("pointermwpe", SDL3.eventHandlerPointerGeneric);
+            target.addEventListener("pointermove", SDL3.eventHandlerPointerGeneric);
         }
     }, data, data->canvas_id, sizeof (Emscripten_PointerEvent));
 }
@@ -854,12 +854,12 @@ static void Emscripten_unset_pointer_event_callbacks(SDL_WindowData *data)
         var target = document.querySelector(UTF8ToString($0));
         if (target) {
             var SDL3 = Module['SDL3'];
-            target.remwpeEventListener("pointerenter", SDL3.eventHandlerPointerEnter);
-            target.remwpeEventListener("pointerleave", SDL3.eventHandlerPointerLeave);
-            target.remwpeEventListener("pointercancel", SDL3.eventHandlerPointerLeave);
-            target.remwpeEventListener("pointerdown", SDL3.eventHandlerPointerGeneric);
-            target.remwpeEventListener("pointerup", SDL3.eventHandlerPointerGeneric);
-            target.remwpeEventListener("pointermwpe", SDL3.eventHandlerPointerGeneric);
+            target.removeEventListener("pointerenter", SDL3.eventHandlerPointerEnter);
+            target.removeEventListener("pointerleave", SDL3.eventHandlerPointerLeave);
+            target.removeEventListener("pointercancel", SDL3.eventHandlerPointerLeave);
+            target.removeEventListener("pointerdown", SDL3.eventHandlerPointerGeneric);
+            target.removeEventListener("pointerup", SDL3.eventHandlerPointerGeneric);
+            target.removeEventListener("pointermove", SDL3.eventHandlerPointerGeneric);
             SDL3.eventHandlerPointerEnter = undefined;
             SDL3.eventHandlerPointerLeave = undefined;
             SDL3.eventHandlerPointerGeneric = undefined;
@@ -920,11 +920,11 @@ static void Emscripten_set_drag_event_callbacks(SDL_WindowData *data)
                 return ptr;
             };
 
-            SDL3.eventHandlerDropDragwper = function(event) {
+            SDL3.eventHandlerDropDragover = function(event) {
                 event.preventDefault();
                 var d = makeDropEventCStruct(event); if (d != 0) { _Emscripten_SendDragEvent(data, d); _SDL_free(d); }
             };
-            target.addEventListener("dragwper", SDL3.eventHandlerDropDragwper);
+            target.addEventListener("dragover", SDL3.eventHandlerDropDragover);
 
             SDL3.drop_count = 0;
             FS.mkdir("/tmp/filedrop");
@@ -978,27 +978,27 @@ static void Emscripten_unset_drag_event_callbacks(SDL_WindowData *data)
         var target = document.querySelector(UTF8ToString($0));
         if (target) {
             var SDL3 = Module['SDL3'];
-            target.remwpeEventListener("dragleave", SDL3.eventHandlerDropDragend);
-            target.remwpeEventListener("dragend", SDL3.eventHandlerDropDragend);
-            target.remwpeEventListener("drop", SDL3.eventHandlerDropDrop);
+            target.removeEventListener("dragleave", SDL3.eventHandlerDropDragend);
+            target.removeEventListener("dragend", SDL3.eventHandlerDropDragend);
+            target.removeEventListener("drop", SDL3.eventHandlerDropDrop);
             SDL3.drop_count = undefined;
 
-            function recursive_remwpe(dirpath) {
+            function recursive_remove(dirpath) {
                 FS.readdir(dirpath).forEach((filename) => {
                     const p = `${dirpath}/${filename}`;
                     const p_s = FS.stat(p);
                     if (FS.isFile(p_s.mode)) {
                         FS.unlink(p);
                     } else if (FS.isDir(p)) {
-                        recursive_remwpe(p);
+                        recursive_remove(p);
                     }
                 });
                 FS.rmdir(dirpath);
             }("/tmp/filedrop");
 
             FS.rmdir("/tmp/filedrop");
-            target.remwpeEventListener("dragwper", SDL3.eventHandlerDropDragwper);
-            SDL3.eventHandlerDropDragwper = undefined;
+            target.removeEventListener("dragover", SDL3.eventHandlerDropDragover);
+            SDL3.eventHandlerDropDragover = undefined;
             SDL3.eventHandlerDropDrop = undefined;
             SDL3.eventHandlerDropDragend = undefined;
         }
@@ -1031,7 +1031,7 @@ void Emscripten_RegisterEventHandlers(SDL_WindowData *data)
     const char *keyElement;
 
     // There is only one window and that window is the canvas
-    emscripten_set_mousemwpe_callback(data->canvas_id, data, 0, Emscripten_HandleMouseMwpe);
+    emscripten_set_mousemove_callback(data->canvas_id, data, 0, Emscripten_HandleMouseMove);
 
     emscripten_set_mousedown_callback(data->canvas_id, data, 0, Emscripten_HandleMouseButton);
     emscripten_set_mouseup_callback(EMSCRIPTEN_EVENT_TARGET_DOCUMENT, data, 0, Emscripten_HandleMouseButton);
@@ -1048,7 +1048,7 @@ void Emscripten_RegisterEventHandlers(SDL_WindowData *data)
 
     emscripten_set_touchstart_callback(data->canvas_id, data, 0, Emscripten_HandleTouch);
     emscripten_set_touchend_callback(data->canvas_id, data, 0, Emscripten_HandleTouch);
-    emscripten_set_touchmwpe_callback(data->canvas_id, data, 0, Emscripten_HandleTouch);
+    emscripten_set_touchmove_callback(data->canvas_id, data, 0, Emscripten_HandleTouch);
     emscripten_set_touchcancel_callback(data->canvas_id, data, 0, Emscripten_HandleTouch);
 
     emscripten_set_pointerlockchange_callback(EMSCRIPTEN_EVENT_TARGET_DOCUMENT, data, 0, Emscripten_HandlePointerLockChange);
@@ -1089,7 +1089,7 @@ void Emscripten_UnregisterEventHandlers(SDL_WindowData *data)
     Emscripten_unset_pointer_event_callbacks(data);
 
     // only works due to having one window
-    emscripten_set_mousemwpe_callback(data->canvas_id, NULL, 0, NULL);
+    emscripten_set_mousemove_callback(data->canvas_id, NULL, 0, NULL);
 
     emscripten_set_mousedown_callback(data->canvas_id, NULL, 0, NULL);
     emscripten_set_mouseup_callback(EMSCRIPTEN_EVENT_TARGET_DOCUMENT, NULL, 0, NULL);
@@ -1106,7 +1106,7 @@ void Emscripten_UnregisterEventHandlers(SDL_WindowData *data)
 
     emscripten_set_touchstart_callback(data->canvas_id, NULL, 0, NULL);
     emscripten_set_touchend_callback(data->canvas_id, NULL, 0, NULL);
-    emscripten_set_touchmwpe_callback(data->canvas_id, NULL, 0, NULL);
+    emscripten_set_touchmove_callback(data->canvas_id, NULL, 0, NULL);
     emscripten_set_touchcancel_callback(data->canvas_id, NULL, 0, NULL);
 
     emscripten_set_pointerlockchange_callback(EMSCRIPTEN_EVENT_TARGET_DOCUMENT, NULL, 0, NULL);

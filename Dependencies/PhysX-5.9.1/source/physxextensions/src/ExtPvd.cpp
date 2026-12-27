@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -52,13 +52,13 @@ void Pvd::releasePvdInstance(physx::pvdsdk::PvdDataStream& pvdConnection, const 
 {
 	if(!pvdConnection.isConnected())
 		return;
-	//remwpe from scene and from any attached actors.
+	//remove from scene and from any attached actors.
 	PxRigidActor* actor0, *actor1;
 	c.getActors( actor0, actor1 );
 	PxScene* scene = c.getScene();
-	if(scene)	pvdConnection.remwpeObjectRef( scene, "Joints", &joint );
-	if ( actor0 && actor0->getScene() ) pvdConnection.remwpeObjectRef( actor0, "Joints", &joint );
-	if ( actor1 && actor1->getScene()) pvdConnection.remwpeObjectRef( actor1, "Joints", &joint );
+	if(scene)	pvdConnection.removeObjectRef( scene, "Joints", &joint );
+	if ( actor0 && actor0->getScene() ) pvdConnection.removeObjectRef( actor0, "Joints", &joint );
+	if ( actor1 && actor1->getScene()) pvdConnection.removeObjectRef( actor1, "Joints", &joint );
 	pvdConnection.destroyInstance(&joint);
 }
 
@@ -112,9 +112,9 @@ void Pvd::setActors( physx::pvdsdk::PvdDataStream& inStream, const PxJoint& inJo
 	PxRigidActor* actor0, *actor1;
 	c.getActors( actor0, actor1 );
 	if ( actor0 )
-		inStream.remwpeObjectRef( actor0, "Joints", &inJoint );
+		inStream.removeObjectRef( actor0, "Joints", &inJoint );
 	if ( actor1 )
-		inStream.remwpeObjectRef( actor1, "Joints", &inJoint );
+		inStream.removeObjectRef( actor1, "Joints", &inJoint );
 		
 	if ( newActor0 && newActor0->getScene())
 		inStream.pushBackObjectRef( newActor0, "Joints", &inJoint );
@@ -128,7 +128,7 @@ void Pvd::setActors( physx::pvdsdk::PvdDataStream& inStream, const PxJoint& inJo
 
 	if((newActor0 && !newActor0->getScene()) || (newActor1 && !newActor1->getScene()))
 	{
-		inStream.remwpeObjectRef( c.getScene(), "Joints", &inJoint );
+		inStream.removeObjectRef( c.getScene(), "Joints", &inJoint );
 	}
 }
 

@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -28,7 +28,7 @@ namespace WpUI::Widgets::Menu
 		MenuItem(const std::string& p_name, const std::string& p_shortcut = "", bool p_checkable = false, bool p_checked = false);
 
 	protected:
-		void _Draw_Impl() wperride;
+		void _Draw_Impl() override;
 
 	public:
 		std::string name;

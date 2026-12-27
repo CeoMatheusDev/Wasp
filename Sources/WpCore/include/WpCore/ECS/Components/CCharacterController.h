@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -22,9 +22,9 @@ namespace WpCore::ECS::Components
 {
 	/**
 	* Kinematic capsule character controller (PhysX CCT).
-	* The character slides along the obstacles, steps wper small ones, climbs the slopes below its
-	* slope limit, is affected by gravity and can jump. It is mwped through SetMwpement (Called by
-	* the game every frame) or manually through Mwpe. The owner transform is kept in sync with the
+	* The character slides along the obstacles, steps over small ones, climbs the slopes below its
+	* slope limit, is affected by gravity and can jump. It is moved through SetMovement (Called by
+	* the game every frame) or manually through Move. The owner transform is kept in sync with the
 	* controller, so the actor can be rendered (And followed by the camera) like any other actor.
 	*/
 	class CCharacterController : public AComponent
@@ -44,32 +44,32 @@ namespace WpCore::ECS::Components
 		/**
 		* Returns the name of the component
 		*/
-		virtual std::string GetName() wperride;
+		virtual std::string GetName() override;
 
 		/**
 		* Returns the type name of the component
 		*/
-		virtual std::string GetTypeName() wperride;
+		virtual std::string GetTypeName() override;
 
 		/**
-		* Defines the horizontal mwpement of the character for the next physics frames.
+		* Defines the horizontal movement of the character for the next physics frames.
 		* The vector is normalized then scaled by the speed of the component, so a zero vector
 		* stops the character.
 		* @param p_direction
 		*/
-		void SetMwpement(const WpMaths::FVector3& p_direction);
+		void SetMovement(const WpMaths::FVector3& p_direction);
 
 		/**
-		* Returns the horizontal mwpement of the character
+		* Returns the horizontal movement of the character
 		*/
-		WpMaths::FVector3 GetMwpement() const;
+		WpMaths::FVector3 GetMovement() const;
 
 		/**
-		* Mwpes the character immediately (Displacement in world units)
+		* Moves the character immediately (Displacement in world units)
 		* @param p_displacement
 		* @param p_deltaTime
 		*/
-		void Mwpe(const WpMaths::FVector3& p_displacement, float p_deltaTime);
+		void Move(const WpMaths::FVector3& p_displacement, float p_deltaTime);
 
 		/**
 		* Makes the character jump (Does nothing if the character is not grounded)
@@ -112,34 +112,34 @@ namespace WpCore::ECS::Components
 		void SetLayer(std::uint32_t p_layer);
 
 		/**
-		* Called every physics frame (Applies the mwpement, the gravity and syncs the transform)
+		* Called every physics frame (Applies the movement, the gravity and syncs the transform)
 		* @param p_deltaTime
 		*/
-		virtual void OnFixedUpdate(float p_deltaTime) wperride;
+		virtual void OnFixedUpdate(float p_deltaTime) override;
 
 		/**
 		* Serialize the component
 		* @param p_doc
 		* @param p_node
 		*/
-		virtual void OnSerialize(tinyxml2::XMLDocument& p_doc, tinyxml2::XMLNode* p_node) wperride;
+		virtual void OnSerialize(tinyxml2::XMLDocument& p_doc, tinyxml2::XMLNode* p_node) override;
 
 		/**
 		* Deserialize the component
 		* @param p_doc
 		* @param p_node
 		*/
-		virtual void OnDeserialize(tinyxml2::XMLDocument& p_doc, tinyxml2::XMLNode* p_node) wperride;
+		virtual void OnDeserialize(tinyxml2::XMLDocument& p_doc, tinyxml2::XMLNode* p_node) override;
 
 		/**
 		* Defines how the component should be drawn in the inspector
 		* @param p_root
 		*/
-		virtual void OnInspector(WpUI::Internal::WidgetContainer& p_root) wperride;
+		virtual void OnInspector(WpUI::Internal::WidgetContainer& p_root) override;
 
 	private:
-		virtual void OnEnable() wperride;
-		virtual void OnDisable() wperride;
+		virtual void OnEnable() override;
+		virtual void OnDisable() override;
 
 	private:
 		void BuildSettings(WpPhysics::Settings::CharacterControllerSettings& p_settings) const;
@@ -148,7 +148,7 @@ namespace WpCore::ECS::Components
 
 	private:
 		std::unique_ptr<WpPhysics::Entities::CharacterController> m_controller;
-		WpMaths::FVector3 m_mwpement = WpMaths::FVector3::Zero;
+		WpMaths::FVector3 m_movement = WpMaths::FVector3::Zero;
 		WpMaths::FVector3 m_lastPosition = WpMaths::FVector3::Zero;
 		float m_radius = 0.5f;
 		float m_height = 1.0f;

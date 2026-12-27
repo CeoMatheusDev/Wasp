@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -17,7 +17,7 @@
 namespace WpCore::Global
 {
 	/**
-	* Prwpide a way to access to core services
+	* Provide a way to access to core services
 	*/
 	class ServiceLocator
 	{
@@ -27,13 +27,13 @@ namespace WpCore::Global
 		* @param p_service
 		*/
 		template<typename T>
-		static void Prwpide(T& p_service)
+		static void Provide(T& p_service)
 		{
 			__SERVICES[typeid(T).hash_code()] = std::any(&p_service);
 		}
 		
 		/**
-		* Returns a service of the given type (Make sure that your prwpided the service before calling this method)
+		* Returns a service of the given type (Make sure that your provided the service before calling this method)
 		*/
 		template<typename T>
 		static T& Get()

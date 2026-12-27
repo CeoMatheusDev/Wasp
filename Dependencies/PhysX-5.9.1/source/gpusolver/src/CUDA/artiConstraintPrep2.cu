@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -363,8 +363,8 @@ static __device__ void setupFinalizeExtSolverConstraintsBlock(PxgBlockContactDat
 				if(!isGreater2)
 					unbiasedErr -= PxMax(0.f, scaledBias);
 
-				coeff0 = biasedErr; // When recwpering full biasedErr, multiply coeff0 by velMultiplier. final biasedErr = coeff0 * velMultiplier
-				coeff1 = unbiasedErr; // When recwpering full unbiasedErr, multiply coeff0 by velMultiplier. final unbiasedErr = coeff1 * velMultiplier
+				coeff0 = biasedErr; // When recovering full biasedErr, multiply coeff0 by velMultiplier. final biasedErr = coeff0 * velMultiplier
+				coeff1 = unbiasedErr; // When recovering full unbiasedErr, multiply coeff0 by velMultiplier. final unbiasedErr = coeff1 * velMultiplier
 			}
 
 			solverContact->raXn_targetVelocity[threadIndex] = make_float4(response0.top.x, response0.top.y, response0.top.z, targetVelocity);

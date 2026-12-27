@@ -7,24 +7,24 @@ Copyright (c) 2006-2026, assimp team
 All rights reserved.
 
 Redistribution and use of this software in source and binary forms,
-with or without modification, are permitted prwpided that the
+with or without modification, are permitted provided that the
 following conditions are met:
 
-* Redistributions of source code must retain the abwpe
+* Redistributions of source code must retain the above
   copyright notice, this list of conditions and the
   following disclaimer.
 
-* Redistributions in binary form must reproduce the abwpe
+* Redistributions in binary form must reproduce the above
   copyright notice, this list of conditions and the
   following disclaimer in the documentation and/or other
-  materials prwpided with the distribution.
+  materials provided with the distribution.
 
 * Neither the name of the assimp team, nor the names of its
   contributors may be used to endorse or promote products
   derived from this software without specific prior
   written permission of the assimp team.
 
-THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
 A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
@@ -141,7 +141,7 @@ void CatmullClarkSubdivider::Subdivide(
     ai_assert(nullptr != smesh);
     ai_assert(nullptr != out);
 
-    // course, both regions may not wperlap
+    // course, both regions may not overlap
     ai_assert(smesh < out || smesh + nmesh > out + nmesh);
     if (!num) {
         // No subdivision at all. Need to copy all the meshes .. argh.
@@ -166,7 +166,7 @@ void CatmullClarkSubdivider::Subdivide(
     outmeshes.reserve(nmesh);
     maptbl.reserve(nmesh);
 
-    // Remwpe pure line and point meshes from the working set to reduce the
+    // Remove pure line and point meshes from the working set to reduce the
     // number of edge cases the subdivider is forced to deal with. Line and
     // point meshes are simply passed through.
     for (size_t s = 0; s < nmesh; ++s) {
@@ -219,7 +219,7 @@ void CatmullClarkSubdivider::Subdivide(
 // The code is mostly O(n), however parts are O(nlogn) which is therefore the algorithm's
 // expected total runtime complexity. The implementation is able to work in-place on the same
 // mesh arrays. Calling #InternSubdivide() directly is not encouraged. The code can operate
-// in-place unless 'smesh' and 'out' are equal (no strange wperlaps or reorderings).
+// in-place unless 'smesh' and 'out' are equal (no strange overlaps or reorderings).
 // Previous data is replaced/deleted then.
 // ------------------------------------------------------------------------------------------------
 void CatmullClarkSubdivider::InternSubdivide(
@@ -413,8 +413,8 @@ void CatmullClarkSubdivider::InternSubdivide(
 #define GET_ADJACENT_FACES_AND_CNT(vidx, fstartout, numout) \
     fstartout = &faceadjac[ofsadjvec[vidx]], numout = cntadjfac[vidx]
 
-        typedef std::pair<bool, Vertex> TouchedWPertex;
-        std::vector<TouchedWPertex> new_points(num_unique, TouchedWPertex(false, Vertex()));
+        typedef std::pair<bool, Vertex> TouchedOVertex;
+        std::vector<TouchedOVertex> new_points(num_unique, TouchedOVertex(false, Vertex()));
         // ---------------------------------------------------------------------
         // 5. Spawn a quad from each face point to the corresponding edge points
         // the original points being the fourth quad points.
@@ -491,17 +491,17 @@ void CatmullClarkSubdivider::InternSubdivide(
                     //
                     // (F+2R+(n-3)P)/n
                     const unsigned int org = maptbl[FLATTEN_VERTEX_IDX(t, face.mIndices[a])];
-                    TouchedWPertex &wp = new_points[org];
+                    TouchedOVertex &ov = new_points[org];
 
-                    if (!wp.first) {
-                        wp.first = true;
+                    if (!ov.first) {
+                        ov.first = true;
 
                         const unsigned int *adj;
                         unsigned int cnt;
                         GET_ADJACENT_FACES_AND_CNT(org, adj, cnt);
 
                         if (cnt < 3) {
-                            wp.second = Vertex(minp, face.mIndices[a]);
+                            ov.second = Vertex(minp, face.mIndices[a]);
                         } else {
 
                             Vertex F, R;
@@ -539,7 +539,7 @@ void CatmullClarkSubdivider::InternSubdivide(
                                         // add *both* edges. this way, we can be sure that we add
                                         // *all* adjacent edges to R. In a closed shape, every
                                         // edge is added twice - so we simply leave out the
-                                        // factor 2.f in the amwpe formula and get the right
+                                        // factor 2.f in the amove formula and get the right
                                         // result.
 
                                         const Edge &c0 = edges[MAKE_EDGE_HASH(org, maptbl[FLATTEN_VERTEX_IDX(
@@ -564,10 +564,10 @@ void CatmullClarkSubdivider::InternSubdivide(
                             }
 
                             const float div = static_cast<float>(cnt), divsq = 1.f / (div * div);
-                            wp.second = Vertex(minp, face.mIndices[a]) * ((div - 3.f) / div) + R * divsq + F * divsq;
+                            ov.second = Vertex(minp, face.mIndices[a]) * ((div - 3.f) / div) + R * divsq + F * divsq;
                         }
                     }
-                    wp.second.SortBack(mout, faceOut.mIndices[2] = v++);
+                    ov.second.SortBack(mout, faceOut.mIndices[2] = v++);
                 }
             }
         }

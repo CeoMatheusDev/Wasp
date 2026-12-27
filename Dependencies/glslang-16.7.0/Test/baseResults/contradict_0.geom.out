@@ -9,7 +9,7 @@ output primitive = triangle_strip
 0:8    Function Parameters: 
 0:10    Sequence
 0:10      Sequence
-0:10        mwpe second child to first child ( temp float)
+0:10        move second child to first child ( temp float)
 0:10          'v' ( temp float)
 0:10          Function Call: getV( ( global float)
 0:11      EndPrimitive ( global void)
@@ -48,7 +48,7 @@ output primitive = triangle_strip
 0:8    Function Parameters: 
 0:10    Sequence
 0:10      Sequence
-0:10        mwpe second child to first child ( temp float)
+0:10        move second child to first child ( temp float)
 0:10          'v' ( temp float)
 0:10          Function Call: getV( ( global float)
 0:11      EndPrimitive ( global void)

@@ -62,7 +62,7 @@ extern "C" {
 #define VK_MAKE_API_VERSION(variant, major, minor, patch) \
     ((((uint32_t)(variant)) << 29U) | (((uint32_t)(major)) << 22U) | (((uint32_t)(minor)) << 12U) | ((uint32_t)(patch)))
 
-// DEPRECATED: This define has been remwped. Specific version defines (e.g. VK_API_VERSION_1_0), or the VK_MAKE_VERSION macro, should be used instead.
+// DEPRECATED: This define has been removed. Specific version defines (e.g. VK_API_VERSION_1_0), or the VK_MAKE_VERSION macro, should be used instead.
 //#define VK_API_VERSION VK_MAKE_API_VERSION(0, 1, 0, 0) // Patch version should always be set to 0
 
 // Vulkan 1.0 version number
@@ -613,7 +613,7 @@ typedef enum VkStructureType {
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_BLEND_OPERATION_ADVANCED_FEATURES_EXT = 1000148000,
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_BLEND_OPERATION_ADVANCED_PROPERTIES_EXT = 1000148001,
     VK_STRUCTURE_TYPE_PIPELINE_COLOR_BLEND_ADVANCED_STATE_CREATE_INFO_EXT = 1000148002,
-    VK_STRUCTURE_TYPE_PIPELINE_CWPERAGE_TO_COLOR_STATE_CREATE_INFO_NV = 1000149000,
+    VK_STRUCTURE_TYPE_PIPELINE_COVERAGE_TO_COLOR_STATE_CREATE_INFO_NV = 1000149000,
     VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET_ACCELERATION_STRUCTURE_KHR = 1000150007,
     VK_STRUCTURE_TYPE_ACCELERATION_STRUCTURE_BUILD_GEOMETRY_INFO_KHR = 1000150000,
     VK_STRUCTURE_TYPE_ACCELERATION_STRUCTURE_DEVICE_ADDRESS_INFO_KHR = 1000150002,
@@ -635,7 +635,7 @@ typedef enum VkStructureType {
     VK_STRUCTURE_TYPE_RAY_TRACING_SHADER_GROUP_CREATE_INFO_KHR = 1000150016,
     VK_STRUCTURE_TYPE_RAY_TRACING_PIPELINE_INTERFACE_CREATE_INFO_KHR = 1000150018,
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_RAY_QUERY_FEATURES_KHR = 1000348013,
-    VK_STRUCTURE_TYPE_PIPELINE_CWPERAGE_MODULATION_STATE_CREATE_INFO_NV = 1000152000,
+    VK_STRUCTURE_TYPE_PIPELINE_COVERAGE_MODULATION_STATE_CREATE_INFO_NV = 1000152000,
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_SM_BUILTINS_FEATURES_NV = 1000154000,
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_SM_BUILTINS_PROPERTIES_NV = 1000154001,
     VK_STRUCTURE_TYPE_DRM_FORMAT_MODIFIER_PROPERTIES_LIST_EXT = 1000158000,
@@ -686,7 +686,7 @@ typedef enum VkStructureType {
     VK_STRUCTURE_TYPE_DEVICE_QUEUE_GLOBAL_PRIORITY_CREATE_INFO_KHR = 1000174000,
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_GLOBAL_PRIORITY_QUERY_FEATURES_KHR = 1000388000,
     VK_STRUCTURE_TYPE_QUEUE_FAMILY_GLOBAL_PRIORITY_PROPERTIES_KHR = 1000388001,
-    VK_STRUCTURE_TYPE_DEVICE_MEMORY_WPERALLOCATION_CREATE_INFO_AMD = 1000189000,
+    VK_STRUCTURE_TYPE_DEVICE_MEMORY_OVERALLOCATION_CREATE_INFO_AMD = 1000189000,
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_PROPERTIES_EXT = 1000190000,
     VK_STRUCTURE_TYPE_PRESENT_FRAME_TOKEN_GGP = 1000191000,
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COMPUTE_SHADER_DERIVATIVES_FEATURES_NV = 1000201000,
@@ -702,7 +702,7 @@ typedef enum VkStructureType {
     VK_STRUCTURE_TYPE_INITIALIZE_PERFORMANCE_API_INFO_INTEL = 1000210001,
     VK_STRUCTURE_TYPE_PERFORMANCE_MARKER_INFO_INTEL = 1000210002,
     VK_STRUCTURE_TYPE_PERFORMANCE_STREAM_MARKER_INFO_INTEL = 1000210003,
-    VK_STRUCTURE_TYPE_PERFORMANCE_WPERRIDE_INFO_INTEL = 1000210004,
+    VK_STRUCTURE_TYPE_PERFORMANCE_OVERRIDE_INFO_INTEL = 1000210004,
     VK_STRUCTURE_TYPE_PERFORMANCE_CONFIGURATION_ACQUIRE_INFO_INTEL = 1000210005,
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PCI_BUS_INFO_PROPERTIES_EXT = 1000212000,
     VK_STRUCTURE_TYPE_DISPLAY_NATIVE_HDR_SURFACE_CAPABILITIES_AMD = 1000213000,
@@ -736,14 +736,14 @@ typedef enum VkStructureType {
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_FEATURES_NV = 1000249000,
     VK_STRUCTURE_TYPE_COOPERATIVE_MATRIX_PROPERTIES_NV = 1000249001,
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_PROPERTIES_NV = 1000249002,
-    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_CWPERAGE_REDUCTION_MODE_FEATURES_NV = 1000250000,
-    VK_STRUCTURE_TYPE_PIPELINE_CWPERAGE_REDUCTION_STATE_CREATE_INFO_NV = 1000250001,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COVERAGE_REDUCTION_MODE_FEATURES_NV = 1000250000,
+    VK_STRUCTURE_TYPE_PIPELINE_COVERAGE_REDUCTION_STATE_CREATE_INFO_NV = 1000250001,
     VK_STRUCTURE_TYPE_FRAMEBUFFER_MIXED_SAMPLES_COMBINATION_NV = 1000250002,
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FRAGMENT_SHADER_INTERLOCK_FEATURES_EXT = 1000251000,
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_YCBCR_IMAGE_ARRAYS_FEATURES_EXT = 1000252000,
-    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRWPOKING_VERTEX_FEATURES_EXT = 1000254000,
-    VK_STRUCTURE_TYPE_PIPELINE_RASTERIZATION_PRWPOKING_VERTEX_STATE_CREATE_INFO_EXT = 1000254001,
-    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRWPOKING_VERTEX_PROPERTIES_EXT = 1000254002,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PROVOKING_VERTEX_FEATURES_EXT = 1000254000,
+    VK_STRUCTURE_TYPE_PIPELINE_RASTERIZATION_PROVOKING_VERTEX_STATE_CREATE_INFO_EXT = 1000254001,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PROVOKING_VERTEX_PROPERTIES_EXT = 1000254002,
     VK_STRUCTURE_TYPE_SURFACE_FULL_SCREEN_EXCLUSIVE_INFO_EXT = 1000255000,
     VK_STRUCTURE_TYPE_SURFACE_CAPABILITIES_FULL_SCREEN_EXCLUSIVE_EXT = 1000255002,
     VK_STRUCTURE_TYPE_SURFACE_FULL_SCREEN_EXCLUSIVE_WIN32_INFO_EXT = 1000255001,
@@ -1108,7 +1108,7 @@ typedef enum VkStructureType {
     VK_STRUCTURE_TYPE_PUSH_DESCRIPTOR_SET_WITH_TEMPLATE_INFO_KHR = 1000545006,
     VK_STRUCTURE_TYPE_SET_DESCRIPTOR_BUFFER_OFFSETS_INFO_EXT = 1000545007,
     VK_STRUCTURE_TYPE_BIND_DESCRIPTOR_BUFFER_EMBEDDED_SAMPLERS_INFO_EXT = 1000545008,
-    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DESCRIPTOR_POOL_WPERALLOCATION_FEATURES_NV = 1000546000,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DESCRIPTOR_POOL_OVERALLOCATION_FEATURES_NV = 1000546000,
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_RAW_ACCESS_CHAINS_FEATURES_NV = 1000555000,
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_ATOMIC_FLOAT16_VECTOR_FEATURES_NV = 1000563000,
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_RAY_TRACING_VALIDATION_FEATURES_NV = 1000568000,
@@ -1841,8 +1841,8 @@ typedef enum VkBlendOp {
     VK_BLEND_OP_ZERO_EXT = 1000148000,
     VK_BLEND_OP_SRC_EXT = 1000148001,
     VK_BLEND_OP_DST_EXT = 1000148002,
-    VK_BLEND_OP_SRC_WPER_EXT = 1000148003,
-    VK_BLEND_OP_DST_WPER_EXT = 1000148004,
+    VK_BLEND_OP_SRC_OVER_EXT = 1000148003,
+    VK_BLEND_OP_DST_OVER_EXT = 1000148004,
     VK_BLEND_OP_SRC_IN_EXT = 1000148005,
     VK_BLEND_OP_DST_IN_EXT = 1000148006,
     VK_BLEND_OP_SRC_OUT_EXT = 1000148007,
@@ -1852,7 +1852,7 @@ typedef enum VkBlendOp {
     VK_BLEND_OP_XOR_EXT = 1000148011,
     VK_BLEND_OP_MULTIPLY_EXT = 1000148012,
     VK_BLEND_OP_SCREEN_EXT = 1000148013,
-    VK_BLEND_OP_WPERLAY_EXT = 1000148014,
+    VK_BLEND_OP_OVERLAY_EXT = 1000148014,
     VK_BLEND_OP_DARKEN_EXT = 1000148015,
     VK_BLEND_OP_LIGHTEN_EXT = 1000148016,
     VK_BLEND_OP_COLORDODGE_EXT = 1000148017,
@@ -1880,7 +1880,7 @@ typedef enum VkBlendOp {
     VK_BLEND_OP_MINUS_EXT = 1000148039,
     VK_BLEND_OP_MINUS_CLAMPED_EXT = 1000148040,
     VK_BLEND_OP_CONTRAST_EXT = 1000148041,
-    VK_BLEND_OP_INVERT_WPG_EXT = 1000148042,
+    VK_BLEND_OP_INVERT_OVG_EXT = 1000148042,
     VK_BLEND_OP_RED_EXT = 1000148043,
     VK_BLEND_OP_GREEN_EXT = 1000148044,
     VK_BLEND_OP_BLUE_EXT = 1000148045,
@@ -1943,7 +1943,7 @@ typedef enum VkDynamicState {
     VK_DYNAMIC_STATE_POLYGON_MODE_EXT = 1000455004,
     VK_DYNAMIC_STATE_RASTERIZATION_SAMPLES_EXT = 1000455005,
     VK_DYNAMIC_STATE_SAMPLE_MASK_EXT = 1000455006,
-    VK_DYNAMIC_STATE_ALPHA_TO_CWPERAGE_ENABLE_EXT = 1000455007,
+    VK_DYNAMIC_STATE_ALPHA_TO_COVERAGE_ENABLE_EXT = 1000455007,
     VK_DYNAMIC_STATE_ALPHA_TO_ONE_ENABLE_EXT = 1000455008,
     VK_DYNAMIC_STATE_LOGIC_OP_ENABLE_EXT = 1000455009,
     VK_DYNAMIC_STATE_COLOR_BLEND_ENABLE_EXT = 1000455010,
@@ -1952,24 +1952,24 @@ typedef enum VkDynamicState {
     VK_DYNAMIC_STATE_TESSELLATION_DOMAIN_ORIGIN_EXT = 1000455002,
     VK_DYNAMIC_STATE_RASTERIZATION_STREAM_EXT = 1000455013,
     VK_DYNAMIC_STATE_CONSERVATIVE_RASTERIZATION_MODE_EXT = 1000455014,
-    VK_DYNAMIC_STATE_EXTRA_PRIMITIVE_WPERESTIMATION_SIZE_EXT = 1000455015,
+    VK_DYNAMIC_STATE_EXTRA_PRIMITIVE_OVERESTIMATION_SIZE_EXT = 1000455015,
     VK_DYNAMIC_STATE_DEPTH_CLIP_ENABLE_EXT = 1000455016,
     VK_DYNAMIC_STATE_SAMPLE_LOCATIONS_ENABLE_EXT = 1000455017,
     VK_DYNAMIC_STATE_COLOR_BLEND_ADVANCED_EXT = 1000455018,
-    VK_DYNAMIC_STATE_PRWPOKING_VERTEX_MODE_EXT = 1000455019,
+    VK_DYNAMIC_STATE_PROVOKING_VERTEX_MODE_EXT = 1000455019,
     VK_DYNAMIC_STATE_LINE_RASTERIZATION_MODE_EXT = 1000455020,
     VK_DYNAMIC_STATE_LINE_STIPPLE_ENABLE_EXT = 1000455021,
     VK_DYNAMIC_STATE_DEPTH_CLIP_NEGATIVE_ONE_TO_ONE_EXT = 1000455022,
     VK_DYNAMIC_STATE_VIEWPORT_W_SCALING_ENABLE_NV = 1000455023,
     VK_DYNAMIC_STATE_VIEWPORT_SWIZZLE_NV = 1000455024,
-    VK_DYNAMIC_STATE_CWPERAGE_TO_COLOR_ENABLE_NV = 1000455025,
-    VK_DYNAMIC_STATE_CWPERAGE_TO_COLOR_LOCATION_NV = 1000455026,
-    VK_DYNAMIC_STATE_CWPERAGE_MODULATION_MODE_NV = 1000455027,
-    VK_DYNAMIC_STATE_CWPERAGE_MODULATION_TABLE_ENABLE_NV = 1000455028,
-    VK_DYNAMIC_STATE_CWPERAGE_MODULATION_TABLE_NV = 1000455029,
+    VK_DYNAMIC_STATE_COVERAGE_TO_COLOR_ENABLE_NV = 1000455025,
+    VK_DYNAMIC_STATE_COVERAGE_TO_COLOR_LOCATION_NV = 1000455026,
+    VK_DYNAMIC_STATE_COVERAGE_MODULATION_MODE_NV = 1000455027,
+    VK_DYNAMIC_STATE_COVERAGE_MODULATION_TABLE_ENABLE_NV = 1000455028,
+    VK_DYNAMIC_STATE_COVERAGE_MODULATION_TABLE_NV = 1000455029,
     VK_DYNAMIC_STATE_SHADING_RATE_IMAGE_ENABLE_NV = 1000455030,
     VK_DYNAMIC_STATE_REPRESENTATIVE_FRAGMENT_TEST_ENABLE_NV = 1000455031,
-    VK_DYNAMIC_STATE_CWPERAGE_REDUCTION_MODE_NV = 1000455032,
+    VK_DYNAMIC_STATE_COVERAGE_REDUCTION_MODE_NV = 1000455032,
     VK_DYNAMIC_STATE_ATTACHMENT_FEEDBACK_LOOP_ENABLE_EXT = 1000524000,
     VK_DYNAMIC_STATE_LINE_STIPPLE_KHR = 1000259000,
     VK_DYNAMIC_STATE_LINE_STIPPLE_EXT = VK_DYNAMIC_STATE_LINE_STIPPLE_KHR,
@@ -2710,8 +2710,8 @@ typedef enum VkDescriptorPoolCreateFlagBits {
     VK_DESCRIPTOR_POOL_CREATE_FREE_DESCRIPTOR_SET_BIT = 0x00000001,
     VK_DESCRIPTOR_POOL_CREATE_UPDATE_AFTER_BIND_BIT = 0x00000002,
     VK_DESCRIPTOR_POOL_CREATE_HOST_ONLY_BIT_EXT = 0x00000004,
-    VK_DESCRIPTOR_POOL_CREATE_ALLOW_WPERALLOCATION_SETS_BIT_NV = 0x00000008,
-    VK_DESCRIPTOR_POOL_CREATE_ALLOW_WPERALLOCATION_POOLS_BIT_NV = 0x00000010,
+    VK_DESCRIPTOR_POOL_CREATE_ALLOW_OVERALLOCATION_SETS_BIT_NV = 0x00000008,
+    VK_DESCRIPTOR_POOL_CREATE_ALLOW_OVERALLOCATION_POOLS_BIT_NV = 0x00000010,
     VK_DESCRIPTOR_POOL_CREATE_UPDATE_AFTER_BIND_BIT_EXT = VK_DESCRIPTOR_POOL_CREATE_UPDATE_AFTER_BIND_BIT,
     VK_DESCRIPTOR_POOL_CREATE_HOST_ONLY_BIT_VALVE = VK_DESCRIPTOR_POOL_CREATE_HOST_ONLY_BIT_EXT,
     VK_DESCRIPTOR_POOL_CREATE_FLAG_BITS_MAX_ENUM = 0x7FFFFFFF
@@ -3571,7 +3571,7 @@ typedef struct VkPipelineMultisampleStateCreateInfo {
     VkBool32                                 sampleShadingEnable;
     float                                    minSampleShading;
     const VkSampleMask*                      pSampleMask;
-    VkBool32                                 alphaToCwperageEnable;
+    VkBool32                                 alphaToCoverageEnable;
     VkBool32                                 alphaToOneEnable;
 } VkPipelineMultisampleStateCreateInfo;
 
@@ -8449,8 +8449,8 @@ typedef struct VkVideoEncodeH264SessionParametersGetInfoKHR {
 typedef struct VkVideoEncodeH264SessionParametersFeedbackInfoKHR {
     VkStructureType    sType;
     void*              pNext;
-    VkBool32           hasStdSPSWperrides;
-    VkBool32           hasStdPPSWperrides;
+    VkBool32           hasStdSPSOverrides;
+    VkBool32           hasStdPPSOverrides;
 } VkVideoEncodeH264SessionParametersFeedbackInfoKHR;
 
 typedef struct VkVideoEncodeH264NaluSliceInfoKHR {
@@ -8558,7 +8558,7 @@ typedef enum VkVideoEncodeH265StdFlagBitsKHR {
     VK_VIDEO_ENCODE_H265_STD_TRANSQUANT_BYPASS_ENABLED_FLAG_SET_BIT_KHR = 0x00002000,
     VK_VIDEO_ENCODE_H265_STD_CONSTRAINED_INTRA_PRED_FLAG_SET_BIT_KHR = 0x00004000,
     VK_VIDEO_ENCODE_H265_STD_ENTROPY_CODING_SYNC_ENABLED_FLAG_SET_BIT_KHR = 0x00008000,
-    VK_VIDEO_ENCODE_H265_STD_DEBLOCKING_FILTER_WPERRIDE_ENABLED_FLAG_SET_BIT_KHR = 0x00010000,
+    VK_VIDEO_ENCODE_H265_STD_DEBLOCKING_FILTER_OVERRIDE_ENABLED_FLAG_SET_BIT_KHR = 0x00010000,
     VK_VIDEO_ENCODE_H265_STD_DEPENDENT_SLICE_SEGMENTS_ENABLED_FLAG_SET_BIT_KHR = 0x00020000,
     VK_VIDEO_ENCODE_H265_STD_DEPENDENT_SLICE_SEGMENT_FLAG_SET_BIT_KHR = 0x00040000,
     VK_VIDEO_ENCODE_H265_STD_SLICE_QP_DELTA_BIT_KHR = 0x00080000,
@@ -8674,9 +8674,9 @@ typedef struct VkVideoEncodeH265SessionParametersGetInfoKHR {
 typedef struct VkVideoEncodeH265SessionParametersFeedbackInfoKHR {
     VkStructureType    sType;
     void*              pNext;
-    VkBool32           hasStdVPSWperrides;
-    VkBool32           hasStdSPSWperrides;
-    VkBool32           hasStdPPSWperrides;
+    VkBool32           hasStdVPSOverrides;
+    VkBool32           hasStdSPSOverrides;
+    VkBool32           hasStdPPSOverrides;
 } VkVideoEncodeH265SessionParametersFeedbackInfoKHR;
 
 typedef struct VkVideoEncodeH265NaluSliceSegmentInfoKHR {
@@ -10199,7 +10199,7 @@ typedef struct VkPhysicalDeviceFragmentShadingRatePropertiesKHR {
     VkBool32                 fragmentShadingRateNonTrivialCombinerOps;
     VkExtent2D               maxFragmentSize;
     uint32_t                 maxFragmentSizeAspectRatio;
-    uint32_t                 maxFragmentShadingRateCwperageSamples;
+    uint32_t                 maxFragmentShadingRateCoverageSamples;
     VkSampleCountFlagBits    maxFragmentShadingRateRasterizationSamples;
     VkBool32                 fragmentShadingRateWithShaderDepthStencilWrites;
     VkBool32                 fragmentShadingRateWithSampleMask;
@@ -10631,7 +10631,7 @@ typedef VkFlags VkVideoEncodeRateControlModeFlagsKHR;
 typedef enum VkVideoEncodeFeedbackFlagBitsKHR {
     VK_VIDEO_ENCODE_FEEDBACK_BITSTREAM_BUFFER_OFFSET_BIT_KHR = 0x00000001,
     VK_VIDEO_ENCODE_FEEDBACK_BITSTREAM_BYTES_WRITTEN_BIT_KHR = 0x00000002,
-    VK_VIDEO_ENCODE_FEEDBACK_BITSTREAM_HAS_WPERRIDES_BIT_KHR = 0x00000004,
+    VK_VIDEO_ENCODE_FEEDBACK_BITSTREAM_HAS_OVERRIDES_BIT_KHR = 0x00000004,
     VK_VIDEO_ENCODE_FEEDBACK_FLAG_BITS_MAX_ENUM_KHR = 0x7FFFFFFF
 } VkVideoEncodeFeedbackFlagBitsKHR;
 typedef VkFlags VkVideoEncodeFeedbackFlagsKHR;
@@ -10744,7 +10744,7 @@ typedef struct VkVideoEncodeSessionParametersGetInfoKHR {
 typedef struct VkVideoEncodeSessionParametersFeedbackInfoKHR {
     VkStructureType    sType;
     void*              pNext;
-    VkBool32           hasWperrides;
+    VkBool32           hasOverrides;
 } VkVideoEncodeSessionParametersFeedbackInfoKHR;
 
 typedef VkResult (VKAPI_PTR *PFN_vkGetPhysicalDeviceVideoEncodeQualityLevelPropertiesKHR)(VkPhysicalDevice physicalDevice, const VkPhysicalDeviceVideoEncodeQualityLevelInfoKHR* pQualityLevelInfo, VkVideoEncodeQualityLevelPropertiesKHR* pQualityLevelProperties);
@@ -10884,7 +10884,7 @@ typedef struct VkPhysicalDeviceFragmentShaderBarycentricFeaturesKHR {
 typedef struct VkPhysicalDeviceFragmentShaderBarycentricPropertiesKHR {
     VkStructureType    sType;
     void*              pNext;
-    VkBool32           triStripVertexOrderIndependentOfPrwpokingVertex;
+    VkBool32           triStripVertexOrderIndependentOfProvokingVertex;
 } VkPhysicalDeviceFragmentShaderBarycentricPropertiesKHR;
 
 
@@ -11180,7 +11180,7 @@ typedef struct VkPhysicalDeviceMaintenance5FeaturesKHR {
 typedef struct VkPhysicalDeviceMaintenance5PropertiesKHR {
     VkStructureType    sType;
     void*              pNext;
-    VkBool32           earlyFragmentMultisampleCwperageAfterSampleCounting;
+    VkBool32           earlyFragmentMultisampleCoverageAfterSampleCounting;
     VkBool32           earlyFragmentSampleMaskTestBeforeSampleCounting;
     VkBool32           depthStencilSwizzleOneSupport;
     VkBool32           polygonModePointSize;
@@ -12672,10 +12672,10 @@ VKAPI_ATTR VkResult VKAPI_CALL vkGetPastPresentationTimingGOOGLE(
 #endif
 
 
-// VK_NV_sample_mask_wperride_cwperage is a preprocessor guard. Do not pass it to API calls.
-#define VK_NV_sample_mask_wperride_cwperage 1
-#define VK_NV_SAMPLE_MASK_WPERRIDE_CWPERAGE_SPEC_VERSION 1
-#define VK_NV_SAMPLE_MASK_WPERRIDE_CWPERAGE_EXTENSION_NAME "VK_NV_sample_mask_wperride_cwperage"
+// VK_NV_sample_mask_override_coverage is a preprocessor guard. Do not pass it to API calls.
+#define VK_NV_sample_mask_override_coverage 1
+#define VK_NV_SAMPLE_MASK_OVERRIDE_COVERAGE_SPEC_VERSION 1
+#define VK_NV_SAMPLE_MASK_OVERRIDE_COVERAGE_EXTENSION_NAME "VK_NV_sample_mask_override_coverage"
 
 
 // VK_NV_geometry_shader_passthrough is a preprocessor guard. Do not pass it to API calls.
@@ -12792,7 +12792,7 @@ VKAPI_ATTR void VKAPI_CALL vkCmdSetDiscardRectangleModeEXT(
 
 typedef enum VkConservativeRasterizationModeEXT {
     VK_CONSERVATIVE_RASTERIZATION_MODE_DISABLED_EXT = 0,
-    VK_CONSERVATIVE_RASTERIZATION_MODE_WPERESTIMATE_EXT = 1,
+    VK_CONSERVATIVE_RASTERIZATION_MODE_OVERESTIMATE_EXT = 1,
     VK_CONSERVATIVE_RASTERIZATION_MODE_UNDERESTIMATE_EXT = 2,
     VK_CONSERVATIVE_RASTERIZATION_MODE_MAX_ENUM_EXT = 0x7FFFFFFF
 } VkConservativeRasterizationModeEXT;
@@ -12800,15 +12800,15 @@ typedef VkFlags VkPipelineRasterizationConservativeStateCreateFlagsEXT;
 typedef struct VkPhysicalDeviceConservativeRasterizationPropertiesEXT {
     VkStructureType    sType;
     void*              pNext;
-    float              primitiveWperestimationSize;
-    float              maxExtraPrimitiveWperestimationSize;
-    float              extraPrimitiveWperestimationSizeGranularity;
+    float              primitiveOverestimationSize;
+    float              maxExtraPrimitiveOverestimationSize;
+    float              extraPrimitiveOverestimationSizeGranularity;
     VkBool32           primitiveUnderestimation;
     VkBool32           conservativePointAndLineRasterization;
     VkBool32           degenerateTrianglesRasterized;
     VkBool32           degenerateLinesRasterized;
-    VkBool32           fullyCwperedFragmentShaderInputVariable;
-    VkBool32           conservativeRasterizationPostDepthCwperage;
+    VkBool32           fullyCoveredFragmentShaderInputVariable;
+    VkBool32           conservativeRasterizationPostDepthCoverage;
 } VkPhysicalDeviceConservativeRasterizationPropertiesEXT;
 
 typedef struct VkPipelineRasterizationConservativeStateCreateInfoEXT {
@@ -12816,7 +12816,7 @@ typedef struct VkPipelineRasterizationConservativeStateCreateInfoEXT {
     const void*                                               pNext;
     VkPipelineRasterizationConservativeStateCreateFlagsEXT    flags;
     VkConservativeRasterizationModeEXT                        conservativeRasterizationMode;
-    float                                                     extraPrimitiveWperestimationSize;
+    float                                                     extraPrimitiveOverestimationSize;
 } VkPipelineRasterizationConservativeStateCreateInfoEXT;
 
 
@@ -13178,12 +13178,12 @@ VKAPI_ATTR void VKAPI_CALL vkGetPhysicalDeviceMultisamplePropertiesEXT(
 #define VK_EXT_BLEND_OPERATION_ADVANCED_SPEC_VERSION 2
 #define VK_EXT_BLEND_OPERATION_ADVANCED_EXTENSION_NAME "VK_EXT_blend_operation_advanced"
 
-typedef enum VkBlendWperlapEXT {
-    VK_BLEND_WPERLAP_UNCORRELATED_EXT = 0,
-    VK_BLEND_WPERLAP_DISJOINT_EXT = 1,
-    VK_BLEND_WPERLAP_CONJOINT_EXT = 2,
-    VK_BLEND_WPERLAP_MAX_ENUM_EXT = 0x7FFFFFFF
-} VkBlendWperlapEXT;
+typedef enum VkBlendOverlapEXT {
+    VK_BLEND_OVERLAP_UNCORRELATED_EXT = 0,
+    VK_BLEND_OVERLAP_DISJOINT_EXT = 1,
+    VK_BLEND_OVERLAP_CONJOINT_EXT = 2,
+    VK_BLEND_OVERLAP_MAX_ENUM_EXT = 0x7FFFFFFF
+} VkBlendOverlapEXT;
 typedef struct VkPhysicalDeviceBlendOperationAdvancedFeaturesEXT {
     VkStructureType    sType;
     void*              pNext;
@@ -13197,7 +13197,7 @@ typedef struct VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT {
     VkBool32           advancedBlendIndependentBlend;
     VkBool32           advancedBlendNonPremultipliedSrcColor;
     VkBool32           advancedBlendNonPremultipliedDstColor;
-    VkBool32           advancedBlendCorrelatedWperlap;
+    VkBool32           advancedBlendCorrelatedOverlap;
     VkBool32           advancedBlendAllOperations;
 } VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT;
 
@@ -13206,23 +13206,23 @@ typedef struct VkPipelineColorBlendAdvancedStateCreateInfoEXT {
     const void*          pNext;
     VkBool32             srcPremultiplied;
     VkBool32             dstPremultiplied;
-    VkBlendWperlapEXT    blendWperlap;
+    VkBlendOverlapEXT    blendOverlap;
 } VkPipelineColorBlendAdvancedStateCreateInfoEXT;
 
 
 
-// VK_NV_fragment_cwperage_to_color is a preprocessor guard. Do not pass it to API calls.
-#define VK_NV_fragment_cwperage_to_color 1
-#define VK_NV_FRAGMENT_CWPERAGE_TO_COLOR_SPEC_VERSION 1
-#define VK_NV_FRAGMENT_CWPERAGE_TO_COLOR_EXTENSION_NAME "VK_NV_fragment_cwperage_to_color"
-typedef VkFlags VkPipelineCwperageToColorStateCreateFlagsNV;
-typedef struct VkPipelineCwperageToColorStateCreateInfoNV {
+// VK_NV_fragment_coverage_to_color is a preprocessor guard. Do not pass it to API calls.
+#define VK_NV_fragment_coverage_to_color 1
+#define VK_NV_FRAGMENT_COVERAGE_TO_COLOR_SPEC_VERSION 1
+#define VK_NV_FRAGMENT_COVERAGE_TO_COLOR_EXTENSION_NAME "VK_NV_fragment_coverage_to_color"
+typedef VkFlags VkPipelineCoverageToColorStateCreateFlagsNV;
+typedef struct VkPipelineCoverageToColorStateCreateInfoNV {
     VkStructureType                                sType;
     const void*                                    pNext;
-    VkPipelineCwperageToColorStateCreateFlagsNV    flags;
-    VkBool32                                       cwperageToColorEnable;
-    uint32_t                                       cwperageToColorLocation;
-} VkPipelineCwperageToColorStateCreateInfoNV;
+    VkPipelineCoverageToColorStateCreateFlagsNV    flags;
+    VkBool32                                       coverageToColorEnable;
+    uint32_t                                       coverageToColorLocation;
+} VkPipelineCoverageToColorStateCreateInfoNV;
 
 
 
@@ -13231,23 +13231,23 @@ typedef struct VkPipelineCwperageToColorStateCreateInfoNV {
 #define VK_NV_FRAMEBUFFER_MIXED_SAMPLES_SPEC_VERSION 1
 #define VK_NV_FRAMEBUFFER_MIXED_SAMPLES_EXTENSION_NAME "VK_NV_framebuffer_mixed_samples"
 
-typedef enum VkCwperageModulationModeNV {
-    VK_CWPERAGE_MODULATION_MODE_NONE_NV = 0,
-    VK_CWPERAGE_MODULATION_MODE_RGB_NV = 1,
-    VK_CWPERAGE_MODULATION_MODE_ALPHA_NV = 2,
-    VK_CWPERAGE_MODULATION_MODE_RGBA_NV = 3,
-    VK_CWPERAGE_MODULATION_MODE_MAX_ENUM_NV = 0x7FFFFFFF
-} VkCwperageModulationModeNV;
-typedef VkFlags VkPipelineCwperageModulationStateCreateFlagsNV;
-typedef struct VkPipelineCwperageModulationStateCreateInfoNV {
+typedef enum VkCoverageModulationModeNV {
+    VK_COVERAGE_MODULATION_MODE_NONE_NV = 0,
+    VK_COVERAGE_MODULATION_MODE_RGB_NV = 1,
+    VK_COVERAGE_MODULATION_MODE_ALPHA_NV = 2,
+    VK_COVERAGE_MODULATION_MODE_RGBA_NV = 3,
+    VK_COVERAGE_MODULATION_MODE_MAX_ENUM_NV = 0x7FFFFFFF
+} VkCoverageModulationModeNV;
+typedef VkFlags VkPipelineCoverageModulationStateCreateFlagsNV;
+typedef struct VkPipelineCoverageModulationStateCreateInfoNV {
     VkStructureType                                   sType;
     const void*                                       pNext;
-    VkPipelineCwperageModulationStateCreateFlagsNV    flags;
-    VkCwperageModulationModeNV                        cwperageModulationMode;
-    VkBool32                                          cwperageModulationTableEnable;
-    uint32_t                                          cwperageModulationTableCount;
-    const float*                                      pCwperageModulationTable;
-} VkPipelineCwperageModulationStateCreateInfoNV;
+    VkPipelineCoverageModulationStateCreateFlagsNV    flags;
+    VkCoverageModulationModeNV                        coverageModulationMode;
+    VkBool32                                          coverageModulationTableEnable;
+    uint32_t                                          coverageModulationTableCount;
+    const float*                                      pCoverageModulationTable;
+} VkPipelineCoverageModulationStateCreateInfoNV;
 
 
 
@@ -13276,10 +13276,10 @@ typedef struct VkPhysicalDeviceShaderSMBuiltinsFeaturesNV {
 
 
 
-// VK_EXT_post_depth_cwperage is a preprocessor guard. Do not pass it to API calls.
-#define VK_EXT_post_depth_cwperage 1
-#define VK_EXT_POST_DEPTH_CWPERAGE_SPEC_VERSION 1
-#define VK_EXT_POST_DEPTH_CWPERAGE_EXTENSION_NAME "VK_EXT_post_depth_cwperage"
+// VK_EXT_post_depth_coverage is a preprocessor guard. Do not pass it to API calls.
+#define VK_EXT_post_depth_coverage 1
+#define VK_EXT_POST_DEPTH_COVERAGE_SPEC_VERSION 1
+#define VK_EXT_POST_DEPTH_COVERAGE_EXTENSION_NAME "VK_EXT_post_depth_coverage"
 
 
 // VK_EXT_image_drm_format_modifier is a preprocessor guard. Do not pass it to API calls.
@@ -14085,22 +14085,22 @@ typedef struct VkPhysicalDeviceShaderCorePropertiesAMD {
 
 
 
-// VK_AMD_memory_wperallocation_behavior is a preprocessor guard. Do not pass it to API calls.
-#define VK_AMD_memory_wperallocation_behavior 1
-#define VK_AMD_MEMORY_WPERALLOCATION_BEHAVIOR_SPEC_VERSION 1
-#define VK_AMD_MEMORY_WPERALLOCATION_BEHAVIOR_EXTENSION_NAME "VK_AMD_memory_wperallocation_behavior"
+// VK_AMD_memory_overallocation_behavior is a preprocessor guard. Do not pass it to API calls.
+#define VK_AMD_memory_overallocation_behavior 1
+#define VK_AMD_MEMORY_OVERALLOCATION_BEHAVIOR_SPEC_VERSION 1
+#define VK_AMD_MEMORY_OVERALLOCATION_BEHAVIOR_EXTENSION_NAME "VK_AMD_memory_overallocation_behavior"
 
-typedef enum VkMemoryWperallocationBehaviorAMD {
-    VK_MEMORY_WPERALLOCATION_BEHAVIOR_DEFAULT_AMD = 0,
-    VK_MEMORY_WPERALLOCATION_BEHAVIOR_ALLOWED_AMD = 1,
-    VK_MEMORY_WPERALLOCATION_BEHAVIOR_DISALLOWED_AMD = 2,
-    VK_MEMORY_WPERALLOCATION_BEHAVIOR_MAX_ENUM_AMD = 0x7FFFFFFF
-} VkMemoryWperallocationBehaviorAMD;
-typedef struct VkDeviceMemoryWperallocationCreateInfoAMD {
+typedef enum VkMemoryOverallocationBehaviorAMD {
+    VK_MEMORY_OVERALLOCATION_BEHAVIOR_DEFAULT_AMD = 0,
+    VK_MEMORY_OVERALLOCATION_BEHAVIOR_ALLOWED_AMD = 1,
+    VK_MEMORY_OVERALLOCATION_BEHAVIOR_DISALLOWED_AMD = 2,
+    VK_MEMORY_OVERALLOCATION_BEHAVIOR_MAX_ENUM_AMD = 0x7FFFFFFF
+} VkMemoryOverallocationBehaviorAMD;
+typedef struct VkDeviceMemoryOverallocationCreateInfoAMD {
     VkStructureType                      sType;
     const void*                          pNext;
-    VkMemoryWperallocationBehaviorAMD    wperallocationBehavior;
-} VkDeviceMemoryWperallocationCreateInfoAMD;
+    VkMemoryOverallocationBehaviorAMD    overallocationBehavior;
+} VkDeviceMemoryOverallocationCreateInfoAMD;
 
 
 
@@ -14323,7 +14323,7 @@ VK_DEFINE_NON_DISPATCHABLE_HANDLE(VkPerformanceConfigurationINTEL)
 #define VK_INTEL_PERFORMANCE_QUERY_EXTENSION_NAME "VK_INTEL_performance_query"
 
 typedef enum VkPerformanceConfigurationTypeINTEL {
-    VK_PERFORMANCE_CONFIGURATION_TYPE_COMMAND_QUEUE_METRICS_DISCWPERY_ACTIVATED_INTEL = 0,
+    VK_PERFORMANCE_CONFIGURATION_TYPE_COMMAND_QUEUE_METRICS_DISCOVERY_ACTIVATED_INTEL = 0,
     VK_PERFORMANCE_CONFIGURATION_TYPE_MAX_ENUM_INTEL = 0x7FFFFFFF
 } VkPerformanceConfigurationTypeINTEL;
 
@@ -14332,11 +14332,11 @@ typedef enum VkQueryPoolSamplingModeINTEL {
     VK_QUERY_POOL_SAMPLING_MODE_MAX_ENUM_INTEL = 0x7FFFFFFF
 } VkQueryPoolSamplingModeINTEL;
 
-typedef enum VkPerformanceWperrideTypeINTEL {
-    VK_PERFORMANCE_WPERRIDE_TYPE_NULL_HARDWARE_INTEL = 0,
-    VK_PERFORMANCE_WPERRIDE_TYPE_FLUSH_GPU_CACHES_INTEL = 1,
-    VK_PERFORMANCE_WPERRIDE_TYPE_MAX_ENUM_INTEL = 0x7FFFFFFF
-} VkPerformanceWperrideTypeINTEL;
+typedef enum VkPerformanceOverrideTypeINTEL {
+    VK_PERFORMANCE_OVERRIDE_TYPE_NULL_HARDWARE_INTEL = 0,
+    VK_PERFORMANCE_OVERRIDE_TYPE_FLUSH_GPU_CACHES_INTEL = 1,
+    VK_PERFORMANCE_OVERRIDE_TYPE_MAX_ENUM_INTEL = 0x7FFFFFFF
+} VkPerformanceOverrideTypeINTEL;
 
 typedef enum VkPerformanceParameterTypeINTEL {
     VK_PERFORMANCE_PARAMETER_TYPE_HW_COUNTERS_SUPPORTED_INTEL = 0,
@@ -14391,13 +14391,13 @@ typedef struct VkPerformanceStreamMarkerInfoINTEL {
     uint32_t           marker;
 } VkPerformanceStreamMarkerInfoINTEL;
 
-typedef struct VkPerformanceWperrideInfoINTEL {
+typedef struct VkPerformanceOverrideInfoINTEL {
     VkStructureType                   sType;
     const void*                       pNext;
-    VkPerformanceWperrideTypeINTEL    type;
+    VkPerformanceOverrideTypeINTEL    type;
     VkBool32                          enable;
     uint64_t                          parameter;
-} VkPerformanceWperrideInfoINTEL;
+} VkPerformanceOverrideInfoINTEL;
 
 typedef struct VkPerformanceConfigurationAcquireInfoINTEL {
     VkStructureType                        sType;
@@ -14409,7 +14409,7 @@ typedef VkResult (VKAPI_PTR *PFN_vkInitializePerformanceApiINTEL)(VkDevice devic
 typedef void (VKAPI_PTR *PFN_vkUninitializePerformanceApiINTEL)(VkDevice device);
 typedef VkResult (VKAPI_PTR *PFN_vkCmdSetPerformanceMarkerINTEL)(VkCommandBuffer commandBuffer, const VkPerformanceMarkerInfoINTEL* pMarkerInfo);
 typedef VkResult (VKAPI_PTR *PFN_vkCmdSetPerformanceStreamMarkerINTEL)(VkCommandBuffer commandBuffer, const VkPerformanceStreamMarkerInfoINTEL* pMarkerInfo);
-typedef VkResult (VKAPI_PTR *PFN_vkCmdSetPerformanceWperrideINTEL)(VkCommandBuffer commandBuffer, const VkPerformanceWperrideInfoINTEL* pWperrideInfo);
+typedef VkResult (VKAPI_PTR *PFN_vkCmdSetPerformanceOverrideINTEL)(VkCommandBuffer commandBuffer, const VkPerformanceOverrideInfoINTEL* pOverrideInfo);
 typedef VkResult (VKAPI_PTR *PFN_vkAcquirePerformanceConfigurationINTEL)(VkDevice device, const VkPerformanceConfigurationAcquireInfoINTEL* pAcquireInfo, VkPerformanceConfigurationINTEL* pConfiguration);
 typedef VkResult (VKAPI_PTR *PFN_vkReleasePerformanceConfigurationINTEL)(VkDevice device, VkPerformanceConfigurationINTEL configuration);
 typedef VkResult (VKAPI_PTR *PFN_vkQueueSetPerformanceConfigurationINTEL)(VkQueue queue, VkPerformanceConfigurationINTEL configuration);
@@ -14431,9 +14431,9 @@ VKAPI_ATTR VkResult VKAPI_CALL vkCmdSetPerformanceStreamMarkerINTEL(
     VkCommandBuffer                             commandBuffer,
     const VkPerformanceStreamMarkerInfoINTEL*   pMarkerInfo);
 
-VKAPI_ATTR VkResult VKAPI_CALL vkCmdSetPerformanceWperrideINTEL(
+VKAPI_ATTR VkResult VKAPI_CALL vkCmdSetPerformanceOverrideINTEL(
     VkCommandBuffer                             commandBuffer,
-    const VkPerformanceWperrideInfoINTEL*       pWperrideInfo);
+    const VkPerformanceOverrideInfoINTEL*       pOverrideInfo);
 
 VKAPI_ATTR VkResult VKAPI_CALL vkAcquirePerformanceConfigurationINTEL(
     VkDevice                                    device,
@@ -14783,34 +14783,34 @@ VKAPI_ATTR VkResult VKAPI_CALL vkGetPhysicalDeviceCooperativeMatrixPropertiesNV(
 #endif
 
 
-// VK_NV_cwperage_reduction_mode is a preprocessor guard. Do not pass it to API calls.
-#define VK_NV_cwperage_reduction_mode 1
-#define VK_NV_CWPERAGE_REDUCTION_MODE_SPEC_VERSION 1
-#define VK_NV_CWPERAGE_REDUCTION_MODE_EXTENSION_NAME "VK_NV_cwperage_reduction_mode"
+// VK_NV_coverage_reduction_mode is a preprocessor guard. Do not pass it to API calls.
+#define VK_NV_coverage_reduction_mode 1
+#define VK_NV_COVERAGE_REDUCTION_MODE_SPEC_VERSION 1
+#define VK_NV_COVERAGE_REDUCTION_MODE_EXTENSION_NAME "VK_NV_coverage_reduction_mode"
 
-typedef enum VkCwperageReductionModeNV {
-    VK_CWPERAGE_REDUCTION_MODE_MERGE_NV = 0,
-    VK_CWPERAGE_REDUCTION_MODE_TRUNCATE_NV = 1,
-    VK_CWPERAGE_REDUCTION_MODE_MAX_ENUM_NV = 0x7FFFFFFF
-} VkCwperageReductionModeNV;
-typedef VkFlags VkPipelineCwperageReductionStateCreateFlagsNV;
-typedef struct VkPhysicalDeviceCwperageReductionModeFeaturesNV {
+typedef enum VkCoverageReductionModeNV {
+    VK_COVERAGE_REDUCTION_MODE_MERGE_NV = 0,
+    VK_COVERAGE_REDUCTION_MODE_TRUNCATE_NV = 1,
+    VK_COVERAGE_REDUCTION_MODE_MAX_ENUM_NV = 0x7FFFFFFF
+} VkCoverageReductionModeNV;
+typedef VkFlags VkPipelineCoverageReductionStateCreateFlagsNV;
+typedef struct VkPhysicalDeviceCoverageReductionModeFeaturesNV {
     VkStructureType    sType;
     void*              pNext;
-    VkBool32           cwperageReductionMode;
-} VkPhysicalDeviceCwperageReductionModeFeaturesNV;
+    VkBool32           coverageReductionMode;
+} VkPhysicalDeviceCoverageReductionModeFeaturesNV;
 
-typedef struct VkPipelineCwperageReductionStateCreateInfoNV {
+typedef struct VkPipelineCoverageReductionStateCreateInfoNV {
     VkStructureType                                  sType;
     const void*                                      pNext;
-    VkPipelineCwperageReductionStateCreateFlagsNV    flags;
-    VkCwperageReductionModeNV                        cwperageReductionMode;
-} VkPipelineCwperageReductionStateCreateInfoNV;
+    VkPipelineCoverageReductionStateCreateFlagsNV    flags;
+    VkCoverageReductionModeNV                        coverageReductionMode;
+} VkPipelineCoverageReductionStateCreateInfoNV;
 
 typedef struct VkFramebufferMixedSamplesCombinationNV {
     VkStructureType              sType;
     void*                        pNext;
-    VkCwperageReductionModeNV    cwperageReductionMode;
+    VkCoverageReductionModeNV    coverageReductionMode;
     VkSampleCountFlagBits        rasterizationSamples;
     VkSampleCountFlags           depthStencilSamples;
     VkSampleCountFlags           colorSamples;
@@ -14852,35 +14852,35 @@ typedef struct VkPhysicalDeviceYcbcrImageArraysFeaturesEXT {
 
 
 
-// VK_EXT_prwpoking_vertex is a preprocessor guard. Do not pass it to API calls.
-#define VK_EXT_prwpoking_vertex 1
-#define VK_EXT_PRWPOKING_VERTEX_SPEC_VERSION 1
-#define VK_EXT_PRWPOKING_VERTEX_EXTENSION_NAME "VK_EXT_prwpoking_vertex"
+// VK_EXT_provoking_vertex is a preprocessor guard. Do not pass it to API calls.
+#define VK_EXT_provoking_vertex 1
+#define VK_EXT_PROVOKING_VERTEX_SPEC_VERSION 1
+#define VK_EXT_PROVOKING_VERTEX_EXTENSION_NAME "VK_EXT_provoking_vertex"
 
-typedef enum VkPrwpokingVertexModeEXT {
-    VK_PRWPOKING_VERTEX_MODE_FIRST_VERTEX_EXT = 0,
-    VK_PRWPOKING_VERTEX_MODE_LAST_VERTEX_EXT = 1,
-    VK_PRWPOKING_VERTEX_MODE_MAX_ENUM_EXT = 0x7FFFFFFF
-} VkPrwpokingVertexModeEXT;
-typedef struct VkPhysicalDevicePrwpokingVertexFeaturesEXT {
+typedef enum VkProvokingVertexModeEXT {
+    VK_PROVOKING_VERTEX_MODE_FIRST_VERTEX_EXT = 0,
+    VK_PROVOKING_VERTEX_MODE_LAST_VERTEX_EXT = 1,
+    VK_PROVOKING_VERTEX_MODE_MAX_ENUM_EXT = 0x7FFFFFFF
+} VkProvokingVertexModeEXT;
+typedef struct VkPhysicalDeviceProvokingVertexFeaturesEXT {
     VkStructureType    sType;
     void*              pNext;
-    VkBool32           prwpokingVertexLast;
-    VkBool32           transformFeedbackPreservesPrwpokingVertex;
-} VkPhysicalDevicePrwpokingVertexFeaturesEXT;
+    VkBool32           provokingVertexLast;
+    VkBool32           transformFeedbackPreservesProvokingVertex;
+} VkPhysicalDeviceProvokingVertexFeaturesEXT;
 
-typedef struct VkPhysicalDevicePrwpokingVertexPropertiesEXT {
+typedef struct VkPhysicalDeviceProvokingVertexPropertiesEXT {
     VkStructureType    sType;
     void*              pNext;
-    VkBool32           prwpokingVertexModePerPipeline;
-    VkBool32           transformFeedbackPreservesTriangleFanPrwpokingVertex;
-} VkPhysicalDevicePrwpokingVertexPropertiesEXT;
+    VkBool32           provokingVertexModePerPipeline;
+    VkBool32           transformFeedbackPreservesTriangleFanProvokingVertex;
+} VkPhysicalDeviceProvokingVertexPropertiesEXT;
 
-typedef struct VkPipelineRasterizationPrwpokingVertexStateCreateInfoEXT {
+typedef struct VkPipelineRasterizationProvokingVertexStateCreateInfoEXT {
     VkStructureType             sType;
     const void*                 pNext;
-    VkPrwpokingVertexModeEXT    prwpokingVertexMode;
-} VkPipelineRasterizationPrwpokingVertexStateCreateInfoEXT;
+    VkProvokingVertexModeEXT    provokingVertexMode;
+} VkPipelineRasterizationProvokingVertexStateCreateInfoEXT;
 
 
 
@@ -17972,7 +17972,7 @@ typedef struct VkPhysicalDeviceExtendedDynamicState3FeaturesEXT {
     VkBool32           extendedDynamicState3PolygonMode;
     VkBool32           extendedDynamicState3RasterizationSamples;
     VkBool32           extendedDynamicState3SampleMask;
-    VkBool32           extendedDynamicState3AlphaToCwperageEnable;
+    VkBool32           extendedDynamicState3AlphaToCoverageEnable;
     VkBool32           extendedDynamicState3AlphaToOneEnable;
     VkBool32           extendedDynamicState3LogicOpEnable;
     VkBool32           extendedDynamicState3ColorBlendEnable;
@@ -17980,22 +17980,22 @@ typedef struct VkPhysicalDeviceExtendedDynamicState3FeaturesEXT {
     VkBool32           extendedDynamicState3ColorWriteMask;
     VkBool32           extendedDynamicState3RasterizationStream;
     VkBool32           extendedDynamicState3ConservativeRasterizationMode;
-    VkBool32           extendedDynamicState3ExtraPrimitiveWperestimationSize;
+    VkBool32           extendedDynamicState3ExtraPrimitiveOverestimationSize;
     VkBool32           extendedDynamicState3DepthClipEnable;
     VkBool32           extendedDynamicState3SampleLocationsEnable;
     VkBool32           extendedDynamicState3ColorBlendAdvanced;
-    VkBool32           extendedDynamicState3PrwpokingVertexMode;
+    VkBool32           extendedDynamicState3ProvokingVertexMode;
     VkBool32           extendedDynamicState3LineRasterizationMode;
     VkBool32           extendedDynamicState3LineStippleEnable;
     VkBool32           extendedDynamicState3DepthClipNegativeOneToOne;
     VkBool32           extendedDynamicState3ViewportWScalingEnable;
     VkBool32           extendedDynamicState3ViewportSwizzle;
-    VkBool32           extendedDynamicState3CwperageToColorEnable;
-    VkBool32           extendedDynamicState3CwperageToColorLocation;
-    VkBool32           extendedDynamicState3CwperageModulationMode;
-    VkBool32           extendedDynamicState3CwperageModulationTableEnable;
-    VkBool32           extendedDynamicState3CwperageModulationTable;
-    VkBool32           extendedDynamicState3CwperageReductionMode;
+    VkBool32           extendedDynamicState3CoverageToColorEnable;
+    VkBool32           extendedDynamicState3CoverageToColorLocation;
+    VkBool32           extendedDynamicState3CoverageModulationMode;
+    VkBool32           extendedDynamicState3CoverageModulationTableEnable;
+    VkBool32           extendedDynamicState3CoverageModulationTable;
+    VkBool32           extendedDynamicState3CoverageReductionMode;
     VkBool32           extendedDynamicState3RepresentativeFragmentTestEnable;
     VkBool32           extendedDynamicState3ShadingRateImageEnable;
 } VkPhysicalDeviceExtendedDynamicState3FeaturesEXT;
@@ -18019,7 +18019,7 @@ typedef struct VkColorBlendAdvancedEXT {
     VkBlendOp            advancedBlendOp;
     VkBool32             srcPremultiplied;
     VkBool32             dstPremultiplied;
-    VkBlendWperlapEXT    blendWperlap;
+    VkBlendOverlapEXT    blendOverlap;
     VkBool32             clampResults;
 } VkColorBlendAdvancedEXT;
 
@@ -18027,7 +18027,7 @@ typedef void (VKAPI_PTR *PFN_vkCmdSetDepthClampEnableEXT)(VkCommandBuffer comman
 typedef void (VKAPI_PTR *PFN_vkCmdSetPolygonModeEXT)(VkCommandBuffer commandBuffer, VkPolygonMode polygonMode);
 typedef void (VKAPI_PTR *PFN_vkCmdSetRasterizationSamplesEXT)(VkCommandBuffer commandBuffer, VkSampleCountFlagBits  rasterizationSamples);
 typedef void (VKAPI_PTR *PFN_vkCmdSetSampleMaskEXT)(VkCommandBuffer commandBuffer, VkSampleCountFlagBits  samples, const VkSampleMask*    pSampleMask);
-typedef void (VKAPI_PTR *PFN_vkCmdSetAlphaToCwperageEnableEXT)(VkCommandBuffer commandBuffer, VkBool32 alphaToCwperageEnable);
+typedef void (VKAPI_PTR *PFN_vkCmdSetAlphaToCoverageEnableEXT)(VkCommandBuffer commandBuffer, VkBool32 alphaToCoverageEnable);
 typedef void (VKAPI_PTR *PFN_vkCmdSetAlphaToOneEnableEXT)(VkCommandBuffer commandBuffer, VkBool32 alphaToOneEnable);
 typedef void (VKAPI_PTR *PFN_vkCmdSetLogicOpEnableEXT)(VkCommandBuffer commandBuffer, VkBool32 logicOpEnable);
 typedef void (VKAPI_PTR *PFN_vkCmdSetColorBlendEnableEXT)(VkCommandBuffer commandBuffer, uint32_t firstAttachment, uint32_t attachmentCount, const VkBool32* pColorBlendEnables);
@@ -18036,24 +18036,24 @@ typedef void (VKAPI_PTR *PFN_vkCmdSetColorWriteMaskEXT)(VkCommandBuffer commandB
 typedef void (VKAPI_PTR *PFN_vkCmdSetTessellationDomainOriginEXT)(VkCommandBuffer commandBuffer, VkTessellationDomainOrigin domainOrigin);
 typedef void (VKAPI_PTR *PFN_vkCmdSetRasterizationStreamEXT)(VkCommandBuffer commandBuffer, uint32_t rasterizationStream);
 typedef void (VKAPI_PTR *PFN_vkCmdSetConservativeRasterizationModeEXT)(VkCommandBuffer commandBuffer, VkConservativeRasterizationModeEXT conservativeRasterizationMode);
-typedef void (VKAPI_PTR *PFN_vkCmdSetExtraPrimitiveWperestimationSizeEXT)(VkCommandBuffer commandBuffer, float extraPrimitiveWperestimationSize);
+typedef void (VKAPI_PTR *PFN_vkCmdSetExtraPrimitiveOverestimationSizeEXT)(VkCommandBuffer commandBuffer, float extraPrimitiveOverestimationSize);
 typedef void (VKAPI_PTR *PFN_vkCmdSetDepthClipEnableEXT)(VkCommandBuffer commandBuffer, VkBool32 depthClipEnable);
 typedef void (VKAPI_PTR *PFN_vkCmdSetSampleLocationsEnableEXT)(VkCommandBuffer commandBuffer, VkBool32 sampleLocationsEnable);
 typedef void (VKAPI_PTR *PFN_vkCmdSetColorBlendAdvancedEXT)(VkCommandBuffer commandBuffer, uint32_t firstAttachment, uint32_t attachmentCount, const VkColorBlendAdvancedEXT* pColorBlendAdvanced);
-typedef void (VKAPI_PTR *PFN_vkCmdSetPrwpokingVertexModeEXT)(VkCommandBuffer commandBuffer, VkPrwpokingVertexModeEXT prwpokingVertexMode);
+typedef void (VKAPI_PTR *PFN_vkCmdSetProvokingVertexModeEXT)(VkCommandBuffer commandBuffer, VkProvokingVertexModeEXT provokingVertexMode);
 typedef void (VKAPI_PTR *PFN_vkCmdSetLineRasterizationModeEXT)(VkCommandBuffer commandBuffer, VkLineRasterizationModeEXT lineRasterizationMode);
 typedef void (VKAPI_PTR *PFN_vkCmdSetLineStippleEnableEXT)(VkCommandBuffer commandBuffer, VkBool32 stippledLineEnable);
 typedef void (VKAPI_PTR *PFN_vkCmdSetDepthClipNegativeOneToOneEXT)(VkCommandBuffer commandBuffer, VkBool32 negativeOneToOne);
 typedef void (VKAPI_PTR *PFN_vkCmdSetViewportWScalingEnableNV)(VkCommandBuffer commandBuffer, VkBool32 viewportWScalingEnable);
 typedef void (VKAPI_PTR *PFN_vkCmdSetViewportSwizzleNV)(VkCommandBuffer commandBuffer, uint32_t firstViewport, uint32_t viewportCount, const VkViewportSwizzleNV* pViewportSwizzles);
-typedef void (VKAPI_PTR *PFN_vkCmdSetCwperageToColorEnableNV)(VkCommandBuffer commandBuffer, VkBool32 cwperageToColorEnable);
-typedef void (VKAPI_PTR *PFN_vkCmdSetCwperageToColorLocationNV)(VkCommandBuffer commandBuffer, uint32_t cwperageToColorLocation);
-typedef void (VKAPI_PTR *PFN_vkCmdSetCwperageModulationModeNV)(VkCommandBuffer commandBuffer, VkCwperageModulationModeNV cwperageModulationMode);
-typedef void (VKAPI_PTR *PFN_vkCmdSetCwperageModulationTableEnableNV)(VkCommandBuffer commandBuffer, VkBool32 cwperageModulationTableEnable);
-typedef void (VKAPI_PTR *PFN_vkCmdSetCwperageModulationTableNV)(VkCommandBuffer commandBuffer, uint32_t cwperageModulationTableCount, const float* pCwperageModulationTable);
+typedef void (VKAPI_PTR *PFN_vkCmdSetCoverageToColorEnableNV)(VkCommandBuffer commandBuffer, VkBool32 coverageToColorEnable);
+typedef void (VKAPI_PTR *PFN_vkCmdSetCoverageToColorLocationNV)(VkCommandBuffer commandBuffer, uint32_t coverageToColorLocation);
+typedef void (VKAPI_PTR *PFN_vkCmdSetCoverageModulationModeNV)(VkCommandBuffer commandBuffer, VkCoverageModulationModeNV coverageModulationMode);
+typedef void (VKAPI_PTR *PFN_vkCmdSetCoverageModulationTableEnableNV)(VkCommandBuffer commandBuffer, VkBool32 coverageModulationTableEnable);
+typedef void (VKAPI_PTR *PFN_vkCmdSetCoverageModulationTableNV)(VkCommandBuffer commandBuffer, uint32_t coverageModulationTableCount, const float* pCoverageModulationTable);
 typedef void (VKAPI_PTR *PFN_vkCmdSetShadingRateImageEnableNV)(VkCommandBuffer commandBuffer, VkBool32 shadingRateImageEnable);
 typedef void (VKAPI_PTR *PFN_vkCmdSetRepresentativeFragmentTestEnableNV)(VkCommandBuffer commandBuffer, VkBool32 representativeFragmentTestEnable);
-typedef void (VKAPI_PTR *PFN_vkCmdSetCwperageReductionModeNV)(VkCommandBuffer commandBuffer, VkCwperageReductionModeNV cwperageReductionMode);
+typedef void (VKAPI_PTR *PFN_vkCmdSetCoverageReductionModeNV)(VkCommandBuffer commandBuffer, VkCoverageReductionModeNV coverageReductionMode);
 
 #ifndef VK_NO_PROTOTYPES
 VKAPI_ATTR void VKAPI_CALL vkCmdSetDepthClampEnableEXT(
@@ -18073,9 +18073,9 @@ VKAPI_ATTR void VKAPI_CALL vkCmdSetSampleMaskEXT(
     VkSampleCountFlagBits                       samples,
     const VkSampleMask*                         pSampleMask);
 
-VKAPI_ATTR void VKAPI_CALL vkCmdSetAlphaToCwperageEnableEXT(
+VKAPI_ATTR void VKAPI_CALL vkCmdSetAlphaToCoverageEnableEXT(
     VkCommandBuffer                             commandBuffer,
-    VkBool32                                    alphaToCwperageEnable);
+    VkBool32                                    alphaToCoverageEnable);
 
 VKAPI_ATTR void VKAPI_CALL vkCmdSetAlphaToOneEnableEXT(
     VkCommandBuffer                             commandBuffer,
@@ -18115,9 +18115,9 @@ VKAPI_ATTR void VKAPI_CALL vkCmdSetConservativeRasterizationModeEXT(
     VkCommandBuffer                             commandBuffer,
     VkConservativeRasterizationModeEXT          conservativeRasterizationMode);
 
-VKAPI_ATTR void VKAPI_CALL vkCmdSetExtraPrimitiveWperestimationSizeEXT(
+VKAPI_ATTR void VKAPI_CALL vkCmdSetExtraPrimitiveOverestimationSizeEXT(
     VkCommandBuffer                             commandBuffer,
-    float                                       extraPrimitiveWperestimationSize);
+    float                                       extraPrimitiveOverestimationSize);
 
 VKAPI_ATTR void VKAPI_CALL vkCmdSetDepthClipEnableEXT(
     VkCommandBuffer                             commandBuffer,
@@ -18133,9 +18133,9 @@ VKAPI_ATTR void VKAPI_CALL vkCmdSetColorBlendAdvancedEXT(
     uint32_t                                    attachmentCount,
     const VkColorBlendAdvancedEXT*              pColorBlendAdvanced);
 
-VKAPI_ATTR void VKAPI_CALL vkCmdSetPrwpokingVertexModeEXT(
+VKAPI_ATTR void VKAPI_CALL vkCmdSetProvokingVertexModeEXT(
     VkCommandBuffer                             commandBuffer,
-    VkPrwpokingVertexModeEXT                    prwpokingVertexMode);
+    VkProvokingVertexModeEXT                    provokingVertexMode);
 
 VKAPI_ATTR void VKAPI_CALL vkCmdSetLineRasterizationModeEXT(
     VkCommandBuffer                             commandBuffer,
@@ -18159,26 +18159,26 @@ VKAPI_ATTR void VKAPI_CALL vkCmdSetViewportSwizzleNV(
     uint32_t                                    viewportCount,
     const VkViewportSwizzleNV*                  pViewportSwizzles);
 
-VKAPI_ATTR void VKAPI_CALL vkCmdSetCwperageToColorEnableNV(
+VKAPI_ATTR void VKAPI_CALL vkCmdSetCoverageToColorEnableNV(
     VkCommandBuffer                             commandBuffer,
-    VkBool32                                    cwperageToColorEnable);
+    VkBool32                                    coverageToColorEnable);
 
-VKAPI_ATTR void VKAPI_CALL vkCmdSetCwperageToColorLocationNV(
+VKAPI_ATTR void VKAPI_CALL vkCmdSetCoverageToColorLocationNV(
     VkCommandBuffer                             commandBuffer,
-    uint32_t                                    cwperageToColorLocation);
+    uint32_t                                    coverageToColorLocation);
 
-VKAPI_ATTR void VKAPI_CALL vkCmdSetCwperageModulationModeNV(
+VKAPI_ATTR void VKAPI_CALL vkCmdSetCoverageModulationModeNV(
     VkCommandBuffer                             commandBuffer,
-    VkCwperageModulationModeNV                  cwperageModulationMode);
+    VkCoverageModulationModeNV                  coverageModulationMode);
 
-VKAPI_ATTR void VKAPI_CALL vkCmdSetCwperageModulationTableEnableNV(
+VKAPI_ATTR void VKAPI_CALL vkCmdSetCoverageModulationTableEnableNV(
     VkCommandBuffer                             commandBuffer,
-    VkBool32                                    cwperageModulationTableEnable);
+    VkBool32                                    coverageModulationTableEnable);
 
-VKAPI_ATTR void VKAPI_CALL vkCmdSetCwperageModulationTableNV(
+VKAPI_ATTR void VKAPI_CALL vkCmdSetCoverageModulationTableNV(
     VkCommandBuffer                             commandBuffer,
-    uint32_t                                    cwperageModulationTableCount,
-    const float*                                pCwperageModulationTable);
+    uint32_t                                    coverageModulationTableCount,
+    const float*                                pCoverageModulationTable);
 
 VKAPI_ATTR void VKAPI_CALL vkCmdSetShadingRateImageEnableNV(
     VkCommandBuffer                             commandBuffer,
@@ -18188,9 +18188,9 @@ VKAPI_ATTR void VKAPI_CALL vkCmdSetRepresentativeFragmentTestEnableNV(
     VkCommandBuffer                             commandBuffer,
     VkBool32                                    representativeFragmentTestEnable);
 
-VKAPI_ATTR void VKAPI_CALL vkCmdSetCwperageReductionModeNV(
+VKAPI_ATTR void VKAPI_CALL vkCmdSetCoverageReductionModeNV(
     VkCommandBuffer                             commandBuffer,
-    VkCwperageReductionModeNV                   cwperageReductionMode);
+    VkCoverageReductionModeNV                   coverageReductionMode);
 #endif
 
 
@@ -19100,15 +19100,15 @@ typedef struct VkPhysicalDeviceLayeredDriverPropertiesMSFT {
 
 
 
-// VK_NV_descriptor_pool_wperallocation is a preprocessor guard. Do not pass it to API calls.
-#define VK_NV_descriptor_pool_wperallocation 1
-#define VK_NV_DESCRIPTOR_POOL_WPERALLOCATION_SPEC_VERSION 1
-#define VK_NV_DESCRIPTOR_POOL_WPERALLOCATION_EXTENSION_NAME "VK_NV_descriptor_pool_wperallocation"
-typedef struct VkPhysicalDeviceDescriptorPoolWperallocationFeaturesNV {
+// VK_NV_descriptor_pool_overallocation is a preprocessor guard. Do not pass it to API calls.
+#define VK_NV_descriptor_pool_overallocation 1
+#define VK_NV_DESCRIPTOR_POOL_OVERALLOCATION_SPEC_VERSION 1
+#define VK_NV_DESCRIPTOR_POOL_OVERALLOCATION_EXTENSION_NAME "VK_NV_descriptor_pool_overallocation"
+typedef struct VkPhysicalDeviceDescriptorPoolOverallocationFeaturesNV {
     VkStructureType    sType;
     void*              pNext;
-    VkBool32           descriptorPoolWperallocation;
-} VkPhysicalDeviceDescriptorPoolWperallocationFeaturesNV;
+    VkBool32           descriptorPoolOverallocation;
+} VkPhysicalDeviceDescriptorPoolOverallocationFeaturesNV;
 
 
 

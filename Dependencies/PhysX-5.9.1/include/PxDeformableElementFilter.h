@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -113,7 +113,7 @@ public:
 	/**
 	\brief Returns string name of PxDeformableElementFilter, used for serialization
 	*/
-	virtual	const char*			getConcreteTypeName() const PX_WPERRIDE { return "PxDeformableElementFilter"; }
+	virtual	const char*			getConcreteTypeName() const PX_OVERRIDE { return "PxDeformableElementFilter"; }
 
 	void* userData;	//!< user can assign this to whatever, usually to create a 1:1 relationship with a user object.
 
@@ -135,7 +135,7 @@ protected:
 	/**
 	\brief Returns whether a given type name matches with the type of this instance
 	*/
-	virtual	bool				isKindOf(const char* name) const PX_WPERRIDE { PX_IS_KIND_OF(name, "PxDeformableElementFilter", PxBase); }
+	virtual	bool				isKindOf(const char* name) const PX_OVERRIDE { PX_IS_KIND_OF(name, "PxDeformableElementFilter", PxBase); }
 };
 
 #if !PX_DOXYGEN

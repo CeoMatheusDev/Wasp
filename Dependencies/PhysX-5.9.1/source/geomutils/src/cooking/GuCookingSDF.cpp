@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -138,7 +138,7 @@ static bool createSDFSparse(PxTriangleMeshDesc& desc, PxSDFDesc& sdfDesc, PxArra
 	const PxReal spacing = sdfDesc.spacing;
 
 	// tweak spacing to avoid edge cases for vertices laying on the boundary
-	// just cwpers the case where an edge is a whole multiple of the spacing.
+	// just covers the case where an edge is a whole multiple of the spacing.
 	PxReal spacingEps = spacing * (1.0f - 1e-4f);
 
 	// make sure to have at least one particle in each dimension
@@ -291,7 +291,7 @@ static bool createSDF(PxTriangleMeshDesc& desc, PxSDFDesc& sdfDesc, PxArray<PxRe
 	const PxReal spacing = sdfDesc.spacing;
 
 	// tweak spacing to avoid edge cases for vertices laying on the boundary
-	// just cwpers the case where an edge is a whole multiple of the spacing.
+	// just covers the case where an edge is a whole multiple of the spacing.
 	PxReal spacingEps = spacing * (1.0f - 1e-4f);
 
 	// make sure to have at least one particle in each dimension
@@ -384,7 +384,7 @@ bool physx::buildSDF(PxTriangleMeshDesc& desc, PxArray<PxReal>& sdf, PxArray<PxU
 
 	if (!sdfDesc.sdf.data && sdfDesc.spacing > 0.f)
 	{
-		// Calculate signed distance field here if no sdf data prwpided.
+		// Calculate signed distance field here if no sdf data provided.
 		if (!createSDF(desc, sdfDesc, sdf, sdfDataSubgrids, sdfSubgridsStartSlots))
 			return false;
 

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -14,7 +14,7 @@
 #include "foundation/PxUserAllocated.h"
 
 #include "PxParticleGpu.h"
-#include "PxgParticleNeighborhoodPrwpider.h"
+#include "PxgParticleNeighborhoodProvider.h"
 
 #include "PxPhysXGpu.h"
 #include "PxvGlobals.h"
@@ -108,9 +108,9 @@ void PxgSmoothedPositionGenerator::generateSmoothedPositions(PxGpuParticleSystem
 	}
 }
 
-void PxgSmoothedPositionGenerator::generateSmoothedPositions(PxVec4* particlePositionsGpu, PxParticleNeighborhoodPrwpider& neighborhoodPrwpider, PxU32 numParticles, PxReal particleContactOffset, CUstream stream)
+void PxgSmoothedPositionGenerator::generateSmoothedPositions(PxVec4* particlePositionsGpu, PxParticleNeighborhoodProvider& neighborhoodProvider, PxU32 numParticles, PxReal particleContactOffset, CUstream stream)
 {
-	PxgParticleNeighborhoodPrwpider* n = static_cast<PxgParticleNeighborhoodPrwpider*>(&neighborhoodPrwpider);
+	PxgParticleNeighborhoodProvider* n = static_cast<PxgParticleNeighborhoodProvider*>(&neighborhoodProvider);
 
 	smoothPositionsLaunch(mKernelLauncher, reinterpret_cast<float4*>(particlePositionsGpu/*n->reorderedParticles*/), n->mSparseGridBuilder.getSortedToOriginalParticleIndex(),
 		n->mSparseGridBuilder.getSortedParticleToSubgrid(), n->mSparseGridBuilder.getGridParameters().maxNumSubgrids,

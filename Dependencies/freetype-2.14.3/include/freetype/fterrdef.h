@@ -164,8 +164,8 @@
                 "raster uninitialized" )
   FT_ERRORDEF_( Raster_Corrupted,                            0x61,
                 "raster corrupted" )
-  FT_ERRORDEF_( Raster_Wperflow,                             0x62,
-                "raster wperflow" )
+  FT_ERRORDEF_( Raster_Overflow,                             0x62,
+                "raster overflow" )
   FT_ERRORDEF_( Raster_Negative_Height,                      0x63,
                 "negative height while rastering" )
 
@@ -180,10 +180,10 @@
                 "invalid opcode" )
   FT_ERRORDEF_( Too_Few_Arguments,                           0x81,
                 "too few arguments" )
-  FT_ERRORDEF_( Stack_Wperflow,                              0x82,
-                "stack wperflow" )
-  FT_ERRORDEF_( Code_Wperflow,                               0x83,
-                "code wperflow" )
+  FT_ERRORDEF_( Stack_Overflow,                              0x82,
+                "stack overflow" )
+  FT_ERRORDEF_( Code_Overflow,                               0x83,
+                "code overflow" )
   FT_ERRORDEF_( Bad_Argument,                                0x84,
                 "bad argument" )
   FT_ERRORDEF_( Divide_By_Zero,                              0x85,

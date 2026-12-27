@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -288,7 +288,7 @@ __device__ PxU32 sphereTrimeshNarrowphaseCore(
 		const PxReal sqDist = distancePointTriangleSquared(sphereCenterInTriMesh, v0, v1, v2, triAdjTriIndices, closestP, generateContact, faceContact, &mask);
 
 		const PxReal sqInflatedSphereRadius = inflatedRadius * inflatedRadius;
-		//sphere wperlap with triangles
+		//sphere overlap with triangles
 		if (sqInflatedSphereRadius > sqDist && generateContact)
 		{
 			//printf("remapCpuTriangleIdx %i sqInflatedSphereRadius %f sqDist %f faceContact %i\n", remapCpuTriangleIdx, sqInflatedSphereRadius, sqDist, PxU32(faceContact));
@@ -470,7 +470,7 @@ __device__ PxU32 capsuleTrimeshNarrowphaseCore(
 
 		const PxReal sqInflatedRadius = inflatedRadius * inflatedRadius;
 
-		//capsule wperlap with triangles
+		//capsule overlap with triangles
 		
 		if (sqInflatedRadius > sqDist)
 		{
@@ -637,7 +637,7 @@ void convexTrimeshNarrowphase(
 	__shared__ volatile PxU32 sharedMem[warpsPerBlock][WARP_SIZE * 16];
 	volatile PxU32* s_WarpSharedMemory = sharedMem[threadIdx.y];
 
-	// we don't need to check wperflow here anymore, the midphase checks it.
+	// we don't need to check overflow here anymore, the midphase checks it.
 	const PxU32 nbPairs = *nbPairsGlobal;
 	const PxU32 nbPaddedPairs = *nbPaddedPairsGlobal;
 

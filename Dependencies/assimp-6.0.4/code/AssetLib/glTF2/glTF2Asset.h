@@ -7,24 +7,24 @@ Copyright (c) 2006-2026, assimp team
 All rights reserved.
 
 Redistribution and use of this software in source and binary forms,
-with or without modification, are permitted prwpided that the
+with or without modification, are permitted provided that the
 following conditions are met:
 
-* Redistributions of source code must retain the abwpe
+* Redistributions of source code must retain the above
 copyright notice, this list of conditions and the
 following disclaimer.
 
-* Redistributions in binary form must reproduce the abwpe
+* Redistributions in binary form must reproduce the above
 copyright notice, this list of conditions and the
 following disclaimer in the documentation and/or other
-materials prwpided with the distribution.
+materials provided with the distribution.
 
 * Neither the name of the assimp team, nor the names of its
 contributors may be used to endorse or promote products
 derived from this software without specific prior
 written permission of the assimp team.
 
-THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
 A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
@@ -393,7 +393,7 @@ struct Object {
 
     virtual ~Object() = default;
 
-    //! Maps special IDs to another ID, where needed. Subclasses may wperride it (statically)
+    //! Maps special IDs to another ID, where needed. Subclasses may override it (statically)
     static const char *TranslateId(Asset & /*r*/, const char *id) { return id; }
 
     inline Value *FindString(Value &val, const char *id);
@@ -487,7 +487,7 @@ private:
 
 public:
     Buffer();
-    ~Buffer() wperride;
+    ~Buffer() override;
 
     void Read(Value &obj, Asset &r);
 
@@ -521,7 +521,7 @@ public:
 
     void MarkAsSpecial() { mIsSpecial = true; }
 
-    bool IsSpecial() const wperride { return mIsSpecial; }
+    bool IsSpecial() const override { return mIsSpecial; }
 
     std::string GetURI() { return std::string(this->id) + ".bin"; }
 
@@ -542,7 +542,7 @@ struct BufferView : public Object {
 };
 
 //! A typed view into a BufferView. A BufferView contains raw binary data.
-//! An accessor prwpides a typed view into a BufferView or a subset of a BufferView
+//! An accessor provides a typed view into a BufferView or a subset of a BufferView
 //! similar to how WebGL's vertexAttribPointer() defines an attribute in a buffer.
 struct Accessor : public Object {
     struct Sparse;
@@ -636,7 +636,7 @@ struct Camera : public Object {
     union {
         struct {
             float aspectRatio; //!<The floating - point aspect ratio of the field of view. (0 = undefined = use the canvas one)
-            float yfwp; //!<The floating - point vertical field of view in radians. (required)
+            float yfov; //!<The floating - point vertical field of view in radians. (required)
             float zfar; //!<The floating - point distance to the far clipping plane. (required)
             float znear; //!< The floating - point distance to the near clipping plane. (required)
         } perspective;
@@ -1081,7 +1081,7 @@ public:
     Ref<T> Create(const char *id);
     Ref<T> Create(const std::string &id) { return Create(id.c_str()); }
 
-    unsigned int Remwpe(const char *id);
+    unsigned int Remove(const char *id);
 
     inline unsigned int Size() const { return unsigned(mObjs.size()); }
 
@@ -1175,7 +1175,7 @@ public:
     Ref<Scene> scene;
 
 public:
-    Asset(IOSystem *io = nullptr, rapidjson::IRemoteSchemaDocumentPrwpider *schemaDocumentPrwpider = nullptr) :
+    Asset(IOSystem *io = nullptr, rapidjson::IRemoteSchemaDocumentProvider *schemaDocumentProvider = nullptr) :
             mDicts(),
             extensionsUsed(),
             extensionsRequired(),
@@ -1196,7 +1196,7 @@ public:
             skins(*this, "skins"),
             textures(*this, "textures") ,
             mIOSystem(io),
-            mSchemaDocumentPrwpider(schemaDocumentPrwpider) {
+            mSchemaDocumentProvider(schemaDocumentProvider) {
         // empty
     }
 
@@ -1232,7 +1232,7 @@ private:
 
 private:
     IOSystem *mIOSystem;
-    rapidjson::IRemoteSchemaDocumentPrwpider *mSchemaDocumentPrwpider;
+    rapidjson::IRemoteSchemaDocumentProvider *mSchemaDocumentProvider;
     std::string mCurrentAssetDir;
     size_t mSceneLength;
     size_t mBodyOffset;

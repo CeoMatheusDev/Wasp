@@ -32,7 +32,7 @@
 include(FindPackageHandleStandardArgs)
 include("${CMAKE_CURRENT_LIST_DIR}/PkgConfigHelper.cmake")
 
-# The default components were taken from a survey wper other FindFFMPEG.cmake files
+# The default components were taken from a survey over other FindFFMPEG.cmake files
 if(NOT FFmpeg_FIND_COMPONENTS)
   set(FFmpeg_FIND_COMPONENTS AVCODEC AVFORMAT AVUTIL)
   foreach(_component IN LISTS FFmpeg_FIND_COMPONENTS)

@@ -6,42 +6,42 @@ gl_FragCoord origin is upper left
 0:1    Function Parameters: 
 0:?     Sequence
 0:2      Sequence
-0:2        mwpe second child to first child ( temp int)
+0:2        move second child to first child ( temp int)
 0:2          'i' ( temp int)
 0:2          Constant:
 0:2            1 (const int)
 0:3      Sequence
-0:3        mwpe second child to first child ( temp 1-component vector of int)
+0:3        move second child to first child ( temp 1-component vector of int)
 0:3          'i2' ( temp 1-component vector of int)
 0:3          Constant:
 0:3            2 (const int)
 0:4      Sequence
-0:4        mwpe second child to first child ( temp 2-component vector of int)
+0:4        move second child to first child ( temp 2-component vector of int)
 0:4          'i3' ( temp 2-component vector of int)
 0:4          Constant:
 0:4            3 (const int)
 0:4            3 (const int)
 0:5      Sequence
-0:5        mwpe second child to first child ( temp 3-component vector of int)
+0:5        move second child to first child ( temp 3-component vector of int)
 0:5          'i4' ( temp 3-component vector of int)
 0:5          Constant:
 0:5            4 (const int)
 0:5            4 (const int)
 0:5            4 (const int)
 0:6      Sequence
-0:6        mwpe second child to first child ( temp 4-component vector of int)
+0:6        move second child to first child ( temp 4-component vector of int)
 0:6          'i5' ( temp 4-component vector of int)
 0:6          Constant:
 0:6            5 (const int)
 0:6            5 (const int)
 0:6            5 (const int)
 0:6            5 (const int)
-0:8      mwpe second child to first child ( temp int)
+0:8      move second child to first child ( temp int)
 0:8        'i' ( temp int)
 0:8        dot-product ( temp int)
 0:8          'i' ( temp int)
 0:8          'i' ( temp int)
-0:9      mwpe second child to first child ( temp 1-component vector of int)
+0:9      move second child to first child ( temp 1-component vector of int)
 0:9        'i2' ( temp 1-component vector of int)
 0:9        Construct int ( temp 1-component vector of int)
 0:9          dot-product ( temp int)
@@ -49,19 +49,19 @@ gl_FragCoord origin is upper left
 0:9              'i2' ( temp 1-component vector of int)
 0:9            Construct int ( in int)
 0:9              'i2' ( temp 1-component vector of int)
-0:10      mwpe second child to first child ( temp 2-component vector of int)
+0:10      move second child to first child ( temp 2-component vector of int)
 0:10        'i3' ( temp 2-component vector of int)
 0:10        Construct ivec2 ( temp 2-component vector of int)
 0:10          dot-product ( temp int)
 0:10            'i3' ( temp 2-component vector of int)
 0:10            'i3' ( temp 2-component vector of int)
-0:11      mwpe second child to first child ( temp 3-component vector of int)
+0:11      move second child to first child ( temp 3-component vector of int)
 0:11        'i4' ( temp 3-component vector of int)
 0:11        Construct ivec3 ( temp 3-component vector of int)
 0:11          dot-product ( temp int)
 0:11            'i4' ( temp 3-component vector of int)
 0:11            'i4' ( temp 3-component vector of int)
-0:12      mwpe second child to first child ( temp 4-component vector of int)
+0:12      move second child to first child ( temp 4-component vector of int)
 0:12        'i5' ( temp 4-component vector of int)
 0:12        Construct ivec4 ( temp 4-component vector of int)
 0:12          dot-product ( temp int)
@@ -103,7 +103,7 @@ gl_FragCoord origin is upper left
 0:1  Function Definition: main( ( temp void)
 0:1    Function Parameters: 
 0:?     Sequence
-0:1      mwpe second child to first child ( temp 4-component vector of float)
+0:1      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:1        Function Call: @main( ( temp 4-component vector of float)
 0:?   Linker Objects
@@ -120,42 +120,42 @@ gl_FragCoord origin is upper left
 0:1    Function Parameters: 
 0:?     Sequence
 0:2      Sequence
-0:2        mwpe second child to first child ( temp int)
+0:2        move second child to first child ( temp int)
 0:2          'i' ( temp int)
 0:2          Constant:
 0:2            1 (const int)
 0:3      Sequence
-0:3        mwpe second child to first child ( temp 1-component vector of int)
+0:3        move second child to first child ( temp 1-component vector of int)
 0:3          'i2' ( temp 1-component vector of int)
 0:3          Constant:
 0:3            2 (const int)
 0:4      Sequence
-0:4        mwpe second child to first child ( temp 2-component vector of int)
+0:4        move second child to first child ( temp 2-component vector of int)
 0:4          'i3' ( temp 2-component vector of int)
 0:4          Constant:
 0:4            3 (const int)
 0:4            3 (const int)
 0:5      Sequence
-0:5        mwpe second child to first child ( temp 3-component vector of int)
+0:5        move second child to first child ( temp 3-component vector of int)
 0:5          'i4' ( temp 3-component vector of int)
 0:5          Constant:
 0:5            4 (const int)
 0:5            4 (const int)
 0:5            4 (const int)
 0:6      Sequence
-0:6        mwpe second child to first child ( temp 4-component vector of int)
+0:6        move second child to first child ( temp 4-component vector of int)
 0:6          'i5' ( temp 4-component vector of int)
 0:6          Constant:
 0:6            5 (const int)
 0:6            5 (const int)
 0:6            5 (const int)
 0:6            5 (const int)
-0:8      mwpe second child to first child ( temp int)
+0:8      move second child to first child ( temp int)
 0:8        'i' ( temp int)
 0:8        dot-product ( temp int)
 0:8          'i' ( temp int)
 0:8          'i' ( temp int)
-0:9      mwpe second child to first child ( temp 1-component vector of int)
+0:9      move second child to first child ( temp 1-component vector of int)
 0:9        'i2' ( temp 1-component vector of int)
 0:9        Construct int ( temp 1-component vector of int)
 0:9          dot-product ( temp int)
@@ -163,19 +163,19 @@ gl_FragCoord origin is upper left
 0:9              'i2' ( temp 1-component vector of int)
 0:9            Construct int ( in int)
 0:9              'i2' ( temp 1-component vector of int)
-0:10      mwpe second child to first child ( temp 2-component vector of int)
+0:10      move second child to first child ( temp 2-component vector of int)
 0:10        'i3' ( temp 2-component vector of int)
 0:10        Construct ivec2 ( temp 2-component vector of int)
 0:10          dot-product ( temp int)
 0:10            'i3' ( temp 2-component vector of int)
 0:10            'i3' ( temp 2-component vector of int)
-0:11      mwpe second child to first child ( temp 3-component vector of int)
+0:11      move second child to first child ( temp 3-component vector of int)
 0:11        'i4' ( temp 3-component vector of int)
 0:11        Construct ivec3 ( temp 3-component vector of int)
 0:11          dot-product ( temp int)
 0:11            'i4' ( temp 3-component vector of int)
 0:11            'i4' ( temp 3-component vector of int)
-0:12      mwpe second child to first child ( temp 4-component vector of int)
+0:12      move second child to first child ( temp 4-component vector of int)
 0:12        'i5' ( temp 4-component vector of int)
 0:12        Construct ivec4 ( temp 4-component vector of int)
 0:12          dot-product ( temp int)
@@ -217,7 +217,7 @@ gl_FragCoord origin is upper left
 0:1  Function Definition: main( ( temp void)
 0:1    Function Parameters: 
 0:?     Sequence
-0:1      mwpe second child to first child ( temp 4-component vector of float)
+0:1      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:1        Function Call: @main( ( temp 4-component vector of float)
 0:?   Linker Objects

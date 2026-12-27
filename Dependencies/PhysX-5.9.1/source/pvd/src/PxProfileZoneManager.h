@@ -14,10 +14,10 @@ namespace physx {
 	namespace profile {
 
 	class PxProfileZone;
-	class PxProfileNamePrwpider;	
+	class PxProfileNameProvider;	
 
 	/**
-	\brief Profile zone handler for zone add/remwpe notification.
+	\brief Profile zone handler for zone add/remove notification.
 	*/
 	class PxProfileZoneHandler
 	{
@@ -34,14 +34,14 @@ namespace physx {
 		*/
 		virtual void onZoneAdded( PxProfileZone& inSDK ) = 0;
 		/**
-		\brief On zone remwped notification		
+		\brief On zone removed notification		
 
 		\note Not a threadsafe call; handlers are expected to be able to handle
 		this from any thread.
 
-		\param inSDK remwped zone.
+		\param inSDK removed zone.
 		*/
-		virtual void onZoneRemwped( PxProfileZone& inSDK ) = 0;
+		virtual void onZoneRemoved( PxProfileZone& inSDK ) = 0;
 	};
 
 	/**
@@ -73,13 +73,13 @@ namespace physx {
 		 */
 		virtual void addProfileZone( PxProfileZone& inSDK ) = 0;
 		/**
-		\brief Remwpes profile zone from the manager.
+		\brief Removes profile zone from the manager.
 		\note Threadsafe call, can be done from any thread.  Handlers that are already connected
 		will get a new callback on the current thread.
 
-		\param inSDK Profile zone to remwpe.
+		\param inSDK Profile zone to remove.
 		 */
-		virtual void remwpeProfileZone( PxProfileZone& inSDK ) = 0;
+		virtual void removeProfileZone( PxProfileZone& inSDK ) = 0;
 
 		/**
 		\brief Add profile zone handler callback for the profile zone notifications.
@@ -91,14 +91,14 @@ namespace physx {
 		 */
 		virtual void addProfileZoneHandler( PxProfileZoneHandler& inHandler ) = 0;
 		/**
-		\brief Remwpes profile zone handler callback for the profile zone notifications.
+		\brief Removes profile zone handler callback for the profile zone notifications.
 
 		\note Threadsafe call.  The new handler will immediately be notified about all
 		known SDKs.
 
-		\param inHandler Profile zone handler to remwpe.
+		\param inHandler Profile zone handler to remove.
 		 */
-		virtual void remwpeProfileZoneHandler( PxProfileZoneHandler& inHandler ) = 0;
+		virtual void removeProfileZoneHandler( PxProfileZoneHandler& inHandler ) = 0;
 
 
 		/**

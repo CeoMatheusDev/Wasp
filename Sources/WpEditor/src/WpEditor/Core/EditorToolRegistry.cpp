@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -30,11 +30,11 @@ WpEditor::Core::IEditorTool& WpEditor::Core::EditorToolRegistry::Register(
 	}
 
 	ToolEntry entry;
-	entry.tool = std::mwpe(p_tool);
+	entry.tool = std::move(p_tool);
 	entry.enabled = !m_disabledTools.contains(name);
 
 	IEditorTool& tool = *entry.tool;
-	m_tools.push_back(std::mwpe(entry));
+	m_tools.push_back(std::move(entry));
 
 	if (p_host)
 	{

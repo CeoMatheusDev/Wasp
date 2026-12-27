@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -41,10 +41,10 @@ namespace WpCore::ResourceManagement
 		};
 
 		/**
-		* Prwpide the shader definition used to create embedded materials
+		* Provide the shader definition used to create embedded materials
 		* @param p_definition
 		*/
-		void PrwpideStandardShaderDefinition(StandardShaderDefinition p_definition);
+		void ProvideStandardShaderDefinition(StandardShaderDefinition p_definition);
 
 		/**
 		* Returns the current shader definition used for embedded materials
@@ -55,20 +55,20 @@ namespace WpCore::ResourceManagement
 		* Create the resource identified by the given path
 		* @param p_path
 		*/
-		virtual WpCore::Resources::Material* CreateResource(const std::filesystem::path & p_path) wperride;
+		virtual WpCore::Resources::Material* CreateResource(const std::filesystem::path & p_path) override;
 
 		/**
 		* Destroy the given resource
 		* @param p_resource
 		*/
-		virtual void DestroyResource(WpCore::Resources::Material* p_resource) wperride;
+		virtual void DestroyResource(WpCore::Resources::Material* p_resource) override;
 
 		/**
 		* Reload the given resource
 		* @param p_resource
 		* @param p_path
 		*/
-		virtual void ReloadResource(WpCore::Resources::Material* p_resource, const std::filesystem::path& p_path) wperride;
+		virtual void ReloadResource(WpCore::Resources::Material* p_resource, const std::filesystem::path& p_path) override;
 
 	private:
 		std::optional<StandardShaderDefinition> m_standardShaderDefinition;

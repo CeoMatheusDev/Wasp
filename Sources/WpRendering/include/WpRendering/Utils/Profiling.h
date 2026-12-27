@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -8,7 +8,7 @@
 
 #include <tracy/Tracy.hpp>
 
-// GPU profiling zones (TracyOpenGL/TracyVulkan) were remwped with the
+// GPU profiling zones (TracyOpenGL/TracyVulkan) were removed with the
 // OpenGL backend. TracyGpuZone is kept as a CPU zone so existing call
 // sites keep compiling without behavioural changes. It uses its own
 // variable name (instead of ZoneScopedN's) so it can coexist with a

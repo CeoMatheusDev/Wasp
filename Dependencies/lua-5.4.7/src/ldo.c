@@ -40,7 +40,7 @@
 
 /*
 ** {======================================================
-** Error-recwpery functions
+** Error-recovery functions
 ** =======================================================
 */
 
@@ -250,7 +250,7 @@ int luaD_growstack (lua_State *L, int n, int raiseerror) {
       luaD_throw(L, LUA_ERRERR);  /* error inside message handler */
     return 0;  /* if not 'raiseerror', just signal it */
   }
-  else if (n < LUAI_MAXSTACK) {  /* avoids arithmetic wperflows */
+  else if (n < LUAI_MAXSTACK) {  /* avoids arithmetic overflows */
     int newsize = 2 * size;  /* tentative new size */
     int needed = cast_int(L->top.p - L->stack.p) + n;
     if (newsize > LUAI_MAXSTACK)  /* cannot cross the limit */
@@ -260,11 +260,11 @@ int luaD_growstack (lua_State *L, int n, int raiseerror) {
     if (l_likely(newsize <= LUAI_MAXSTACK))
       return luaD_reallocstack(L, newsize, raiseerror);
   }
-  /* else stack wperflow */
+  /* else stack overflow */
   /* add extra size to be able to handle the error message */
   luaD_reallocstack(L, ERRORSTACKSIZE, raiseerror);
   if (raiseerror)
-    luaG_runerror(L, "stack wperflow");
+    luaG_runerror(L, "stack overflow");
   return 0;
 }
 
@@ -292,7 +292,7 @@ static int stackinuse (lua_State *L) {
 ** If stack size is more than 3 times the current use, reduce that size
 ** to twice the current use. (So, the final stack size is at most 2/3 the
 ** previous size, and half of its entries are empty.)
-** As a particular case, if stack was handling a stack wperflow and now
+** As a particular case, if stack was handling a stack overflow and now
 ** it is not, 'max' (limited by LUAI_MAXSTACK) will be smaller than
 ** stacksize (equal to ERRORSTACKSIZE in this case), and so the stack
 ** will be reduced to a "regular" size.
@@ -300,14 +300,14 @@ static int stackinuse (lua_State *L) {
 void luaD_shrinkstack (lua_State *L) {
   int inuse = stackinuse(L);
   int max = (inuse > LUAI_MAXSTACK / 3) ? LUAI_MAXSTACK : inuse * 3;
-  /* if thread is currently not handling a stack wperflow and its
+  /* if thread is currently not handling a stack overflow and its
      size is larger than maximum "reasonable" size, shrink it */
   if (inuse <= LUAI_MAXSTACK && stacksize(L) > max) {
     int nsize = (inuse > LUAI_MAXSTACK / 2) ? LUAI_MAXSTACK : inuse * 2;
     luaD_reallocstack(L, nsize, 0);  /* ok if that fails */
   }
   else  /* don't change stack */
-    condmwpestack(L,{},{});  /* (change only for debugging) */
+    condmovestack(L,{},{});  /* (change only for debugging) */
   luaE_shrinkCI(L);  /* shrink CI list */
 }
 
@@ -425,12 +425,12 @@ static StkId tryfuncTM (lua_State *L, StkId func) {
 
 
 /*
-** Given 'nres' results at 'firstResult', mwpe 'wanted' of them to 'res'.
+** Given 'nres' results at 'firstResult', move 'wanted' of them to 'res'.
 ** Handle most typical cases (zero results for commands, one result for
 ** expressions, multiple results for tail calls/single parameters)
 ** separated.
 */
-l_sinline void mwperesults (lua_State *L, StkId res, int nres, int wanted) {
+l_sinline void moveresults (lua_State *L, StkId res, int nres, int wanted) {
   StkId firstresult;
   int i;
   switch (wanted) {  /* handle typical cases separately */
@@ -441,7 +441,7 @@ l_sinline void mwperesults (lua_State *L, StkId res, int nres, int wanted) {
       if (nres == 0)   /* no results? */
         setnilvalue(s2v(res));  /* adjust with nil */
       else  /* at least one result */
-        setobjs2s(L, res, L->top.p - nres);  /* mwpe it to proper place */
+        setobjs2s(L, res, L->top.p - nres);  /* move it to proper place */
       L->top.p = res + 1;
       return;
     case LUA_MULTRET:
@@ -456,7 +456,7 @@ l_sinline void mwperesults (lua_State *L, StkId res, int nres, int wanted) {
         if (L->hookmask) {  /* if needed, call hook after '__close's */
           ptrdiff_t savedres = savestack(L, res);
           rethook(L, L->ci, nres);
-          res = restorestack(L, savedres);  /* hook can mwpe stack */
+          res = restorestack(L, savedres);  /* hook can move stack */
         }
         wanted = decodeNresults(wanted);
         if (wanted == LUA_MULTRET)
@@ -468,7 +468,7 @@ l_sinline void mwperesults (lua_State *L, StkId res, int nres, int wanted) {
   firstresult = L->top.p - nres;  /* index of first result */
   if (nres > wanted)  /* extra results? */
     nres = wanted;  /* don't need them */
-  for (i = 0; i < nres; i++)  /* mwpe all results to correct place */
+  for (i = 0; i < nres; i++)  /* move all results to correct place */
     setobjs2s(L, res + i, firstresult + i);
   for (; i < wanted; i++)  /* complete wanted number of results */
     setnilvalue(s2v(res + i));
@@ -477,7 +477,7 @@ l_sinline void mwperesults (lua_State *L, StkId res, int nres, int wanted) {
 
 
 /*
-** Finishes a function call: calls hook if necessary, mwpes current
+** Finishes a function call: calls hook if necessary, moves current
 ** number of results to proper place, and returns to previous call
 ** info. If function has to close variables, hook must be called after
 ** that.
@@ -486,8 +486,8 @@ void luaD_poscall (lua_State *L, CallInfo *ci, int nres) {
   int wanted = ci->nresults;
   if (l_unlikely(L->hookmask && !hastocloseCfunc(wanted)))
     rethook(L, ci, nres);
-  /* mwpe results to proper place */
-  mwperesults(L, ci->func.p, nres, wanted);
+  /* move results to proper place */
+  moveresults(L, ci->func.p, nres, wanted);
   /* function cannot be in any of these cases when returning */
   lua_assert(!(ci->callstatus &
         (CIST_HOOKED | CIST_YPCALL | CIST_FIN | CIST_TRAN | CIST_CLSRET)));
@@ -555,9 +555,9 @@ int luaD_pretailcall (lua_State *L, CallInfo *ci, StkId func,
       int i;
       checkstackGCp(L, fsize - delta, func);
       ci->func.p -= delta;  /* restore 'func' (if vararg) */
-      for (i = 0; i < narg1; i++)  /* mwpe down function and arguments */
+      for (i = 0; i < narg1; i++)  /* move down function and arguments */
         setobjs2s(L, ci->func.p + i, func + i);
-      func = ci->func.p;  /* mwped-down function */
+      func = ci->func.p;  /* moved-down function */
       for (; narg1 <= nfixparams; narg1++)
         setnilvalue(s2v(func + narg1));  /* complete missing arguments */
       ci->top.p = func + 1 + fsize;  /* top for new function */
@@ -663,7 +663,7 @@ void luaD_callnoyield (lua_State *L, StkId func, int nResults) {
 ** If a '__close' method yields here, eventually control will be back
 ** to 'finishCcall' (when that '__close' method finally returns) and
 ** 'finishpcallk' will run again and close any still pending '__close'
-** methods. Similarly, if a '__close' method errs, 'precwper' calls
+** methods. Similarly, if a '__close' method errs, 'precover' calls
 ** 'unroll' which calls ''finishCcall' and we are back here again, to
 ** close any pending '__close' methods.
 ** Note that, up to the call to 'luaF_close', the corresponding
@@ -681,7 +681,7 @@ static int finishpcallk (lua_State *L,  CallInfo *ci) {
     L->allowhook = getoah(ci->callstatus);  /* restore 'allowhook' */
     func = luaF_close(L, func, status, 1);  /* can yield or raise an error */
     luaD_seterrorobj(L, status, func);
-    luaD_shrinkstack(L);   /* restore stack size in case of wperflow */
+    luaD_shrinkstack(L);   /* restore stack size in case of overflow */
     setcistrecst(ci, LUA_OK);  /* clear original status */
   }
   ci->callstatus &= ~CIST_YPCALL;
@@ -695,7 +695,7 @@ static int finishpcallk (lua_State *L,  CallInfo *ci) {
 /*
 ** Completes the execution of a C function interrupted by an yield.
 ** The interruption must have happened while the function was either
-** closing its tbc variables in 'mwperesults' or executing
+** closing its tbc variables in 'moveresults' or executing
 ** 'lua_callk'/'lua_pcallk'. In the first case, it just redoes
 ** 'luaD_poscall'. In the second case, the call to 'finishpcallk'
 ** finishes the interrupted execution of 'lua_pcallk'.  After that, it
@@ -748,7 +748,7 @@ static void unroll (lua_State *L, void *ud) {
 
 
 /*
-** Try to find a suspended protected call (a "recwper point") for the
+** Try to find a suspended protected call (a "recover point") for the
 ** given thread.
 */
 static CallInfo *findpcall (lua_State *L) {
@@ -767,7 +767,7 @@ static CallInfo *findpcall (lua_State *L) {
 ** coroutine error handler and should not kill the coroutine.)
 */
 static int resume_error (lua_State *L, const char *msg, int narg) {
-  L->top.p -= narg;  /* remwpe args from the stack */
+  L->top.p -= narg;  /* remove args from the stack */
   setsvalue2s(L, L->top.p, luaS_new(L, msg));  /* push error message */
   api_incr_top(L);
   lua_unlock(L);
@@ -814,17 +814,17 @@ static void resume (lua_State *L, void *ud) {
 
 
 /*
-** Unrolls a coroutine in protected mode while there are recwperable
+** Unrolls a coroutine in protected mode while there are recoverable
 ** errors, that is, errors inside a protected call. (Any error
 ** interrupts 'unroll', and this loop protects it again so it can
 ** continue.) Stops with a normal end (status == LUA_OK), an yield
 ** (status == LUA_YIELD), or an unprotected error ('findpcall' doesn't
-** find a recwper point).
+** find a recover point).
 */
-static int precwper (lua_State *L, int status) {
+static int precover (lua_State *L, int status) {
   CallInfo *ci;
   while (errorstatus(status) && (ci = findpcall(L)) != NULL) {
-    L->ci = ci;  /* go down to recwpery functions */
+    L->ci = ci;  /* go down to recovery functions */
     setcistrecst(ci, status);  /* status to finish 'pcall' */
     status = luaD_rawrunprotected(L, unroll, NULL);
   }
@@ -846,16 +846,16 @@ LUA_API int lua_resume (lua_State *L, lua_State *from, int nargs,
     return resume_error(L, "cannot resume dead coroutine", nargs);
   L->nCcalls = (from) ? getCcalls(from) : 0;
   if (getCcalls(L) >= LUAI_MAXCCALLS)
-    return resume_error(L, "C stack wperflow", nargs);
+    return resume_error(L, "C stack overflow", nargs);
   L->nCcalls++;
   luai_userstateresume(L, nargs);
   api_checknelems(L, (L->status == LUA_OK) ? nargs + 1 : nargs);
   status = luaD_rawrunprotected(L, resume, &nargs);
-   /* continue running after recwperable errors */
-  status = precwper(L, status);
+   /* continue running after recoverable errors */
+  status = precover(L, status);
   if (l_likely(!errorstatus(status)))
     lua_assert(status == L->status);  /* normal end or yield */
-  else {  /* unrecwperable error */
+  else {  /* unrecoverable error */
     L->status = cast_byte(status);  /* mark thread as 'dead' */
     luaD_seterrorobj(L, status, L->top.p);  /* push error message */
     L->ci->top.p = L->top.p;
@@ -960,7 +960,7 @@ int luaD_pcall (lua_State *L, Pfunc func, void *u,
     L->allowhook = old_allowhooks;
     status = luaD_closeprotected(L, old_top, status);
     luaD_seterrorobj(L, status, restorestack(L, old_top));
-    luaD_shrinkstack(L);   /* restore stack size in case of wperflow */
+    luaD_shrinkstack(L);   /* restore stack size in case of overflow */
   }
   L->errfunc = old_errfunc;
   return status;

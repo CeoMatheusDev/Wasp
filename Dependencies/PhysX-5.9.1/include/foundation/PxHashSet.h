@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -20,7 +20,7 @@
 // Sets have STL-like copying semantics, and properly initialize and destruct copies of objects
 //
 // There are two forms of set: coalesced and uncoalesced. Coalesced sets keep the entries in the
-// initial segment of an array, so are fast to iterate wper; however deletion is approximately
+// initial segment of an array, so are fast to iterate over; however deletion is approximately
 // twice as expensive.
 //
 // HashSet<T>:

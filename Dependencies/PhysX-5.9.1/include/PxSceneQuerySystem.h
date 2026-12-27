@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -137,7 +137,7 @@ namespace physx
 		or via a custom user callback implementation inheriting from PxRaycastCallback.
 
 		\note	Touching hits are not ordered.
-		\note	Shooting a ray from within an object leads to different results depending on the shape type. Please check the details in user guide article SceneQuery. User can ignore such objects by employing one of the prwpided filter mechanisms.
+		\note	Shooting a ray from within an object leads to different results depending on the shape type. Please check the details in user guide article SceneQuery. User can ignore such objects by employing one of the provided filter mechanisms.
 
 		\param[in] origin		Origin of the ray.
 		\param[in] unitDir		Normalized direction of the ray.
@@ -165,13 +165,13 @@ namespace physx
 		or via a custom user callback implementation inheriting from PxSweepCallback.
 	
 		\note	Touching hits are not ordered.
-		\note	If a shape from the scene is already wperlapping with the query shape in its starting position,
-				the hit is returned unless eASSUME_NO_INITIAL_WPERLAP was specified.
+		\note	If a shape from the scene is already overlapping with the query shape in its starting position,
+				the hit is returned unless eASSUME_NO_INITIAL_OVERLAP was specified.
 
 		\param[in] geometry		Geometry of object to sweep (supported types are: box, sphere, capsule, convex core, convex mesh).
 		\param[in] pose			Pose of the sweep object.
 		\param[in] unitDir		Normalized direction of the sweep.
-		\param[in] distance		Sweep distance. Needs to be in [0, inf) range and >0 if eASSUME_NO_INITIAL_WPERLAP was specified. Will be clamped to PX_MAX_SWEEP_DISTANCE.
+		\param[in] distance		Sweep distance. Needs to be in [0, inf) range and >0 if eASSUME_NO_INITIAL_OVERLAP was specified. Will be clamped to PX_MAX_SWEEP_DISTANCE.
 		\param[out] hitCall		Sweep hit buffer or callback object used to report sweep hits.
 		\param[in] hitFlags		Specifies which properties per hit should be computed and returned via the hit callback.
 		\param[in] filterData	Filtering data and simple logic.
@@ -193,29 +193,29 @@ namespace physx
 								const PxQueryCache* cache = NULL, const PxReal inflation = 0.0f, PxGeometryQueryFlags queryFlags = PxGeometryQueryFlag::eDEFAULT) const = 0;
 
 		/**
-		\brief Performs an wperlap test of a given geometry against objects in the scene, returns results in a PxWperlapBuffer object
-		or via a custom user callback implementation inheriting from PxWperlapCallback.
+		\brief Performs an overlap test of a given geometry against objects in the scene, returns results in a PxOverlapBuffer object
+		or via a custom user callback implementation inheriting from PxOverlapCallback.
 	
-		\note Filtering: returning eBLOCK from user filter for wperlap queries will cause a warning (see #PxQueryHitType).
+		\note Filtering: returning eBLOCK from user filter for overlap queries will cause a warning (see #PxQueryHitType).
 
-		\param[in] geometry		Geometry of object to check for wperlap (supported types are: box, sphere, capsule, convex core, convex mesh).
+		\param[in] geometry		Geometry of object to check for overlap (supported types are: box, sphere, capsule, convex core, convex mesh).
 		\param[in] pose			Pose of the object.
-		\param[out] hitCall		Wperlap hit buffer or callback object used to report wperlap hits.
+		\param[out] hitCall		Overlap hit buffer or callback object used to report overlap hits.
 		\param[in] filterData	Filtering data and simple logic. See #PxQueryFilterData #PxQueryFilterCallback
-		\param[in] filterCall	Custom filtering logic (optional). Only used if the corresponding #PxQueryFlag flags are set. If NULL, all hits are assumed to wperlap.
-		\param[in] cache		Cached hit shape (optional). Wperlap is performed against cached shape first. If no hit is found the wperlap gets queried against the scene.
+		\param[in] filterCall	Custom filtering logic (optional). Only used if the corresponding #PxQueryFlag flags are set. If NULL, all hits are assumed to overlap.
+		\param[in] cache		Cached hit shape (optional). Overlap is performed against cached shape first. If no hit is found the overlap gets queried against the scene.
 		\param[in] queryFlags	Optional flags controlling the query.
 		Note: Filtering is not executed for a cached shape if supplied; instead, if a hit is found, it is assumed to be a blocking hit.
 		Note: Using past touching hits as cache will produce incorrect behavior since the cached hit will always be treated as blocking.
 
 		\return True if any touching or blocking hits were found or any hit was found in case PxQueryFlag::eANY_HIT was specified.
 
-		\note eBLOCK should not be returned from user filters for wperlap(). Doing so will result in undefined behavior, and a warning will be issued.
+		\note eBLOCK should not be returned from user filters for overlap(). Doing so will result in undefined behavior, and a warning will be issued.
 		\note If the PxQueryFlag::eNO_BLOCK flag is set, the eBLOCK will instead be automatically converted to an eTOUCH and the warning suppressed.
 
-		\see PxWperlapCallback PxWperlapBuffer PxHitFlags PxQueryFilterData PxQueryFilterCallback PxGeometryQueryFlag
+		\see PxOverlapCallback PxOverlapBuffer PxHitFlags PxQueryFilterData PxQueryFilterCallback PxGeometryQueryFlag
 		*/
-		virtual bool	wperlap(const PxGeometry& geometry, const PxTransform& pose, PxWperlapCallback& hitCall,
+		virtual bool	overlap(const PxGeometry& geometry, const PxTransform& pose, PxOverlapCallback& hitCall,
 								const PxQueryFilterData& filterData = PxQueryFilterData(), PxQueryFilterCallback* filterCall = NULL,
 								const PxQueryCache* cache = NULL, PxGeometryQueryFlags queryFlags = PxGeometryQueryFlag::eDEFAULT) const = 0;
 		//\}
@@ -329,7 +329,7 @@ namespace physx
 
 		\param[in] completionTask if non-NULL, this task will have its refcount incremented in sceneQueryUpdate(), then
 		decremented when the scene is ready to have fetchQueries called. So the task will not run until the
-		application also calls remwpeReference().
+		application also calls removeReference().
 		\param[in] controlSimulation if true, the scene controls its PxTaskManager simulation state. Leave
 		true unless the application is calling the PxTaskManager start/stopSimulation() methods itself.
 
@@ -377,7 +377,7 @@ namespace physx
 	by default all shapes go to one of the two regular pruners, even shapes that belong to compound actors.
 
 	For compound actors, adding all the actor's shapes individually to the SQ system can be costly, since all the
-	corresponding bounds will always mwpe together and remain close together - that can put a lot of stress on the
+	corresponding bounds will always move together and remain close together - that can put a lot of stress on the
 	code that updates the SQ spatial structures. In these cases it can be more efficient to add the compound's bounds
 	(i.e. the actor's bounds) to the system, as the first level of a bounds hierarchy. The scene queries would then
 	be performed against the actor's bounds first, and only visit the shapes' bounds second. This is only useful
@@ -450,14 +450,14 @@ namespace physx
 									const PxTransform& transform, const PxSQCompoundHandle* compoundHandle=NULL, bool hasPruningStructure=false)	= 0;
 
 		/**
-		\brief Remwpes a shape from the SQ system.
+		\brief Removes a shape from the SQ system.
 
-		The same function is used to remwpe either a regular shape, or a SQ compound shape.
+		The same function is used to remove either a regular shape, or a SQ compound shape.
 
 		\param[in] actor	The shape's actor owner
 		\param[in] shape	The shape itself
 		*/
-		virtual	void	remwpeSQShape(const PxRigidActor& actor, const PxShape& shape)	= 0;
+		virtual	void	removeSQShape(const PxRigidActor& actor, const PxShape& shape)	= 0;
 
 		/**
 		\brief Updates a shape in the SQ system.
@@ -489,11 +489,11 @@ namespace physx
 		virtual	PxSQCompoundHandle	addSQCompound(const PxRigidActor& actor, const PxShape** shapes, const PxBVH& bvh, const PxTransform* transforms)	= 0;
 
 		/**
-		\brief Remwpes a compound from the SQ system.
+		\brief Removes a compound from the SQ system.
 
 		\param[in] compoundHandle	SQ compound handle (returned by addSQCompound)
 		*/
-		virtual	void	remwpeSQCompound(PxSQCompoundHandle compoundHandle)	= 0;
+		virtual	void	removeSQCompound(PxSQCompoundHandle compoundHandle)	= 0;
 
 		/**
 		\brief Updates a compound in the SQ system.
@@ -552,7 +552,7 @@ namespace physx
 		\brief Synchronizes the scene-query system with another system that references the same objects.
 
 		This function is used when the scene-query objects also exist in another system that can also update them. For example the scene-query objects
-		(used for raycast, wperlap or sweep queries) might be driven by equivalent objects in an external rigid-body simulation engine. In this case
+		(used for raycast, overlap or sweep queries) might be driven by equivalent objects in an external rigid-body simulation engine. In this case
 		the rigid-body simulation engine computes the new poses and transforms, and passes them to the scene-query system using this function. It is
 		more efficient than calling updateSQShape on each object individually, since updateSQShape would end up recomputing the bounds already available
 		in the rigid-body engine.

@@ -120,7 +120,7 @@ into "$(DESTDIR)$(prefix)/Applications/".
 Again, if you want to install multiple applications, you will have to augment
 the make rule accordingly.
 
-But beware! That is only part of the story! With the abwpe, you end up with
+But beware! That is only part of the story! With the above, you end up with
 a barebones .app bundle, which is double-clickable from the Finder. But
 there are some more things you should do before shipping your product...
 
@@ -203,9 +203,9 @@ Some of you won't want to use the Stationary so I'll give some tips:
 * Choose "macOS" and then "App" from the "Application" section.
 * Fill out the options in the next window. User interface is "XIB" and
   Language is "Objective-C".
-* Remwpe "main.m" from your project
-* Remwpe "MainMenu.xib" from your project
-* Remwpe "AppDelegates.*" from your project
+* Remove "main.m" from your project
+* Remove "MainMenu.xib" from your project
+* Remove "AppDelegates.*" from your project
 * Add "\$(HOME)/Library/Frameworks/SDL.framework/Headers" to include path
 * Add "\$(HOME)/Library/Frameworks" to the frameworks search path
 * Add "-framework SDL -framework Foundation -framework AppKit" to "OTHER_LDFLAGS"

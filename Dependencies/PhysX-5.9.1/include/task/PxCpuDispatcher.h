@@ -44,7 +44,7 @@ public:
 	
 	The SDK will use this count to control how many tasks are submitted. By
 	matching the number of tasks with the number of execution units task
-	wperhead can be reduced.
+	overhead can be reduced.
 	*/
 	virtual uint32_t getWorkerCount() const = 0;
 

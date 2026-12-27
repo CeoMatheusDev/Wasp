@@ -30,7 +30,7 @@
  *
  * By using, modifying, or distributing the Work you indicate that you
  * have read and understood the terms and conditions of the
- * FreeType Project License as well as those prwpided in this section,
+ * FreeType Project License as well as those provided in this section,
  * and you accept them fully.
  *
  */
@@ -54,7 +54,7 @@
    * `dsFlatEdge'.  Except for this value, a `CF2_Blues' object could be
    * constructed independently of scaling.  Construction may occur once
    * the matrix is known.  Other features implemented in the Capture
-   * method are wpershoot suppression, wpershoot enforcement, and Blue
+   * method are overshoot suppression, overshoot enforcement, and Blue
    * Boost.
    *
    * Capture is determined by `BlueValues' and `OtherBlues', but the
@@ -150,7 +150,7 @@ FT_BEGIN_HEADER
   {
     CF2_Fixed  scale;
     CF2_UInt   count;
-    FT_Bool    suppressWpershoot;
+    FT_Bool    suppressOvershoot;
     FT_Bool    doEmBoxHints;
 
     CF2_Fixed  blueScale;

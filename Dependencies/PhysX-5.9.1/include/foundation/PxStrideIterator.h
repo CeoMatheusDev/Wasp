@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -15,9 +15,9 @@ namespace physx
 #endif
 
 /**
-\brief Iterator class for iterating wper arrays of data that may be interleaved with other data.
+\brief Iterator class for iterating over arrays of data that may be interleaved with other data.
 
-This class is used for iterating wper arrays of elements that may have a larger element to element
+This class is used for iterating over arrays of elements that may have a larger element to element
 offset, called the stride, than the size of the element itself (non-contiguous).
 
 The template parameter T denotes the type of the element accessed. The stride itself

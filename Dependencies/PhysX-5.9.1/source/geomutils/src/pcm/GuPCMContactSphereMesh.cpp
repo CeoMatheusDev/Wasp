@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -299,7 +299,7 @@ bool Gu::PCMSphereVsMeshContactGeneration::processTriangle(const PxVec3* verts, 
 	FeatureCode fc;
 	FloatV sqDist = pcmDistancePointTriangleSquared(mSphereCenter, v0, v1, v2, closestP, fc);
 
-	 //sphere wperlap with triangles
+	 //sphere overlap with triangles
 	if (FAllGrtr(mSqInflatedSphereRadius, sqDist))
 	{
 		//sphere center is on the triangle surface, we take triangle normal as the patchNormal. Otherwise, we need to calculate the patchNormal
@@ -367,7 +367,7 @@ void Gu::PCMSphereVsMeshContactGeneration::addToPatch(const Vec3VArg contactP, c
 
 			if (FAllGrtr(patch.mPatchMaxPen, dist))
 			{
-				//wperwrite the old contact
+				//overwrite the old contact
 				mManifoldContacts[patch.mStartIndex].mLocalPointA = sphereCenter;//in sphere's space
 				mManifoldContacts[patch.mStartIndex].mLocalPointB = contactP;
 				mManifoldContacts[patch.mStartIndex].mLocalNormalPen = V4SetW(Vec4V_From_Vec3V(patchNormal), dist);

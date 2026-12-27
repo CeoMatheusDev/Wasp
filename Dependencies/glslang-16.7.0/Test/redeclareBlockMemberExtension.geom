@@ -3,7 +3,7 @@
 layout(points) in;
 layout(points, max_vertices = 1) out;
 
-// Dropping gl_PointSize must not mwpe gl_SecondaryPositionNV onto its
+// Dropping gl_PointSize must not move gl_SecondaryPositionNV onto its
 // extension list: GL_NV_stereo_view_rendering is still required below.
 in gl_PerVertex {
     vec4 gl_Position;

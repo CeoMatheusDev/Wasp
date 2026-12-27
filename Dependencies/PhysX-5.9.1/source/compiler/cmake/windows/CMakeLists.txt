@@ -61,7 +61,7 @@ IF(PX_GENERATE_STATIC_LIBRARIES)
 	SET(PHYSX_LIBTYPE_DEFS "PX_PHYSX_STATIC_LIB;" CACHE INTERNAL "PhysX lib type defs")
 ENDIF()
 
-# These flags are local to the directory the CMakeLists.txt is in, so don't get carried wper to OTHER CMakeLists.txt (thus the CACHE variables abwpe)
+# These flags are local to the directory the CMakeLists.txt is in, so don't get carried over to OTHER CMakeLists.txt (thus the CACHE variables above)
 SET(CMAKE_CXX_FLAGS ${PHYSX_CXX_FLAGS})
 
 SET(CMAKE_CXX_FLAGS_DEBUG   ${PHYSX_CXX_FLAGS_DEBUG})

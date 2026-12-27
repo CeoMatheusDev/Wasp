@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -69,7 +69,7 @@ bool BroadphaseManager::fireOutOfBoundsCallbacks(Bp::AABBManagerBase* aabbManage
 			Sc::ShapeSim* sim = static_cast<Sc::ShapeSim*>(volume);
 
 			// PT: TODO: I'm not sure the split between prepareOutOfBoundsCallbacks / fireOutOfBoundsCallbacks
-			// and the test for deletion is still needed after the remwpal of SCB
+			// and the test for deletion is still needed after the removal of SCB
 			if(tracker.isDeletedID(mOutOfBoundsIDs[i]))
 				continue;
 

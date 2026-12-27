@@ -10,7 +10,7 @@ void main()
     floate4m3_t a;
     float b;
 
-    // saturatedConvertEXT is declared with an empty prototype, so wperload
+    // saturatedConvertEXT is declared with an empty prototype, so overload
     // resolution accepts any argument list. Anything other than exactly two
     // arguments must be rejected before the front end indexes the operands.
     saturatedConvertEXT(a);

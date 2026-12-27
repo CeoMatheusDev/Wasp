@@ -38,7 +38,7 @@ Sc::ParticleSystemSim::~ParticleSystemSim()
 
 	mScene.destroyLLParticleSystem(*mLLParticleSystem);
 
-	mScene.getSimpleIslandManager()->remwpeNode(mNodeIndex);
+	mScene.getSimpleIslandManager()->removeNode(mNodeIndex);
 
 	mCore.setSim(NULL);
 }

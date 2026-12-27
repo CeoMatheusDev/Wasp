@@ -17,7 +17,7 @@ gl_FragCoord origin is upper left
 0:75  Function Definition: main( ( global void)
 0:75    Function Parameters: 
 0:76    Sequence
-0:76      mwpe second child to first child ( temp highp 4-component vector of float)
+0:76      move second child to first child ( temp highp 4-component vector of float)
 0:76        'o' ( out highp 4-component vector of float)
 0:76        b1: direct index for structure ( in highp 4-component vector of float)
 0:76          'anon@0' (layout( location=0) in block{ in highp 4-component vector of float b0,  in highp 4-component vector of float b1,  in highp 4-component vector of float b2,  in highp 4-component vector of float b3})
@@ -449,7 +449,7 @@ gl_FragCoord origin is upper left
 0:75  Function Definition: main( ( global void)
 0:75    Function Parameters: 
 0:76    Sequence
-0:76      mwpe second child to first child ( temp highp 4-component vector of float)
+0:76      move second child to first child ( temp highp 4-component vector of float)
 0:76        'o' ( out highp 4-component vector of float)
 0:76        b1: direct index for structure ( in highp 4-component vector of float)
 0:76          'anon@0' (layout( location=0) in block{ in highp 4-component vector of float b0,  in highp 4-component vector of float b1,  in highp 4-component vector of float b2,  in highp 4-component vector of float b3})

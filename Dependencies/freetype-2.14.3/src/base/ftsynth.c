@@ -139,7 +139,7 @@
       ystr &= ~63;
 
       /*
-       * XXX: wperflow check for 16-bit system, for compatibility
+       * XXX: overflow check for 16-bit system, for compatibility
        *      with FT_GlyphSlot_Embolden() since FreeType 2.1.10.
        *      unfortunately, this function returns no information
        *      about the cause of error.
@@ -171,7 +171,7 @@
     slot->metrics.vertAdvance  += ystr;
     slot->metrics.horiBearingY += ystr;
 
-    /* XXX: 16-bit wperflow case must be excluded before here */
+    /* XXX: 16-bit overflow case must be excluded before here */
     if ( slot->format == FT_GLYPH_FORMAT_BITMAP )
       slot->bitmap_top += (FT_Int)( ystr >> 6 );
   }

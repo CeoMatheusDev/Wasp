@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -209,10 +209,10 @@ namespace WpCore::ECS::Components
 		std::uint32_t AddCapsuleShape(float p_radius, float p_height, const WpMaths::FVector3& p_position = WpMaths::FVector3::Zero);
 
 		/**
-		* Remwpes one of the additional shapes of the physical object
+		* Removes one of the additional shapes of the physical object
 		* @param p_shapeId
 		*/
-		void RemwpeShape(std::uint32_t p_shapeId);
+		void RemoveShape(std::uint32_t p_shapeId);
 
 		/**
 		* Returns true if the physical object owns an additional shape with the given id
@@ -271,20 +271,20 @@ namespace WpCore::ECS::Components
 		* @param p_doc
 		* @param p_node
 		*/
-		virtual void OnSerialize(tinyxml2::XMLDocument& p_doc, tinyxml2::XMLNode* p_node) wperride;
+		virtual void OnSerialize(tinyxml2::XMLDocument& p_doc, tinyxml2::XMLNode* p_node) override;
 
 		/**
 		* Deserialize the component
 		* @param p_doc
 		* @param p_node
 		*/
-		virtual void OnDeserialize(tinyxml2::XMLDocument& p_doc, tinyxml2::XMLNode* p_node) wperride;
+		virtual void OnDeserialize(tinyxml2::XMLDocument& p_doc, tinyxml2::XMLNode* p_node) override;
 
 		/**
 		* Defines how the component should be drawn in the inspector
 		* @param p_root
 		*/
-		virtual void OnInspector(WpUI::Internal::WidgetContainer& p_root) wperride;
+		virtual void OnInspector(WpUI::Internal::WidgetContainer& p_root) override;
 
 	protected:
 		template <typename T> T& GetPhysicalObjectAs() const { return *static_cast<T*>(m_physicalObject.get()); }
@@ -292,15 +292,15 @@ namespace WpCore::ECS::Components
 		void BindListener();
 
 	private:
-		virtual void OnEnable() wperride;
-		virtual void OnDisable() wperride;
+		virtual void OnEnable() override;
+		virtual void OnDisable() override;
 
 	public:
 		WpTools::Eventing::Event<CPhysicalObject&> CollisionEnterEvent;
 		WpTools::Eventing::Event<CPhysicalObject&> CollisionStayEvent;
 		WpTools::Eventing::Event<CPhysicalObject&> CollisionExitEvent;
 
-		/* Same events as abwpe, with the details of the contact (Point, normal and impulse) */
+		/* Same events as above, with the details of the contact (Point, normal and impulse) */
 		WpTools::Eventing::Event<CPhysicalObject&, const WpPhysics::Entities::ContactInfo&> ContactEnterEvent;
 		WpTools::Eventing::Event<CPhysicalObject&, const WpPhysics::Entities::ContactInfo&> ContactStayEvent;
 		WpTools::Eventing::Event<CPhysicalObject&, const WpPhysics::Entities::ContactInfo&> ContactExitEvent;

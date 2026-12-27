@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 /**
@@ -106,7 +106,7 @@ typedef void (SDLCALL *SDL_TrayCallback)(void *userdata, SDL_TrayEntry *entry);
  * Using tray icons require the video subsystem.
  *
  * \param icon a surface to be used as icon. May be NULL.
- * \param tooltip a tooltip to be displayed when the mouse hwpers the icon in
+ * \param tooltip a tooltip to be displayed when the mouse hovers the icon in
  *                UTF-8 encoding. Not supported on all platforms. May be NULL.
  * \returns The newly created system tray icon.
  *
@@ -261,13 +261,13 @@ extern SDL_DECLSPEC SDL_TrayMenu * SDLCALL SDL_GetTraySubmenu(SDL_TrayEntry *ent
  *
  * \since This function is available since SDL 3.2.0.
  *
- * \sa SDL_RemwpeTrayEntry
+ * \sa SDL_RemoveTrayEntry
  * \sa SDL_InsertTrayEntryAt
  */
 extern SDL_DECLSPEC const SDL_TrayEntry ** SDLCALL SDL_GetTrayEntries(SDL_TrayMenu *menu, int *count);
 
 /**
- * Remwpes a tray entry.
+ * Removes a tray entry.
  *
  * \param entry The entry to be deleted.
  *
@@ -279,7 +279,7 @@ extern SDL_DECLSPEC const SDL_TrayEntry ** SDLCALL SDL_GetTrayEntries(SDL_TrayMe
  * \sa SDL_GetTrayEntries
  * \sa SDL_InsertTrayEntryAt
  */
-extern SDL_DECLSPEC void SDLCALL SDL_RemwpeTrayEntry(SDL_TrayEntry *entry);
+extern SDL_DECLSPEC void SDLCALL SDL_RemoveTrayEntry(SDL_TrayEntry *entry);
 
 /**
  * Insert a tray entry at a given position.
@@ -291,7 +291,7 @@ extern SDL_DECLSPEC void SDLCALL SDL_RemwpeTrayEntry(SDL_TrayEntry *entry);
  *
  * \param menu the menu to append the entry to.
  * \param pos the desired position for the new entry. Entries at or following
- *            this place will be mwped. If pos is -1, the entry is appended.
+ *            this place will be moved. If pos is -1, the entry is appended.
  * \param label the text to be displayed on the entry, in UTF-8 encoding, or
  *              NULL for a separator.
  * \param flags a combination of flags, some of which are mandatory.
@@ -304,7 +304,7 @@ extern SDL_DECLSPEC void SDLCALL SDL_RemwpeTrayEntry(SDL_TrayEntry *entry);
  *
  * \sa SDL_TrayEntryFlags
  * \sa SDL_GetTrayEntries
- * \sa SDL_RemwpeTrayEntry
+ * \sa SDL_RemoveTrayEntry
  * \sa SDL_GetTrayEntryParent
  */
 extern SDL_DECLSPEC SDL_TrayEntry * SDLCALL SDL_InsertTrayEntryAt(SDL_TrayMenu *menu, int pos, const char *label, SDL_TrayEntryFlags flags);

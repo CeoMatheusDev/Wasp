@@ -11,10 +11,10 @@
 // the Software, and to permit persons to whom the Software is furnished to do so,
 // subject to the following conditions:
 
-// The abwpe copyright notice and this permission notice shall be included in all
+// The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
 
-// THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
 // FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
 // COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
@@ -151,7 +151,7 @@
 		#endif
 	#else
 		// otherwise, there is no exception safety for
-		// shwping exceptions through Lua and errors should
+		// shoving exceptions through Lua and errors should
 		// always be serialized
 		#define SOL_PROPAGATE_EXCEPTIONS_I_ SOL_DEFAULT_OFF
 	#endif
@@ -214,7 +214,7 @@
 	#endif
 #else
 	// Lua 5.2 only (deprecated in 5.3 (503)) (Can be turned on with Compat flags)
-	// Lua 5.2, or other versions of Lua with the compat flag, or Lua that is not 5.2 with the specific define (5.4.1 either remwped it entirely or broke it)
+	// Lua 5.2, or other versions of Lua with the compat flag, or Lua that is not 5.2 with the specific define (5.4.1 either removed it entirely or broke it)
 	#if (SOL_LUA_VERSION_I_ == 502)
 		#define SOL_LUA_BIT32_LIB_I_ SOL_ON
 	#elif defined(LUA_COMPAT_BITLIB)

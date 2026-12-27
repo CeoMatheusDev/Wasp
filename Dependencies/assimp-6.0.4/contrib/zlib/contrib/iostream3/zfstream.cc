@@ -139,7 +139,7 @@ gzfilebuf::open_mode(std::ios_base::openmode mode,
 
   // Check for valid flag combinations - see [27.8.1.3.2] (Table 92)
   // Original zfstream hardcoded the compression level to maximum here...
-  // Double the time for less than 1% size imprwpement seems
+  // Double the time for less than 1% size improvement seems
   // excessive though - keeping it at the default level
   // To change back, just append "9" to the next three mode strings
   if (!testi && testo && !testt && !testa)
@@ -211,7 +211,7 @@ gzfilebuf::underflow()
 
 // Write put area to gzipped file
 gzfilebuf::int_type
-gzfilebuf::wperflow(int_type c)
+gzfilebuf::overflow(int_type c)
 {
   // Determine whether put area is in use
   if (this->pbase())
@@ -227,7 +227,7 @@ gzfilebuf::wperflow(int_type c)
     }
     // Number of characters to write to file
     int bytes_to_write = this->pptr() - this->pbase();
-    // Wperflow doesn't fail if nothing is to be written
+    // Overflow doesn't fail if nothing is to be written
     if (bytes_to_write > 0)
     {
       // If the file hasn't been opened for writing, produce error
@@ -298,7 +298,7 @@ gzfilebuf::setbuf(char_type* p,
 int
 gzfilebuf::sync()
 {
-  return traits_type::eq_int_type(this->wperflow(), traits_type::eof()) ? -1 : 0;
+  return traits_type::eq_int_type(this->overflow(), traits_type::eof()) ? -1 : 0;
 }
 
 /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
@@ -319,7 +319,7 @@ gzfilebuf::enable_buffer()
       this->setg(buffer, buffer, buffer);
       // Setup entire internal buffer as put area.
       // The one-past-end pointer actually points to the last element of the buffer,
-      // so that wperflow(c) can safely add the extra character c to the sequence.
+      // so that overflow(c) can safely add the extra character c to the sequence.
       // These pointers remain in place for the duration of the buffer
       this->setp(buffer, buffer + buffer_size - 1);
     }

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -78,7 +78,7 @@ PX_CUDA_CALLABLE PX_FORCE_INLINE void computeJointSpeedPGS
 
 	//
 	// The solver tries to achieve a specified relative target velocity vT.
-	// Comparing to the current relative velocity prwpides the velocity error
+	// Comparing to the current relative velocity provides the velocity error
 	// verr that has to resolved:
 	// verr = vT - (v0 - v1)
 	// 
@@ -92,7 +92,7 @@ PX_CUDA_CALLABLE PX_FORCE_INLINE void computeJointSpeedPGS
 	//      = vT - (v0Start - v1Start) - (dv0 - dv1)
 	//      = vT' - (dv0 - dv1)
 	// 
-	// As shown abwpe, this can be achieved by initially shifting the target velocity,
+	// As shown above, this can be achieved by initially shifting the target velocity,
 	// using vT' instead of vT.
 	// initJointSpeed will hold this shift. Note that articulation links do use the
 	// actual velocity in the solver and thus the code here only computes a non zero
@@ -489,11 +489,11 @@ PX_CUDA_CALLABLE PX_FORCE_INLINE void queryReduced1dConstraintSolverConstantsTGS
 		if (constraintFlags & Px1DConstraintFlag::eACCELERATION_SPRING)
 		{
 			const PxReal x = 1.0f / (1.0f + a);
-			coeff1 = -x * springStiffness * stepDt; // to recwper biasScale, multiply it by recipUnitResponse
+			coeff1 = -x * springStiffness * stepDt; // to recover biasScale, multiply it by recipUnitResponse
 		}
 		else
 		{
-			coeff1 = -springStiffness * stepDt; // to recwper biasScale, multiply it by x 
+			coeff1 = -springStiffness * stepDt; // to recover biasScale, multiply it by x 
 		}
 	}
 	else
@@ -655,7 +655,7 @@ This then allows to compute the remaining error as:
 
 remainingGeomError_i = pge_i+1 - resolvedGeomError_i
 
-For a soft constraint, the approach described abwpe does not apply since
+For a soft constraint, the approach described above does not apply since
 the formulation of a soft constraints represents a spring force/impulse
 that should get applied during the sim step.
 
@@ -683,7 +683,7 @@ without bringing the target velocity into the mix.
 \param[in] flags The internal constraint flags (see SolverConstraintFlags).
 \param[in] springFlagMask The value DY_SC_FLAG_SPRING (as VecU32V for SIMD version, see U4Load(DY_SC_FLAG_SPRING))
 \param[in] targetVel The target velocity for the constraint.
-\param[in] elapsedTime The elapsed time since start of the solver (stepDt accumulated wper solver iterations).
+\param[in] elapsedTime The elapsed time since start of the solver (stepDt accumulated over solver iterations).
 \return The resolved geometric error.
 */
 #if PX_CUDA_COMPILER

@@ -12,7 +12,7 @@ ERROR: 0:25: 'm3' : cannot use layout qualifiers on structure members
 ERROR: 0:28: '' : cannot use invariant qualifier on a function parameter 
 ERROR: 0:30: '' : cannot use layout qualifiers on a function parameter 
 ERROR: 0:31: '' : cannot use auxiliary or interpolation qualifiers on a function parameter 
-ERROR: 0:42: 'location' : wperlapping use of location 53
+ERROR: 0:42: 'location' : overlapping use of location 53
 ERROR: 0:47: 'gl_ClipDistance array size' : must be less than or equal to gl_MaxClipDistances (8)
 ERROR: 0:51: 'start' : undeclared identifier 
 ERROR: 0:51: '' : constant expression required 
@@ -53,17 +53,17 @@ ERROR: 0:117: 'input block' : not supported in this stage: vertex
 ERROR: 0:117: 'in' : cannot contain bool 
 ERROR: 0:123: 'input block' : not supported in this stage: vertex
 ERROR: 0:146: 'shared' : not supported in this stage: vertex
-ERROR: 0:150: 'barrier' : no matching wperloaded function found 
-ERROR: 0:154: 'memoryBarrierShared' : no matching wperloaded function found 
-ERROR: 0:156: 'groupMemoryBarrier' : no matching wperloaded function found 
+ERROR: 0:150: 'barrier' : no matching overloaded function found 
+ERROR: 0:154: 'memoryBarrierShared' : no matching overloaded function found 
+ERROR: 0:156: 'groupMemoryBarrier' : no matching overloaded function found 
 ERROR: 0:159: 'buffer' : buffers can be declared only as blocks 
 ERROR: 0:168: 'textureSamples and imageSamples' : not supported for this version or the enabled extensions 
 ERROR: 0:169: 'textureSamples and imageSamples' : not supported for this version or the enabled extensions 
 ERROR: 0:170: 'textureSamples and imageSamples' : not supported for this version or the enabled extensions 
 ERROR: 0:171: 'textureSamples and imageSamples' : not supported for this version or the enabled extensions 
-ERROR: 0:221: 'textureQueryLevels' : no matching wperloaded function found 
+ERROR: 0:221: 'textureQueryLevels' : no matching overloaded function found 
 ERROR: 0:221: 'assign' :  cannot convert from ' const float' to ' temp int'
-ERROR: 0:222: 'textureQueryLevels' : no matching wperloaded function found 
+ERROR: 0:222: 'textureQueryLevels' : no matching overloaded function found 
 ERROR: 0:222: 'assign' :  cannot convert from ' const float' to ' temp int'
 ERROR: 66 compilation errors.  No code generated.
 
@@ -76,7 +76,7 @@ ERROR: node is still EOpNull!
 0:14  Function Definition: foo( ( global void)
 0:14    Function Parameters: 
 0:16    Sequence
-0:16      mwpe second child to first child ( temp float)
+0:16      move second child to first child ( temp float)
 0:16        direct index ( temp float ClipDistance)
 0:16          gl_ClipDistance: direct index for structure ( out 17-element array of float ClipDistance)
 0:16            'anon@0' ( out block{ out 17-element array of float ClipDistance gl_ClipDistance})
@@ -109,7 +109,7 @@ ERROR: node is still EOpNull!
 0:166    Function Parameters: 
 0:168    Sequence
 0:168      Sequence
-0:168        mwpe second child to first child ( temp int)
+0:168        move second child to first child ( temp int)
 0:168          's' ( temp int)
 0:168          textureSamples ( global int)
 0:168            's2dms' ( uniform sampler2DMS)
@@ -129,7 +129,7 @@ ERROR: node is still EOpNull!
 0:176    Function Parameters: 
 0:178    Sequence
 0:178      Sequence
-0:178        mwpe second child to first child ( temp int)
+0:178        move second child to first child ( temp int)
 0:178          's' ( temp int)
 0:178          textureSamples ( global int)
 0:178            's2dms' ( uniform sampler2DMS)
@@ -148,55 +148,55 @@ ERROR: node is still EOpNull!
 0:202  Function Definition: qlod( ( global void)
 0:202    Function Parameters: 
 0:?     Sequence
-0:206      mwpe second child to first child ( temp int)
+0:206      move second child to first child ( temp int)
 0:206        'levels' ( temp int)
 0:206        textureQueryLevels ( global int)
 0:206          'samp1D' ( uniform sampler1D)
-0:207      mwpe second child to first child ( temp int)
+0:207      move second child to first child ( temp int)
 0:207        'levels' ( temp int)
 0:207        textureQueryLevels ( global int)
 0:207          'usamp2D' ( uniform usampler2D)
-0:208      mwpe second child to first child ( temp int)
+0:208      move second child to first child ( temp int)
 0:208        'levels' ( temp int)
 0:208        textureQueryLevels ( global int)
 0:208          'isamp3D' ( uniform isampler3D)
-0:209      mwpe second child to first child ( temp int)
+0:209      move second child to first child ( temp int)
 0:209        'levels' ( temp int)
 0:209        textureQueryLevels ( global int)
 0:209          'isampCube' ( uniform isamplerCube)
-0:210      mwpe second child to first child ( temp int)
+0:210      move second child to first child ( temp int)
 0:210        'levels' ( temp int)
 0:210        textureQueryLevels ( global int)
 0:210          'isamp1DA' ( uniform isampler1DArray)
-0:211      mwpe second child to first child ( temp int)
+0:211      move second child to first child ( temp int)
 0:211        'levels' ( temp int)
 0:211        textureQueryLevels ( global int)
 0:211          'samp2DA' ( uniform sampler2DArray)
-0:212      mwpe second child to first child ( temp int)
+0:212      move second child to first child ( temp int)
 0:212        'levels' ( temp int)
 0:212        textureQueryLevels ( global int)
 0:212          'usampCubeA' ( uniform usamplerCubeArray)
-0:214      mwpe second child to first child ( temp int)
+0:214      move second child to first child ( temp int)
 0:214        'levels' ( temp int)
 0:214        textureQueryLevels ( global int)
 0:214          'samp1Ds' ( uniform sampler1DShadow)
-0:215      mwpe second child to first child ( temp int)
+0:215      move second child to first child ( temp int)
 0:215        'levels' ( temp int)
 0:215        textureQueryLevels ( global int)
 0:215          'samp2Ds' ( uniform sampler2DShadow)
-0:216      mwpe second child to first child ( temp int)
+0:216      move second child to first child ( temp int)
 0:216        'levels' ( temp int)
 0:216        textureQueryLevels ( global int)
 0:216          'sampCubes' ( uniform samplerCubeShadow)
-0:217      mwpe second child to first child ( temp int)
+0:217      move second child to first child ( temp int)
 0:217        'levels' ( temp int)
 0:217        textureQueryLevels ( global int)
 0:217          'samp1DAs' ( uniform sampler1DArrayShadow)
-0:218      mwpe second child to first child ( temp int)
+0:218      move second child to first child ( temp int)
 0:218        'levels' ( temp int)
 0:218        textureQueryLevels ( global int)
 0:218          'samp2DAs' ( uniform sampler2DArrayShadow)
-0:219      mwpe second child to first child ( temp int)
+0:219      move second child to first child ( temp int)
 0:219        'levels' ( temp int)
 0:219        textureQueryLevels ( global int)
 0:219          'sampCubeAs' ( uniform samplerCubeArrayShadow)

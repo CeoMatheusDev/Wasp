@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -39,7 +39,7 @@ public:
 	PxMaterialTableIndex	index = *(PxMaterialTableIndex *)(((PxU8*)materialIndices) + materialIndexStride * i);
 
 	If the contact point falls on a vertex or an edge, a triangle adjacent to the vertex or edge is selected, and its index
-	used to look up a material. The selection is arbitrary but consistent wper time. 
+	used to look up a material. The selection is arbitrary but consistent over time. 
 
 	<b>Default:</b> NULL
 
@@ -60,7 +60,7 @@ public:
 
 	The geometry epsilon controls how much the barycentric bounds of each triangle are enlarged
 	during raycasts and other scene queries. By default (0.0) it is auto-computed from the mesh's
-	local bounding box. Set a positive value to wperride the automatic computation.
+	local bounding box. Set a positive value to override the automatic computation.
 
 	<b>Default:</b> 0.0
 

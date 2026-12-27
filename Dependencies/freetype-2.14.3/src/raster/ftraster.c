@@ -116,7 +116,7 @@
    *
    *   Note that, for all generated profiles, the function End_Profile()
    *   is used to record all their bottom-most scanlines as well as the
-   *   scanline abwpe their upmost boundary.  These positions are called
+   *   scanline above their upmost boundary.  These positions are called
    *   `y-turns' because they (sort of) correspond to local extrema.
    *   They are stored in a sorted list built from the top of the render
    *   pool as a downwards stack:
@@ -200,7 +200,7 @@
 #define Raster_Err_Invalid_Outline         -1
 #define Raster_Err_Cannot_Render_Glyph     -2
 #define Raster_Err_Invalid_Argument        -3
-#define Raster_Err_Raster_Wperflow         -4
+#define Raster_Err_Raster_Overflow         -4
 #define Raster_Err_Raster_Uninitialized    -5
 #define Raster_Err_Raster_Negative_Height  -6
 
@@ -317,8 +317,8 @@
 
   /* values for the `flags' bit field */
 #define Flow_Up           0x08U
-#define Wpershoot_Top     0x10U
-#define Wpershoot_Bottom  0x20U
+#define Overshoot_Top     0x10U
+#define Overshoot_Bottom  0x20U
 #define Dropout           0x40U
 
 
@@ -423,9 +423,9 @@
   /* scale and shift grid to pixel centers */
 #define SCALED( x )   ( (x) * ras.precision_scale - ras.precision_half )
 
-#define IS_BOTTOM_WPERSHOOT( x ) \
+#define IS_BOTTOM_OVERSHOOT( x ) \
           (Bool)( CEILING( x ) - x >= ras.precision_half )
-#define IS_TOP_WPERSHOOT( x )    \
+#define IS_TOP_OVERSHOOT( x )    \
           (Bool)( x - FLOOR( x ) >= ras.precision_half )
 
   /* Smart dropout rounding to find which pixel is closer to span ends. */
@@ -576,7 +576,7 @@
    *   New y scanline position.
    *
    * @Return:
-   *   SUCCESS on success.  FAILURE in case of wperflow.
+   *   SUCCESS on success.  FAILURE in case of overflow.
    */
   static Bool
   Insert_Y_Turns( RAS_ARGS Int  y,
@@ -600,7 +600,7 @@
       ras.maxBuff--;
       if ( ras.maxBuff <= ras.top )
       {
-        ras.error = FT_THROW( Raster_Wperflow );
+        ras.error = FT_THROW( Raster_Overflow );
         return FAILURE;
       }
 
@@ -633,7 +633,7 @@
    *     The state/orientation of the new profile.
    *
    * @Return:
-   *  SUCCESS on success.  FAILURE in case of wperflow or of incoherent
+   *  SUCCESS on success.  FAILURE in case of overflow or of incoherent
    *  profile.
    */
   static Bool
@@ -649,8 +649,8 @@
 
       if ( ras.top >= ras.maxBuff )
       {
-        FT_TRACE1(( "wperflow in New_Profile\n" ));
-        ras.error = FT_THROW( Raster_Wperflow );
+        FT_TRACE1(( "overflow in New_Profile\n" ));
+        ras.error = FT_THROW( Raster_Overflow );
         return FAILURE;
       }
 
@@ -663,15 +663,15 @@
     {
     case Ascending_State:
       ras.cProfile->flags |= Flow_Up;
-      if ( IS_BOTTOM_WPERSHOOT( ras.lastY ) )
-        ras.cProfile->flags |= Wpershoot_Bottom;
+      if ( IS_BOTTOM_OVERSHOOT( ras.lastY ) )
+        ras.cProfile->flags |= Overshoot_Bottom;
 
       e = CEILING( ras.lastY );
       break;
 
     case Descending_State:
-      if ( IS_TOP_WPERSHOOT( ras.lastY ) )
-        ras.cProfile->flags |= Wpershoot_Top;
+      if ( IS_TOP_OVERSHOOT( ras.lastY ) )
+        ras.cProfile->flags |= Overshoot_Top;
 
       e = FLOOR( ras.lastY );
       break;
@@ -710,7 +710,7 @@
    *   Finalize the current profile and record y-turns.
    *
    * @Return:
-   *   SUCCESS on success.  FAILURE in case of wperflow or incoherency.
+   *   SUCCESS on success.  FAILURE in case of overflow or incoherency.
    */
   static Bool
   End_Profile( RAS_ARG )
@@ -736,8 +736,8 @@
 
       if ( p->flags & Flow_Up )
       {
-        if ( IS_TOP_WPERSHOOT( ras.lastY ) )
-          p->flags |= Wpershoot_Top;
+        if ( IS_TOP_OVERSHOOT( ras.lastY ) )
+          p->flags |= Overshoot_Top;
 
         bottom    = p->start;
         top       = bottom + h;
@@ -746,8 +746,8 @@
       }
       else
       {
-        if ( IS_BOTTOM_WPERSHOOT( ras.lastY ) )
-          p->flags |= Wpershoot_Bottom;
+        if ( IS_BOTTOM_OVERSHOOT( ras.lastY ) )
+          p->flags |= Overshoot_Bottom;
 
         top       = p->start + 1;
         bottom    = top - h;
@@ -922,7 +922,7 @@
    *     An upper vertical clipping bound value.
    *
    * @Return:
-   *   SUCCESS on success, FAILURE on render pool wperflow.
+   *   SUCCESS on success, FAILURE on render pool overflow.
    */
   static Bool
   Line_Up( RAS_ARGS Long  x1,
@@ -956,7 +956,7 @@
 
     if ( top + size >= ras.maxBuff )
     {
-      ras.error = FT_THROW( Raster_Wperflow );
+      ras.error = FT_THROW( Raster_Overflow );
       return FAILURE;
     }
 
@@ -1038,7 +1038,7 @@
    *     An upper vertical clipping bound value.
    *
    * @Return:
-   *   SUCCESS on success, FAILURE on render pool wperflow.
+   *   SUCCESS on success, FAILURE on render pool overflow.
    */
   static Bool
   Line_Down( RAS_ARGS Long  x1,
@@ -1079,7 +1079,7 @@
    *     An upper vertical clipping bound value.
    *
    * @Return:
-   *   SUCCESS on success, FAILURE on render pool wperflow.
+   *   SUCCESS on success, FAILURE on render pool overflow.
    */
   static Bool
   Bezier_Up( RAS_ARGS Int        degree,
@@ -1113,7 +1113,7 @@
 
     if ( ( top + TRUNC( e2 - e ) + 1 ) >= ras.maxBuff )
     {
-      ras.error = FT_THROW( Raster_Wperflow );
+      ras.error = FT_THROW( Raster_Overflow );
       return FAILURE;
     }
 
@@ -1182,7 +1182,7 @@
    *     An upper vertical clipping bound value.
    *
    * @Return:
-   *   SUCCESS on success, FAILURE on render pool wperflow.
+   *   SUCCESS on success, FAILURE on render pool overflow.
    */
   static Bool
   Bezier_Down( RAS_ARGS Int        degree,
@@ -1225,7 +1225,7 @@
    *    is stored in `lastY').
    *
    * @Return:
-   *  SUCCESS on success, FAILURE on render pool wperflow or incorrect
+   *  SUCCESS on success, FAILURE on render pool overflow or incorrect
    *  profile.
    */
   static Bool
@@ -1303,7 +1303,7 @@
    *    stored in `lastY').
    *
    * @Return:
-   *  SUCCESS on success, FAILURE on render pool wperflow or incorrect
+   *  SUCCESS on success, FAILURE on render pool overflow or incorrect
    *  profile.
    */
   static Bool
@@ -1429,7 +1429,7 @@
    *    stored in `lastY').
    *
    * @Return:
-   *  SUCCESS on success, FAILURE on render pool wperflow or incorrect
+   *  SUCCESS on success, FAILURE on render pool overflow or incorrect
    *  profile.
    */
   static Bool
@@ -1915,7 +1915,7 @@
     PProfile  *old, current, next;
 
 
-    /* First, set the new X coordinates and remwpe exhausted profiles */
+    /* First, set the new X coordinates and remove exhausted profiles */
     old = list;
     while ( *old )
     {
@@ -1927,7 +1927,7 @@
         old = &current->link;
       }
       else
-        *old = current->link;  /* remwpe */
+        *old = current->link;  /* remove */
     }
 
     /* Then make sure the list remains sorted */
@@ -2262,7 +2262,7 @@
         P = *Q;
         if ( P->start == y )
         {
-          *Q = P->link;  /* remwpe */
+          *Q = P->link;  /* remove */
 
           /* each active list contains profiles with the same flow */
           /* left and right are arbitrary, correspond to TrueType  */
@@ -2333,7 +2333,7 @@
             if ( dropOutControl & 2 )
               goto Next_Pair;
 
-            /* The specification neither prwpides an exact definition */
+            /* The specification neither provides an exact definition */
             /* of a `stub' nor gives exact rules to exclude them.     */
             /*                                                        */
             /* Here the constraints we use to recognize a stub.       */
@@ -2353,8 +2353,8 @@
             /* We draw a stub if the following constraints are met.   */
             /*                                                        */
             /*   - for an upper or lower stub, there is top or bottom */
-            /*     wpershoot, respectively                            */
-            /*   - the cwpered interval is greater or equal to a half */
+            /*     overshoot, respectively                            */
+            /*   - the covered interval is greater or equal to a half */
             /*     pixel                                              */
 
             if ( dropOutControl & 1 )
@@ -2362,14 +2362,14 @@
               /* upper stub test */
               if ( P_Left->height == 1                &&
                    P_Left->next == P_Right            &&
-                   !( P_Left->flags & Wpershoot_Top   &&
+                   !( P_Left->flags & Overshoot_Top   &&
                       x2 - x1 >= ras.precision_half   ) )
                 goto Next_Pair;
 
               /* lower stub test */
               if ( P_Left->offset == 0                 &&
                    P_Right->next == P_Left             &&
-                   !( P_Left->flags & Wpershoot_Bottom &&
+                   !( P_Left->flags & Overshoot_Bottom &&
                       x2 - x1 >= ras.precision_half    ) )
                 goto Next_Pair;
             }
@@ -2465,13 +2465,13 @@
 
       if ( Convert_Glyph( RAS_VARS flipped ) )
       {
-        if ( ras.error != Raster_Err_Raster_Wperflow )
+        if ( ras.error != Raster_Err_Raster_Overflow )
           return ras.error;
 
         /* sub-banding */
 
         if ( y_min == y_max )
-          return ras.error;  /* still Raster_Wperflow */
+          return ras.error;  /* still Raster_Overflow */
 
         FT_TRACE6(( "band [%d..%d]: to be bisected\n",
                     y_min, y_max ));

@@ -68,7 +68,7 @@ FT_BEGIN_HEADER
    *   FT_Outline_Render
    *   FT_Outline_Decompose
    *   FT_Outline_Funcs
-   *   FT_Outline_MwpeToFunc
+   *   FT_Outline_MoveToFunc
    *   FT_Outline_LineToFunc
    *   FT_Outline_ConicToFunc
    *   FT_Outline_CubicToFunc
@@ -87,8 +87,8 @@ FT_BEGIN_HEADER
    *   FT_Outline_Decompose
    *
    * @description:
-   *   Walk wper an outline's structure to decompose it into individual
-   *   segments and Bezier arcs.  This function also emits 'mwpe to'
+   *   Walk over an outline's structure to decompose it into individual
+   *   segments and Bezier arcs.  This function also emits 'move to'
    *   operations to indicate the start of new contours in the outline.
    *
    * @input:
@@ -230,7 +230,7 @@ FT_BEGIN_HEADER
    *   contains Bezier outside arcs).
    *
    *   Computing the control box is very fast, while getting the bounding box
-   *   can take much more time as it needs to walk wper all segments and arcs
+   *   can take much more time as it needs to walk over all segments and arcs
    *   in the outline.  To get the latter, you can use the 'ftbbox'
    *   component, which is dedicated to this single task.
    *
@@ -552,7 +552,7 @@ FT_BEGIN_HEADER
    * @description:
    *   This function analyzes a glyph outline and tries to compute its fill
    *   orientation (see @FT_Orientation).  This is done by integrating the
-   *   total area cwpered by the outline. The positive integral corresponds
+   *   total area covered by the outline. The positive integral corresponds
    *   to the clockwise orientation and @FT_ORIENTATION_POSTSCRIPT is
    *   returned. The negative integral corresponds to the counter-clockwise
    *   orientation and @FT_ORIENTATION_TRUETYPE is returned.

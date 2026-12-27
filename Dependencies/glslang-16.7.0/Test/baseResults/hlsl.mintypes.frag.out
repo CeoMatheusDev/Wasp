@@ -56,7 +56,7 @@ gl_FragCoord origin is upper left
 0:103      vector-times-matrix ( temp mediump 4-component vector of float)
 0:103        'mf10_4' ( temp mediump 4-component vector of float)
 0:103        'mf10_4x4' ( temp mediump 4X4 matrix of float)
-0:106      mwpe second child to first child ( temp 4-component vector of float)
+0:106      move second child to first child ( temp 4-component vector of float)
 0:106        Color: direct index for structure ( temp 4-component vector of float)
 0:106          'psout' ( temp structure{ temp 4-component vector of float Color})
 0:106          Constant:
@@ -72,7 +72,7 @@ gl_FragCoord origin is upper left
 0:9    Function Parameters: 
 0:?     Sequence
 0:9      Sequence
-0:9        mwpe second child to first child ( temp 4-component vector of float)
+0:9        move second child to first child ( temp 4-component vector of float)
 0:?           '@entryPointOutput.Color' (layout( location=0) out 4-component vector of float)
 0:9          Color: direct index for structure ( temp 4-component vector of float)
 0:9            Function Call: @main( ( temp structure{ temp 4-component vector of float Color})
@@ -143,7 +143,7 @@ gl_FragCoord origin is upper left
 0:103      vector-times-matrix ( temp mediump 4-component vector of float)
 0:103        'mf10_4' ( temp mediump 4-component vector of float)
 0:103        'mf10_4x4' ( temp mediump 4X4 matrix of float)
-0:106      mwpe second child to first child ( temp 4-component vector of float)
+0:106      move second child to first child ( temp 4-component vector of float)
 0:106        Color: direct index for structure ( temp 4-component vector of float)
 0:106          'psout' ( temp structure{ temp 4-component vector of float Color})
 0:106          Constant:
@@ -159,7 +159,7 @@ gl_FragCoord origin is upper left
 0:9    Function Parameters: 
 0:?     Sequence
 0:9      Sequence
-0:9        mwpe second child to first child ( temp 4-component vector of float)
+0:9        move second child to first child ( temp 4-component vector of float)
 0:?           '@entryPointOutput.Color' (layout( location=0) out 4-component vector of float)
 0:9          Color: direct index for structure ( temp 4-component vector of float)
 0:9            Function Call: @main( ( temp structure{ temp 4-component vector of float Color})

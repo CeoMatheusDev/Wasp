@@ -30,18 +30,21 @@ workspace "WaspEngine"
 		}
 	filter{}
 
+	-- Set toolset based on operating system
 	filter {"system:windows"}
 		toolset("msc")
-		buildoptions { "/FS" }
+		buildoptions { "/FS" } -- Prevent C1041 PDB write conflicts with parallel compilation
 	filter {"system:linux"}
-		toolset("clang")
+		toolset("clang") -- Use Clang on Linux (sol2 doesn't work well with GCC)
 	filter {}
 
+	-- Disable "Hot Reload": Doesn't work with Tracy.
 	editandcontinue "Off"
 
 outputdir = "%{wks.location}/Bin/"
 objoutdir = "%{wks.location}/Bin-Int/"
 dependdir = "%{wks.location}/Dependencies/"
+premakedir = "%{wks.location}/premake/"
 builddir = "%{wks.location}/Build/"
 resdir = "%{wks.location}/Resources/"
 
@@ -53,6 +56,10 @@ group "Dependencies"
 	include "Dependencies/freetype-2.14.3"
 	include "Dependencies/soloud-2020.02"
 	include "Dependencies/assimp-6.0.4"
+	include "premake/SDL3"
+	include "premake/VulkanLoader"
+	include "premake/glslang"
+	include "premake/PhysX"
 group ""
 
 group "Dependencies/Prebuilt"

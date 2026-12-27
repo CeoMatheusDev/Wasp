@@ -1,6 +1,6 @@
 #version 420
 
-// A 64-bit counterpart to spv.matrix.frag, cwpering the same matrix operations
+// A 64-bit counterpart to spv.matrix.frag, covering the same matrix operations
 // at double precision. As in the 16-bit counterpart, the operands are converted
 // from a 32-bit input rather than declared as double fragment inputs, so that
 // the three shaders differ only in the width being exercised.
@@ -54,7 +54,7 @@ void main()
     acc += dvec4(m43);
     acc += dvec4(dvec3(dmat2(f)), 7.2lf);
 
-    // Beyond what spv.matrix.frag cwpers. Growing a matrix from a smaller one
+    // Beyond what spv.matrix.frag covers. Growing a matrix from a smaller one
     // leaves the trailing diagonal at the identity, and is the only construction
     // that uses the one filler rather than just the zero filler.
     dmat4 grown = dmat4(dmat2(f));

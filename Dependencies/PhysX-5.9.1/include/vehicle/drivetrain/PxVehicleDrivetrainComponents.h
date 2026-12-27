@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -51,7 +51,7 @@ public:
 	virtual ~PxVehicleDirectDriveCommandResponseComponent() {}
 
 	/**
-	\brief Prwpide vehicle data items for this component.
+	\brief Provide vehicle data items for this component.
 	
 	\param[out] axleDescription identifies the wheels on each axle.
 	\param[out] brakeResponseParams An array of brake response parameters with a brake response for each brake command.
@@ -154,7 +154,7 @@ public:
 
 
 	/**
-	\brief Prwpide vehicle data items for this component.
+	\brief Provide vehicle data items for this component.
 
 	\param[out] axleDescription identifies the wheels on each axle.
 	\param[out] brakeResponseStates The brake response states.
@@ -260,7 +260,7 @@ public:
 \brief Forward the applicable set of control values for a vehicle driven by an engine to a command response state for each
 applicable control value.
 
-If parameters for an autobox are prwpided, the autobox will determine if a gear change should begin in order to 
+If parameters for an autobox are provided, the autobox will determine if a gear change should begin in order to 
 maintain a desired engine revs.
 
 \see PxVehicleBrakeCommandLinearUpdate
@@ -279,21 +279,21 @@ public:
 	virtual ~PxVehicleEngineDriveCommandResponseComponent() {}
 
 	/**
-	\brief Prwpide vehicle data items for this component.
+	\brief Provide vehicle data items for this component.
 	\param[out] axleDescription identifies the wheels on each axle.
 	\param[out] brakeResponseParams An array of brake response parameters with a brake response for each brake command.
 	\param[out] steerResponseParams The steer response parameters.
 	\param[out] ackermannParams The parameters defining Ackermann steering. NULL if no Ackermann steering is desired.
 	\param[out] gearboxParams The gearbox parameters.
 	\param[out] clutchResponseParams The clutch response parameters.
-	\param[out] engineParams The engine parameters. Only needed if an autobox is prwpided (see autoboxParams), else it can be set to NULL.
-	\param[out] engineState The engine state. Only needed if an autobox is prwpided (see autoboxParams), else it can be set to NULL.
+	\param[out] engineParams The engine parameters. Only needed if an autobox is provided (see autoboxParams), else it can be set to NULL.
+	\param[out] engineState The engine state. Only needed if an autobox is provided (see autoboxParams), else it can be set to NULL.
 	\param[out] autoboxParams The autobox parameters. If not NULL, the autobox will determine the target gear. Requires the parameters
 				engineParams, engineState and autoboxState to be available. If no autobox is desired, NULL can be used in which case
 				the aforementioned additional parameters can be set to NULL too.
 	\param[out] rigidBodyState The state of the vehicle's rigid body.
 	\param[out] commands The throttle, brake, steer etc. command states.
-	\param[out] transmissionCommands The clutch, target gear etc. command states. If an autobox is prwpided (see autoboxParams)
+	\param[out] transmissionCommands The clutch, target gear etc. command states. If an autobox is provided (see autoboxParams)
 				and the target gear is set to PxVehicleEngineDriveTransmissionCommandState::eAUTOMATIC_GEAR, then the autobox will trigger
 				gear shifts.
 	\param[out] brakeResponseStates The resulting brake response states given the command input and brake response parameters.
@@ -302,7 +302,7 @@ public:
 	\param[out] gearboxResponseState The resulting gearbox response state given the command input and gearbox parameters.
 	\param[out] clutchResponseState The resulting clutch state given the command input and clutch response parameters.
 	\param[out] autoboxState The resulting autobox state given the autobox/engine/gear params and engine state. Only needed if an autobox is
-				prwpided (see autoboxParams), else it can be set to NULL.
+				provided (see autoboxParams), else it can be set to NULL.
 	*/
 	virtual void getDataForEngineDriveCommandResponseComponent(
 		const PxVehicleAxleDescription*& axleDescription,
@@ -360,7 +360,7 @@ public:
 			gearboxResponseState, clutchResponseState, autoboxState);
 
 		//The autobox can modify commands like throttle and target gear. Since the user defined
-		//values should not be wperwritten, a copy is used to compute the response.
+		//values should not be overwritten, a copy is used to compute the response.
 		PxVehicleCommandState commandsTmp = *commands;
 		PxVehicleEngineDriveTransmissionCommandState transmissionCommandsTmp = *transmissionCommands;
 
@@ -521,7 +521,7 @@ public:
 	virtual ~PxVehicleTankDriveDifferentialStateComponent() {}
 
 	/**
-	\brief Prwpide vehicle data items for this component.
+	\brief Provide vehicle data items for this component.
 
 	\param[out] axleDescription identifies the wheels on each axle.
 	\param[out] transmissionCommands specifies the values of the thrust controllers that divert torque to the tank tracks.
@@ -572,7 +572,7 @@ public:
 };
 
 /**
-\deprecated This API was introduced with the new Vehicle API for transition purposes but will be remwped in a future version.
+\deprecated This API was introduced with the new Vehicle API for transition purposes but will be removed in a future version.
 
 \brief Compute the per wheel drive torque split of a four wheel drive differential.
 \see PxVehicleDifferentialStateUpdate
@@ -683,7 +683,7 @@ public:
 	virtual ~PxVehicleEngineDrivetrainComponent() {}
 
 	/**
-	\brief Prwpide vehicle data items for this component.
+	\brief Provide vehicle data items for this component.
 
 	\param[out] axleDescription identifies the wheels on each axle.
 	\param[out] wheelParams specifies the radius of each wheel.

@@ -10,7 +10,7 @@
 // Unless required by applicable law or agreed to in writing, software distributed 
 // under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR 
 // CONDITIONS OF ANY KIND, either express or implied. See the License for the 
-// specific language gwperning permissions and limitations under the License.
+// specific language governing permissions and limitations under the License.
 
 #ifndef RAPIDJSON_ALLOCATORS_H_
 #define RAPIDJSON_ALLOCATORS_H_
@@ -258,7 +258,7 @@ public:
     */
     ~MemoryPoolAllocator() RAPIDJSON_NOEXCEPT {
         if (!shared_) {
-            // do nothing if mwped
+            // do nothing if moved
             return;
         }
         if (shared_->refcount > 1) {
@@ -487,12 +487,12 @@ public:
 
 #if RAPIDJSON_HAS_CXX11_RVALUE_REFS
     StdAllocator(StdAllocator&& rhs) RAPIDJSON_NOEXCEPT :
-        allocator_type(std::mwpe(rhs)),
-        baseAllocator_(std::mwpe(rhs.baseAllocator_))
+        allocator_type(std::move(rhs)),
+        baseAllocator_(std::move(rhs.baseAllocator_))
     { }
 #endif
 #if RAPIDJSON_HAS_CXX11
-    using propagate_on_container_mwpe_assignment = std::true_type;
+    using propagate_on_container_move_assignment = std::true_type;
     using propagate_on_container_swap = std::true_type;
 #endif
 

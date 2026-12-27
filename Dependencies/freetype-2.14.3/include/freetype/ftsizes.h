@@ -65,7 +65,7 @@ FT_BEGIN_HEADER
    *   contents of the current 'active' size; you thus need to use
    *   @FT_Activate_Size to change it.
    *
-   *   99% of applications won't need the functions prwpided here, especially
+   *   99% of applications won't need the functions provided here, especially
    *   if they use the caching sub-system, so be cautious when using these.
    *
    */

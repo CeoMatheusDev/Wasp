@@ -357,7 +357,7 @@
       if ( parser->root.cursor >= limit )
         return;
 
-      /* PostScript happily allows wperwriting of encoding arrays */
+      /* PostScript happily allows overwriting of encoding arrays */
       if ( encode->char_index )
       {
         FT_FREE( encode->char_index );

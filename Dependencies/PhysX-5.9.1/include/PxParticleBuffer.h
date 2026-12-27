@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -34,7 +34,7 @@ See #PxPhysics::createParticleBuffer.
 
 A particle buffer is a container that specifies per-particle attributes of a set of particles that will be used during the simulation 
 of a particle system. It exposes direct access to the underlying GPU buffers and is independent of the scene and particle system. Particle
-buffers can be added/remwped from a particle system at any time between simulation steps, and transferred from one particle system to another.
+buffers can be added/removed from a particle system at any time between simulation steps, and transferred from one particle system to another.
 */
 class PxParticleBuffer : public PxBase
 {
@@ -111,7 +111,7 @@ public:
 	virtual void				release() = 0;
 
 	/**
-	\brief Retrieve unique index that does not change wper the lifetime of a PxParticleBuffer.
+	\brief Retrieve unique index that does not change over the lifetime of a PxParticleBuffer.
 	*/
 	virtual PxU32				getUniqueId() const = 0;
 
@@ -182,7 +182,7 @@ public:
 	}
 	
 	PxReal	threshold;				//!< Particles with potential value greater than the threshold will spawn diffuse particles
-	PxReal	lifetime;				//!< Diffuse particle will be remwped after the specified lifetime
+	PxReal	lifetime;				//!< Diffuse particle will be removed after the specified lifetime
 	PxReal	airDrag;				//!< Air drag force factor for spray particles
 	PxReal	bubbleDrag;				//!< Fluid drag force factor for bubble particles
 	PxReal	buoyancy;				//!< Buoyancy force factor for bubble particles

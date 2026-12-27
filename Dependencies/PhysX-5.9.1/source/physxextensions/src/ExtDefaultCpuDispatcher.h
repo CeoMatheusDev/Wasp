@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -34,14 +34,14 @@ namespace Ext
 																		DefaultCpuDispatcher(PxU32 numThreads, PxU32* affinityMasks, PxDefaultCpuDispatcherWaitForWorkMode::Enum mode = PxDefaultCpuDispatcherWaitForWorkMode::eWAIT_FOR_WORK, PxU32 yieldProcessorCount = 0);
 
 		// PxCpuDispatcher
-		virtual			void											submitTask(PxBaseTask& task)		PX_WPERRIDE;
-		virtual			PxU32											getWorkerCount()	const			PX_WPERRIDE	{ return mNumThreads;			}
+		virtual			void											submitTask(PxBaseTask& task)		PX_OVERRIDE;
+		virtual			PxU32											getWorkerCount()	const			PX_OVERRIDE	{ return mNumThreads;			}
 		//~PxCpuDispatcher
 
 		// PxDefaultCpuDispatcher
-		virtual			void											release()							PX_WPERRIDE;
-		virtual			void											setRunProfiled(bool runProfiled)	PX_WPERRIDE	{ mRunProfiled = runProfiled;	}
-		virtual			bool											getRunProfiled()	const			PX_WPERRIDE	{ return mRunProfiled;			}
+		virtual			void											release()							PX_OVERRIDE;
+		virtual			void											setRunProfiled(bool runProfiled)	PX_OVERRIDE	{ mRunProfiled = runProfiled;	}
+		virtual			bool											getRunProfiled()	const			PX_OVERRIDE	{ return mRunProfiled;			}
 		//~PxDefaultCpuDispatcher
 
 		template<const bool highPriorityT>

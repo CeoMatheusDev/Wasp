@@ -32,7 +32,7 @@ ERROR: node is still EOpNull!
 0:33      MemoryBarrierShared ( global void)
 0:34      MemoryBarrierImage ( global void)
 0:35      GroupMemoryBarrier ( global void)
-0:36      mwpe second child to first child ( temp int)
+0:36      move second child to first child ( temp int)
 0:36        value: direct index for structure (layout( column_major shared) buffer int)
 0:36          'anon@0' (layout( column_major shared) buffer block{layout( column_major shared) buffer int value, layout( column_major shared) buffer runtime-sized array of float values})
 0:36          Constant:
@@ -53,14 +53,14 @@ ERROR: node is still EOpNull!
 0:39        true case
 0:40        Barrier ( global void)
 0:49  Sequence
-0:49    mwpe second child to first child ( temp float)
+0:49    move second child to first child ( temp float)
 0:49      'fs' ( shared float)
 0:49      Constant:
 0:49        4.200000
 0:66  Function Definition: foo( ( global void)
 0:66    Function Parameters: 
 0:68    Sequence
-0:68      mwpe second child to first child ( temp float)
+0:68      move second child to first child ( temp float)
 0:68        direct index (layout( column_major shared) readonly temp float)
 0:68          values: direct index for structure (layout( column_major shared) readonly buffer unsized 3-element array of float)
 0:68            'ro' (layout( column_major shared) readonly buffer block{layout( column_major shared) readonly buffer int value, layout( column_major shared) readonly buffer unsized 3-element array of float values})
@@ -80,7 +80,7 @@ ERROR: node is still EOpNull!
 0:75    Function Parameters: 
 0:76    Sequence
 0:76      Sequence
-0:76        mwpe second child to first child ( temp 2-component vector of int)
+0:76        move second child to first child ( temp 2-component vector of int)
 0:76          'storePos' ( temp 2-component vector of int)
 0:76          Convert uint to int ( temp 2-component vector of int)
 0:76            vector swizzle ( temp 2-component vector of uint)
@@ -91,7 +91,7 @@ ERROR: node is still EOpNull!
 0:76                Constant:
 0:76                  1 (const int)
 0:77      Sequence
-0:77        mwpe second child to first child ( temp double)
+0:77        move second child to first child ( temp double)
 0:77          'localCoef' ( temp double)
 0:77          Convert float to double ( temp double)
 0:77            length ( global float)
@@ -111,7 +111,7 @@ ERROR: node is still EOpNull!
 0:77                Constant:
 0:77                  8.000000
 0:78      Sequence
-0:78        mwpe second child to first child ( temp 4-component vector of double)
+0:78        move second child to first child ( temp 4-component vector of double)
 0:78          'aa' ( temp 4-component vector of double)
 0:78          Constant:
 0:78            0.400000
@@ -119,12 +119,12 @@ ERROR: node is still EOpNull!
 0:78            0.300000
 0:78            0.400000
 0:79      Sequence
-0:79        mwpe second child to first child ( temp double)
+0:79        move second child to first child ( temp double)
 0:79          'globalCoef' ( temp double)
 0:79          Constant:
 0:79            1.000000
 0:81      Sequence
-0:81        mwpe second child to first child ( temp double)
+0:81        move second child to first child ( temp double)
 0:81          'di' ( temp double)
 0:81          Convert int to double ( temp double)
 0:81            'i' ( temp int)
@@ -169,7 +169,7 @@ ERROR: node is still EOpNull!
 0:33      MemoryBarrierShared ( global void)
 0:34      MemoryBarrierImage ( global void)
 0:35      GroupMemoryBarrier ( global void)
-0:36      mwpe second child to first child ( temp int)
+0:36      move second child to first child ( temp int)
 0:36        value: direct index for structure (layout( column_major shared) buffer int)
 0:36          'anon@0' (layout( column_major shared) buffer block{layout( column_major shared) buffer int value, layout( column_major shared) buffer runtime-sized array of float values})
 0:36          Constant:
@@ -190,7 +190,7 @@ ERROR: node is still EOpNull!
 0:39        true case
 0:40        Barrier ( global void)
 0:49  Sequence
-0:49    mwpe second child to first child ( temp float)
+0:49    move second child to first child ( temp float)
 0:49      'fs' ( shared float)
 0:49      Constant:
 0:49        4.200000

@@ -85,7 +85,7 @@ static const char* DecodeArmPart( uint32_t impl, uint32_t part )
         case 0xd09: return " Cortex-A73";
         case 0xd0a: return " Cortex-A75";
         case 0xd0b: return " Cortex-A76";
-        case 0xd0c: return " Newperse N1";
+        case 0xd0c: return " Neoverse N1";
         case 0xd0d: return " Cortex-A77";
         case 0xd0e: return " Cortex-A76AE";
         case 0xd0f: return " AEMv8";
@@ -93,15 +93,15 @@ static const char* DecodeArmPart( uint32_t impl, uint32_t part )
         case 0xd20: return " Cortex-M23";
         case 0xd21: return " Cortex-M33";
         case 0xd22: return " Cortex-M55";
-        case 0xd40: return " Newperse V1";
+        case 0xd40: return " Neoverse V1";
         case 0xd41: return " Cortex-A78";
         case 0xd42: return " Cortex-A78AE";
         case 0xd43: return " Cortex-A65AE";
         case 0xd44: return " Cortex-X1";
         case 0xd47: return " Cortex-A710";
         case 0xd48: return " Cortex-X2";
-        case 0xd49: return " Newperse N2";
-        case 0xd4a: return " Newperse E1";
+        case 0xd49: return " Neoverse N2";
+        case 0xd4a: return " Neoverse E1";
         case 0xd4b: return " Cortex-A78C";
         case 0xd4c: return " Cortex-X1C";
         default: break;

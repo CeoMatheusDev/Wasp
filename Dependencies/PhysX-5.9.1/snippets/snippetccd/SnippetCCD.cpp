@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -8,7 +8,7 @@
 // including linear, raycast and speculative CCD.
 //
 // The scene has two parts:
-// - a simple box stack and a fast mwping sphere. Without (linear) CCD the
+// - a simple box stack and a fast moving sphere. Without (linear) CCD the
 // sphere goes through the box stack. With CCD the sphere hits the stack and
 // the behavior is more convincing.
 // - a simple rotating plank (fixed in space except for one rotation axis)
@@ -224,7 +224,7 @@ static void initScene()
 			registerForRaycastCCD(actor2);
 	}
 
-	// Create a scenario that requires linear CCD: a fast mwping sphere mwping towards a box stack.
+	// Create a scenario that requires linear CCD: a fast moving sphere moving towards a box stack.
 	{
 		PxRigidDynamic* actor = createDynamic(PxTransform(PxVec3(0.0f, 18.0f, 100.0f)), PxSphereGeometry(2.0f), PxVec3(0.0f, 0.0f, -1000.0f), enableLinearCCD, enableSpeculativeCCD);
 	

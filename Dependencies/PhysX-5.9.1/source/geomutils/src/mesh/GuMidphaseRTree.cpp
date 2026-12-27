@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -40,15 +40,15 @@ struct MeshRayCollider
 		bool checkObbIsAligned = true); // perf hint, pass false if obb is rarely axis aligned
 };
 
-class SimpleRayTriWperlap
+class SimpleRayTriOverlap
 {
 public:
-	PX_FORCE_INLINE SimpleRayTriWperlap(const PxVec3& origin, const PxVec3& dir, bool bothSides, PxReal geomEpsilon)
+	PX_FORCE_INLINE SimpleRayTriOverlap(const PxVec3& origin, const PxVec3& dir, bool bothSides, PxReal geomEpsilon)
 		: mOrigin(origin), mDir(dir), mBothSides(bothSides), mGeomEpsilon(geomEpsilon)
 	{
 	}
 
-	PX_FORCE_INLINE PxIntBool wperlap(const PxVec3& vert0, const PxVec3& vert1, const PxVec3& vert2, PxGeomRaycastHit& hit) const
+	PX_FORCE_INLINE PxIntBool overlap(const PxVec3& vert0, const PxVec3& vert1, const PxVec3& vert2, PxGeomRaycastHit& hit) const
 	{
 		if(!intersectRayTriangle(mOrigin, mDir, vert0, vert1, vert2, hit.distance, hit.u, hit.v, !mBothSides, mGeomEpsilon))
 			return false;
@@ -83,9 +83,9 @@ struct RayRTreeCallback : RTree::CallbackRaycast, RTree::Callback
 	const void* mTris;
 	const PxVec3* mVerts;
 	const PxVec3* mInflate;
-	const SimpleRayTriWperlap rayCollider;
+	const SimpleRayTriOverlap rayCollider;
 	PxReal maxT;
-	PxGeomRaycastHit closestHit; // recorded closest hit wper the whole traversal (only for callback mode eCLOSEST)
+	PxGeomRaycastHit closestHit; // recorded closest hit over the whole traversal (only for callback mode eCLOSEST)
 	PxVec3 cv0, cv1, cv2;	// PT: make sure these aren't last in the class, to safely V4Load them
 	PxU32 cis[3];
 	bool hadClosestHit;
@@ -122,7 +122,7 @@ struct RayRTreeCallback : RTree::CallbackRaycast, RTree::Callback
 		}
 	}
 
-	virtual PX_FORCE_INLINE bool processResults(PxU32 NumTouched, PxU32* Touched, PxF32& newMaxT) PX_WPERRIDE
+	virtual PX_FORCE_INLINE bool processResults(PxU32 NumTouched, PxU32* Touched, PxF32& newMaxT) PX_OVERRIDE
 	{
 		PX_ASSERT(NumTouched > 0);
 		// Loop through touched leaves
@@ -146,7 +146,7 @@ struct RayRTreeCallback : RTree::CallbackRaycast, RTree::Callback
 
 				if (tRayTest)
 				{
-					PxIntBool wperlap;
+					PxIntBool overlap;
 					if (tInflate)
 					{
 						// AP: mesh skew is already included here (ray is pre-transformed)
@@ -158,9 +158,9 @@ struct RayRTreeCallback : RTree::CallbackRaycast, RTree::Callback
 						// best normal.
 						const float relativeEpsilon = GU_EPSILON_SAME_DISTANCE * PxMax(1.0f, maxT);
 						FloatV tNear, tFar;
-						wperlap = intersectRayAABB2(
+						overlap = intersectRayAABB2(
 							V3Sub(minB, inflateV), V3Add(maxB, inflateV), rayOriginV, rayDirV, FLoad(maxT+relativeEpsilon), tNear, tFar);
-						if (wperlap)
+						if (overlap)
 						{
 							// can't clip to tFar here because hitting the AABB doesn't guarantee that we can clip
 							// (since we can still miss the actual tri)
@@ -169,8 +169,8 @@ struct RayRTreeCallback : RTree::CallbackRaycast, RTree::Callback
 							tempHit.u = tempHit.v = 0.0f;
 						}
 					} else
-						wperlap = rayCollider.wperlap(v0, v1, v2, tempHit) && tempHit.distance <= maxT;
-					if(!wperlap)
+						overlap = rayCollider.overlap(v0, v1, v2, tempHit) && tempHit.distance <= maxT;
+					if(!overlap)
 						continue;
 				}
 				tempHit.faceIndex = triangleIndex;
@@ -209,7 +209,7 @@ struct RayRTreeCallback : RTree::CallbackRaycast, RTree::Callback
 		return true;
 	}
 
-	virtual bool processResults(PxU32 numTouched, PxU32* touched) PX_WPERRIDE
+	virtual bool processResults(PxU32 numTouched, PxU32* touched) PX_OVERRIDE
 	{
 		PxF32 dummy;
 		return RayRTreeCallback::processResults(numTouched, touched, dummy);
@@ -327,7 +327,7 @@ struct RayMeshColliderCallback  : public MeshHitCallback<PxGeomRaycastHit>
 
 	// return false for early out
 	virtual bool processHit(
-		const PxGeomRaycastHit& lHit, const PxVec3& lp0, const PxVec3& lp1, const PxVec3& lp2, PxReal&, const PxU32*) PX_WPERRIDE
+		const PxGeomRaycastHit& lHit, const PxVec3& lp0, const PxVec3& lp1, const PxVec3& lp2, PxReal&, const PxU32*) PX_OVERRIDE
 	{
 		if(mHitNum == mMaxHits)
 			return false;
@@ -518,7 +518,7 @@ struct IntersectSphereVsMeshCallback : IntersectShapeVsMeshCallback
 	PxVec3					mLocalCenter;	// PT: sphere center in local/mesh space
 
 	virtual PxAgain processHit( // all reported coords are in mesh local space including hit.position
-		const PxGeomRaycastHit& aHit, const PxVec3& av0, const PxVec3& av1, const PxVec3& av2, PxReal&, const PxU32*) PX_WPERRIDE
+		const PxGeomRaycastHit& aHit, const PxVec3& av0, const PxVec3& av1, const PxVec3& av2, PxReal&, const PxU32*) PX_OVERRIDE
 	{
 		const Vec3V v0 = V3LoadU(tScaleIsIdentity ? av0 : mVertexToShapeSkew * av0);
 		const Vec3V v1 = V3LoadU(tScaleIsIdentity ? av1 : mVertexToShapeSkew * (mFlipNormal ? av2 : av1));
@@ -539,10 +539,10 @@ struct IntersectCapsuleVsMeshCallback : IntersectShapeVsMeshCallback
 	virtual	~IntersectCapsuleVsMeshCallback(){}
 
 	Capsule						mLocalCapsule;		// PT: capsule in mesh/local space
-	CapsuleTriangleWperlapData	mParams;
+	CapsuleTriangleOverlapData	mParams;
 
 	virtual PxAgain processHit( // all reported coords are in mesh local space including hit.position
-		const PxGeomRaycastHit& aHit, const PxVec3& av0, const PxVec3& av1, const PxVec3& av2, PxReal&, const PxU32*) PX_WPERRIDE
+		const PxGeomRaycastHit& aHit, const PxVec3& av0, const PxVec3& av1, const PxVec3& av2, PxReal&, const PxU32*) PX_OVERRIDE
 	{
 		bool hit;
 		if(tScaleIsIdentity)
@@ -572,7 +572,7 @@ struct IntersectBoxVsMeshCallback : IntersectShapeVsMeshCallback
 	PxVec3p	mBoxExtents, mBoxCenter;
 
 	virtual PxAgain processHit( // all reported coords are in mesh local space including hit.position
-		const PxGeomRaycastHit& aHit, const PxVec3& av0, const PxVec3& av1, const PxVec3& av2, PxReal&, const PxU32*) PX_WPERRIDE
+		const PxGeomRaycastHit& aHit, const PxVec3& av0, const PxVec3& av1, const PxVec3& av2, PxReal&, const PxU32*) PX_OVERRIDE
 	{
 		PxVec3p v0, v1, v2;
 		if(tScaleIsIdentity)
@@ -859,7 +859,7 @@ bool physx::Gu::sweepBox_MeshGeom_RTREE(const TriangleMesh* mesh, const PxTriang
 	if (!isIdentity)
 		distCoeff = dirLen / distance;
 
-	// Mwpe to AABB space
+	// Move to AABB space
 	PxMat34 worldToBox;
 	computeWorldToBoxMatrix(worldToBox, box);
 

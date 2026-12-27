@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -131,7 +131,7 @@
 // Note that it is the user's responsibility to include the necessary headers before applying these helpers
 // (for example, OmniPvdDefines.h etc.).
 //
-// Last but not least, the helpers in CmOmniPvdAutoGenSetData.h prwpide a way to use this structure to
+// Last but not least, the helpers in CmOmniPvdAutoGenSetData.h provide a way to use this structure to
 // set values of attributes, create class instances etc. An example usage is shown below:
 //
 // OmniPvdContextHandle contextHandle;  // assuming this holds the context the objects belong to
@@ -152,7 +152,7 @@
 // #include "CmOmniPvdAutoGenSetData.h"
 //
 // GetPvdWriterForMyModule() and GetPvdObjectsDescForMyModule() just stand for the logic the user needs
-// to prwpide to access the OmniPvdWriter object and the generated description structure. In the given example,
+// to provide to access the OmniPvdWriter object and the generated description structure. In the given example,
 // the variables "writer" and "regData" need to be assigned but the code to do so will be user specific.
 //
 //
@@ -367,11 +367,11 @@ void addTo_##attributeID##_(OmniPvdWriter& writer, OmniPvdContextHandle contextH
     writer.addToUniqueListAttribute(contextHandle, getObjectHandle(objectRef), attributeID, ptr, sizeof(OmniPvdObjectHandle));                         \
 }                                                                                                                                                      \
                                                                                                                                                        \
-void remwpeFrom_##attributeID##_(OmniPvdWriter& writer, OmniPvdContextHandle contextHandle, const ObjectType& objectRef, const valueType& value) const \
+void removeFrom_##attributeID##_(OmniPvdWriter& writer, OmniPvdContextHandle contextHandle, const ObjectType& objectRef, const valueType& value) const \
 {                                                                                                                                                      \
     const OmniPvdObjectHandle objHandle = reinterpret_cast<OmniPvdObjectHandle>(&value);                                                               \
     const uint8_t* ptr = reinterpret_cast<const uint8_t*>(&objHandle);                                                                                 \
-    writer.remwpeFromUniqueListAttribute(contextHandle, getObjectHandle(objectRef), attributeID, ptr, sizeof(OmniPvdObjectHandle));                    \
+    writer.removeFromUniqueListAttribute(contextHandle, getObjectHandle(objectRef), attributeID, ptr, sizeof(OmniPvdObjectHandle));                    \
 }
 
 

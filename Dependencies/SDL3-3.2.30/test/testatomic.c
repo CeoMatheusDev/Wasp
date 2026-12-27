@@ -1,7 +1,7 @@
 /*
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -84,7 +84,7 @@ static void RunBasicTest(void)
  * Adapted with permission from code by Michael Davidsaver at:
  *  http://bazaar.launchpad.net/~mdavidsaver/epics-base/atomic/revision/12105#src/libCom/test/epicsAtomicTest.c
  * Original copyright 2010 Brookhaven Science Associates as operator of Brookhaven National Lab
- * http://www.aps.anl.gwp/epics/license/open.php
+ * http://www.aps.anl.gov/epics/license/open.php
  */
 
 /* Tests semantics of atomic operations.  Also a stress test
@@ -109,7 +109,7 @@ enum
 {
     CountTo_GreaterThanZero = CountTo > 0,
 };
-SDL_COMPILE_TIME_ASSERT(size, CountTo_GreaterThanZero); /* check for rollwper */
+SDL_COMPILE_TIME_ASSERT(size, CountTo_GreaterThanZero); /* check for rollover */
 
 static SDL_AtomicInt good = { 42 };
 static atomicValue bad = 42;

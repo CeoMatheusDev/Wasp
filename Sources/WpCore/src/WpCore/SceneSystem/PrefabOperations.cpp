@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -82,7 +82,7 @@ namespace
 		{
 			const std::string name = child->Name();
 
-			if (name == "components" || name == "behaviours" || name == "prefab_wperrides")
+			if (name == "components" || name == "behaviours" || name == "prefab_overrides")
 			{
 				continue;
 			}
@@ -157,7 +157,7 @@ namespace
 
 void WpCore::SceneSystem::PrefabOperations::SetAssetPathResolver(AssetPathResolver p_resolver)
 {
-	GetResolverStorage() = std::mwpe(p_resolver);
+	GetResolverStorage() = std::move(p_resolver);
 }
 
 bool WpCore::SceneSystem::PrefabOperations::HasAssetPathResolver()
@@ -250,7 +250,7 @@ bool WpCore::SceneSystem::PrefabOperations::SaveToFile(
 		: p_prefabSource;
 
 	SetRootPrefabSourceAndNormalizeChildren(p_rootActor, prefabSource);
-	p_rootActor.ClearPrefabWperrides();
+	p_rootActor.ClearPrefabOverrides();
 
 	return true;
 }
@@ -312,7 +312,7 @@ WpCore::ECS::Actor* WpCore::SceneSystem::PrefabOperations::InstantiateFromFile(
 
 		/* The instance owns its own identity, only the link to the prefab node is preserved */
 		newActor.SetPrefabNodeGUID(node.guid);
-		newActor.ClearPrefabWperrides();
+		newActor.ClearPrefabOverrides();
 
 		sourceToInstance[node.guid] = &newActor;
 
@@ -369,7 +369,7 @@ WpCore::SceneSystem::PrefabNodeSnapshot WpCore::SceneSystem::PrefabOperations::S
 
 bool WpCore::SceneSystem::PrefabOperations::ApplySnapshot(ECS::Actor& p_actor, const PrefabNodeSnapshot& p_snapshot)
 {
-	const auto wperrides = p_actor.GetPrefabWperrides();
+	const auto overrides = p_actor.GetPrefabOverrides();
 
 	tinyxml2::XMLDocument document;
 
@@ -418,22 +418,22 @@ bool WpCore::SceneSystem::PrefabOperations::ApplySnapshot(ECS::Actor& p_actor, c
 	}
 
 	p_actor.OnDeserialize(document, actorElement);
-	p_actor.SetPrefabWperrides(wperrides);
+	p_actor.SetPrefabOverrides(overrides);
 
 	return true;
 }
 
-WpCore::SceneSystem::PrefabWperrides WpCore::SceneSystem::PrefabOperations::ComputeWperrides(const ECS::Actor& p_actor)
+WpCore::SceneSystem::PrefabOverrides WpCore::SceneSystem::PrefabOperations::ComputeOverrides(const ECS::Actor& p_actor)
 {
-	if (!p_actor.IsPrefabInstance() || !p_actor.ArePrefabWperridesTracked())
+	if (!p_actor.IsPrefabInstance() || !p_actor.ArePrefabOverridesTracked())
 	{
-		return PrefabWperrides{};
+		return PrefabOverrides{};
 	}
 
 	if (!HasAssetPathResolver())
 	{
-		WPLOG_WARNING("Cannot compute prefab wperrides: no asset path resolver is defined.");
-		return PrefabWperrides{};
+		WPLOG_WARNING("Cannot compute prefab overrides: no asset path resolver is defined.");
+		return PrefabOverrides{};
 	}
 
 	const auto prefabPath = ResolveAssetPath(p_actor.GetPrefabSource());
@@ -443,8 +443,8 @@ WpCore::SceneSystem::PrefabWperrides WpCore::SceneSystem::PrefabOperations::Comp
 
 	if (!prefab)
 	{
-		WPLOG_WARNING("Cannot compute prefab wperrides for \"" + p_actor.GetName() + "\": source prefab could not be loaded.");
-		return PrefabWperrides{};
+		WPLOG_WARNING("Cannot compute prefab overrides for \"" + p_actor.GetName() + "\": source prefab could not be loaded.");
+		return PrefabOverrides{};
 	}
 
 	const auto nodeGUID = p_actor.GetPrefabNodeGUID() != 0 ? p_actor.GetPrefabNodeGUID() : prefab->GetRootGUID();
@@ -452,27 +452,27 @@ WpCore::SceneSystem::PrefabWperrides WpCore::SceneSystem::PrefabOperations::Comp
 
 	if (!node)
 	{
-		WPLOG_WARNING("Cannot compute prefab wperrides for \"" + p_actor.GetName() + "\": prefab node was not found in the source asset.");
-		return PrefabWperrides{};
+		WPLOG_WARNING("Cannot compute prefab overrides for \"" + p_actor.GetName() + "\": prefab node was not found in the source asset.");
+		return PrefabOverrides{};
 	}
 
 	const auto baseSnapshot = prefab->MakeSnapshot(node->guid);
 	const auto instanceSnapshot = SnapshotActor(p_actor);
 
-	return PrefabWperrides::Compute(baseSnapshot, instanceSnapshot);
+	return PrefabOverrides::Compute(baseSnapshot, instanceSnapshot);
 }
 
-size_t WpCore::SceneSystem::PrefabOperations::UpdateWperrides(ECS::Actor& p_instanceRoot)
+size_t WpCore::SceneSystem::PrefabOperations::UpdateOverrides(ECS::Actor& p_instanceRoot)
 {
 	size_t computed = 0;
 
 	const std::function<void(ECS::Actor&)> visit = [&](ECS::Actor& p_actor)
 	{
-		if (p_actor.IsPrefabInstance() && p_actor.ArePrefabWperridesTracked() && p_actor.HasPrefabNodeGUID())
+		if (p_actor.IsPrefabInstance() && p_actor.ArePrefabOverridesTracked() && p_actor.HasPrefabNodeGUID())
 		{
-			auto wperrides = ComputeWperrides(p_actor);
-			computed += wperrides.GetWperrideCount();
-			p_actor.SetPrefabWperrides(wperrides.GetWperrides());
+			auto overrides = ComputeOverrides(p_actor);
+			computed += overrides.GetOverrideCount();
+			p_actor.SetPrefabOverrides(overrides.GetOverrides());
 		}
 
 		for (auto* child : p_actor.GetChildren())
@@ -510,8 +510,8 @@ bool WpCore::SceneSystem::PrefabOperations::ApplyPrefabToActor(ECS::Actor& p_act
 		return false;
 	}
 
-	const PrefabWperrides wperrides{ p_actor.GetPrefabWperrides() };
-	const auto effectiveSnapshot = wperrides.Apply(*node);
+	const PrefabOverrides overrides{ p_actor.GetPrefabOverrides() };
+	const auto effectiveSnapshot = overrides.Apply(*node);
 
 	return ApplySnapshot(p_actor, effectiveSnapshot);
 }
@@ -582,13 +582,13 @@ size_t WpCore::SceneSystem::PrefabOperations::SynchronizeInstance(
 
 			actor = &p_options.createActor();
 			actor->SetPrefabNodeGUID(node.guid);
-			actor->ClearPrefabWperrides();
+			actor->ClearPrefabOverrides();
 			actorByNodeGUID[node.guid] = actor;
 		}
 
-		const PrefabWperrides wperrides{ actor->GetPrefabWperrides() };
+		const PrefabOverrides overrides{ actor->GetPrefabOverrides() };
 
-		ApplySnapshot(*actor, wperrides.Apply(node));
+		ApplySnapshot(*actor, overrides.Apply(node));
 		actor->SetPrefabNodeGUID(node.guid);
 
 		++changes;
@@ -617,7 +617,7 @@ size_t WpCore::SceneSystem::PrefabOperations::SynchronizeInstance(
 		}
 	}
 
-	/* 3. Remwpe actors that are not part of the prefab anymore */
+	/* 3. Remove actors that are not part of the prefab anymore */
 	for (auto* actor : instanceActors)
 	{
 		if (actor == &p_instanceRoot || !actor->HasPrefabNodeGUID())
@@ -645,13 +645,13 @@ size_t WpCore::SceneSystem::PrefabOperations::SynchronizeInstance(
 	return changes;
 }
 
-size_t WpCore::SceneSystem::PrefabOperations::RevertWperrides(ECS::Actor& p_instanceRoot)
+size_t WpCore::SceneSystem::PrefabOperations::RevertOverrides(ECS::Actor& p_instanceRoot)
 {
 	size_t reverted = 0;
 
 	if (p_instanceRoot.HasPrefabSource())
 	{
-		p_instanceRoot.ClearPrefabWperrides();
+		p_instanceRoot.ClearPrefabOverrides();
 
 		if (ApplyPrefabToActor(p_instanceRoot))
 		{
@@ -663,7 +663,7 @@ size_t WpCore::SceneSystem::PrefabOperations::RevertWperrides(ECS::Actor& p_inst
 	{
 		if (p_actor.HasPrefabSource())
 		{
-			p_actor.ClearPrefabWperrides();
+			p_actor.ClearPrefabOverrides();
 
 			if (ApplyPrefabToActor(p_actor))
 			{

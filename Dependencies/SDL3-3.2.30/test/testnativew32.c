@@ -1,7 +1,7 @@
 /*
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -65,7 +65,7 @@ CreateWindowNative(int w, int h)
     }
 
     hwnd =
-        CreateWindow(TEXT("SDL Test"), TEXT(""), WS_WPERLAPPEDWINDOW, CW_USEDEFAULT,
+        CreateWindow(TEXT("SDL Test"), TEXT(""), WS_OVERLAPPEDWINDOW, CW_USEDEFAULT,
                      CW_USEDEFAULT, w, h, NULL, NULL, GetModuleHandle(NULL),
                      NULL);
     if (!hwnd) {

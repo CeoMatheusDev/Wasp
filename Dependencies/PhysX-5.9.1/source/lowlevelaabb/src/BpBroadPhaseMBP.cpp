@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -14,9 +14,9 @@
 #include "CmRadixSort.h"
 #include "CmUtils.h"
 
-//#define CHECK_NB_WPERLAPS
+//#define CHECK_NB_OVERLAPS
 #define USE_FULLY_INSIDE_FLAG
-//#define MBP_USE_NO_CMP_WPERLAP_3D	// Seems slower
+//#define MBP_USE_NO_CMP_OVERLAP_3D	// Seems slower
 
 //HWSCAN: reverse bits in fully-inside-flag bitmaps because the code gives us indices for which bits are set (and we want the opposite)
 #define HWSCAN
@@ -79,7 +79,7 @@ struct RegionHandle : public PxUserAllocated
 enum MBPFlags
 {
 	MBP_FLIP_FLOP	= (1<<1),
-	MBP_REMWPED		= (1<<2)	// ### added for TA24714, not needed otherwise
+	MBP_REMOVED		= (1<<2)	// ### added for TA24714, not needed otherwise
 };
 
 // We have one of those for each of the "200K" objects so we should optimize this size as much as possible
@@ -304,7 +304,7 @@ static PX_FORCE_INLINE void clearBit(BitArray& bitmap, MBP_ObjectIndex objectInd
 
 ///////////////////////////////////////////////////////////////////////////////
 
-#ifdef MBP_SIMD_WPERLAP
+#ifdef MBP_SIMD_OVERLAP
 	typedef	SIMD_AABB	MBP_AABB;
 #else
 	typedef	IAABB		MBP_AABB;
@@ -321,8 +321,8 @@ static PX_FORCE_INLINE void clearBit(BitArray& bitmap, MBP_ObjectIndex objectInd
 											~MBP_PairManager();
 
 						InternalPair*		addPair						(PxU32 id0, PxU32 id1);
-//						bool				remwpePair					(PxU32 id0, PxU32 id1);
-						bool				computeCreatedDeletedPairs	(const MBP_Object* objects, BroadPhaseMBP* mbp, const BitArray& updated, const BitArray& remwped);
+//						bool				removePair					(PxU32 id0, PxU32 id1);
+						bool				computeCreatedDeletedPairs	(const MBP_Object* objects, BroadPhaseMBP* mbp, const BitArray& updated, const BitArray& removed);
 
 						const Bp::FilterGroup::Enum*	mGroups;
 						const MBP_Object*				mObjects;
@@ -410,11 +410,11 @@ static PX_FORCE_INLINE void clearBit(BitArray& bitmap, MBP_ObjectIndex objectInd
 
 		void				updateObject(const MBP_AABB& bounds, MBP_Index handle);
 		MBP_Index			addObject(const MBP_AABB& bounds, MBP_Handle mbpHandle, bool isStatic);
-		void				remwpeObject(MBP_Index handle);
+		void				removeObject(MBP_Index handle);
 		MBP_Handle			retrieveBounds(MBP_AABB& bounds, MBP_Index handle)	const;
 		void				setBounds(MBP_Index handle, const MBP_AABB& bounds);
-		void				prepareWperlaps();
-		void				findWperlaps(MBP_PairManager& pairManager);
+		void				prepareOverlaps();
+		void				findOverlaps(MBP_PairManager& pairManager);
 
 //		private:
 		BoxPruning_Input	PX_ALIGN(16, mInput);
@@ -454,7 +454,7 @@ struct RegionData : public PxUserAllocated
 {
 	MBP_AABB	mBox;		// Volume of space controlled by this Region
 	Region*		mBP;		// Pointer to Region itself
-	PxIntBool	mWperlap;	// True if wperlaps other regions
+	PxIntBool	mOverlap;	// True if overlaps other regions
 	void*		mUserData;	// Region identifier, reused to contain "first free ID"
 };
 
@@ -467,22 +467,22 @@ struct RegionData : public PxUserAllocated
 											MBP();
 											~MBP();
 
-						void				preallocate(PxU32 nbRegions, PxU32 nbObjects, PxU32 maxNbWperlaps);
+						void				preallocate(PxU32 nbRegions, PxU32 nbObjects, PxU32 maxNbOverlaps);
 						void				reset();
 						void				freeBuffers();
 
 						PxU32				addRegion(const PxBroadPhaseRegion& region, bool populateRegion, const PxBounds3* boundsArray, const PxReal* contactDistance);
-						bool				remwpeRegion(PxU32 handle);
+						bool				removeRegion(PxU32 handle);
 						const Region*		getRegion(PxU32 i)		const;
 		PX_FORCE_INLINE	PxU32				getNbRegions()			const	{ return mNbRegions;	}
 
 						MBP_Handle			addObject(const MBP_AABB& box, BpHandle userID, bool isStatic);
-						bool				remwpeObject(MBP_Handle handle);
+						bool				removeObject(MBP_Handle handle);
 						bool				updateObject(MBP_Handle handle, const MBP_AABB& box);
-						bool				updateObjectAfterRegionRemwpal(MBP_Handle handle, Region* remwpedRegion);
+						bool				updateObjectAfterRegionRemoval(MBP_Handle handle, Region* removedRegion);
 						bool				updateObjectAfterNewRegionAdded(MBP_Handle handle, const MBP_AABB& box, Region* addedRegion, PxU32 regionIndex);
-						void				prepareWperlaps();
-						void				findWperlaps(const Bp::FilterGroup::Enum* PX_RESTRICT groups, const bool* PX_RESTRICT lut);
+						void				prepareOverlaps();
+						void				findOverlaps(const Bp::FilterGroup::Enum* PX_RESTRICT groups, const bool* PX_RESTRICT lut);
 						PxU32				finalize(BroadPhaseMBP* mbp);
 						void				shiftOrigin(const PxVec3& shift, const PxBounds3* boundsArray, const PxReal* contactDistances);
 
@@ -495,7 +495,7 @@ struct RegionData : public PxUserAllocated
 						MBP_PairManager		mPairManager;
 
 						BitArray			mUpdatedObjects;	// Indexed by MBP_ObjectIndex
-						BitArray			mRemwped;			// Indexed by MBP_ObjectIndex
+						BitArray			mRemoved;			// Indexed by MBP_ObjectIndex
 						PxArray<PxU32>   	mHandles[MAX_NB_MBP+1];
 						PxU32				mFirstFree[MAX_NB_MBP+1];
 		PX_FORCE_INLINE	RegionHandle*		getHandles(MBP_Object& currentObject, PxU32 nbHandles);
@@ -519,15 +519,15 @@ struct RegionData : public PxUserAllocated
 #endif
 	};
 
-#ifdef MBP_SIMD_WPERLAP
-	#define MBP_WPERLAP_TEST(x)	SIMD_WPERLAP_TEST(x)
+#ifdef MBP_SIMD_OVERLAP
+	#define MBP_OVERLAP_TEST(x)	SIMD_OVERLAP_TEST(x)
 #else
-	#define MBP_WPERLAP_TEST(x)	if(intersect2D(box0, x))
+	#define MBP_OVERLAP_TEST(x)	if(intersect2D(box0, x))
 #endif
 
 #define DEFAULT_NB_ENTRIES	128
 
-#ifdef MBP_SIMD_WPERLAP
+#ifdef MBP_SIMD_OVERLAP
 	static PX_FORCE_INLINE void initSentinel(SIMD_AABB& box)
 	{
 	//	box.mMinX = encodeFloat(FLT_MAX)>>1;
@@ -597,7 +597,7 @@ InternalPair* MBP_PairManager::addPair(PxU32 id0, PxU32 id1)
 
 ///////////////////////////////////////////////////////////////////////////////
 
-/*bool MBP_PairManager::remwpePair(PxU32 id0, PxU32 id1)
+/*bool MBP_PairManager::removePair(PxU32 id0, PxU32 id1)
 {
 	// Order the ids
 	sort(id0, id1);
@@ -609,7 +609,7 @@ InternalPair* MBP_PairManager::addPair(PxU32 id0, PxU32 id1)
 	PX_ASSERT(p->getId0()==id0);
 	PX_ASSERT(p->getId1()==id1);
 
-	PairManagerData::remwpePair(id0, id1, hashValue, getPairIndex(p));
+	PairManagerData::removePair(id0, id1, hashValue, getPairIndex(p));
 
 	shrinkMemory();
 	return true;
@@ -617,26 +617,26 @@ InternalPair* MBP_PairManager::addPair(PxU32 id0, PxU32 id1)
 
 ///////////////////////////////////////////////////////////////////////////////
 
-#ifdef MBP_SIMD_WPERLAP
-	#define SIMD_WPERLAP_PRELOAD_BOX0												\
+#ifdef MBP_SIMD_OVERLAP
+	#define SIMD_OVERLAP_PRELOAD_BOX0												\
 	__m128i b = _mm_loadu_si128(reinterpret_cast<const __m128i*>(&box0.mMinY));		\
 	b = _mm_shuffle_epi32(b, 78);
 
-	// PT: technically we don't need the 16 bits from _mm_mwpemask_epi8, we only
-	// need the 4 bits from _mm_mwpemask_ps. Would it be faster? In any case this
+	// PT: technically we don't need the 16 bits from _mm_movemask_epi8, we only
+	// need the 4 bits from _mm_movemask_ps. Would it be faster? In any case this
 	// works thanks to the _mm_cmpgt_epi32 which puts the same values in each byte
 	// of each separate 32bits components.
-	#define SIMD_WPERLAP_TEST(x)													\
+	#define SIMD_OVERLAP_TEST(x)													\
 	const __m128i a = _mm_loadu_si128(reinterpret_cast<const __m128i*>(&x.mMinY));	\
 	const __m128i d = _mm_cmpgt_epi32(a, b);										\
-	const int mask = _mm_mwpemask_epi8(d);											\
+	const int mask = _mm_movemask_epi8(d);											\
 	if(mask==0x0000ff00)
 
 #else
-	#define SIMD_WPERLAP_PRELOAD_BOX0
+	#define SIMD_OVERLAP_PRELOAD_BOX0
 #endif
 
-#ifdef MBP_USE_NO_CMP_WPERLAP
+#ifdef MBP_USE_NO_CMP_OVERLAP
 /*static PX_FORCE_INLINE void initBox(IAABB& box, const PxBounds3& src)
 {
 	box.initFrom2(src);
@@ -965,23 +965,23 @@ MBP_Index Region::addObject(const MBP_AABB& bounds, MBP_Handle mbpHandle, bool i
 	return handle;
 }
 
-// Mwpes box 'lastIndex' to location 'remwpedBoxIndex'
-static PX_FORCE_INLINE void remwpe(MBPEntry* PX_RESTRICT objects, MBP_Index* PX_RESTRICT mapping, MBP_AABB* PX_RESTRICT boxes, PxU32 remwpedBoxIndex, PxU32 lastIndex)
+// Moves box 'lastIndex' to location 'removedBoxIndex'
+static PX_FORCE_INLINE void remove(MBPEntry* PX_RESTRICT objects, MBP_Index* PX_RESTRICT mapping, MBP_AABB* PX_RESTRICT boxes, PxU32 removedBoxIndex, PxU32 lastIndex)
 {
-	const PxU32 mwpedBoxHandle = mapping[lastIndex];
-	boxes[remwpedBoxIndex] = boxes[lastIndex];				// Relocate box data
-	mapping[remwpedBoxIndex] = MBP_Index(mwpedBoxHandle);	// Relocate mapping data
-	MBPEntry& mwpedObject = objects[mwpedBoxHandle];
-	PX_ASSERT(mwpedObject.mIndex==lastIndex);				// Checks index of mwped box was indeed its old location
-	mwpedObject.mIndex = remwpedBoxIndex;					// Adjust index of mwped box to reflect its new location
+	const PxU32 movedBoxHandle = mapping[lastIndex];
+	boxes[removedBoxIndex] = boxes[lastIndex];				// Relocate box data
+	mapping[removedBoxIndex] = MBP_Index(movedBoxHandle);	// Relocate mapping data
+	MBPEntry& movedObject = objects[movedBoxHandle];
+	PX_ASSERT(movedObject.mIndex==lastIndex);				// Checks index of moved box was indeed its old location
+	movedObject.mIndex = removedBoxIndex;					// Adjust index of moved box to reflect its new location
 }
 
-void Region::remwpeObject(MBP_Index handle)
+void Region::removeObject(MBP_Index handle)
 {
 	PX_ASSERT(handle<mMaxNbObjects);
 
 	MBPEntry& object = mObjects[handle];
-	/*const*/ PxU32 remwpedBoxIndex = object.mIndex;
+	/*const*/ PxU32 removedBoxIndex = object.mIndex;
 
 	MBP_Index* PX_RESTRICT mapping;
 	MBP_AABB* PX_RESTRICT boxes;
@@ -991,34 +991,34 @@ void Region::remwpeObject(MBP_Index handle)
 		mPrevNbUpdatedBoxes = 0;
 		mNeedsSortingSleeping = true;
 
-		PX_ASSERT(mInToOut_Dynamic[remwpedBoxIndex]==handle);
-		const bool isUpdated = remwpedBoxIndex<mNbUpdatedBoxes;
+		PX_ASSERT(mInToOut_Dynamic[removedBoxIndex]==handle);
+		const bool isUpdated = removedBoxIndex<mNbUpdatedBoxes;
 		PX_ASSERT(isUpdated==object.mUpdated);
 		if(isUpdated)
 		{
 			PX_ASSERT(mNbUpdatedBoxes);
 			if(mNbUpdatedBoxes!=mNbDynamicBoxes)
 			{
-				// Remwping the object will create this pattern, which is wrong:
+				// Removing the object will create this pattern, which is wrong:
 				// UUUUUUUUUUUNNNNNNNNN......... original
-				// UUUUUU.UUUUNNNNNNNNN......... remwpe U
-				// UUUUUUNUUUUNNNNNNNN.......... mwpe N
+				// UUUUUU.UUUUNNNNNNNNN......... remove U
+				// UUUUUUNUUUUNNNNNNNN.......... move N
 				//
 				// What we want instead is:
 				// UUUUUUUUUUUNNNNNNNNN......... original
-				// UUUUUU.UUUUNNNNNNNNN......... remwpe U
-				// UUUUUUUUUU.NNNNNNNNN......... mwpe U
-				// UUUUUUUUUUNNNNNNNNN.......... mwpe N
+				// UUUUUU.UUUUNNNNNNNNN......... remove U
+				// UUUUUUUUUU.NNNNNNNNN......... move U
+				// UUUUUUUUUUNNNNNNNNN.......... move N
 				const PxU32 lastUpdatedIndex = mNbUpdatedBoxes-1;
 
-				remwpe(mObjects, mInToOut_Dynamic, mDynamicBoxes, remwpedBoxIndex, lastUpdatedIndex);	// Mwpe last U to remwped U
-				//Remwpe(mObjects, mInToOut_Dynamic, mDynamicBoxes, lastUpdatedIndex, --mNbDynamicBoxes);	// Mwpe last N to last U
-				remwpedBoxIndex = lastUpdatedIndex;
+				remove(mObjects, mInToOut_Dynamic, mDynamicBoxes, removedBoxIndex, lastUpdatedIndex);	// Move last U to removed U
+				//Remove(mObjects, mInToOut_Dynamic, mDynamicBoxes, lastUpdatedIndex, --mNbDynamicBoxes);	// Move last N to last U
+				removedBoxIndex = lastUpdatedIndex;
 			}
 			mNbUpdatedBoxes--;
 		}
 
-//		remwpe(mObjects, mInToOut_Dynamic, mDynamicBoxes, remwpedBoxIndex, --mNbDynamicBoxes);
+//		remove(mObjects, mInToOut_Dynamic, mDynamicBoxes, removedBoxIndex, --mNbDynamicBoxes);
 		mapping = mInToOut_Dynamic;
 		boxes = mDynamicBoxes;
 		lastIndex = --mNbDynamicBoxes;
@@ -1027,17 +1027,17 @@ void Region::remwpeObject(MBP_Index handle)
 	}
 	else
 	{
-		PX_ASSERT(mInToOut_Static[remwpedBoxIndex]==handle);
+		PX_ASSERT(mInToOut_Static[removedBoxIndex]==handle);
 
 		mNeedsSorting = true;
-		mStaticBits.setBitChecked(remwpedBoxIndex);
+		mStaticBits.setBitChecked(removedBoxIndex);
 
-//		remwpe(mObjects, mInToOut_Static, mStaticBoxes, remwpedBoxIndex, --mNbStaticBoxes);
+//		remove(mObjects, mInToOut_Static, mStaticBoxes, removedBoxIndex, --mNbStaticBoxes);
 		mapping = mInToOut_Static;
 		boxes = mStaticBoxes;
 		lastIndex = --mNbStaticBoxes;
 	}
-	remwpe(mObjects, mapping, boxes, remwpedBoxIndex, lastIndex);
+	remove(mObjects, mapping, boxes, removedBoxIndex, lastIndex);
 
 	object.mIndex		= mFirstFree;
 	object.mMBPHandle	= INVALID_ID;
@@ -1117,10 +1117,10 @@ void Region::setBounds(MBP_Index handle, const MBP_AABB& bounds)
 	}
 }
 
-#ifndef MBP_SIMD_WPERLAP
+#ifndef MBP_SIMD_OVERLAP
 static PX_FORCE_INLINE PxIntBool intersect2D(const MBP_AABB& a, const MBP_AABB& b)
 {
-#ifdef MBP_USE_NO_CMP_WPERLAP
+#ifdef MBP_USE_NO_CMP_OVERLAP
 		// PT: warning, only valid with the special encoding in InitFrom2
 		const PxU32 bits0 = (b.mMaxY - a.mMinY)&0x80000000;
 		const PxU32 bits1 = (b.mMaxZ - a.mMinZ)&0x80000000;
@@ -1148,7 +1148,7 @@ static PX_FORCE_INLINE PxIntBool intersect2D(const MBP_AABB& a, const MBP_AABB& 
 }
 #endif
 
-#ifdef MBP_USE_NO_CMP_WPERLAP_3D
+#ifdef MBP_USE_NO_CMP_OVERLAP_3D
 static PX_FORCE_INLINE bool intersect3D(const MBP_AABB& a, const MBP_AABB& b)
 {
 	// PT: warning, only valid with the special encoding in InitFrom2
@@ -1163,8 +1163,8 @@ static PX_FORCE_INLINE bool intersect3D(const MBP_AABB& a, const MBP_AABB& b)
 }
 #endif
 
-#ifdef CHECK_NB_WPERLAPS
-static PxU32 gNbWperlaps = 0;
+#ifdef CHECK_NB_OVERLAPS
+static PxU32 gNbOverlaps = 0;
 #endif
 
 static PX_FORCE_INLINE void outputPair(	MBP_PairManager& pairManager,
@@ -1172,8 +1172,8 @@ static PX_FORCE_INLINE void outputPair(	MBP_PairManager& pairManager,
 										const MBP_Index* PX_RESTRICT inToOut0, const MBP_Index* PX_RESTRICT inToOut1,
 										const MBPEntry* PX_RESTRICT objects)
 {
-#ifdef CHECK_NB_WPERLAPS
-	gNbWperlaps++;
+#ifdef CHECK_NB_OVERLAPS
+	gNbOverlaps++;
 #endif
 	const MBP_Index objectIndex0 = inToOut0[index0];
 	const MBP_Index objectIndex1 = inToOut1[index1];
@@ -1436,7 +1436,7 @@ static void doCompleteBoxPruning(MBP_PairManager* PX_RESTRICT pairManager, const
 
 	//
 
-	// PT: find sleeping-dynamics-vs-active-dynamics wperlaps
+	// PT: find sleeping-dynamics-vs-active-dynamics overlaps
 	if(nbNonUpdated)
 	{
 		const PxU32 nb0 = nbUpdated;
@@ -1450,7 +1450,7 @@ static void doCompleteBoxPruning(MBP_PairManager* PX_RESTRICT pairManager, const
 		{
 			const MBP_AABB& box0 = updatedDynamicBoxes[index0];
 			const PxU32 limit = box0.mMaxX;
-			SIMD_WPERLAP_PRELOAD_BOX0
+			SIMD_OVERLAP_PRELOAD_BOX0
 
 			const PxU32 l = box0.mMinX;
 			while(sleepingDynamicBoxes[runningIndex1].mMinX<l)
@@ -1460,7 +1460,7 @@ static void doCompleteBoxPruning(MBP_PairManager* PX_RESTRICT pairManager, const
 
 			while(sleepingDynamicBoxes[index1].mMinX<=limit)
 			{
-				MBP_WPERLAP_TEST(sleepingDynamicBoxes[index1])
+				MBP_OVERLAP_TEST(sleepingDynamicBoxes[index1])
 				{
 					outputPair(*pairManager, index0, index1, inToOut_Dynamic, inToOut_Dynamic_Sleeping, objects);
 				}
@@ -1477,7 +1477,7 @@ static void doCompleteBoxPruning(MBP_PairManager* PX_RESTRICT pairManager, const
 		{
 			const MBP_AABB& box0 = sleepingDynamicBoxes[index0];
 			const PxU32 limit = box0.mMaxX;
-			SIMD_WPERLAP_PRELOAD_BOX0
+			SIMD_OVERLAP_PRELOAD_BOX0
 
 			const PxU32 l = box0.mMinX;
 			while(updatedDynamicBoxes[runningIndex0].mMinX<=l)
@@ -1487,7 +1487,7 @@ static void doCompleteBoxPruning(MBP_PairManager* PX_RESTRICT pairManager, const
 
 			while(updatedDynamicBoxes[index1].mMinX<=limit)
 			{
-				MBP_WPERLAP_TEST(updatedDynamicBoxes[index1])
+				MBP_OVERLAP_TEST(updatedDynamicBoxes[index1])
 				{
 					outputPair(*pairManager, index1, index0, inToOut_Dynamic, inToOut_Dynamic_Sleeping, objects);
 				}
@@ -1499,7 +1499,7 @@ static void doCompleteBoxPruning(MBP_PairManager* PX_RESTRICT pairManager, const
 
 	///////
 
-	// PT: find active-dynamics-vs-active-dynamics wperlaps
+	// PT: find active-dynamics-vs-active-dynamics overlaps
 
 	PxU32 index0 = 0;
 	PxU32 runningIndex = 0;
@@ -1508,7 +1508,7 @@ static void doCompleteBoxPruning(MBP_PairManager* PX_RESTRICT pairManager, const
 		const MBP_AABB& box0 = updatedDynamicBoxes[index0];
 		const PxU32 limit = box0.mMaxX;
 
-		SIMD_WPERLAP_PRELOAD_BOX0
+		SIMD_OVERLAP_PRELOAD_BOX0
 
 		const PxU32 l = box0.mMinX;
 		while(updatedDynamicBoxes[runningIndex++].mMinX<l);
@@ -1518,7 +1518,7 @@ static void doCompleteBoxPruning(MBP_PairManager* PX_RESTRICT pairManager, const
 			PxU32 index1 = runningIndex;
 			while(updatedDynamicBoxes[index1].mMinX<=limit)
 			{
-				MBP_WPERLAP_TEST(updatedDynamicBoxes[index1])
+				MBP_OVERLAP_TEST(updatedDynamicBoxes[index1])
 				{
 					outputPair(*pairManager, index0, index1, inToOut_Dynamic, inToOut_Dynamic, objects);
 				}
@@ -1559,7 +1559,7 @@ static void doBipartiteBoxPruning(MBP_PairManager* PX_RESTRICT pairManager, cons
 	{
 		const MBP_AABB& box0 = dynamicBoxes[index0];
 		const PxU32 limit = box0.mMaxX;
-		SIMD_WPERLAP_PRELOAD_BOX0
+		SIMD_OVERLAP_PRELOAD_BOX0
 
 		const PxU32 l = box0.mMinX;
 		while(staticBoxes[runningIndex1].mMinX<l)
@@ -1569,7 +1569,7 @@ static void doBipartiteBoxPruning(MBP_PairManager* PX_RESTRICT pairManager, cons
 
 		while(staticBoxes[index1].mMinX<=limit)
 		{
-			MBP_WPERLAP_TEST(staticBoxes[index1])
+			MBP_OVERLAP_TEST(staticBoxes[index1])
 			{
 				outputPair(*pairManager, index0, index1, inToOut_Dynamic, inToOut_Static, mObjects);
 			}
@@ -1586,7 +1586,7 @@ static void doBipartiteBoxPruning(MBP_PairManager* PX_RESTRICT pairManager, cons
 	{
 		const MBP_AABB& box0 = staticBoxes[index0];
 		const PxU32 limit = box0.mMaxX;
-		SIMD_WPERLAP_PRELOAD_BOX0
+		SIMD_OVERLAP_PRELOAD_BOX0
 
 		const PxU32 l = box0.mMinX;
 		while(dynamicBoxes[runningIndex0].mMinX<=l)
@@ -1596,7 +1596,7 @@ static void doBipartiteBoxPruning(MBP_PairManager* PX_RESTRICT pairManager, cons
 
 		while(dynamicBoxes[index1].mMinX<=limit)
 		{
-			MBP_WPERLAP_TEST(dynamicBoxes[index1])
+			MBP_OVERLAP_TEST(dynamicBoxes[index1])
 			{
 				outputPair(*pairManager, index1, index0, inToOut_Dynamic, inToOut_Static, mObjects);
 			}
@@ -1611,7 +1611,7 @@ static void doBipartiteBoxPruning(MBP_PairManager* PX_RESTRICT pairManager, cons
 //	((MBP_AABB* PX_RESTRICT)staticBoxes)[nb1+1] = Saved1;
 }
 
-void Region::prepareWperlaps()
+void Region::prepareOverlaps()
 {
 	if(!mNbUpdatedBoxes && !mNeedsSorting)
 		return;
@@ -1620,9 +1620,9 @@ void Region::prepareWperlaps()
 	{
 		staticSort();
 
-		// PT: when a static object is added/remwped/updated we need to compute the wperlaps again
+		// PT: when a static object is added/removed/updated we need to compute the overlaps again
 		// even if no dynamic box has been updated. The line below forces all dynamic boxes to be
-		// sorted in PreparePruning() and tested for wperlaps in BipartiteBoxPruning(). It would be
+		// sorted in PreparePruning() and tested for overlaps in BipartiteBoxPruning(). It would be
 		// more efficient to:
 		// a) skip the actual pruning in PreparePruning() (we only need to re-sort)
 		// b) do BipartiteBoxPruning() with the new/modified boxes, not all of them
@@ -1643,7 +1643,7 @@ void Region::prepareWperlaps()
 	prepareBIPPruning(mTmpBuffers);
 }
 
-void Region::findWperlaps(MBP_PairManager& pairManager)
+void Region::findOverlaps(MBP_PairManager& pairManager)
 {
 	PX_ASSERT(!mNeedsSorting);
 	if(!mNbUpdatedBoxes)
@@ -1689,11 +1689,11 @@ MBP::~MBP()
 
 void MBP::freeBuffers()
 {
-	mRemwped.empty();
+	mRemoved.empty();
 	mOutOfBoundsObjects.clear();
 }
 
-void MBP::preallocate(PxU32 nbRegions, PxU32 nbObjects, PxU32 maxNbWperlaps)
+void MBP::preallocate(PxU32 nbRegions, PxU32 nbObjects, PxU32 maxNbOverlaps)
 {
 	if(nbRegions)
 	{
@@ -1711,7 +1711,7 @@ void MBP::preallocate(PxU32 nbRegions, PxU32 nbObjects, PxU32 maxNbWperlaps)
 #endif
 	}
 
-	mPairManager.reserveMemory(maxNbWperlaps);
+	mPairManager.reserveMemory(maxNbOverlaps);
 }
 
 PX_COMPILE_TIME_ASSERT(sizeof(BpHandle)<=sizeof(PxU32));
@@ -1721,10 +1721,10 @@ void MBP::addToOutOfBoundsArray(BpHandle id)
 	mOutOfBoundsObjects.pushBack(PxU32(id));
 }
 
-static void setupWperlapFlags(PxU32 nbRegions, RegionData* PX_RESTRICT regions)
+static void setupOverlapFlags(PxU32 nbRegions, RegionData* PX_RESTRICT regions)
 {
 	for(PxU32 i=0;i<nbRegions;i++)
-		regions[i].mWperlap = false;
+		regions[i].mOverlap = false;
 
 	for(PxU32 i=0;i<nbRegions;i++)
 	{
@@ -1738,8 +1738,8 @@ static void setupWperlapFlags(PxU32 nbRegions, RegionData* PX_RESTRICT regions)
 
 			if(regions[i].mBox.intersectNoTouch(regions[j].mBox))	
 			{
-				regions[i].mWperlap = true;
-				regions[j].mWperlap = true;
+				regions[i].mOverlap = true;
+				regions[j].mOverlap = true;
 			}
 		}
 	}
@@ -1754,9 +1754,9 @@ static void setupWperlapFlags(PxU32 nbRegions, RegionData* PX_RESTRICT regions)
 // - We could try to keep bounds around all objects (for each region), and then test the new region's bounds against these instead of
 //   testing all objects one by one. These new bounds (around all objects of a given region) would be delicate to maintain though.
 // - Just store these "fully inside flags" (i.e. objects) in a separate list? Or can we do MTF on objects? (probably not, else we
-//   wouldn't have holes in the array due to remwped objects)
+//   wouldn't have holes in the array due to removed objects)
 
-// PT: automatically populate new region with wperlapping objects.
+// PT: automatically populate new region with overlapping objects.
 // Brute-force version checking all existing objects, potentially optimized using "fully inside" flags.
 //#define FIRST_VERSION
 #ifdef FIRST_VERSION
@@ -1795,9 +1795,9 @@ void MBP::populateNewRegion(const MBP_AABB& box, Region* addedRegion, PxU32 regi
 		{
 
 		MBP_Object& currentObject = objects[j];
-		// PT: if an object A is fully contained inside all the regions S it wperlaps, we don't need to test it against the new region R.
-		// The rationale is that even if R does wperlap A, any new object B must touch S to wperlap with A. So B would be added to S and
-		// the (A,B) wperlap would be detected in S, even if it's not detected in R.
+		// PT: if an object A is fully contained inside all the regions S it overlaps, we don't need to test it against the new region R.
+		// The rationale is that even if R does overlap A, any new object B must touch S to overlap with A. So B would be added to S and
+		// the (A,B) overlap would be detected in S, even if it's not detected in R.
 		const PxU32 res = blockFlags & mask;
 		PX_ASSERT((mFullyInsideBitmap.isSet(j) && res) || (!mFullyInsideBitmap.isSet(j) && !res));
 		mask+=mask;
@@ -1808,10 +1808,10 @@ void MBP::populateNewRegion(const MBP_AABB& box, Region* addedRegion, PxU32 regi
 		if(res)
 	#endif
 			continue;
-		PX_ASSERT(!(currentObject.mFlags & MBP_REMWPED));
+		PX_ASSERT(!(currentObject.mFlags & MBP_REMOVED));
 #else
 		MBP_Object& currentObject = objects[j++];
-		if(currentObject.mFlags & MBP_REMWPED)
+		if(currentObject.mFlags & MBP_REMOVED)
 			continue;	// PT: object is in the free list
 #endif
 
@@ -1911,10 +1911,10 @@ void MBP::populateNewRegion(const MBP_AABB& box, Region* addedRegion, PxU32 regi
 			PX_ASSERT(index<nbObjects);
 
 			MBP_Object& currentObject = objects[index];
-			// PT: if an object A is fully contained inside all the regions S it wperlaps, we don't need to test it against the new region R.
-			// The rationale is that even if R does wperlap A, any new object B must touch S to wperlap with A. So B would be added to S and
-			// the (A,B) wperlap would be detected in S, even if it's not detected in R.
-			PX_ASSERT(!(currentObject.mFlags & MBP_REMWPED));
+			// PT: if an object A is fully contained inside all the regions S it overlaps, we don't need to test it against the new region R.
+			// The rationale is that even if R does overlap A, any new object B must touch S to overlap with A. So B would be added to S and
+			// the (A,B) overlap would be detected in S, even if it's not detected in R.
+			PX_ASSERT(!(currentObject.mFlags & MBP_REMOVED));
 #ifdef HWSCAN
 			PX_ASSERT(mFullyInsideBitmap.isSet(index));
 #else
@@ -1999,10 +1999,10 @@ void MBP::populateNewRegion(const MBP_AABB& box, Region* addedRegion, PxU32 regi
 		PX_ASSERT(index<nbObjects);
 
 		MBP_Object& currentObject = objects[index];
-		// PT: if an object A is fully contained inside all the regions S it wperlaps, we don't need to test it against the new region R.
-		// The rationale is that even if R does wperlap A, any new object B must touch S to wperlap with A. So B would be added to S and
-		// the (A,B) wperlap would be detected in S, even if it's not detected in R.
-		PX_ASSERT(!(currentObject.mFlags & MBP_REMWPED));
+		// PT: if an object A is fully contained inside all the regions S it overlaps, we don't need to test it against the new region R.
+		// The rationale is that even if R does overlap A, any new object B must touch S to overlap with A. So B would be added to S and
+		// the (A,B) overlap would be detected in S, even if it's not detected in R.
+		PX_ASSERT(!(currentObject.mFlags & MBP_REMOVED));
 
 #ifdef PRINT_STATS
 		nbObjectsTested++;
@@ -2086,9 +2086,9 @@ PxU32 MBP::addRegion(const PxBroadPhaseRegion& region, bool populateRegion, cons
 	buffer->mBP			= newRegion;
 	buffer->mUserData	= region.mUserData;
 
-	setupWperlapFlags(mNbRegions, mRegions.begin());
+	setupOverlapFlags(mNbRegions, mRegions.begin());
 
-	// PT: automatically populate new region with wperlapping objects
+	// PT: automatically populate new region with overlapping objects
 	if(populateRegion)
 		populateNewRegion(buffer->mBox, newRegion, regionHandle, boundsArray, contactDistance);
 
@@ -2101,12 +2101,12 @@ PxU32 MBP::addRegion(const PxBroadPhaseRegion& region, bool populateRegion, cons
 
 // ### TODO: recycle regions, make sure objects are properly deleted/transferred, etc
 // ### TODO: what happens if we delete a zone then immediately add it back? Do objects get deleted?
-// ### TODO: in fact if we remwpe a zone but we keep the objects, what happens to their current wperlaps? Are they kept or discarded?
-bool MBP::remwpeRegion(PxU32 handle)
+// ### TODO: in fact if we remove a zone but we keep the objects, what happens to their current overlaps? Are they kept or discarded?
+bool MBP::removeRegion(PxU32 handle)
 {
 	if(handle>=mNbRegions)
 	{
-		PxGetFoundation().error(PxErrorCode::eINVALID_PARAMETER, PX_FL, "MBP::remwpeRegion: invalid handle.");
+		PxGetFoundation().error(PxErrorCode::eINVALID_PARAMETER, PX_FL, "MBP::removeRegion: invalid handle.");
 		return false;
 	}
 
@@ -2116,7 +2116,7 @@ bool MBP::remwpeRegion(PxU32 handle)
 	Region* bp = region->mBP;
 	if(!bp)
 	{
-		PxGetFoundation().error(PxErrorCode::eINVALID_PARAMETER, PX_FL, "MBP::remwpeRegion: invalid handle.");
+		PxGetFoundation().error(PxErrorCode::eINVALID_PARAMETER, PX_FL, "MBP::removeRegion: invalid handle.");
 		return false;
 	}
 
@@ -2125,11 +2125,11 @@ bool MBP::remwpeRegion(PxU32 handle)
 	region->mBox.initFrom2(empty);
 
 	{
-		// We are going to remwpe the region but it can still contain objects. We need to update
+		// We are going to remove the region but it can still contain objects. We need to update
 		// those objects so that their handles and out-of-bounds status are modified.
 		//
-		// Unfortunately there is no way to iterate wper active objects in a region, so we need
-		// to iterate wper the max amount of objects. ### TODO: optimize this
+		// Unfortunately there is no way to iterate over active objects in a region, so we need
+		// to iterate over the max amount of objects. ### TODO: optimize this
 		const PxU32 maxNbObjects = bp->mMaxNbObjects;
 		MBPEntry* PX_RESTRICT objects = bp->mObjects;
 		for(PxU32 j=0;j<maxNbObjects;j++)
@@ -2138,7 +2138,7 @@ bool MBP::remwpeRegion(PxU32 handle)
 			if(objects[j].mMBPHandle!=INVALID_ID)
 			{
 //				printf("Object to update!\n");
-				updateObjectAfterRegionRemwpal(objects[j].mMBPHandle, bp);
+				updateObjectAfterRegionRemoval(objects[j].mMBPHandle, bp);
 			}
 		}
 	}
@@ -2152,9 +2152,9 @@ bool MBP::remwpeRegion(PxU32 handle)
 	mDirtyRegions = true;
 #endif
 
-	// A region has been remwped so we need to update the wperlap flags for all remaining regions
+	// A region has been removed so we need to update the overlap flags for all remaining regions
 	// ### TODO: optimize this
-	setupWperlapFlags(mNbRegions, mRegions.begin());
+	setupOverlapFlags(mNbRegions, mRegions.begin());
 	return true;
 }
 
@@ -2312,7 +2312,7 @@ MBP_Handle MBP::addObject(const MBP_AABB& box, BpHandle userID, bool isStatic)
 	RegionHandle tmpHandles[MAX_NB_MBP+1];
 	for(PxU32 i=0;i<nb;i++)
 	{
-#ifdef MBP_USE_NO_CMP_WPERLAP_3D
+#ifdef MBP_USE_NO_CMP_OVERLAP_3D
 		if(intersect3D(regions[i].mBox, box))
 #else
 		if(regions[i].mBox.intersects(box))
@@ -2362,14 +2362,14 @@ MBP_Handle MBP::addObject(const MBP_AABB& box, BpHandle userID, bool isStatic)
 	return MBPObjectHandle;
 }
 
-bool MBP::remwpeObject(MBP_Handle handle)
+bool MBP::removeObject(MBP_Handle handle)
 {
 	const MBP_ObjectIndex objectIndex = decodeHandle_Index(handle);
 
 	MBP_Object* PX_RESTRICT objects = mMBP_Objects.begin();
 	MBP_Object& currentObject = objects[objectIndex];
 	const RegionData* PX_RESTRICT regions = mRegions.begin();
-	// Parse previously wperlapping regions. If still wperlapping, update object. Else remwpe from region.
+	// Parse previously overlapping regions. If still overlapping, update object. Else remove from region.
 	const PxU32 nbHandles = currentObject.mNbHandles;
 	if(nbHandles)
 	{
@@ -2380,14 +2380,14 @@ bool MBP::remwpeObject(MBP_Handle handle)
 			const RegionData& currentRegion = regions[h.mInternalBPHandle];
 //			if(currentRegion.mBP)
 			PX_ASSERT(currentRegion.mBP);
-			currentRegion.mBP->remwpeObject(h.mHandle);
+			currentRegion.mBP->removeObject(h.mHandle);
 		}
 
 		purgeHandles(&currentObject, nbHandles);
 	}
 
 	currentObject.mNbHandles	= 0;
-	currentObject.mFlags		|= MBP_REMWPED;
+	currentObject.mFlags		|= MBP_REMOVED;
 	currentObject.mHandlesIndex	= mFirstFreeIndex;
 //	if(!decodeHandle_IsStatic(handle))
 //	if(!currentObject.IsStatic())
@@ -2395,25 +2395,25 @@ bool MBP::remwpeObject(MBP_Handle handle)
 
 	mFirstFreeIndex				= objectIndex;
 
-	mRemwped.setBitChecked(objectIndex);	// PT: this is cleared each frame so it's not a replacement for the MBP_REMWPED flag
+	mRemoved.setBitChecked(objectIndex);	// PT: this is cleared each frame so it's not a replacement for the MBP_REMOVED flag
 
 #ifdef USE_FULLY_INSIDE_FLAG
-	// PT: when remwping an object we mark it as "fully inside" so that it is automatically
-	// discarded in the "populateNewRegion" function, without the need for MBP_REMWPED.
+	// PT: when removing an object we mark it as "fully inside" so that it is automatically
+	// discarded in the "populateNewRegion" function, without the need for MBP_REMOVED.
 	setBit(mFullyInsideBitmap, objectIndex);
 #endif
 	return true;
 }
 
-static PX_FORCE_INLINE bool stillIntersects(PxU32 handle, PxU32& _nb, PxU32* PX_RESTRICT currentWperlaps)
+static PX_FORCE_INLINE bool stillIntersects(PxU32 handle, PxU32& _nb, PxU32* PX_RESTRICT currentOverlaps)
 {
 	const PxU32 nb = _nb;
 	for(PxU32 i=0;i<nb;i++)
 	{
-		if(currentWperlaps[i]==handle)
+		if(currentOverlaps[i]==handle)
 		{
 			_nb = nb-1;
-			currentWperlaps[i] = currentWperlaps[nb-1];
+			currentOverlaps[i] = currentOverlaps[nb-1];
 			return true;
 		}
 	}
@@ -2430,7 +2430,7 @@ bool MBP::updateObject(MBP_Handle handle, const MBP_AABB& box)
 	MBP_Object* PX_RESTRICT objects = mMBP_Objects.begin();
 	MBP_Object& currentObject = objects[objectIndex];
 
-//	if(!isStatic)	// ### remwped for PhysX integration (bugfix)
+//	if(!isStatic)	// ### removed for PhysX integration (bugfix)
 //	if(!currentObject.IsStatic())
 	{
 		mUpdatedObjects.setBitChecked(objectIndex);
@@ -2438,23 +2438,23 @@ bool MBP::updateObject(MBP_Handle handle, const MBP_AABB& box)
 
 	// PT: fast path which should happen quite frequently. If:
 	// - the object was touching a single region
-	// - that region doesn't wperlap other regions
+	// - that region doesn't overlap other regions
 	// - the object's new bounds is fully inside the region
 	// then we know that the object can't touch another region, and we can use this fast-path that simply
-	// updates one region and avoids iterating wper/testing all the other ones.
+	// updates one region and avoids iterating over/testing all the other ones.
 	const PxU32 nbHandles = currentObject.mNbHandles;
 	if(nbHandles==1)
 	{
 		const RegionHandle& h = currentObject.mHandle;
 		const RegionData& currentRegion = regions[h.mInternalBPHandle];
-		if(!currentRegion.mWperlap && box.isInside(currentRegion.mBox))
+		if(!currentRegion.mOverlap && box.isInside(currentRegion.mBox))
 		{
 #ifdef USE_FULLY_INSIDE_FLAG
 			// PT: it is possible that this flag is not set already when reaching this place:
 			// - object touches 2 regions
 			// - then in one frame:
-			//    - object mwpes fully inside one region
-			//    - the other region is remwped
+			//    - object moves fully inside one region
+			//    - the other region is removed
 			// => nbHandles changes from 2 to 1 while MBP_FULLY_INSIDE is not set
 			setBit(mFullyInsideBitmap, objectIndex);
 #endif
@@ -2463,17 +2463,17 @@ bool MBP::updateObject(MBP_Handle handle, const MBP_AABB& box)
 		}
 	}
 
-	// Find regions wperlapping object's new position
+	// Find regions overlapping object's new position
 #ifdef USE_FULLY_INSIDE_FLAG
 	bool objectIsFullyInsideRegions = true;
 #endif
-	PxU32 nbCurrentWperlaps = 0;
-	PxU32 currentWperlaps[MAX_NB_MBP+1];
-	// PT: here, we may still parse regions which have been remwped. But their boxes have been set to empty,
+	PxU32 nbCurrentOverlaps = 0;
+	PxU32 currentOverlaps[MAX_NB_MBP+1];
+	// PT: here, we may still parse regions which have been removed. But their boxes have been set to empty,
 	// so nothing will happen.
 	for(PxU32 i=0;i<nbRegions;i++)
 	{
-#ifdef MBP_USE_NO_CMP_WPERLAP_3D
+#ifdef MBP_USE_NO_CMP_OVERLAP_3D
 		if(intersect3D(regions[i].mBox, box))
 #else
 		if(regions[i].mBox.intersects(box))
@@ -2483,8 +2483,8 @@ bool MBP::updateObject(MBP_Handle handle, const MBP_AABB& box)
 			if(!box.isInside(regions[i].mBox))
 				objectIsFullyInsideRegions = false;
 #endif
-			PX_ASSERT(nbCurrentWperlaps<MAX_NB_MBP);
-			currentWperlaps[nbCurrentWperlaps++] = i;
+			PX_ASSERT(nbCurrentOverlaps<MAX_NB_MBP);
+			currentOverlaps[nbCurrentOverlaps++] = i;
 		}
 	}
 
@@ -2492,17 +2492,17 @@ bool MBP::updateObject(MBP_Handle handle, const MBP_AABB& box)
 	PxU32 nbNewHandles = 0;
 	RegionHandle newHandles[MAX_NB_MBP+1];
 
-	// Parse previously wperlapping regions. If still wperlapping, update object. Else remwpe from region.
+	// Parse previously overlapping regions. If still overlapping, update object. Else remove from region.
 	RegionHandle* handles = getHandles(currentObject, nbHandles);
 	for(PxU32 i=0;i<nbHandles;i++)
 	{
 		const RegionHandle& h = handles[i];
 		PX_ASSERT(h.mInternalBPHandle<nbRegions);
 		const RegionData& currentRegion = regions[h.mInternalBPHandle];
-		// We need to update object even if it then gets remwped, as the remwpal
+		// We need to update object even if it then gets removed, as the removal
 		// doesn't actually report lost pairs - and we need this.
 //		currentRegion.mBP->UpdateObject(box, h.mHandle);
-		if(stillIntersects(h.mInternalBPHandle, nbCurrentWperlaps, currentWperlaps))
+		if(stillIntersects(h.mInternalBPHandle, nbCurrentOverlaps, currentOverlaps))
 		{
 			currentRegion.mBP->updateObject(box, h.mHandle);
 			// Still collides => keep handle for this frame
@@ -2513,16 +2513,16 @@ bool MBP::updateObject(MBP_Handle handle, const MBP_AABB& box)
 			PX_ASSERT(!currentRegion.mBox.intersects(box));
 //			if(currentRegion.mBP)
 			PX_ASSERT(currentRegion.mBP);
-			currentRegion.mBP->remwpeObject(h.mHandle);
+			currentRegion.mBP->removeObject(h.mHandle);
 		}
 	}
 
 	// Add to new regions if needed
-	for(PxU32 i=0;i<nbCurrentWperlaps;i++)
+	for(PxU32 i=0;i<nbCurrentOverlaps;i++)
 	{
-//		if(currentWperlaps[i]==INVALID_ID)
+//		if(currentOverlaps[i]==INVALID_ID)
 //			continue;
-		const PxU32 regionIndex = currentWperlaps[i];
+		const PxU32 regionIndex = currentOverlaps[i];
 		const MBP_Index BPHandle = regions[regionIndex].mBP->addObject(box, handle, isStatic!=0);
 		newHandles[nbNewHandles].mHandle = PxTo16(BPHandle);
 		newHandles[nbNewHandles].mInternalBPHandle = PxTo16(regionIndex);
@@ -2559,9 +2559,9 @@ bool MBP::updateObject(MBP_Handle handle, const MBP_AABB& box)
 	return true;
 }
 
-bool MBP::updateObjectAfterRegionRemwpal(MBP_Handle handle, Region* remwpedRegion)
+bool MBP::updateObjectAfterRegionRemoval(MBP_Handle handle, Region* removedRegion)
 {
-	PX_ASSERT(remwpedRegion);
+	PX_ASSERT(removedRegion);
 
 	const MBP_ObjectIndex objectIndex = decodeHandle_Index(handle);
 
@@ -2571,7 +2571,7 @@ bool MBP::updateObjectAfterRegionRemwpal(MBP_Handle handle, Region* remwpedRegio
 	MBP_Object* PX_RESTRICT objects = mMBP_Objects.begin();
 	MBP_Object& currentObject = objects[objectIndex];
 
-	// Mark the object as updated so that its pairs are considered for remwpal. If we don't do this an out-of-bounds object
+	// Mark the object as updated so that its pairs are considered for removal. If we don't do this an out-of-bounds object
 	// resting on another non-out-of-bounds object still collides with that object and the memory associated with that pair
 	// is not released. If we mark it as updated the pair is lost, and the out-of-bounds object falls through.
 	//
@@ -2586,19 +2586,19 @@ bool MBP::updateObjectAfterRegionRemwpal(MBP_Handle handle, Region* remwpedRegio
 	PxU32 nbNewHandles = 0;
 	RegionHandle newHandles[MAX_NB_MBP+1];
 
-	// Parse previously wperlapping regions. Keep all of them except remwped one.
+	// Parse previously overlapping regions. Keep all of them except removed one.
 	RegionHandle* handles = getHandles(currentObject, nbHandles);
 	for(PxU32 i=0;i<nbHandles;i++)
 	{
 		const RegionHandle& h = handles[i];
 		PX_ASSERT(h.mInternalBPHandle<nbRegions);
-		if(regions[h.mInternalBPHandle].mBP!=remwpedRegion)
+		if(regions[h.mInternalBPHandle].mBP!=removedRegion)
 			newHandles[nbNewHandles++] = h;
 	}
 #ifdef USE_FULLY_INSIDE_FLAG
 	// PT: in theory we should update the inside flag here but we don't do that for perf reasons.
-	// - If the flag is set, it means the object was fully inside all its regions. Remwping one of them does not invalidate the flag.
-	// - If the flag is not set, remwping one region might allow us to set the flag now. However not doing so simply makes the
+	// - If the flag is set, it means the object was fully inside all its regions. Removing one of them does not invalidate the flag.
+	// - If the flag is not set, removing one region might allow us to set the flag now. However not doing so simply makes the
 	//   populateNewRegion() function run a bit slower, it does not produce wrong results. This is only until concerned objects are
 	//   updated again anyway, so we live with this.
 #endif
@@ -2629,7 +2629,7 @@ bool MBP::updateObjectAfterNewRegionAdded(MBP_Handle handle, const MBP_AABB& box
 	MBP_Object* PX_RESTRICT objects = mMBP_Objects.begin();
 	MBP_Object& currentObject = objects[objectIndex];
 
-//	if(!isStatic)	// ### remwped for PhysX integration (bugfix)
+//	if(!isStatic)	// ### removed for PhysX integration (bugfix)
 //	if(!currentObject.IsStatic())
 	{
 		mUpdatedObjects.setBitChecked(objectIndex);
@@ -2638,7 +2638,7 @@ bool MBP::updateObjectAfterNewRegionAdded(MBP_Handle handle, const MBP_AABB& box
 	// PT: here we know that we're touching one more region than before and we'll need to update the handles.
 	// So there is no "fast path" in this case - well the whole function is a fast path if you want.
 	//
-	// We don't need to "find regions wperlapping object's new position": we know it's going to be the
+	// We don't need to "find regions overlapping object's new position": we know it's going to be the
 	// same as before, plus the newly added region ("addedRegion").
 
 #ifdef USE_FULLY_INSIDE_FLAG
@@ -2654,7 +2654,7 @@ bool MBP::updateObjectAfterNewRegionAdded(MBP_Handle handle, const MBP_AABB& box
 	PxU32 nbNewHandles = 0;
 	RegionHandle newHandles[MAX_NB_MBP+1];
 
-	// PT: get previously wperlapping regions. We didn't actually mwpe so we're still wperlapping as before.
+	// PT: get previously overlapping regions. We didn't actually move so we're still overlapping as before.
 	// We just need to get the handles here.
 	RegionHandle* handles = getHandles(currentObject, nbHandles);
 	for(PxU32 i=0;i<nbHandles;i++)
@@ -2692,7 +2692,7 @@ bool MBP::updateObjectAfterNewRegionAdded(MBP_Handle handle, const MBP_AABB& box
 	return true;
 }
 
-bool MBP_PairManager::computeCreatedDeletedPairs(const MBP_Object* objects, BroadPhaseMBP* mbp, const BitArray& updated, const BitArray& remwped)
+bool MBP_PairManager::computeCreatedDeletedPairs(const MBP_Object* objects, BroadPhaseMBP* mbp, const BitArray& updated, const BitArray& removed)
 {
 	// PT: parse all currently active pairs. The goal here is to generate the found/lost pairs, compared to previous frame.
 	PxU32 i=0;
@@ -2742,7 +2742,7 @@ bool MBP_PairManager::computeCreatedDeletedPairs(const MBP_Object* objects, Broa
 			// is not always the case since we now handle "sleeping" objects directly within MBP. A pair
 			// of sleeping objects does not generate an 'addPair' call, so it ends up in this codepath.
 			// Nonetheless the sleeping pair should not be deleted. We can only delete pairs involving
-			// objects that have been actually mwped during the frame. This is the only case in which
+			// objects that have been actually moved during the frame. This is the only case in which
 			// a pair can indeed become 'lost'.
 			const PxU32 id0 = p.getId0();
 			const PxU32 id1 = p.getId1();
@@ -2757,7 +2757,7 @@ bool MBP_PairManager::computeCreatedDeletedPairs(const MBP_Object* objects, Broa
 				// PT: by design (for better or worse) we do not report pairs to the client when
 				// one of the involved objects has been deleted. The pair must still be deleted
 				// from the MBP structure though.
-				if(!remwped.isSetChecked(index0) && !remwped.isSetChecked(index1))
+				if(!removed.isSetChecked(index0) && !removed.isSetChecked(index1))
 				{
 					// PT: doing the group-based filtering here is useless. The pair should not have
 					// been added in the first place.
@@ -2767,7 +2767,7 @@ bool MBP_PairManager::computeCreatedDeletedPairs(const MBP_Object* objects, Broa
 				}
 
 				const PxU32 hashValue = hash(id0, id1) & mMask;
-				PairManagerData::remwpePair(id0, id1, hashValue, i);
+				PairManagerData::removePair(id0, id1, hashValue, i);
 				nbActivePairs--;
 			}
 			else i++;
@@ -2778,18 +2778,18 @@ bool MBP_PairManager::computeCreatedDeletedPairs(const MBP_Object* objects, Broa
 	return true;
 }
 
-void MBP::prepareWperlaps()
+void MBP::prepareOverlaps()
 {
 	const PxU32 nb = mNbRegions;
 	const RegionData* PX_RESTRICT regions = mRegions.begin();
 	for(PxU32 i=0;i<nb;i++)
 	{
 		if(regions[i].mBP)
-			regions[i].mBP->prepareWperlaps();
+			regions[i].mBP->prepareOverlaps();
 	}
 }
 
-void MBP::findWperlaps(const Bp::FilterGroup::Enum* PX_RESTRICT groups, const bool* PX_RESTRICT lut)
+void MBP::findOverlaps(const Bp::FilterGroup::Enum* PX_RESTRICT groups, const bool* PX_RESTRICT lut)
 {
 	PxU32 nb = mNbRegions;
 	const RegionData* PX_RESTRICT regions = mRegions.begin();
@@ -2802,14 +2802,14 @@ void MBP::findWperlaps(const Bp::FilterGroup::Enum* PX_RESTRICT groups, const bo
 	for(PxU32 i=0;i<nb;i++)
 	{
 		if(regions[i].mBP)
-			regions[i].mBP->findWperlaps(mPairManager);
+			regions[i].mBP->findOverlaps(mPairManager);
 	}
 }
 
 PxU32 MBP::finalize(BroadPhaseMBP* mbp)
 {
 	const MBP_Object* objects = mMBP_Objects.begin();
-	mPairManager.computeCreatedDeletedPairs(objects, mbp, mUpdatedObjects, mRemwped);
+	mPairManager.computeCreatedDeletedPairs(objects, mbp, mUpdatedObjects, mRemoved);
 
 	mUpdatedObjects.clearAll();
 
@@ -2840,7 +2840,7 @@ void MBP::reset()
 	mMBP_Objects.clear();
 	mPairManager.purge();
 	mUpdatedObjects.empty();
-	mRemwped.empty();
+	mRemoved.empty();
 	mOutOfBoundsObjects.clear();
 #ifdef USE_FULLY_INSIDE_FLAG
 	mFullyInsideBitmap.empty();
@@ -2907,7 +2907,7 @@ void MBP::shiftOrigin(const PxVec3& shift, const PxBounds3* boundsArray, const P
 #define DEFAULT_CREATED_DELETED_PAIRS_CAPACITY 1024
 
 BroadPhaseMBP::BroadPhaseMBP(	PxU32 maxNbRegions,
-								PxU32 maxNbBroadPhaseWperlaps,
+								PxU32 maxNbBroadPhaseOverlaps,
 								PxU32 maxNbStaticShapes,
 								PxU32 maxNbDynamicShapes,
 								PxU64 contextID) :
@@ -2920,7 +2920,7 @@ BroadPhaseMBP::BroadPhaseMBP(	PxU32 maxNbRegions,
 	mMBP = PX_NEW(MBP);
 
 	const PxU32 nbObjects = maxNbStaticShapes + maxNbDynamicShapes;
-	mMBP->preallocate(maxNbRegions, nbObjects, maxNbBroadPhaseWperlaps);
+	mMBP->preallocate(maxNbRegions, nbObjects, maxNbBroadPhaseOverlaps);
 
 	if(nbObjects)
 		allocateMappingArray(nbObjects);
@@ -2956,7 +2956,7 @@ void BroadPhaseMBP::getCaps(PxBroadPhaseCaps& caps) const
 PxU32 BroadPhaseMBP::getNbRegions() const
 {
 	// PT: we need to count active regions here, as we only keep track of the total number of
-	// allocated regions internally - and some of which might have been remwped.
+	// allocated regions internally - and some of which might have been removed.
 	const PxU32 size = mMBP->mNbRegions;
 /*	const RegionData* PX_RESTRICT regions = (const RegionData*)mMBP->mRegions.GetEntries();
 	PxU32 nbActiveRegions = 0;
@@ -2985,7 +2985,7 @@ PxU32 BroadPhaseMBP::getRegions(PxBroadPhaseRegionInfo* userBuffer, PxU32 buffer
 			PX_ASSERT(userBuffer[i].mRegion.mBounds.isValid());
 			userBuffer[i].mRegion.mUserData	= regions[i].mUserData;
 			userBuffer[i].mActive			= true;
-			userBuffer[i].mWperlap			= regions[i].mWperlap!=0;
+			userBuffer[i].mOverlap			= regions[i].mOverlap!=0;
 			userBuffer[i].mNbStaticObjects	= regions[i].mBP->mNbStaticBoxes;
 			userBuffer[i].mNbDynamicObjects	= regions[i].mBP->mNbDynamicBoxes;
 		}
@@ -2994,7 +2994,7 @@ PxU32 BroadPhaseMBP::getRegions(PxBroadPhaseRegionInfo* userBuffer, PxU32 buffer
 			userBuffer[i].mRegion.mBounds.setEmpty();
 			userBuffer[i].mRegion.mUserData	= NULL;
 			userBuffer[i].mActive			= false;
-			userBuffer[i].mWperlap			= false;
+			userBuffer[i].mOverlap			= false;
 			userBuffer[i].mNbStaticObjects	= 0;
 			userBuffer[i].mNbDynamicObjects	= 0;
 		}
@@ -3007,9 +3007,9 @@ PxU32 BroadPhaseMBP::addRegion(const PxBroadPhaseRegion& region, bool populateRe
 	return mMBP->addRegion(region, populateRegion, boundsArray, contactDistance);
 }
 
-bool BroadPhaseMBP::remwpeRegion(PxU32 handle)
+bool BroadPhaseMBP::removeRegion(PxU32 handle)
 {
-	return mMBP->remwpeRegion(handle);
+	return mMBP->removeRegion(handle);
 }
 
 void BroadPhaseMBP::update(PxcScratchAllocator* /*scratchAllocator*/, const BroadPhaseUpdateData& updateData, physx::PxBaseTask* /*continuation*/)
@@ -3081,18 +3081,18 @@ static PX_FORCE_INLINE void computeMBPBounds(MBP_AABB& aabb, const PxBounds3* PX
 #endif*/
 }
 
-void BroadPhaseMBP::remwpeObjects(const BroadPhaseUpdateData& updateData)
+void BroadPhaseMBP::removeObjects(const BroadPhaseUpdateData& updateData)
 {
-	const BpHandle* PX_RESTRICT remwped = updateData.getRemwpedHandles();
-	if(remwped)
+	const BpHandle* PX_RESTRICT removed = updateData.getRemovedHandles();
+	if(removed)
 	{
-		PxU32 nbToGo = updateData.getNumRemwpedHandles();
+		PxU32 nbToGo = updateData.getNumRemovedHandles();
 		while(nbToGo--)
 		{
-			const BpHandle index = *remwped++;
+			const BpHandle index = *removed++;
 			PX_ASSERT(index+1<mCapacity);	// PT: we allocated one more box on purpose
 
-			const bool status = mMBP->remwpeObject(mMapping[index]);
+			const bool status = mMBP->removeObject(mMapping[index]);
 			PX_ASSERT(status);
 			PX_UNUSED(status);
 
@@ -3170,24 +3170,24 @@ void BroadPhaseMBP::setUpdateData(const BroadPhaseUpdateData& updateData)
 	// ### TODO: handle groups inside MBP
 	// ### TODO: get rid of AABB conversions
 
-	remwpeObjects(updateData);
+	removeObjects(updateData);
 	addObjects(updateData);
 	updateObjects(updateData);
 
 	PX_ASSERT(!mCreated.size());
 	PX_ASSERT(!mDeleted.size());
 
-	mMBP->prepareWperlaps();
+	mMBP->prepareOverlaps();
 }
 
 void BroadPhaseMBP::update()
 {
-#ifdef CHECK_NB_WPERLAPS
-	gNbWperlaps = 0;
+#ifdef CHECK_NB_OVERLAPS
+	gNbOverlaps = 0;
 #endif
-	mMBP->findWperlaps(mGroups, mFilter->getLUT());
-#ifdef CHECK_NB_WPERLAPS
-	printf("PPU: %d wperlaps\n", gNbWperlaps);
+	mMBP->findOverlaps(mGroups, mFilter->getLUT());
+#ifdef CHECK_NB_OVERLAPS
+	printf("PPU: %d overlaps\n", gNbOverlaps);
 #endif
 }
 
@@ -3260,7 +3260,7 @@ BroadPhaseUpdateError::Enum BroadPhaseMBP::isValid(const BroadPhaseUpdateData& u
 		const MBP_Object* PX_RESTRICT objects = mMBP->mMBP_Objects.begin();
 		while(nbObjects--)
 		{
-			if(!(objects->mFlags & MBP_REMWPED))
+			if(!(objects->mFlags & MBP_REMOVED))
 				set.insert(objects->mUserID);
 			objects++;
 		}
@@ -3286,21 +3286,21 @@ BroadPhaseUpdateError::Enum BroadPhaseMBP::isValid(const BroadPhaseUpdateData& u
 			PX_ASSERT(index<mCapacity);
 
 			if(mMapping[index]==PX_INVALID_U32)
-				return BroadPhaseUpdateError::eNOT_IN_DATABASE;	// This object has been remwped already, or never been added
+				return BroadPhaseUpdateError::eNOT_IN_DATABASE;	// This object has been removed already, or never been added
 		}
 	}
 
-	const BpHandle* remwped = updateData.getRemwpedHandles();
-	if(remwped)
+	const BpHandle* removed = updateData.getRemovedHandles();
+	if(removed)
 	{
-		PxU32 nbToGo = updateData.getNumRemwpedHandles();
+		PxU32 nbToGo = updateData.getNumRemovedHandles();
 		while(nbToGo--)
 		{
-			const BpHandle index = *remwped++;
+			const BpHandle index = *removed++;
 			PX_ASSERT(index<mCapacity);
 
 			if(mMapping[index]==PX_INVALID_U32)
-				return BroadPhaseUpdateError::eALREADY_REMWPED;	// This object has been remwped already, or never been added
+				return BroadPhaseUpdateError::eALREADY_REMOVED;	// This object has been removed already, or never been added
 		}
 	}
 	return BroadPhaseUpdateError::eNO_ERROR;

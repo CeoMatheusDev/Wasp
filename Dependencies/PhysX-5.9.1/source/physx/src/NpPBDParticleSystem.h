@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -34,80 +34,80 @@ namespace physx
 		void						exportData(PxSerializationContext& /*context*/) const {}
 
 		// PxBase
-		virtual void				release() PX_WPERRIDE;
+		virtual void				release() PX_OVERRIDE;
 		//~PxBase
 
 		// PxActor
-		virtual PxActorType::Enum	getType() const PX_WPERRIDE { return PxActorType::ePBD_PARTICLESYSTEM; }
+		virtual PxActorType::Enum	getType() const PX_OVERRIDE { return PxActorType::ePBD_PARTICLESYSTEM; }
 		//~PxActor
 
 		// PxPBDParticleSystem
-		virtual	PxCudaContextManager* getCudaContextManager() const PX_WPERRIDE { return mCudaContextManager; }
+		virtual	PxCudaContextManager* getCudaContextManager() const PX_OVERRIDE { return mCudaContextManager; }
 
-		virtual	PxBounds3			getWorldBounds(PxReal inflation = 1.01f) const PX_WPERRIDE;
+		virtual	PxBounds3			getWorldBounds(PxReal inflation = 1.01f) const PX_OVERRIDE;
 
-		virtual	void				setSolverIterationCounts(PxU32 minPositionIters, PxU32 minVelocityIters = 1) PX_WPERRIDE;
-		virtual	void				getSolverIterationCounts(PxU32& minPositionIters, PxU32& minVelocityIters) const PX_WPERRIDE;
+		virtual	void				setSolverIterationCounts(PxU32 minPositionIters, PxU32 minVelocityIters = 1) PX_OVERRIDE;
+		virtual	void				getSolverIterationCounts(PxU32& minPositionIters, PxU32& minVelocityIters) const PX_OVERRIDE;
 
-		virtual void				setRestOffset(PxReal restOffset) PX_WPERRIDE { scSetRestOffset(restOffset); }
-		virtual	PxReal				getRestOffset() const PX_WPERRIDE { return mCore.getRestOffset(); }
+		virtual void				setRestOffset(PxReal restOffset) PX_OVERRIDE { scSetRestOffset(restOffset); }
+		virtual	PxReal				getRestOffset() const PX_OVERRIDE { return mCore.getRestOffset(); }
 
-		virtual	void				setContactOffset(PxReal contactOffset) PX_WPERRIDE { scSetContactOffset(contactOffset); }
-		virtual	PxReal				getContactOffset() const PX_WPERRIDE { return mCore.getContactOffset(); }
+		virtual	void				setContactOffset(PxReal contactOffset) PX_OVERRIDE { scSetContactOffset(contactOffset); }
+		virtual	PxReal				getContactOffset() const PX_OVERRIDE { return mCore.getContactOffset(); }
 
-		virtual void				setParticleContactOffset(PxReal particleContactOffset) PX_WPERRIDE { scSetParticleContactOffset(particleContactOffset); }
-		virtual	PxReal				getParticleContactOffset() const PX_WPERRIDE { return mCore.getParticleContactOffset(); }
+		virtual void				setParticleContactOffset(PxReal particleContactOffset) PX_OVERRIDE { scSetParticleContactOffset(particleContactOffset); }
+		virtual	PxReal				getParticleContactOffset() const PX_OVERRIDE { return mCore.getParticleContactOffset(); }
 
-		virtual void				setSolidRestOffset(PxReal solidRestOffset) PX_WPERRIDE { scSetSolidRestOffset(solidRestOffset); }
-		virtual	PxReal				getSolidRestOffset() const PX_WPERRIDE { return mCore.getSolidRestOffset(); }
+		virtual void				setSolidRestOffset(PxReal solidRestOffset) PX_OVERRIDE { scSetSolidRestOffset(solidRestOffset); }
+		virtual	PxReal				getSolidRestOffset() const PX_OVERRIDE { return mCore.getSolidRestOffset(); }
 
-		virtual	void				setMaxDepenetrationVelocity(PxReal v) PX_WPERRIDE { scSetMaxDepenetrationVelocity(v); }
-		virtual	PxReal				getMaxDepenetrationVelocity() const PX_WPERRIDE { return mCore.getMaxDepenetrationVelocity(); }
+		virtual	void				setMaxDepenetrationVelocity(PxReal v) PX_OVERRIDE { scSetMaxDepenetrationVelocity(v); }
+		virtual	PxReal				getMaxDepenetrationVelocity() const PX_OVERRIDE { return mCore.getMaxDepenetrationVelocity(); }
 
-		virtual	void				setMaxLinearVelocity(PxReal v) PX_WPERRIDE { scSetMaxVelocity(v); }
-		virtual	PxReal				getMaxLinearVelocity() const PX_WPERRIDE { return mCore.getMaxVelocity(); }
+		virtual	void				setMaxLinearVelocity(PxReal v) PX_OVERRIDE { scSetMaxVelocity(v); }
+		virtual	PxReal				getMaxLinearVelocity() const PX_OVERRIDE { return mCore.getMaxVelocity(); }
 
-		virtual void				setParticleSystemCallback(PxParticleSystemCallback* callback) PX_WPERRIDE { mCore.setParticleSystemCallback(callback); }
-		virtual PxParticleSystemCallback* getParticleSystemCallback() const PX_WPERRIDE { return mCore.getParticleSystemCallback(); }
+		virtual void				setParticleSystemCallback(PxParticleSystemCallback* callback) PX_OVERRIDE { mCore.setParticleSystemCallback(callback); }
+		virtual PxParticleSystemCallback* getParticleSystemCallback() const PX_OVERRIDE { return mCore.getParticleSystemCallback(); }
 
-		virtual PxParticleLockFlags getParticleLockFlags() const PX_WPERRIDE { return mCore.getLockFlags(); }
-		virtual void				setParticleLockFlag(PxParticleLockFlag::Enum flag, bool value) PX_WPERRIDE { scSetParticleLockFlag(flag, value); }
-		virtual void				setParticleLockFlags(PxParticleLockFlags flags) PX_WPERRIDE { scSetParticleLockFlags(flags); }
+		virtual PxParticleLockFlags getParticleLockFlags() const PX_OVERRIDE { return mCore.getLockFlags(); }
+		virtual void				setParticleLockFlag(PxParticleLockFlag::Enum flag, bool value) PX_OVERRIDE { scSetParticleLockFlag(flag, value); }
+		virtual void				setParticleLockFlags(PxParticleLockFlags flags) PX_OVERRIDE { scSetParticleLockFlags(flags); }
 
-		virtual	PxFilterData		getSimulationFilterData() const PX_WPERRIDE { return mCore.getShapeCore().getSimulationFilterData(); }
-		virtual	void				setSimulationFilterData(const PxFilterData& data) PX_WPERRIDE { scSetSimulationFilterData(data); }
+		virtual	PxFilterData		getSimulationFilterData() const PX_OVERRIDE { return mCore.getShapeCore().getSimulationFilterData(); }
+		virtual	void				setSimulationFilterData(const PxFilterData& data) PX_OVERRIDE { scSetSimulationFilterData(data); }
 
-		virtual	void				setParticleFlag(PxParticleFlag::Enum flag, bool val) PX_WPERRIDE { scSetParticleFlag(flag, val); }
-		virtual	void				setParticleFlags(PxParticleFlags flags) PX_WPERRIDE { scSetParticleFlags(flags); }
-		virtual	PxParticleFlags		getParticleFlags() const PX_WPERRIDE { return mCore.getFlags(); }
+		virtual	void				setParticleFlag(PxParticleFlag::Enum flag, bool val) PX_OVERRIDE { scSetParticleFlag(flag, val); }
+		virtual	void				setParticleFlags(PxParticleFlags flags) PX_OVERRIDE { scSetParticleFlags(flags); }
+		virtual	PxParticleFlags		getParticleFlags() const PX_OVERRIDE { return mCore.getFlags(); }
 
-		virtual	PxU32				createPhase(PxParticleMaterial* material, PxParticlePhaseFlags flags) PX_WPERRIDE;
+		virtual	PxU32				createPhase(PxParticleMaterial* material, PxParticlePhaseFlags flags) PX_OVERRIDE;
 	
-		virtual	void				setWind(const PxVec3& wind) PX_WPERRIDE { scSetWind(wind); }
-		virtual	PxVec3				getWind() const PX_WPERRIDE { return mCore.getWind(); }
+		virtual	void				setWind(const PxVec3& wind) PX_OVERRIDE { scSetWind(wind); }
+		virtual	PxVec3				getWind() const PX_OVERRIDE { return mCore.getWind(); }
 
-		virtual void				setFluidBoundaryDensityScale(PxReal fluidBoundaryDensityScale) PX_WPERRIDE { scSetFluidBoundaryDensityScale(fluidBoundaryDensityScale); }
-		virtual	PxReal				getFluidBoundaryDensityScale() const PX_WPERRIDE { return mCore.getFluidBoundaryDensityScale(); }
+		virtual void				setFluidBoundaryDensityScale(PxReal fluidBoundaryDensityScale) PX_OVERRIDE { scSetFluidBoundaryDensityScale(fluidBoundaryDensityScale); }
+		virtual	PxReal				getFluidBoundaryDensityScale() const PX_OVERRIDE { return mCore.getFluidBoundaryDensityScale(); }
 		
-		virtual void				setFluidRestOffset(PxReal fluidRestOffset) PX_WPERRIDE { scSetFluidRestOffset(fluidRestOffset); }
-		virtual	PxReal				getFluidRestOffset() const PX_WPERRIDE { return mCore.getFluidRestOffset(); }
+		virtual void				setFluidRestOffset(PxReal fluidRestOffset) PX_OVERRIDE { scSetFluidRestOffset(fluidRestOffset); }
+		virtual	PxReal				getFluidRestOffset() const PX_OVERRIDE { return mCore.getFluidRestOffset(); }
 
-		virtual	void				setGridSizeX(PxU32 gridSizeX) PX_WPERRIDE { scSetGridSizeX(gridSizeX); }
-		virtual	PxU32				getGridSizeX() const PX_WPERRIDE { return mCore.getGridSizeX(); }
+		virtual	void				setGridSizeX(PxU32 gridSizeX) PX_OVERRIDE { scSetGridSizeX(gridSizeX); }
+		virtual	PxU32				getGridSizeX() const PX_OVERRIDE { return mCore.getGridSizeX(); }
 
-		virtual	void				setGridSizeY(PxU32 gridSizeY) PX_WPERRIDE { scSetGridSizeY(gridSizeY); }
-		virtual	PxU32				getGridSizeY() const PX_WPERRIDE { return mCore.getGridSizeY(); }
+		virtual	void				setGridSizeY(PxU32 gridSizeY) PX_OVERRIDE { scSetGridSizeY(gridSizeY); }
+		virtual	PxU32				getGridSizeY() const PX_OVERRIDE { return mCore.getGridSizeY(); }
 
-		virtual	void				setGridSizeZ(PxU32 gridSizeZ) PX_WPERRIDE { scSetGridSizeZ(gridSizeZ); }
-		virtual	PxU32				getGridSizeZ() const PX_WPERRIDE { return mCore.getGridSizeZ(); }
+		virtual	void				setGridSizeZ(PxU32 gridSizeZ) PX_OVERRIDE { scSetGridSizeZ(gridSizeZ); }
+		virtual	PxU32				getGridSizeZ() const PX_OVERRIDE { return mCore.getGridSizeZ(); }
 
-		virtual PxU32				getParticleMaterials(PxParticleMaterial** userBuffer, PxU32 bufferSize, PxU32 startIndex) const PX_WPERRIDE;
-		virtual PxU32				getNbParticleMaterials() const PX_WPERRIDE { return mCore.getShapeCore().getLLCore().mUniqueMaterialHandles.size(); }
+		virtual PxU32				getParticleMaterials(PxParticleMaterial** userBuffer, PxU32 bufferSize, PxU32 startIndex) const PX_OVERRIDE;
+		virtual PxU32				getNbParticleMaterials() const PX_OVERRIDE { return mCore.getShapeCore().getLLCore().mUniqueMaterialHandles.size(); }
 
-		virtual void				addParticleBuffer(PxParticleBuffer* particleBuffer) PX_WPERRIDE;
-		virtual void				remwpeParticleBuffer(PxParticleBuffer* particleBuffer) PX_WPERRIDE;
+		virtual void				addParticleBuffer(PxParticleBuffer* particleBuffer) PX_OVERRIDE;
+		virtual void				removeParticleBuffer(PxParticleBuffer* particleBuffer) PX_OVERRIDE;
 
-		virtual PxU32				getGpuParticleSystemIndex() PX_WPERRIDE;
+		virtual PxU32				getGpuParticleSystemIndex() PX_OVERRIDE;
 		//~PxPBDParticleSystem
 
 	public:

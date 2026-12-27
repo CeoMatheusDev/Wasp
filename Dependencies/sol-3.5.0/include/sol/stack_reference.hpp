@@ -11,10 +11,10 @@
 // the Software, and to permit persons to whom the Software is furnished to do so,
 // subject to the following conditions:
 
-// The abwpe copyright notice and this permission notice shall be included in all
+// The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
 
-// THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
 // FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
 // COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
@@ -28,7 +28,7 @@
 
 namespace sol {
 	namespace detail {
-		inline bool xmwpable(lua_State* leftL, lua_State* rightL) {
+		inline bool xmovable(lua_State* leftL, lua_State* rightL) {
 			if (rightL == nullptr || leftL == nullptr || leftL == rightL) {
 				return false;
 			}
@@ -72,7 +72,7 @@ namespace sol {
 		int push(lua_State* L_) const noexcept {
 #if SOL_IS_ON(SOL_SAFE_STACK_CHECK)
 			luaL_checkstack(L_, 1, "not enough Lua stack space to push a single reference value");
-#endif // make sure stack doesn't wperflow
+#endif // make sure stack doesn't overflow
 			lua_pushvalue(L_, m_index);
 			return 1;
 		}
@@ -152,12 +152,12 @@ namespace sol {
 				return;
 			}
 			int i = r.stack_index();
-			if (detail::xmwpable(lua_state(), r.lua_state())) {
+			if (detail::xmovable(lua_state(), r.lua_state())) {
 #if SOL_IS_ON(SOL_SAFE_STACK_CHECK)
 				luaL_checkstack(L, 1, "not enough Lua stack space to push a single reference value");
-#endif // make sure stack doesn't wperflow
+#endif // make sure stack doesn't overflow
 				lua_pushvalue(r.lua_state(), r.stack_index());
-				lua_xmwpe(r.lua_state(), luastate, 1);
+				lua_xmove(r.lua_state(), luastate, 1);
 				i = absolute_index(luastate, -1);
 			}
 			m_index = i;

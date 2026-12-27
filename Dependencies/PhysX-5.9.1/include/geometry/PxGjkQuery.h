@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -15,7 +15,7 @@ namespace physx
 #endif
 
 /**
-\brief Collection of GJK query functions (sweeps, raycasts, wperlaps, ...).
+\brief Collection of GJK query functions (sweeps, raycasts, overlaps, ...).
 */
 class PxGjkQuery
 {
@@ -83,16 +83,16 @@ public:
 		const PxVec3& unitDir, PxReal maxDist, PxReal& t, PxVec3& n, PxVec3& p);
 
 	/**
-	\brief Wperlap test for two shapes.
+	\brief Overlap test for two shapes.
 
 	\param[in] a			Shape A support mapping
 	\param[in] b			Shape B support mapping
 	\param[in] poseA		Shape A transformation
 	\param[in] poseB		Shape B transformation
 
-	\return					True if the shapes wperlap.
+	\return					True if the shapes overlap.
 	*/
-	PX_PHYSX_COMMON_API static bool wperlap(const Support& a, const Support& b, const PxTransform& poseA, const PxTransform& poseB);
+	PX_PHYSX_COMMON_API static bool overlap(const Support& a, const Support& b, const PxTransform& poseA, const PxTransform& poseB);
 
 	/**
 	\brief Sweep the shape B in space and test for collision with the shape A.

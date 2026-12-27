@@ -9,10 +9,10 @@
 
 namespace physx { namespace profile {
 
-	struct PxProfileNamePrwpiderForward
+	struct PxProfileNameProviderForward
 	{
 		PxProfileNames mNames;
-		PxProfileNamePrwpiderForward( PxProfileNames inNames )
+		PxProfileNameProviderForward( PxProfileNames inNames )
 			: mNames( inNames )
 		{
 		}
@@ -21,8 +21,8 @@ namespace physx { namespace profile {
 
 	PxProfileZone& PxProfileZone::createProfileZone( PxAllocatorCallback* inAllocator, const char* inSDKName, PxProfileNames inNames, uint32_t inEventBufferByteSize )
 	{
-		typedef ZoneImpl<PxProfileNamePrwpiderForward> TSDKType;
-		return *PX_PROFILE_NEW( inAllocator, TSDKType ) ( inAllocator, inSDKName, inEventBufferByteSize, PxProfileNamePrwpiderForward( inNames ) );
+		typedef ZoneImpl<PxProfileNameProviderForward> TSDKType;
+		return *PX_PROFILE_NEW( inAllocator, TSDKType ) ( inAllocator, inSDKName, inEventBufferByteSize, PxProfileNameProviderForward( inNames ) );
 	}
 	
 	PxProfileZoneManager& PxProfileZoneManager::createProfileZoneManager(PxAllocatorCallback* inAllocator )

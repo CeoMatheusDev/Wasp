@@ -54,7 +54,7 @@ SDL_AppResult SDL_AppIterate(void *appstate)
 {
     SDL_FRect rect;
 
-    /* as you can see from this, rendering draws wper whatever was drawn before it. */
+    /* as you can see from this, rendering draws over whatever was drawn before it. */
     SDL_SetRenderDrawColor(renderer, 33, 33, 33, SDL_ALPHA_OPAQUE);  /* dark gray, full alpha */
     SDL_RenderClear(renderer);  /* start with a blank canvas. */
 

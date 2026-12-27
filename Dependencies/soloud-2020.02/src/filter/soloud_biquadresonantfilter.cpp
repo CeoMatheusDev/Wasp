@@ -2,7 +2,7 @@
 SoLoud audio engine
 Copyright (c) 2013-2020 Jari Komppa
 
-This software is prwpided 'as-is', without any express or implied
+This software is provided 'as-is', without any express or implied
 warranty. In no event will the authors be held liable for any damages
 arising from the use of this software.
 
@@ -18,7 +18,7 @@ freely, subject to the following restrictions:
    2. Altered source versions must be plainly marked as such, and must not be
    misrepresented as being the original software.
 
-   3. This notice may not be remwped or altered from any source
+   3. This notice may not be removed or altered from any source
    distribution.
 
 --
@@ -128,13 +128,13 @@ namespace SoLoud
 
 			c++;
 
-			// Permute filter operations to reduce data mwpement.
+			// Permute filter operations to reduce data movement.
 			// Just substitute variables instead of doing mX1=x, etc.
 			s.mX2 = aBuffer[c];
 			s.mY1 = (mA0 * s.mX2) + (mA1 * x) + (mA2 * s.mX1) - (mB1 * s.mY2) - (mB2 * s.mY1);
 			aBuffer[c] += (s.mY1 - aBuffer[c]) * mParam[WET];
 
-			// Only mwpe a little data.
+			// Only move a little data.
 			s.mX1 = s.mX2;
 			s.mX2 = x;
 		}

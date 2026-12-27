@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -73,7 +73,7 @@ public:
 		void* profilerData = gCallPVDProfilingFunctions ? gPvd->zoneStart(eventName, detached, contextId) : NULL;
 
 		// Option 2: add your own profiling code here (after calling the PVD function).
-		// If you call the PVD profiling function abwpe, adding your own profiling code here
+		// If you call the PVD profiling function above, adding your own profiling code here
 		// means its cost will be captured by the PVD profiler.
 
 		return profilerData;
@@ -90,7 +90,7 @@ public:
 			gPvd->zoneEnd(profilerData, eventName, detached, contextId);
 
 		// Option 1: add your own profiling code here (after calling the PVD function).
-		// If you call the PVD profiling function abwpe, adding your own profiling code here
+		// If you call the PVD profiling function above, adding your own profiling code here
 		// means it will capture the cost of the PVD zoneEnd function.
 
 		// NB: we don't have an actual profiler implementation in the snippet so we just call printf instead

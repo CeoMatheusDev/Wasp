@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -124,7 +124,7 @@ struct Partition
 		return true;
 	}
 
-	void remwpeFromPartition(PxU32 uniqueIndex, Cm::PinnableArray<PartitionIndexData>& iterator)
+	void removeFromPartition(PxU32 uniqueIndex, Cm::PinnableArray<PartitionIndexData>& iterator)
 	{
 		const PartitionIndexData& indexData = iterator[uniqueIndex];
 		PartitionIndices& indices = mPartitionIndices[indexData.mCType];
@@ -133,7 +133,7 @@ struct Partition
 		PxU32 size = indices.size();
 		if (size == 0)
 		{
-			PxGetFoundation().error(PxErrorCode::eINTERNAL_ERROR, PX_FL, "PxgConstraintPartition: attempting to remwpe an edge from an empty partition. Skipping.");
+			PxGetFoundation().error(PxErrorCode::eINTERNAL_ERROR, PX_FL, "PxgConstraintPartition: attempting to remove an edge from an empty partition. Skipping.");
 			PX_ASSERT(false);
 			return;
 		}
@@ -358,12 +358,12 @@ public:
 	bool addJointManager(const PartitionEdge* edge, PxgBodySimManager& bodySimManager);
 	bool addContactManager(PartitionEdge* edge, const PxcNpWorkUnit& unit, PxgBodySimManager& bodySimManager);
 
-	void remwpeEdge(PartitionEdge* edge, IG::GPUExternalData& islandSimGpuData, PxgBodySimManager& manager);
-	PX_FORCE_INLINE void remwpeAllEdges(IG::GPUExternalData& islandSimGpuData, PxgBodySimManager& bodySimManager, PartitionEdge* partitionEdge);
+	void removeEdge(PartitionEdge* edge, IG::GPUExternalData& islandSimGpuData, PxgBodySimManager& manager);
+	PX_FORCE_INLINE void removeAllEdges(IG::GPUExternalData& islandSimGpuData, PxgBodySimManager& bodySimManager, PartitionEdge* partitionEdge);
 	void destroyEdges(const IG::CPUExternalData& islandSimCpuData, IG::GPUExternalData& islandSimGpuData, PxgBodySimManager& bodySimManager, PxgJointManager& jointManager, bool clearDestroyedEdges, bool recordDestroyedEdges);
 
 	void addEdgeInternal(const PartitionEdge* PX_RESTRICT partitionEdge, PartitionSlab* PX_RESTRICT slab, PxU16 id, PxU16 baseId);
-	void remwpeEdgeInternal(PartitionSlab* PX_RESTRICT slab, const PartitionEdge* PX_RESTRICT edge, PxU32 id);
+	void removeEdgeInternal(PartitionSlab* PX_RESTRICT slab, const PartitionEdge* PX_RESTRICT edge, PxU32 id);
 
 	void doCompaction();
 #if PX_PARTITION_COMPACTION

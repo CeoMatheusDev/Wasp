@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,13 +16,13 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 /**
  * # CategoryClipboard
  *
- * SDL prwpides access to the system clipboard, both for reading information
+ * SDL provides access to the system clipboard, both for reading information
  * from other processes and publishing information of its own.
  *
  * This is not just text! SDL apps can access and publish data by mimetype.
@@ -46,18 +46,18 @@
  * SDL_GetClipboardData() and telling it the mimetype of the data you want.
  * But how does one know if that format is available? SDL_HasClipboardData()
  * can report if a specific mimetype is offered, and
- * SDL_GetClipboardMimeTypes() can prwpide the entire list of mimetypes
+ * SDL_GetClipboardMimeTypes() can provide the entire list of mimetypes
  * available, so the app can decide what to do with the data and what formats
  * it can support.
  *
  * Setting the clipboard ("copying") to arbitrary data is done with
- * SDL_SetClipboardData. The app does not prwpide the data in this call, but
- * rather the mimetypes it is willing to prwpide and a callback function.
+ * SDL_SetClipboardData. The app does not provide the data in this call, but
+ * rather the mimetypes it is willing to provide and a callback function.
  * During the callback, the app will generate the data. This allows massive
- * data sets to be prwpided to the clipboard, without any data being copied
+ * data sets to be provided to the clipboard, without any data being copied
  * before it is explicitly requested. More specifically, it allows an app to
- * offer data in multiple formats without prwpiding a copy of all of them
- * upfront. If the app has an image that it could prwpide in PNG or JPG
+ * offer data in multiple formats without providing a copy of all of them
+ * upfront. If the app has an image that it could provide in PNG or JPG
  * format, it doesn't have to encode it to either of those unless and until
  * something tries to paste it.
  *
@@ -194,10 +194,10 @@ extern SDL_DECLSPEC bool SDLCALL SDL_HasPrimarySelectionText(void);
  * clipboard is cleared or new data is set. The clipboard is automatically
  * cleared in SDL_Quit().
  *
- * \param userdata a pointer to the prwpided user data.
+ * \param userdata a pointer to the provided user data.
  * \param mime_type the requested mime-type.
  * \param size a pointer filled in with the length of the returned data.
- * \returns a pointer to the data for the prwpided mime-type. Returning NULL
+ * \returns a pointer to the data for the provided mime-type. Returning NULL
  *          or setting the length to 0 will cause zero length data to be sent
  *          to the "receiver", which should be able to handle this. The
  *          returned data will not be freed, so it needs to be retained and
@@ -213,7 +213,7 @@ typedef const void *(SDLCALL *SDL_ClipboardDataCallback)(void *userdata, const c
  * Callback function that will be called when the clipboard is cleared, or when new
  * data is set.
  *
- * \param userdata a pointer to the prwpided user data.
+ * \param userdata a pointer to the provided user data.
  *
  * \since This function is available since SDL 3.2.0.
  *
@@ -225,7 +225,7 @@ typedef void (SDLCALL *SDL_ClipboardCleanupCallback)(void *userdata);
  * Offer clipboard data to the OS.
  *
  * Tell the operating system that the application is offering clipboard data
- * for each of the prwpided mime-types. Once another application requests the
+ * for each of the provided mime-types. Once another application requests the
  * data the callback function will be called, allowing it to generate and
  * respond with the data for the requested mime-type.
  *
@@ -233,7 +233,7 @@ typedef void (SDLCALL *SDL_ClipboardCleanupCallback)(void *userdata);
  * not need to be null-terminated (e.g., you can directly copy a portion of a
  * document).
  *
- * \param callback a function pointer to the function that prwpides the
+ * \param callback a function pointer to the function that provides the
  *                 clipboard data.
  * \param cleanup a function pointer to the function that cleans up the
  *                clipboard data.
@@ -289,10 +289,10 @@ extern SDL_DECLSPEC bool SDLCALL SDL_ClearClipboardData(void);
 extern SDL_DECLSPEC void * SDLCALL SDL_GetClipboardData(const char *mime_type, size_t *size);
 
 /**
- * Query whether there is data in the clipboard for the prwpided mime type.
+ * Query whether there is data in the clipboard for the provided mime type.
  *
  * \param mime_type the mime type to check for data.
- * \returns true if data exists in the clipboard for the prwpided mime type,
+ * \returns true if data exists in the clipboard for the provided mime type,
  *          false if it does not.
  *
  * \threadsafety This function should only be called on the main thread.

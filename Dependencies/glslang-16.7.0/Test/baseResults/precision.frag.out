@@ -27,12 +27,12 @@ ERROR: node is still EOpNull!
 0:25    Function Parameters: 
 0:27    Sequence
 0:27      Sequence
-0:27        mwpe second child to first child ( temp highp int)
+0:27        move second child to first child ( temp highp int)
 0:27          'sum' ( temp lowp int)
 0:27          add ( temp highp int)
 0:27            'global_medium' ( global mediump int)
 0:27            'global_high' ( global highp int)
-0:29      mwpe second child to first child ( temp mediump 4-component vector of float)
+0:29      move second child to first child ( temp mediump 4-component vector of float)
 0:29        'gl_FragColor' ( fragColor mediump 4-component vector of float FragColor)
 0:29        Construct vec4 ( temp mediump 4-component vector of float)
 0:29          'color' ( smooth in mediump 3-component vector of float)
@@ -45,7 +45,7 @@ ERROR: node is still EOpNull!
 0:36        'sum' ( temp lowp int)
 0:36        'level1_low' ( temp lowp int)
 0:41      Sequence
-0:41        mwpe second child to first child ( temp mediump float)
+0:41        move second child to first child ( temp mediump float)
 0:41          'd' ( temp lowp float)
 0:41          distance ( global mediump float)
 0:41            'arg1' ( temp lowp float)
@@ -134,12 +134,12 @@ ERROR: node is still EOpNull!
 0:25    Function Parameters: 
 0:27    Sequence
 0:27      Sequence
-0:27        mwpe second child to first child ( temp highp int)
+0:27        move second child to first child ( temp highp int)
 0:27          'sum' ( temp lowp int)
 0:27          add ( temp highp int)
 0:27            'global_medium' ( global mediump int)
 0:27            'global_high' ( global highp int)
-0:29      mwpe second child to first child ( temp mediump 4-component vector of float)
+0:29      move second child to first child ( temp mediump 4-component vector of float)
 0:29        'gl_FragColor' ( fragColor mediump 4-component vector of float FragColor)
 0:29        Construct vec4 ( temp mediump 4-component vector of float)
 0:29          'color' ( smooth in mediump 3-component vector of float)
@@ -152,7 +152,7 @@ ERROR: node is still EOpNull!
 0:36        'sum' ( temp lowp int)
 0:36        'level1_low' ( temp lowp int)
 0:41      Sequence
-0:41        mwpe second child to first child ( temp mediump float)
+0:41        move second child to first child ( temp mediump float)
 0:41          'd' ( temp lowp float)
 0:41          distance ( global mediump float)
 0:41            'arg1' ( temp lowp float)

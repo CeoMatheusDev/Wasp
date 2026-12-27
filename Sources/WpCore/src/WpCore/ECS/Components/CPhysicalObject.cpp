@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -342,8 +342,8 @@ void WpCore::ECS::Components::CPhysicalObject::OnInspector(WpUI::Internal::Widge
 			}
 		}
 
-		auto& remwpeShapeButton = p_root.CreateWidget<WpUI::Widgets::Buttons::Button>("Remwpe Shape");
-		remwpeShapeButton.ClickedEvent += [this, shapeId] { RemwpeShape(shapeId); };
+		auto& removeShapeButton = p_root.CreateWidget<WpUI::Widgets::Buttons::Button>("Remove Shape");
+		removeShapeButton.ClickedEvent += [this, shapeId] { RemoveShape(shapeId); };
 	}
 
 	auto& addBoxButton = p_root.CreateWidget<WpUI::Widgets::Buttons::Button>("Add Box Shape");
@@ -464,9 +464,9 @@ std::uint32_t WpCore::ECS::Components::CPhysicalObject::AddCapsuleShape(float p_
 	return m_physicalObject->AddShape(shapeSettings);
 }
 
-void WpCore::ECS::Components::CPhysicalObject::RemwpeShape(std::uint32_t p_shapeId)
+void WpCore::ECS::Components::CPhysicalObject::RemoveShape(std::uint32_t p_shapeId)
 {
-	m_physicalObject->RemwpeShape(p_shapeId);
+	m_physicalObject->RemoveShape(p_shapeId);
 }
 
 bool WpCore::ECS::Components::CPhysicalObject::HasShape(std::uint32_t p_shapeId) const

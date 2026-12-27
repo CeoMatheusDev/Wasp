@@ -23,14 +23,14 @@ ERROR: 0:76: 'f2' : cannot use layout qualifiers on structure members
 ERROR: 0:79: 'in' : cannot contain bool 
 ERROR: 0:91: 'location on block member' : can only use in an in/out block 
 ERROR: 0:91: 'location qualifier on uniform or buffer' : not supported for this version or the enabled extensions 
-ERROR: 0:91: 'location' : wperlapping use of location 3
+ERROR: 0:91: 'location' : overlapping use of location 3
 ERROR: 0:89: 'location qualifier on uniform or buffer' : not supported for this version or the enabled extensions 
 ERROR: 0:89: 'location' : cannot apply to uniform or buffer block 
 ERROR: 0:94: 'location' : either the block needs a location, or all members need a location, or no members have a location 
 ERROR: 0:108: 'A' : cannot use layout qualifiers on structure members 
-ERROR: 0:119: 'location' : wperlapping use of location 44
+ERROR: 0:119: 'location' : overlapping use of location 44
 ERROR: 0:122: 'index' : can only be used with an explicit location 
-ERROR: 0:124: 'location' : wperlapping use of location 0
+ERROR: 0:124: 'location' : overlapping use of location 0
 ERROR: 0:125: 'index' : can only be used on an output 
 ERROR: 0:126: 'index' : can only be used on an output 
 ERROR: 0:126: 'location/component/index' : cannot declare a default, use a full declaration 
@@ -50,17 +50,17 @@ ERROR: node is still EOpNull!
 0:8  Function Definition: main( ( global void)
 0:8    Function Parameters: 
 0:10    Sequence
-0:10      mwpe second child to first child ( temp 4-component vector of float)
+0:10      move second child to first child ( temp 4-component vector of float)
 0:10        'gl_FragColor' ( fragColor 4-component vector of float FragColor)
 0:10        'varyingVar' ( smooth in 4-component vector of float)
-0:11      mwpe second child to first child ( temp 4-component vector of float)
+0:11      move second child to first child ( temp 4-component vector of float)
 0:11        direct index ( temp 4-component vector of float FragData)
 0:11          'gl_FragData' ( fragColor 32-element array of 4-component vector of float FragData)
 0:11          Constant:
 0:11            1 (const int)
 0:11        'inVar' ( smooth in 4-component vector of float)
 0:12      Sequence
-0:12        mwpe second child to first child ( temp int)
+0:12        move second child to first child ( temp int)
 0:12          'buffer' ( temp int)
 0:12          Constant:
 0:12            4 (const int)
@@ -68,13 +68,13 @@ ERROR: node is still EOpNull!
 0:21    Function Parameters: 
 0:23    Sequence
 0:23      Sequence
-0:23        mwpe second child to first child ( temp 4-component vector of float)
+0:23        move second child to first child ( temp 4-component vector of float)
 0:23          'c' ( temp 4-component vector of float)
 0:23          gl_Color: direct index for structure ( in 4-component vector of float Color)
 0:23            'anon@0' ( in block{ in 4-component vector of float Color gl_Color})
 0:23            Constant:
 0:23              2 (const uint)
-0:24      mwpe second child to first child ( temp 4-component vector of float)
+0:24      move second child to first child ( temp 4-component vector of float)
 0:24        'outVar' (layout( location=0 index=0) out 4-component vector of float)
 0:24        'inVar' ( smooth in 4-component vector of float)
 0:133  Function Definition: fooKeyMem( ( global void)
@@ -84,22 +84,22 @@ ERROR: node is still EOpNull!
 0:135        'KeyMem' ( global structure{ global int precise})
 0:135        Constant:
 0:135          0 (const int)
-0:152  Function Definition: testWperload( ( global void)
+0:152  Function Definition: testOverload( ( global void)
 0:152    Function Parameters: 
 0:153    Sequence
 0:153      Sequence
-0:153        mwpe second child to first child ( temp float)
-0:153          'wperloadTest' ( temp float)
+0:153        move second child to first child ( temp float)
+0:153          'overloadTest' ( temp float)
 0:153          Constant:
 0:153            42.000000
-0:154      mwpe second child to first child ( temp float)
-0:154        'wperloadTest' ( temp float)
+0:154      move second child to first child ( temp float)
+0:154        'overloadTest' ( temp float)
 0:154        smoothstep ( global float)
 0:154          Constant:
 0:154            0.000000
 0:154          Constant:
 0:154            1.000000
-0:154          'wperloadTest' ( temp float)
+0:154          'overloadTest' ( temp float)
 0:?   Linker Objects
 0:?     'inVar' ( smooth in 4-component vector of float)
 0:?     'outVar' (layout( location=0 index=0) out 4-component vector of float)
@@ -153,17 +153,17 @@ ERROR: node is still EOpNull!
 0:8  Function Definition: main( ( global void)
 0:8    Function Parameters: 
 0:10    Sequence
-0:10      mwpe second child to first child ( temp 4-component vector of float)
+0:10      move second child to first child ( temp 4-component vector of float)
 0:10        'gl_FragColor' ( fragColor 4-component vector of float FragColor)
 0:10        'varyingVar' ( smooth in 4-component vector of float)
-0:11      mwpe second child to first child ( temp 4-component vector of float)
+0:11      move second child to first child ( temp 4-component vector of float)
 0:11        direct index ( temp 4-component vector of float FragData)
 0:11          'gl_FragData' ( fragColor 32-element array of 4-component vector of float FragData)
 0:11          Constant:
 0:11            1 (const int)
 0:11        'inVar' ( smooth in 4-component vector of float)
 0:12      Sequence
-0:12        mwpe second child to first child ( temp int)
+0:12        move second child to first child ( temp int)
 0:12          'buffer' ( temp int)
 0:12          Constant:
 0:12            4 (const int)

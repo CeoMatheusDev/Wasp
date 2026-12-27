@@ -6,7 +6,7 @@ Updating a Version:
 
 Before firing a new release:
 1. Run the "Checks" Githtub Action
-2. Make sure no defects are found at: https://scan.cwperity.com/projects/hidapi
+2. Make sure no defects are found at: https://scan.coverity.com/projects/hidapi
 3. Fix if any
 
 Firing a new release:

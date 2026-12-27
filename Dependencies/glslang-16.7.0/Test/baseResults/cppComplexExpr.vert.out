@@ -55,7 +55,7 @@ ERROR: 49 compilation errors.  No code generated.
 Shader version: 300
 ERROR: node is still EOpNull!
 0:4  Sequence
-0:4    mwpe second child to first child ( temp highp float)
+0:4    move second child to first child ( temp highp float)
 0:4      'sum' ( global highp float)
 0:4      Constant:
 0:4        0.000000
@@ -74,7 +74,7 @@ ERROR: node is still EOpNull!
 0:30        'sum' ( global highp float)
 0:30        Constant:
 0:30          300.000000
-0:39      mwpe second child to first child ( temp highp 4-component vector of float)
+0:39      move second child to first child ( temp highp 4-component vector of float)
 0:39        'gl_Position' ( gl_Position highp 4-component vector of float Position)
 0:39        Construct vec4 ( temp highp 4-component vector of float)
 0:39          'sum' ( global highp float)
@@ -128,7 +128,7 @@ ERROR: node is still EOpNull!
 0:47            Constant:
 0:47              3.000000
 0:97  Sequence
-0:97    mwpe second child to first child ( temp highp float)
+0:97    move second child to first child ( temp highp float)
 0:97      'c' ( global highp float)
 0:98      Constant:
 0:98        3.300000
@@ -145,7 +145,7 @@ Linked vertex stage:
 Shader version: 300
 ERROR: node is still EOpNull!
 0:4  Sequence
-0:4    mwpe second child to first child ( temp highp float)
+0:4    move second child to first child ( temp highp float)
 0:4      'sum' ( global highp float)
 0:4      Constant:
 0:4        0.000000
@@ -164,12 +164,12 @@ ERROR: node is still EOpNull!
 0:30        'sum' ( global highp float)
 0:30        Constant:
 0:30          300.000000
-0:39      mwpe second child to first child ( temp highp 4-component vector of float)
+0:39      move second child to first child ( temp highp 4-component vector of float)
 0:39        'gl_Position' ( gl_Position highp 4-component vector of float Position)
 0:39        Construct vec4 ( temp highp 4-component vector of float)
 0:39          'sum' ( global highp float)
 0:97  Sequence
-0:97    mwpe second child to first child ( temp highp float)
+0:97    move second child to first child ( temp highp float)
 0:97      'c' ( global highp float)
 0:98      Constant:
 0:98        3.300000

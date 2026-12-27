@@ -578,7 +578,7 @@ static int SDLCALL stdlib_getsetenv(void *arg)
     char *value1;
     char *value2;
     char *expected;
-    int wperwrite;
+    int overwrite;
     const char *text;
 
     /* Create a random name. This tests SDL_GetEnvironmentVariable, since we need to */
@@ -600,11 +600,11 @@ static int SDLCALL stdlib_getsetenv(void *arg)
     value1 = SDLTest_RandomAsciiStringOfSize(10);
     value2 = SDLTest_RandomAsciiStringOfSize(10);
 
-    /* Set value 1 without wperwrite */
-    wperwrite = 0;
+    /* Set value 1 without overwrite */
+    overwrite = 0;
     expected = value1;
-    result = SDL_SetEnvironmentVariable(env, name, value1, wperwrite);
-    SDLTest_AssertPass("Call to SDL_SetEnvironmentVariable(env, '%s','%s', %i)", name, value1, wperwrite);
+    result = SDL_SetEnvironmentVariable(env, name, value1, overwrite);
+    SDLTest_AssertPass("Call to SDL_SetEnvironmentVariable(env, '%s','%s', %i)", name, value1, overwrite);
     SDLTest_AssertCheck(result == true, "Check result, expected: 1, got: %i", result);
 
     /* Check value */
@@ -619,11 +619,11 @@ static int SDLCALL stdlib_getsetenv(void *arg)
             text);
     }
 
-    /* Set value 2 with wperwrite */
-    wperwrite = 1;
+    /* Set value 2 with overwrite */
+    overwrite = 1;
     expected = value2;
-    result = SDL_SetEnvironmentVariable(env, name, value2, wperwrite);
-    SDLTest_AssertPass("Call to SDL_SetEnvironmentVariable(env, '%s','%s', %i)", name, value2, wperwrite);
+    result = SDL_SetEnvironmentVariable(env, name, value2, overwrite);
+    SDLTest_AssertPass("Call to SDL_SetEnvironmentVariable(env, '%s','%s', %i)", name, value2, overwrite);
     SDLTest_AssertCheck(result == true, "Check result, expected: 1, got: %i", result);
 
     /* Check value */
@@ -638,11 +638,11 @@ static int SDLCALL stdlib_getsetenv(void *arg)
             text);
     }
 
-    /* Set value 1 without wperwrite */
-    wperwrite = 0;
+    /* Set value 1 without overwrite */
+    overwrite = 0;
     expected = value2;
-    result = SDL_SetEnvironmentVariable(env, name, value1, wperwrite);
-    SDLTest_AssertPass("Call to SDL_SetEnvironmentVariable(env, '%s','%s', %i)", name, value1, wperwrite);
+    result = SDL_SetEnvironmentVariable(env, name, value1, overwrite);
+    SDLTest_AssertPass("Call to SDL_SetEnvironmentVariable(env, '%s','%s', %i)", name, value1, overwrite);
     SDLTest_AssertCheck(result == true, "Check result, expected: 1, got: %i", result);
 
     /* Check value */
@@ -657,11 +657,11 @@ static int SDLCALL stdlib_getsetenv(void *arg)
             text);
     }
 
-    /* Set value 1 with wperwrite */
-    wperwrite = 1;
+    /* Set value 1 with overwrite */
+    overwrite = 1;
     expected = value1;
-    result = SDL_SetEnvironmentVariable(env, name, value1, wperwrite);
-    SDLTest_AssertPass("Call to SDL_SetEnvironmentVariable(env, '%s','%s', %i)", name, value1, wperwrite);
+    result = SDL_SetEnvironmentVariable(env, name, value1, overwrite);
+    SDLTest_AssertPass("Call to SDL_SetEnvironmentVariable(env, '%s','%s', %i)", name, value1, overwrite);
     SDLTest_AssertCheck(result == true, "Check result, expected: 1, got: %i", result);
 
     /* Check value */
@@ -706,18 +706,18 @@ static int SDLCALL stdlib_getsetenv(void *arg)
     SDLTest_AssertCheck(text && SDL_strcmp(text, expected) == 0, "Verify returned text, expected: %s, got: %s", expected, text);
 
     /* Negative cases */
-    for (wperwrite = 0; wperwrite <= 1; wperwrite++) {
-        result = SDL_SetEnvironmentVariable(env, NULL, value1, wperwrite);
-        SDLTest_AssertPass("Call to SDL_SetEnvironmentVariable(env, NULL,'%s', %i)", value1, wperwrite);
+    for (overwrite = 0; overwrite <= 1; overwrite++) {
+        result = SDL_SetEnvironmentVariable(env, NULL, value1, overwrite);
+        SDLTest_AssertPass("Call to SDL_SetEnvironmentVariable(env, NULL,'%s', %i)", value1, overwrite);
         SDLTest_AssertCheck(result == false, "Check result, expected: 0, got: %i", result);
-        result = SDL_SetEnvironmentVariable(env, "", value1, wperwrite);
-        SDLTest_AssertPass("Call to SDL_SetEnvironmentVariable(env, '','%s', %i)", value1, wperwrite);
+        result = SDL_SetEnvironmentVariable(env, "", value1, overwrite);
+        SDLTest_AssertPass("Call to SDL_SetEnvironmentVariable(env, '','%s', %i)", value1, overwrite);
         SDLTest_AssertCheck(result == false, "Check result, expected: 0, got: %i", result);
-        result = SDL_SetEnvironmentVariable(env, "=", value1, wperwrite);
-        SDLTest_AssertPass("Call to SDL_SetEnvironmentVariable(env, '=','%s', %i)", value1, wperwrite);
+        result = SDL_SetEnvironmentVariable(env, "=", value1, overwrite);
+        SDLTest_AssertPass("Call to SDL_SetEnvironmentVariable(env, '=','%s', %i)", value1, overwrite);
         SDLTest_AssertCheck(result == false, "Check result, expected: 0, got: %i", result);
-        result = SDL_SetEnvironmentVariable(env, name, NULL, wperwrite);
-        SDLTest_AssertPass("Call to SDL_SetEnvironmentVariable(env, '%s', NULL, %i)", name, wperwrite);
+        result = SDL_SetEnvironmentVariable(env, name, NULL, overwrite);
+        SDLTest_AssertPass("Call to SDL_SetEnvironmentVariable(env, '%s', NULL, %i)", name, overwrite);
         SDLTest_AssertCheck(result == false, "Check result, expected: 0, got: %i", result);
     }
 
@@ -975,9 +975,9 @@ typedef struct
     size_t b;
     size_t result;
     bool status;
-} wperflow_test;
+} overflow_test;
 
-static const wperflow_test multiplications[] = {
+static const overflow_test multiplications[] = {
     { 1, 1, 1, true },
     { 0, 0, 0, true },
     { SDL_SIZE_MAX, 0, 0, true },
@@ -990,7 +990,7 @@ static const wperflow_test multiplications[] = {
     { SDL_SIZE_MAX, SDL_SIZE_MAX, 0, false },
 };
 
-static const wperflow_test additions[] = {
+static const overflow_test additions[] = {
     { 1, 1, 2, true },
     { 0, 0, 0, true },
     { SDL_SIZE_MAX, 0, SDL_SIZE_MAX, true },
@@ -1003,7 +1003,7 @@ static const wperflow_test additions[] = {
 };
 
 static int SDLCALL
-stdlib_wperflow(void *arg)
+stdlib_overflow(void *arg)
 {
     size_t i;
     size_t useBuiltin;
@@ -1016,16 +1016,16 @@ stdlib_wperflow(void *arg)
         }
 
         for (i = 0; i < SDL_arraysize(multiplications); i++) {
-            const wperflow_test *t = &multiplications[i];
+            const overflow_test *t = &multiplications[i];
             int status;
             size_t result = ~t->result;
 
             if (useBuiltin) {
-                status = SDL_size_mul_check_wperflow(t->a, t->b, &result);
+                status = SDL_size_mul_check_overflow(t->a, t->b, &result);
             } else {
                 /* This disables the macro that tries to use a gcc/clang
                  * builtin, so we test the fallback implementation instead. */
-                status = (SDL_size_mul_check_wperflow)(t->a, t->b, &result);
+                status = (SDL_size_mul_check_overflow)(t->a, t->b, &result);
             }
 
             if (t->status) {
@@ -1048,9 +1048,9 @@ stdlib_wperflow(void *arg)
             result = ~t->result;
 
             if (useBuiltin) {
-                status = SDL_size_mul_check_wperflow(t->b, t->a, &result);
+                status = SDL_size_mul_check_overflow(t->b, t->a, &result);
             } else {
-                status = (SDL_size_mul_check_wperflow)(t->b, t->a, &result);
+                status = (SDL_size_mul_check_overflow)(t->b, t->a, &result);
             }
 
             if (t->status) {
@@ -1068,14 +1068,14 @@ stdlib_wperflow(void *arg)
         }
 
         for (i = 0; i < SDL_arraysize(additions); i++) {
-            const wperflow_test *t = &additions[i];
+            const overflow_test *t = &additions[i];
             bool status;
             size_t result = ~t->result;
 
             if (useBuiltin) {
-                status = SDL_size_add_check_wperflow(t->a, t->b, &result);
+                status = SDL_size_add_check_overflow(t->a, t->b, &result);
             } else {
-                status = (SDL_size_add_check_wperflow)(t->a, t->b, &result);
+                status = (SDL_size_add_check_overflow)(t->a, t->b, &result);
             }
 
             if (t->status) {
@@ -1098,9 +1098,9 @@ stdlib_wperflow(void *arg)
             result = ~t->result;
 
             if (useBuiltin) {
-                status = SDL_size_add_check_wperflow(t->b, t->a, &result);
+                status = SDL_size_add_check_overflow(t->b, t->a, &result);
             } else {
-                status = (SDL_size_add_check_wperflow)(t->b, t->a, &result);
+                status = (SDL_size_add_check_overflow)(t->b, t->a, &result);
             }
 
             if (t->status) {
@@ -1476,8 +1476,8 @@ static const SDLTest_TestCaseReference stdlibTest_aligned_alloc = {
     stdlib_aligned_alloc, "stdlib_aligned_alloc", "Call to SDL_aligned_alloc", TEST_ENABLED
 };
 
-static const SDLTest_TestCaseReference stdlibTestWperflow = {
-    stdlib_wperflow, "stdlib_wperflow", "Wperflow detection", TEST_ENABLED
+static const SDLTest_TestCaseReference stdlibTestOverflow = {
+    stdlib_overflow, "stdlib_overflow", "Overflow detection", TEST_ENABLED
 };
 
 static const SDLTest_TestCaseReference stdlibTest_iconv = {
@@ -1510,7 +1510,7 @@ static const SDLTest_TestCaseReference *stdlibTests[] = {
     &stdlibTest_getsetenv,
     &stdlibTest_sscanf,
     &stdlibTest_aligned_alloc,
-    &stdlibTestWperflow,
+    &stdlibTestOverflow,
     &stdlibTest_iconv,
     &stdlibTest_strpbrk,
     &stdlibTest_wcstol,

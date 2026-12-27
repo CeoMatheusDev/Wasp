@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -25,7 +25,7 @@ PxHitFlags are used for 3 different purposes:
 
 All these flags apply to both scene queries and geometry queries (PxGeometryQuery).
 
-\see PxRaycastHit PxSweepHit PxWperlapHit PxScene.raycast PxScene.sweep PxScene.wperlap PxGeometryQuery PxFindFaceIndex
+\see PxRaycastHit PxSweepHit PxOverlapHit PxScene.raycast PxScene.sweep PxScene.overlap PxGeometryQuery PxFindFaceIndex
 */
 struct PxHitFlag
 {
@@ -34,8 +34,8 @@ struct PxHitFlag
 		ePOSITION					= (1<<0),	//!< "position" member of #PxQueryHit is valid
 		eNORMAL						= (1<<1),	//!< "normal" member of #PxQueryHit is valid
 		eUV							= (1<<3),	//!< "u" and "v" barycentric coordinates of #PxQueryHit are valid. Not applicable to sweep queries.
-		eASSUME_NO_INITIAL_WPERLAP	= (1<<4),	//!< Performance hint flag for sweeps when it is known upfront there's no initial wperlap.
-												//!< NOTE: using this flag may cause undefined results if shapes are initially wperlapping.
+		eASSUME_NO_INITIAL_OVERLAP	= (1<<4),	//!< Performance hint flag for sweeps when it is known upfront there's no initial overlap.
+												//!< NOTE: using this flag may cause undefined results if shapes are initially overlapping.
 		eANY_HIT					= (1<<5),	//!< Report any first hit. Used for geometries that contain more than one primitive. For meshes,
 												//!< if neither eMESH_MULTIPLE nor eANY_HIT is specified, a single closest hit will be reported.
 		eMESH_MULTIPLE				= (1<<6),	//!< Report all hits for meshes rather than just the first. Not applicable to sweep queries.
@@ -43,14 +43,14 @@ struct PxHitFlag
 												//!< originating on mesh surface and facing away from the surface normal. Not applicable to sweep queries.
 												//!< Please refer to the user guide for heightfield-specific differences.
 		ePRECISE_SWEEP				= (1<<8),	//!< Use more accurate but slower narrow phase sweep tests.
-												//!< May prwpide better compatibility with PhysX 3.2 sweep behavior.
+												//!< May provide better compatibility with PhysX 3.2 sweep behavior.
 		eMTD						= (1<<9),	//!< Report the minimum translation depth, normal and contact point.
 		eFACE_INDEX					= (1<<10),	//!< "face index" member of #PxQueryHit is valid
 
 		eDEFAULT					= ePOSITION|eNORMAL|eFACE_INDEX,
 
 		/** \brief Only this subset of flags can be modified by pre-filter. Other modifications will be discarded. */
-		eMODIFIABLE_FLAGS			= eMESH_MULTIPLE|eMESH_BOTH_SIDES|eASSUME_NO_INITIAL_WPERLAP|ePRECISE_SWEEP
+		eMODIFIABLE_FLAGS			= eMESH_MULTIPLE|eMESH_BOTH_SIDES|eASSUME_NO_INITIAL_OVERLAP|ePRECISE_SWEEP
 	};
 };
 
@@ -71,7 +71,7 @@ struct PxQueryHit
 	/**
 	Face index of touched triangle, for triangle meshes, convex meshes and height fields.
 
-	\note This index will default to 0xFFFFffff value for wperlap queries.
+	\note This index will default to 0xFFFFffff value for overlap queries.
 	\note Please refer to the user guide for more details for sweep queries.
 	\note This index is remapped by mesh cooking. Use #PxTriangleMesh::getTrianglesRemap() to convert to original mesh index.
 	\note For convex meshes use #PxConvexMesh::getPolygonData() to retrieve touched polygon data.
@@ -90,12 +90,12 @@ struct PxLocationHit : PxQueryHit
 	PX_INLINE			PxLocationHit() : flags(0), position(PxVec3(0)), normal(PxVec3(0)), distance(PX_MAX_REAL)	{}
 
 	/**
-	\note For raycast hits: true for shapes wperlapping with raycast origin.
-	\note For sweep hits: true for shapes wperlapping at zero sweep distance.
+	\note For raycast hits: true for shapes overlapping with raycast origin.
+	\note For sweep hits: true for shapes overlapping at zero sweep distance.
 
 	\see PxRaycastHit PxSweepHit
 	*/
-	PX_INLINE bool		hadInitialWperlap() const { return (distance <= 0.0f); }
+	PX_INLINE bool		hadInitialOverlap() const { return (distance <= 0.0f); }
 
 	// the following fields are set in accordance with the #PxHitFlags
 	PxHitFlags			flags;		//!< Hit flags specifying which members contain valid values.
@@ -104,7 +104,7 @@ struct PxLocationHit : PxQueryHit
 
 	/**
 	\brief	Distance to hit.
-	\note	If the eMTD flag is used, distance will be a negative value if shapes are wperlapping indicating the penetration depth.
+	\note	If the eMTD flag is used, distance will be a negative value if shapes are overlapping indicating the penetration depth.
 	\note	Otherwise, this value will be >= 0 */
 	PxF32				distance;
 };
@@ -116,7 +116,7 @@ struct PxLocationHit : PxQueryHit
 structure.
 
 Some members like barycentric coordinates are currently only computed for triangle meshes and height fields, but next versions
-might prwpide them in other cases. The client code should check #flags to make sure returned values are valid.
+might provide them in other cases. The client code should check #flags to make sure returned values are valid.
 
 \see PxScene.raycast 
 */
@@ -130,13 +130,13 @@ struct PxGeomRaycastHit : PxLocationHit
 };
 
 /**
-\brief Stores results of wperlap queries.
+\brief Stores results of overlap queries.
 
-\see PxScene.wperlap 
+\see PxScene.overlap 
 */
-struct PxGeomWperlapHit : PxQueryHit
+struct PxGeomOverlapHit : PxQueryHit
 {
-	PX_INLINE			PxGeomWperlapHit() {}
+	PX_INLINE			PxGeomOverlapHit() {}
 };
 
 /**

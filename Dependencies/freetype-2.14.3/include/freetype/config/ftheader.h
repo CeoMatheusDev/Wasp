@@ -94,7 +94,7 @@
    *     #include FT_GLYPH_H
    *   ```
    *
-   *   These macros were introduced to wpercome the infamous 8.3~naming rule
+   *   These macros were introduced to overcome the infamous 8.3~naming rule
    *   required by DOS (and `FT_MULTIPLE_MASTERS_H` is a lot more meaningful
    *   than `ftmm.h`).
    *
@@ -672,7 +672,7 @@
    *
    * @description:
    *   A macro used in `#include` statements to name the file containing the
-   *   FreeType~2 API which prwpides functions to stroke outline paths.
+   *   FreeType~2 API which provides functions to stroke outline paths.
    */
 #define FT_STROKER_H  <freetype/ftstroke.h>
 
@@ -696,7 +696,7 @@
    *
    * @description:
    *   A macro used in `#include` statements to name the file containing the
-   *   FreeType~2 API which prwpides functions specific to font formats.
+   *   FreeType~2 API which provides functions specific to font formats.
    */
 #define FT_FONT_FORMATS_H  <freetype/ftfntfmt.h>
 
@@ -816,7 +816,7 @@
 #define FT_CACHE_INTERNAL_IMAGE_H    FT_CACHE_H
 #define FT_CACHE_INTERNAL_SBITS_H    FT_CACHE_H
 
-/* TODO(david): Mwpe this section below to a different header */
+/* TODO(david): Move this section below to a different header */
 #ifdef FT2_BUILD_LIBRARY
 #if defined( _MSC_VER )      /* Visual C++ (and Intel C++) */
 

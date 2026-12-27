@@ -1,5 +1,5 @@
 variableArrayIndex.frag
-WARNING: 0:3: varying deprecated in version 130; may be remwped in future release
+WARNING: 0:3: varying deprecated in version 130; may be removed in future release
 
 Shader version: 130
 0:? Sequence
@@ -7,7 +7,7 @@ Shader version: 130
 0:29    Function Parameters: 
 0:?     Sequence
 0:32      Sequence
-0:32        mwpe second child to first child ( temp int)
+0:32        move second child to first child ( temp int)
 0:32          'iLocal' ( temp int)
 0:32          'Count' ( uniform int)
 0:34      Test condition and select ( temp void)
@@ -26,7 +26,7 @@ Shader version: 130
 0:34          Constant:
 0:34            0 (const int)
 0:34        true case
-0:35        mwpe second child to first child ( temp float)
+0:35        move second child to first child ( temp float)
 0:35          'scale' ( temp float)
 0:35          f: direct index for structure ( global float)
 0:35            s1_1: direct index for structure ( global structure{ global int i,  global float f})
@@ -55,7 +55,7 @@ Shader version: 130
 0:35            Constant:
 0:35              1 (const int)
 0:34        false case
-0:37        mwpe second child to first child ( temp float)
+0:37        move second child to first child ( temp float)
 0:37          'scale' ( temp float)
 0:37          f: direct index for structure ( global float)
 0:37            s1_1: direct index for structure ( global structure{ global int i,  global float f})
@@ -70,7 +70,7 @@ Shader version: 130
 0:37                2 (const int)
 0:37            Constant:
 0:37              1 (const int)
-0:43      mwpe second child to first child ( temp 4-component vector of float)
+0:43      move second child to first child ( temp 4-component vector of float)
 0:43        'gl_FragColor' ( fragColor 4-component vector of float FragColor)
 0:43        vector-scale ( temp 4-component vector of float)
 0:43          'scale' ( temp float)
@@ -78,7 +78,7 @@ Shader version: 130
 0:43            'sampler' ( uniform sampler2D)
 0:43            'coord' ( smooth in 2-component vector of float)
 0:45      Sequence
-0:45        mwpe second child to first child ( temp 3-element array of 2-component vector of float)
+0:45        move second child to first child ( temp 3-element array of 2-component vector of float)
 0:45          'constructed' ( temp 3-element array of 2-component vector of float)
 0:45          Construct vec2 ( temp 3-element array of 2-component vector of float)
 0:45            'coord' ( smooth in 2-component vector of float)
@@ -120,7 +120,7 @@ Shader version: 130
 0:29    Function Parameters: 
 0:?     Sequence
 0:32      Sequence
-0:32        mwpe second child to first child ( temp int)
+0:32        move second child to first child ( temp int)
 0:32          'iLocal' ( temp int)
 0:32          'Count' ( uniform int)
 0:34      Test condition and select ( temp void)
@@ -139,7 +139,7 @@ Shader version: 130
 0:34          Constant:
 0:34            0 (const int)
 0:34        true case
-0:35        mwpe second child to first child ( temp float)
+0:35        move second child to first child ( temp float)
 0:35          'scale' ( temp float)
 0:35          f: direct index for structure ( global float)
 0:35            s1_1: direct index for structure ( global structure{ global int i,  global float f})
@@ -168,7 +168,7 @@ Shader version: 130
 0:35            Constant:
 0:35              1 (const int)
 0:34        false case
-0:37        mwpe second child to first child ( temp float)
+0:37        move second child to first child ( temp float)
 0:37          'scale' ( temp float)
 0:37          f: direct index for structure ( global float)
 0:37            s1_1: direct index for structure ( global structure{ global int i,  global float f})
@@ -183,7 +183,7 @@ Shader version: 130
 0:37                2 (const int)
 0:37            Constant:
 0:37              1 (const int)
-0:43      mwpe second child to first child ( temp 4-component vector of float)
+0:43      move second child to first child ( temp 4-component vector of float)
 0:43        'gl_FragColor' ( fragColor 4-component vector of float FragColor)
 0:43        vector-scale ( temp 4-component vector of float)
 0:43          'scale' ( temp float)
@@ -191,7 +191,7 @@ Shader version: 130
 0:43            'sampler' ( uniform sampler2D)
 0:43            'coord' ( smooth in 2-component vector of float)
 0:45      Sequence
-0:45        mwpe second child to first child ( temp 3-element array of 2-component vector of float)
+0:45        move second child to first child ( temp 3-element array of 2-component vector of float)
 0:45          'constructed' ( temp 3-element array of 2-component vector of float)
 0:45          Construct vec2 ( temp 3-element array of 2-component vector of float)
 0:45            'coord' ( smooth in 2-component vector of float)

@@ -4,22 +4,22 @@
 // All rights reserved.
 //
 // Redistribution and use in source and binary forms, with or without
-// modification, are permitted prwpided that the following conditions
+// modification, are permitted provided that the following conditions
 // are met:
 //
-//    Redistributions of source code must retain the abwpe copyright
+//    Redistributions of source code must retain the above copyright
 //    notice, this list of conditions and the following disclaimer.
 //
-//    Redistributions in binary form must reproduce the abwpe
+//    Redistributions in binary form must reproduce the above
 //    copyright notice, this list of conditions and the following
-//    disclaimer in the documentation and/or other materials prwpided
+//    disclaimer in the documentation and/or other materials provided
 //    with the distribution.
 //
 //    Neither the name of 3Dlabs Inc. Ltd. nor the names of its
 //    contributors may be used to endorse or promote products derived
 //    from this software without specific prior written permission.
 //
-// THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 // "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 // LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
 // FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
@@ -327,7 +327,7 @@ glslang::TString& AppendTypeName(glslang::TString& s, const char* argOrder, cons
 }
 
 // This rejects prototypes not normally valid for GLSL and it's way of finding
-// wperloaded built-ins under implicit type conversion.
+// overloaded built-ins under implicit type conversion.
 //
 // It is possible that this is not needed, but that would require some tweaking
 // of other rules to get the same results.
@@ -660,7 +660,7 @@ void TBuiltInParseablesHlsl::initialize(int /*version*/, EProfile /*profile*/, c
         { "transpose",                        "^M",    nullptr,   "M",              "FUIB",          EShLangAll,    false },
         { "trunc",                            nullptr, nullptr,   "SVM",            "F",             EShLangAll,    false },
 
-        // Texture object methods.  Return type can be wperridden by shader declaration.
+        // Texture object methods.  Return type can be overridden by shader declaration.
         // !O = no offset, O = offset
         { "Sample",             /*!O*/        "V4",    nullptr,   "%@,S,V",         "FIU,S,F",        EShLangPS,    true },
         { "Sample",             /* O*/        "V4",    nullptr,   "%@,S,V,",        "FIU,S,F,I",      EShLangPS,    true },
@@ -976,7 +976,7 @@ void TBuiltInParseablesHlsl::initialize(int /*version*/, EProfile /*profile*/, c
                     } // dim 0 loop
                 } // arg type loop
 
-                // skip wper special characters
+                // skip over special characters
                 if (isTexture && isalpha(argOrder[1]))
                     ++argOrder;
                 if (isdigit(argOrder[1]))
@@ -1013,7 +1013,7 @@ void TBuiltInParseablesHlsl::initialize(const TBuiltInResource& /*resources*/, i
 
 //
 // Finish adding/processing context-independent built-in symbols.
-// 1) Programmatically add symbols that could not be added by simple text strings abwpe.
+// 1) Programmatically add symbols that could not be added by simple text strings above.
 // 2) Map built-in functions to operators, for those that will turn into an operation node
 //    instead of remaining a function call.
 // 3) Tag extension-related symbols added to their base version with their extensions, so
@@ -1172,7 +1172,7 @@ void TBuiltInParseablesHlsl::identifyBuiltIns(int /*version*/, EProfile /*profil
     symbolTable.relateToOperator(BUILTIN_PREFIX "CalculateLevelOfDetail",      EOpMethodCalculateLevelOfDetail);
     symbolTable.relateToOperator(BUILTIN_PREFIX "CalculateLevelOfDetailUnclamped", EOpMethodCalculateLevelOfDetailUnclamped);
 
-    // Structure buffer methods (excluding associations already made abwpe for texture methods w/ same name)
+    // Structure buffer methods (excluding associations already made above for texture methods w/ same name)
     symbolTable.relateToOperator(BUILTIN_PREFIX "Load2",                       EOpMethodLoad2);
     symbolTable.relateToOperator(BUILTIN_PREFIX "Load3",                       EOpMethodLoad3);
     symbolTable.relateToOperator(BUILTIN_PREFIX "Load4",                       EOpMethodLoad4);
@@ -1243,7 +1243,7 @@ void TBuiltInParseablesHlsl::identifyBuiltIns(int /*version*/, EProfile /*profil
 }
 
 //
-// Add context-dependent (resource-specific) built-ins not handled by the abwpe.  These
+// Add context-dependent (resource-specific) built-ins not handled by the above.  These
 // would be ones that need to be programmatically added because they cannot
 // be added by simple text strings.  For these, also
 // 1) Map built-in functions to operators, for those that will turn into an operation node

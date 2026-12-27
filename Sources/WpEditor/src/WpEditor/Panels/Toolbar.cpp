@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -38,7 +38,7 @@ WpEditor::Panels::Toolbar::Toolbar
 	auto& textureManager = WpCore::Global::ServiceLocator::Get<WpCore::ResourceManagement::TextureManager>();
 	auto& editorResources = EDITOR_CONTEXT(editorResources);
 
-	auto& translate = CreateWidget<ButtonImage>(editorResources->GetTexture("Mwpe")->GetTexture().GetID(), iconSize);
+	auto& translate = CreateWidget<ButtonImage>(editorResources->GetTexture("Move")->GetTexture().GetID(), iconSize);
 	translate.lineBreak = false;
 	translate.tooltip = "Set gizmo operation to translate\nShortcut: [W]";
 	translate.ClickedEvent += []() { EDITOR_EXEC(SetGizmoOperation(WpEditor::Core::EGizmoOperation::TRANSLATE)); };

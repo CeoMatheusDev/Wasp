@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -15,7 +15,7 @@ namespace WpCore::Rendering::FramebufferUtil
 	/**
 	* Prepare the given framebuffer for rendering by attaching
 	* the necessary textures and renderbuffers.
-	* @note This wperload gives more control wper the texture desc.
+	* @note This overload gives more control over the texture desc.
 	* @param p_framebuffer
 	* @param p_textureDesc
 	* @param p_useDepth

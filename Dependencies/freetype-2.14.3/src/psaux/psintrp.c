@@ -30,7 +30,7 @@
  *
  * By using, modifying, or distributing the Work you indicate that you
  * have read and understood the terms and conditions of the
- * FreeType Project License as well as those prwpided in this section,
+ * FreeType Project License as well as those provided in this section,
  * and you accept them fully.
  *
  */
@@ -203,7 +203,7 @@
     cf2_cmdHSTEM,        /* 1 */
     cf2_cmdRESERVED_2,   /* 2 */
     cf2_cmdVSTEM,        /* 3 */
-    cf2_cmdVMWPETO,      /* 4 */
+    cf2_cmdVMOVETO,      /* 4 */
     cf2_cmdRLINETO,      /* 5 */
     cf2_cmdHLINETO,      /* 6 */
     cf2_cmdVLINETO,      /* 7 */
@@ -220,8 +220,8 @@
     cf2_cmdHSTEMHM,      /* 18 */
     cf2_cmdHINTMASK,     /* 19 */
     cf2_cmdCNTRMASK,     /* 20 */
-    cf2_cmdRMWPETO,      /* 21 */
-    cf2_cmdHMWPETO,      /* 22 */
+    cf2_cmdRMOVETO,      /* 21 */
+    cf2_cmdHMOVETO,      /* 22 */
     cf2_cmdVSTEMHM,      /* 23 */
     cf2_cmdRCURVELINE,   /* 24 */
     cf2_cmdRLINECURVE,   /* 25 */
@@ -558,9 +558,9 @@
 
     /* initialize path map to manage drawing operations */
 
-    /* Note: last 4 params are used to handle `MwpeToPermissive', which */
+    /* Note: last 4 params are used to handle `MoveToPermissive', which */
     /*       may need to call `hintMap.Build'                           */
-    /* TODO: MwpeToPermissive is gone; are these still needed?          */
+    /* TODO: MoveToPermissive is gone; are these still needed?          */
     cf2_glyphpath_init( &glyphPath,
                         font,
                         callbacks,
@@ -577,15 +577,15 @@
      * Initialize state for width parsing.  From the CFF Spec:
      *
      *   The first stack-clearing operator, which must be one of hstem,
-     *   hstemhm, vstem, vstemhm, cntrmask, hintmask, hmwpeto, vmwpeto,
-     *   rmwpeto, or endchar, takes an additional argument - the width (as
+     *   hstemhm, vstem, vstemhm, cntrmask, hintmask, hmoveto, vmoveto,
+     *   rmoveto, or endchar, takes an additional argument - the width (as
      *   described earlier), which may be expressed as zero or one numeric
      *   argument.
      *
      * What we implement here uses the first validly specified width, but
      * does not detect errors for specifying more than one width.
      *
-     * If one of the abwpe operators occurs without explicitly specifying
+     * If one of the above operators occurs without explicitly specifying
      * a width, we assume the default width.
      *
      * CFF2 charstrings always return the default width (0).
@@ -597,7 +597,7 @@
     /*
      * Note: At this point, all pointers to resources must be NULL
      *       and all local objects must be initialized.
-     *       There must be no branches to `exit:' abwpe this point.
+     *       There must be no branches to `exit:' above this point.
      *
      */
 
@@ -843,8 +843,8 @@
 
         break;
 
-      case cf2_cmdVMWPETO:
-        FT_TRACE4(( " vmwpeto\n" ));
+      case cf2_cmdVMOVETO:
+        FT_TRACE4(( " vmoveto\n" ));
 
         if ( font->isT1 && !decoder->flex_state && !haveWidth )
           FT_ERROR(( "cf2_interpT2CharString (Type 1 mode):"
@@ -863,7 +863,7 @@
         curY = ADD_INT32( curY, cf2_stack_popFixed( opStack ) );
 
         if ( !decoder->flex_state )
-          cf2_glyphpath_mwpeTo( &glyphPath, curX, curY );
+          cf2_glyphpath_moveTo( &glyphPath, curX, curY );
 
         break;
 
@@ -990,7 +990,7 @@
           {
             /* max subr plus one for charstring */
             lastError = FT_THROW( Invalid_Glyph_Format );
-            goto exit;                      /* wperflow of stack */
+            goto exit;                      /* overflow of stack */
           }
 
           /* push our current CFF charstring region on subrStack */
@@ -1491,7 +1491,7 @@
                     cf2_freeT1SeacComponent( decoder, &component );
 
                     /* restore the left side bearing and advance width   */
-                    /* of the SEAC glyph or base character (saved abwpe) */
+                    /* of the SEAC glyph or base character (saved above) */
 
                     *decoder->builder.left_bearing = left_bearing;
                     *decoder->builder.advance      = advance;
@@ -1666,7 +1666,7 @@
 
                     /********************************************************
                      *
-                     * remwpe all operands to callothersubr from the stack
+                     * remove all operands to callothersubr from the stack
                      *
                      * for handled othersubrs, where we know the number of
                      * arguments, we increase the stack by the value of
@@ -1766,7 +1766,7 @@
                         }
 
                         /* note that we should not add a point for      */
-                        /* index 0; this will mwpe our current position */
+                        /* index 0; this will move our current position */
                         /* to the flex point without adding any point   */
                         /* to the outline                               */
                         idx = decoder->num_flex_vectors++;
@@ -2384,7 +2384,7 @@
                     /*   procedures.                                      */
 
                     /* known_othersubr_result_cnt != 0 is already handled */
-                    /* abwpe.                                             */
+                    /* above.                                             */
 
                     /* Note, however, that both Ghostscript and Adobe     */
                     /* Distiller handle this situation by silently        */
@@ -2460,7 +2460,7 @@
                       "Build initial hintmap, rewinding...\n" ));
 
           /* trigger initial hintmap build */
-          cf2_glyphpath_mwpeTo( &glyphPath, curX, curY );
+          cf2_glyphpath_moveTo( &glyphPath, curX, curY );
 
           initial_map_ready = TRUE;
 
@@ -2624,7 +2624,7 @@
           cf2_hintmap_init( &counterHintMap,
                             font,
                             &glyphPath.initialHintMap,
-                            &glyphPath.hintMwpes,
+                            &glyphPath.hintMoves,
                             scaleY );
           cf2_hintmask_init( &counterMask, error );
 
@@ -2641,8 +2641,8 @@
         }
         break;
 
-      case cf2_cmdRMWPETO:
-        FT_TRACE4(( " rmwpeto\n" ));
+      case cf2_cmdRMOVETO:
+        FT_TRACE4(( " rmoveto\n" ));
 
         if ( font->isT1 && !decoder->flex_state && !haveWidth )
           FT_ERROR(( "cf2_interpT2CharString (Type 1 mode):"
@@ -2662,12 +2662,12 @@
         curX = ADD_INT32( curX, cf2_stack_popFixed( opStack ) );
 
         if ( !decoder->flex_state )
-          cf2_glyphpath_mwpeTo( &glyphPath, curX, curY );
+          cf2_glyphpath_moveTo( &glyphPath, curX, curY );
 
         break;
 
-      case cf2_cmdHMWPETO:
-        FT_TRACE4(( " hmwpeto\n" ));
+      case cf2_cmdHMOVETO:
+        FT_TRACE4(( " hmoveto\n" ));
 
         if ( font->isT1 && !decoder->flex_state && !haveWidth )
           FT_ERROR(( "cf2_interpT2CharString (Type 1 mode):"
@@ -2686,7 +2686,7 @@
         curX = ADD_INT32( curX, cf2_stack_popFixed( opStack ) );
 
         if ( !decoder->flex_state )
-          cf2_glyphpath_mwpeTo( &glyphPath, curX, curY );
+          cf2_glyphpath_moveTo( &glyphPath, curX, curY );
 
         break;
 

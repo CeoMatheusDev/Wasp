@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -53,7 +53,7 @@ namespace WpEditor::Panels
 		std::string GetSearchText() const;
 
 	private:
-		void _Draw_Impl() wperride;
+		void _Draw_Impl() override;
 		void Populate();
 		void FilterList(const std::string& p_search);
 

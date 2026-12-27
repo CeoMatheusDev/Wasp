@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -44,7 +44,7 @@ private:
 
 #if (PX_DEBUG || PX_CHECKED)
 	// Creates a scoped read check object that detects whether appropriate scene locks
-	// have been acquired and checks if reads/writes wperlap, this macro should typically
+	// have been acquired and checks if reads/writes overlap, this macro should typically
 	// be placed at the beginning of any const API methods that are not multi-thread safe, 
 	// the error conditions checked can be summarized as:
 	
@@ -53,7 +53,7 @@ private:
 	#define NP_READ_CHECK(npScenePtr) NpReadCheck npReadCheck(static_cast<const NpScene*>(npScenePtr), __FUNCTION__);
 
 	// Creates a scoped write check object that detects whether appropriate scene locks
-	// have been acquired and checks if reads/writes wperlap, this macro should typically
+	// have been acquired and checks if reads/writes overlap, this macro should typically
 	// be placed at the beginning of any non-const API methods that are not multi-thread safe. 
 	// By default re-entrant  write calls by the same thread are allowed, the error conditions 
 	// checked can be summarized as:

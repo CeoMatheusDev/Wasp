@@ -207,7 +207,7 @@
     if ( p > table + GXV_OPBD_DATA( valueOffset_min ) )
     {
       GXV_TRACE((
-        "found wperlap between LookupTable and opbd_value array\n" ));
+        "found overlap between LookupTable and opbd_value array\n" ));
       FT_INVALID_OFFSET;
     }
 

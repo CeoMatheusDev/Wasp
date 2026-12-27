@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -30,9 +30,9 @@ using namespace aos;
 //#define USE_VIRTUAL_GJK
 #ifdef USE_VIRTUAL_GJK
 static bool virtualGjkRaycastPenetration(const GjkConvex& a, const GjkConvex& b, const aos::Vec3VArg initialDir, const aos::FloatVArg initialLambda, const aos::Vec3VArg s, const aos::Vec3VArg r, aos::FloatV& lambda, 
-		aos::Vec3V& normal, aos::Vec3V& closestA, const PxReal _inflation, const bool initialWperlap)
+		aos::Vec3V& normal, aos::Vec3V& closestA, const PxReal _inflation, const bool initialOverlap)
 {
-	return gjkRaycastPenetration<GjkConvex, GjkConvex >(a, b, initialDir, initialLambda, s, r, lambda, normal, closestA, _inflation, initialWperlap);
+	return gjkRaycastPenetration<GjkConvex, GjkConvex >(a, b, initialDir, initialLambda, s, r, lambda, normal, closestA, _inflation, initialOverlap);
 }
 #endif
 
@@ -81,7 +81,7 @@ bool sweepCapsule_BoxGeom(GU_CAPSULE_SWEEP_FUNC_PARAMS)
 
 	if(FAllGrtrOrEq(zero, toi))
 	{
-		//initial wperlap
+		//initial overlap
 		if(isMtd)
 		{
 			sweepHit.flags |= PxHitFlag::ePOSITION;
@@ -156,7 +156,7 @@ bool sweepBox_SphereGeom(GU_BOX_SWEEP_FUNC_PARAMS)
 #endif
 	sweepHit.flags = PxHitFlag::eNORMAL;
 
-	//initial wperlap
+	//initial overlap
 	if(FAllGrtrOrEq(zero, toi))
 	{
 		if(isMtd)
@@ -233,13 +233,13 @@ bool sweepBox_CapsuleGeom(GU_BOX_SWEEP_FUNC_PARAMS)
 #endif
 	sweepHit.flags = PxHitFlag::eNORMAL;
 
-	//initial wperlap
+	//initial overlap
 	if(FAllGrtrOrEq(zero, toi))
 	{
 		if(isMtd)
 		{
 			sweepHit.flags |= PxHitFlag::ePOSITION;
-			//initial wperlap is toi < 0 
+			//initial overlap is toi < 0 
 			const FloatV length = toi;
 			const Vec3V destWorldPointA = boxPos.transform(closestA);
 			const Vec3V destNormal = boxPos.rotate(normal);
@@ -350,7 +350,7 @@ bool Gu::sweepBoxTriangles(GU_SWEEP_TRIANGLES_FUNC_PARAMS(PxBoxGeometry))
 	buildFrom(box, pose.p, geom.halfExtents, pose.q);
 
 	PxGeomSweepHit sweepHit;
-	// Mwpe to AABB space
+	// Move to AABB space
 	PxMat34 worldToBox;
 	computeWorldToBoxMatrix(worldToBox, box);
 
@@ -623,9 +623,9 @@ static bool sweepCapsule_ConvexCoreGeom(GU_CAPSULE_SWEEP_FUNC_PARAMS)
 		PxCapsuleGeometry capsule;
 		CapsuleSupport(const PxCapsuleGeometry& c)
 			: capsule(c) {}
-		virtual PxReal getMargin() const PX_WPERRIDE
+		virtual PxReal getMargin() const PX_OVERRIDE
 			{ return capsule.radius; }
-		virtual PxVec3 supportLocal(const PxVec3& dir) const PX_WPERRIDE
+		virtual PxVec3 supportLocal(const PxVec3& dir) const PX_OVERRIDE
 			{ return PxVec3(PxSign(dir.x) * capsule.halfHeight, 0, 0); }
 	};
 
@@ -634,9 +634,9 @@ static bool sweepCapsule_ConvexCoreGeom(GU_CAPSULE_SWEEP_FUNC_PARAMS)
 		Gu::ConvexShape shape;
 		ConvexCoreSupport(const PxConvexCoreGeometry& g)
 			{ Gu::makeConvexShape(g, PxTransform(PxIdentity), shape); }
-		virtual PxReal getMargin() const PX_WPERRIDE
+		virtual PxReal getMargin() const PX_OVERRIDE
 			{ return shape.margin; }
-		virtual PxVec3 supportLocal(const PxVec3& dir) const PX_WPERRIDE
+		virtual PxVec3 supportLocal(const PxVec3& dir) const PX_OVERRIDE
 			{ return shape.supportLocal(dir); }
 	};
 
@@ -681,9 +681,9 @@ static bool sweepBox_ConvexCoreGeom(GU_BOX_SWEEP_FUNC_PARAMS)
 		PxBoxGeometry box;
 		BoxSupport(const PxBoxGeometry& b)
 			: box(b) {}
-		virtual PxReal getMargin() const PX_WPERRIDE
+		virtual PxReal getMargin() const PX_OVERRIDE
 			{ return 0; }
-		virtual PxVec3 supportLocal(const PxVec3& dir) const PX_WPERRIDE
+		virtual PxVec3 supportLocal(const PxVec3& dir) const PX_OVERRIDE
 			{ return PxVec3(PxSign(dir.x) * box.halfExtents.x,
 				PxSign(dir.y) * box.halfExtents.y, PxSign(dir.z) * box.halfExtents.z); }
 	};
@@ -693,9 +693,9 @@ static bool sweepBox_ConvexCoreGeom(GU_BOX_SWEEP_FUNC_PARAMS)
 		Gu::ConvexShape shape;
 		ConvexCoreSupport(const PxConvexCoreGeometry& g)
 			{ Gu::makeConvexShape(g, PxTransform(PxIdentity), shape); }
-		virtual PxReal getMargin() const PX_WPERRIDE
+		virtual PxReal getMargin() const PX_OVERRIDE
 			{ return shape.margin; }
-		virtual PxVec3 supportLocal(const PxVec3& dir) const PX_WPERRIDE
+		virtual PxVec3 supportLocal(const PxVec3& dir) const PX_OVERRIDE
 			{ return shape.supportLocal(dir); }
 	};
 
@@ -755,7 +755,7 @@ static bool sweepConvexCore_Plane(GU_CONVEXCORE_SWEEP_FUNC_PARAMS)
 			sweepHit.position = closestPoint + plane.n * closestDist;
 			return true;
 		}
-		else if (!(hitFlags & PxHitFlag::eASSUME_NO_INITIAL_WPERLAP))
+		else if (!(hitFlags & PxHitFlag::eASSUME_NO_INITIAL_OVERLAP))
 		{
 			sweepHit.flags = PxHitFlag::eNORMAL;
 			sweepHit.distance = 0.0f;
@@ -849,9 +849,9 @@ static bool sweepConvexCore_ConvexCore(GU_CONVEXCORE_SWEEP_FUNC_PARAMS)
 		Gu::ConvexShape shape;
 		ConvexCoreSupport(const PxConvexCoreGeometry& g)
 			{ Gu::makeConvexShape(g, PxTransform(PxIdentity), shape); }
-		virtual PxReal getMargin() const PX_WPERRIDE
+		virtual PxReal getMargin() const PX_OVERRIDE
 			{ return shape.margin; }
-		virtual PxVec3 supportLocal(const PxVec3& dir) const PX_WPERRIDE
+		virtual PxVec3 supportLocal(const PxVec3& dir) const PX_OVERRIDE
 			{ return shape.supportLocal(dir); }
 	};
 
@@ -897,10 +897,10 @@ static bool sweepConvexCore_MeshGeom(GU_CONVEXCORE_SWEEP_FUNC_PARAMS)
 		TriSupport(const PxVec3& _v0, const PxVec3& _v1, const PxVec3& _v2)
 			: v0(_v0), v1(_v1), v2(_v2) {}
 
-		virtual PxReal getMargin() const PX_WPERRIDE
+		virtual PxReal getMargin() const PX_OVERRIDE
 			{ return 0; }
 
-		virtual PxVec3 supportLocal(const PxVec3& dir) const PX_WPERRIDE
+		virtual PxVec3 supportLocal(const PxVec3& dir) const PX_OVERRIDE
 			{ PxReal d0 = dir.dot(v0), d1 = dir.dot(v1), d2 = dir.dot(v2);
 			  return (d0 > d1 && d0 > d2) ? v0 : (d1 > d2) ? v1 : v2; }
 	};
@@ -914,10 +914,10 @@ static bool sweepConvexCore_MeshGeom(GU_CONVEXCORE_SWEEP_FUNC_PARAMS)
 			: inflation(inf)
 			{ Gu::makeConvexShape(g, PxTransform(PxIdentity), shape); }
 
-		virtual PxReal getMargin() const PX_WPERRIDE
+		virtual PxReal getMargin() const PX_OVERRIDE
 			{ return shape.margin + inflation; }
 
-		virtual PxVec3 supportLocal(const PxVec3& dir) const PX_WPERRIDE
+		virtual PxVec3 supportLocal(const PxVec3& dir) const PX_OVERRIDE
 			{ return shape.supportLocal(dir); }
 	};
 
@@ -938,7 +938,7 @@ static bool sweepConvexCore_MeshGeom(GU_CONVEXCORE_SWEEP_FUNC_PARAMS)
 			closestHit.distance = FLT_MAX;
 		}
 
-		virtual PxAgain processHit(const PxGeomRaycastHit& hit, const PxVec3& v0, const PxVec3& v1, const PxVec3& v2, PxReal&, const PxU32*) PX_WPERRIDE
+		virtual PxAgain processHit(const PxGeomRaycastHit& hit, const PxVec3& v0, const PxVec3& v1, const PxVec3& v2, PxReal&, const PxU32*) PX_OVERRIDE
 		{
 			PxReal t; PxVec3 n, p;
 			TriSupport triSupport(v0, v1, v2);
@@ -1007,10 +1007,10 @@ bool sweepConvexCore_HeightFieldGeom(GU_CONVEXCORE_SWEEP_FUNC_PARAMS)
 		TriSupport(const PxVec3& _v0, const PxVec3& _v1, const PxVec3& _v2)
 			: v0(_v0), v1(_v1), v2(_v2) {}
 
-		virtual PxReal getMargin() const PX_WPERRIDE
+		virtual PxReal getMargin() const PX_OVERRIDE
 			{ return 0; }
 
-		virtual PxVec3 supportLocal(const PxVec3& dir) const PX_WPERRIDE
+		virtual PxVec3 supportLocal(const PxVec3& dir) const PX_OVERRIDE
 			{ PxReal d0 = dir.dot(v0), d1 = dir.dot(v1), d2 = dir.dot(v2);
 			  return (d0 > d1 && d0 > d2) ? v0 : (d1 > d2) ? v1 : v2; }
 	};
@@ -1024,14 +1024,14 @@ bool sweepConvexCore_HeightFieldGeom(GU_CONVEXCORE_SWEEP_FUNC_PARAMS)
 			: inflation(inf)
 			{ Gu::makeConvexShape(g, PxTransform(PxIdentity), shape); }
 
-		virtual PxReal getMargin() const PX_WPERRIDE
+		virtual PxReal getMargin() const PX_OVERRIDE
 			{ return shape.margin + inflation; }
 
-		virtual PxVec3 supportLocal(const PxVec3& dir) const PX_WPERRIDE
+		virtual PxVec3 supportLocal(const PxVec3& dir) const PX_OVERRIDE
 			{ return shape.supportLocal(dir); }
 	};
 
-	struct Callback : Gu::WperlapReport
+	struct Callback : Gu::OverlapReport
 	{
 		ConvexCoreSupport convexSupport;
 		PxTransform convexPose;
@@ -1048,7 +1048,7 @@ bool sweepConvexCore_HeightFieldGeom(GU_CONVEXCORE_SWEEP_FUNC_PARAMS)
 			closestHit.distance = FLT_MAX;
 		}
 
-		virtual bool reportTouchedTris(PxU32 nb, const PxU32* indices) PX_WPERRIDE
+		virtual bool reportTouchedTris(PxU32 nb, const PxU32* indices) PX_OVERRIDE
 		{
 			while(nb--)
 			{
@@ -1089,7 +1089,7 @@ bool sweepConvexCore_HeightFieldGeom(GU_CONVEXCORE_SWEEP_FUNC_PARAMS)
 	bounds.include(Gu::computeBounds(convexGeom, PxTransform(localPose.p + localDir * distance, localPose.q)));
 
 	Callback callback(convexGeom, localPose, localDir, distance, inflation, hfGeom, pose);
-	callback.mHfUtil.wperlapAABBTriangles(bounds, callback, 4);
+	callback.mHfUtil.overlapAABBTriangles(bounds, callback, 4);
 
 	if (callback.closestHit.distance <= distance)
 	{
@@ -1126,10 +1126,10 @@ bool sweepConvex_ConvexCoreGeom(GU_CONVEX_SWEEP_FUNC_PARAMS)
 		ConvexSupport(const PxConvexMeshGeometry& c, PxReal inf)
 			: convex(c), inflation(inf) {}
 
-		virtual PxReal getMargin() const PX_WPERRIDE
+		virtual PxReal getMargin() const PX_OVERRIDE
 			{ return inflation; }
 
-		virtual PxVec3 supportLocal(const PxVec3& dir) const PX_WPERRIDE
+		virtual PxVec3 supportLocal(const PxVec3& dir) const PX_OVERRIDE
 		{
 			PxVec3 d = convex.scale.rotation.rotateInv(convex.scale.rotation.rotate(dir)
 				.multiply(convex.scale.scale));
@@ -1161,9 +1161,9 @@ bool sweepConvex_ConvexCoreGeom(GU_CONVEX_SWEEP_FUNC_PARAMS)
 		Gu::ConvexShape shape;
 		ConvexCoreSupport(const PxConvexCoreGeometry& g)
 			{ Gu::makeConvexShape(g, PxTransform(PxIdentity), shape); }
-		virtual PxReal getMargin() const PX_WPERRIDE
+		virtual PxReal getMargin() const PX_OVERRIDE
 			{ return shape.margin; }
-		virtual PxVec3 supportLocal(const PxVec3& dir) const PX_WPERRIDE
+		virtual PxVec3 supportLocal(const PxVec3& dir) const PX_OVERRIDE
 			{ return shape.supportLocal(dir); }
 	};
 

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -66,7 +66,7 @@ namespace physx { namespace profile {
 		{
 			PX_ASSERT( inData < ( 1 << TNumBits ) );
 			
-			//Create a mask to remwpe the current value.
+			//Create a mask to remove the current value.
 			TDataType theMask = TDataType(~(createOffsetMask()));
 			//Clear out current value.
 			inCurrent = TDataType(inCurrent & theMask);

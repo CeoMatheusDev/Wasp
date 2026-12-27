@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -12,7 +12,7 @@
 	{
 		OPC_SLABS_GET_CE(i)
 
-		if(BV4_BoxBoxWperlap(centerV, extentsV, params))
+		if(BV4_BoxBoxOverlap(centerV, extentsV, params))
 		{
 			if(node->isLeaf(i))
 			{
@@ -30,7 +30,7 @@
 	{
 		OPC_SLABS_GET_CEQ(i)
 
-		if(BV4_BoxBoxWperlap(centerV, extentsV, params))
+		if(BV4_BoxBoxOverlap(centerV, extentsV, params))
 		{
 			if(node->isLeaf(i))
 			{
@@ -48,7 +48,7 @@
 	{
 		OPC_SLABS_GET_CENQ(i)
 
-		if(BV4_BoxBoxWperlap(centerV, extentsV, params))
+		if(BV4_BoxBoxOverlap(centerV, extentsV, params))
 		{
 			if(node->isLeaf(i))
 			{
@@ -66,9 +66,9 @@
 	PX_FORCE_INLINE PxIntBool BV4_ProcessNodeNoOrder(PxU32* PX_RESTRICT Stack, PxU32& Nb, const BVDataPacked* PX_RESTRICT node, ParamsT* PX_RESTRICT params)
 	{
 	#ifdef GU_BV4_QUANTIZED_TREE
-		if(BV4_BoxBoxWperlap(node+i, params))
+		if(BV4_BoxBoxOverlap(node+i, params))
 	#else
-		if(BV4_BoxBoxWperlap(node[i].mAABB.mExtents, node[i].mAABB.mCenter, params))
+		if(BV4_BoxBoxOverlap(node[i].mAABB.mExtents, node[i].mAABB.mCenter, params))
 	#endif
 		{
 			if(node[i].isLeaf())

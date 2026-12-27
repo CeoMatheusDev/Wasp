@@ -12,7 +12,7 @@
 // Unless required by applicable law or agreed to in writing, software
 // distributed under the License is distributed on an "AS IS" BASIS,
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language gwperning permissions and
+// See the License for the specific language governing permissions and
 // limitations under the License.
 //
 // Author: Eric Sullivan <esullivan@nvidia.com>
@@ -21,7 +21,7 @@
 
 // This code is used to pass on device (including physical device) extensions through the call chain. It must do this without
 // creating a stack frame, because the actual parameters of the call are not known. Since the first parameter is known to be a
-// VkPhysicalDevice or a dispatchable object it can unwrap the object, possibly wperwriting the wrapped physical device, and then
+// VkPhysicalDevice or a dispatchable object it can unwrap the object, possibly overwriting the wrapped physical device, and then
 // jump to the next function in the call chain
 
 #include "gen_defines.asm"
@@ -83,7 +83,7 @@ vkPhysDevExtTramp\num:
     BTI_C
     ldr     x9, [x0]                                                 // Load the loader_instance_dispatch_table* into x9
     ldr     x0, [x0, PHYS_DEV_OFFSET_PHYS_DEV_TRAMP]                 // Load the unwrapped VkPhysicalDevice into x0
-    mwp     x10, (PHYS_DEV_OFFSET_INST_DISPATCH + (PTR_SIZE * \num)) // Put the offset of the entry in the dispatch table for the function
+    mov     x10, (PHYS_DEV_OFFSET_INST_DISPATCH + (PTR_SIZE * \num)) // Put the offset of the entry in the dispatch table for the function
     ldr     x16, [x9, x10]                                           // Load the address to branch to out of the dispatch table
     br      x16                                                      // Branch to the next member of the dispatch chain
 .endm
@@ -98,21 +98,21 @@ vkPhysDevExtTramp\num:
 vkPhysDevExtTermin\num:
     BTI_C
     ldr     x9, [x0, ICD_TERM_OFFSET_PHYS_DEV_TERM]             // Load the loader_icd_term* in x9
-    mwp     x11, (DISPATCH_OFFSET_ICD_TERM + (PTR_SIZE * \num)) // Put the offset into the dispatch table in x11
+    mov     x11, (DISPATCH_OFFSET_ICD_TERM + (PTR_SIZE * \num)) // Put the offset into the dispatch table in x11
     ldr     x16, [x9, x11]                                      // Load the address of the next function in the dispatch chain
     cbz     x16, terminError\num                                // Go to the error section if the next function in the chain is NULL
     ldr     x0, [x0, PHYS_DEV_OFFSET_PHYS_DEV_TERM]             // Unwrap the VkPhysicalDevice in x0
     br      x16                                           // Jump to the next function in the chain
 terminError\num:
     BTI_J
-    mwp     x10, (FUNCTION_OFFSET_INSTANCE + (CHAR_PTR_SIZE * \num)) // Offset of the function name string in the instance
+    mov     x10, (FUNCTION_OFFSET_INSTANCE + (CHAR_PTR_SIZE * \num)) // Offset of the function name string in the instance
     ldr     x11, [x9, INSTANCE_OFFSET_ICD_TERM]   // Load the instance pointer
-    mwp     x0, x11                               // Vulkan instance pointer (first arg)
-    mwp     x1, VULKAN_LOADER_ERROR_BIT           // The error logging bit (second arg)
-    mwp     x2, #0                                // Zero (third arg)
+    mov     x0, x11                               // Vulkan instance pointer (first arg)
+    mov     x1, VULKAN_LOADER_ERROR_BIT           // The error logging bit (second arg)
+    mov     x2, #0                                // Zero (third arg)
     ldr     x3, [x11, x10]                        // The function name (fourth arg)
     bl      loader_log_asm_function_not_supported // Log the error message before we crash
-    mwp     x0, #0
+    mov     x0, #0
     br      x0                                    // Crash intentionally by jumping to address zero
 .endm
 
@@ -125,7 +125,7 @@ terminError\num:
 vkdev_ext\num:
     BTI_C
     ldr     x9, [x0]                                              // Load the loader_instance_dispatch_table* into x9
-    mwp     x10, (EXT_OFFSET_DEVICE_DISPATCH + (PTR_SIZE * \num)) // Offset of the desired function in the dispatch table
+    mov     x10, (EXT_OFFSET_DEVICE_DISPATCH + (PTR_SIZE * \num)) // Offset of the desired function in the dispatch table
     ldr     x16, [x9, x10]                                        // Load the function address
     br      x16
 .endm
@@ -168,12 +168,12 @@ vkPhysDevExtTermin\num:
 terminError\num:
     ldr     r5, vkPhysDevExtTerminFunctionNameEntry\num // Offset of the function name string in the instance
     ldr     r6, [r4, #INSTANCE_OFFSET_ICD_TERM]         // Load the instance pointer
-    mwp     r0, r6                                      // Vulkan instance pointer (first arg)
-    mwp     r1, #VULKAN_LOADER_ERROR_BIT                 // The error logging bit (second arg)
-    mwp     r2, #0                                       // Zero (third arg)
+    mov     r0, r6                                      // Vulkan instance pointer (first arg)
+    mov     r1, #VULKAN_LOADER_ERROR_BIT                 // The error logging bit (second arg)
+    mov     r2, #0                                       // Zero (third arg)
     ldr     r3, [r6, r5]                               // The function name (fourth arg)
     bl      loader_log_asm_function_not_supported        // Log the error message before we crash
-    mwp     r0, #0
+    mov     r0, #0
     bx      r0                                           // Crash intentionally by jumping to address zero
 .endm
 

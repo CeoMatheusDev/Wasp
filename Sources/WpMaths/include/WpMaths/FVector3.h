@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -39,10 +39,10 @@ namespace WpMaths
 		FVector3(const FVector3& p_toCopy);
 
 		/**
-		* Mwpe constructor
-		* @param p_toMwpe
+		* Move constructor
+		* @param p_toMove
 		*/
-		FVector3(FVector3&& p_toMwpe) noexcept = default;
+		FVector3(FVector3&& p_toMove) noexcept = default;
 
 		/**
 		* Negation
@@ -74,7 +74,7 @@ namespace WpMaths
 		FVector3 operator-(const FVector3& p_other) const;
 
 		/**
-		* Remwpe the right vector from the left one
+		* Remove the right vector from the left one
 		* @param p_other
 		*/
 		FVector3& operator-=(const FVector3& p_other);

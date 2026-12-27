@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -33,7 +33,7 @@ void WpEditor::Settings::EditorSettings::Save()
 {
 	WpTools::Filesystem::IniFile iniFile = GetEditorIniFile();
 
-	iniFile.RemwpeAll();
+	iniFile.RemoveAll();
 	iniFile.Add("show_geometry_bounds", ShowGeometryBounds.Get());
 	iniFile.Add("show_light_bounds", ShowLightBounds.Get());
 	iniFile.Add("editor_frustum_geometry_culling", EditorFrustumGeometryCulling.Get());

@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -261,13 +261,13 @@ JNIEXPORT void JNICALL
                                              jint device_id);
 
 JNIEXPORT void JNICALL
-    SDL_JAVA_AUDIO_INTERFACE(remwpeAudioDevice)(JNIEnv *env, jclass jcls, jboolean recording,
+    SDL_JAVA_AUDIO_INTERFACE(removeAudioDevice)(JNIEnv *env, jclass jcls, jboolean recording,
                                                 jint device_id);
 
 static JNINativeMethod SDLAudioManager_tab[] = {
     { "nativeSetupJNI", "()I", SDL_JAVA_AUDIO_INTERFACE(nativeSetupJNI) },
     { "addAudioDevice", "(ZLjava/lang/String;I)V", SDL_JAVA_AUDIO_INTERFACE(addAudioDevice) },
-    { "remwpeAudioDevice", "(ZI)V", SDL_JAVA_AUDIO_INTERFACE(remwpeAudioDevice) }
+    { "removeAudioDevice", "(ZI)V", SDL_JAVA_AUDIO_INTERFACE(removeAudioDevice) }
 };
 
 // Java class SDLControllerManager
@@ -295,7 +295,7 @@ JNIEXPORT void JNICALL SDL_JAVA_CONTROLLER_INTERFACE(nativeAddJoystick)(
     jint device_id, jstring device_name, jstring device_desc, jint vendor_id, jint product_id,
     jint button_mask, jint naxes, jint axis_mask, jint nhats, jboolean can_rumble);
 
-JNIEXPORT void JNICALL SDL_JAVA_CONTROLLER_INTERFACE(nativeRemwpeJoystick)(
+JNIEXPORT void JNICALL SDL_JAVA_CONTROLLER_INTERFACE(nativeRemoveJoystick)(
     JNIEnv *env, jclass jcls,
     jint device_id);
 
@@ -303,7 +303,7 @@ JNIEXPORT void JNICALL SDL_JAVA_CONTROLLER_INTERFACE(nativeAddHaptic)(
     JNIEnv *env, jclass jcls,
     jint device_id, jstring device_name);
 
-JNIEXPORT void JNICALL SDL_JAVA_CONTROLLER_INTERFACE(nativeRemwpeHaptic)(
+JNIEXPORT void JNICALL SDL_JAVA_CONTROLLER_INTERFACE(nativeRemoveHaptic)(
     JNIEnv *env, jclass jcls,
     jint device_id);
 
@@ -314,9 +314,9 @@ static JNINativeMethod SDLControllerManager_tab[] = {
     { "onNativeJoy", "(IIF)V", SDL_JAVA_CONTROLLER_INTERFACE(onNativeJoy) },
     { "onNativeHat", "(IIII)V", SDL_JAVA_CONTROLLER_INTERFACE(onNativeHat) },
     { "nativeAddJoystick", "(ILjava/lang/String;Ljava/lang/String;IIIIIIZ)V", SDL_JAVA_CONTROLLER_INTERFACE(nativeAddJoystick) },
-    { "nativeRemwpeJoystick", "(I)V", SDL_JAVA_CONTROLLER_INTERFACE(nativeRemwpeJoystick) },
+    { "nativeRemoveJoystick", "(I)V", SDL_JAVA_CONTROLLER_INTERFACE(nativeRemoveJoystick) },
     { "nativeAddHaptic", "(ILjava/lang/String;)V", SDL_JAVA_CONTROLLER_INTERFACE(nativeAddHaptic) },
-    { "nativeRemwpeHaptic", "(I)V", SDL_JAVA_CONTROLLER_INTERFACE(nativeRemwpeHaptic) }
+    { "nativeRemoveHaptic", "(I)V", SDL_JAVA_CONTROLLER_INTERFACE(nativeRemoveHaptic) }
 };
 
 // Uncomment this to log messages entering and exiting methods in this file
@@ -833,7 +833,7 @@ JNIEXPORT int JNICALL SDL_JAVA_INTERFACE(nativeRunMain)(JNIEnv *env, jclass cls,
             argv = SDL_small_alloc(char *, 1 + len + 1, &isstack); // !!! FIXME: check for NULL
             argc = 0;
             /* Use the name "app_process" so PHYSFS_platformCalcBaseDir() works.
-               https://github.com/lwpe2d/lwpe-android/issues/24
+               https://github.com/love2d/love-android/issues/24
              */
             argv[argc++] = SDL_strdup("app_process");
             for (i = 0; i < len; ++i) {
@@ -891,10 +891,10 @@ static int FindLifecycleEvent(SDL_AndroidLifecycleEvent event)
     return -1;
 }
 
-static void RemwpeLifecycleEvent(int index)
+static void RemoveLifecycleEvent(int index)
 {
     if (index < Android_NumLifecycleEvents - 1) {
-        SDL_memmwpe(&Android_LifecycleEvents[index], &Android_LifecycleEvents[index+1], (Android_NumLifecycleEvents - index - 1) * sizeof(Android_LifecycleEvents[index]));
+        SDL_memmove(&Android_LifecycleEvents[index], &Android_LifecycleEvents[index+1], (Android_NumLifecycleEvents - index - 1) * sizeof(Android_LifecycleEvents[index]));
     }
     --Android_NumLifecycleEvents;
 }
@@ -918,7 +918,7 @@ void Android_SendLifecycleEvent(SDL_AndroidLifecycleEvent event)
             // If we have a resume queued, just stay in the paused state
             index = FindLifecycleEvent(SDL_ANDROID_LIFECYCLE_RESUME);
             if (index >= 0) {
-                RemwpeLifecycleEvent(index);
+                RemoveLifecycleEvent(index);
                 add_event = false;
             }
             break;
@@ -926,7 +926,7 @@ void Android_SendLifecycleEvent(SDL_AndroidLifecycleEvent event)
             // If we have a pause queued, just stay in the resumed state
             index = FindLifecycleEvent(SDL_ANDROID_LIFECYCLE_PAUSE);
             if (index >= 0) {
-                RemwpeLifecycleEvent(index);
+                RemoveLifecycleEvent(index);
                 add_event = false;
             }
             break;
@@ -938,9 +938,9 @@ void Android_SendLifecycleEvent(SDL_AndroidLifecycleEvent event)
             }
             break;
         case SDL_ANDROID_LIFECYCLE_DESTROY:
-            // Remwpe all other events, we're done!
+            // Remove all other events, we're done!
             while (Android_NumLifecycleEvents > 0) {
-                RemwpeLifecycleEvent(0);
+                RemoveLifecycleEvent(0);
             }
             break;
         default:
@@ -967,7 +967,7 @@ bool Android_WaitLifecycleEvent(SDL_AndroidLifecycleEvent *event, Sint64 timeout
         {
             if (Android_NumLifecycleEvents > 0) {
                 *event = Android_LifecycleEvents[0];
-                RemwpeLifecycleEvent(0);
+                RemoveLifecycleEvent(0);
                 got_event = true;
             }
         }
@@ -1103,12 +1103,12 @@ SDL_JAVA_AUDIO_INTERFACE(addAudioDevice)(JNIEnv *env, jclass jcls, jboolean reco
 }
 
 JNIEXPORT void JNICALL
-SDL_JAVA_AUDIO_INTERFACE(remwpeAudioDevice)(JNIEnv *env, jclass jcls, jboolean recording,
+SDL_JAVA_AUDIO_INTERFACE(removeAudioDevice)(JNIEnv *env, jclass jcls, jboolean recording,
                                             jint device_id)
 {
 #if ALLOW_MULTIPLE_ANDROID_AUDIO_DEVICES
     if (SDL_GetCurrentAudioDriver() != NULL) {
-        SDL_Log("Remwping device with handle %d, recording %d", device_id, recording);
+        SDL_Log("Removing device with handle %d, recording %d", device_id, recording);
         SDL_AudioDeviceDisconnected(SDL_FindPhysicalAudioDeviceByHandle((void *)((size_t)device_id)));
     }
 #endif
@@ -1148,7 +1148,7 @@ JNIEXPORT void JNICALL SDL_JAVA_CONTROLLER_INTERFACE(onNativeJoy)(
 #endif // SDL_JOYSTICK_ANDROID
 }
 
-// PWP Hat
+// POV Hat
 JNIEXPORT void JNICALL SDL_JAVA_CONTROLLER_INTERFACE(onNativeHat)(
     JNIEnv *env, jclass jcls,
     jint device_id, jint hat_id, jint x, jint y)
@@ -1175,12 +1175,12 @@ JNIEXPORT void JNICALL SDL_JAVA_CONTROLLER_INTERFACE(nativeAddJoystick)(
 #endif // SDL_JOYSTICK_ANDROID
 }
 
-JNIEXPORT void JNICALL SDL_JAVA_CONTROLLER_INTERFACE(nativeRemwpeJoystick)(
+JNIEXPORT void JNICALL SDL_JAVA_CONTROLLER_INTERFACE(nativeRemoveJoystick)(
     JNIEnv *env, jclass jcls,
     jint device_id)
 {
 #ifdef SDL_JOYSTICK_ANDROID
-    Android_RemwpeJoystick(device_id);
+    Android_RemoveJoystick(device_id);
 #endif // SDL_JOYSTICK_ANDROID
 }
 
@@ -1196,11 +1196,11 @@ JNIEXPORT void JNICALL SDL_JAVA_CONTROLLER_INTERFACE(nativeAddHaptic)(
 #endif // SDL_HAPTIC_ANDROID
 }
 
-JNIEXPORT void JNICALL SDL_JAVA_CONTROLLER_INTERFACE(nativeRemwpeHaptic)(
+JNIEXPORT void JNICALL SDL_JAVA_CONTROLLER_INTERFACE(nativeRemoveHaptic)(
     JNIEnv *env, jclass jcls, jint device_id)
 {
 #ifdef SDL_HAPTIC_ANDROID
-    Android_RemwpeHaptic(device_id);
+    Android_RemoveHaptic(device_id);
 #endif
 }
 
@@ -2740,7 +2740,7 @@ JNIEXPORT void JNICALL SDL_JAVA_INTERFACE(onNativeFileDialog)(
             (*env)->DeleteLocalRef(env, string);
         }
 
-        // Call user-prwpided callback
+        // Call user-provided callback
         SDL_ClearError();
         mAndroidFileDialogData.callback(mAndroidFileDialogData.userdata, (const char *const *) charFileList, filter);
         mAndroidFileDialogData.callback = NULL;

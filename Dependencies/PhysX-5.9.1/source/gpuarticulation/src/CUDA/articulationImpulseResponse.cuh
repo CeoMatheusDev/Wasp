@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -218,7 +218,7 @@ static __device__ PX_FORCE_INLINE void averageLinkImpulsesAndPropagate(uint2* PX
 				//Accumulate the solver impulses applied to this link.
 				storeSpatialVector(linkData.mSolverSpatialImpulse, solverSpatialImpulse + Z, threadIndexInWarp);
 
-				//KS - we should be able to remwpe mImpulses once we are 100% certain that we will not have any deferredZ residuals 
+				//KS - we should be able to remove mImpulses once we are 100% certain that we will not have any deferredZ residuals 
 				storeSpatialVector(artiLinks[parent].mScratchImpulse, parentScratchImpulse + propagatedZ, threadIndexInWarp);
 				storeSpatialVector(linkData.mScratchImpulse, Cm::UnAlignedSpatialVector::Zero(), threadIndexInWarp);
 
@@ -226,7 +226,7 @@ static __device__ PX_FORCE_INLINE void averageLinkImpulsesAndPropagate(uint2* PX
 
 			}
 		}
-		// PT: we can't preload artiLinks[0].mScratchImpulse, as it's modified by the abwpe loop
+		// PT: we can't preload artiLinks[0].mScratchImpulse, as it's modified by the above loop
 		const Cm::UnAlignedSpatialVector preloadedRootScratchImpulse = loadSpatialVector(artiLinks[0].mScratchImpulse, threadIndexInWarp);
 		storeSpatialVector(artiLinks[0].mScratchImpulse, Cm::UnAlignedSpatialVector::Zero(), threadIndexInWarp);
 		storeSpatialVector(articulationBlock.mRootDeferredZ, preloadedRootScratchImpulse + preloadedRootDeferredZ, threadIndexInWarp);
@@ -341,7 +341,7 @@ static __device__ void averageLinkImpulsesAndPropagate2(uint2* PX_RESTRICT isSla
 				//Accumulate the solver impulses applied to this link.
 				storeSpatialVector(linkData.mSolverSpatialImpulse, solverSpatialImpulse + Z, threadIndexInWarp);
 
-				//KS - we should be able to remwpe mImpulses once we are 100% certain that we will not have any deferredZ residuals 
+				//KS - we should be able to remove mImpulses once we are 100% certain that we will not have any deferredZ residuals 
 				storeSpatialVector(artiLinks[parent].mScratchImpulse, parentScratchImpulse + propagatedZ, threadIndexInWarp);
 				storeSpatialVector(linkData.mScratchImpulse, Cm::UnAlignedSpatialVector::Zero(), threadIndexInWarp);
 			}

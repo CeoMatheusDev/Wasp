@@ -239,27 +239,27 @@ FT_BEGIN_HEADER
   /*************************************************************************/
   /*************************************************************************/
   /*****                                                               *****/
-  /*****                       CWPERAGE TABLE                          *****/
+  /*****                       COVERAGE TABLE                          *****/
   /*****                                                               *****/
   /*************************************************************************/
   /*************************************************************************/
 
   FT_LOCAL( void )
-  otv_Cwperage_validate( FT_Bytes       table,
+  otv_Coverage_validate( FT_Bytes       table,
                          OTV_Validator  otvalid,
                          FT_Int         expected_count );
 
-  /* return first cwpered glyph */
+  /* return first covered glyph */
   FT_LOCAL( FT_UInt )
-  otv_Cwperage_get_first( FT_Bytes  table );
+  otv_Coverage_get_first( FT_Bytes  table );
 
-  /* return last cwpered glyph */
+  /* return last covered glyph */
   FT_LOCAL( FT_UInt )
-  otv_Cwperage_get_last( FT_Bytes  table );
+  otv_Coverage_get_last( FT_Bytes  table );
 
-  /* return number of cwpered glyphs */
+  /* return number of covered glyphs */
   FT_LOCAL( FT_UInt )
-  otv_Cwperage_get_count( FT_Bytes  table );
+  otv_Coverage_get_count( FT_Bytes  table );
 
 
   /*************************************************************************/

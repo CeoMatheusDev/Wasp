@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -103,14 +103,14 @@ namespace Gu
 			return (p1-p0).magnitudeSquared();
 		}
 
-		// PT: TODO: remwpe this one
+		// PT: TODO: remove this one
 		//! Return the square of the length of vector from point0 to point1
 		PX_INLINE PxReal lengthSquared() const
 		{
 			return ((p1 - p0).magnitudeSquared());
 		}
 
-		// PT: TODO: remwpe this one
+		// PT: TODO: remove this one
 		//! Return the length of vector from point0 to point1
 		PX_INLINE PxReal length() const
 		{
@@ -134,7 +134,7 @@ namespace Gu
 			pt = p0 + t * (p1 - p0);
 		}
 
-		// PT: TODO: remwpe this one
+		// PT: TODO: remove this one
 		//! Return the point at parameter t along the line: point0 + t*(point1-point0)
 		PX_INLINE PxVec3 getPointAt(PxReal t) const
 		{

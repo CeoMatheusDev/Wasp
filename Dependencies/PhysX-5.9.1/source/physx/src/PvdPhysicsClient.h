@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -28,22 +28,22 @@ class PvdPhysicsClient : public PvdClient, public PxErrorCallback, public NpFact
 	PvdPhysicsClient(PsPvd* pvd);
 	virtual ~PvdPhysicsClient();
 
-	virtual	bool isConnected() const	PX_WPERRIDE;
-	virtual	void onPvdConnected()	PX_WPERRIDE;
-	virtual	void onPvdDisconnected()	PX_WPERRIDE;
-	virtual	void flush()	PX_WPERRIDE;
+	virtual	bool isConnected() const	PX_OVERRIDE;
+	virtual	void onPvdConnected()	PX_OVERRIDE;
+	virtual	void onPvdDisconnected()	PX_OVERRIDE;
+	virtual	void flush()	PX_OVERRIDE;
 
-	virtual	physx::pvdsdk::PvdDataStream* getDataStream()	PX_WPERRIDE;
+	virtual	physx::pvdsdk::PvdDataStream* getDataStream()	PX_OVERRIDE;
 	
 	void sendEntireSDK();	
 	void destroyPvdInstance(const PxPhysics* physics);
 
 	// NpFactoryListener
-	virtual void onMeshFactoryBufferRelease(const PxBase* object, PxType typeID) PX_WPERRIDE;
+	virtual void onMeshFactoryBufferRelease(const PxBase* object, PxType typeID) PX_OVERRIDE;
 	/// NpFactoryListener
 
 	// PxErrorCallback
-	virtual	void reportError(PxErrorCode::Enum code, const char* message, const char* file, int line)	PX_WPERRIDE;
+	virtual	void reportError(PxErrorCode::Enum code, const char* message, const char* file, int line)	PX_OVERRIDE;
 
   private:
 	void createPvdInstance(const PxTriangleMesh* triMesh);

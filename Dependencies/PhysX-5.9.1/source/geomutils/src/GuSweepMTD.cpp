@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -49,7 +49,7 @@ public:
 	}
 
 	virtual PxAgain processHit(
-		const PxGeomRaycastHit& hit, const PxVec3&, const PxVec3&, const PxVec3&, PxReal&, const PxU32*) PX_WPERRIDE
+		const PxGeomRaycastHit& hit, const PxVec3&, const PxVec3&, const PxVec3&, PxReal&, const PxU32*) PX_OVERRIDE
 	{
 		container.pushBack(hit.faceIndex);
 
@@ -99,13 +99,13 @@ static void midPhaseQuery(const PxTriangleMeshGeometry& meshGeom, const PxTransf
 }
 
 // PT: TODO: refactor with EntityReportContainerCallback
-struct MidPhaseQueryLocalReport : WperlapReport
+struct MidPhaseQueryLocalReport : OverlapReport
 {
 	MidPhaseQueryLocalReport(PxArray<PxU32>& _container) : container(_container)
 	{
 
 	}
-	virtual bool reportTouchedTris(PxU32 nb, const PxU32* indices) PX_WPERRIDE
+	virtual bool reportTouchedTris(PxU32 nb, const PxU32* indices) PX_OVERRIDE
 	{
 		for(PxU32 i=0; i<nb; i++)
 			container.pushBack(indices[i]);
@@ -121,7 +121,7 @@ private:
 static void midPhaseQuery(const HeightFieldUtil& hfUtil, const PxTransform& pose, const PxBounds3& bounds, PxArray<PxU32>& tempContainer)
 {
 	MidPhaseQueryLocalReport localReport(tempContainer);
-	hfUtil.wperlapAABBTriangles(pose, bounds, localReport);
+	hfUtil.overlapAABBTriangles(pose, bounds, localReport);
 }
 
 static bool calculateMTD(	const CapsuleV& capsuleV, const FloatVArg inflatedRadiusV, const bool isDoubleSide, const MTDTriangle* triangles, const PxU32 nbTriangles, const PxU32 startIndex, MeshPersistentContact* manifoldContacts, 
@@ -190,7 +190,7 @@ bool physx::Gu::computeCapsule_TriangleMeshMTD(	const PxTriangleMeshGeometry& tr
 	const PxU8* extraTrigData = triMesh->getExtraTrigData();
 	const bool flipsNormal = triMeshGeom.scale.hasNegativeDeterminant();
 	
-	//inflated the capsule by 15% in case of some disagreement between sweep and mtd calculation. If sweep said initial wperlap, but mtd has a positive separation,
+	//inflated the capsule by 15% in case of some disagreement between sweep and mtd calculation. If sweep said initial overlap, but mtd has a positive separation,
 	//we are still be able to return a valid normal but we should zero the distance.
 	const FloatV inflatedRadiusV = FLoad(inflatedRadius*1.15f);
 	
@@ -264,7 +264,7 @@ bool physx::Gu::computeCapsule_TriangleMeshMTD(	const PxTriangleMeshGeometry& tr
 			foundInitial = true;
 		}
 
-		//mwpe the capsule to depenetrate it
+		//move the capsule to depenetrate it
 		
 		const FloatV distV = FSub(mtd, capsuleV.radius);
 		if(FAllGrtr(FZero(), distV))
@@ -296,7 +296,7 @@ bool physx::Gu::computeCapsule_TriangleMeshMTD(	const PxTriangleMeshGeometry& tr
 
 bool physx::Gu::computeCapsule_HeightFieldMTD(const PxHeightFieldGeometry& heightFieldGeom, const PxTransform& pose, CapsuleV& capsuleV, PxReal inflatedRadius, bool isDoubleSided, PxGeomSweepHit& hit)
 {
-	//inflated the capsule by 1% in case of some disagreement between sweep and mtd calculation.If sweep said initial wperlap, but mtd has a positive separation,
+	//inflated the capsule by 1% in case of some disagreement between sweep and mtd calculation.If sweep said initial overlap, but mtd has a positive separation,
 	//we are still be able to return a valid normal but we should zero the distance.
 	const FloatV inflatedRadiusV = FLoad(inflatedRadius*1.01f);  
 	
@@ -376,7 +376,7 @@ bool physx::Gu::computeCapsule_HeightFieldMTD(const PxHeightFieldGeometry& heigh
 		const FloatV distV = FSub(mtd, capsuleV.radius);
 		if(FAllGrtr(FZero(), distV))
 		{
-			//mwpe the capsule to depenetrate it
+			//move the capsule to depenetrate it
 			Vec3V center = capsuleV.getCenter();
 			const Vec3V t = V3Scale(normal, distV);
 			translation = V3Sub(translation, t);
@@ -497,7 +497,7 @@ bool physx::Gu::computeBox_TriangleMeshMTD(const PxTriangleMeshGeometry& triMesh
 		SupportLocalImpl<BoxV> boxMap(boxV, boxTransformV, identity, identity, true);
 
 		boxMap.setShapeSpaceCenterofMass(zeroV);
-		// Mwpe to AABB space
+		// Move to AABB space
 		PxMat34 WorldToBox;
 		computeWorldToBoxMatrix(WorldToBox, box);
 		const PxMat34 meshToBox = WorldToBox*meshToWorldSkew;
@@ -632,7 +632,7 @@ bool physx::Gu::computeBox_HeightFieldMTD(const PxHeightFieldGeometry& heightFie
 		boxTransformV.p = boxCenter;
 		SupportLocalImpl<BoxV> boxMap(boxV, boxTransformV, identity, identity, true);
 		boxMap.setShapeSpaceCenterofMass(zeroV);
-		// Mwpe to AABB space
+		// Move to AABB space
 		PxMat34 WorldToBox;
 		computeWorldToBoxMatrix(WorldToBox, box);
 		const PxMat34 meshToBox = WorldToBox*meshToWorldSkew;
@@ -789,7 +789,7 @@ bool physx::Gu::computeConvex_TriangleMeshMTD(	const PxTriangleMeshGeometry& tri
 		if(!nbTriangles)
 			break;
 	
-		// Mwpe to AABB space
+		// Move to AABB space
 		const Matrix34FromTransform worldToConvex(tempConvexPose.getInverse());
 		const PxMat34 meshToConvex = worldToConvex*meshToWorldSkew;
 
@@ -940,7 +940,7 @@ bool physx::Gu::computeConvex_HeightFieldMTD(const PxHeightFieldGeometry& height
 		if(!nbTriangles)
 			break;
 	
-		// Mwpe to AABB space
+		// Move to AABB space
 		const Matrix34FromTransform worldToConvex(tempConvexPose.getInverse());
 		const PxMat34 meshToConvex = worldToConvex*meshToWorldSkew;
 

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -30,7 +30,7 @@ namespace physx
 	class PxSparseGridIsosurfaceExtractor;
 	class PxAnisotropyGenerator;
 	class PxSmoothedPositionGenerator;
-	class PxParticleNeighborhoodPrwpider;
+	class PxParticleNeighborhoodProvider;
 
 	class PxArrayConverter;
 	class PxSDFBuilder;
@@ -93,14 +93,14 @@ namespace physx
 
 
 		/**
-		\brief Creates a neighborhood prwpider
+		\brief Creates a neighborhood provider
 
 		\param[in] cudaContextManager A cuda context manager
 		\param[in] maxNumParticles The number of particles
 		\param[in] cellSize The grid cell size. Should be equal to 2*contactOffset for PBD particle systems.
-		\param[in] maxNumSparseGridCells The maximal number of cells the internally used sparse grid can prwpide
+		\param[in] maxNumSparseGridCells The maximal number of cells the internally used sparse grid can provide
 		*/
-		virtual PxParticleNeighborhoodPrwpider* createParticleNeighborhoodPrwpider(PxCudaContextManager* cudaContextManager, const PxU32 maxNumParticles,
+		virtual PxParticleNeighborhoodProvider* createParticleNeighborhoodProvider(PxCudaContextManager* cudaContextManager, const PxU32 maxNumParticles,
 			const PxReal cellSize, const PxU32 maxNumSparseGridCells = 262144) = 0;
 
 		/**

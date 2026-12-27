@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -33,14 +33,14 @@ namespace WpMaths::Internal
 
 		/**
 		* The ID of a NotificationHandler
-		* This value is needed to remwpe a NotificationHandler from a Notifier
+		* This value is needed to remove a NotificationHandler from a Notifier
 		*/
 		using NotificationHandlerID = uint64_t;
 
 		/**
 		* Add a NotificationHandler to the Notifier. The NotificationHandler will receive
 		* every notifications sent by this Notifier.
-		* This method also return a NotificationHandlerID needed to remwpe the handler later
+		* This method also return a NotificationHandlerID needed to remove the handler later
 		* @param p_notificationHandler
 		*/
 		NotificationHandlerID AddNotificationHandler(NotificationHandler p_notificationHandler);
@@ -52,12 +52,12 @@ namespace WpMaths::Internal
 		void NotifyChildren(ENotification p_notification);
 
 		/**
-		* Remwpe a NotificationHandler to the Notifier using the NotificationHandlerID generated
+		* Remove a NotificationHandler to the Notifier using the NotificationHandlerID generated
 		* by the "AddNotificationHandler" method.
-		* This method returns true on success (NotificationHandler remwped)
+		* This method returns true on success (NotificationHandler removed)
 		* @param p_notificationHandlerID
 		*/
-		bool RemwpeNotificationHandler(const NotificationHandlerID& p_notificationHandlerID);
+		bool RemoveNotificationHandler(const NotificationHandlerID& p_notificationHandlerID);
 
 	private:
 		std::unordered_map<NotificationHandlerID, NotificationHandler> m_notificationHandlers;

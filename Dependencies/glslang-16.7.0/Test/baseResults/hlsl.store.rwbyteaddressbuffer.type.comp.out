@@ -17,14 +17,14 @@ local_size = (64, 1, 1)
 0:6            0 (const uint)
 0:6        true case
 0:?         Sequence
-0:7          mwpe second child to first child ( temp int)
+0:7          move second child to first child ( temp int)
 0:7            'byteAddrTemp' ( temp int)
 0:7            right-shift ( temp int)
 0:7              Constant:
 0:7                0 (const int)
 0:7              Constant:
 0:7                2 (const int)
-0:7          mwpe second child to first child ( temp uint)
+0:7          move second child to first child ( temp uint)
 0:7            indirect index (layout( row_major std430) buffer uint)
 0:7              @data: direct index for structure (layout( row_major std430) buffer unsized 1-element array of uint)
 0:7                'buffer' (layout( row_major std430) buffer block{layout( row_major std430) buffer unsized 1-element array of uint @data})
@@ -36,7 +36,7 @@ local_size = (64, 1, 1)
 0:5  Function Definition: main( ( temp void)
 0:5    Function Parameters: 
 0:?     Sequence
-0:5      mwpe second child to first child ( temp 3-component vector of uint)
+0:5      move second child to first child ( temp 3-component vector of uint)
 0:?         'dispatchThreadID' ( temp 3-component vector of uint)
 0:?         'dispatchThreadID' ( in 3-component vector of uint GlobalInvocationID)
 0:5      Function Call: @main(vu3; ( temp void)
@@ -67,14 +67,14 @@ local_size = (64, 1, 1)
 0:6            0 (const uint)
 0:6        true case
 0:?         Sequence
-0:7          mwpe second child to first child ( temp int)
+0:7          move second child to first child ( temp int)
 0:7            'byteAddrTemp' ( temp int)
 0:7            right-shift ( temp int)
 0:7              Constant:
 0:7                0 (const int)
 0:7              Constant:
 0:7                2 (const int)
-0:7          mwpe second child to first child ( temp uint)
+0:7          move second child to first child ( temp uint)
 0:7            indirect index (layout( row_major std430) buffer uint)
 0:7              @data: direct index for structure (layout( row_major std430) buffer unsized 1-element array of uint)
 0:7                'buffer' (layout( row_major std430) buffer block{layout( row_major std430) buffer unsized 1-element array of uint @data})
@@ -86,7 +86,7 @@ local_size = (64, 1, 1)
 0:5  Function Definition: main( ( temp void)
 0:5    Function Parameters: 
 0:?     Sequence
-0:5      mwpe second child to first child ( temp 3-component vector of uint)
+0:5      move second child to first child ( temp 3-component vector of uint)
 0:?         'dispatchThreadID' ( temp 3-component vector of uint)
 0:?         'dispatchThreadID' ( in 3-component vector of uint GlobalInvocationID)
 0:5      Function Call: @main(vu3; ( temp void)

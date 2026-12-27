@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -69,22 +69,22 @@ public:
 	virtual ~NpArticulationAttachment();
 
 	// PxBase
-	virtual		void							release()	PX_WPERRIDE	PX_FINAL;
+	virtual		void							release()	PX_OVERRIDE	PX_FINAL;
 	//~PxBase
 
 	// PxArticulationAttachment
-	virtual		void							setRestLength(const PxReal restLength)	PX_WPERRIDE	PX_FINAL;
-	virtual		PxReal							getRestLength() const	PX_WPERRIDE	PX_FINAL;
-	virtual		void							setLimitParameters(const PxArticulationTendonLimit& parameters)	PX_WPERRIDE	PX_FINAL;
-	virtual		PxArticulationTendonLimit		getLimitParameters() const	PX_WPERRIDE	PX_FINAL;
-	virtual		void							setRelativeOffset(const PxVec3& offset)	PX_WPERRIDE	PX_FINAL;
-	virtual		PxVec3							getRelativeOffset() const	PX_WPERRIDE	PX_FINAL;
-	virtual		void							setCoefficient(const PxReal coefficient)	PX_WPERRIDE	PX_FINAL;
-	virtual		PxReal							getCoefficient() const	PX_WPERRIDE	PX_FINAL;
-	virtual		PxArticulationLink*				getLink() const	PX_WPERRIDE	PX_FINAL		{ return mLink; }
-	virtual		PxArticulationAttachment*		getParent() const	PX_WPERRIDE	PX_FINAL	{ return mParent; }
-	virtual		bool							isLeaf() const	PX_WPERRIDE	PX_FINAL		{ return mChildren.empty(); }
-	virtual		PxArticulationSpatialTendon*	getTendon() const	PX_WPERRIDE	PX_FINAL;
+	virtual		void							setRestLength(const PxReal restLength)	PX_OVERRIDE	PX_FINAL;
+	virtual		PxReal							getRestLength() const	PX_OVERRIDE	PX_FINAL;
+	virtual		void							setLimitParameters(const PxArticulationTendonLimit& parameters)	PX_OVERRIDE	PX_FINAL;
+	virtual		PxArticulationTendonLimit		getLimitParameters() const	PX_OVERRIDE	PX_FINAL;
+	virtual		void							setRelativeOffset(const PxVec3& offset)	PX_OVERRIDE	PX_FINAL;
+	virtual		PxVec3							getRelativeOffset() const	PX_OVERRIDE	PX_FINAL;
+	virtual		void							setCoefficient(const PxReal coefficient)	PX_OVERRIDE	PX_FINAL;
+	virtual		PxReal							getCoefficient() const	PX_OVERRIDE	PX_FINAL;
+	virtual		PxArticulationLink*				getLink() const	PX_OVERRIDE	PX_FINAL		{ return mLink; }
+	virtual		PxArticulationAttachment*		getParent() const	PX_OVERRIDE	PX_FINAL	{ return mParent; }
+	virtual		bool							isLeaf() const	PX_OVERRIDE	PX_FINAL		{ return mChildren.empty(); }
+	virtual		PxArticulationSpatialTendon*	getTendon() const	PX_OVERRIDE	PX_FINAL;
 	//~PxArticulationAttachment
 
 	PX_FORCE_INLINE NpArticulationAttachment** getChildren() { return mChildren.begin(); }
@@ -95,7 +95,7 @@ public:
 
 	PX_FORCE_INLINE Sc::ArticulationAttachmentCore&	getCore() { return mCore;  }
 
-	void remwpeChild(NpArticulationAttachment* child);
+	void removeChild(NpArticulationAttachment* child);
 
 	PxArticulationLink*					mLink;				//the link this attachment attach to 
 	PxArticulationAttachment*			mParent;
@@ -127,25 +127,25 @@ public:
 	virtual ~NpArticulationSpatialTendon();
 
 	// PxBase
-	virtual	void							release()	PX_WPERRIDE	PX_FINAL;
+	virtual	void							release()	PX_OVERRIDE	PX_FINAL;
 	//~PxBase
 
 	// PxArticulationTendon
-	virtual	void							setStiffness(const PxReal stiffness)	PX_WPERRIDE	PX_FINAL;
-	virtual	PxReal							getStiffness() const	PX_WPERRIDE	PX_FINAL;
-	virtual	void							setDamping(const PxReal damping)	PX_WPERRIDE	PX_FINAL;
-	virtual	PxReal							getDamping() const	PX_WPERRIDE	PX_FINAL;
-	virtual	void							setLimitStiffness(const PxReal stiffness)	PX_WPERRIDE	PX_FINAL;
-	virtual	PxReal							getLimitStiffness() const	PX_WPERRIDE	PX_FINAL;
-	virtual	void							setOffset(const PxReal offset, bool autowake)	PX_WPERRIDE	PX_FINAL;
-	virtual	PxReal							getOffset() const	PX_WPERRIDE	PX_FINAL;
-	virtual	PxArticulationReducedCoordinate* getArticulation() const	PX_WPERRIDE	PX_FINAL;
+	virtual	void							setStiffness(const PxReal stiffness)	PX_OVERRIDE	PX_FINAL;
+	virtual	PxReal							getStiffness() const	PX_OVERRIDE	PX_FINAL;
+	virtual	void							setDamping(const PxReal damping)	PX_OVERRIDE	PX_FINAL;
+	virtual	PxReal							getDamping() const	PX_OVERRIDE	PX_FINAL;
+	virtual	void							setLimitStiffness(const PxReal stiffness)	PX_OVERRIDE	PX_FINAL;
+	virtual	PxReal							getLimitStiffness() const	PX_OVERRIDE	PX_FINAL;
+	virtual	void							setOffset(const PxReal offset, bool autowake)	PX_OVERRIDE	PX_FINAL;
+	virtual	PxReal							getOffset() const	PX_OVERRIDE	PX_FINAL;
+	virtual	PxArticulationReducedCoordinate* getArticulation() const	PX_OVERRIDE	PX_FINAL;
 	//~PxArticulationTendon
 
 	// PxArticulationSpatialTendon
-	virtual	PxArticulationAttachment*	createAttachment(PxArticulationAttachment* parent, const PxReal coefficient, const PxVec3 relativeOffset, PxArticulationLink* link)	PX_WPERRIDE	PX_FINAL;
-	virtual	PxU32						getAttachments(PxArticulationAttachment** userBuffer, PxU32 bufferSize, PxU32 startIndex = 0) const	PX_WPERRIDE	PX_FINAL;
-	virtual	PxU32						getNbAttachments() const	PX_WPERRIDE	PX_FINAL;
+	virtual	PxArticulationAttachment*	createAttachment(PxArticulationAttachment* parent, const PxReal coefficient, const PxVec3 relativeOffset, PxArticulationLink* link)	PX_OVERRIDE	PX_FINAL;
+	virtual	PxU32						getAttachments(PxArticulationAttachment** userBuffer, PxU32 bufferSize, PxU32 startIndex = 0) const	PX_OVERRIDE	PX_FINAL;
+	virtual	PxU32						getNbAttachments() const	PX_OVERRIDE	PX_FINAL;
 	//~PxArticulationSpatialTendon
 
 	NpArticulationAttachment*					getAttachment(const PxU32 index);
@@ -184,15 +184,15 @@ public:
 	virtual ~NpArticulationTendonJoint(){}
 
 	// PxBase
-	virtual	void						release()	PX_WPERRIDE	PX_FINAL;
+	virtual	void						release()	PX_OVERRIDE	PX_FINAL;
 	//~PxBase
 
 	// PxArticulationTendonJoint
-	virtual	void						setCoefficient(const PxArticulationAxis::Enum axis, const PxReal coefficient, const PxReal recipCoefficient)	PX_WPERRIDE	PX_FINAL;
-	virtual	void						getCoefficient(PxArticulationAxis::Enum& axis, PxReal& coefficient, PxReal& recipCoefficient) const	PX_WPERRIDE	PX_FINAL;
-	virtual	PxArticulationLink*			getLink() const	PX_WPERRIDE	PX_FINAL		{ return mLink; }
-	virtual	PxArticulationTendonJoint*	getParent() const	PX_WPERRIDE	PX_FINAL	{ return mParent;  }
-	virtual	PxArticulationFixedTendon*	getTendon() const	PX_WPERRIDE	PX_FINAL;
+	virtual	void						setCoefficient(const PxArticulationAxis::Enum axis, const PxReal coefficient, const PxReal recipCoefficient)	PX_OVERRIDE	PX_FINAL;
+	virtual	void						getCoefficient(PxArticulationAxis::Enum& axis, PxReal& coefficient, PxReal& recipCoefficient) const	PX_OVERRIDE	PX_FINAL;
+	virtual	PxArticulationLink*			getLink() const	PX_OVERRIDE	PX_FINAL		{ return mLink; }
+	virtual	PxArticulationTendonJoint*	getParent() const	PX_OVERRIDE	PX_FINAL	{ return mParent;  }
+	virtual	PxArticulationFixedTendon*	getTendon() const	PX_OVERRIDE	PX_FINAL;
 	//~PxArticulationTendonJoint
 
 	PX_FORCE_INLINE NpArticulationTendonJoint** getChildren() { return mChildren.begin(); }
@@ -203,7 +203,7 @@ public:
 
 	PX_FORCE_INLINE Sc::ArticulationTendonJointCore&	getCore() { return mCore; }
 
-	void remwpeChild(NpArticulationTendonJoint* child);
+	void removeChild(NpArticulationTendonJoint* child);
 
 	PxArticulationLink*					mLink;				//the link this joint associated with 
 	PxArticulationTendonJoint*			mParent;
@@ -233,29 +233,29 @@ public:
 	virtual ~NpArticulationFixedTendon();
 
 	// PxBase
-	virtual	void							release()	PX_WPERRIDE	PX_FINAL;
+	virtual	void							release()	PX_OVERRIDE	PX_FINAL;
 	//~PxBase
 
 	// PxArticulationTendon
-	virtual	void							setStiffness(const PxReal stiffness)	PX_WPERRIDE	PX_FINAL;
-	virtual	PxReal							getStiffness() const	PX_WPERRIDE	PX_FINAL;
-	virtual	void							setDamping(const PxReal damping)	PX_WPERRIDE	PX_FINAL;
-	virtual	PxReal							getDamping() const	PX_WPERRIDE	PX_FINAL;
-	virtual	void							setLimitStiffness(const PxReal stiffness)	PX_WPERRIDE	PX_FINAL;
-	virtual	PxReal							getLimitStiffness() const	PX_WPERRIDE	PX_FINAL;
-	virtual	void							setOffset(const PxReal offset, bool autowake)	PX_WPERRIDE	PX_FINAL;
-	virtual	PxReal							getOffset() const	PX_WPERRIDE	PX_FINAL;
-	virtual	PxArticulationReducedCoordinate* getArticulation() const	PX_WPERRIDE	PX_FINAL;
+	virtual	void							setStiffness(const PxReal stiffness)	PX_OVERRIDE	PX_FINAL;
+	virtual	PxReal							getStiffness() const	PX_OVERRIDE	PX_FINAL;
+	virtual	void							setDamping(const PxReal damping)	PX_OVERRIDE	PX_FINAL;
+	virtual	PxReal							getDamping() const	PX_OVERRIDE	PX_FINAL;
+	virtual	void							setLimitStiffness(const PxReal stiffness)	PX_OVERRIDE	PX_FINAL;
+	virtual	PxReal							getLimitStiffness() const	PX_OVERRIDE	PX_FINAL;
+	virtual	void							setOffset(const PxReal offset, bool autowake)	PX_OVERRIDE	PX_FINAL;
+	virtual	PxReal							getOffset() const	PX_OVERRIDE	PX_FINAL;
+	virtual	PxArticulationReducedCoordinate* getArticulation() const	PX_OVERRIDE	PX_FINAL;
 	//~PxArticulationTendon
 
 	// PxArticulationFixedTendon
-	virtual	PxArticulationTendonJoint*		createTendonJoint(PxArticulationTendonJoint* parent, PxArticulationAxis::Enum axis, const PxReal coefficient, const PxReal recipCoefficient, PxArticulationLink* link)	PX_WPERRIDE	PX_FINAL;
-	virtual	PxU32							getTendonJoints(PxArticulationTendonJoint** userBuffer, PxU32 bufferSize, PxU32 startIndex = 0) const	PX_WPERRIDE	PX_FINAL;
-	virtual	PxU32							getNbTendonJoints() const	PX_WPERRIDE	PX_FINAL;
-	virtual	void							setRestLength(const PxReal restLength)	PX_WPERRIDE	PX_FINAL;
-	virtual	PxReal							getRestLength() const	PX_WPERRIDE	PX_FINAL;
-	virtual	void							setLimitParameters(const PxArticulationTendonLimit& parameter)	PX_WPERRIDE	PX_FINAL;
-	virtual	PxArticulationTendonLimit		getLimitParameters() const	PX_WPERRIDE	PX_FINAL;
+	virtual	PxArticulationTendonJoint*		createTendonJoint(PxArticulationTendonJoint* parent, PxArticulationAxis::Enum axis, const PxReal coefficient, const PxReal recipCoefficient, PxArticulationLink* link)	PX_OVERRIDE	PX_FINAL;
+	virtual	PxU32							getTendonJoints(PxArticulationTendonJoint** userBuffer, PxU32 bufferSize, PxU32 startIndex = 0) const	PX_OVERRIDE	PX_FINAL;
+	virtual	PxU32							getNbTendonJoints() const	PX_OVERRIDE	PX_FINAL;
+	virtual	void							setRestLength(const PxReal restLength)	PX_OVERRIDE	PX_FINAL;
+	virtual	PxReal							getRestLength() const	PX_OVERRIDE	PX_FINAL;
+	virtual	void							setLimitParameters(const PxArticulationTendonLimit& parameter)	PX_OVERRIDE	PX_FINAL;
+	virtual	PxArticulationTendonLimit		getLimitParameters() const	PX_OVERRIDE	PX_FINAL;
 	//~PxArticulationFixedTendon
 
 	NpArticulationTendonJoint*					getTendonJoint(const PxU32 index);

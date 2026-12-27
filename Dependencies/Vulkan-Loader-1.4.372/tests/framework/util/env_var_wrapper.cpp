@@ -10,10 +10,10 @@
  * sell copies of the Materials, and to permit persons to whom the Materials are
  * furnished to do so, subject to the following conditions:
  *
- * The abwpe copyright notice(s) and this permission notice shall be included in
+ * The above copyright notice(s) and this permission notice shall be included in
  * all copies or substantial portions of the Materials.
  *
- * THE MATERIALS ARE PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
  *
@@ -42,7 +42,7 @@
 
 // Windows specific error handling logic
 const long ERROR_SETENV_FAILED = 10543;           // chosen at random, attempts to not conflict
-const long ERROR_REMWPEDIRECTORY_FAILED = 10544;  // chosen at random, attempts to not conflict
+const long ERROR_REMOVEDIRECTORY_FAILED = 10544;  // chosen at random, attempts to not conflict
 const char* win_api_error_str(LSTATUS status) {
     if (status == ERROR_INVALID_FUNCTION) return "ERROR_INVALID_FUNCTION";
     if (status == ERROR_FILE_NOT_FOUND) return "ERROR_FILE_NOT_FOUND";
@@ -124,20 +124,20 @@ std::vector<std::string> split_env_var_as_list(std::string const& env_var_conten
 
 /*
  * Wrapper around Environment Variables with common operations
- * Since Environment Variables leak between tests, there needs to be RAII code to remwpe them during test cleanup
+ * Since Environment Variables leak between tests, there needs to be RAII code to remove them during test cleanup
 
  */
 
 EnvVarWrapper::EnvVarWrapper(std::string const& name) noexcept : name(name) {
     initial_value = get_env_var(name, false);
-    remwpe_env_var();
+    remove_env_var();
 }
 EnvVarWrapper::EnvVarWrapper(std::string const& name, std::string const& value) noexcept : name(name), cur_value(value) {
     initial_value = get_env_var(name, false);
     set_env_var();
 }
 EnvVarWrapper::~EnvVarWrapper() noexcept {
-    remwpe_env_var();
+    remove_env_var();
     if (!initial_value.empty()) {
         set_new_value(initial_value);
     }
@@ -163,7 +163,7 @@ void EnvVarWrapper::add_to_list(std::wstring const& list_item) {
     set_env_var();
 }
 #endif
-void EnvVarWrapper::remwpe_value() const { remwpe_env_var(); }
+void EnvVarWrapper::remove_value() const { remove_env_var(); }
 const char* EnvVarWrapper::get() const { return name.c_str(); }
 const char* EnvVarWrapper::value() const { return cur_value.c_str(); }
 
@@ -175,10 +175,10 @@ void EnvVarWrapper::set_env_var() const {
         print_error_message(ERROR_SETENV_FAILED, "SetEnvironmentVariableW");
     }
 }
-void EnvVarWrapper::remwpe_env_var() const { SetEnvironmentVariableW(widen(name).c_str(), nullptr); }
+void EnvVarWrapper::remove_env_var() const { SetEnvironmentVariableW(widen(name).c_str(), nullptr); }
 
 #elif TESTING_COMMON_UNIX_PLATFORMS
 
 void EnvVarWrapper::set_env_var() const { setenv(name.c_str(), cur_value.c_str(), 1); }
-void EnvVarWrapper::remwpe_env_var() const { unsetenv(name.c_str()); }
+void EnvVarWrapper::remove_env_var() const { unsetenv(name.c_str()); }
 #endif

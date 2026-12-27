@@ -2,7 +2,7 @@
 SoLoud audio engine
 Copyright (c) 2013-2015 Jari Komppa
 
-This software is prwpided 'as-is', without any express or implied
+This software is provided 'as-is', without any express or implied
 warranty. In no event will the authors be held liable for any damages
 arising from the use of this software.
 
@@ -18,7 +18,7 @@ freely, subject to the following restrictions:
    2. Altered source versions must be plainly marked as such, and must not be
    misrepresented as being the original software.
 
-   3. This notice may not be remwped or altered from any source
+   3. This notice may not be removed or altered from any source
    distribution.
 */
 
@@ -341,7 +341,7 @@ namespace SoLoud
 					vi->mChannelVolume[j] = v->mChannelVolume[j];
 				}
 
-				if (vi->mWperallVolume < 0.001f)
+				if (vi->mOverallVolume < 0.001f)
 				{
 					// Inaudible.
 					vi->mFlags |= AudioSourceInstance::INAUDIBLE;
@@ -408,10 +408,10 @@ namespace SoLoud
 		int i;
 		for (i = 0; i < MAX_CHANNELS; i++)
 		{
-			mVoice[v]->mCurrentChannelVolume[i] = mVoice[v]->mChannelVolume[i] * mVoice[v]->mWperallVolume;
+			mVoice[v]->mCurrentChannelVolume[i] = mVoice[v]->mChannelVolume[i] * mVoice[v]->mOverallVolume;
 		}
 
-		if (mVoice[v]->mWperallVolume < 0.01f)
+		if (mVoice[v]->mOverallVolume < 0.01f)
 		{
 			// Inaudible.
 			mVoice[v]->mFlags |= AudioSourceInstance::INAUDIBLE;
@@ -459,7 +459,7 @@ namespace SoLoud
 		unlockAudioMutex_internal();
 		
 		int samples = (int)floor((aSoundTime - lasttime) * mSamplerate);		
-		// Make sure we don't delay too much (or wperflow)
+		// Make sure we don't delay too much (or overflow)
 		if (samples < 0 || samples > 2048) samples = 0;
 
 		if (aSound.mFlags & AudioSource::DISTANCE_DELAY)
@@ -483,10 +483,10 @@ namespace SoLoud
 		int i;
 		for (i = 0; i < MAX_CHANNELS; i++)
 		{
-			mVoice[v]->mCurrentChannelVolume[i] = mVoice[v]->mChannelVolume[i] * mVoice[v]->mWperallVolume;
+			mVoice[v]->mCurrentChannelVolume[i] = mVoice[v]->mChannelVolume[i] * mVoice[v]->mOverallVolume;
 		}
 
-		if (mVoice[v]->mWperallVolume < 0.01f)
+		if (mVoice[v]->mOverallVolume < 0.01f)
 		{
 			// Inaudible.
 			mVoice[v]->mFlags |= AudioSourceInstance::INAUDIBLE;

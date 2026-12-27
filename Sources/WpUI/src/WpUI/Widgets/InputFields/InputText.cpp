@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -29,7 +29,7 @@ void WpUI::Widgets::InputFields::InputText::_Draw_Impl()
 	{
 		const ImVec4 frameBg = ImGui::GetStyleColorVec4(ImGuiCol_FrameBg);
 		ImGui::PushStyleColor(ImGuiCol_Button, frameBg);
-		ImGui::PushStyleColor(ImGuiCol_ButtonHwpered, frameBg);
+		ImGui::PushStyleColor(ImGuiCol_ButtonHovered, frameBg);
 		ImGui::PushStyleColor(ImGuiCol_ButtonActive, frameBg);
 		const bool iconClicked = ImGui::ImageButton(
 			("icon" + m_widgetID).c_str(),

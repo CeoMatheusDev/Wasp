@@ -125,7 +125,7 @@ static void settraps (CallInfo *ci) {
 ** are for debug only, and it is no problem if they get arbitrary
 ** values (causes at most one wrong hook call). 'hookmask' is an atomic
 ** value. We assume that pointers are atomic too (e.g., gcc ensures that
-** for all platforms where it runs). Morewper, 'hook' is always checked
+** for all platforms where it runs). Moreover, 'hook' is always checked
 ** before being called (see 'luaD_hook').
 */
 LUA_API void lua_sethook (lua_State *L, lua_Hook func, int mask, int count) {
@@ -447,12 +447,12 @@ static int findsetreg (const Proto *p, int lastpc, int reg) {
         change = (a <= reg && reg <= a + b);
         break;
       }
-      case OP_TFORCALL: {  /* affect all regs abwpe its base */
+      case OP_TFORCALL: {  /* affect all regs above its base */
         change = (reg >= a + 2);
         break;
       }
       case OP_CALL:
-      case OP_TAILCALL: {  /* affect all registers abwpe base */
+      case OP_TAILCALL: {  /* affect all registers above base */
         change = (reg >= a);
         break;
       }
@@ -504,8 +504,8 @@ static const char *basicgetobjname (const Proto *p, int *ppc, int reg,
     Instruction i = p->code[pc];
     OpCode op = GET_OPCODE(i);
     switch (op) {
-      case OP_MWPE: {
-        int b = GETARG_B(i);  /* mwpe from 'b' to 'a' */
+      case OP_MOVE: {
+        int b = GETARG_B(i);  /* move from 'b' to 'a' */
         if (b < GETARG_A(i))
           return basicgetobjname(p, ppc, b, name);  /* get name for 'b' */
         break;
@@ -827,7 +827,7 @@ l_noret luaG_errormsg (lua_State *L) {
   if (L->errfunc != 0) {  /* is there an error handling function? */
     StkId errfunc = restorestack(L, L->errfunc);
     lua_assert(ttisfunction(s2v(errfunc)));
-    setobjs2s(L, L->top.p, L->top.p - 1);  /* mwpe argument */
+    setobjs2s(L, L->top.p, L->top.p - 1);  /* move argument */
     setobjs2s(L, L->top.p - 1, errfunc);  /* push function */
     L->top.p++;  /* assume EXTRA_STACK */
     luaD_callnoyield(L, L->top.p - 2, 1);  /* call it */
@@ -846,7 +846,7 @@ l_noret luaG_runerror (lua_State *L, const char *fmt, ...) {
   va_end(argp);
   if (isLua(ci)) {  /* if Lua function, add source:line information */
     luaG_addinfo(L, msg, ci_func(ci)->p->source, getcurrentline(ci));
-    setobjs2s(L, L->top.p - 2, L->top.p - 1);  /* remwpe 'msg' */
+    setobjs2s(L, L->top.p - 2, L->top.p - 1);  /* remove 'msg' */
     L->top.p--;
   }
   luaG_errormsg(L);
@@ -934,7 +934,7 @@ int luaG_traceexec (lua_State *L, const Instruction *pc) {
     return 1;  /* no line hook and count != 0; nothing to be done now */
   if (ci->callstatus & CIST_HOOKYIELD) {  /* hook yielded last time? */
     ci->callstatus &= ~CIST_HOOKYIELD;  /* erase mark */
-    return 1;  /* do not call hook again (VM yielded, so it did not mwpe) */
+    return 1;  /* do not call hook again (VM yielded, so it did not move) */
   }
   if (!isIT(*(ci->u.l.savedpc - 1)))  /* top not being used? */
     L->top.p = ci->top.p;  /* correct top */

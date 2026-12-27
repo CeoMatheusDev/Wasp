@@ -3,7 +3,7 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
-import("//build_wperrides/vulkan_headers.gni")
+import("//build_overrides/vulkan_headers.gni")
 
 config("vulkan_headers_config") {
   include_dirs = [ "include" ]

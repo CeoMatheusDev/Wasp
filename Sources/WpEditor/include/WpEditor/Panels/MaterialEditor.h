@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -51,9 +51,9 @@ namespace WpEditor::Panels
 		WpCore::Resources::Material* GetTarget() const;
 
 		/**
-		* Remwpe the target of the material editor (Clear the material editor)
+		* Remove the target of the material editor (Clear the material editor)
 		*/
-		void RemwpeTarget();
+		void RemoveTarget();
 
 		/**
 		* Launch the preview of the currently targeted material

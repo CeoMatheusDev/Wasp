@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 /**
@@ -24,15 +24,15 @@
  *
  * SDL pen event handling.
  *
- * SDL prwpides an API for pressure-sensitive pen (stylus and/or eraser)
+ * SDL provides an API for pressure-sensitive pen (stylus and/or eraser)
  * handling, e.g., for input and drawing tablets or suitably equipped mobile /
  * tablet devices.
  *
  * To get started with pens, simply handle SDL_EVENT_PEN_* events. When a pen
- * starts prwpiding input, SDL will assign it a unique SDL_PenID, which will
+ * starts providing input, SDL will assign it a unique SDL_PenID, which will
  * remain for the life of the process, as long as the pen stays connected.
  *
- * Pens may prwpide more than simple touch input; they might have other axes,
+ * Pens may provide more than simple touch input; they might have other axes,
  * such as pressure, tilt, rotation, etc.
  */
 

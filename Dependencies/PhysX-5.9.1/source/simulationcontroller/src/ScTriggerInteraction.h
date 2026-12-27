@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -8,7 +8,7 @@
 
 #include "ScElementSimInteraction.h"
 #include "ScShapeSim.h"
-#include "GuWperlapTests.h"
+#include "GuOverlapTests.h"
 
 namespace physx
 {
@@ -23,8 +23,8 @@ namespace Sc
 			NEXT_FREE						= ((PAIR_FLAGS_MASK << 1) & ~PAIR_FLAGS_MASK),
 
 			PROCESS_THIS_FRAME				= (NEXT_FREE << 0), // the trigger pair is new or the pose of an actor was set -> initial processing required.
-																// This is important to cwper cases where a static or kinematic
-																// (non-mwping) trigger is created and wperlaps with a sleeping
+																// This is important to cover cases where a static or kinematic
+																// (non-moving) trigger is created and overlaps with a sleeping
 																// object. Or for the case where a static/kinematic is teleported to a new
 																// location. TOUCH_FOUND should still get sent in that case.
 			LAST							= (NEXT_FREE << 1)

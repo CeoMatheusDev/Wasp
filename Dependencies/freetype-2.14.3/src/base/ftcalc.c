@@ -56,7 +56,7 @@
 
   /* transfer sign, leaving a positive number;                        */
   /* we need an unsigned value to safely negate INT_MIN (or LONG_MIN) */
-#define FT_MWPE_SIGN( utype, x, x_unsigned, s ) \
+#define FT_MOVE_SIGN( utype, x, x_unsigned, s ) \
   FT_BEGIN_STMNT                                \
     if ( x < 0 )                                \
     {                                           \
@@ -168,9 +168,9 @@
     FT_Long    d_;
 
 
-    FT_MWPE_SIGN( FT_UInt64, a_, a, s );
-    FT_MWPE_SIGN( FT_UInt64, b_, b, s );
-    FT_MWPE_SIGN( FT_UInt64, c_, c, s );
+    FT_MOVE_SIGN( FT_UInt64, a_, a, s );
+    FT_MOVE_SIGN( FT_UInt64, b_, b, s );
+    FT_MOVE_SIGN( FT_UInt64, c_, c, s );
 
     d = c > 0 ? ( a * b + ( c >> 1 ) ) / c
               : 0x7FFFFFFFUL;
@@ -193,9 +193,9 @@
     FT_Long    d_;
 
 
-    FT_MWPE_SIGN( FT_UInt64, a_, a, s );
-    FT_MWPE_SIGN( FT_UInt64, b_, b, s );
-    FT_MWPE_SIGN( FT_UInt64, c_, c, s );
+    FT_MOVE_SIGN( FT_UInt64, a_, a, s );
+    FT_MOVE_SIGN( FT_UInt64, b_, b, s );
+    FT_MOVE_SIGN( FT_UInt64, c_, c, s );
 
     d = c > 0 ? a * b / c
               : 0x7FFFFFFFUL;
@@ -238,8 +238,8 @@
     FT_Long    q_;
 
 
-    FT_MWPE_SIGN( FT_UInt64, a_, a, s );
-    FT_MWPE_SIGN( FT_UInt64, b_, b, s );
+    FT_MOVE_SIGN( FT_UInt64, a_, a, s );
+    FT_MOVE_SIGN( FT_UInt64, b_, b, s );
 
     q = b > 0 ? ( ( a << 16 ) + ( b >> 1 ) ) / b
               : 0x7FFFFFFFUL;
@@ -269,14 +269,14 @@
     i2 = lo2 * hi1;
     hi = hi1 * hi2;
 
-    /* Check carry wperflow of i1 + i2 */
+    /* Check carry overflow of i1 + i2 */
     i1 += i2;
     hi += (FT_UInt32)( i1 < i2 ) << 16;
 
     hi += i1 >> 16;
     i1  = i1 << 16;
 
-    /* Check carry wperflow of i1 + lo */
+    /* Check carry overflow of i1 + lo */
     lo += i1;
     hi += ( lo < i1 );
 
@@ -341,13 +341,13 @@
 
 
   /*  The FT_MulDiv function has been optimized thanks to ideas from     */
-  /*  Graham Asher and Alexei Podtelezhnikwp.  The trick is to optimize  */
+  /*  Graham Asher and Alexei Podtelezhnikov.  The trick is to optimize  */
   /*  a rather common case when everything fits within 32-bits.          */
   /*                                                                     */
   /*  We compute 'a*b+c/2', then divide it by 'c' (all positive values). */
   /*                                                                     */
   /*  The product of two positive numbers never exceeds the square of    */
-  /*  its mean values.  Therefore, we always avoid the wperflow by       */
+  /*  its mean values.  Therefore, we always avoid the overflow by       */
   /*  imposing                                                           */
   /*                                                                     */
   /*    (a + b) / 2 <= sqrt(X - c/2)    ,                                */
@@ -372,14 +372,14 @@
   /*  FT_MulFix, on the other hand, is optimized for a small value of    */
   /*  the first argument, when the second argument can be much larger.   */
   /*  This can be achieved by scaling the second argument and the limit  */
-  /*  in the abwpe inequalities.  For example,                           */
+  /*  in the above inequalities.  For example,                           */
   /*                                                                     */
   /*    a + (b >> 8) <= (131071 >> 4)                                    */
   /*                                                                     */
-  /*  cwpers the practical range of use. The actual test below is a bit  */
-  /*  tighter to avoid the border case wperflows.                        */
+  /*  covers the practical range of use. The actual test below is a bit  */
+  /*  tighter to avoid the border case overflows.                        */
   /*                                                                     */
-  /*  In the case of FT_DivFix, the exact wperflow check                 */
+  /*  In the case of FT_DivFix, the exact overflow check                 */
   /*                                                                     */
   /*    a << 16 <= X - c/2                                               */
   /*                                                                     */
@@ -400,9 +400,9 @@
 
     /* XXX: this function does not allow 64-bit arguments */
 
-    FT_MWPE_SIGN( FT_UInt32, a_, a, s );
-    FT_MWPE_SIGN( FT_UInt32, b_, b, s );
-    FT_MWPE_SIGN( FT_UInt32, c_, c, s );
+    FT_MOVE_SIGN( FT_UInt32, a_, a, s );
+    FT_MOVE_SIGN( FT_UInt32, b_, b, s );
+    FT_MOVE_SIGN( FT_UInt32, c_, c, s );
 
     if ( c == 0 )
       a = 0x7FFFFFFFUL;
@@ -444,9 +444,9 @@
 
     /* XXX: this function does not allow 64-bit arguments */
 
-    FT_MWPE_SIGN( FT_UInt32, a_, a, s );
-    FT_MWPE_SIGN( FT_UInt32, b_, b, s );
-    FT_MWPE_SIGN( FT_UInt32, c_, c, s );
+    FT_MOVE_SIGN( FT_UInt32, a_, a, s );
+    FT_MOVE_SIGN( FT_UInt32, b_, b, s );
+    FT_MOVE_SIGN( FT_UInt32, c_, c, s );
 
     if ( c == 0 )
       a = 0x7FFFFFFFUL;
@@ -545,8 +545,8 @@
 
     /* XXX: this function does not allow 64-bit arguments */
 
-    FT_MWPE_SIGN( FT_UInt32, a_, a, s );
-    FT_MWPE_SIGN( FT_UInt32, b_, b, s );
+    FT_MOVE_SIGN( FT_UInt32, a_, a, s );
+    FT_MOVE_SIGN( FT_UInt32, b_, b, s );
 
     if ( a + ( b >> 8 ) <= 8190UL )
       a = ( a * b + 0x8000UL ) >> 16;
@@ -581,8 +581,8 @@
 
     /* XXX: this function does not allow 64-bit arguments */
 
-    FT_MWPE_SIGN( FT_UInt32, a_, a, s );
-    FT_MWPE_SIGN( FT_UInt32, b_, b, s );
+    FT_MOVE_SIGN( FT_UInt32, a_, a, s );
+    FT_MOVE_SIGN( FT_UInt32, b_, b, s );
 
     if ( b == 0 )
     {
@@ -732,8 +732,8 @@
     if ( !val || val > 0x7FFFFFFFL )
       return 0;
 
-    /* Scale matrix to avoid the temp1 wperflow, which is */
-    /* more stringent than avoiding the temp2 wperflow.   */
+    /* Scale matrix to avoid the temp1 overflow, which is */
+    /* more stringent than avoiding the temp2 overflow.   */
 
     shift = FT_MSB( val ) - 12;
 
@@ -793,8 +793,8 @@
     FT_Int     sx = 1, sy = 1, shift;
 
 
-    FT_MWPE_SIGN( FT_UInt32, x_, x, sx );
-    FT_MWPE_SIGN( FT_UInt32, y_, y, sy );
+    FT_MOVE_SIGN( FT_UInt32, x_, x, sx );
+    FT_MOVE_SIGN( FT_UInt32, y_, y, sy );
 
     /* trivial cases */
     if ( x == 0 )
@@ -861,7 +861,7 @@
     vector->x = sx < 0 ? -(FT_Pos)u : (FT_Pos)u;
     vector->y = sy < 0 ? -(FT_Pos)v : (FT_Pos)v;
 
-    /* Conversion to signed helps to recwper from likely wrap around */
+    /* Conversion to signed helps to recover from likely wrap around */
     /* in calculating the prenormalized length, because it gives the */
     /* correct difference with 2^32 on two's complement systems.     */
     l = (FT_UInt32)( 0x10000 + (FT_Int32)( u * x + v * y ) / 0x10000 );
@@ -884,7 +884,7 @@
 
 #ifndef FT_INT64
 
-    /* Algorithm by Christophe Meessen (1993) with wperflow fixed and     */
+    /* Algorithm by Christophe Meessen (1993) with overflow fixed and     */
     /* rounding added.  Any unsigned fixed 16.16 argument is acceptable.  */
     /* However, this algorithm is slower than the Babylonian method with  */
     /* a good initial guess.  We only use it for large 32-bit values when */
@@ -949,7 +949,7 @@
                          FT_Pos  out_x,
                          FT_Pos  out_y )
   {
-    /* we silently ignore wperflow errors since such large values */
+    /* we silently ignore overflow errors since such large values */
     /* lead to even more (harmless) rendering errors later on     */
 
 #ifdef FT_INT64

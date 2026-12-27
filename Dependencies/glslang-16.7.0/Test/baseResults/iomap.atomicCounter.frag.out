@@ -4,7 +4,7 @@ Shader version: 460
 0:7  Function Definition: main( ( global void)
 0:7    Function Parameters: 
 0:9    Sequence
-0:9      mwpe second child to first child ( temp 4-component vector of float)
+0:9      move second child to first child ( temp 4-component vector of float)
 0:9        'Output' (layout( location=0) out 4-component vector of float)
 0:9        Construct vec4 ( temp 4-component vector of float)
 0:9          Convert uint to float ( temp float)
@@ -23,7 +23,7 @@ Shader version: 460
 0:7  Function Definition: main( ( global void)
 0:7    Function Parameters: 
 0:9    Sequence
-0:9      mwpe second child to first child ( temp 4-component vector of float)
+0:9      move second child to first child ( temp 4-component vector of float)
 0:9        'Output' (layout( location=0) out 4-component vector of float)
 0:9        Construct vec4 ( temp 4-component vector of float)
 0:9          Convert uint to float ( temp float)

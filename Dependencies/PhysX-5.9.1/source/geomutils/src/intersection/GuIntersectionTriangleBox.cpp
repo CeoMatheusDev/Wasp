@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -120,7 +120,7 @@ static PX_FORCE_INLINE PxIntBool intersectTriangleBoxInternal(const Vec4V v0V, c
 // PT: a SIMD version of Tomas Moller's triangle-box SAT code
 PxIntBool Gu::intersectTriangleBox_Unsafe(const PxVec3& center, const PxVec3& extents, const PxVec3& p0, const PxVec3& p1, const PxVec3& p2)
 {
-	// Mwpe everything so that the boxcenter is in (0,0,0)
+	// Move everything so that the boxcenter is in (0,0,0)
 	const Vec4V BoxCenterV = V4LoadU(&center.x);
 	const Vec4V v0V = V4Sub(V4LoadU(&p0.x), BoxCenterV);
 	const Vec4V v1V = V4Sub(V4LoadU(&p1.x), BoxCenterV);

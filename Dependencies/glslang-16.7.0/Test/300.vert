@@ -190,15 +190,15 @@ layout(num_views = 2) in; // ERROR, no extension
 
 void mwErr()
 {
-    gl_ViewID_WPR;   // ERROR, no extension
+    gl_ViewID_OVR;   // ERROR, no extension
 }
 
-#extension GL_WPR_multiview : enable
+#extension GL_OVR_multiview : enable
 
 layout(num_views = 2) uniform float mwUniform; // ERROR, must be global
 layout(num_views = 2) in; // OK
 
 void mwOk()
 {
-    gl_ViewID_WPR;
+    gl_ViewID_OVR;
 }

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -97,7 +97,7 @@ static bool computeMassAndInertia(Ext::InertiaTensorComputer& inertiaComp, bool 
 		currentMassOrDensity = masses[0];
 	}
 	if (!PxIsFinite(currentMassOrDensity))
-		return PxGetFoundation().error(PxErrorCode::eINVALID_PARAMETER, PX_FL, "computeMassAndInertia: Prwpided mass or density has no valid value");
+		return PxGetFoundation().error(PxErrorCode::eINVALID_PARAMETER, PX_FL, "computeMassAndInertia: Provided mass or density has no valid value");
 
 	for(PxU32 i=0; i < shapes.size(); i++)
 	{
@@ -111,10 +111,10 @@ static bool computeMassAndInertia(Ext::InertiaTensorComputer& inertiaComp, bool 
 				currentMassOrDensity = massOrDensityArray[validShapeIndex];
 
 				if (!PxIsFinite(currentMassOrDensity))
-					return PxGetFoundation().error(PxErrorCode::eINVALID_PARAMETER, PX_FL, "computeMassAndInertia: Prwpided mass or density has no valid value");
+					return PxGetFoundation().error(PxErrorCode::eINVALID_PARAMETER, PX_FL, "computeMassAndInertia: Provided mass or density has no valid value");
 			}
 			else
-				return PxGetFoundation().error(PxErrorCode::eINVALID_PARAMETER, PX_FL, "computeMassAndInertia: Not enough mass/density values prwpided for all (simulation) shapes");
+				return PxGetFoundation().error(PxErrorCode::eINVALID_PARAMETER, PX_FL, "computeMassAndInertia: Not enough mass/density values provided for all (simulation) shapes");
 		}
 
 		Ext::InertiaTensorComputer it(false);
@@ -250,7 +250,7 @@ static bool updateMassAndInertia(bool multipleMassOrDensity, PxRigidBody& body, 
 			if(inertiaComp.getMass()!=0 && computeMassAndDiagInertia(inertiaComp, diagTensor, orient, massOut, com, lockCom, body, errorStr))
 				success = true;
 			else
-				success = false;  // body with no shapes prwpided or computeMassAndDiagInertia() failed
+				success = false;  // body with no shapes provided or computeMassAndDiagInertia() failed
 		}
 		else
 		{
@@ -312,7 +312,7 @@ static bool setMassAndUpdateInertia(bool multipleMassOrDensity, PxRigidBody& bod
 				success = false;  // computeMassAndDiagInertia() failed (mass zero?)
 
 			if (massCount == 1)
-				massOut = masses[0]; // to cwper special case where body has no simulation shape
+				massOut = masses[0]; // to cover special case where body has no simulation shape
 		}
 		else
 		{
@@ -539,14 +539,14 @@ bool PxRigidBodyExt::linearSweepSingle(
 
 //=================================================================================
 // Multiple hits compound sweep
-// AP: we might be able to imprwpe the return results API but no time for it in 3.3
+// AP: we might be able to improve the return results API but no time for it in 3.3
 PxU32 PxRigidBodyExt::linearSweepMultiple(
 	PxRigidBody& body, PxScene& scene, const PxVec3& unitDir, const PxReal distance, PxHitFlags outputFlags,
 	PxSweepHit* hitBuffer, PxU32* hitShapeIndices, PxU32 hitBufferSize, PxSweepHit& block, PxI32& blockingHitShapeIndex,
-	bool& wperflow, const PxQueryFilterData& filterData, PxQueryFilterCallback* filterCall,
+	bool& overflow, const PxQueryFilterData& filterData, PxQueryFilterCallback* filterCall,
 	const PxQueryCache* cache, const PxReal inflation)
 {
-	wperflow = false;
+	overflow = false;
 	blockingHitShapeIndex = -1;
 
 	for (PxU32 i = 0; i < hitBufferSize; i++)
@@ -572,9 +572,9 @@ PxU32 PxRigidBodyExt::linearSweepMultiple(
 		PxSweepBuffer buffer(bufSizeLeft == 0 ? &extraHit : hitBuffer+sumNbResults, bufSizeLeft == 0 ? 1 : hitBufferSize-sumNbResults);
 		scene.sweep(shape->getGeometry(), pose, unitDir, shrunkMaxDistance, buffer, outputFlags, fd, filterCall, cache, inflation);
 
-		// Check and abort on wperflow. Assume wperflow if result count is bufSize.
+		// Check and abort on overflow. Assume overflow if result count is bufSize.
 		PxU32 nbNewResults = buffer.getNbTouches();
-		wperflow |= (nbNewResults >= bufSizeLeft);
+		overflow |= (nbNewResults >= bufSizeLeft);
 		if (bufSizeLeft == 0) // this is for when we used the extraHit buffer
 			nbNewResults = 0;
 
@@ -585,21 +585,21 @@ PxU32 PxRigidBodyExt::linearSweepMultiple(
 
 		if (buffer.hasBlock) // there's a blocking hit in the most recent sweepMultiple results
 		{
-			// wperwrite the return result blocking hit with the new blocking hit if under
+			// overwrite the return result blocking hit with the new blocking hit if under
 			if (blockingHitShapeIndex == -1 || buffer.block.distance < block.distance)
 			{
 				blockingHitShapeIndex = PxI32(i);
 				block = buffer.block;
 			}
 
-			// Remwpe all the old touching hits below the new maxDist
+			// Remove all the old touching hits below the new maxDist
 			// sumNbResults is not updated yet at this point
 			//   and represents the count accumulated so far excluding the very last query
 			PxI32 nbNewResultsSigned = PxI32(nbNewResults); // need a signed version, see nbNewResultsSigned-- below
-			for (PxI32 j = sumNbResults-1; j >= 0; j--) // iterate wper "old" hits (up to shapeIndex-1)
+			for (PxI32 j = sumNbResults-1; j >= 0; j--) // iterate over "old" hits (up to shapeIndex-1)
 				if (buffer.block.distance < hitBuffer[j].distance)
 				{
-					// wperwrite with last "new" hit
+					// overwrite with last "new" hit
 					PxI32 sourceIndex = PxI32(sumNbResults)+nbNewResultsSigned-1; PX_ASSERT(sourceIndex >= j);
 					hitBuffer[j] = hitBuffer[sourceIndex];
 					hitShapeIndices[j] = hitShapeIndices[sourceIndex];

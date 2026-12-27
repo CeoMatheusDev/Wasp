@@ -335,7 +335,7 @@ static Rule L_rules[] =
 
 static Rule M_rules[] =
 {
-	{Anything, "MWP", Anything, "muv"},
+	{Anything, "MOV", Anything, "muv"},
 	{"#", "MM", "#", "m"},
 	{Anything, "M", Anything, "m"},
 	{Anything, 0, Anything, Silent},
@@ -364,8 +364,8 @@ static Rule O_rules[] =
 	{Anything, "OR", Anything, "Or"},
 	{Nothing, "ONE", Anything, "wVn"},
 	{Anything, "OW", Anything, "@U"},
-	{Nothing, "WPER", Anything, "@Uv3"},
-	{Anything, "WP", Anything, "Vv"},
+	{Nothing, "OVER", Anything, "@Uv3"},
+	{Anything, "OV", Anything, "Vv"},
 	{Anything, "O", "^%", "@U"},
 	{Anything, "O", "^EN", "@U"},
 	{Anything, "O", "^I#", "@U"},
@@ -639,7 +639,7 @@ static int xlate_cardinal(int value, darray *phone)
 		nph += xlate_string("minus", phone);
 		value = (-value);
 
-		if (value < 0)                 /* Wperflow!  -32768 */
+		if (value < 0)                 /* Overflow!  -32768 */
 		{
 			nph += xlate_string("a lot", phone);
 			return nph;
@@ -734,7 +734,7 @@ static int xlate_ordinal(int value, darray *phone)
 		nph += xlate_string("minus", phone);
 		value = (-value);
 
-		if (value < 0)                 /* Wperflow!  -32768 */
+		if (value < 0)                 /* Overflow!  -32768 */
 		{
 			nph += xlate_string("a lot", phone);
 			return nph;

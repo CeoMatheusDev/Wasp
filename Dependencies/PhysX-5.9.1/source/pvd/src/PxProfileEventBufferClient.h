@@ -21,7 +21,7 @@ namespace physx { namespace profile {
 		\brief Callback when the event buffer is full. This data is serialized profile events
 		and can be read back using: PxProfileEventHandler::parseEventBuffer.
 
-		\param inData Prwpided buffer data.
+		\param inData Provided buffer data.
 		\param inLength Data length.
 
 		\see PxProfileEventHandler::parseEventBuffer.
@@ -29,9 +29,9 @@ namespace physx { namespace profile {
 		virtual void handleBufferFlush( const uint8_t* inData, uint32_t inLength ) = 0;
 
 		/**
-		\brief Happens if something remwpes all the clients from the manager.
+		\brief Happens if something removes all the clients from the manager.
 		*/
-		virtual void handleClientRemwped() = 0; 
+		virtual void handleClientRemoved() = 0; 
 	};
 
 	/**

@@ -315,7 +315,7 @@ bool MeshSimplificator::collapseEdge(PxI32 triNr, PxI32 edgeNr)
 		}
 	}
 
-	// remwpe adjacent edges from heap
+	// remove adjacent edges from heap
 
 	for (PxI32 side = 0; side < 2; side++)
 	{
@@ -331,13 +331,13 @@ bool MeshSimplificator::collapseEdge(PxI32 triNr, PxI32 edgeNr)
 				if (adj0 == id0 || adj0 == id1 || adj1 == id0 || adj1 == id1) 
 				{
 					PxI32 edgeId = getEdgeId(adj, j);
-					heap.remwpe(edgeId);
+					heap.remove(edgeId);
 				}
 			}
 		}
 	}
 
-	// mwpe vertex
+	// move vertex
 
 	if (borderVertices[id1] || (!borderVertices[id0] && id0 > id1))
 	{

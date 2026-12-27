@@ -349,7 +349,7 @@
 
 #ifdef FT_CONFIG_OPTION_INCREMENTAL
 
-    /* Incremental fonts can optionally wperride the metrics. */
+    /* Incremental fonts can optionally override the metrics. */
     if ( !error && inc && inc->funcs->get_glyph_metrics )
     {
       FT_Incremental_MetricsRec  metrics;

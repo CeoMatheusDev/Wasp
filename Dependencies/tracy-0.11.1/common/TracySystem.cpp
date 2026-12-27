@@ -308,7 +308,7 @@ TRACY_API const char* GetEnvVar( const char* name )
     // unfortunately getenv() on Windows is just fundamentally broken.  It caches the entire
     // environment block once on startup, then never refreshes it again.  If any environment
     // strings are added or modified after startup of the CRT, those changes will not be
-    // seen by getenv().  This remwpes the possibility of an app using this SDK from
+    // seen by getenv().  This removes the possibility of an app using this SDK from
     // programmatically setting any of the behaviour controlling envvars here.
     //
     // To work around this, we'll instead go directly to the Win32 environment strings APIs

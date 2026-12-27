@@ -8,7 +8,7 @@ gl_FragCoord origin is upper left
 0:4      'ii' ( in int)
 0:?     Sequence
 0:6      Sequence
-0:6        mwpe second child to first child ( temp 4-component vector of float)
+0:6        move second child to first child ( temp 4-component vector of float)
 0:6          'a1' ( temp 4-component vector of float)
 0:6          Constant:
 0:6            1.000000
@@ -16,12 +16,12 @@ gl_FragCoord origin is upper left
 0:6            1.000000
 0:6            1.000000
 0:7      Sequence
-0:7        mwpe second child to first child ( temp int)
+0:7        move second child to first child ( temp int)
 0:7          'i' ( temp int)
 0:7          Constant:
 0:7            2 (const int)
 0:9      Sequence
-0:9        mwpe second child to first child ( temp int)
+0:9        move second child to first child ( temp int)
 0:9          'j' ( temp int)
 0:9          'ii' ( in int)
 0:10      Branch: Return with expression
@@ -50,7 +50,7 @@ gl_FragCoord origin is upper left
 0:4      'ii' ( in int)
 0:?     Sequence
 0:6      Sequence
-0:6        mwpe second child to first child ( temp 4-component vector of float)
+0:6        move second child to first child ( temp 4-component vector of float)
 0:6          'a1' ( temp 4-component vector of float)
 0:6          Constant:
 0:6            1.000000
@@ -58,12 +58,12 @@ gl_FragCoord origin is upper left
 0:6            1.000000
 0:6            1.000000
 0:7      Sequence
-0:7        mwpe second child to first child ( temp int)
+0:7        move second child to first child ( temp int)
 0:7          'i' ( temp int)
 0:7          Constant:
 0:7            2 (const int)
 0:9      Sequence
-0:9        mwpe second child to first child ( temp int)
+0:9        move second child to first child ( temp int)
 0:9          'j' ( temp int)
 0:9          'ii' ( in int)
 0:10      Branch: Return with expression

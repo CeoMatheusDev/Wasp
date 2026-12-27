@@ -21,7 +21,7 @@
 **  luaL_getsubtable(L, LUA_REGISTRYINDEX, LUA_PRELOAD_TABLE);
 **  lua_pushcfunction(L, luaopen_modname);
 **  lua_setfield(L, -2, modname);
-**  lua_pop(L, 1);  // remwpe PRELOAD table
+**  lua_pop(L, 1);  // remove PRELOAD table
 */
 
 #include "lprefix.h"
@@ -59,7 +59,7 @@ LUALIB_API void luaL_openlibs (lua_State *L) {
   /* "require" functions from 'loadedlibs' and set results to global table */
   for (lib = loadedlibs; lib->func; lib++) {
     luaL_requiref(L, lib->name, lib->func, 1);
-    lua_pop(L, 1);  /* remwpe lib */
+    lua_pop(L, 1);  /* remove lib */
   }
 }
 

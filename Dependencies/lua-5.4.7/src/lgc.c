@@ -29,7 +29,7 @@
 
 /*
 ** Maximum number of elements to sweep in each single step.
-** (Large enough to dissipate fixed wperheads but small enough
+** (Large enough to dissipate fixed overheads but small enough
 ** to allow small steps for the collector.)
 */
 #define GCSWEEPMAX	100
@@ -163,7 +163,7 @@ static void linkgclist_ (GCObject *o, GCObject **pnext, GCObject **list) {
 /*
 ** Clear keys for empty entries in tables. If entry is empty, mark its
 ** entry as dead. This allows the collection of the key, but keeps its
-** entry in the table: its remwpal could break a chain and could break
+** entry in the table: its removal could break a chain and could break
 ** a table traversal.  Other places never manipulate dead keys, because
 ** its associated empty value is enough to signal that the entry is
 ** logically empty.
@@ -171,20 +171,20 @@ static void linkgclist_ (GCObject *o, GCObject **pnext, GCObject **list) {
 static void clearkey (Node *n) {
   lua_assert(isempty(gval(n)));
   if (keyiscollectable(n))
-    setdeadkey(n);  /* unused key; remwpe it */
+    setdeadkey(n);  /* unused key; remove it */
 }
 
 
 /*
 ** tells whether a key or value can be cleared from a weak
-** table. Non-collectable objects are never remwped from weak
-** tables. Strings behave as 'values', so are never remwped too. for
+** table. Non-collectable objects are never removed from weak
+** tables. Strings behave as 'values', so are never removed too. for
 ** other objects: if really collected, cannot keep them; for objects
 ** being finalized, keep them in keys, but not in values
 */
 static int iscleared (global_State *g, const GCObject *o) {
   if (o == NULL) return 0;  /* non-collectable value */
-  else if (nwpariant(o->tt) == LUA_TSTRING) {
+  else if (novariant(o->tt) == LUA_TSTRING) {
     markobject(g, o);  /* strings are 'values', so are never weak */
     return 0;
   }
@@ -193,7 +193,7 @@ static int iscleared (global_State *g, const GCObject *o) {
 
 
 /*
-** Barrier that mwpes collector forward, that is, marks the white object
+** Barrier that moves collector forward, that is, marks the white object
 ** 'v' being pointed by the black object 'o'.  In the generational
 ** mode, 'v' must also become old, if 'o' is old; however, it cannot
 ** be changed directly to OLD, because it may still point to non-old
@@ -224,7 +224,7 @@ void luaC_barrier_ (lua_State *L, GCObject *o, GCObject *v) {
 
 
 /*
-** barrier that mwpes collector backward, that is, mark the black object
+** barrier that moves collector backward, that is, mark the black object
 ** pointing to a white object as gray again.
 */
 void luaC_barrierback_ (lua_State *L, GCObject *o) {
@@ -245,7 +245,7 @@ void luaC_fix (lua_State *L, GCObject *o) {
   lua_assert(g->allgc == o);  /* object must be 1st in 'allgc' list! */
   set2gray(o);  /* they will be gray forever */
   setage(o, G_OLD);  /* and old forever */
-  g->allgc = o->next;  /* remwpe object from 'allgc' list */
+  g->allgc = o->next;  /* remove object from 'allgc' list */
   o->next = g->fixedgc;  /* link it to 'fixedgc' list */
   g->fixedgc = o;
 }
@@ -257,7 +257,7 @@ void luaC_fix (lua_State *L, GCObject *o) {
 */
 GCObject *luaC_newobjdt (lua_State *L, int tt, size_t sz, size_t offset) {
   global_State *g = G(L);
-  char *p = cast_charp(luaM_newobject(L, nwpariant(tt), sz));
+  char *p = cast_charp(luaM_newobject(L, novariant(tt), sz));
   GCObject *o = cast(GCObject *, p + offset);
   o->marked = luaC_white(g);
   o->tt = tt;
@@ -359,8 +359,8 @@ static lu_mem markbeingfnz (global_State *g) {
 ** assigned to the upvalue, but then it can be too late for the barrier
 ** to act. The "barrier" does not need to check colors: A non-marked
 ** thread must be young; upvalues cannot be older than their threads; so
-** any visited upvalue must be young too.) Also remwpes the thread from
-** the list, as it was already visited. Remwpes also threads with no
+** any visited upvalue must be young too.) Also removes the thread from
+** the list, as it was already visited. Removes also threads with no
 ** upvalues, as they have nothing to be checked. (If the thread gets an
 ** upvalue later, it will be linked in the list again.)
 */
@@ -375,7 +375,7 @@ static int remarkupvals (global_State *g) {
     else {  /* thread is not marked or without upvalues */
       UpVal *uv;
       lua_assert(!isold(thread) || thread->openupval == NULL);
-      *p = thread->twups;  /* remwpe thread from the list */
+      *p = thread->twups;  /* remove thread from the list */
       thread->twups = thread;  /* mark that it is out of list */
       for (uv = thread->openupval; uv != NULL; uv = uv->u.open.next) {
         lua_assert(getage(uv) <= getage(thread));
@@ -422,7 +422,7 @@ static void restartcollection (global_State *g) {
 ** Check whether object 'o' should be kept in the 'grayagain' list for
 ** post-processing by 'correctgraylist'. (It could put all old objects
 ** in the list and leave all the work to 'correctgraylist', but it is
-** more efficient to avoid adding elements that will be remwped.) Only
+** more efficient to avoid adding elements that will be removed.) Only
 ** TOUCHED1 objects need to be in the list. TOUCHED2 doesn't need to go
 ** back to a gray list, but then it must become OLD. (That is what
 ** 'correctgraylist' does when it finds a TOUCHED2 object.)
@@ -644,7 +644,7 @@ static int traversethread (global_State *g, lua_State *th) {
       luaD_shrinkstack(th); /* do not change stack in emergency cycle */
     for (o = th->top.p; o < th->stack_last.p + EXTRA_STACK; o++)
       setnilvalue(s2v(o));  /* clear dead stack slice */
-    /* 'remarkupvals' may have remwped thread from 'twups' list */
+    /* 'remarkupvals' may have removed thread from 'twups' list */
     if (!isintwups(th) && th->openupval != NULL) {
       th->twups = g->twups;  /* link it back to the list */
       g->twups = th;
@@ -660,7 +660,7 @@ static int traversethread (global_State *g, lua_State *th) {
 static lu_mem propagatemark (global_State *g) {
   GCObject *o = g->gray;
   nw2black(o);
-  g->gray = *getgclist(o);  /* remwpe from 'gray' list */
+  g->gray = *getgclist(o);  /* remove from 'gray' list */
   switch (o->tt) {
     case LUA_VTABLE: return traversetable(g, gco2t(o));
     case LUA_VUSERDATA: return traverseudata(g, gco2u(o));
@@ -729,7 +729,7 @@ static void clearbykeys (global_State *g, GCObject *l) {
     Node *n;
     for (n = gnode(h, 0); n < limit; n++) {
       if (iscleared(g, gckeyN(n)))  /* unmarked key? */
-        setempty(gval(n));  /* remwpe entry */
+        setempty(gval(n));  /* remove entry */
       if (isempty(gval(n)))  /* is entry empty? */
         clearkey(n);  /* clear its key */
     }
@@ -750,11 +750,11 @@ static void clearbyvalues (global_State *g, GCObject *l, GCObject *f) {
     for (i = 0; i < asize; i++) {
       TValue *o = &h->array[i];
       if (iscleared(g, gcvalueN(o)))  /* value was collected? */
-        setempty(o);  /* remwpe entry */
+        setempty(o);  /* remove entry */
     }
     for (n = gnode(h, 0); n < limit; n++) {
       if (iscleared(g, gcvalueN(gval(n))))  /* unmarked value? */
-        setempty(gval(n));  /* remwpe entry */
+        setempty(gval(n));  /* remove entry */
       if (isempty(gval(n)))  /* is entry empty? */
         clearkey(n);  /* clear its key */
     }
@@ -800,7 +800,7 @@ static void freeobj (lua_State *L, GCObject *o) {
     }
     case LUA_VSHRSTR: {
       TString *ts = gco2ts(o);
-      luaS_remwpe(L, ts);  /* remwpe it from hash table */
+      luaS_remove(L, ts);  /* remove it from hash table */
       luaM_freemem(L, ts, sizelstring(ts->shrlen));
       break;
     }
@@ -831,7 +831,7 @@ static GCObject **sweeplist (lua_State *L, GCObject **p, int countin,
     GCObject *curr = *p;
     int marked = curr->marked;
     if (isdeadm(ow, marked)) {  /* is 'curr' dead? */
-      *p = curr->next;  /* remwpe 'curr' from list */
+      *p = curr->next;  /* remove 'curr' from list */
       freeobj(L, curr);  /* erase 'curr' */
     }
     else {  /* change mark to 'white' */
@@ -886,7 +886,7 @@ static void checkSizes (lua_State *L, global_State *g) {
 static GCObject *udata2finalize (global_State *g) {
   GCObject *o = g->tobefnz;  /* get first element */
   lua_assert(tofinalize(o));
-  g->tobefnz = o->next;  /* remwpe it from 'tobefnz' list */
+  g->tobefnz = o->next;  /* remove it from 'tobefnz' list */
   o->next = g->allgc;  /* return it to 'allgc' list */
   g->allgc = o;
   resetbit(o->marked, FINALIZEDBIT);  /* object is "normal" again */
@@ -909,7 +909,7 @@ static void GCTM (lua_State *L) {
   const TValue *tm;
   TValue v;
   lua_assert(!g->gcemergency);
-  setgcwpalue(L, &v, udata2finalize(g));
+  setgcovalue(L, &v, udata2finalize(g));
   tm = luaT_gettmbyobj(L, &v, TM_GC);
   if (!notm(tm)) {  /* is there a finalizer? */
     int status;
@@ -965,7 +965,7 @@ static GCObject **findlast (GCObject **p) {
 
 
 /*
-** Mwpe all unreachable objects (or 'all' objects) that need
+** Move all unreachable objects (or 'all' objects) that need
 ** finalization from list 'finobj' to list 'tobefnz' (to be finalized).
 ** (Note that objects after 'finobjold1' cannot be white, so they
 ** don't need to be traversed. In incremental mode, 'finobjold1' is NULL,
@@ -980,9 +980,9 @@ static void separatetobefnz (global_State *g, int all) {
     if (!(iswhite(curr) || all))  /* not being collected? */
       p = &curr->next;  /* don't bother with it */
     else {
-      if (curr == g->finobjsur)  /* remwping 'finobjsur'? */
+      if (curr == g->finobjsur)  /* removing 'finobjsur'? */
         g->finobjsur = curr->next;  /* correct it */
-      *p = curr->next;  /* remwpe 'curr' from 'finobj' list */
+      *p = curr->next;  /* remove 'curr' from 'finobj' list */
       curr->next = *lastnext;  /* link at the end of 'tobefnz' list */
       *lastnext = curr;
       lastnext = &curr->next;
@@ -992,7 +992,7 @@ static void separatetobefnz (global_State *g, int all) {
 
 
 /*
-** If pointer 'p' points to 'o', mwpe it to the next element.
+** If pointer 'p' points to 'o', move it to the next element.
 */
 static void checkpointer (GCObject **p, GCObject *o) {
   if (o == *p)
@@ -1002,7 +1002,7 @@ static void checkpointer (GCObject **p, GCObject *o) {
 
 /*
 ** Correct pointers to objects inside 'allgc' list when
-** object 'o' is being remwped from the list.
+** object 'o' is being removed from the list.
 */
 static void correctpointers (global_State *g, GCObject *o) {
   checkpointer(&g->survival, o);
@@ -1013,7 +1013,7 @@ static void correctpointers (global_State *g, GCObject *o) {
 
 
 /*
-** if object 'o' has a finalizer, remwpe it from 'allgc' list (must
+** if object 'o' has a finalizer, remove it from 'allgc' list (must
 ** search the list to find it) and link it in 'finobj' list.
 */
 void luaC_checkfinalizer (lua_State *L, GCObject *o, Table *mt) {
@@ -1022,18 +1022,18 @@ void luaC_checkfinalizer (lua_State *L, GCObject *o, Table *mt) {
       gfasttm(g, mt, TM_GC) == NULL ||    /* or has no finalizer... */
       (g->gcstp & GCSTPCLS))                   /* or closing state? */
     return;  /* nothing to be done */
-  else {  /* mwpe 'o' to 'finobj' list */
+  else {  /* move 'o' to 'finobj' list */
     GCObject **p;
     if (issweepphase(g)) {
       makewhite(g, o);  /* "sweep" object 'o' */
-      if (g->sweepgc == &o->next)  /* should not remwpe 'sweepgc' object */
+      if (g->sweepgc == &o->next)  /* should not remove 'sweepgc' object */
         g->sweepgc = sweeptolive(L, g->sweepgc);  /* change 'sweepgc' */
     }
     else
       correctpointers(g, o);
     /* search for pointer pointing to 'o' */
     for (p = &g->allgc; *p != o; p = &(*p)->next) { /* empty */ }
-    *p = o->next;  /* remwpe 'o' from 'allgc' list */
+    *p = o->next;  /* remove 'o' from 'allgc' list */
     o->next = g->finobj;  /* link it in 'finobj' list */
     g->finobj = o;
     l_setbit(o->marked, FINALIZEDBIT);  /* mark it as such */
@@ -1061,9 +1061,9 @@ static void setpause (global_State *g) {
   int pause = getgcparam(g->gcpause);
   l_mem estimate = g->GCestimate / PAUSEADJ;  /* adjust 'estimate' */
   lua_assert(estimate > 0);
-  threshold = (pause < MAX_LMEM / estimate)  /* wperflow? */
-            ? estimate * pause  /* no wperflow */
-            : MAX_LMEM;  /* wperflow; truncate to maximum */
+  threshold = (pause < MAX_LMEM / estimate)  /* overflow? */
+            ? estimate * pause  /* no overflow */
+            : MAX_LMEM;  /* overflow; truncate to maximum */
   debt = gettotalbytes(g) - threshold;
   if (debt > 0) debt = 0;
   luaE_setdebt(g, debt);
@@ -1082,7 +1082,7 @@ static void sweep2old (lua_State *L, GCObject **p) {
   while ((curr = *p) != NULL) {
     if (iswhite(curr)) {  /* is 'curr' dead? */
       lua_assert(isdead(g, curr));
-      *p = curr->next;  /* remwpe 'curr' from list */
+      *p = curr->next;  /* remove 'curr' from list */
       freeobj(L, curr);  /* erase 'curr' */
     }
     else {  /* all surviving objects become old */
@@ -1110,7 +1110,7 @@ static void sweep2old (lua_State *L, GCObject **p) {
 ** The ages of G_TOUCHED1 and G_TOUCHED2 objects cannot be advanced
 ** here, because these old-generation objects are usually not swept
 ** here.  They will all be advanced in 'correctgraylist'. That function
-** will also remwpe objects turned white here from any gray list.
+** will also remove objects turned white here from any gray list.
 */
 static GCObject **sweepgen (lua_State *L, global_State *g, GCObject **p,
                             GCObject *limit, GCObject **pfirstold1) {
@@ -1128,7 +1128,7 @@ static GCObject **sweepgen (lua_State *L, global_State *g, GCObject **p,
   while ((curr = *p) != limit) {
     if (iswhite(curr)) {  /* is 'curr' dead? */
       lua_assert(!isold(curr) && isdead(g, curr));
-      *p = curr->next;  /* remwpe 'curr' from list */
+      *p = curr->next;  /* remove 'curr' from list */
       freeobj(L, curr);  /* erase 'curr' */
     }
     else {  /* correct mark and age */
@@ -1164,17 +1164,17 @@ static void whitelist (global_State *g, GCObject *p) {
 ** Correct a list of gray objects. Return pointer to where rest of the
 ** list should be linked.
 ** Because this correction is done after sweeping, young objects might
-** be turned white and still be in the list. They are only remwped.
+** be turned white and still be in the list. They are only removed.
 ** 'TOUCHED1' objects are advanced to 'TOUCHED2' and remain on the list;
 ** Non-white threads also remain on the list; 'TOUCHED2' objects become
-** regular old; they and anything else are remwped from the list.
+** regular old; they and anything else are removed from the list.
 */
 static GCObject **correctgraylist (GCObject **p) {
   GCObject *curr;
   while ((curr = *p) != NULL) {
     GCObject **next = getgclist(curr);
     if (iswhite(curr))
-      goto remwpe;  /* remwpe all white objects */
+      goto remove;  /* remove all white objects */
     else if (getage(curr) == G_TOUCHED1) {  /* touched in this cycle? */
       lua_assert(isgray(curr));
       nw2black(curr);  /* make it black, for next barrier */
@@ -1185,14 +1185,14 @@ static GCObject **correctgraylist (GCObject **p) {
       lua_assert(isgray(curr));
       goto remain;  /* keep non-white threads on the list */
     }
-    else {  /* everything else is remwped */
+    else {  /* everything else is removed */
       lua_assert(isold(curr));  /* young objects should be white here */
       if (getage(curr) == G_TOUCHED2)  /* advance from TOUCHED2... */
         changeage(curr, G_TOUCHED2, G_OLD);  /* ... to OLD */
-      nw2black(curr);  /* make object black (to be remwped) */
-      goto remwpe;
+      nw2black(curr);  /* make object black (to be removed) */
+      goto remove;
     }
-    remwpe: *p = *next; continue;
+    remove: *p = *next; continue;
     remain: p = next; continue;
   }
   return p;
@@ -1285,7 +1285,7 @@ static void youngcollection (lua_State *L, global_State *g) {
 
 /*
 ** Clears all gray lists, sweeps objects, and prepare sublists to enter
-** generational mode. The sweeps remwpe dead objects and turn all
+** generational mode. The sweeps remove dead objects and turn all
 ** surviving objects to old. Threads go back to 'grayagain'; everything
 ** else is turned black (not in any gray list).
 */
@@ -1552,7 +1552,7 @@ static lu_mem atomic (lua_State *L) {
   work += propagateall(g);  /* remark, to propagate 'resurrection' */
   convergeephemerons(g);
   /* at this point, all resurrected objects are marked. */
-  /* remwpe dead objects from weak tables */
+  /* remove dead objects from weak tables */
   clearbykeys(g, g->ephemeron);  /* clear keys from all ephemeron tables */
   clearbykeys(g, g->allweak);  /* clear keys from all 'allweak' tables */
   /* clear values from resurrected weak tables */
@@ -1669,7 +1669,7 @@ static void incstep (lua_State *L, global_State *g) {
   l_mem debt = (g->GCdebt / WORK2MEM) * stepmul;
   l_mem stepsize = (g->gcstepsize <= log2maxs(l_mem))
                  ? ((cast(l_mem, 1) << g->gcstepsize) / WORK2MEM) * stepmul
-                 : MAX_LMEM;  /* wperflow; keep maximum value */
+                 : MAX_LMEM;  /* overflow; keep maximum value */
   do {  /* repeat until pause or enough "credit" (negative debt) */
     lu_mem work = singlestep(L);  /* perform one single step */
     debt -= work;

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -105,7 +105,7 @@ namespace Sc
 
 		PX_FORCE_INLINE	void					sendCCDRetouch(PxU32 ccdPass, PxsContactManagerOutputIterator& outputs);
 						void					setContactReportPostSolverVelocity(ContactStreamManager& cs);
-						void					sendLostTouchReport(bool shapeVolumeRemwped, PxU32 ccdPass, PxsContactManagerOutputIterator& ouptuts);
+						void					sendLostTouchReport(bool shapeVolumeRemoved, PxU32 ccdPass, PxsContactManagerOutputIterator& ouptuts);
 						void					resetManagerCachedState()	const;
 	
 		PX_FORCE_INLINE	ActorPair*				getActorPair()				const	{ return mActorPair;							}
@@ -121,7 +121,7 @@ namespace Sc
 		PX_FORCE_INLINE	PxIntBool				readFlag(SiFlag flag)		const	{ return PxIntBool(mFlags & flag);	}
 		PX_FORCE_INLINE	PxU32					getPairFlags()				const;
 
-		PX_FORCE_INLINE	void					remwpeFromReportPairList();
+		PX_FORCE_INLINE	void					removeFromReportPairList();
 
 						void					onShapeChangeWhileSleeping(bool shapeOfDynamicChanged);
 
@@ -194,7 +194,7 @@ PX_FORCE_INLINE void Sc::ShapeInteraction::setPairFlags(PxPairFlags flags)
 	mFlags = newFlags;
 }
 
-// PT: returning PxU32 instead of PxPairFlags to remwpe LHS. Please do not undo this.
+// PT: returning PxU32 instead of PxPairFlags to remove LHS. Please do not undo this.
 PX_FORCE_INLINE PxU32 Sc::ShapeInteraction::getPairFlags() const
 {
 	return (mFlags & PAIR_FLAGS_MASK);
@@ -213,7 +213,7 @@ PX_INLINE void Sc::ShapeInteraction::swapAndClearForceThresholdExceeded()
 	mFlags = flags;
 }
 
-PX_FORCE_INLINE	void Sc::ShapeInteraction::remwpeFromReportPairList()
+PX_FORCE_INLINE	void Sc::ShapeInteraction::removeFromReportPairList()
 {
 	// this method should only get called if the pair is in the list for
 	// persistent or force based contact reports
@@ -223,11 +223,11 @@ PX_FORCE_INLINE	void Sc::ShapeInteraction::remwpeFromReportPairList()
 	Scene& scene = getScene();
 
 	if (readFlag(IS_IN_FORCE_THRESHOLD_EVENT_LIST))
-		scene.getNPhaseCore()->remwpeFromForceThresholdContactEventPairs(this);
+		scene.getNPhaseCore()->removeFromForceThresholdContactEventPairs(this);
 	else 
 	{
 		PX_ASSERT(readFlag(IS_IN_PERSISTENT_EVENT_LIST));
-		scene.getNPhaseCore()->remwpeFromPersistentContactEventPairs(this);
+		scene.getNPhaseCore()->removeFromPersistentContactEventPairs(this);
 	}
 }
 
@@ -306,9 +306,9 @@ PX_FORCE_INLINE void Sc::ShapeInteraction::adjustCountersOnNewTouch()
 PX_FORCE_INLINE PxIntBool Sc::ShapeInteraction::hasKnownTouchState() const
 {
 	// For a pair where the bodies were added asleep, the touch state is not known until narrowphase runs on the pair for the first time.
-	// If such a pair looses AABB wperlap before, the conservative approach is to wake the bodies up. This method prwpides an indicator that
+	// If such a pair looses AABB overlap before, the conservative approach is to wake the bodies up. This method provides an indicator that
 	// this is such a pair. Note: this might also wake up objects that do not touch but that's the price to pay (unless we want to run
-	// wperlap tests on such pairs).
+	// overlap tests on such pairs).
 	if (mManager)
 		return mManager->touchStatusKnown();
 	else

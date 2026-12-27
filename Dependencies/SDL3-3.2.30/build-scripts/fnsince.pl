@@ -88,7 +88,7 @@ my %funcs = ();
 foreach my $release (@releases) {
     #print("Checking $release...\n");
     my $tag = $fulltags{$release};
-    my $blobname = "$tag:src/dynapi/SDL_dynapi_wperrides.h";
+    my $blobname = "$tag:src/dynapi/SDL_dynapi_overrides.h";
 
     if ($release =~ /\A3\.[01]\.\d+\Z/) {  # make everything up to the first SDL3 official release look like 3.2.0.
         $release = '3.2.0';

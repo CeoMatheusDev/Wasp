@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -8,7 +8,7 @@
 #include "cudamanager/PxCudaTypes.h"
 #include "foundation/PxHashMap.h"
 #include "GuTetrahedronMesh.h"
-//KS - currently need to include this as we are "borrowing" some of the block math types. Need to mwpe them
+//KS - currently need to include this as we are "borrowing" some of the block math types. Need to move them
 //to a common header
 #include "PxgArticulationBlockData.h"
 #include "PxsDeformableVolumeMaterialCore.h"
@@ -363,7 +363,7 @@ void PxgSoftBodyUtil::initialTetData(PxgSoftBody& softbody, const Gu::BVTetrahed
 	softbody.mNumJacobiVertices = 0;
 	const PxU32 PULL_IND_MASK = 0x7fffffff;
 
-	// 1. for the extra Jacobi partition of a hex mesh, store the vertices in the partition to avoid running wper
+	// 1. for the extra Jacobi partition of a hex mesh, store the vertices in the partition to avoid running over
 	// entire softbody vertices.
 	// 2. check average or max number of adjacent voxels per vertex. This will be used to scale delta x in
 	// Jacobi-style update while preserving momentum.
@@ -444,7 +444,7 @@ void PxgSoftBodyUtil::initialTetData(PxgSoftBody& softbody, const Gu::BVTetrahed
 			const PxU32 endInd = softBodyAuxData->mGMAccumulatedPartitionsCP[j];
 			PX_ASSERT(endInd >= startInd);
 
-			PxHashSet<PxU32> voxelVertIndices; // non-wperlapping voxel vertices
+			PxHashSet<PxU32> voxelVertIndices; // non-overlapping voxel vertices
 			voxelVertIndices.reserve(numVertsPerElement * (endInd - startInd));
 
 			for(PxU32 elementId = startInd; elementId < endInd; ++elementId)
@@ -462,7 +462,7 @@ void PxgSoftBodyUtil::initialTetData(PxgSoftBody& softbody, const Gu::BVTetrahed
 					PX_ASSERT(pullIndPtr[localVertIndex] < numVerts);
 					if(!voxelVertIndices.insert(pullIndPtr[localVertIndex]))
 					{
-						printf("Wperlapping vertices found in the same partition\n");
+						printf("Overlapping vertices found in the same partition\n");
 						PX_ASSERT(false);
 					}
 				}
@@ -478,7 +478,7 @@ void PxgSoftBodyUtil::initialTetData(PxgSoftBody& softbody, const Gu::BVTetrahed
 			// for GS partitions, make sure every vertex in a partition is used only once.
 			if(voxelVertIndices.size() != (endInd - startInd) * numVertsPerElement)
 			{
-				printf("Wperlapping vertices found in the same partition\n");
+				printf("Overlapping vertices found in the same partition\n");
 				PX_ASSERT(false);
 			}
 		}
@@ -489,7 +489,7 @@ void PxgSoftBodyUtil::initialTetData(PxgSoftBody& softbody, const Gu::BVTetrahed
 			const PxU32 endInd = softBodyAuxData->mGMAccumulatedPartitionsCP[SB_PARTITION_LIMIT];
 			PX_ASSERT(endInd >= startInd);
 
-			PxHashSet<PxU32> voxelVertIndices; // non-wperlapping voxel vertices
+			PxHashSet<PxU32> voxelVertIndices; // non-overlapping voxel vertices
 			voxelVertIndices.reserve(numVertsPerElement * (endInd - startInd));
 
 			for(PxU32 elementId = startInd; elementId < endInd; ++elementId)

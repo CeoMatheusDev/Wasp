@@ -11,11 +11,11 @@
     and/or sell copies of the Software, and to permit persons to whom the
     Software is furnished to do so, subject to the following conditions:
 
-    The abwpe copyright notice and this permission notice (including the next
+    The above copyright notice and this permission notice (including the next
     paragraph) shall be included in all copies or substantial portions of the
     Software.
 
-    THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
     IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
     FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
     THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
@@ -34,7 +34,7 @@
     Backward incompatible changes are done by bumping the version number in
     the protocol and interface names and resetting the interface version.
     Once the protocol is to be declared stable, the 'z' prefix and the
-    version number in the protocol and interface names are remwped and the
+    version number in the protocol and interface names are removed and the
     interface version number is reset.
   </description>
 
@@ -103,7 +103,7 @@
 
   <interface name="zwp_input_timestamps_v1" version="1">
     <description summary="context object for input timestamps">
-      Prwpides high-resolution timestamp events for a set of subscribed input
+      Provides high-resolution timestamp events for a set of subscribed input
       events. The set of subscribed input events is determined by the
       zwp_input_timestamps_manager_v1 request used to create this object.
     </description>
@@ -122,8 +122,8 @@
         carrying a timestamp which belongs to the set of input events this
         object is subscribed to.
 
-        The timestamp prwpided by this event is a high-resolution version of
-        the timestamp argument of the associated input event. The prwpided
+        The timestamp provided by this event is a high-resolution version of
+        the timestamp argument of the associated input event. The provided
         timestamp is in the same clock domain and is at least as accurate as
         the associated input event timestamp.
 

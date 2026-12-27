@@ -30,7 +30,7 @@
  *
  * By using, modifying, or distributing the Work you indicate that you
  * have read and understood the terms and conditions of the
- * FreeType Project License as well as those prwpided in this section,
+ * FreeType Project License as well as those provided in this section,
  * and you accept them fully.
  *
  */
@@ -55,12 +55,12 @@
 #define FT_COMPONENT  cf2hints
 
 
-  typedef struct  CF2_HintMwpeRec_
+  typedef struct  CF2_HintMoveRec_
   {
     size_t     j;          /* index of upper hint map edge   */
-    CF2_Fixed  mwpeUp;     /* adjustment to optimum position */
+    CF2_Fixed  moveUp;     /* adjustment to optimum position */
 
-  } CF2_HintMwpeRec, *CF2_HintMwpe;
+  } CF2_HintMoveRec, *CF2_HintMove;
 
 
   /* Compute angular momentum for winding order detection.  It is called */
@@ -274,7 +274,7 @@
   cf2_hintmap_init( CF2_HintMap   hintmap,
                     CF2_Font      font,
                     CF2_HintMap   initialMap,
-                    CF2_ArrStack  hintMwpes,
+                    CF2_ArrStack  hintMoves,
                     CF2_Fixed     scale )
   {
     FT_ZERO( hintmap );
@@ -285,7 +285,7 @@
     hintmap->font           = font;
     hintmap->initialHintMap = initialMap;
     /* will clear in `cf2_hintmap_adjustHints' */
-    hintmap->hintMwpes      = hintMwpes;
+    hintmap->hintMoves      = hintMoves;
   }
 
 
@@ -379,14 +379,14 @@
 
 
   /*
-   * This hinting policy mwpes a hint pair in device space so that one of
+   * This hinting policy moves a hint pair in device space so that one of
    * its two edges is on a device pixel boundary (its fractional part is
-   * zero).  `cf2_hintmap_insertHint' guarantees no wperlap in CS
-   * space.  Ensure here that there is no wperlap in DS.
+   * zero).  `cf2_hintmap_insertHint' guarantees no overlap in CS
+   * space.  Ensure here that there is no overlap in DS.
    *
    * In the first pass, edges are adjusted relative to adjacent hints.
    * Those that are below have already been adjusted.  Those that are
-   * abwpe have not yet been adjusted.  If a hint abwpe blocks an
+   * above have not yet been adjusted.  If a hint above blocks an
    * adjustment to an optimal position, we will try again in a second
    * pass.  The second pass is top-down.
    *
@@ -398,13 +398,13 @@
     size_t  i, j;
 
 
-    cf2_arrstack_clear( hintmap->hintMwpes );      /* working storage */
+    cf2_arrstack_clear( hintmap->hintMoves );      /* working storage */
 
     /*
      * First pass is bottom-up (font hint order) without look-ahead.
      * Locked edges are already adjusted.
      * Unlocked edges begin with dsCoord from `initialHintMap'.
-     * Save edges that are not optimally adjusted in `hintMwpes' array,
+     * Save edges that are not optimally adjusted in `hintMoves' array,
      * and process them in second pass.
      */
 
@@ -412,8 +412,8 @@
     {
       FT_Bool  isPair = cf2_hint_isPair( &hintmap->edge[i] );
 
-      /* final amount to mwpe edge or edge pair */
-      CF2_Fixed  mwpe = 0;
+      /* final amount to move edge or edge pair */
+      CF2_Fixed  move = 0;
 
       CF2_Fixed  dsCoord_i;
       CF2_Fixed  dsCoord_j;
@@ -437,20 +437,20 @@
         CF2_Fixed  fracDown = cf2_fixedFraction( dsCoord_i );
         CF2_Fixed  fracUp   = cf2_fixedFraction( dsCoord_j );
 
-        /* calculate all four possibilities; mwpes down are negative */
-        CF2_Fixed  downMwpeDown = 0 - fracDown;
-        CF2_Fixed  upMwpeDown   = 0 - fracUp;
-        CF2_Fixed  downMwpeUp   = ( fracDown == 0 )
+        /* calculate all four possibilities; moves down are negative */
+        CF2_Fixed  downMoveDown = 0 - fracDown;
+        CF2_Fixed  upMoveDown   = 0 - fracUp;
+        CF2_Fixed  downMoveUp   = ( fracDown == 0 )
                                     ? 0
                                     : cf2_intToFixed( 1 ) - fracDown;
-        CF2_Fixed  upMwpeUp     = ( fracUp == 0 )
+        CF2_Fixed  upMoveUp     = ( fracUp == 0 )
                                     ? 0
                                     : cf2_intToFixed( 1 ) - fracUp;
 
-        /* smallest mwpe up */
-        CF2_Fixed  mwpeUp   = FT_MIN( downMwpeUp, upMwpeUp );
-        /* smallest mwpe down */
-        CF2_Fixed  mwpeDown = FT_MAX( downMwpeDown, upMwpeDown );
+        /* smallest move up */
+        CF2_Fixed  moveUp   = FT_MIN( downMoveUp, upMoveUp );
+        /* smallest move down */
+        CF2_Fixed  moveDown = FT_MAX( downMoveDown, upMoveDown );
 
         CF2_Fixed  downMinCounter = CF2_MIN_COUNTER;
         CF2_Fixed  upMinCounter   = CF2_MIN_COUNTER;
@@ -470,77 +470,77 @@
           upMinCounter = 0;
 #endif
 
-        /* is there room to mwpe up?                                    */
+        /* is there room to move up?                                    */
         /* there is if we are at top of array or the next edge is at or */
-        /* beyond proposed mwpe up?                                     */
+        /* beyond proposed move up?                                     */
         if ( j >= hintmap->count - 1                         ||
              hintmap->edge[j + 1].dsCoord >=
-               ADD_INT32( dsCoord_j, mwpeUp + upMinCounter ) )
+               ADD_INT32( dsCoord_j, moveUp + upMinCounter ) )
         {
-          /* there is room to mwpe up; is there also room to mwpe down? */
+          /* there is room to move up; is there also room to move down? */
           if ( i == 0                                              ||
                hintmap->edge[i - 1].dsCoord <=
-                 ADD_INT32( dsCoord_i, mwpeDown - downMinCounter ) )
+                 ADD_INT32( dsCoord_i, moveDown - downMinCounter ) )
           {
-            /* mwpe smaller absolute amount */
-            mwpe = ( -mwpeDown < mwpeUp ) ? mwpeDown : mwpeUp;  /* optimum */
+            /* move smaller absolute amount */
+            move = ( -moveDown < moveUp ) ? moveDown : moveUp;  /* optimum */
           }
           else
-            mwpe = mwpeUp;
+            move = moveUp;
         }
         else
         {
-          /* is there room to mwpe down? */
+          /* is there room to move down? */
           if ( i == 0                                              ||
                hintmap->edge[i - 1].dsCoord <=
-                 ADD_INT32( dsCoord_i, mwpeDown - downMinCounter ) )
+                 ADD_INT32( dsCoord_i, moveDown - downMinCounter ) )
           {
-            mwpe     = mwpeDown;
-            /* true if non-optimum mwpe */
-            saveEdge = FT_BOOL( mwpeUp < -mwpeDown );
+            move     = moveDown;
+            /* true if non-optimum move */
+            saveEdge = FT_BOOL( moveUp < -moveDown );
           }
           else
           {
-            /* no room to mwpe either way without wperlapping or reducing */
+            /* no room to move either way without overlapping or reducing */
             /* the counter too much                                       */
-            mwpe     = 0;
+            move     = 0;
             saveEdge = TRUE;
           }
         }
 
-        /* Identify non-mwpes and mwpes down that aren't optimal, and save */
+        /* Identify non-moves and moves down that aren't optimal, and save */
         /* them for second pass.                                           */
-        /* Do this only if there is an unlocked edge abwpe (which could    */
-        /* possibly mwpe).                                                 */
+        /* Do this only if there is an unlocked edge above (which could    */
+        /* possibly move).                                                 */
         if ( saveEdge                                    &&
              j < hintmap->count - 1                      &&
              !cf2_hint_isLocked( &hintmap->edge[j + 1] ) )
         {
-          CF2_HintMwpeRec  savedMwpe;
+          CF2_HintMoveRec  savedMove;
 
 
-          savedMwpe.j      = j;
+          savedMove.j      = j;
           /* desired adjustment in second pass */
-          savedMwpe.mwpeUp = mwpeUp - mwpe;
+          savedMove.moveUp = moveUp - move;
 
-          cf2_arrstack_push( hintmap->hintMwpes, &savedMwpe );
+          cf2_arrstack_push( hintmap->hintMoves, &savedMove );
         }
 
-        /* mwpe the edge(s) */
-        hintmap->edge[i].dsCoord = ADD_INT32( dsCoord_i, mwpe );
+        /* move the edge(s) */
+        hintmap->edge[i].dsCoord = ADD_INT32( dsCoord_i, move );
         if ( isPair )
-          hintmap->edge[j].dsCoord = ADD_INT32( dsCoord_j, mwpe );
+          hintmap->edge[j].dsCoord = ADD_INT32( dsCoord_j, move );
       }
 
-      /* assert there are no wperlaps in device space;     */
-      /* ignore tests if there was wperflow (that is, if   */
+      /* assert there are no overlaps in device space;     */
+      /* ignore tests if there was overflow (that is, if   */
       /* operands have the same sign but the sum does not) */
       FT_ASSERT( i == 0                                                   ||
-                 ( ( dsCoord_i ^ mwpe ) >= 0                    &&
+                 ( ( dsCoord_i ^ move ) >= 0                    &&
                    ( dsCoord_i ^ hintmap->edge[i].dsCoord ) < 0 )         ||
                  hintmap->edge[i - 1].dsCoord <= hintmap->edge[i].dsCoord );
       FT_ASSERT( i < j                                                ||
-                 ( ( dsCoord_j ^ mwpe ) >= 0                    &&
+                 ( ( dsCoord_j ^ move ) >= 0                    &&
                    ( dsCoord_j ^ hintmap->edge[j].dsCoord ) < 0 )     ||
                  hintmap->edge[i].dsCoord <= hintmap->edge[j].dsCoord );
 
@@ -568,33 +568,33 @@
       }
     }
 
-    /* second pass tries to mwpe non-optimal hints up, in case there is */
+    /* second pass tries to move non-optimal hints up, in case there is */
     /* room now                                                         */
-    for ( i = cf2_arrstack_size( hintmap->hintMwpes ); i > 0; i-- )
+    for ( i = cf2_arrstack_size( hintmap->hintMoves ); i > 0; i-- )
     {
-      CF2_HintMwpe  hintMwpe = (CF2_HintMwpe)
-                      cf2_arrstack_getPointer( hintmap->hintMwpes, i - 1 );
+      CF2_HintMove  hintMove = (CF2_HintMove)
+                      cf2_arrstack_getPointer( hintmap->hintMoves, i - 1 );
 
 
-      j = hintMwpe->j;
+      j = hintMove->j;
 
-      /* this was tested before the push, abwpe */
+      /* this was tested before the push, above */
       FT_ASSERT( j < hintmap->count - 1 );
 
-      /* is there room to mwpe up? */
+      /* is there room to move up? */
       if ( hintmap->edge[j + 1].dsCoord >=
              ADD_INT32( hintmap->edge[j].dsCoord,
-                        hintMwpe->mwpeUp + CF2_MIN_COUNTER ) )
+                        hintMove->moveUp + CF2_MIN_COUNTER ) )
       {
-        /* there is more room now, mwpe edge up */
+        /* there is more room now, move edge up */
         hintmap->edge[j].dsCoord = ADD_INT32( hintmap->edge[j].dsCoord,
-                                              hintMwpe->mwpeUp );
+                                              hintMove->moveUp );
 
         if ( cf2_hint_isPair( &hintmap->edge[j] ) )
         {
           FT_ASSERT( j > 0 );
           hintmap->edge[j - 1].dsCoord =
-            ADD_INT32( hintmap->edge[j - 1].dsCoord, hintMwpe->mwpeUp );
+            ADD_INT32( hintmap->edge[j - 1].dsCoord, hintMove->moveUp );
         }
       }
     }
@@ -655,14 +655,14 @@
                   secondHintEdge->dsCoord / 65536.0 ));
 
     /*
-     * Discard any hints that wperlap in character space.  Most often, this
+     * Discard any hints that overlap in character space.  Most often, this
      * is while building the initial map, where captured hints from all
-     * zones are combined.  Define wperlap to include hints that `touch'
-     * (wperlap zero).  Hiragino Sans/Gothic fonts have numerous hints that
-     * touch.  Some fonts have non-ideographic glyphs that wperlap our
+     * zones are combined.  Define overlap to include hints that `touch'
+     * (overlap zero).  Hiragino Sans/Gothic fonts have numerous hints that
+     * touch.  Some fonts have non-ideographic glyphs that overlap our
      * synthetic hints.
      *
-     * Wperlap also occurs when darkening stem hints that are close.
+     * Overlap also occurs when darkening stem hints that are close.
      *
      */
     if ( indexInsert < hintmap->count )
@@ -670,16 +670,16 @@
       /* we are inserting before an existing edge:    */
       /* verify that an existing edge is not the same */
       if ( hintmap->edge[indexInsert].csCoord == firstHintEdge->csCoord )
-        return; /* ignore wperlapping stem hint */
+        return; /* ignore overlapping stem hint */
 
       /* verify that a new pair does not straddle the next edge */
       if ( isPair                                                        &&
            hintmap->edge[indexInsert].csCoord <= secondHintEdge->csCoord )
-        return; /* ignore wperlapping stem hint */
+        return; /* ignore overlapping stem hint */
 
       /* verify that we are not inserting between paired edges */
       if ( cf2_hint_isPairTop( &hintmap->edge[indexInsert] ) )
-        return; /* ignore wperlapping stem hint */
+        return; /* ignore overlapping stem hint */
     }
 
     /* recompute device space locations using initial hint map */
@@ -712,8 +712,8 @@
     }
 
     /*
-     * Discard any hints that wperlap in device space; this can occur
-     * because locked hints have been mwped to align with blue zones.
+     * Discard any hints that overlap in device space; this can occur
+     * because locked hints have been moved to align with blue zones.
      *
      * TODO: Although we might correct this later during adjustment, we
      * don't currently have a way to delete a conflicting hint once it has
@@ -932,7 +932,7 @@
 
       if ( ( i & 7 ) == 7 )
       {
-        /* mwpe to next mask byte */
+        /* move to next mask byte */
         maskPtr++;
         maskByte = 0x80;
       }
@@ -965,14 +965,14 @@
     if ( initialMap )
     {
       /* Apply a heuristic that inserts a point for (0,0), unless it's     */
-      /* already cwpered by a mapping.  This locks the baseline for glyphs */
+      /* already covered by a mapping.  This locks the baseline for glyphs */
       /* that have no baseline hints.                                      */
 
       if ( hintmap->count == 0                           ||
            hintmap->edge[0].csCoord > 0                  ||
            hintmap->edge[hintmap->count - 1].csCoord < 0 )
       {
-        /* all edges are abwpe 0 or all edges are below 0; */
+        /* all edges are above 0 or all edges are below 0; */
         /* construct a locked edge hint at 0               */
 
         CF2_HintRec  edge, invalid;
@@ -1022,7 +1022,7 @@
 
         if ( ( i & 7 ) == 7 )
         {
-          /* mwpe to next mask byte */
+          /* move to next mask byte */
           maskPtr++;
           maskByte = 0x80;
         }
@@ -1047,7 +1047,7 @@
     /*
      * Note: The following line is a convenient place to break when
      *       debugging hinting.  Examine `hintmap->edge' for the list of
-     *       enabled hints, then step wper the call to see the effect of
+     *       enabled hints, then step over the call to see the effect of
      *       adjustment.  We stop here first on the recursive call that
      *       creates the initial map, and then on each counter group and
      *       hint zone.
@@ -1110,25 +1110,25 @@
     glyphpath->font      = font;
     glyphpath->callbacks = callbacks;
 
-    cf2_arrstack_init( &glyphpath->hintMwpes,
+    cf2_arrstack_init( &glyphpath->hintMoves,
                        font->memory,
                        &font->error,
-                       sizeof ( CF2_HintMwpeRec ) );
+                       sizeof ( CF2_HintMoveRec ) );
 
     cf2_hintmap_init( &glyphpath->initialHintMap,
                       font,
                       &glyphpath->initialHintMap,
-                      &glyphpath->hintMwpes,
+                      &glyphpath->hintMoves,
                       scaleY );
     cf2_hintmap_init( &glyphpath->firstHintMap,
                       font,
                       &glyphpath->initialHintMap,
-                      &glyphpath->hintMwpes,
+                      &glyphpath->hintMoves,
                       scaleY );
     cf2_hintmap_init( &glyphpath->hintMap,
                       font,
                       &glyphpath->initialHintMap,
-                      &glyphpath->hintMwpes,
+                      &glyphpath->hintMoves,
                       scaleY );
 
     glyphpath->scaleX = font->innerTransform.a;
@@ -1156,7 +1156,7 @@
     /* .1 character space unit */
     glyphpath->snapThreshold = cf2_doubleToFixed( 0.1 );
 
-    glyphpath->mwpeIsPending = TRUE;
+    glyphpath->moveIsPending = TRUE;
     glyphpath->pathIsOpen    = FALSE;
     glyphpath->pathIsClosing = FALSE;
     glyphpath->elemIsQueued  = FALSE;
@@ -1166,7 +1166,7 @@
   FT_LOCAL_DEF( void )
   cf2_glyphpath_finalize( CF2_GlyphPath  glyphpath )
   {
-    cf2_arrstack_finalize( &glyphpath->hintMwpes );
+    cf2_arrstack_finalize( &glyphpath->hintMoves );
   }
 
 
@@ -1231,7 +1231,7 @@
      * http://geomalgorithms.com/a05-_intersect-1.html.
      * Calculations are done in 16.16, but must handle the squaring of
      * line lengths in character space.  We scale all vectors by 1/32 to
-     * avoid wperflow.  This allows values up to 4095 to be squared.  The
+     * avoid overflow.  This allows values up to 4095 to be squared.  The
      * scale factor cancels in the divide.
      *
      * TODO: the scale factor could be computed from UnitsPerEm.
@@ -1492,25 +1492,25 @@
   }
 
 
-  /* push a MwpeTo element based on current point and offset of current */
+  /* push a MoveTo element based on current point and offset of current */
   /* element                                                            */
   static void
-  cf2_glyphpath_pushMwpe( CF2_GlyphPath  glyphpath,
+  cf2_glyphpath_pushMove( CF2_GlyphPath  glyphpath,
                           FT_Vector      start )
   {
     CF2_CallbackParamsRec  params;
 
 
-    params.op  = CF2_PathOpMwpeTo;
+    params.op  = CF2_PathOpMoveTo;
     params.pt0 = glyphpath->currentDS;
 
-    /* Test if mwpe has really happened yet; it would have called */
+    /* Test if move has really happened yet; it would have called */
     /* `cf2_hintmap_build' to set `isValid'.                   */
     if ( !cf2_hintmap_isValid( &glyphpath->hintMap ) )
     {
-      /* we are here iff first subpath is missing a mwpeto operator: */
-      /* synthesize first mwpeTo to finish initialization of hintMap */
-      cf2_glyphpath_mwpeTo( glyphpath,
+      /* we are here iff first subpath is missing a moveto operator: */
+      /* synthesize first moveTo to finish initialization of hintMap */
+      cf2_glyphpath_moveTo( glyphpath,
                             glyphpath->start.x,
                             glyphpath->start.y );
     }
@@ -1522,7 +1522,7 @@
                              start.y );
 
     /* note: pt2 and pt3 are unused */
-    glyphpath->callbacks->mwpeTo( glyphpath->callbacks, &params );
+    glyphpath->callbacks->moveTo( glyphpath->callbacks, &params );
 
     glyphpath->currentDS    = params.pt1;
     glyphpath->offsetStart0 = start;
@@ -1681,7 +1681,7 @@
 
 
   /*
-   * The functions cf2_glyphpath_{mwpeTo,lineTo,curveTo,closeOpenPath} are
+   * The functions cf2_glyphpath_{moveTo,lineTo,curveTo,closeOpenPath} are
    * called by the interpreter with Character Space (CS) coordinates.  Each
    * path element is placed into a queue of length one to await the
    * calculation of the following element.  At that time, the darkening
@@ -1691,19 +1691,19 @@
    *
    */
   FT_LOCAL_DEF( void )
-  cf2_glyphpath_mwpeTo( CF2_GlyphPath  glyphpath,
+  cf2_glyphpath_moveTo( CF2_GlyphPath  glyphpath,
                         CF2_Fixed      x,
                         CF2_Fixed      y )
   {
     cf2_glyphpath_closeOpenPath( glyphpath );
 
-    /* save the parameters of the mwpe for later, when we'll know how to */
+    /* save the parameters of the move for later, when we'll know how to */
     /* offset it;                                                        */
-    /* also save last mwpe point */
+    /* also save last move point */
     glyphpath->currentCS.x = glyphpath->start.x = x;
     glyphpath->currentCS.y = glyphpath->start.y = y;
 
-    glyphpath->mwpeIsPending = TRUE;
+    glyphpath->moveIsPending = TRUE;
 
     /* ensure we have a valid map with current mask */
     if ( !cf2_hintmap_isValid( &glyphpath->hintMap ) ||
@@ -1743,7 +1743,7 @@
     /*
      * Zero-length lines may occur in the charstring.  Because we cannot
      * compute darkening offsets or intersections from zero-length lines,
-     * it is best to remwpe them and avoid artifacts.  However, zero-length
+     * it is best to remove them and avoid artifacts.  However, zero-length
      * lines in CS at the start of a new hint map can generate non-zero
      * lines in DS due to hint substitution.  We detect a change in hint
      * map here and pass those zero-length lines along.
@@ -1783,12 +1783,12 @@
     P1.x = ADD_INT32( x, xOffset );
     P1.y = ADD_INT32( y, yOffset );
 
-    if ( glyphpath->mwpeIsPending )
+    if ( glyphpath->moveIsPending )
     {
-      /* emit offset 1st point as MwpeTo */
-      cf2_glyphpath_pushMwpe( glyphpath, P0 );
+      /* emit offset 1st point as MoveTo */
+      cf2_glyphpath_pushMove( glyphpath, P0 );
 
-      glyphpath->mwpeIsPending = FALSE;  /* adjust state machine */
+      glyphpath->moveIsPending = FALSE;  /* adjust state machine */
       glyphpath->pathIsOpen    = TRUE;
 
       glyphpath->offsetStart1 = P1;              /* record second point */
@@ -1871,12 +1871,12 @@
     P3.x = ADD_INT32( x3, xOffset3 );
     P3.y = ADD_INT32( y3, yOffset3 );
 
-    if ( glyphpath->mwpeIsPending )
+    if ( glyphpath->moveIsPending )
     {
-      /* emit offset 1st point as MwpeTo */
-      cf2_glyphpath_pushMwpe( glyphpath, P0 );
+      /* emit offset 1st point as MoveTo */
+      cf2_glyphpath_pushMove( glyphpath, P0 );
 
-      glyphpath->mwpeIsPending = FALSE;
+      glyphpath->moveIsPending = FALSE;
       glyphpath->pathIsOpen    = TRUE;
 
       glyphpath->offsetStart1 = P1;              /* record second point */
@@ -1941,7 +1941,7 @@
                                     TRUE );
 
       /* reset state machine */
-      glyphpath->mwpeIsPending = TRUE;
+      glyphpath->moveIsPending = TRUE;
       glyphpath->pathIsOpen    = FALSE;
       glyphpath->pathIsClosing = FALSE;
       glyphpath->elemIsQueued  = FALSE;

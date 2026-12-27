@@ -143,7 +143,7 @@ FT_BEGIN_HEADER
    *     A superset of Baltic ISO 8859-13 (with some deviations).
    *
    *   FT_WinFNT_ID_CP1258 ::
-   *     For Vietnamese.  This encoding doesn't cwper all necessary
+   *     For Vietnamese.  This encoding doesn't cover all necessary
    *     characters.
    *
    *   FT_WinFNT_ID_CP1361 ::

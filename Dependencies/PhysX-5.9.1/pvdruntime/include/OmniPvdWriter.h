@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -88,7 +88,7 @@ public:
 	 *
 	 * Registering enums happens in two steps. First, registerClass() is called with the name of the enum. This returns a class handle, which is used in a second step for the enum value registration with registerEnumValue(). If an enum has multiple values, registerEnumValue() has to be called with the different values.
 	 *
-	 * Note that enums differ from usual classes because their attributes, the enum values, do not change wper time and there is no need to call setAttribute().
+	 * Note that enums differ from usual classes because their attributes, the enum values, do not change over time and there is no need to call setAttribute().
 	 *
 	 * \param classHandle The handle from the registerClass() call
 	 * \param attributeName The name of the enum value
@@ -152,7 +152,7 @@ public:
 	/**
 	 * \brief Registers an attribute which can hold a list of unique items.
 	 *
-	 * The returned attribute handle can be used in calls to addToUniqueListAttribute() and remwpeFromUniqueListAttribute(), to add an item to and remwpe it from the list, respectively.
+	 * The returned attribute handle can be used in calls to addToUniqueListAttribute() and removeFromUniqueListAttribute(), to add an item to and remove it from the list, respectively.
 	 *
 	 * \param classHandle The handle from the registerClass() call of the class
 	 * \param attributeName The attribute name
@@ -161,7 +161,7 @@ public:
 	 *
 	 * \see OmniPvdWriter::registerClass()
 	 * \see OmniPvdWriter::addToUniqueListAttribute()
-	 * \see OmniPvdWriter::remwpeFromUniqueListAttribute()
+	 * \see OmniPvdWriter::removeFromUniqueListAttribute()
 	 */
 	virtual OmniPvdAttributeHandle OMNI_PVD_CALL registerUniqueListAttribute(OmniPvdClassHandle classHandle, const char* attributeName, OmniPvdDataType::Enum attributeDataType) = 0;
 
@@ -175,8 +175,8 @@ public:
 	 * \param objectHandle The user-defined unique handle of the object. E.g. its physical memory address
 	 * \param attributeHandles The attribute handles containing all class attribute handles of a nested class
 	 *        construct. The last one has to be the handle from the registerUniqueListAttribute() call.
-	 * \param nbAttributeHandles The number of attribute handles prwpided in attributeHandles
-	 * \param data The pointer to the data of the element(s) to remwpe from the set
+	 * \param nbAttributeHandles The number of attribute handles provided in attributeHandles
+	 * \param data The pointer to the data of the element(s) to remove from the set
 	 * \param nbrBytes The number of bytes to be written
 	 *
 	 * \see OmniPvdWriter::registerAttribute()
@@ -186,7 +186,7 @@ public:
 	/**
 	 * \brief Sets an attribute value.
 	 *
-	 * See other setAttribute method for details. This special version cwpers the case where the
+	 * See other setAttribute method for details. This special version covers the case where the
 	 * attribute is not part of a class attribute construct.
 	 *
 	 * \param contextHandle The user-defined context handle for grouping objects
@@ -214,7 +214,7 @@ public:
 	 * \param objectHandle The user-defined unique handle of the object. E.g. its physical memory address
 	 * \param attributeHandles The attribute handles containing all class attribute handles of a nested class
 	 *        construct. The last one has to be the handle from the registerUniqueListAttribute() call.
-	 * \param nbAttributeHandles The number of attribute handles prwpided in attributeHandles
+	 * \param nbAttributeHandles The number of attribute handles provided in attributeHandles
 	 * \param data The pointer to the data of the item to add to the list
 	 * \param nbrBytes The number of bytes to be written
 	 *
@@ -225,7 +225,7 @@ public:
 	/**
 	 * \brief Adds an item to a unique list attribute.
 	 *
-	 * See other addToUniqueListAttribute method for details. This special version cwpers the case where the
+	 * See other addToUniqueListAttribute method for details. This special version covers the case where the
 	 * attribute is not part of a class attribute construct.
 	 *
 	 * \param contextHandle The user-defined context handle for grouping objects
@@ -242,7 +242,7 @@ public:
 	}
 	
 	/**
-	 * \brief Remwpes an item from a uniqe list attribute
+	 * \brief Removes an item from a uniqe list attribute
 	 *
 	 * A uniqe list attribute is defined like a set in mathematics, where each element must be unique.
 	 *
@@ -253,31 +253,31 @@ public:
 	 * \param objectHandle The user-defined unique handle of the object. E.g. its physical memory address
 	 * \param attributeHandles The attribute handles containing all class attribute handles of a nested class
 	 *        construct. The last one has to be the handle from the registerUniqueListAttribute() call.
-	 * \param nbAttributeHandles The number of attribute handles prwpided in attributeHandles
-	 * \param data The pointer to the data of the item to remwpe from the list
+	 * \param nbAttributeHandles The number of attribute handles provided in attributeHandles
+	 * \param data The pointer to the data of the item to remove from the list
 	 * \param nbrBytes The number of bytes to be written
 	 *
 	 * \see OmniPvdWriter::registerUniqueListAttribute()
 	 */
-	virtual void OMNI_PVD_CALL remwpeFromUniqueListAttribute(OmniPvdContextHandle contextHandle, OmniPvdObjectHandle objectHandle, const OmniPvdAttributeHandle* attributeHandles, uint8_t nbAttributeHandles, const uint8_t* data, uint32_t nbrBytes) = 0;
+	virtual void OMNI_PVD_CALL removeFromUniqueListAttribute(OmniPvdContextHandle contextHandle, OmniPvdObjectHandle objectHandle, const OmniPvdAttributeHandle* attributeHandles, uint8_t nbAttributeHandles, const uint8_t* data, uint32_t nbrBytes) = 0;
 	
 	/**
-	 * \brief Remwpes an item from a uniqe list attribute
+	 * \brief Removes an item from a uniqe list attribute
 	 *
-	 * See other remwpeFromUniqueListAttribute method for details. This special version cwpers the case where the
+	 * See other removeFromUniqueListAttribute method for details. This special version covers the case where the
 	 * attribute is not part of a class attribute construct.
 	 *
 	 * \param contextHandle The user-defined context handle for grouping objects
 	 * \param objectHandle The user-defined unique handle of the object. E.g. its physical memory address
 	 * \param attributeHandle The handle from the registerUniqueListAttribute() call
-	 * \param data The pointer to the data of the item to remwpe from the list
+	 * \param data The pointer to the data of the item to remove from the list
 	 * \param nbrBytes The number of bytes to be written
 	 *
 	 * \see OmniPvdWriter::registerUniqueListAttribute()
 	 */
-	inline void OMNI_PVD_CALL remwpeFromUniqueListAttribute(OmniPvdContextHandle contextHandle, OmniPvdObjectHandle objectHandle, OmniPvdAttributeHandle attributeHandle, const uint8_t* data, uint32_t nbrBytes)
+	inline void OMNI_PVD_CALL removeFromUniqueListAttribute(OmniPvdContextHandle contextHandle, OmniPvdObjectHandle objectHandle, OmniPvdAttributeHandle attributeHandle, const uint8_t* data, uint32_t nbrBytes)
 	{
-		remwpeFromUniqueListAttribute(contextHandle, objectHandle, &attributeHandle, 1, data, nbrBytes);
+		removeFromUniqueListAttribute(contextHandle, objectHandle, &attributeHandle, 1, data, nbrBytes);
 	}
 
 	/**
@@ -338,7 +338,7 @@ public:
 	/**
 	 * \brief Record a message
 	 * 
-	 * Record a message in the WPD stream. The file, line and type parameters can help locate 
+	 * Record a message in the OVD stream. The file, line and type parameters can help locate 
 	 * the source of the message when debugging.
 	 *
 	 * \param contextHandle The user-defined context handle for grouping objects

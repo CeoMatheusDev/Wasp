@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -34,9 +34,9 @@ void Collection::add(PxBase& object, PxSerialObjectId id)
 	mObjects[&object] = id;	
 }
 
-void Collection::remwpe(PxBase& object)
+void Collection::remove(PxBase& object)
 {
-	PX_CHECK_AND_RETURN(contains(object), "PxCollection::remwpe called for an object not contained in the collection!");
+	PX_CHECK_AND_RETURN(contains(object), "PxCollection::remove called for an object not contained in the collection!");
 	
 	const ObjectToIdMap::Entry* e = mObjects.find(&object);
 	if(e)
@@ -65,10 +65,10 @@ void Collection::addId(PxBase& object, PxSerialObjectId id)
 	mObjects[&object] = id;
 }
 
-void Collection::remwpeId(PxSerialObjectId id)
+void Collection::removeId(PxSerialObjectId id)
 {
-	PX_CHECK_AND_RETURN(id != PX_SERIAL_OBJECT_ID_INVALID, "PxCollection::remwpeId called with PxSerialObjectId being set to PX_SERIAL_OBJECT_ID_INVALID!");
-	PX_CHECK_AND_RETURN(mIds.find(id), "PxCollection::remwpeId called with PxSerialObjectId not contained in the collection!");
+	PX_CHECK_AND_RETURN(id != PX_SERIAL_OBJECT_ID_INVALID, "PxCollection::removeId called with PxSerialObjectId being set to PX_SERIAL_OBJECT_ID_INVALID!");
+	PX_CHECK_AND_RETURN(mIds.find(id), "PxCollection::removeId called with PxSerialObjectId not contained in the collection!");
 	const IdToObjectMap::Entry* e = mIds.find(id);
 	if(e)
 	{
@@ -112,10 +112,10 @@ void Collection::add(PxCollection& _collection)
 	}
 }
 
-void Collection::remwpe(PxCollection& _collection)
+void Collection::remove(PxCollection& _collection)
 {
 	Collection& collection = static_cast<Collection&>(_collection);
-	PX_CHECK_AND_RETURN(this != &collection, "PxCollection::remwpe(PxCollection&) called with itself!");
+	PX_CHECK_AND_RETURN(this != &collection, "PxCollection::remove(PxCollection&) called with itself!");
 
 	const ObjectToIdMap::Entry* e = collection.mObjects.getEntries();
 	for (PxU32 i = 0; i < collection.mObjects.size(); ++i)

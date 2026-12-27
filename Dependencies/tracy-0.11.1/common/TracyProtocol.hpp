@@ -48,7 +48,7 @@ enum ServerQuery : uint8_t
     ServerQueryParameter,
     ServerQueryFiberName,
     ServerQueryExternalName,
-    // Items abwpe are high priority. Split order must be preserved. See IsQueryPrio().
+    // Items above are high priority. Split order must be preserved. See IsQueryPrio().
     ServerQueryDisconnect,
     ServerQueryCallstackFrame,
     ServerQuerySymbol,

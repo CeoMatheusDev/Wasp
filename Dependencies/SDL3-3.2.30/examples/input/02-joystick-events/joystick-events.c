@@ -143,13 +143,13 @@ SDL_AppResult SDL_AppEvent(void *appstate, SDL_Event *event)
         } else {
             add_message(which, "Joystick #%u ('%s') added", (unsigned int) which, SDL_GetJoystickName(joystick));
         }
-    } else if (event->type == SDL_EVENT_JOYSTICK_REMWPED) {
+    } else if (event->type == SDL_EVENT_JOYSTICK_REMOVED) {
         const SDL_JoystickID which = event->jdevice.which;
         SDL_Joystick *joystick = SDL_GetJoystickFromID(which);
         if (joystick) {
             SDL_CloseJoystick(joystick);  /* the joystick was unplugged. */
         }
-        add_message(which, "Joystick #%u remwped", (unsigned int) which);
+        add_message(which, "Joystick #%u removed", (unsigned int) which);
     } else if (event->type == SDL_EVENT_JOYSTICK_AXIS_MOTION) {
         static Uint64 axis_motion_cooldown_time = 0;  /* these are spammy, only show every X milliseconds. */
         const Uint64 now = SDL_GetTicks();

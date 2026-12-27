@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -46,7 +46,7 @@ void WpCore::ECS::Components::CPhysicalConvex::BuildWireframe(const Utils::MeshG
 		return;
 	}
 
-	m_wireframeVertices = std::mwpe(hullTriangles);
+	m_wireframeVertices = std::move(hullTriangles);
 	m_triangleCount = static_cast<std::uint32_t>(m_wireframeVertices.size() / 3);
 
 	UpdateBoundingRadius();

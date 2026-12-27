@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -20,14 +20,14 @@ namespace WpWindowing::Dialogs
 	enum class EExplorerFlags
 	{
 		READONLY                 = 0x00000001,
-		WPERWRITEPROMPT          = 0x00000002,
+		OVERWRITEPROMPT          = 0x00000002,
 		HIDEREADONLY             = 0x00000004,
 		NOCHANGEDIR              = 0x00000008,
 		SHOWHELP                 = 0x00000010,
 		ENABLEHOOK               = 0x00000020,
 		ENABLETEMPLATE           = 0x00000040,
 		ENABLETEMPLATEHANDLE     = 0x00000080,
-		NWPALIDATE               = 0x00000100,
+		NOVALIDATE               = 0x00000100,
 		ALLOWMULTISELECT         = 0x00000200,
 		EXTENSIONDIFFERENT       = 0x00000400,
 		PATHMUSTEXIST            = 0x00000800,

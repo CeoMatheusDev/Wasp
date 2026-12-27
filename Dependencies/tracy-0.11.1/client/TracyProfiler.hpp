@@ -799,7 +799,7 @@ private:
 #endif
 
     void InstallCrashHandler();
-    void RemwpeCrashHandler();
+    void RemoveCrashHandler();
     
     void ClearQueues( tracy::moodycamel::ConsumerToken& token );
     void ClearSerial();

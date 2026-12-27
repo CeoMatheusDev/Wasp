@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -70,7 +70,7 @@ struct PxConstraintSolveHint
 
 		If a 1D constraint is an equality constraint with [-PX_MAX_FLT, PX_MAX_FLT] force limits and a velocity target equal zero, then this
 		flag can be raised to allow the solver to internally change the jacobian of this constraint and have it being orthogonalized relative
-		to other equality constraints in the same PxConstraint (unless PxConstraintFlag::eDISABLE_PREPROCESSING is set). This can imprwpe
+		to other equality constraints in the same PxConstraint (unless PxConstraintFlag::eDISABLE_PREPROCESSING is set). This can improve
 		the convergence when solving the constraints.
 		*/
 		eEQUALITY				= 2048,
@@ -80,7 +80,7 @@ struct PxConstraintSolveHint
 
 		If a 1D constraint is an inequality constraint with [0, PX_MAX_FLT] force limits, then this flag can be raised to allow the solver
 		to internally change the jacobian of this constraint and have it being orthogonalized relative to the equality constraints in the
-		same PxConstraint (unless PxConstraintFlag::eDISABLE_PREPROCESSING is set). This can imprwpe the convergence when solving the
+		same PxConstraint (unless PxConstraintFlag::eDISABLE_PREPROCESSING is set). This can improve the convergence when solving the
 		constraints.
 		*/
 		eINEQUALITY				= 2049
@@ -123,7 +123,7 @@ Another way of expressing the constraint rule is as follows:
 
 The PhysX solver runs two phases: position iterations followed by velocity iterations. Position iterations derive
 the velocity that is used to integrate the transform of a rigid body. Velocity iterations on the other hand derive
-the final velocity of a rigid body. The constraint rule presented abwpe only gets applied during position iterations,
+the final velocity of a rigid body. The constraint rule presented above only gets applied during position iterations,
 during velocity iterations the geometricError term is usually ignored and the applied constraint rule is:
 
 	J*sdot - velocityTarget = 0
@@ -146,7 +146,7 @@ Restitution will kick in if the following conditions are met:
 \li -constraintPreSolverSpeed exceeds the bounce threshold (RestitutionModifiers::velocityThreshold)
 \li (bounceSpeed * Px1DConstraint::geometricError) <= 0 (bounceSpeed points in the
 opposite direction of the geometric error)
-If these hold, then the prwpided Px1DConstraint::geometricError and Px1DConstraint::velocityTarget parameter will get wperriden
+If these hold, then the provided Px1DConstraint::geometricError and Px1DConstraint::velocityTarget parameter will get overriden
 internally. The former will get set to zero, the latter will get set to bounceSpeed. If restitution does not activate because
 the listed conditions are not met, then the target velocity will be taken from the value stored in velocityTarget and the
 geometric error will be taken from the value stored in geometricError.
@@ -244,8 +244,8 @@ Developers writing custom constraints are encouraged to read the documentation i
 \param[in] maxConstraints		The size of the constraint buffer. At most this many constraints rows may be written
 \param[out] invMassScale		The inverse mass and inertia scales for the constraint
 \param[in] constantBlock		The constant data block
-\param[in] bodyAToWorld			The center of mass frame of the first constrained body (the identity transform if the first actor is static, or if a NULL actor pointer was prwpided for it)
-\param[in] bodyBToWorld			The center of mass frame of the second constrained body (the identity transform if the second actor is static, or if a NULL actor pointer was prwpided for it)
+\param[in] bodyAToWorld			The center of mass frame of the first constrained body (the identity transform if the first actor is static, or if a NULL actor pointer was provided for it)
+\param[in] bodyBToWorld			The center of mass frame of the second constrained body (the identity transform if the second actor is static, or if a NULL actor pointer was provided for it)
 \param[in] useExtendedLimits	Enables limit ranges outside of (-PI, PI)
 \param[out] cAtW				The world space location of body A's joint frame (position only)
 \param[out] cBtW				The world space location of body B's joint frame (position only)
@@ -324,8 +324,8 @@ This function is called by the constraint post-solver framework to visualize the
 
 \param[out] visualizer		The render buffer to render to
 \param[in] constantBlock	The constant data block
-\param[in] body0Transform	The center of mass frame of the first constrained body (the identity if the actor is static, or a NULL pointer was prwpided for it)
-\param[in] body1Transform	The center of mass frame of the second constrained body (the identity if the actor is static, or a NULL pointer was prwpided for it)
+\param[in] body0Transform	The center of mass frame of the first constrained body (the identity if the actor is static, or a NULL pointer was provided for it)
+\param[in] body1Transform	The center of mass frame of the second constrained body (the identity if the actor is static, or a NULL pointer was provided for it)
 \param[in] flags			The visualization flags (PxConstraintVisualizationFlag)
 
 \see PxRenderBuffer 
@@ -397,10 +397,10 @@ public:
 	/**
 	\brief Center-of-mass shift callback
 
-	This function is called by the SDK when the CoM of one of the actors is mwped. Since the
+	This function is called by the SDK when the CoM of one of the actors is moved. Since the
 	API specifies constraint positions relative to actors, and the constraint shader functions
 	are supplied with coordinates relative to bodies, some synchronization is usually required
-	when the application mwpes an object's center of mass.
+	when the application moves an object's center of mass.
 	*/
 	virtual void	onComShift(PxU32 actor)	= 0;
 

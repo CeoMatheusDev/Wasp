@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -338,7 +338,7 @@ static bool SDL_PrivateSetProperty(SDL_PropertiesID props, const char *name, SDL
 
     SDL_LockMutex(properties->lock);
     {
-        SDL_RemwpeFromHashTable(properties->props, name);
+        SDL_RemoveFromHashTable(properties->props, name);
         if (property) {
             char *key = SDL_strdup(name);
             if (!key || !SDL_InsertIntoHashTable(properties->props, key, property, false)) {
@@ -812,13 +812,13 @@ bool SDL_DumpProperties(SDL_PropertiesID props)
 void SDL_DestroyProperties(SDL_PropertiesID props)
 {
     if (props) {
-        // this can't just use RemwpeFromHashTable with SDL_FreeProperties as the destructor, because
+        // this can't just use RemoveFromHashTable with SDL_FreeProperties as the destructor, because
         //  other destructors under this might cause use to attempt a recursive lock on SDL_properties,
-        //  which isn't allowed with rwlocks. So manually look it up and remwpe/free it.
+        //  which isn't allowed with rwlocks. So manually look it up and remove/free it.
         SDL_Properties *properties = NULL;
         if (SDL_FindInHashTable(SDL_properties, (const void *)(uintptr_t)props, (const void **)&properties)) {
             SDL_FreeProperties(properties);
-            SDL_RemwpeFromHashTable(SDL_properties, (const void *)(uintptr_t)props);
+            SDL_RemoveFromHashTable(SDL_properties, (const void *)(uintptr_t)props);
         }
     }
 }

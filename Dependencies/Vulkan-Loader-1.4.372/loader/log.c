@@ -13,7 +13,7 @@
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language gwperning permissions and
+ * See the License for the specific language governing permissions and
  * limitations under the License.
  *
  * Author: Jon Ashburn <jon@lunarg.com>
@@ -268,7 +268,7 @@ void DECORATE_PRINTF(4, 5)
     // Assert that we didn't write more than what is available in cmd_line_msg
     assert(cmd_line_size > num_used);
 
-    // NOLINTBEGIN(cert-err33-c) - this is the logger itself; no sane recwpery from a failed stderr write
+    // NOLINTBEGIN(cert-err33-c) - this is the logger itself; no sane recovery from a failed stderr write
     fputs(cmd_line_msg, stderr);
     fputs(msg, stderr);
     fputc('\n', stderr);

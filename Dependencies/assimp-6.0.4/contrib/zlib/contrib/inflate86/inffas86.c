@@ -5,11 +5,11 @@
  * For conditions of distribution and use, see copyright notice in zlib.h
  *
  * Copyright (C) 2003 Chris Anderson <christop@charm.net>
- * Please use the copyright conditions abwpe.
+ * Please use the copyright conditions above.
  *
  * Dec-29-2003 -- I added AMD64 inflate asm support.  This version is also
- * slightly quicker on x86 systems because, instead of using rep mwpsb to copy
- * data, it uses rep mwpsw, which mwpes data in 2-byte chunks instead of single
+ * slightly quicker on x86 systems because, instead of using rep movsb to copy
+ * data, it uses rep movsw, which moves data in 2-byte chunks instead of single
  * bytes.  I've tested the AMD64 code on a Fedora Core 1 + the x86_64 updates
  * from http://fedora.linux.duke.edu/fc1_x86_64
  * which is running on an Athlon 64 3000+ / Gigabyte GA-K8VT800M system with
@@ -134,19 +134,19 @@ unsigned start;         /* inflate()'s starting value for strm->avail_out */
 #if defined( __GNUC__ ) && defined( __amd64__ ) && ! defined( __i386 )
     __asm__ __volatile__ (
 "        leaq    %0, %%rax\n"
-"        mwpq    %%rbp, 8(%%rax)\n"       /* save regs rbp and rsp */
-"        mwpq    %%rsp, (%%rax)\n"
-"        mwpq    %%rax, %%rsp\n"          /* make rsp point to &ar */
-"        mwpq    16(%%rsp), %%rsi\n"      /* rsi  = in */
-"        mwpq    32(%%rsp), %%rdi\n"      /* rdi  = out */
-"        mwpq    24(%%rsp), %%r9\n"       /* r9   = last */
-"        mwpq    48(%%rsp), %%r10\n"      /* r10  = end */
-"        mwpq    64(%%rsp), %%rbp\n"      /* rbp  = lcode */
-"        mwpq    72(%%rsp), %%r11\n"      /* r11  = dcode */
-"        mwpq    80(%%rsp), %%rdx\n"      /* rdx  = hold */
-"        mwpl    88(%%rsp), %%ebx\n"      /* ebx  = bits */
-"        mwpl    100(%%rsp), %%r12d\n"    /* r12d = lmask */
-"        mwpl    104(%%rsp), %%r13d\n"    /* r13d = dmask */
+"        movq    %%rbp, 8(%%rax)\n"       /* save regs rbp and rsp */
+"        movq    %%rsp, (%%rax)\n"
+"        movq    %%rax, %%rsp\n"          /* make rsp point to &ar */
+"        movq    16(%%rsp), %%rsi\n"      /* rsi  = in */
+"        movq    32(%%rsp), %%rdi\n"      /* rdi  = out */
+"        movq    24(%%rsp), %%r9\n"       /* r9   = last */
+"        movq    48(%%rsp), %%r10\n"      /* r10  = end */
+"        movq    64(%%rsp), %%rbp\n"      /* rbp  = lcode */
+"        movq    72(%%rsp), %%r11\n"      /* r11  = dcode */
+"        movq    80(%%rsp), %%rdx\n"      /* rdx  = hold */
+"        movl    88(%%rsp), %%ebx\n"      /* ebx  = bits */
+"        movl    100(%%rsp), %%r12d\n"    /* r12d = lmask */
+"        movl    104(%%rsp), %%r13d\n"    /* r13d = dmask */
                                           /* r14d = len */
                                           /* r15d = dist */
 "        cld\n"
@@ -157,12 +157,12 @@ unsigned start;         /* inflate()'s starting value for strm->avail_out */
 "        jmp     .L_do_loop\n"
 
 ".L_one_time:\n"
-"        mwpq    %%r12, %%r8\n"           /* r8 = lmask */
+"        movq    %%r12, %%r8\n"           /* r8 = lmask */
 "        cmpb    $32, %%bl\n"
 "        ja      .L_get_length_code_one_time\n"
 
 "        lodsl\n"                         /* eax = *(uint *)in++ */
-"        mwpb    %%bl, %%cl\n"            /* cl = bits, needs it for shifting */
+"        movb    %%bl, %%cl\n"            /* cl = bits, needs it for shifting */
 "        addb    $32, %%bl\n"             /* bits += 32 */
 "        shlq    %%cl, %%rax\n"
 "        orq     %%rax, %%rdx\n"          /* hold |= *((uint *)in)++ << bits */
@@ -176,37 +176,37 @@ unsigned start;         /* inflate()'s starting value for strm->avail_out */
 "        jbe     .L_break_loop\n"
 
 ".L_do_loop:\n"
-"        mwpq    %%r12, %%r8\n"           /* r8 = lmask */
+"        movq    %%r12, %%r8\n"           /* r8 = lmask */
 "        cmpb    $32, %%bl\n"
 "        ja      .L_get_length_code\n"    /* if (32 < bits) */
 
 "        lodsl\n"                         /* eax = *(uint *)in++ */
-"        mwpb    %%bl, %%cl\n"            /* cl = bits, needs it for shifting */
+"        movb    %%bl, %%cl\n"            /* cl = bits, needs it for shifting */
 "        addb    $32, %%bl\n"             /* bits += 32 */
 "        shlq    %%cl, %%rax\n"
 "        orq     %%rax, %%rdx\n"          /* hold |= *((uint *)in)++ << bits */
 
 ".L_get_length_code:\n"
 "        andq    %%rdx, %%r8\n"            /* r8 &= hold */
-"        mwpl    (%%rbp,%%r8,4), %%eax\n"  /* eax = lcode[hold & lmask] */
+"        movl    (%%rbp,%%r8,4), %%eax\n"  /* eax = lcode[hold & lmask] */
 
-"        mwpb    %%ah, %%cl\n"            /* cl = this.bits */
+"        movb    %%ah, %%cl\n"            /* cl = this.bits */
 "        subb    %%ah, %%bl\n"            /* bits -= this.bits */
 "        shrq    %%cl, %%rdx\n"           /* hold >>= this.bits */
 
 "        testb   %%al, %%al\n"
 "        jnz     .L_test_for_length_base\n" /* if (op != 0) 45.7% */
 
-"        mwpq    %%r12, %%r8\n"            /* r8 = lmask */
+"        movq    %%r12, %%r8\n"            /* r8 = lmask */
 "        shrl    $16, %%eax\n"            /* output this.val char */
 "        stosb\n"
 
 ".L_get_length_code_one_time:\n"
 "        andq    %%rdx, %%r8\n"            /* r8 &= hold */
-"        mwpl    (%%rbp,%%r8,4), %%eax\n" /* eax = lcode[hold & lmask] */
+"        movl    (%%rbp,%%r8,4), %%eax\n" /* eax = lcode[hold & lmask] */
 
 ".L_dolen:\n"
-"        mwpb    %%ah, %%cl\n"            /* cl = this.bits */
+"        movb    %%ah, %%cl\n"            /* cl = this.bits */
 "        subb    %%ah, %%bl\n"            /* bits -= this.bits */
 "        shrq    %%cl, %%rdx\n"           /* hold >>= this.bits */
 
@@ -219,9 +219,9 @@ unsigned start;         /* inflate()'s starting value for strm->avail_out */
 
 ".align 32,0x90\n"
 ".L_test_for_length_base:\n"
-"        mwpl    %%eax, %%r14d\n"         /* len = this */
+"        movl    %%eax, %%r14d\n"         /* len = this */
 "        shrl    $16, %%r14d\n"           /* len = this.val */
-"        mwpb    %%al, %%cl\n"
+"        movb    %%al, %%cl\n"
 
 "        testb   $16, %%al\n"
 "        jz      .L_test_for_second_level_length\n" /* if ((op & 16) == 0) 8% */
@@ -239,27 +239,27 @@ unsigned start;         /* inflate()'s starting value for strm->avail_out */
 "        addl    %%eax, %%r14d\n"         /* len += hold & mask[op] */
 
 ".L_decode_distance:\n"
-"        mwpq    %%r13, %%r8\n"           /* r8 = dmask */
+"        movq    %%r13, %%r8\n"           /* r8 = dmask */
 "        cmpb    $32, %%bl\n"
 "        ja      .L_get_distance_code\n"  /* if (32 < bits) */
 
 "        lodsl\n"                         /* eax = *(uint *)in++ */
-"        mwpb    %%bl, %%cl\n"            /* cl = bits, needs it for shifting */
+"        movb    %%bl, %%cl\n"            /* cl = bits, needs it for shifting */
 "        addb    $32, %%bl\n"             /* bits += 32 */
 "        shlq    %%cl, %%rax\n"
 "        orq     %%rax, %%rdx\n"          /* hold |= *((uint *)in)++ << bits */
 
 ".L_get_distance_code:\n"
 "        andq    %%rdx, %%r8\n"           /* r8 &= hold */
-"        mwpl    (%%r11,%%r8,4), %%eax\n" /* eax = dcode[hold & dmask] */
+"        movl    (%%r11,%%r8,4), %%eax\n" /* eax = dcode[hold & dmask] */
 
 ".L_dodist:\n"
-"        mwpl    %%eax, %%r15d\n"         /* dist = this */
+"        movl    %%eax, %%r15d\n"         /* dist = this */
 "        shrl    $16, %%r15d\n"           /* dist = this.val */
-"        mwpb    %%ah, %%cl\n"
+"        movb    %%ah, %%cl\n"
 "        subb    %%ah, %%bl\n"            /* bits -= this.bits */
 "        shrq    %%cl, %%rdx\n"           /* hold >>= this.bits */
-"        mwpb    %%al, %%cl\n"            /* cl = this.op */
+"        movb    %%al, %%cl\n"            /* cl = this.op */
 
 "        testb   $16, %%al\n"             /* if ((op & 16) == 0) */
 "        jz      .L_test_for_second_level_dist\n"
@@ -277,31 +277,31 @@ unsigned start;         /* inflate()'s starting value for strm->avail_out */
 "        addl    %%eax, %%r15d\n"         /* dist += hold & ((1 << op) - 1) */
 
 ".L_check_window:\n"
-"        mwpq    %%rsi, %%r8\n"           /* save in so from can use it's reg */
-"        mwpq    %%rdi, %%rax\n"
+"        movq    %%rsi, %%r8\n"           /* save in so from can use it's reg */
+"        movq    %%rdi, %%rax\n"
 "        subq    40(%%rsp), %%rax\n"      /* nbytes = out - beg */
 
 "        cmpl    %%r15d, %%eax\n"
 "        jb      .L_clip_window\n"        /* if (dist > nbytes) 4.2% */
 
-"        mwpl    %%r14d, %%ecx\n"         /* ecx = len */
-"        mwpq    %%rdi, %%rsi\n"
+"        movl    %%r14d, %%ecx\n"         /* ecx = len */
+"        movq    %%rdi, %%rsi\n"
 "        subq    %%r15, %%rsi\n"          /* from = out - dist */
 
 "        sarl    %%ecx\n"
 "        jnc     .L_copy_two\n"           /* if len % 2 == 0 */
 
-"        rep     mwpsw\n"
-"        mwpb    (%%rsi), %%al\n"
-"        mwpb    %%al, (%%rdi)\n"
+"        rep     movsw\n"
+"        movb    (%%rsi), %%al\n"
+"        movb    %%al, (%%rdi)\n"
 "        incq    %%rdi\n"
 
-"        mwpq    %%r8, %%rsi\n"           /* mwpe in back to %rsi, toss from */
+"        movq    %%r8, %%rsi\n"           /* move in back to %rsi, toss from */
 "        jmp     .L_while_test\n"
 
 ".L_copy_two:\n"
-"        rep     mwpsw\n"
-"        mwpq    %%r8, %%rsi\n"           /* mwpe in back to %rsi, toss from */
+"        rep     movsw\n"
+"        movq    %%r8, %%rsi\n"           /* move in back to %rsi, toss from */
 "        jmp     .L_while_test\n"
 
 ".align 32,0x90\n"
@@ -311,13 +311,13 @@ unsigned start;         /* inflate()'s starting value for strm->avail_out */
 "        cmpq    %%rdi, 40(%%rsp)\n"      /* if out == beg, outside window */
 "        je      .L_check_window\n"
 
-"        mwpl    %%r14d, %%ecx\n"         /* ecx = len */
-"        mwpb    -1(%%rdi), %%al\n"
-"        mwpb    %%al, %%ah\n"
+"        movl    %%r14d, %%ecx\n"         /* ecx = len */
+"        movb    -1(%%rdi), %%al\n"
+"        movb    %%al, %%ah\n"
 
 "        sarl    %%ecx\n"
 "        jnc     .L_set_two\n"
-"        mwpb    %%al, (%%rdi)\n"
+"        movb    %%al, (%%rdi)\n"
 "        incq    %%rdi\n"
 
 ".L_set_two:\n"
@@ -335,7 +335,7 @@ unsigned start;         /* inflate()'s starting value for strm->avail_out */
 "        decl    %%eax\n"
 "        andl    %%edx, %%eax\n"         /* eax &= hold */
 "        addl    %%r14d, %%eax\n"        /* eax += len */
-"        mwpl    (%%rbp,%%rax,4), %%eax\n" /* eax = lcode[val+(hold&mask[op])]*/
+"        movl    (%%rbp,%%rax,4), %%eax\n" /* eax = lcode[val+(hold&mask[op])]*/
 "        jmp     .L_dolen\n"
 
 ".align 32,0x90\n"
@@ -349,13 +349,13 @@ unsigned start;         /* inflate()'s starting value for strm->avail_out */
 "        decl    %%eax\n"
 "        andl    %%edx, %%eax\n"         /* eax &= hold */
 "        addl    %%r15d, %%eax\n"        /* eax += dist */
-"        mwpl    (%%r11,%%rax,4), %%eax\n" /* eax = dcode[val+(hold&mask[op])]*/
+"        movl    (%%r11,%%rax,4), %%eax\n" /* eax = dcode[val+(hold&mask[op])]*/
 "        jmp     .L_dodist\n"
 
 ".align 32,0x90\n"
 ".L_clip_window:\n"
-"        mwpl    %%eax, %%ecx\n"         /* ecx = nbytes */
-"        mwpl    92(%%rsp), %%eax\n"     /* eax = wsize, prepare for dist cmp */
+"        movl    %%eax, %%ecx\n"         /* ecx = nbytes */
+"        movl    92(%%rsp), %%eax\n"     /* eax = wsize, prepare for dist cmp */
 "        negl    %%ecx\n"                /* nbytes = -nbytes */
 
 "        cmpl    %%r15d, %%eax\n"
@@ -365,103 +365,103 @@ unsigned start;         /* inflate()'s starting value for strm->avail_out */
 "        cmpl    $0, 96(%%rsp)\n"
 "        jne     .L_wrap_around_window\n" /* if (write != 0) */
 
-"        mwpq    56(%%rsp), %%rsi\n"     /* from  = window */
+"        movq    56(%%rsp), %%rsi\n"     /* from  = window */
 "        subl    %%ecx, %%eax\n"         /* eax  -= nbytes */
 "        addq    %%rax, %%rsi\n"         /* from += wsize - nbytes */
 
-"        mwpl    %%r14d, %%eax\n"        /* eax = len */
+"        movl    %%r14d, %%eax\n"        /* eax = len */
 "        cmpl    %%ecx, %%r14d\n"
 "        jbe     .L_do_copy\n"           /* if (nbytes >= len) */
 
 "        subl    %%ecx, %%eax\n"         /* eax -= nbytes */
-"        rep     mwpsb\n"
-"        mwpq    %%rdi, %%rsi\n"
+"        rep     movsb\n"
+"        movq    %%rdi, %%rsi\n"
 "        subq    %%r15, %%rsi\n"         /* from = &out[ -dist ] */
 "        jmp     .L_do_copy\n"
 
 ".align 32,0x90\n"
 ".L_wrap_around_window:\n"
-"        mwpl    96(%%rsp), %%eax\n"     /* eax = write */
+"        movl    96(%%rsp), %%eax\n"     /* eax = write */
 "        cmpl    %%eax, %%ecx\n"
 "        jbe     .L_contiguous_in_window\n" /* if (write >= nbytes) */
 
-"        mwpl    92(%%rsp), %%esi\n"     /* from  = wsize */
+"        movl    92(%%rsp), %%esi\n"     /* from  = wsize */
 "        addq    56(%%rsp), %%rsi\n"     /* from += window */
 "        addq    %%rax, %%rsi\n"         /* from += write */
 "        subq    %%rcx, %%rsi\n"         /* from -= nbytes */
 "        subl    %%eax, %%ecx\n"         /* nbytes -= write */
 
-"        mwpl    %%r14d, %%eax\n"        /* eax = len */
+"        movl    %%r14d, %%eax\n"        /* eax = len */
 "        cmpl    %%ecx, %%eax\n"
 "        jbe     .L_do_copy\n"           /* if (nbytes >= len) */
 
 "        subl    %%ecx, %%eax\n"         /* len -= nbytes */
-"        rep     mwpsb\n"
-"        mwpq    56(%%rsp), %%rsi\n"     /* from = window */
-"        mwpl    96(%%rsp), %%ecx\n"     /* nbytes = write */
+"        rep     movsb\n"
+"        movq    56(%%rsp), %%rsi\n"     /* from = window */
+"        movl    96(%%rsp), %%ecx\n"     /* nbytes = write */
 "        cmpl    %%ecx, %%eax\n"
 "        jbe     .L_do_copy\n"           /* if (nbytes >= len) */
 
 "        subl    %%ecx, %%eax\n"         /* len -= nbytes */
-"        rep     mwpsb\n"
-"        mwpq    %%rdi, %%rsi\n"
+"        rep     movsb\n"
+"        movq    %%rdi, %%rsi\n"
 "        subq    %%r15, %%rsi\n"         /* from = out - dist */
 "        jmp     .L_do_copy\n"
 
 ".align 32,0x90\n"
 ".L_contiguous_in_window:\n"
-"        mwpq    56(%%rsp), %%rsi\n"     /* rsi = window */
+"        movq    56(%%rsp), %%rsi\n"     /* rsi = window */
 "        addq    %%rax, %%rsi\n"
 "        subq    %%rcx, %%rsi\n"         /* from += write - nbytes */
 
-"        mwpl    %%r14d, %%eax\n"        /* eax = len */
+"        movl    %%r14d, %%eax\n"        /* eax = len */
 "        cmpl    %%ecx, %%eax\n"
 "        jbe     .L_do_copy\n"           /* if (nbytes >= len) */
 
 "        subl    %%ecx, %%eax\n"         /* len -= nbytes */
-"        rep     mwpsb\n"
-"        mwpq    %%rdi, %%rsi\n"
+"        rep     movsb\n"
+"        movq    %%rdi, %%rsi\n"
 "        subq    %%r15, %%rsi\n"         /* from = out - dist */
 "        jmp     .L_do_copy\n"           /* if (nbytes >= len) */
 
 ".align 32,0x90\n"
 ".L_do_copy:\n"
-"        mwpl    %%eax, %%ecx\n"         /* ecx = len */
-"        rep     mwpsb\n"
+"        movl    %%eax, %%ecx\n"         /* ecx = len */
+"        rep     movsb\n"
 
-"        mwpq    %%r8, %%rsi\n"          /* mwpe in back to %esi, toss from */
+"        movq    %%r8, %%rsi\n"          /* move in back to %esi, toss from */
 "        jmp     .L_while_test\n"
 
 ".L_test_for_end_of_block:\n"
 "        testb   $32, %%al\n"
 "        jz      .L_invalid_literal_length_code\n"
-"        mwpl    $1, 116(%%rsp)\n"
+"        movl    $1, 116(%%rsp)\n"
 "        jmp     .L_break_loop_with_status\n"
 
 ".L_invalid_literal_length_code:\n"
-"        mwpl    $2, 116(%%rsp)\n"
+"        movl    $2, 116(%%rsp)\n"
 "        jmp     .L_break_loop_with_status\n"
 
 ".L_invalid_distance_code:\n"
-"        mwpl    $3, 116(%%rsp)\n"
+"        movl    $3, 116(%%rsp)\n"
 "        jmp     .L_break_loop_with_status\n"
 
 ".L_invalid_distance_too_far:\n"
-"        mwpl    $4, 116(%%rsp)\n"
+"        movl    $4, 116(%%rsp)\n"
 "        jmp     .L_break_loop_with_status\n"
 
 ".L_break_loop:\n"
-"        mwpl    $0, 116(%%rsp)\n"
+"        movl    $0, 116(%%rsp)\n"
 
 ".L_break_loop_with_status:\n"
 /* put in, out, bits, and hold back into ar and pop esp */
-"        mwpq    %%rsi, 16(%%rsp)\n"     /* in */
-"        mwpq    %%rdi, 32(%%rsp)\n"     /* out */
-"        mwpl    %%ebx, 88(%%rsp)\n"     /* bits */
-"        mwpq    %%rdx, 80(%%rsp)\n"     /* hold */
-"        mwpq    (%%rsp), %%rax\n"       /* restore rbp and rsp */
-"        mwpq    8(%%rsp), %%rbp\n"
-"        mwpq    %%rax, %%rsp\n"
+"        movq    %%rsi, 16(%%rsp)\n"     /* in */
+"        movq    %%rdi, 32(%%rsp)\n"     /* out */
+"        movl    %%ebx, 88(%%rsp)\n"     /* bits */
+"        movq    %%rdx, 80(%%rsp)\n"     /* hold */
+"        movq    (%%rsp), %%rax\n"       /* restore rbp and rsp */
+"        movq    8(%%rsp), %%rbp\n"
+"        movq    %%rax, %%rsp\n"
           :
           : "m" (ar)
           : "memory", "%rax", "%rbx", "%rcx", "%rdx", "%rsi", "%rdi",
@@ -470,14 +470,14 @@ unsigned start;         /* inflate()'s starting value for strm->avail_out */
 #elif ( defined( __GNUC__ ) || defined( __ICC ) ) && defined( __i386 )
     __asm__ __volatile__ (
 "        leal    %0, %%eax\n"
-"        mwpl    %%esp, (%%eax)\n"        /* save esp, ebp */
-"        mwpl    %%ebp, 4(%%eax)\n"
-"        mwpl    %%eax, %%esp\n"
-"        mwpl    8(%%esp), %%esi\n"       /* esi = in */
-"        mwpl    16(%%esp), %%edi\n"      /* edi = out */
-"        mwpl    40(%%esp), %%edx\n"      /* edx = hold */
-"        mwpl    44(%%esp), %%ebx\n"      /* ebx = bits */
-"        mwpl    32(%%esp), %%ebp\n"      /* ebp = lcode */
+"        movl    %%esp, (%%eax)\n"        /* save esp, ebp */
+"        movl    %%ebp, 4(%%eax)\n"
+"        movl    %%eax, %%esp\n"
+"        movl    8(%%esp), %%esi\n"       /* esi = in */
+"        movl    16(%%esp), %%edi\n"      /* edi = out */
+"        movl    40(%%esp), %%edx\n"      /* edx = hold */
+"        movl    44(%%esp), %%ebx\n"      /* ebx = bits */
+"        movl    32(%%esp), %%ebp\n"      /* ebp = lcode */
 
 "        cld\n"
 "        jmp     .L_do_loop\n"
@@ -495,18 +495,18 @@ unsigned start;         /* inflate()'s starting value for strm->avail_out */
 
 "        xorl    %%eax, %%eax\n"
 "        lodsw\n"                         /* al = *(ushort *)in++ */
-"        mwpb    %%bl, %%cl\n"            /* cl = bits, needs it for shifting */
+"        movb    %%bl, %%cl\n"            /* cl = bits, needs it for shifting */
 "        addb    $16, %%bl\n"             /* bits += 16 */
 "        shll    %%cl, %%eax\n"
 "        orl     %%eax, %%edx\n"        /* hold |= *((ushort *)in)++ << bits */
 
 ".L_get_length_code:\n"
-"        mwpl    56(%%esp), %%eax\n"      /* eax = lmask */
+"        movl    56(%%esp), %%eax\n"      /* eax = lmask */
 "        andl    %%edx, %%eax\n"          /* eax &= hold */
-"        mwpl    (%%ebp,%%eax,4), %%eax\n" /* eax = lcode[hold & lmask] */
+"        movl    (%%ebp,%%eax,4), %%eax\n" /* eax = lcode[hold & lmask] */
 
 ".L_dolen:\n"
-"        mwpb    %%ah, %%cl\n"            /* cl = this.bits */
+"        movb    %%ah, %%cl\n"            /* cl = this.bits */
 "        subb    %%ah, %%bl\n"            /* bits -= this.bits */
 "        shrl    %%cl, %%edx\n"           /* hold >>= this.bits */
 
@@ -519,10 +519,10 @@ unsigned start;         /* inflate()'s starting value for strm->avail_out */
 
 ".align 32,0x90\n"
 ".L_test_for_length_base:\n"
-"        mwpl    %%eax, %%ecx\n"          /* len = this */
+"        movl    %%eax, %%ecx\n"          /* len = this */
 "        shrl    $16, %%ecx\n"            /* len = this.val */
-"        mwpl    %%ecx, 64(%%esp)\n"      /* save len */
-"        mwpb    %%al, %%cl\n"
+"        movl    %%ecx, 64(%%esp)\n"      /* save len */
+"        movb    %%al, %%cl\n"
 
 "        testb   $16, %%al\n"
 "        jz      .L_test_for_second_level_length\n" /* if ((op & 16) == 0) 8% */
@@ -531,14 +531,14 @@ unsigned start;         /* inflate()'s starting value for strm->avail_out */
 "        cmpb    %%cl, %%bl\n"
 "        jae     .L_add_bits_to_len\n"    /* if (op <= bits) */
 
-"        mwpb    %%cl, %%ch\n"            /* stash op in ch, freeing cl */
+"        movb    %%cl, %%ch\n"            /* stash op in ch, freeing cl */
 "        xorl    %%eax, %%eax\n"
 "        lodsw\n"                         /* al = *(ushort *)in++ */
-"        mwpb    %%bl, %%cl\n"            /* cl = bits, needs it for shifting */
+"        movb    %%bl, %%cl\n"            /* cl = bits, needs it for shifting */
 "        addb    $16, %%bl\n"             /* bits += 16 */
 "        shll    %%cl, %%eax\n"
 "        orl     %%eax, %%edx\n"         /* hold |= *((ushort *)in)++ << bits */
-"        mwpb    %%ch, %%cl\n"            /* mwpe op back to ecx */
+"        movb    %%ch, %%cl\n"            /* move op back to ecx */
 
 ".L_add_bits_to_len:\n"
 "        subb    %%cl, %%bl\n"
@@ -556,24 +556,24 @@ unsigned start;         /* inflate()'s starting value for strm->avail_out */
 
 "        xorl    %%eax, %%eax\n"
 "        lodsw\n"                         /* al = *(ushort *)in++ */
-"        mwpb    %%bl, %%cl\n"            /* cl = bits, needs it for shifting */
+"        movb    %%bl, %%cl\n"            /* cl = bits, needs it for shifting */
 "        addb    $16, %%bl\n"             /* bits += 16 */
 "        shll    %%cl, %%eax\n"
 "        orl     %%eax, %%edx\n"         /* hold |= *((ushort *)in)++ << bits */
 
 ".L_get_distance_code:\n"
-"        mwpl    60(%%esp), %%eax\n"      /* eax = dmask */
-"        mwpl    36(%%esp), %%ecx\n"      /* ecx = dcode */
+"        movl    60(%%esp), %%eax\n"      /* eax = dmask */
+"        movl    36(%%esp), %%ecx\n"      /* ecx = dcode */
 "        andl    %%edx, %%eax\n"          /* eax &= hold */
-"        mwpl    (%%ecx,%%eax,4), %%eax\n"/* eax = dcode[hold & dmask] */
+"        movl    (%%ecx,%%eax,4), %%eax\n"/* eax = dcode[hold & dmask] */
 
 ".L_dodist:\n"
-"        mwpl    %%eax, %%ebp\n"          /* dist = this */
+"        movl    %%eax, %%ebp\n"          /* dist = this */
 "        shrl    $16, %%ebp\n"            /* dist = this.val */
-"        mwpb    %%ah, %%cl\n"
+"        movb    %%ah, %%cl\n"
 "        subb    %%ah, %%bl\n"            /* bits -= this.bits */
 "        shrl    %%cl, %%edx\n"           /* hold >>= this.bits */
-"        mwpb    %%al, %%cl\n"            /* cl = this.op */
+"        movb    %%al, %%cl\n"            /* cl = this.op */
 
 "        testb   $16, %%al\n"             /* if ((op & 16) == 0) */
 "        jz      .L_test_for_second_level_dist\n"
@@ -582,14 +582,14 @@ unsigned start;         /* inflate()'s starting value for strm->avail_out */
 "        cmpb    %%cl, %%bl\n"
 "        jae     .L_add_bits_to_dist\n"   /* if (op <= bits) 97.6% */
 
-"        mwpb    %%cl, %%ch\n"            /* stash op in ch, freeing cl */
+"        movb    %%cl, %%ch\n"            /* stash op in ch, freeing cl */
 "        xorl    %%eax, %%eax\n"
 "        lodsw\n"                         /* al = *(ushort *)in++ */
-"        mwpb    %%bl, %%cl\n"            /* cl = bits, needs it for shifting */
+"        movb    %%bl, %%cl\n"            /* cl = bits, needs it for shifting */
 "        addb    $16, %%bl\n"             /* bits += 16 */
 "        shll    %%cl, %%eax\n"
 "        orl     %%eax, %%edx\n"        /* hold |= *((ushort *)in)++ << bits */
-"        mwpb    %%ch, %%cl\n"            /* mwpe op back to ecx */
+"        movb    %%ch, %%cl\n"            /* move op back to ecx */
 
 ".L_add_bits_to_dist:\n"
 "        subb    %%cl, %%bl\n"
@@ -602,33 +602,33 @@ unsigned start;         /* inflate()'s starting value for strm->avail_out */
 "        addl    %%eax, %%ebp\n"          /* dist += hold & ((1 << op) - 1) */
 
 ".L_check_window:\n"
-"        mwpl    %%esi, 8(%%esp)\n"       /* save in so from can use it's reg */
-"        mwpl    %%edi, %%eax\n"
+"        movl    %%esi, 8(%%esp)\n"       /* save in so from can use it's reg */
+"        movl    %%edi, %%eax\n"
 "        subl    20(%%esp), %%eax\n"      /* nbytes = out - beg */
 
 "        cmpl    %%ebp, %%eax\n"
 "        jb      .L_clip_window\n"        /* if (dist > nbytes) 4.2% */
 
-"        mwpl    64(%%esp), %%ecx\n"      /* ecx = len */
-"        mwpl    %%edi, %%esi\n"
+"        movl    64(%%esp), %%ecx\n"      /* ecx = len */
+"        movl    %%edi, %%esi\n"
 "        subl    %%ebp, %%esi\n"          /* from = out - dist */
 
 "        sarl    %%ecx\n"
 "        jnc     .L_copy_two\n"           /* if len % 2 == 0 */
 
-"        rep     mwpsw\n"
-"        mwpb    (%%esi), %%al\n"
-"        mwpb    %%al, (%%edi)\n"
+"        rep     movsw\n"
+"        movb    (%%esi), %%al\n"
+"        movb    %%al, (%%edi)\n"
 "        incl    %%edi\n"
 
-"        mwpl    8(%%esp), %%esi\n"       /* mwpe in back to %esi, toss from */
-"        mwpl    32(%%esp), %%ebp\n"      /* ebp = lcode */
+"        movl    8(%%esp), %%esi\n"       /* move in back to %esi, toss from */
+"        movl    32(%%esp), %%ebp\n"      /* ebp = lcode */
 "        jmp     .L_while_test\n"
 
 ".L_copy_two:\n"
-"        rep     mwpsw\n"
-"        mwpl    8(%%esp), %%esi\n"       /* mwpe in back to %esi, toss from */
-"        mwpl    32(%%esp), %%ebp\n"      /* ebp = lcode */
+"        rep     movsw\n"
+"        movl    8(%%esp), %%esi\n"       /* move in back to %esi, toss from */
+"        movl    32(%%esp), %%ebp\n"      /* ebp = lcode */
 "        jmp     .L_while_test\n"
 
 ".align 32,0x90\n"
@@ -638,18 +638,18 @@ unsigned start;         /* inflate()'s starting value for strm->avail_out */
 "        cmpl    %%edi, 20(%%esp)\n"
 "        je      .L_check_window\n"      /* out == beg, if outside window */
 
-"        mwpl    64(%%esp), %%ecx\n"      /* ecx = len */
-"        mwpb    -1(%%edi), %%al\n"
-"        mwpb    %%al, %%ah\n"
+"        movl    64(%%esp), %%ecx\n"      /* ecx = len */
+"        movb    -1(%%edi), %%al\n"
+"        movb    %%al, %%ah\n"
 
 "        sarl    %%ecx\n"
 "        jnc     .L_set_two\n"
-"        mwpb    %%al, (%%edi)\n"
+"        movb    %%al, (%%edi)\n"
 "        incl    %%edi\n"
 
 ".L_set_two:\n"
 "        rep     stosw\n"
-"        mwpl    32(%%esp), %%ebp\n"      /* ebp = lcode */
+"        movl    32(%%esp), %%ebp\n"      /* ebp = lcode */
 "        jmp     .L_while_test\n"
 
 ".align 32,0x90\n"
@@ -663,7 +663,7 @@ unsigned start;         /* inflate()'s starting value for strm->avail_out */
 "        decl    %%eax\n"
 "        andl    %%edx, %%eax\n"         /* eax &= hold */
 "        addl    64(%%esp), %%eax\n"     /* eax += len */
-"        mwpl    (%%ebp,%%eax,4), %%eax\n" /* eax = lcode[val+(hold&mask[op])]*/
+"        movl    (%%ebp,%%eax,4), %%eax\n" /* eax = lcode[val+(hold&mask[op])]*/
 "        jmp     .L_dolen\n"
 
 ".align 32,0x90\n"
@@ -677,16 +677,16 @@ unsigned start;         /* inflate()'s starting value for strm->avail_out */
 "        decl    %%eax\n"
 "        andl    %%edx, %%eax\n"         /* eax &= hold */
 "        addl    %%ebp, %%eax\n"         /* eax += dist */
-"        mwpl    36(%%esp), %%ecx\n"     /* ecx = dcode */
-"        mwpl    (%%ecx,%%eax,4), %%eax\n" /* eax = dcode[val+(hold&mask[op])]*/
+"        movl    36(%%esp), %%ecx\n"     /* ecx = dcode */
+"        movl    (%%ecx,%%eax,4), %%eax\n" /* eax = dcode[val+(hold&mask[op])]*/
 "        jmp     .L_dodist\n"
 
 ".align 32,0x90\n"
 ".L_clip_window:\n"
-"        mwpl    %%eax, %%ecx\n"
-"        mwpl    48(%%esp), %%eax\n"     /* eax = wsize */
+"        movl    %%eax, %%ecx\n"
+"        movl    48(%%esp), %%eax\n"     /* eax = wsize */
 "        negl    %%ecx\n"                /* nbytes = -nbytes */
-"        mwpl    28(%%esp), %%esi\n"     /* from = window */
+"        movl    28(%%esp), %%esi\n"     /* from = window */
 
 "        cmpl    %%ebp, %%eax\n"
 "        jb      .L_invalid_distance_too_far\n" /* if (dist > wsize) */
@@ -698,19 +698,19 @@ unsigned start;         /* inflate()'s starting value for strm->avail_out */
 "        subl    %%ecx, %%eax\n"
 "        addl    %%eax, %%esi\n"         /* from += wsize - nbytes */
 
-"        mwpl    64(%%esp), %%eax\n"     /* eax = len */
+"        movl    64(%%esp), %%eax\n"     /* eax = len */
 "        cmpl    %%ecx, %%eax\n"
 "        jbe     .L_do_copy\n"           /* if (nbytes >= len) */
 
 "        subl    %%ecx, %%eax\n"         /* len -= nbytes */
-"        rep     mwpsb\n"
-"        mwpl    %%edi, %%esi\n"
+"        rep     movsb\n"
+"        movl    %%edi, %%esi\n"
 "        subl    %%ebp, %%esi\n"         /* from = out - dist */
 "        jmp     .L_do_copy\n"
 
 ".align 32,0x90\n"
 ".L_wrap_around_window:\n"
-"        mwpl    52(%%esp), %%eax\n"     /* eax = write */
+"        movl    52(%%esp), %%eax\n"     /* eax = write */
 "        cmpl    %%eax, %%ecx\n"
 "        jbe     .L_contiguous_in_window\n" /* if (write >= nbytes) */
 
@@ -719,20 +719,20 @@ unsigned start;         /* inflate()'s starting value for strm->avail_out */
 "        subl    %%ecx, %%esi\n"         /* from -= nbytes */
 "        subl    %%eax, %%ecx\n"         /* nbytes -= write */
 
-"        mwpl    64(%%esp), %%eax\n"     /* eax = len */
+"        movl    64(%%esp), %%eax\n"     /* eax = len */
 "        cmpl    %%ecx, %%eax\n"
 "        jbe     .L_do_copy\n"           /* if (nbytes >= len) */
 
 "        subl    %%ecx, %%eax\n"         /* len -= nbytes */
-"        rep     mwpsb\n"
-"        mwpl    28(%%esp), %%esi\n"     /* from = window */
-"        mwpl    52(%%esp), %%ecx\n"     /* nbytes = write */
+"        rep     movsb\n"
+"        movl    28(%%esp), %%esi\n"     /* from = window */
+"        movl    52(%%esp), %%ecx\n"     /* nbytes = write */
 "        cmpl    %%ecx, %%eax\n"
 "        jbe     .L_do_copy\n"           /* if (nbytes >= len) */
 
 "        subl    %%ecx, %%eax\n"         /* len -= nbytes */
-"        rep     mwpsb\n"
-"        mwpl    %%edi, %%esi\n"
+"        rep     movsb\n"
+"        movl    %%edi, %%esi\n"
 "        subl    %%ebp, %%esi\n"         /* from = out - dist */
 "        jmp     .L_do_copy\n"
 
@@ -741,55 +741,55 @@ unsigned start;         /* inflate()'s starting value for strm->avail_out */
 "        addl    %%eax, %%esi\n"
 "        subl    %%ecx, %%esi\n"         /* from += write - nbytes */
 
-"        mwpl    64(%%esp), %%eax\n"     /* eax = len */
+"        movl    64(%%esp), %%eax\n"     /* eax = len */
 "        cmpl    %%ecx, %%eax\n"
 "        jbe     .L_do_copy\n"           /* if (nbytes >= len) */
 
 "        subl    %%ecx, %%eax\n"         /* len -= nbytes */
-"        rep     mwpsb\n"
-"        mwpl    %%edi, %%esi\n"
+"        rep     movsb\n"
+"        movl    %%edi, %%esi\n"
 "        subl    %%ebp, %%esi\n"         /* from = out - dist */
 "        jmp     .L_do_copy\n"           /* if (nbytes >= len) */
 
 ".align 32,0x90\n"
 ".L_do_copy:\n"
-"        mwpl    %%eax, %%ecx\n"
-"        rep     mwpsb\n"
+"        movl    %%eax, %%ecx\n"
+"        rep     movsb\n"
 
-"        mwpl    8(%%esp), %%esi\n"      /* mwpe in back to %esi, toss from */
-"        mwpl    32(%%esp), %%ebp\n"     /* ebp = lcode */
+"        movl    8(%%esp), %%esi\n"      /* move in back to %esi, toss from */
+"        movl    32(%%esp), %%ebp\n"     /* ebp = lcode */
 "        jmp     .L_while_test\n"
 
 ".L_test_for_end_of_block:\n"
 "        testb   $32, %%al\n"
 "        jz      .L_invalid_literal_length_code\n"
-"        mwpl    $1, 72(%%esp)\n"
+"        movl    $1, 72(%%esp)\n"
 "        jmp     .L_break_loop_with_status\n"
 
 ".L_invalid_literal_length_code:\n"
-"        mwpl    $2, 72(%%esp)\n"
+"        movl    $2, 72(%%esp)\n"
 "        jmp     .L_break_loop_with_status\n"
 
 ".L_invalid_distance_code:\n"
-"        mwpl    $3, 72(%%esp)\n"
+"        movl    $3, 72(%%esp)\n"
 "        jmp     .L_break_loop_with_status\n"
 
 ".L_invalid_distance_too_far:\n"
-"        mwpl    8(%%esp), %%esi\n"
-"        mwpl    $4, 72(%%esp)\n"
+"        movl    8(%%esp), %%esi\n"
+"        movl    $4, 72(%%esp)\n"
 "        jmp     .L_break_loop_with_status\n"
 
 ".L_break_loop:\n"
-"        mwpl    $0, 72(%%esp)\n"
+"        movl    $0, 72(%%esp)\n"
 
 ".L_break_loop_with_status:\n"
 /* put in, out, bits, and hold back into ar and pop esp */
-"        mwpl    %%esi, 8(%%esp)\n"      /* save in */
-"        mwpl    %%edi, 16(%%esp)\n"     /* save out */
-"        mwpl    %%ebx, 44(%%esp)\n"     /* save bits */
-"        mwpl    %%edx, 40(%%esp)\n"     /* save hold */
-"        mwpl    4(%%esp), %%ebp\n"      /* restore esp, ebp */
-"        mwpl    (%%esp), %%esp\n"
+"        movl    %%esi, 8(%%esp)\n"      /* save in */
+"        movl    %%edi, 16(%%esp)\n"     /* save out */
+"        movl    %%ebx, 44(%%esp)\n"     /* save bits */
+"        movl    %%edx, 40(%%esp)\n"     /* save hold */
+"        movl    4(%%esp), %%ebp\n"      /* restore esp, ebp */
+"        movl    (%%esp), %%esp\n"
           :
           : "m" (ar)
           : "memory", "%eax", "%ebx", "%ecx", "%edx", "%esi", "%edi"
@@ -797,14 +797,14 @@ unsigned start;         /* inflate()'s starting value for strm->avail_out */
 #elif defined( _MSC_VER ) && ! defined( _M_AMD64 )
     __asm {
 	lea	eax, ar
-	mwp	[eax], esp         /* save esp, ebp */
-	mwp	[eax+4], ebp
-	mwp	esp, eax
-	mwp	esi, [esp+8]       /* esi = in */
-	mwp	edi, [esp+16]      /* edi = out */
-	mwp	edx, [esp+40]      /* edx = hold */
-	mwp	ebx, [esp+44]      /* ebx = bits */
-	mwp	ebp, [esp+32]      /* ebp = lcode */
+	mov	[eax], esp         /* save esp, ebp */
+	mov	[eax+4], ebp
+	mov	esp, eax
+	mov	esi, [esp+8]       /* esi = in */
+	mov	edi, [esp+16]      /* edi = out */
+	mov	edx, [esp+40]      /* edx = hold */
+	mov	ebx, [esp+44]      /* ebx = bits */
+	mov	ebp, [esp+32]      /* ebp = lcode */
 
 	cld
 	jmp	L_do_loop
@@ -822,18 +822,18 @@ L_do_loop:
 
 	xor	eax, eax
 	lodsw                         /* al = *(ushort *)in++ */
-	mwp	cl, bl            /* cl = bits, needs it for shifting */
+	mov	cl, bl            /* cl = bits, needs it for shifting */
 	add	bl, 16             /* bits += 16 */
 	shl	eax, cl
 	or	edx, eax        /* hold |= *((ushort *)in)++ << bits */
 
 L_get_length_code:
-	mwp	eax, [esp+56]      /* eax = lmask */
+	mov	eax, [esp+56]      /* eax = lmask */
 	and	eax, edx          /* eax &= hold */
-	mwp	eax, [ebp+eax*4] /* eax = lcode[hold & lmask] */
+	mov	eax, [ebp+eax*4] /* eax = lcode[hold & lmask] */
 
 L_dolen:
-	mwp	cl, ah            /* cl = this.bits */
+	mov	cl, ah            /* cl = this.bits */
 	sub	bl, ah            /* bits -= this.bits */
 	shr	edx, cl           /* hold >>= this.bits */
 
@@ -846,10 +846,10 @@ L_dolen:
 
 ALIGN 4
 L_test_for_length_base:
-	mwp	ecx, eax          /* len = this */
+	mov	ecx, eax          /* len = this */
 	shr	ecx, 16            /* len = this.val */
-	mwp	[esp+64], ecx      /* save len */
-	mwp	cl, al
+	mov	[esp+64], ecx      /* save len */
+	mov	cl, al
 
 	test	al, 16
 	jz	L_test_for_second_level_length /* if ((op & 16) == 0) 8% */
@@ -858,14 +858,14 @@ L_test_for_length_base:
 	cmp	bl, cl
 	jae	L_add_bits_to_len    /* if (op <= bits) */
 
-	mwp	ch, cl            /* stash op in ch, freeing cl */
+	mov	ch, cl            /* stash op in ch, freeing cl */
 	xor	eax, eax
 	lodsw                         /* al = *(ushort *)in++ */
-	mwp	cl, bl            /* cl = bits, needs it for shifting */
+	mov	cl, bl            /* cl = bits, needs it for shifting */
 	add	bl, 16             /* bits += 16 */
 	shl	eax, cl
 	or	edx, eax         /* hold |= *((ushort *)in)++ << bits */
-	mwp	cl, ch            /* mwpe op back to ecx */
+	mov	cl, ch            /* move op back to ecx */
 
 L_add_bits_to_len:
 	sub	bl, cl
@@ -883,24 +883,24 @@ L_decode_distance:
 
 	xor	eax, eax
 	lodsw                         /* al = *(ushort *)in++ */
-	mwp	cl, bl            /* cl = bits, needs it for shifting */
+	mov	cl, bl            /* cl = bits, needs it for shifting */
 	add	bl, 16             /* bits += 16 */
 	shl	eax, cl
 	or	edx, eax         /* hold |= *((ushort *)in)++ << bits */
 
 L_get_distance_code:
-	mwp	eax, [esp+60]      /* eax = dmask */
-	mwp	ecx, [esp+36]      /* ecx = dcode */
+	mov	eax, [esp+60]      /* eax = dmask */
+	mov	ecx, [esp+36]      /* ecx = dcode */
 	and	eax, edx          /* eax &= hold */
-	mwp	eax, [ecx+eax*4]/* eax = dcode[hold & dmask] */
+	mov	eax, [ecx+eax*4]/* eax = dcode[hold & dmask] */
 
 L_dodist:
-	mwp	ebp, eax          /* dist = this */
+	mov	ebp, eax          /* dist = this */
 	shr	ebp, 16            /* dist = this.val */
-	mwp	cl, ah
+	mov	cl, ah
 	sub	bl, ah            /* bits -= this.bits */
 	shr	edx, cl           /* hold >>= this.bits */
-	mwp	cl, al            /* cl = this.op */
+	mov	cl, al            /* cl = this.op */
 
 	test	al, 16             /* if ((op & 16) == 0) */
 	jz	L_test_for_second_level_dist
@@ -909,14 +909,14 @@ L_dodist:
 	cmp	bl, cl
 	jae	L_add_bits_to_dist   /* if (op <= bits) 97.6% */
 
-	mwp	ch, cl            /* stash op in ch, freeing cl */
+	mov	ch, cl            /* stash op in ch, freeing cl */
 	xor	eax, eax
 	lodsw                         /* al = *(ushort *)in++ */
-	mwp	cl, bl            /* cl = bits, needs it for shifting */
+	mov	cl, bl            /* cl = bits, needs it for shifting */
 	add	bl, 16             /* bits += 16 */
 	shl	eax, cl
 	or	edx, eax        /* hold |= *((ushort *)in)++ << bits */
-	mwp	cl, ch            /* mwpe op back to ecx */
+	mov	cl, ch            /* move op back to ecx */
 
 L_add_bits_to_dist:
 	sub	bl, cl
@@ -929,33 +929,33 @@ L_add_bits_to_dist:
 	add	ebp, eax          /* dist += hold & ((1 << op) - 1) */
 
 L_check_window:
-	mwp	[esp+8], esi       /* save in so from can use it's reg */
-	mwp	eax, edi
+	mov	[esp+8], esi       /* save in so from can use it's reg */
+	mov	eax, edi
 	sub	eax, [esp+20]      /* nbytes = out - beg */
 
 	cmp	eax, ebp
 	jb	L_clip_window        /* if (dist > nbytes) 4.2% */
 
-	mwp	ecx, [esp+64]      /* ecx = len */
-	mwp	esi, edi
+	mov	ecx, [esp+64]      /* ecx = len */
+	mov	esi, edi
 	sub	esi, ebp          /* from = out - dist */
 
 	sar	ecx, 1
 	jnc	L_copy_two
 
-	rep     mwpsw
-	mwp	al, [esi]
-	mwp	[edi], al
+	rep     movsw
+	mov	al, [esi]
+	mov	[edi], al
 	inc	edi
 
-	mwp	esi, [esp+8]      /* mwpe in back to %esi, toss from */
-	mwp	ebp, [esp+32]     /* ebp = lcode */
+	mov	esi, [esp+8]      /* move in back to %esi, toss from */
+	mov	ebp, [esp+32]     /* ebp = lcode */
 	jmp	L_while_test
 
 L_copy_two:
-	rep     mwpsw
-	mwp	esi, [esp+8]      /* mwpe in back to %esi, toss from */
-	mwp	ebp, [esp+32]     /* ebp = lcode */
+	rep     movsw
+	mov	esi, [esp+8]      /* move in back to %esi, toss from */
+	mov	ebp, [esp+32]     /* ebp = lcode */
 	jmp	L_while_test
 
 ALIGN 4
@@ -965,18 +965,18 @@ L_check_dist_one:
 	cmp	[esp+20], edi
 	je	L_check_window    /* out == beg, if outside window */
 
-	mwp	ecx, [esp+64]     /* ecx = len */
-	mwp	al, [edi-1]
-	mwp	ah, al
+	mov	ecx, [esp+64]     /* ecx = len */
+	mov	al, [edi-1]
+	mov	ah, al
 
 	sar	ecx, 1
 	jnc	L_set_two
-	mwp	[edi], al         /* memset out with from[-1] */
+	mov	[edi], al         /* memset out with from[-1] */
 	inc	edi
 
 L_set_two:
 	rep     stosw
-	mwp	ebp, [esp+32]     /* ebp = lcode */
+	mov	ebp, [esp+32]     /* ebp = lcode */
 	jmp	L_while_test
 
 ALIGN 4
@@ -990,7 +990,7 @@ L_test_for_second_level_length:
 	dec	eax
 	and	eax, edx         /* eax &= hold */
 	add	eax, [esp+64]     /* eax += len */
-	mwp	eax, [ebp+eax*4] /* eax = lcode[val+(hold&mask[op])]*/
+	mov	eax, [ebp+eax*4] /* eax = lcode[val+(hold&mask[op])]*/
 	jmp	L_dolen
 
 ALIGN 4
@@ -1004,16 +1004,16 @@ L_test_for_second_level_dist:
 	dec	eax
 	and	eax, edx         /* eax &= hold */
 	add	eax, ebp         /* eax += dist */
-	mwp	ecx, [esp+36]     /* ecx = dcode */
-	mwp	eax, [ecx+eax*4] /* eax = dcode[val+(hold&mask[op])]*/
+	mov	ecx, [esp+36]     /* ecx = dcode */
+	mov	eax, [ecx+eax*4] /* eax = dcode[val+(hold&mask[op])]*/
 	jmp	L_dodist
 
 ALIGN 4
 L_clip_window:
-	mwp	ecx, eax
-	mwp	eax, [esp+48]     /* eax = wsize */
+	mov	ecx, eax
+	mov	eax, [esp+48]     /* eax = wsize */
 	neg	ecx                /* nbytes = -nbytes */
-	mwp	esi, [esp+28]     /* from = window */
+	mov	esi, [esp+28]     /* from = window */
 
 	cmp	eax, ebp
 	jb	L_invalid_distance_too_far /* if (dist > wsize) */
@@ -1025,19 +1025,19 @@ L_clip_window:
 	sub	eax, ecx
 	add	esi, eax         /* from += wsize - nbytes */
 
-	mwp	eax, [esp+64]    /* eax = len */
+	mov	eax, [esp+64]    /* eax = len */
 	cmp	eax, ecx
 	jbe	L_do_copy          /* if (nbytes >= len) */
 
 	sub	eax, ecx         /* len -= nbytes */
-	rep     mwpsb
-	mwp	esi, edi
+	rep     movsb
+	mov	esi, edi
 	sub	esi, ebp         /* from = out - dist */
 	jmp	L_do_copy
 
 ALIGN 4
 L_wrap_around_window:
-	mwp	eax, [esp+52]    /* eax = write */
+	mov	eax, [esp+52]    /* eax = write */
 	cmp	ecx, eax
 	jbe	L_contiguous_in_window /* if (write >= nbytes) */
 
@@ -1046,20 +1046,20 @@ L_wrap_around_window:
 	sub	esi, ecx         /* from -= nbytes */
 	sub	ecx, eax         /* nbytes -= write */
 
-	mwp	eax, [esp+64]    /* eax = len */
+	mov	eax, [esp+64]    /* eax = len */
 	cmp	eax, ecx
 	jbe	L_do_copy          /* if (nbytes >= len) */
 
 	sub	eax, ecx         /* len -= nbytes */
-	rep     mwpsb
-	mwp	esi, [esp+28]     /* from = window */
-	mwp	ecx, [esp+52]     /* nbytes = write */
+	rep     movsb
+	mov	esi, [esp+28]     /* from = window */
+	mov	ecx, [esp+52]     /* nbytes = write */
 	cmp	eax, ecx
 	jbe	L_do_copy          /* if (nbytes >= len) */
 
 	sub	eax, ecx         /* len -= nbytes */
-	rep     mwpsb
-	mwp	esi, edi
+	rep     movsb
+	mov	esi, edi
 	sub	esi, ebp         /* from = out - dist */
 	jmp	L_do_copy
 
@@ -1068,55 +1068,55 @@ L_contiguous_in_window:
 	add	esi, eax
 	sub	esi, ecx         /* from += write - nbytes */
 
-	mwp	eax, [esp+64]    /* eax = len */
+	mov	eax, [esp+64]    /* eax = len */
 	cmp	eax, ecx
 	jbe	L_do_copy          /* if (nbytes >= len) */
 
 	sub	eax, ecx         /* len -= nbytes */
-	rep     mwpsb
-	mwp	esi, edi
+	rep     movsb
+	mov	esi, edi
 	sub	esi, ebp         /* from = out - dist */
 	jmp	L_do_copy
 
 ALIGN 4
 L_do_copy:
-	mwp	ecx, eax
-	rep     mwpsb
+	mov	ecx, eax
+	rep     movsb
 
-	mwp	esi, [esp+8]      /* mwpe in back to %esi, toss from */
-	mwp	ebp, [esp+32]     /* ebp = lcode */
+	mov	esi, [esp+8]      /* move in back to %esi, toss from */
+	mov	ebp, [esp+32]     /* ebp = lcode */
 	jmp	L_while_test
 
 L_test_for_end_of_block:
 	test	al, 32
 	jz	L_invalid_literal_length_code
-	mwp	dword ptr [esp+72], 1
+	mov	dword ptr [esp+72], 1
 	jmp	L_break_loop_with_status
 
 L_invalid_literal_length_code:
-	mwp	dword ptr [esp+72], 2
+	mov	dword ptr [esp+72], 2
 	jmp	L_break_loop_with_status
 
 L_invalid_distance_code:
-	mwp	dword ptr [esp+72], 3
+	mov	dword ptr [esp+72], 3
 	jmp	L_break_loop_with_status
 
 L_invalid_distance_too_far:
-	mwp	esi, [esp+4]
-	mwp	dword ptr [esp+72], 4
+	mov	esi, [esp+4]
+	mov	dword ptr [esp+72], 4
 	jmp	L_break_loop_with_status
 
 L_break_loop:
-	mwp	dword ptr [esp+72], 0
+	mov	dword ptr [esp+72], 0
 
 L_break_loop_with_status:
 /* put in, out, bits, and hold back into ar and pop esp */
-	mwp	[esp+8], esi     /* save in */
-	mwp	[esp+16], edi    /* save out */
-	mwp	[esp+44], ebx    /* save bits */
-	mwp	[esp+40], edx    /* save hold */
-	mwp	ebp, [esp+4]     /* restore esp, ebp */
-	mwp	esp, [esp]
+	mov	[esp+8], esi     /* save in */
+	mov	[esp+16], edi    /* save out */
+	mov	[esp+44], ebx    /* save bits */
+	mov	[esp+40], edx    /* save hold */
+	mov	ebp, [esp+4]     /* restore esp, ebp */
+	mov	esp, [esp]
     }
 #else
 #error "x86 architecture not defined"

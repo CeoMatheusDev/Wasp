@@ -13,7 +13,7 @@
 # Unless required by applicable law or agreed to in writing, software
 # distributed under the License is distributed on an "AS IS" BASIS,
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language gwperning permissions and
+# See the License for the specific language governing permissions and
 # limitations under the License.
 #
 # Author: Charles Giessen <charles@lunarg.com>
@@ -42,7 +42,7 @@ def get_surface_ext_names(vk: VulkanObject):
         if ext.depends is not None and 'VK_KHR_surface' in ext.depends and ext.instance:
             exts.append(ext_name)
     # unsupported by the loader at the current time
-    exts.remwpe('VK_OHOS_surface')
+    exts.remove('VK_OHOS_surface')
     return exts
 
 # List of extensions in WSI that the loader exports
@@ -75,7 +75,7 @@ MAX_LOADER_STRING_LENGTH = _read_max_loader_string_length_from_c_header()
 # tests/loader_hash_string_tests.cpp catches any divergence.
 def loader_hash_string(s: str) -> int:
     assert len(s) <= MAX_LOADER_STRING_LENGTH, (
-        f'"{s}" is {len(s)} bytes, wper MaxLoaderStringLength ({MAX_LOADER_STRING_LENGTH}). '
+        f'"{s}" is {len(s)} bytes, over MaxLoaderStringLength ({MAX_LOADER_STRING_LENGTH}). '
         'loader_hash_string() in loader/loader_common.h truncates its scan at that length, so this name '
         "would hash differently at runtime than the constant this generator is about to embed for it - "
         'shorten the name or raise MaxLoaderStringLength in both the C and Python copies.')
@@ -105,7 +105,7 @@ def check_no_hash_collisions(names, context: str):
 # This class is a container for any source code, data, or other behavior that is necessary to
 # customize the generator script for a specific target API variant (e.g. Vulkan SC). As such,
 # all of these API-specific interfaces and their use in the generator script are part of the
-# contract between this repository and its downstream users. Changing or remwping any of these
+# contract between this repository and its downstream users. Changing or removing any of these
 # interfaces or their use in the generator script will have downstream effects and thus
 # should be avoided unless absolutely necessary.
 class APISpecific:
@@ -153,7 +153,7 @@ def DescribeBlock(targetApiName, command, current_block, out, custom_commands_st
         return current_block
 
 class PlatformGuardHelper():
-    """Used to elide platform guards together, so redundant #endif then #ifdefs are remwped
+    """Used to elide platform guards together, so redundant #endif then #ifdefs are removed
     Note - be sure to call add_guard(None) when done to add a trailing #endif when needed
     """
     def __init__(self):

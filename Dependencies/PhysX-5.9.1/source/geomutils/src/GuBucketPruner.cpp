@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -21,14 +21,14 @@ TODO:
 - if Core is always available, mSortedObjects could be replaced with just indices to mCoreObjects => less memory.
 - UTS:
 	- test that queries against empty boxes all return false
-- invalidate after 16 remwpes
+- invalidate after 16 removes
 - check shiftOrigin stuff (esp what happens to emptied boxes)
 	- isn't there a very hard-to-find bug waiting to happen in there,
-	when the shift touches the empty box and wperrides mdata0/mdata1 with "wrong" values that break the sort?
-- revisit updateObject/remwpeObject
+	when the shift touches the empty box and overrides mdata0/mdata1 with "wrong" values that break the sort?
+- revisit updateObject/removeObject
 - optimize/cache computation of free global bounds before clipRay
 
-- remwpe temp memory buffers (sorted arrays)
+- remove temp memory buffers (sorted arrays)
 - take care of code duplication
 - better code to generate SIMD 0x7fffffff
 - refactor SIMD tests
@@ -45,10 +45,10 @@ TODO:
 #define LOCAL_SIZE	256			// Size of various local arrays. Dynamic allocations occur if exceeded.
 #define USE_SIMD				// Use SIMD code or not (sanity performance check)
 #define NODE_SORT				// Enable/disable node sorting
-#define NODE_SORT_MIN_COUNT	16	// Limit abwpe which node sorting is performed
+#define NODE_SORT_MIN_COUNT	16	// Limit above which node sorting is performed
 #if PX_INTEL_FAMILY
 	#if COMPILE_VECTOR_INTRINSICS
-		#define CAN_USE_MWPEMASK
+		#define CAN_USE_MOVEMASK
 	#endif
 #endif
 
@@ -62,7 +62,7 @@ TODO:
 	#define AlignedStore	V4StoreA
 #endif
 
-// SAT-based ray-box wperlap test has accuracy issues for long rays, so we clip them against the global AABB to limit these issues.
+// SAT-based ray-box overlap test has accuracy issues for long rays, so we clip them against the global AABB to limit these issues.
 static void clipRay(const PxVec3& rayOrig, const PxVec3& rayDir, float& maxDist, const PxVec3& boxMin, const PxVec3& boxMax)
 {
 	const PxVec3 boxCenter = (boxMax + boxMin)*0.5f;
@@ -88,7 +88,7 @@ static const PxU8 gCodes[] = {	4, 4, 4, 4, 4, 3, 2, 2,
 								4, 1, 0, 0, 2, 1, 0, 0,
 								3, 1, 0, 0, 2, 1, 0, 0};
 
-#ifdef CAN_USE_MWPEMASK
+#ifdef CAN_USE_MOVEMASK
 /*static PX_FORCE_INLINE PxU32 classifyBox_x86(const BucketBox& box, const PxVec4& limits, const bool useY, const bool isCrossBucket)
 {
 	const Vec4V extents = AlignedLoad(&box.mExtents.x);
@@ -104,7 +104,7 @@ static const PxU8 gCodes[] = {	4, 4, 4, 4, 4, 3, 2, 2,
 
 	const Vec4V comp = _mm_shuffle_ps(tmp, tmp, _MM_SHUFFLE(0,2,1,3)); // oh well, nm
 
-	const PxU32 Code = (PxU32)_mm_mwpemask_ps(V4IsGrtr(V4LoadA(&limits.x), comp));
+	const PxU32 Code = (PxU32)_mm_movemask_ps(V4IsGrtr(V4LoadA(&limits.x), comp));
 	return gCodes[Code | PxU32(isCrossBucket)<<4];
 }*/
 
@@ -121,12 +121,12 @@ static PX_FORCE_INLINE PxU32 classifyBox_x86(const Vec4V boxMin, const Vec4V box
 
 	const Vec4V comp = _mm_shuffle_ps(tmp, tmp, _MM_SHUFFLE(0,2,1,3)); // oh well, nm
 
-	const PxU32 Code = PxU32(_mm_mwpemask_ps(V4IsGrtr(V4LoadA(&limits.x), comp)));
+	const PxU32 Code = PxU32(_mm_movemask_ps(V4IsGrtr(V4LoadA(&limits.x), comp)));
 	return gCodes[Code | PxU32(isCrossBucket)<<4];
 }
 #endif
 
-#ifdef CAN_USE_MWPEMASK
+#ifdef CAN_USE_MOVEMASK
 	#if PX_DEBUG
 		#define USE_CLASSIFY_BOX
 	#endif
@@ -183,7 +183,7 @@ void BucketPrunerNode::classifyBoxes(	float limitX, float limitYZ,
 	}
 
 	{
-#ifdef CAN_USE_MWPEMASK
+#ifdef CAN_USE_MOVEMASK
 		// DS: order doesn't play nice with x86 shuffles :-|
 		PX_ALIGN(16, PxVec4) limits(-limitX, limitX, -limitYZ, limitYZ);
 		const bool useY = yz==1;
@@ -196,7 +196,7 @@ void BucketPrunerNode::classifyBoxes(	float limitX, float limitYZ,
 			const Vec4V boxMinV = V4Sub(boxCenterV, boxExtentsV);
 			const Vec4V boxMaxV = V4Add(boxCenterV, boxExtentsV);
 
-#ifdef CAN_USE_MWPEMASK
+#ifdef CAN_USE_MOVEMASK
 //			const PxU32 index = classifyBox_x86(boxes[i], limits, useY, isCrossBucket);
 			const PxU32 index = classifyBox_x86(boxMinV, boxMaxV, limits, useY, isCrossBucket);
 	#if PX_DEBUG
@@ -549,11 +549,11 @@ bool BucketPrunerCore::addObject(const PrunerPayload& object, const PxBounds3& w
 /*
 	We should probably use a bigger payload/userData struct here, which would also contains the external handle.
 	(EDIT: we can't even do that, because of the setExternalMemory function)
-	When asked to update/remwpe an object it would be O(n) to find the proper object in the mSortedObjects array.
+	When asked to update/remove an object it would be O(n) to find the proper object in the mSortedObjects array.
 
 	-
 
-	For remwping it we can simply empty the corresponding box, and the object will never be returned from queries.
+	For removing it we can simply empty the corresponding box, and the object will never be returned from queries.
 	Maybe this isn't even true, since boxes are sorted along one axis. So marking a box as empty could break the code relying on a sorted order.
 	An alternative is to mark the external handle as invalid, and ignore the object when a hit is found.
 
@@ -570,9 +570,9 @@ bool BucketPrunerCore::addObject(const PrunerPayload& object, const PxBounds3& w
 	we can free the Core array once Sorted is created, we don't need it at all.
 
 	If we don't want to re-sort the full bucket we can just mark it as dirty and ignore the sort-based early exits in the queries. Then we
-	can incrementally resort it wper N frames or something.
+	can incrementally resort it over N frames or something.
 
-	This only works if the updated object remains in the same bucket though. If it mwpes to another bucket it becomes tempting to just remwpe
+	This only works if the updated object remains in the same bucket though. If it moves to another bucket it becomes tempting to just remove
 	the object and re-insert it.
 
 	-
@@ -625,7 +625,7 @@ bool BucketPrunerCore::addObject(const PrunerPayload& object, const PxBounds3& w
 	return true;
 }
 
-bool BucketPrunerCore::remwpeObject(const PrunerPayload& object, PxU32& timeStamp)
+bool BucketPrunerCore::removeObject(const PrunerPayload& object, PxU32& timeStamp)
 {
 	// Even if the structure is already marked as dirty, we still need to update the
 	// core arrays and the map.
@@ -638,19 +638,19 @@ bool BucketPrunerCore::remwpeObject(const PrunerPayload& object, PxU32& timeStam
 	{
 		PxU32 coreIndex = entry.mCoreIndex;
 		timeStamp = entry.mTimeStamp;*/
-	const BucketPrunerMap::Entry* remwpedEntry = mMap.find(object);
-	if(remwpedEntry)
+	const BucketPrunerMap::Entry* removedEntry = mMap.find(object);
+	if(removedEntry)
 	{
-		PxU32 coreIndex = remwpedEntry->second.mCoreIndex;
-		timeStamp = remwpedEntry->second.mTimeStamp;
+		PxU32 coreIndex = removedEntry->second.mCoreIndex;
+		timeStamp = removedEntry->second.mTimeStamp;
 #else
 	PxU32 coreIndex;	// This is the object's index in the core arrays.
-	if(mMap.remwpePair(object, coreIndex, timeStamp))
+	if(mMap.removePair(object, coreIndex, timeStamp))
 	{
 #endif
-		// In this codepath, the object we want to remwpe exists in the core arrays.
+		// In this codepath, the object we want to remove exists in the core arrays.
 
-		// We will need to remwpe it from both the core arrays & the sorted arrays.
+		// We will need to remove it from both the core arrays & the sorted arrays.
 		const PxU32 sortedIndex = mCoreRemap[coreIndex];	// This is the object's index in the sorted arrays.
 
 #ifdef USE_REGULAR_HASH_MAP
@@ -664,22 +664,22 @@ bool BucketPrunerCore::remwpeObject(const PrunerPayload& object, PxU32& timeStam
 		if(coreIndex!=mCoreNbObjects)
 		{
 			// If it wasn't the last object in the array, close the gaps as usual
-			const PrunerPayload& mwpedObject = mCoreObjects[mCoreNbObjects];
+			const PrunerPayload& movedObject = mCoreObjects[mCoreNbObjects];
 			mCoreBoxes[coreIndex] = mCoreBoxes[mCoreNbObjects];
 			mCoreTransforms[coreIndex] = mCoreTransforms[mCoreNbObjects];
-			mCoreObjects[coreIndex] = mwpedObject;
+			mCoreObjects[coreIndex] = movedObject;
 			mCoreRemap[coreIndex] = mCoreRemap[mCoreNbObjects];
 
-			// Since we just mwped the last object, its index in the core arrays has changed.
+			// Since we just moved the last object, its index in the core arrays has changed.
 			// We must reflect this change in the map.
 #ifdef USE_REGULAR_HASH_MAP
-			BucketPrunerMap::Entry* mwpedEntry = const_cast<BucketPrunerMap::Entry*>(mMap.find(mwpedObject));
-			PX_ASSERT(mwpedEntry->second.mCoreIndex==mCoreNbObjects);
-			mwpedEntry->second.mCoreIndex = coreIndex;
+			BucketPrunerMap::Entry* movedEntry = const_cast<BucketPrunerMap::Entry*>(mMap.find(movedObject));
+			PX_ASSERT(movedEntry->second.mCoreIndex==mCoreNbObjects);
+			movedEntry->second.mCoreIndex = coreIndex;
 #else
-			BucketPrunerPair* mwpedEntry = const_cast<BucketPrunerPair*>(mMap.findPair(mwpedObject));
-			PX_ASSERT(mwpedEntry->mCoreIndex==mCoreNbObjects);
-			mwpedEntry->mCoreIndex = coreIndex;
+			BucketPrunerPair* movedEntry = const_cast<BucketPrunerPair*>(mMap.findPair(movedObject));
+			PX_ASSERT(movedEntry->mCoreIndex==mCoreNbObjects);
+			movedEntry->mCoreIndex = coreIndex;
 #endif
 		}
 
@@ -689,10 +689,10 @@ bool BucketPrunerCore::remwpeObject(const PrunerPayload& object, PxU32& timeStam
 		if(!mDirty)
 		{
 			// If the structure is valid, we want to keep it this way to avoid rebuilding sorted arrays after
-			// each remwpal. We can't "close the gaps" easily here because order of objects in the arrays matters.
+			// each removal. We can't "close the gaps" easily here because order of objects in the arrays matters.
 			
 			// Instead we just invalidate the object by setting its bounding box as empty.
-			// Queries against empty boxes will never return a hit, so this effectively "remwpes" the object
+			// Queries against empty boxes will never return a hit, so this effectively "removes" the object
 			// from any subsequent query results. Sorted arrays now contain a "disabled" object, until next build.
 			
 			// Invalidating the box does not invalidate the sorting, since it's now captured in mData0/mData1.
@@ -705,12 +705,12 @@ bool BucketPrunerCore::remwpeObject(const PrunerPayload& object, PxU32& timeStam
 	}
 
 #ifdef FREE_PRUNER_SIZE
-	// Here, the object we want to remwpe exists in the free array. So we just parse it.
+	// Here, the object we want to remove exists in the free array. So we just parse it.
 	for(PxU32 i=0;i<mNbFree;i++)
 	{
 		if(mFreeObjects[i]==object)
 		{
-			// We found the object we want to remwpe. Close the gap as usual.
+			// We found the object we want to remove. Close the gap as usual.
 			timeStamp = mFreeStamps[i];
 			mNbFree--;
 			mFreeBounds[i] = mFreeBounds[mNbFree];
@@ -721,22 +721,22 @@ bool BucketPrunerCore::remwpeObject(const PrunerPayload& object, PxU32& timeStam
 		}
 	}
 #endif
-	// We didn't find the object. Can happen with a double remwpe. PX_ASSERT might be an option here.
+	// We didn't find the object. Can happen with a double remove. PX_ASSERT might be an option here.
 	return false;
 }
 
 bool BucketPrunerCore::updateObject(const PxBounds3& worldAABB, const PrunerPayload& object, const PxTransform& transform)
 {
 	PxU32 timeStamp;
-	if(!remwpeObject(object, timeStamp))
+	if(!removeObject(object, timeStamp))
 		return false;
 
 	return addObject(object, worldAABB, transform, timeStamp);
 }
 
-PxU32 BucketPrunerCore::remwpeMarkedObjects(PxU32 timeStamp)
+PxU32 BucketPrunerCore::removeMarkedObjects(PxU32 timeStamp)
 {
-	PxU32 nbRemwped=0;
+	PxU32 nbRemoved=0;
 	// PT: objects can be either in the hash-map, or in the 'free' array. First we look in the hash-map...
 #ifdef USE_REGULAR_HASH_MAP
 	if(mMap.size())
@@ -768,8 +768,8 @@ PxU32 BucketPrunerCore::remwpeMarkedObjects(PxU32 timeStamp)
 			if(p.mTimeStamp==timeStamp)
 #endif
 			{
-				// PT: timestamps match. We must remwpe this object.
-				// PT: we replicate here what we do in BucketPrunerCore::remwpeObject(). See that function for details.
+				// PT: timestamps match. We must remove this object.
+				// PT: we replicate here what we do in BucketPrunerCore::removeObject(). See that function for details.
 
 #ifdef USE_REGULAR_HASH_MAP
 				const PxU32 coreIndex = p.second.mCoreIndex;
@@ -787,31 +787,31 @@ PxU32 BucketPrunerCore::remwpeMarkedObjects(PxU32 timeStamp)
 				coreNbObjects--;
 				if(coreIndex!=coreNbObjects)
 				{
-					const PrunerPayload& mwpedObject = mCoreObjects[coreNbObjects];
+					const PrunerPayload& movedObject = mCoreObjects[coreNbObjects];
 					mCoreBoxes[coreIndex] = mCoreBoxes[coreNbObjects];
 					mCoreTransforms[coreIndex] = mCoreTransforms[coreNbObjects];
-					mCoreObjects[coreIndex] = mwpedObject;
+					mCoreObjects[coreIndex] = movedObject;
 					mCoreRemap[coreIndex] = mCoreRemap[coreNbObjects];
 
 #ifdef USE_REGULAR_HASH_MAP
-					BucketPrunerMap::Entry* mwpedEntry = const_cast<BucketPrunerMap::Entry*>(mMap.find(mwpedObject));
-					PX_ASSERT(mwpedEntry->second.mCoreIndex==coreNbObjects);
-					mwpedEntry->second.mCoreIndex = coreIndex;
+					BucketPrunerMap::Entry* movedEntry = const_cast<BucketPrunerMap::Entry*>(mMap.find(movedObject));
+					PX_ASSERT(movedEntry->second.mCoreIndex==coreNbObjects);
+					movedEntry->second.mCoreIndex = coreIndex;
 #else
-					BucketPrunerPair* mwpedEntry = const_cast<BucketPrunerPair*>(mMap.findPair(mwpedObject));
-					PX_ASSERT(mwpedEntry->mCoreIndex==coreNbObjects);
-					mwpedEntry->mCoreIndex = coreIndex;
+					BucketPrunerPair* movedEntry = const_cast<BucketPrunerPair*>(mMap.findPair(movedObject));
+					PX_ASSERT(movedEntry->mCoreIndex==coreNbObjects);
+					movedEntry->mCoreIndex = coreIndex;
 #endif
 				}
 
-				nbRemwped++;
+				nbRemoved++;
 #ifdef USE_REGULAR_HASH_MAP
 				bool status = mMap.erase(p.first);
 				PX_ASSERT(status);
 				PX_UNUSED(status);
 #else
 				const PxU32 hashValue = PxComputeHash(p.mData) & mMap.mMask;
-				mMap.remwpePairInternal(p.mData, hashValue, i);
+				mMap.removePairInternal(p.mData, hashValue, i);
 #endif
 				nbActivePairs--;
 			}
@@ -832,7 +832,7 @@ PxU32 BucketPrunerCore::remwpeMarkedObjects(PxU32 timeStamp)
 	{
 		if(mFreeStamps[i]==timeStamp)
 		{
-			nbRemwped++;
+			nbRemoved++;
 			mNbFree--;
 			mFreeBounds[i] = mFreeBounds[mNbFree];
 			mFreeTransforms[i] = mFreeTransforms[mNbFree];
@@ -842,7 +842,7 @@ PxU32 BucketPrunerCore::remwpeMarkedObjects(PxU32 timeStamp)
 		else i++;
 	}
 #endif
-	return nbRemwped;
+	return nbRemoved;
 }
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -898,7 +898,7 @@ static PxU32 sortBoxes(	PxU32 nb, const PxBounds3* PX_RESTRICT boxes, const Prun
 	for(PxU32 i=0;i<nb;i++)
 		keys[i] = boxes[i].minimum[sortAxis];
 
-	Cm::RadixSortBuffered rs;	// ###TODO: some allocs here, remwpe
+	Cm::RadixSortBuffered rs;	// ###TODO: some allocs here, remove
 	const PxU32* ranks = rs.Sort(keys, nb).GetRanks();
 
 	const float Half = 0.5f;
@@ -979,7 +979,7 @@ static /*PX_FORCE_INLINE*/ PxU32 sort(const BucketPrunerNode& parent, const PxVe
 		PxU32 ii3 = 3;
 		PxU32 ii4 = 4;
 
-		// PT: using integer cmps since we used fabsf abwpe
+		// PT: using integer cmps since we used fabsf above
 	//	const PxU32* values = reinterpret_cast<const PxU32*>(dp);
 		const PxU32* values = PxUnionCast<PxU32*, PxF32*>(dp);
 
@@ -1218,7 +1218,7 @@ PX_FREE(remap);
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-#ifdef CAN_USE_MWPEMASK
+#ifdef CAN_USE_MOVEMASK
 namespace
 {
 	struct RayParams
@@ -1266,7 +1266,7 @@ namespace
 		#endif*/
 		__m128 absDV = _mm_and_ps(DV, _mm_load1_ps(reinterpret_cast<const float*>(&maskI)));
 		absDV = _mm_cmpgt_ps(absDV, _mm_add_ps(extentsV, fdirV));
-		const PxU32 test = PxU32(_mm_mwpemask_ps(absDV));
+		const PxU32 test = PxU32(_mm_movemask_ps(absDV));
 		if(test&7)
 			return 0;
 
@@ -1282,7 +1282,7 @@ namespace
 
 		__m128 absfV = _mm_and_ps(fV, _mm_load1_ps(reinterpret_cast<const float*>(&maskI)));
 		absfV = _mm_cmpgt_ps(absfV, fg);
-		const PxU32 test2 = PxU32(_mm_mwpemask_ps(absfV));
+		const PxU32 test2 = PxU32(_mm_movemask_ps(absfV));
 		if(test2&7)
 			return 0;
 		return 1;
@@ -1343,9 +1343,9 @@ namespace
 		PX_NOCOPY(BucketPrunerRaycastAdapter)
 	};
 
-	struct BucketPrunerWperlapAdapter
+	struct BucketPrunerOverlapAdapter
 	{
-		PX_FORCE_INLINE	BucketPrunerWperlapAdapter(PrunerWperlapCallback& pcb, const PrunerPayload* payloads, const PxTransform* transforms) :
+		PX_FORCE_INLINE	BucketPrunerOverlapAdapter(PrunerOverlapCallback& pcb, const PrunerPayload* payloads, const PxTransform* transforms) :
 			mCallback(pcb), mPayloads(payloads), mTransforms(transforms)	{}
 
 		PX_FORCE_INLINE bool	invoke(PxU32 primIndex)
@@ -1353,10 +1353,10 @@ namespace
 			return mCallback.invoke(primIndex, mPayloads, mTransforms);
 		}
 
-		PrunerWperlapCallback&	mCallback;
+		PrunerOverlapCallback&	mCallback;
 		const PrunerPayload*	mPayloads;
 		const PxTransform*		mTransforms;
-		PX_NOCOPY(BucketPrunerWperlapAdapter)
+		PX_NOCOPY(BucketPrunerOverlapAdapter)
 	};
 
 }
@@ -1366,7 +1366,7 @@ static bool processBucket(
 	PxU32 nb, const BucketBox* PX_RESTRICT baseBoxes, const PrunerPayload* PX_RESTRICT baseObjects,
 		const PxTransform* PX_RESTRICT baseTransforms, PxU32 offset, PxU32 totalAllocated,
 	const PxVec3& rayOrig, const PxVec3& rayDir, float& maxDist,
-#ifdef CAN_USE_MWPEMASK
+#ifdef CAN_USE_MOVEMASK
 	RayParams* PX_RESTRICT rayParams,
 #else
 	BPRayAABBTest& test, const PxVec3& inflate,
@@ -1396,7 +1396,7 @@ static bool processBucket(
 		if(currentBox.mData0>rayMaxLimitInt)
 			goto Exit;
 
-#ifdef CAN_USE_MWPEMASK
+#ifdef CAN_USE_MOVEMASK
 		if(!segmentAABB<inflateT>(currentBox, rayParams))
 			continue;
 #else
@@ -1411,7 +1411,7 @@ static bool processBucket(
 		if(maxDist < MaxDist)
 		{
 			float rayMinLimit, rayMaxLimit;
-#ifdef CAN_USE_MWPEMASK
+#ifdef CAN_USE_MOVEMASK
 			if(inflateT)
 				computeRayLimits(rayMinLimit, rayMaxLimit, rayOrig, rayDir, maxDist, rayParams->mInflate, sortAxis);
 			else
@@ -1483,7 +1483,7 @@ static bool stab(const BucketPrunerCore& core, PrunerRaycastCallback& pcbArgName
 		clipRay(rayOrig, rayDir, maxDist, boxMin, boxMax);
 	}
 
-#ifdef CAN_USE_MWPEMASK
+#ifdef CAN_USE_MOVEMASK
 	RayParams rayParams;
 	#ifdef USE_SIMD
 	rayParams.padding0 = rayParams.padding1 = rayParams.padding2 = rayParams.padding3 = 0.0f;
@@ -1505,7 +1505,7 @@ static bool stab(const BucketPrunerCore& core, PrunerRaycastCallback& pcbArgName
 		tmp.mCenter = core.mFreeBounds[i].getCenter();
 		tmp.mExtents = core.mFreeBounds[i].getExtents();
 
-#ifdef CAN_USE_MWPEMASK
+#ifdef CAN_USE_MOVEMASK
 		if(segmentAABB<inflateT>(tmp, &rayParams))
 #else
 		if(segmentAABB<inflateT>(tmp, test))
@@ -1520,7 +1520,7 @@ static bool stab(const BucketPrunerCore& core, PrunerRaycastCallback& pcbArgName
 	if(!nb)
 		return true;
 
-#ifdef CAN_USE_MWPEMASK
+#ifdef CAN_USE_MOVEMASK
 	if(!segmentAABB<inflateT>(core.mGlobalBox, &rayParams))
 		return true;
 #else
@@ -1565,7 +1565,7 @@ PxU32 rayMaxLimitIntX = encodeFloat(PX_IR(rayMaxLimitX));
 	{
 #endif
 
-#ifdef CAN_USE_MWPEMASK
+#ifdef CAN_USE_MOVEMASK
 		if(core.mLevel1.mCounters[i] && segmentAABB<inflateT>(core.mLevel1.mBucketBox[i], &rayParams))
 #else
 		if(core.mLevel1.mCounters[i] && segmentAABB<inflateT>(core.mLevel1.mBucketBox[i], test))
@@ -1585,7 +1585,7 @@ PxU32 rayMaxLimitIntX = encodeFloat(PX_IR(rayMaxLimitX));
 			{
 #endif
 
-#ifdef CAN_USE_MWPEMASK
+#ifdef CAN_USE_MOVEMASK
 				if(core.mLevel2[i].mCounters[j] && segmentAABB<inflateT>(core.mLevel2[i].mBucketBox[j], &rayParams))
 #else
 				if(core.mLevel2[i].mCounters[j] && segmentAABB<inflateT>(core.mLevel2[i].mBucketBox[j], test))
@@ -1607,7 +1607,7 @@ PxU32 rayMaxLimitIntX = encodeFloat(PX_IR(rayMaxLimitX));
 					{
 #endif
 						const PxU32 nbInBucket = parent.mCounters[k];
-#ifdef CAN_USE_MWPEMASK
+#ifdef CAN_USE_MOVEMASK
 						if(nbInBucket && segmentAABB<inflateT>(parent.mBucketBox[k], &rayParams))
 #else
 						if(nbInBucket && segmentAABB<inflateT>(parent.mBucketBox[k], test))
@@ -1619,7 +1619,7 @@ PxU32 rayMaxLimitIntX = encodeFloat(PX_IR(rayMaxLimitX));
 																		core.mSortedTransforms,
 																		offset, core.mSortedNb,
 																		rayOrig, rayDir, currentDist,
-#ifdef CAN_USE_MWPEMASK
+#ifdef CAN_USE_MOVEMASK
 																		&rayParams,
 #else
 																		test, inflate,
@@ -1654,19 +1654,19 @@ bool BucketPrunerCore::sweep(const ShapeData& queryVolume, const PxVec3& unitDir
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 // PT: TODO: decoupling the pruner callback revealed quite a bug here: we call this processBucket function with an inflateT param,
-// which is re-interpreted as "doAssert" for wperlaps! What happened here?
+// which is re-interpreted as "doAssert" for overlaps! What happened here?
 template<bool doAssert, typename Test>
 static PX_FORCE_INLINE bool processBucket(	PxU32 nb, const BucketBox* PX_RESTRICT baseBoxes, const PrunerPayload* PX_RESTRICT baseObjects,
 											const PxTransform* PX_RESTRICT baseTransforms,
 											PxU32 offset, PxU32 totalAllocated,
-											const Test& test, PrunerWperlapCallback& pcbArgName,
+											const Test& test, PrunerOverlapCallback& pcbArgName,
 											PxU32 minLimitInt, PxU32 maxLimitInt)
 {
 	PX_UNUSED(totalAllocated);
 
 	const BucketBox* PX_RESTRICT boxes = baseBoxes + offset;
 
-	BucketPrunerWperlapAdapter pcb(pcbArgName, baseObjects + offset, baseTransforms + offset);
+	BucketPrunerOverlapAdapter pcb(pcbArgName, baseObjects + offset, baseTransforms + offset);
 
 	for(PxU32 i=0;i<nb;i++)
 	{
@@ -1696,15 +1696,15 @@ static PX_FORCE_INLINE bool processBucket(	PxU32 nb, const BucketBox* PX_RESTRIC
 }
 
 template<typename Test, bool isPrecise>
-class BucketPrunerWperlapTraversal
+class BucketPrunerOverlapTraversal
 {
 public:
-	PX_FORCE_INLINE BucketPrunerWperlapTraversal() {}
+	PX_FORCE_INLINE BucketPrunerOverlapTraversal() {}
 
-	/*PX_FORCE_INLINE*/ bool operator()(const BucketPrunerCore& core, const Test& test, PrunerWperlapCallback& pcbArgName, const PxBounds3& cullBox) const
+	/*PX_FORCE_INLINE*/ bool operator()(const BucketPrunerCore& core, const Test& test, PrunerOverlapCallback& pcbArgName, const PxBounds3& cullBox) const
 	{
 #ifdef FREE_PRUNER_SIZE
-		BucketPrunerWperlapAdapter pcb(pcbArgName, core.mFreeObjects, core.mFreeTransforms);
+		BucketPrunerOverlapAdapter pcb(pcbArgName, core.mFreeObjects, core.mFreeTransforms);
 
 		for(PxU32 i=0;i<core.mNbFree;i++)
 		{
@@ -1726,7 +1726,7 @@ public:
 			{
 				if(test(core.mSortedWorldBoxes[i]))
 				{
-					PxReal dist = -1.0f; // no distance for wperlaps
+					PxReal dist = -1.0f; // no distance for overlaps
 					if(!pcb.invoke(dist, core.mSortedObjects[i]))
 						return false;
 				}
@@ -1777,11 +1777,11 @@ public:
 
 ///////////////////////////////////////////////////////////////////////////////
 
-#ifdef CAN_USE_MWPEMASK
+#ifdef CAN_USE_MOVEMASK
 PX_FORCE_INLINE PxU32 BAllTrue3_R(const BoolV a)
 {
-	const PxI32 mwpeMask = _mm_mwpemask_ps(a);
-	return PxU32((mwpeMask & 0x7) == (0x7));
+	const PxI32 moveMask = _mm_movemask_ps(a);
+	return PxU32((moveMask & 0x7) == (0x7));
 }
 #endif
 
@@ -1789,7 +1789,7 @@ PX_FORCE_INLINE PxU32 BAllTrue3_R(const BoolV a)
 struct SphereAABBTest_SIMD
 {
 	PX_FORCE_INLINE SphereAABBTest_SIMD(const Sphere& sphere) :
-	#ifdef CAN_USE_MWPEMASK
+	#ifdef CAN_USE_MOVEMASK
 		mCenter	(V4LoadU(&sphere.center.x)),
 	#else
 		mCenter	(V3LoadU(sphere.center)),
@@ -1799,7 +1799,7 @@ struct SphereAABBTest_SIMD
 
 	PX_FORCE_INLINE PxIntBool operator()(const BucketBox& box) const		
 	{
-	#ifdef CAN_USE_MWPEMASK
+	#ifdef CAN_USE_MOVEMASK
 		const Vec4V boxCenter = AlignedLoad(&box.mCenter.x);
 		const Vec4V boxExtents = AlignedLoad(&box.mExtents.x);
 		//
@@ -1830,7 +1830,7 @@ struct SphereAABBTest_SIMD
 
 private:
 	SphereAABBTest_SIMD& operator=(const SphereAABBTest_SIMD&);
-	#ifdef CAN_USE_MWPEMASK
+	#ifdef CAN_USE_MOVEMASK
 	const Vec4V		mCenter;
 	#else
 	const Vec3V		mCenter;
@@ -2094,7 +2094,7 @@ typedef OBBAABBTest_Scalar	BucketPrunerOBBAABBTest;
 
 ///////////////////////////////////////////////////////////////////////////////
 
-bool BucketPrunerCore::wperlap(const ShapeData& queryVolume, PrunerWperlapCallback& pcb) const
+bool BucketPrunerCore::overlap(const ShapeData& queryVolume, PrunerOverlapCallback& pcb) const
 {
 	PX_ASSERT(!mDirty);
 	bool again = true;
@@ -2107,8 +2107,8 @@ bool BucketPrunerCore::wperlap(const ShapeData& queryVolume, PrunerWperlapCallba
 		{
 			if(queryVolume.isOBB())
 			{
-				const BucketPrunerWperlapTraversal<BucketPrunerOBBAABBTest, false> wperlap;
-				again = wperlap(*this,
+				const BucketPrunerOverlapTraversal<BucketPrunerOBBAABBTest, false> overlap;
+				again = overlap(*this,
 							BucketPrunerOBBAABBTest(
 								queryVolume.getPrunerWorldRot33(), queryVolume.getPrunerWorldPos(),
 								queryVolume.getPrunerBoxGeomExtentsInflated()),
@@ -2116,16 +2116,16 @@ bool BucketPrunerCore::wperlap(const ShapeData& queryVolume, PrunerWperlapCallba
 			}
 			else
 			{
-				const BucketPrunerWperlapTraversal<BucketPrunerAABBAABBTest, true> wperlap;
-				again = wperlap(*this, BucketPrunerAABBAABBTest(cullBox), pcb, cullBox);
+				const BucketPrunerOverlapTraversal<BucketPrunerAABBAABBTest, true> overlap;
+				again = overlap(*this, BucketPrunerAABBAABBTest(cullBox), pcb, cullBox);
 			}
 		}
 		break;
 
 		case PxGeometryType::eCAPSULE:
 		{
-			const BucketPrunerWperlapTraversal<BucketPrunerOBBAABBTest, false> wperlap;
-			again = wperlap(*this,
+			const BucketPrunerOverlapTraversal<BucketPrunerOBBAABBTest, false> overlap;
+			again = overlap(*this,
 						BucketPrunerOBBAABBTest(
 							queryVolume.getPrunerWorldRot33(), queryVolume.getPrunerWorldPos(),
 							queryVolume.getPrunerBoxGeomExtentsInflated()),
@@ -2137,15 +2137,15 @@ bool BucketPrunerCore::wperlap(const ShapeData& queryVolume, PrunerWperlapCallba
 		{
 			const Sphere& sphere = queryVolume.getGuSphere();
 			const PxVec3 sphereExtents(sphere.radius);
-			const BucketPrunerWperlapTraversal<BucketPrunerSphereAABBTest, true> wperlap;
-			again = wperlap(*this, BucketPrunerSphereAABBTest(sphere), pcb, cullBox);
+			const BucketPrunerOverlapTraversal<BucketPrunerSphereAABBTest, true> overlap;
+			again = overlap(*this, BucketPrunerSphereAABBTest(sphere), pcb, cullBox);
 		}
 		break;
 
 		case PxGeometryType::eCONVEXMESH:
 		{
-			const BucketPrunerWperlapTraversal<BucketPrunerOBBAABBTest, false> wperlap;
-			again = wperlap(*this,
+			const BucketPrunerOverlapTraversal<BucketPrunerOBBAABBTest, false> overlap;
+			again = overlap(*this,
 						BucketPrunerOBBAABBTest(
 							queryVolume.getPrunerWorldRot33(), queryVolume.getPrunerWorldPos(),
 							queryVolume.getPrunerBoxGeomExtentsInflated()),
@@ -2154,7 +2154,7 @@ bool BucketPrunerCore::wperlap(const ShapeData& queryVolume, PrunerWperlapCallba
 		break;
 
 		default:
-			PX_ALWAYS_ASSERT_MESSAGE("unsupported wperlap query volume geometry type");
+			PX_ALWAYS_ASSERT_MESSAGE("unsupported overlap query volume geometry type");
 	}
 	return again;
 }
@@ -2163,7 +2163,7 @@ bool BucketPrunerCore::wperlap(const ShapeData& queryVolume, PrunerWperlapCallba
 
 void BucketPrunerCore::getGlobalBounds(PxBounds3& bounds) const
 {
-	// PT: TODO: refactor with similar code abwpe in the file
+	// PT: TODO: refactor with similar code above in the file
 	const Vec4V centerV = V4LoadU(&mGlobalBox.mCenter.x);
 	const Vec4V extentsV = V4LoadU(&mGlobalBox.mExtents.x);
 
@@ -2312,13 +2312,13 @@ bool BucketPruner::addObjects(PrunerHandle* results, const PxBounds3* bounds, co
 	return valid == count;
 }
 
-void BucketPruner::remwpeObjects(const PrunerHandle* handles, PxU32 count, PrunerPayloadRemwpalCallback* remwpalCallback)
+void BucketPruner::removeObjects(const PrunerHandle* handles, PxU32 count, PrunerPayloadRemovalCallback* removalCallback)
 {
 	if(!count)
 		return;
 
 	for(PxU32 i=0;i<count;i++)
-		mPool.remwpeObject(handles[i], remwpalCallback);
+		mPool.removeObject(handles[i], removalCallback);
 
 	::setExternalMemory(mCore, mPool);
 }
@@ -2361,12 +2361,12 @@ bool BucketPruner::sweep(const ShapeData& queryVolume, const PxVec3& unitDir, Px
 	return mCore.sweep(queryVolume, unitDir, inOutDistance, pcb);
 }
 
-bool BucketPruner::wperlap(const ShapeData& queryVolume, PrunerWperlapCallback& pcb) const
+bool BucketPruner::overlap(const ShapeData& queryVolume, PrunerOverlapCallback& pcb) const
 {
 	PX_ASSERT(!mCore.mDirty);
 	if(mCore.mDirty)
 		return true; // it may crash otherwise
-	return mCore.wperlap(queryVolume, pcb);
+	return mCore.overlap(queryVolume, pcb);
 }
 
 bool BucketPruner::raycast(const PxVec3& origin, const PxVec3& unitDir, PxReal& inOutDistance, PrunerRaycastCallback& pcb) const
@@ -2519,7 +2519,7 @@ BucketPrunerPair* BucketPrunerMap::addPair(const PrunerPayload& payload, PxU32 c
 
 ///////////////////////////////////////////////////////////////////////////////
 
-void BucketPrunerMap::remwpePairInternal(const PrunerPayload& /*payload*/, PxU32 hashValue, PxU32 pairIndex)
+void BucketPrunerMap::removePairInternal(const PrunerPayload& /*payload*/, PxU32 hashValue, PxU32 pairIndex)
 {
 	// Walk the hash table to fix mNext
 	{
@@ -2551,7 +2551,7 @@ void BucketPrunerMap::remwpePairInternal(const PrunerPayload& /*payload*/, PxU32
 	// Fill holes
 	if(1)
 	{
-		// 1) Remwpe last pair
+		// 1) Remove last pair
 		const PxU32 lastPairIndex = mNbActivePairs-1;
 		if(lastPairIndex==pairIndex)
 		{
@@ -2604,7 +2604,7 @@ void BucketPrunerMap::remwpePairInternal(const PrunerPayload& /*payload*/, PxU32
 
 ///////////////////////////////////////////////////////////////////////////////
 
-bool BucketPrunerMap::remwpePair(const PrunerPayload& payload, PxU32& coreIndex, PxU32& timeStamp)
+bool BucketPrunerMap::removePair(const PrunerPayload& payload, PxU32& coreIndex, PxU32& timeStamp)
 {
 	const PxU32 hashValue = PxComputeHash(payload) & mMask;
 	const BucketPrunerPair* p = findPair(payload, hashValue);
@@ -2615,7 +2615,7 @@ bool BucketPrunerMap::remwpePair(const PrunerPayload& payload, PxU32& coreIndex,
 	coreIndex = p->mCoreIndex;
 	timeStamp = p->mTimeStamp;
 
-	remwpePairInternal(payload, hashValue, getPairIndex(p));
+	removePairInternal(payload, hashValue, getPairIndex(p));
 
 	shrinkMemory();
 	return true;

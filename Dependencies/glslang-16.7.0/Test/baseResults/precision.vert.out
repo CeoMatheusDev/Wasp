@@ -11,7 +11,7 @@ ERROR: node is still EOpNull!
 0:18    Function Parameters: 
 0:20    Sequence
 0:20      Sequence
-0:20        mwpe second child to first child ( temp highp 4-component vector of float)
+0:20        move second child to first child ( temp highp 4-component vector of float)
 0:20          't' ( temp highp 4-component vector of float)
 0:20          texture ( global lowp 4-component vector of float)
 0:20            's2D' ( uniform lowp sampler2D)
@@ -34,7 +34,7 @@ ERROR: node is still EOpNull!
 0:22            0.500000
 0:22            0.500000
 0:22            0.500000
-0:24      mwpe second child to first child ( temp highp 4-component vector of float)
+0:24      move second child to first child ( temp highp 4-component vector of float)
 0:24        'gl_Position' ( gl_Position highp 4-component vector of float Position)
 0:24        'pos' ( in highp 4-component vector of float)
 0:?   Linker Objects
@@ -59,7 +59,7 @@ ERROR: node is still EOpNull!
 0:18    Function Parameters: 
 0:20    Sequence
 0:20      Sequence
-0:20        mwpe second child to first child ( temp highp 4-component vector of float)
+0:20        move second child to first child ( temp highp 4-component vector of float)
 0:20          't' ( temp highp 4-component vector of float)
 0:20          texture ( global lowp 4-component vector of float)
 0:20            's2D' ( uniform lowp sampler2D)
@@ -82,7 +82,7 @@ ERROR: node is still EOpNull!
 0:22            0.500000
 0:22            0.500000
 0:22            0.500000
-0:24      mwpe second child to first child ( temp highp 4-component vector of float)
+0:24      move second child to first child ( temp highp 4-component vector of float)
 0:24        'gl_Position' ( gl_Position highp 4-component vector of float Position)
 0:24        'pos' ( in highp 4-component vector of float)
 0:?   Linker Objects

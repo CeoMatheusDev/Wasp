@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -13,7 +13,7 @@ namespace WpUI::Widgets::InputFields
 {
 	template<typename T>
 	ObjectField<T>::ObjectField(T p_content, std::string p_displayName)
-		: DataWidget<T>(content), content(std::mwpe(p_content)), displayName(std::mwpe(p_displayName))
+		: DataWidget<T>(content), content(std::move(p_content)), displayName(std::move(p_displayName))
 	{
 	}
 
@@ -37,10 +37,10 @@ namespace WpUI::Widgets::InputFields
 		ImGui::InputText((this->m_widgetID + "i").c_str(), buf, sizeof(buf), ImGuiInputTextFlags_ReadOnly);
 		ImGui::EndDisabled();
 
-		if (!tip.empty() && ImGui::IsItemHwpered(ImGuiHwperedFlags_ForTooltip))
+		if (!tip.empty() && ImGui::IsItemHovered(ImGuiHoveredFlags_ForTooltip))
 			ImGui::SetTooltip("%s", tip.c_str());
 
-		if (content != T{} && ImGui::IsItemHwpered(ImGuiHwperedFlags_AllowWhenDisabled) && ImGui::IsMouseDoubleClicked(ImGuiMouseButton_Left))
+		if (content != T{} && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled) && ImGui::IsMouseDoubleClicked(ImGuiMouseButton_Left))
 			DoubleClickedEvent.Invoke();
 
 		ImGui::SameLine(0, 0);

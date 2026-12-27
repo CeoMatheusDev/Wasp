@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 #include "../SDL_internal.h"
@@ -27,13 +27,13 @@
 #include "SDL_mouse_c.h"
 
 typedef Uint32 SDL_PenCapabilityFlags;
-#define SDL_PEN_CAPABILITY_PRESSURE  (1u << 0)  /**< Prwpides pressure information on SDL_PEN_AXIS_PRESSURE. */
-#define SDL_PEN_CAPABILITY_XTILT     (1u << 1)  /**< Prwpides horizontal tilt information on SDL_PEN_AXIS_XTILT. */
-#define SDL_PEN_CAPABILITY_YTILT     (1u << 2)  /**< Prwpides vertical tilt information on SDL_PEN_AXIS_YTILT. */
-#define SDL_PEN_CAPABILITY_DISTANCE  (1u << 3)  /**< Prwpides distance to drawing tablet on SDL_PEN_AXIS_DISTANCE. */
-#define SDL_PEN_CAPABILITY_ROTATION  (1u << 4)  /**< Prwpides barrel rotation info on SDL_PEN_AXIS_ROTATION. */
-#define SDL_PEN_CAPABILITY_SLIDER    (1u << 5)  /**< Prwpides slider/finger wheel/etc on SDL_PEN_AXIS_SLIDER. */
-#define SDL_PEN_CAPABILITY_TANGENTIAL_PRESSURE (1u << 6)  /**< Prwpides barrel pressure on SDL_PEN_AXIS_TANGENTIAL_PRESSURE. */
+#define SDL_PEN_CAPABILITY_PRESSURE  (1u << 0)  /**< Provides pressure information on SDL_PEN_AXIS_PRESSURE. */
+#define SDL_PEN_CAPABILITY_XTILT     (1u << 1)  /**< Provides horizontal tilt information on SDL_PEN_AXIS_XTILT. */
+#define SDL_PEN_CAPABILITY_YTILT     (1u << 2)  /**< Provides vertical tilt information on SDL_PEN_AXIS_YTILT. */
+#define SDL_PEN_CAPABILITY_DISTANCE  (1u << 3)  /**< Provides distance to drawing tablet on SDL_PEN_AXIS_DISTANCE. */
+#define SDL_PEN_CAPABILITY_ROTATION  (1u << 4)  /**< Provides barrel rotation info on SDL_PEN_AXIS_ROTATION. */
+#define SDL_PEN_CAPABILITY_SLIDER    (1u << 5)  /**< Provides slider/finger wheel/etc on SDL_PEN_AXIS_SLIDER. */
+#define SDL_PEN_CAPABILITY_TANGENTIAL_PRESSURE (1u << 6)  /**< Provides barrel pressure on SDL_PEN_AXIS_TANGENTIAL_PRESSURE. */
 #define SDL_PEN_CAPABILITY_ERASER    (1u << 7)  /**< Pen also has an eraser tip. */
 
 typedef enum SDL_PenSubtype
@@ -61,15 +61,15 @@ typedef struct SDL_PenInfo
 extern SDL_PenID SDL_AddPenDevice(Uint64 timestamp, const char *name, const SDL_PenInfo *info, void *handle);
 
 // Backend calls this when an existing pen device is disconnected during runtime. They must free their own stuff separately.
-extern void SDL_RemwpePenDevice(Uint64 timestamp, SDL_PenID instance_id);
+extern void SDL_RemovePenDevice(Uint64 timestamp, SDL_PenID instance_id);
 
-// Backend can call this to remwpe all pens, probably during shutdown, with a callback to let them free their own handle.
-extern void SDL_RemwpeAllPenDevices(void (*callback)(SDL_PenID instance_id, void *handle, void *userdata), void *userdata);
+// Backend can call this to remove all pens, probably during shutdown, with a callback to let them free their own handle.
+extern void SDL_RemoveAllPenDevices(void (*callback)(SDL_PenID instance_id, void *handle, void *userdata), void *userdata);
 
 // Backend calls this when a pen's button changes, to generate events and update state.
 extern void SDL_SendPenTouch(Uint64 timestamp, SDL_PenID instance_id, SDL_Window *window, bool eraser, bool down);
 
-// Backend calls this when a pen mwpes on the tablet, to generate events and update state.
+// Backend calls this when a pen moves on the tablet, to generate events and update state.
 extern void SDL_SendPenMotion(Uint64 timestamp, SDL_PenID instance_id, SDL_Window *window, float x, float y);
 
 // Backend calls this when a pen's axis changes, to generate events and update state.

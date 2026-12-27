@@ -12,11 +12,11 @@ gl_FragCoord origin is upper left
 0:10    Function Parameters: 
 0:?     Sequence
 0:10      Sequence
-0:10        mwpe second child to first child ( temp structure{})
+0:10        move second child to first child ( temp structure{})
 0:?           'i' ( temp structure{})
 0:?           'i' ( in structure{})
 0:10      Sequence
-0:10        mwpe second child to first child ( temp structure{})
+0:10        move second child to first child ( temp structure{})
 0:?           '@entryPointOutput' ( out structure{})
 0:10          Function Call: @main(struct-ps_in1; ( temp structure{})
 0:?             'i' ( temp structure{})
@@ -39,11 +39,11 @@ gl_FragCoord origin is upper left
 0:10    Function Parameters: 
 0:?     Sequence
 0:10      Sequence
-0:10        mwpe second child to first child ( temp structure{})
+0:10        move second child to first child ( temp structure{})
 0:?           'i' ( temp structure{})
 0:?           'i' ( in structure{})
 0:10      Sequence
-0:10        mwpe second child to first child ( temp structure{})
+0:10        move second child to first child ( temp structure{})
 0:?           '@entryPointOutput' ( out structure{})
 0:10          Function Call: @main(struct-ps_in1; ( temp structure{})
 0:?             'i' ( temp structure{})

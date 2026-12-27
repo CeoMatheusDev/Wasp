@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -109,7 +109,7 @@ static PX_FORCE_INLINE PxReal updateWakeCounter(PxsRigidBody* originalBody, PxRe
 		setSleepingFlags(originalBody, flags);
 
 		/*KS: New algorithm for sleeping when using stabilization:
-		* Energy *this frame* must be higher than sleep threshold and accumulated energy wper previous frames
+		* Energy *this frame* must be higher than sleep threshold and accumulated energy over previous frames
 		* must be higher than clusterFactor*energyThreshold.
 		*/
 		if (wc < wakeCounterResetTime * 0.5f || wc < dt)
@@ -121,7 +121,7 @@ static PX_FORCE_INLINE PxReal updateWakeCounter(PxsRigidBody* originalBody, PxRe
 			//If energy this frame is high
 			if (frameNormalizedEnergy >= bodyCore.sleepThreshold)
 			{
-				//Compute energy wper sleep preparation time
+				//Compute energy over sleep preparation time
 				const PxReal sleepAngular = originalBody->mSleepAngVelAcc.multiply(originalBody->mSleepAngVelAcc).dot(inertia) * invMass;
 				const PxReal sleepLinear = originalBody->mSleepLinVelAcc.magnitudeSquared();
 				const PxReal normalizedEnergy = 0.5f * (sleepAngular + sleepLinear);
@@ -129,7 +129,7 @@ static PX_FORCE_INLINE PxReal updateWakeCounter(PxsRigidBody* originalBody, PxRe
 				// scale threshold by cluster factor (more contacts => higher sleep threshold)
 				const PxReal threshold = sleepClusterFactor*bodyCore.sleepThreshold;
 
-				//If energy wper sleep preparation time is high
+				//If energy over sleep preparation time is high
 				if (normalizedEnergy >= threshold)
 				{
 					//Wake up

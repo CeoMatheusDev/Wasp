@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -52,11 +52,11 @@ namespace WpCore::ResourceManagement
 	}
 
 	template<typename T>
-	inline bool AResourceManager<T>::MwpeResource(const std::filesystem::path & p_previousPath, const std::filesystem::path & p_newPath)
+	inline bool AResourceManager<T>::MoveResource(const std::filesystem::path & p_previousPath, const std::filesystem::path & p_newPath)
 	{
-		if (auto toMwpe = GetResource(p_previousPath, false); toMwpe && !IsResourceRegistered(p_newPath))
+		if (auto toMove = GetResource(p_previousPath, false); toMove && !IsResourceRegistered(p_newPath))
 		{
-			RegisterResource(p_newPath, toMwpe);
+			RegisterResource(p_newPath, toMove);
 			UnregisterResource(p_previousPath);
 			return true;
 		}
@@ -133,7 +133,7 @@ namespace WpCore::ResourceManagement
 	}
 
 	template<typename T>
-	inline void AResourceManager<T>::PrwpideAssetPaths(
+	inline void AResourceManager<T>::ProvideAssetPaths(
 		const std::filesystem::path& p_projectAssetsPath,
 		const std::filesystem::path& p_engineAssetsPath
 	)
@@ -156,7 +156,7 @@ namespace WpCore::ResourceManagement
 		std::filesystem::path path;
 		if (!s.empty() && s.front() == ':')
 		{
-			// Remwpe the ':' prefix and normalize separators
+			// Remove the ':' prefix and normalize separators
 			std::string sub = s.substr(1);
 			std::replace(sub.begin(), sub.end(), '\\', '/');
 			path = __ENGINE_ASSETS_PATH / std::filesystem::path{sub};

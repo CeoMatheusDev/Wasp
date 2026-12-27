@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -13,7 +13,7 @@ namespace WpRendering::Types
 	/**
 	* Access hints that buffers can use
 	* @note Kept from the OpenGL era for API compatibility: Vulkan buffers are
-	* host-visible in Wperload, so the hint only documents the intent.
+	* host-visible in WaspEngine, so the hint only documents the intent.
 	*/
 	enum class EAccessSpecifier : uint8_t
 	{

@@ -224,7 +224,7 @@ function(files2headers OUTPUT)
         if(TARGET Python3::Interpreter AND NOT CMAKE_CROSSCOMPILING)
             list(APPEND outputs  "${intermediate}")
             # Don't add the 'output' header to the output, to avoid marking them as GENERATED
-            # (generated files are remwped when running the CLEAN target)
+            # (generated files are removed when running the CLEAN target)
             add_custom_command(OUTPUT "${intermediate}"
                 COMMAND Python3::Interpreter "${xxd}" -i "${CMAKE_CURRENT_SOURCE_DIR}/${input}" "-o" "${intermediate}"
                 COMMAND "${CMAKE_COMMAND}" -E copy_if_different "${intermediate}" "${output}"
@@ -369,7 +369,7 @@ add_sdl_test_executable(testlock NO_C90 SOURCES testlock.c)
 add_sdl_test_executable(testrwlock SOURCES testrwlock.c)
 add_sdl_test_executable(testmouse SOURCES testmouse.c)
 
-add_sdl_test_executable(testwperlay NEEDS_RESOURCES TESTUTILS SOURCES testwperlay.c)
+add_sdl_test_executable(testoverlay NEEDS_RESOURCES TESTUTILS SOURCES testoverlay.c)
 add_sdl_test_executable(testplatform NONINTERACTIVE SOURCES testplatform.c)
 add_sdl_test_executable(testpower NONINTERACTIVE SOURCES testpower.c)
 add_sdl_test_executable(testfilesystem NONINTERACTIVE SOURCES testfilesystem.c)
@@ -432,9 +432,9 @@ if (HAVE_WAYLAND)
     target_link_libraries(testwaylandcustom PRIVATE wayland-client)
 endif()
 
-check_c_compiler_flag(-Wformat-wperflow HAVE_WFORMAT_WPERFLOW)
-if(HAVE_WFORMAT_WPERFLOW)
-    target_compile_definitions(testautomation PRIVATE HAVE_WFORMAT_WPERFLOW)
+check_c_compiler_flag(-Wformat-overflow HAVE_WFORMAT_OVERFLOW)
+if(HAVE_WFORMAT_OVERFLOW)
+    target_compile_definitions(testautomation PRIVATE HAVE_WFORMAT_OVERFLOW)
 endif()
 
 check_c_compiler_flag(-Wformat HAVE_WFORMAT)

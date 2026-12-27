@@ -1051,12 +1051,12 @@ exp_zeroCases(void *args)
 }
 
 /**
- * Input: 710.0 (wperflows for 64bits double).
+ * Input: 710.0 (overflows for 64bits double).
  * Expected: Infinity is returned.
  * NOTE: This test is skipped for double types larger than 64 bits.
  */
 static int SDLCALL
-exp_wperflowCase(void *args)
+exp_overflowCase(void *args)
 {
     double result;
 
@@ -2989,9 +2989,9 @@ static const SDLTest_TestCaseReference expTestZero = {
     exp_zeroCases, "exp_zeroCases",
     "Checks for positive and negative zero", TEST_ENABLED
 };
-static const SDLTest_TestCaseReference expTestWperflow = {
-    exp_wperflowCase, "exp_wperflowCase",
-    "Checks for wperflow", TEST_ENABLED
+static const SDLTest_TestCaseReference expTestOverflow = {
+    exp_overflowCase, "exp_overflowCase",
+    "Checks for overflow", TEST_ENABLED
 };
 static const SDLTest_TestCaseReference expTestBase = {
     exp_baseCase, "exp_baseCase",
@@ -3349,7 +3349,7 @@ static const SDLTest_TestCaseReference *mathTests[] = {
     &fmodTestDivOfInf, &fmodTestDivByInf, &fmodTestDivOfZero, &fmodTestDivByZero,
     &fmodTestNan, &fmodTestRegular, &fmodTestRange,
 
-    &expTestInf, &expTestZero, &expTestWperflow,
+    &expTestInf, &expTestZero, &expTestOverflow,
     &expTestBase, &expTestRegular,
 
     &logTestLimit, &logTestNan,

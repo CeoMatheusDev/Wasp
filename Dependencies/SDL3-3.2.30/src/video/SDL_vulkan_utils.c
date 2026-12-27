@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -256,14 +256,14 @@ bool SDL_Vulkan_Display_CreateSurface(void *vkGetInstanceProcAddr_,
         // Get information about the physical displays
         rc = vkGetPhysicalDeviceDisplayPropertiesKHR(physicalDevice, &displayPropertiesCount, NULL);
         if (rc != VK_SUCCESS || displayPropertiesCount == 0) {
-            // This device has no physical device display properties, mwpe on to next.
+            // This device has no physical device display properties, move on to next.
             continue;
         }
         SDL_LogDebug(SDL_LOG_CATEGORY_VIDEO, "vulkandisplay: Number of display properties for device %u: %u",
                      physicalDeviceIndex, displayPropertiesCount);
 
         if (displayId < 0 || (uint32_t)displayId >= displayPropertiesCount) {
-            // Display id specified was higher than number of available displays, mwpe to next physical device.
+            // Display id specified was higher than number of available displays, move to next physical device.
             displayId -= displayPropertiesCount;
             continue;
         }
@@ -393,7 +393,7 @@ bool SDL_Vulkan_Display_CreateSurface(void *vkGetInstanceProcAddr_,
             planeSupportedDisplays = NULL;
 
             if (j == planeSupportedDisplaysCount) {
-                // This display is not supported for this plane, mwpe on.
+                // This display is not supported for this plane, move on.
                 continue;
             }
 

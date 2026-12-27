@@ -697,14 +697,14 @@ PxU32* computeGridModelVoxelPartitions(const TetrahedronMeshData& simulationMesh
 	const PxU32 numVoxelsXY = numVoxelsX * numVoxelsY;
 
 	// If current grid index is the same as the previous one, the voxel is a duplicate.
-	// For duplicated voxels, if they have an wperlapping vertex, put them into 9th partition for Jacobi-style update.
+	// For duplicated voxels, if they have an overlapping vertex, put them into 9th partition for Jacobi-style update.
 	// First 8 partitions will be used for GS-style update.
 
 	PxU32 prevGridIndex = PX_MAX_U32;
-	PxHashSet<PxU32> voxelVertexIndices; // checking wperlapping vertices for duplicated voxels.
+	PxHashSet<PxU32> voxelVertexIndices; // checking overlapping vertices for duplicated voxels.
 	voxelVertexIndices.reserve(800);     // reserved for 100 independent voxels.
 
-	bool hasSameVertexIndex = false; // checking wperlapping vertices
+	bool hasSameVertexIndex = false; // checking overlapping vertices
 
 	for(PxU32 i = 0; i < numTets; i += numTetsPerElement)
 	{
@@ -733,7 +733,7 @@ PxU32* computeGridModelVoxelPartitions(const TetrahedronMeshData& simulationMesh
 			hasSameVertexIndex = false;
 		}
 
-		// query corner vertices and check wperlap
+		// query corner vertices and check overlap
 		{
 			const PxI32* map = NULL;
 			const PxU32* tetInds = reinterpret_cast<const PxU32*>(&tet);
@@ -760,7 +760,7 @@ PxU32* computeGridModelVoxelPartitions(const TetrahedronMeshData& simulationMesh
 			}
 		}
 
-		if(prevGridIndex == gridIndex && hasSameVertexIndex) // duplicated voxels with wperlapping vertices
+		if(prevGridIndex == gridIndex && hasSameVertexIndex) // duplicated voxels with overlapping vertices
 		{
 			tetIndicesPerPartition[extraPartition].pushBack(i);
 		}
@@ -1595,7 +1595,7 @@ static bool gDistanceCheckCallback(const AABBTreeNode* current, PxU32 /*depth*/,
 	return true;
 }
 
-struct WperlapCheck
+struct OverlapCheck
 {
 	//input
 	IndTetrahedron32	mColTetrahedron32;
@@ -1612,9 +1612,9 @@ struct WperlapCheck
 	PxU32 mNbPrims;
 };
 
-static bool gWperlapCallback(const AABBTreeNode* current, PxU32 /*depth*/, void* userData)
+static bool gOverlapCallback(const AABBTreeNode* current, PxU32 /*depth*/, void* userData)
 {
-	WperlapCheck* Data = reinterpret_cast<WperlapCheck*>(userData);
+	OverlapCheck* Data = reinterpret_cast<OverlapCheck*>(userData);
 	const PxBounds3& bound = Data->mColTetBound;
 
 	if (current->isLeaf())
@@ -2123,7 +2123,7 @@ bool TetrahedronMeshBuilder::computeModelsMapping(TetrahedronMeshData& simulatio
 			
 		IndTetrahedron32* colTetra = reinterpret_cast<IndTetrahedron32*>(collisionData.mGRB_primIndices);
 
-		WperlapCheck result;
+		OverlapCheck result;
 		result.mSimTetraIndices.reserve(100);
 
 		//IndTetrahedron32* simTetra = reinterpret_cast<IndTetrahedron32*>(simulationMesh.mTetrahedrons);
@@ -2152,7 +2152,7 @@ bool TetrahedronMeshBuilder::computeModelsMapping(TetrahedronMeshData& simulatio
 			result.mNbPrimsPerLeaf = 2;
 			result.mNbPrims = simulationMesh.mNbTetrahedrons;
 
-			aabbTree.walk(gWperlapCallback, &result);
+			aabbTree.walk(gOverlapCallback, &result);
 
 			const PxU32 size = result.mSimTetraIndices.size();
 
@@ -2241,9 +2241,9 @@ void TetrahedronMeshBuilder::computeTetData(const PxTetrahedronMeshDesc& desc, T
 		
 	mesh.mFlags = desc.flags; //TODO: flags are not of same type...
 
-	// Copy the caller's data into the buffers allocated abwpe, compacting away the input strides,
+	// Copy the caller's data into the buffers allocated above, compacting away the input strides,
 	// the same way importMesh() does. Without this the buffers stay uninitialized: the bounds below
-	// are then computed wper garbage (which can make them invalid) and the mesh handed back to the
+	// are then computed over garbage (which can make them invalid) and the mesh handed back to the
 	// caller holds heap noise instead of its vertices and tetrahedra.
 	immediateCooking::gatherStrided(desc.points.data, mesh.mVertices, tetMeshNbPoints, sizeof(PxVec3), desc.points.stride);
 

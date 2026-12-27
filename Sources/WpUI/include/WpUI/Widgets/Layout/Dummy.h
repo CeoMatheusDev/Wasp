@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -25,7 +25,7 @@ namespace WpUI::Widgets::Layout
 		Dummy(const WpMaths::FVector2& p_size = { 0.0f, 0.0f });
 
 	protected:
-		void _Draw_Impl() wperride;
+		void _Draw_Impl() override;
 
 	public:
 		WpMaths::FVector2 size;

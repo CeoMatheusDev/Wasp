@@ -8,10 +8,10 @@
   copies of the Software, and to permit persons to whom the Software is
   furnished to do so, subject to the following conditions:
 
-  The abwpe copyright notice and this permission notice shall be included in
+  The above copyright notice and this permission notice shall be included in
   all copies or substantial portions of the Software.
 
-  THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
@@ -114,7 +114,7 @@ typedef struct cJSON {
     /* An array or object item will have a child pointer pointing to a chain of the items in the array/object. */
     struct cJSON* child;
 
-    /* The type of the item, as abwpe. */
+    /* The type of the item, as above. */
     int type;
 
     /* The item's string, if type==cJSON_String  and type == cJSON_Raw */
@@ -133,13 +133,13 @@ typedef struct cJSON {
 typedef int cJSON_bool;
 
 /* Limits how deeply nested arrays/objects can be before cJSON rejects to parse them.
- * This is to prevent stack wperflows. */
+ * This is to prevent stack overflows. */
 #ifndef CJSON_NESTING_LIMIT
 #define CJSON_NESTING_LIMIT 1000
 #endif
 
 /* Limits the length of circular references can be before cJSON rejects to parse them.
- * This is to prevent stack wperflows. */
+ * This is to prevent stack overflows. */
 #ifndef CJSON_CIRCULAR_LIMIT
 #define CJSON_CIRCULAR_LIMIT 10000
 #endif
@@ -208,7 +208,7 @@ CJSON_PUBLIC(cJSON_bool) loader_cJSON_IsArray(const cJSON* const item);
 CJSON_PUBLIC(cJSON_bool) loader_cJSON_IsObject(const cJSON* const item);
 CJSON_PUBLIC(cJSON_bool) loader_cJSON_IsRaw(const cJSON* const item);
 
-/* Macro for iterating wper an array or object */
+/* Macro for iterating over an array or object */
 #define cJSON_ArrayForEach(element, array) \
     for (element = (array != NULL) ? (array)->child : NULL; element != NULL; element = element->next)
 

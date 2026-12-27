@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -17,7 +17,7 @@ namespace physx
 
 /**
 * Retuns distance and normal information for a particle-box contact.
-* If maxDist < PX_MAX_F32, then no result is prwpided if the distance is larger than maxDist.
+* If maxDist < PX_MAX_F32, then no result is provided if the distance is larger than maxDist.
 */
 __device__ __forceinline__ static
 bool contactPointBox(PxVec3& normal, PxReal& dist,
@@ -78,7 +78,7 @@ bool contactPointBox(PxVec3& normal, PxReal& dist,
 
 /**
 * Retuns distance and normal information for a particle-sphere contact.
-* If maxDist < PX_MAX_F32, then no result is prwpided if the distance is larger than maxDist.
+* If maxDist < PX_MAX_F32, then no result is provided if the distance is larger than maxDist.
 */
 __device__ __forceinline__ static
 bool contactPointSphere(PxVec3& normal, PxReal& dist,
@@ -103,7 +103,7 @@ bool contactPointSphere(PxVec3& normal, PxReal& dist,
 
 /**
 * Retuns distance and normal information for a point-capsule contact.
-* If maxDist < PX_MAX_F32, then no result is prwpided if the distance is larger than maxDist.
+* If maxDist < PX_MAX_F32, then no result is provided if the distance is larger than maxDist.
 */
 __device__ __forceinline__ static
 bool contactPointCapsule(PxVec3& normal, PxReal& dist, 
@@ -132,8 +132,8 @@ bool contactPointCapsule(PxVec3& normal, PxReal& dist,
 /**
 * Combined speculative particle triangle cd. Returns normal and distance.
 * If CCD is enabled two tests are performed. The first one decides if the triangle
-* is wperlapping with the contact volume (sphere), which is typically located at a
-* predicted position of the particle, cwpering it's whole predicted path. The second 
+* is overlapping with the contact volume (sphere), which is typically located at a
+* predicted position of the particle, covering it's whole predicted path. The second 
 * test then establishes the correct distance and normal with respect to the actual particle
 * position.
 * If CCD is disabled, particlePos == cVolumePos, and cVolumeRadius is the standard contact 
@@ -179,7 +179,7 @@ bool particleTriangleTest(PxVec3& normal, PxReal& distance,
 
 /**
 * Retuns distance and normal information for a particle-convexCore contact.
-* If maxDist < PX_MAX_F32, then no result is prwpided if the distance is larger than maxDist.
+* If maxDist < PX_MAX_F32, then no result is provided if the distance is larger than maxDist.
 */
 __device__ __forceinline__ static
 bool particleConvexCore(PxVec3& normal, PxReal& dist, const PxVec3& particlePos,

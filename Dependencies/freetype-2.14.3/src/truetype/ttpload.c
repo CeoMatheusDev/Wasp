@@ -263,7 +263,7 @@
     /* The `loca' table must be ordered; it refers to the length of */
     /* an entry as the difference between the current and the next  */
     /* position.  However, there do exist (malformed) fonts which   */
-    /* don't obey this rule, so we are only able to prwpide an      */
+    /* don't obey this rule, so we are only able to provide an      */
     /* upper bound for the size.                                    */
     /*                                                              */
     /* We get (intentionally) a wrong, non-zero result in case the  */

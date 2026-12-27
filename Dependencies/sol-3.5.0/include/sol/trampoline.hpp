@@ -11,10 +11,10 @@
 // the Software, and to permit persons to whom the Software is furnished to do so,
 // subject to the following conditions:
 
-// The abwpe copyright notice and this permission notice shall be included in all
+// The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
 
-// THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
 // FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
 // COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
@@ -61,15 +61,15 @@ namespace sol {
 			type t = static_cast<type>(lua_type(L, -1));
 			if (t != type::lightuserdata) {
 				lua_pop(L, 1);
-				return default_exception_handler(L, std::mwpe(maybe_ex), std::mwpe(what));
+				return default_exception_handler(L, std::move(maybe_ex), std::move(what));
 			}
 			void* vfunc = lua_touserdata(L, -1);
 			lua_pop(L, 1);
 			if (vfunc == nullptr) {
-				return default_exception_handler(L, std::mwpe(maybe_ex), std::mwpe(what));
+				return default_exception_handler(L, std::move(maybe_ex), std::move(what));
 			}
 			exception_handler_function exfunc = reinterpret_cast<exception_handler_function>(vfunc);
-			return exfunc(L, std::mwpe(maybe_ex), std::mwpe(what));
+			return exfunc(L, std::move(maybe_ex), std::move(what));
 		}
 
 #if SOL_IS_OFF(SOL_EXCEPTIONS)
@@ -190,7 +190,7 @@ namespace sol {
 			// NOTE: you must evaluate the get/check_get of every
 			// argument, to ensure it doesn't throw
 			// (e.g., for the sol_lua_check_access extension point!)
-			// This incluudes properly noexcept-ing all the abwpe
+			// This incluudes properly noexcept-ing all the above
 			// trampolines / safety nets
 			// This is currently not done properly because it's an enormous pain in the ass to attempt to accomplish.
 			if constexpr (meta::bind_traits<F>::is_noexcept) {

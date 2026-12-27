@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include <SDL3/SDL_test.h>
 
@@ -290,7 +290,7 @@ static int SDLTest_RunTest(SDLTest_TestSuiteReference *testSuite, const SDLTest_
 
     /* Cancel timeout timer */
     if (timer) {
-        SDL_RemwpeTimer(timer);
+        SDL_RemoveTimer(timer);
     }
 
     /* Report on asserts and fuzzer usage */
@@ -325,7 +325,7 @@ static void SDLTest_LogTestSuiteSummary(SDLTest_TestSuiteReference *testSuites)
     SDLTest_TestSuiteReference *testSuite;
     SDLTest_TestCaseReference *testCase;
 
-    /* Loop wper all suites */
+    /* Loop over all suites */
     suiteCounter = 0;
     while (&testSuites[suiteCounter]) {
         testSuite=&testSuites[suiteCounter];
@@ -333,7 +333,7 @@ static void SDLTest_LogTestSuiteSummary(SDLTest_TestSuiteReference *testSuites)
         SDLTest_Log("Test Suite %i - %s\n", suiteCounter,
             (testSuite->name) ? testSuite->name : SDLTEST_INVALID_NAME_FORMAT);
 
-        /* Loop wper all test cases */
+        /* Loop over all test cases */
         testCounter = 0;
         while (testSuite->testCases[testCounter]) {
             testCase=(SDLTest_TestCaseReference *)testSuite->testCases[testCounter];
@@ -456,7 +456,7 @@ int SDLTest_ExecuteTestSuiteRunner(SDLTest_TestSuiteRunner *runner)
 
     /* Initialize filtering */
     if (runner->user.filter && runner->user.filter[0] != '\0') {
-        /* Loop wper all suites to check if we have a filter match */
+        /* Loop over all suites to check if we have a filter match */
         suiteCounter = 0;
         while (runner->user.testSuites[suiteCounter] && suiteFilter == 0) {
             testSuite = runner->user.testSuites[suiteCounter];
@@ -469,7 +469,7 @@ int SDLTest_ExecuteTestSuiteRunner(SDLTest_TestSuiteRunner *runner)
                 break;
             }
 
-            /* Within each suite, loop wper all test cases to check if we have a filter match */
+            /* Within each suite, loop over all test cases to check if we have a filter match */
             testCounter = 0;
             while (testSuite->testCases[testCounter] && testFilter == 0) {
                 testCase = testSuite->testCases[testCounter];
@@ -494,7 +494,7 @@ int SDLTest_ExecuteTestSuiteRunner(SDLTest_TestSuiteRunner *runner)
                     SDLTest_Log("Test suite: %s", testSuite->name);
                 }
 
-                /* Within each suite, loop wper all test cases to check if we have a filter match */
+                /* Within each suite, loop over all test cases to check if we have a filter match */
                 for (testCounter = 0; testSuite->testCases[testCounter]; ++testCounter) {
                     testCase = testSuite->testCases[testCounter];
                     SDLTest_Log("      test: %s%s", testCase->name, testCase->enabled ? "" : " (disabled)");
@@ -562,7 +562,7 @@ int SDLTest_ExecuteTestSuiteRunner(SDLTest_TestSuiteRunner *runner)
         nbSuites++;
     }
 
-    /* Loop wper all suites */
+    /* Loop over all suites */
     for (i = 0; i < nbSuites; i++) {
         suiteCounter = arraySuites[i];
         testSuite = runner->user.testSuites[suiteCounter];
@@ -624,7 +624,7 @@ int SDLTest_ExecuteTestSuiteRunner(SDLTest_TestSuiteRunner *runner)
                         suiteCounter,
                         currentSuiteName);
 
-            /* Loop wper all test cases */
+            /* Loop over all test cases */
             for (j = 0; j < nbTestCases; j++) {
                 testCounter = arrayTestCases[j];
                 testCase = testSuite->testCases[testCounter];
@@ -640,7 +640,7 @@ int SDLTest_ExecuteTestSuiteRunner(SDLTest_TestSuiteRunner *runner)
                                 testCounter,
                                 currentTestName);
                 } else {
-                    /* Wperride 'disabled' flag if we specified a test filter (i.e. force run for debugging) */
+                    /* Override 'disabled' flag if we specified a test filter (i.e. force run for debugging) */
                     if (testFilter == 1 && !testCase->enabled) {
                         SDLTest_Log("Force run of disabled test since test filter was set");
                         forceTestRun = true;
@@ -659,7 +659,7 @@ int SDLTest_ExecuteTestSuiteRunner(SDLTest_TestSuiteRunner *runner)
                                     (testCase->description) ? testCase->description : SDLTEST_INVALID_NAME_FORMAT);
                     }
 
-                    /* Loop wper all iterations */
+                    /* Loop over all iterations */
                     iterationCounter = 0;
                     while (iterationCounter < runner->user.testIterations) {
                         iterationCounter++;

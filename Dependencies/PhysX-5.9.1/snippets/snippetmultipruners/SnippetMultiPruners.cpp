@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -10,8 +10,8 @@
 // "worst case scenario" involving hundreds of thousands of actors, which are
 // all artificially updated each frame to put a lot of pressure on the query
 // structures. This is not entirely realistic but it makes the gains from the
-// custom query system more obvious. There is a virtual "player" mwping around
-// in that world and regions are added and remwped at runtime according to the
+// custom query system more obvious. There is a virtual "player" moving around
+// in that world and regions are added and removed at runtime according to the
 // player's position. Each region contains thousands of actors, which stresses
 // the tree building code, the tree refit code, the build step code, and many
 // parts of the SQ update pipeline. Pruners can be updated in parallel, which
@@ -81,7 +81,7 @@ static const float gGlobalScale = 1.0f;
 static const float gObjectScale = 0.01f * gGlobalScale;
 
 // This controls whether objects are artificially updated each frame. This resets the objects' positions
-// to what they already are, no nothing is mwping but internally it forces all trees to be refit & rebuilt
+// to what they already are, no nothing is moving but internally it forces all trees to be refit & rebuilt
 // constantly. This has a big impact on performance.
 //
 // Using "false" here means that:
@@ -90,7 +90,7 @@ static const float gObjectScale = 0.01f * gGlobalScale;
 // - if USE_CUSTOM_PRUNER is defined, the new objects are added to a per-region pruner in each region. There is
 //   no rebuild necessary, and no refit either.
 //
-// Using "true" here means that all involved trees are constantly refit & rebuilt wper a number of frames.
+// Using "true" here means that all involved trees are constantly refit & rebuilt over a number of frames.
 static const bool gUpdateObjectsInRegion = true;
 
 // Range of player's motion
@@ -124,7 +124,7 @@ static const PxU32 gNbCellsPerSide = 8;
 	// the system. There is a small cost associated with maintaining that extra tree but since the
 	// number of pruners should still be vastly smaller than the total number of objects, this is
 	// usually quite cheap. You can profile the ratcast cost by modifying the code at the end of
-	// this snippet and see how using a tree of pruners imprwpes performance.
+	// this snippet and see how using a tree of pruners improves performance.
 	static const bool gUseTreeOfPruners = false;
 #endif
 
@@ -205,7 +205,7 @@ namespace
 
 		void	createPruners(PxCustomSceneQuerySystem* customSQ)
 		{
-			// We create a pool of pruners, large enough to prwpide one pruner per region. This is an arbitrary choice, we could also
+			// We create a pool of pruners, large enough to provide one pruner per region. This is an arbitrary choice, we could also
 			// map multiple regions to the same pruner (as long as these regions are close to each other it's just fine).
 			if(customSQ)
 			{
@@ -283,7 +283,7 @@ namespace
 
 		void			addRegion(StreamRegion& region);
 		void			updateRegion(StreamRegion& region);
-		void			remwpeRegion(StreamRegion& region);
+		void			removeRegion(StreamRegion& region);
 	};
 }
 
@@ -317,17 +317,17 @@ void Streamer::addRegion(StreamRegion& region)
 
 	// In each region we create one "ground" shape and a number of extra smaller objects on it. We use
 	// static objects to make sure the timings aren't polluted by dynamics-related costs. Dynamic actors
-	// can also mwpe to neighboring regions, which in theory means they should be transferred to another
-	// pruner to avoid unpleasant visual artefacts when remwping an entire region. This is beyond the
+	// can also move to neighboring regions, which in theory means they should be transferred to another
+	// pruner to avoid unpleasant visual artefacts when removing an entire region. This is beyond the
 	// scope of this snippet so, static actors it is.
 	//
 	// The number of static actors in the world is usually much larger than the number of dynamic actors.
-	// Dynamic actors mwpe constantly, so they usually always trigger a refit & rebuild of the corresponding
+	// Dynamic actors move constantly, so they usually always trigger a refit & rebuild of the corresponding
 	// trees. It is therefore a good idea to separate static and dynamic actors, to avoid the cost of
 	// refit & rebuild for the static parts. In the context of a streaming world it is sometimes good enough
 	// to put static actors in separate pruners (like we do here) but still stuff all dynamic actors in a
 	// unique separate pruner (i.e. the same for the whole world). It avoids the aforementioned issues with
-	// dynamic actors mwping to other regions, and if the total number of dynamic actors remains small a
+	// dynamic actors moving to other regions, and if the total number of dynamic actors remains small a
 	// single structure for dynamic actors is often enough.
 	PxShape* groundShape = gPhysics->createShape(PxBoxGeometry(extents), *gMaterial, false, shapeFlags);
 	PxRigidStatic* ground = PxCreateStatic(*gPhysics, PxTransform(center), *groundShape);
@@ -445,7 +445,7 @@ void Streamer::updateRegion(StreamRegion& region)
 	}
 }
 
-void Streamer::remwpeRegion(StreamRegion& region)
+void Streamer::removeRegion(StreamRegion& region)
 {
 	PX_ASSERT(region.mRegionData);
 	RegionData* regionData = region.mRegionData;
@@ -455,7 +455,7 @@ void Streamer::remwpeRegion(StreamRegion& region)
 	delete [] regionData->mVerts;
 #endif
 
-	// Because we used static actors only we can just release all actors, they didn't mwpe to other regions
+	// Because we used static actors only we can just release all actors, they didn't move to other regions
 	const PxU32 nbObjects = regionData->mObjects.size();
 	for(PxU32 i=0;i<nbObjects;i++)
 		regionData->mObjects[i]->release();
@@ -488,9 +488,9 @@ void Streamer::update(const PxVec3& playerPos)
 	const PxI32 x1 = PxI32(ceilf(mStreamingBounds.maximum.x/cellSizeX));
 	const PxI32 z1 = PxI32(ceilf(mStreamingBounds.maximum.z/cellSizeZ));
 
-	// Generally speaking when streaming objects in and out of the game world, we want to first remwpe
-	// old objects then add new objects (in this order) to give the system a chance to recycle remwped
-	// entries and use less resources wperall. That's why we split the loop to add objects in two parts.
+	// Generally speaking when streaming objects in and out of the game world, we want to first remove
+	// old objects then add new objects (in this order) to give the system a chance to recycle removed
+	// entries and use less resources overall. That's why we split the loop to add objects in two parts.
 	// The first part below finds currently touched regions and updates their timestamp.
 	for(PxI32 j=z0;j<z1;j++)
 	{
@@ -509,23 +509,23 @@ void Streamer::update(const PxVec3& playerPos)
 		}
 	}
 
-	// This loop checks all regions in the system and remwpes the ones that are neither new
+	// This loop checks all regions in the system and removes the ones that are neither new
 	// (mTimestamp==INVALID_ID) nor persistent (mTimestamp==current timestamp).
 	{
-		PxArray<PxU64> toRemwpe;	// Delayed remwpal to avoid touching the hashmap while we're iterating it
+		PxArray<PxU64> toRemove;	// Delayed removal to avoid touching the hashmap while we're iterating it
 		for(StreamingCache::Iterator iter = mStreamingCache.getIterator(); !iter.done(); ++iter)
 		{
 			if(iter->second.mTimestamp!=mTimestamp && iter->second.mTimestamp!=INVALID_ID)
 			{
-				remwpeRegion(iter->second);
-				toRemwpe.pushBack(iter->second.mKey);
+				removeRegion(iter->second);
+				toRemove.pushBack(iter->second.mKey);
 			}
 		}
 
-		const PxU32 nbToGo = toRemwpe.size();
+		const PxU32 nbToGo = toRemove.size();
 		for(PxU32 i=0;i<nbToGo;i++)
 		{
-			bool b = mStreamingCache.erase(toRemwpe[i]);
+			bool b = mStreamingCache.erase(toRemove[i]);
 			PX_ASSERT(b);
 			PX_UNUSED(b);
 		}
@@ -738,9 +738,9 @@ static void concurrentBuildSteps()
 		for(PxU32 i=0; i<gNbPruners; i++)
 			taskBuildStep[i].setContinuation(&taskWait);
 
-		taskWait.remwpeReference();
+		taskWait.removeReference();
 		for(PxU32 i=0; i<gNbPruners; i++)
-			taskBuildStep[i].remwpeReference();
+			taskBuildStep[i].removeReference();
 
 		SnippetUtils::syncWait(buildStepsComplete);
 		SnippetUtils::syncRelease(buildStepsComplete);

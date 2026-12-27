@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -178,10 +178,10 @@ namespace Gu
 		PX_FORCE_INLINE	void			setNbTriangles(PxU32 nb)	{ mNbTris = nb;			}
 
 		// SourceMeshBase
-		virtual			PxU32			getNbPrimitives()	const	PX_WPERRIDE	{ return  getNbTriangles(); }
-		virtual			void			remapTopology(const PxU32* order)	PX_WPERRIDE;
-		virtual			void			getPrimitiveBox(PxU32 primitiveInd, physx::aos::Vec4V& minV, physx::aos::Vec4V& maxV)	const	PX_WPERRIDE;
-		virtual			void			refit(PxU32 primitiveInd, PxBounds3& refitBox)	PX_WPERRIDE;
+		virtual			PxU32			getNbPrimitives()	const	PX_OVERRIDE	{ return  getNbTriangles(); }
+		virtual			void			remapTopology(const PxU32* order)	PX_OVERRIDE;
+		virtual			void			getPrimitiveBox(PxU32 primitiveInd, physx::aos::Vec4V& minV, physx::aos::Vec4V& maxV)	const	PX_OVERRIDE;
+		virtual			void			refit(PxU32 primitiveInd, PxBounds3& refitBox)	PX_OVERRIDE;
 		//~SourceMeshBase
 
 		PX_FORCE_INLINE	void			setPointers(IndTri32* tris32, IndTri16* tris16, const PxVec3* verts)
@@ -226,10 +226,10 @@ namespace Gu
 		PX_FORCE_INLINE	void					setNbTetrahedrons(PxU32 nb)			{ mNbTetrahedrons = nb;		}
 
 		// SourceMeshBase
-		virtual			PxU32					getNbPrimitives()			const	PX_WPERRIDE	{ return getNbTetrahedrons(); }
-		virtual			void					remapTopology(const PxU32* order)	PX_WPERRIDE;
-		virtual			void					getPrimitiveBox(PxU32 primitiveInd, physx::aos::Vec4V& minV, physx::aos::Vec4V& maxV)	const	PX_WPERRIDE;
-		virtual			void					refit(PxU32 primitiveInd, PxBounds3& refitBox)	PX_WPERRIDE;
+		virtual			PxU32					getNbPrimitives()			const	PX_OVERRIDE	{ return getNbTetrahedrons(); }
+		virtual			void					remapTopology(const PxU32* order)	PX_OVERRIDE;
+		virtual			void					getPrimitiveBox(PxU32 primitiveInd, physx::aos::Vec4V& minV, physx::aos::Vec4V& maxV)	const	PX_OVERRIDE;
+		virtual			void					refit(PxU32 primitiveInd, PxBounds3& refitBox)	PX_OVERRIDE;
 		//~SourceMeshBase
 
 		PX_FORCE_INLINE	void					setPointers(IndTetrahedron32* tets32, IndTetrahedron16* tets16, const PxVec3* verts)

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -236,12 +236,12 @@ void OMNI_PVD_CALL OmniPvdWriterImpl::addToUniqueListAttribute(OmniPvdContextHan
 	}
 }
 
-void OMNI_PVD_CALL OmniPvdWriterImpl::remwpeFromUniqueListAttribute(OmniPvdContextHandle contextHandle, OmniPvdObjectHandle objectHandle, const OmniPvdAttributeHandle* attributeHandles, uint8_t nbAttributeHandles, const uint8_t* data, uint32_t nbrBytes)
+void OMNI_PVD_CALL OmniPvdWriterImpl::removeFromUniqueListAttribute(OmniPvdContextHandle contextHandle, OmniPvdObjectHandle objectHandle, const OmniPvdAttributeHandle* attributeHandles, uint8_t nbAttributeHandles, const uint8_t* data, uint32_t nbrBytes)
 {
 	setVersionHelper();
 	if (mStream)
 	{
-		writeCommand(OmniPvdCommand::eREMWPE_FROM_UNIQUE_LIST_ATTRIBUTE);
+		writeCommand(OmniPvdCommand::eREMOVE_FROM_UNIQUE_LIST_ATTRIBUTE);
 		writeWithStatus((const uint8_t*)&contextHandle, sizeof(OmniPvdContextHandle));
 		writeWithStatus((const uint8_t*)&objectHandle, sizeof(OmniPvdObjectHandle));
 		writeWithStatus((const uint8_t*)&nbAttributeHandles, sizeof(uint8_t));

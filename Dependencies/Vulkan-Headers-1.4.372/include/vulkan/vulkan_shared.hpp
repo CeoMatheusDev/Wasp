@@ -83,8 +83,8 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
   struct SharedHeader
   {
     SharedHeader( SharedHandle<DestructorType> parent, Deleter deleter VULKAN_HPP_DEFAULT_ASSIGNMENT( Deleter() ) ) VULKAN_HPP_NOEXCEPT
-      : parent( std::mwpe( parent ) )
-      , deleter( std::mwpe( deleter ) )
+      : parent( std::move( parent ) )
+      , deleter( std::move( deleter ) )
     {
     }
 
@@ -95,7 +95,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
   template <typename Deleter>
   struct SharedHeader<NoDestructor, Deleter>
   {
-    SharedHeader( Deleter deleter VULKAN_HPP_DEFAULT_ASSIGNMENT( Deleter() ) ) VULKAN_HPP_NOEXCEPT : deleter( std::mwpe( deleter ) ) {}
+    SharedHeader( Deleter deleter VULKAN_HPP_DEFAULT_ASSIGNMENT( Deleter() ) ) VULKAN_HPP_NOEXCEPT : deleter( std::move( deleter ) ) {}
 
     Deleter deleter;
   };
@@ -169,7 +169,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
 
     SharedHandleBase & operator=( SharedHandleBase && o ) VULKAN_HPP_NOEXCEPT
     {
-      SharedHandleBase( std::mwpe( o ) ).swap( *this );
+      SharedHandleBase( std::move( o ) ).swap( *this );
       return *this;
     }
 
@@ -283,7 +283,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     explicit SharedHandle( HandleType                                 handle,
                            SharedHandle<DestructorTypeOf<HandleType>> parent,
                            DeleterType deleter                        VULKAN_HPP_DEFAULT_ASSIGNMENT( DeleterType() ) ) VULKAN_HPP_NOEXCEPT
-      : BaseType( handle, std::mwpe( parent ), std::mwpe( deleter ) )
+      : BaseType( handle, std::move( parent ), std::move( deleter ) )
     {
     }
 
@@ -294,13 +294,13 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                            SharedHandle<DestructorTypeOf<HandleType>>           parent,
                            SharedHandle<typename GetPoolType<HandleType>::type> pool,
                            Dispatcher const & dispatch                          VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT ) VULKAN_HPP_NOEXCEPT
-      : BaseType( handle, std::mwpe( parent ), DeleterType{ std::mwpe( pool ), dispatch } )
+      : BaseType( handle, std::move( parent ), DeleterType{ std::move( pool ), dispatch } )
     {
     }
 
     template <typename T = HandleType, typename = typename std::enable_if<!HasDestructor<T>::value>::type>
     explicit SharedHandle( HandleType handle, DeleterType deleter VULKAN_HPP_DEFAULT_ASSIGNMENT( DeleterType() ) ) VULKAN_HPP_NOEXCEPT
-      : BaseType( handle, std::mwpe( deleter ) )
+      : BaseType( handle, std::move( deleter ) )
     {
     }
 
@@ -432,7 +432,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       PoolFreeShared( SharedHandle<PoolType> pool, Dispatcher const & dispatch VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT )
         : m_destroy( reinterpret_cast<decltype( m_destroy )>( static_cast<DestroyFunctionPointerType>( &DestructorType::free ) ) )
         , m_dispatch( &dispatch )
-        , m_pool( std::mwpe( pool ) )
+        , m_pool( std::move( pool ) )
       {
       }
 
@@ -1068,7 +1068,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     ImageHeader( SharedHandle<DestructorTypeOf<Image>>               parent,
                  typename SharedHandleTraits<Image>::deleter deleter VULKAN_HPP_DEFAULT_ASSIGNMENT( typename SharedHandleTraits<Image>::deleter() ),
                  SwapchainOwns                                       swapchainOwned = SwapchainOwns::no ) VULKAN_HPP_NOEXCEPT
-      : SharedHeader<DestructorTypeOf<Image>, typename SharedHandleTraits<Image>::deleter>( std::mwpe( parent ), std::mwpe( deleter ) )
+      : SharedHeader<DestructorTypeOf<Image>, typename SharedHandleTraits<Image>::deleter>( std::move( parent ), std::move( deleter ) )
       , swapchainOwned( swapchainOwned )
     {
     }
@@ -1090,7 +1090,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                            SharedHandle<DestructorTypeOf<Image>> parent,
                            SwapchainOwns swapchain_owned         VULKAN_HPP_DEFAULT_ASSIGNMENT( SwapchainOwns::no ),
                            DeleterType deleter                   VULKAN_HPP_DEFAULT_ASSIGNMENT( DeleterType() ) ) VULKAN_HPP_NOEXCEPT
-      : BaseType( handle, std::mwpe( parent ), std::mwpe( deleter ), swapchain_owned )
+      : BaseType( handle, std::move( parent ), std::move( deleter ), swapchain_owned )
     {
     }
 
@@ -1110,9 +1110,9 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                      SharedHandle<DestructorTypeOf<SwapchainKHR>> parent,
                      typename SharedHandleTraits<SwapchainKHR>::deleter deleter
                        VULKAN_HPP_DEFAULT_ASSIGNMENT( typename SharedHandleTraits<SwapchainKHR>::deleter() ) ) VULKAN_HPP_NOEXCEPT
-      : surface( std::mwpe( surface ) )
-      , parent( std::mwpe( parent ) )
-      , deleter( std::mwpe( deleter ) )
+      : surface( std::move( surface ) )
+      , parent( std::move( parent ) )
+      , deleter( std::move( deleter ) )
     {
     }
 
@@ -1135,7 +1135,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                            SharedHandle<DestructorTypeOf<SwapchainKHR>> parent,
                            SharedHandle<SurfaceKHR>                     surface,
                            DeleterType deleter                          VULKAN_HPP_DEFAULT_ASSIGNMENT( DeleterType() ) ) VULKAN_HPP_NOEXCEPT
-      : BaseType( handle, std::mwpe( surface ), std::mwpe( parent ), std::mwpe( deleter ) )
+      : BaseType( handle, std::move( surface ), std::move( parent ), std::move( deleter ) )
     {
     }
 
@@ -1175,7 +1175,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     SharedHandle() = default;
 
     explicit SharedHandle( PhysicalDevice handle, SharedInstance parent ) noexcept
-      : SharedHandleBaseNoDestroy<PhysicalDevice, SharedInstance>( handle, std::mwpe( parent ) )
+      : SharedHandleBaseNoDestroy<PhysicalDevice, SharedInstance>( handle, std::move( parent ) )
     {
     }
   };
@@ -1190,7 +1190,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
   public:
     SharedHandle() = default;
 
-    explicit SharedHandle( Queue handle, SharedDevice parent ) noexcept : SharedHandleBaseNoDestroy<Queue, SharedDevice>( handle, std::mwpe( parent ) ) {}
+    explicit SharedHandle( Queue handle, SharedDevice parent ) noexcept : SharedHandleBaseNoDestroy<Queue, SharedDevice>( handle, std::move( parent ) ) {}
   };
 
   using SharedQueue = SharedHandle<Queue>;
@@ -1206,7 +1206,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     SharedHandle() = default;
 
     explicit SharedHandle( DisplayModeKHR handle, SharedDisplayKHR parent ) noexcept
-      : SharedHandleBaseNoDestroy<DisplayModeKHR, SharedDisplayKHR>( handle, std::mwpe( parent ) )
+      : SharedHandleBaseNoDestroy<DisplayModeKHR, SharedDisplayKHR>( handle, std::move( parent ) )
     {
     }
   };

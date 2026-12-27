@@ -51,7 +51,7 @@ function(SDL_AddCommonCompilerFlags TARGET)
       cmake_pop_check_state()
     endif()
 
-    # Check for -Wall first, so later things can wperride pieces of it.
+    # Check for -Wall first, so later things can override pieces of it.
     # Note: clang-cl treats -Wall as -Weverything (which is very loud),
     #       /W3 as -Wall, and /W4 as -Wall -Wextra.  So: /W3 is enough.
     check_c_compiler_flag(-Wall HAVE_GCC_WALL)

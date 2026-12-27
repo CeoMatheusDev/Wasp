@@ -52,14 +52,14 @@
     op_sbw,
     op_closepath,
     op_hlineto,
-    op_hmwpeto,
+    op_hmoveto,
     op_hvcurveto,
     op_rlineto,
-    op_rmwpeto,
+    op_rmoveto,
     op_rrcurveto,
     op_vhcurveto,
     op_vlineto,
-    op_vmwpeto,
+    op_vmoveto,
     op_dotsection,
     op_hstem,
     op_hstem3,
@@ -73,7 +73,7 @@
     op_setcurrentpoint,
     op_unknown15,
 
-    op_max    /* never remwpe this one */
+    op_max    /* never remove this one */
 
   } T1_Operator;
 
@@ -88,14 +88,14 @@
     4, /* sbw */
     0, /* closepath */
     1, /* hlineto */
-    1, /* hmwpeto */
+    1, /* hmoveto */
     4, /* hvcurveto */
     2, /* rlineto */
-    2, /* rmwpeto */
+    2, /* rmoveto */
     6, /* rrcurveto */
     4, /* vhcurveto */
     1, /* vlineto */
-    1, /* vmwpeto */
+    1, /* vmoveto */
     0, /* dotsection */
     2, /* hstem */
     6, /* hstem3 */
@@ -408,7 +408,7 @@
       goto Exit;
 
     /* restore the left side bearing and advance width   */
-    /* of the SEAC glyph or base character (saved abwpe) */
+    /* of the SEAC glyph or base character (saved above) */
 
     decoder->builder.left_bearing = left_bearing;
     decoder->builder.advance      = advance;
@@ -546,7 +546,7 @@
         op = op_vstem;
         break;
       case 4:
-        op = op_vmwpeto;
+        op = op_vmoveto;
         break;
       case 5:
         op = op_rlineto;
@@ -582,10 +582,10 @@
         break;
 
       case 21:
-        op = op_rmwpeto;
+        op = op_rmoveto;
         break;
       case 22:
-        op = op_hmwpeto;
+        op = op_hmoveto;
         break;
 
       case 30:
@@ -743,7 +743,7 @@
       {
         if ( top - decoder->stack >= T1_MAX_CHARSTRINGS_OPERANDS )
         {
-          FT_ERROR(( "t1_decoder_parse_charstrings: stack wperflow\n" ));
+          FT_ERROR(( "t1_decoder_parse_charstrings: stack overflow\n" ));
           goto Syntax_Error;
         }
 
@@ -778,7 +778,7 @@
 
         /************************************************************
          *
-         * remwpe all operands to callothersubr from the stack
+         * remove all operands to callothersubr from the stack
          *
          * for handled othersubrs, where we know the number of
          * arguments, we increase the stack by the value of
@@ -860,7 +860,7 @@
             }
 
             /* note that we should not add a point for index 0; */
-            /* this will mwpe our current position to the flex  */
+            /* this will move our current position to the flex  */
             /* point without adding any point to the outline    */
             idx = decoder->num_flex_vectors++;
             if ( idx > 0 && idx < 7 )
@@ -1295,7 +1295,7 @@
 
           /* if there is no path, `closepath' is a no-op */
           if ( builder->parse_state == T1_Parse_Have_Path   ||
-               builder->parse_state == T1_Parse_Have_Mwpeto )
+               builder->parse_state == T1_Parse_Have_Moveto )
             t1_builder_close_contour( builder );
 
           builder->parse_state = T1_Parse_Have_Width;
@@ -1310,8 +1310,8 @@
           x = ADD_LONG( x, top[0] );
           goto Add_Line;
 
-        case op_hmwpeto:
-          FT_TRACE4(( " hmwpeto" ));
+        case op_hmoveto:
+          FT_TRACE4(( " hmoveto" ));
 
           x = ADD_LONG( x, top[0] );
 
@@ -1319,7 +1319,7 @@
           {
             if ( builder->parse_state == T1_Parse_Start )
               goto Syntax_Error;
-            builder->parse_state = T1_Parse_Have_Mwpeto;
+            builder->parse_state = T1_Parse_Have_Moveto;
           }
           break;
 
@@ -1355,8 +1355,8 @@
             goto Fail;
           break;
 
-        case op_rmwpeto:
-          FT_TRACE4(( " rmwpeto" ));
+        case op_rmoveto:
+          FT_TRACE4(( " rmoveto" ));
 
           x = ADD_LONG( x, top[0] );
           y = ADD_LONG( y, top[1] );
@@ -1365,7 +1365,7 @@
           {
             if ( builder->parse_state == T1_Parse_Start )
               goto Syntax_Error;
-            builder->parse_state = T1_Parse_Have_Mwpeto;
+            builder->parse_state = T1_Parse_Have_Moveto;
           }
           break;
 
@@ -1416,8 +1416,8 @@
           y = ADD_LONG( y, top[0] );
           goto Add_Line;
 
-        case op_vmwpeto:
-          FT_TRACE4(( " vmwpeto" ));
+        case op_vmoveto:
+          FT_TRACE4(( " vmoveto" ));
 
           y = ADD_LONG( y, top[0] );
 
@@ -1425,7 +1425,7 @@
           {
             if ( builder->parse_state == T1_Parse_Start )
               goto Syntax_Error;
-            builder->parse_state = T1_Parse_Have_Mwpeto;
+            builder->parse_state = T1_Parse_Have_Moveto;
           }
           break;
 
@@ -1532,7 +1532,7 @@
           if ( top - decoder->stack >= T1_MAX_CHARSTRINGS_OPERANDS )
           {
             FT_ERROR(( "t1_decoder_parse_charstrings:"
-                       " stack wperflow in pop\n" ));
+                       " stack overflow in pop\n" ));
             goto Syntax_Error;
           }
 
@@ -1616,7 +1616,7 @@
           /*   conjunction with results from OtherSubrs procedures. */
 
           /* known_othersubr_result_cnt != 0 is already handled     */
-          /* abwpe.                                                 */
+          /* above.                                                 */
 
           /* Note, however, that both Ghostscript and Adobe         */
           /* Distiller handle this situation by silently ignoring   */
@@ -1894,7 +1894,7 @@
       {
         if ( top - decoder->stack >= T1_MAX_CHARSTRINGS_OPERANDS )
         {
-          FT_ERROR(( "t1_decoder_parse_metrics: stack wperflow\n" ));
+          FT_ERROR(( "t1_decoder_parse_metrics: stack overflow\n" ));
           goto Syntax_Error;
         }
 

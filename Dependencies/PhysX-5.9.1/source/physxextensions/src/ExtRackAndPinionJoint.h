@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -36,20 +36,20 @@ namespace Ext
 //~PX_SERIALIZATION
 										RackAndPinionJoint(const PxTolerancesScale& /*scale*/, PxRigidActor* actor0, const PxTransform& localFrame0, PxRigidActor* actor1, const PxTransform& localFrame1);
 		// PxRackAndPinionJoint
-		virtual	bool					setJoints(const PxBase* hinge, const PxBase* prismatic)	PX_WPERRIDE;
-		virtual	void					getJoints(const PxBase*& hinge, const PxBase*& prismatic)	const	PX_WPERRIDE;
-		virtual	void					setRatio(float ratio)	PX_WPERRIDE;
-		virtual	float					getRatio()	const	PX_WPERRIDE;
-		virtual	bool					setData(PxU32 nbRackTeeth, PxU32 nbPinionTeeth, float rackLength)	PX_WPERRIDE;
+		virtual	bool					setJoints(const PxBase* hinge, const PxBase* prismatic)	PX_OVERRIDE;
+		virtual	void					getJoints(const PxBase*& hinge, const PxBase*& prismatic)	const	PX_OVERRIDE;
+		virtual	void					setRatio(float ratio)	PX_OVERRIDE;
+		virtual	float					getRatio()	const	PX_OVERRIDE;
+		virtual	bool					setData(PxU32 nbRackTeeth, PxU32 nbPinionTeeth, float rackLength)	PX_OVERRIDE;
 		//~PxRackAndPinionJoint
 
 		// PxConstraintConnector
-		virtual	void*					prepareData()	PX_WPERRIDE
+		virtual	void*					prepareData()	PX_OVERRIDE
 										{
 											updateError();
 											return mData;
 										}
-		virtual PxConstraintSolverPrep	getPrep()	const	PX_WPERRIDE;
+		virtual PxConstraintSolverPrep	getPrep()	const	PX_OVERRIDE;
 		//~PxConstraintConnector
 
 	private:

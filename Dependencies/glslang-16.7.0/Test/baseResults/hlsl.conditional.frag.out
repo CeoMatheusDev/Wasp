@@ -76,7 +76,7 @@ gl_FragCoord origin is upper left
 0:16    Function Parameters: 
 0:?     Sequence
 0:17      Sequence
-0:17        mwpe second child to first child ( temp 4-component vector of float)
+0:17        move second child to first child ( temp 4-component vector of float)
 0:17          'ret' ( temp 4-component vector of float)
 0:17          Test condition and select ( temp 4-component vector of float): no shortcircuit
 0:17            Condition
@@ -123,27 +123,27 @@ gl_FragCoord origin is upper left
 0:27      'input' ( in 4-component vector of float)
 0:?     Sequence
 0:28      Sequence
-0:28        mwpe second child to first child ( temp int)
+0:28        move second child to first child ( temp int)
 0:28          'a' ( temp int)
 0:28          Constant:
 0:28            5 (const int)
 0:29      Sequence
-0:29        mwpe second child to first child ( temp int)
+0:29        move second child to first child ( temp int)
 0:29          'b' ( temp int)
 0:29          Constant:
 0:29            6 (const int)
 0:30      Sequence
-0:30        mwpe second child to first child ( temp int)
+0:30        move second child to first child ( temp int)
 0:30          'c' ( temp int)
 0:30          Constant:
 0:30            7 (const int)
 0:31      Sequence
-0:31        mwpe second child to first child ( temp int)
+0:31        move second child to first child ( temp int)
 0:31          'd' ( temp int)
 0:31          Constant:
 0:31            7 (const int)
 0:32      Sequence
-0:32        mwpe second child to first child ( temp 4-component vector of float)
+0:32        move second child to first child ( temp 4-component vector of float)
 0:32          'ret' ( temp 4-component vector of float)
 0:34          add ( temp 4-component vector of float)
 0:33            add ( temp 4-component vector of float)
@@ -165,35 +165,35 @@ gl_FragCoord origin is upper left
 0:35                'd' ( temp int)
 0:35              'input' ( in 4-component vector of float)
 0:37      Comma ( temp int)
-0:37        mwpe second child to first child ( temp int)
+0:37        move second child to first child ( temp int)
 0:37          'e' ( temp int)
-0:37          mwpe second child to first child ( temp int)
+0:37          move second child to first child ( temp int)
 0:37            'a' ( temp int)
 0:37            Test condition and select ( temp int): no shortcircuit
 0:37              Condition
 0:37              Convert int to bool ( temp bool)
 0:37                'b' ( temp int)
 0:37              true case
-0:37              mwpe second child to first child ( temp int)
+0:37              move second child to first child ( temp int)
 0:37                'c' ( temp int)
 0:37                'd' ( temp int)
 0:37              false case
 0:37              Constant:
 0:37                10 (const int)
-0:37        mwpe second child to first child ( temp int)
+0:37        move second child to first child ( temp int)
 0:37          'b' ( temp int)
 0:37          Test condition and select ( temp int): no shortcircuit
 0:37            Condition
 0:37            Convert int to bool ( temp bool)
 0:37              'a' ( temp int)
 0:37            true case
-0:37            mwpe second child to first child ( temp int)
+0:37            move second child to first child ( temp int)
 0:37              'd' ( temp int)
 0:37              'c' ( temp int)
 0:37            false case
 0:37            Constant:
 0:37              11 (const int)
-0:39      mwpe second child to first child ( temp 4-component vector of float)
+0:39      move second child to first child ( temp 4-component vector of float)
 0:39        'f' ( temp 4-component vector of float)
 0:39        Test condition and select ( temp 4-component vector of float): no shortcircuit
 0:39          Condition
@@ -217,7 +217,7 @@ gl_FragCoord origin is upper left
 0:39              'd' ( temp int)
 0:39            'input' ( in 4-component vector of float)
 0:40      Sequence
-0:40        mwpe second child to first child ( temp uint)
+0:40        move second child to first child ( temp uint)
 0:40          'g' ( temp uint)
 0:40          Test condition and select ( temp uint): no shortcircuit
 0:40            Condition
@@ -233,7 +233,7 @@ gl_FragCoord origin is upper left
 0:40            Constant:
 0:40              0 (const uint)
 0:41      Sequence
-0:41        mwpe second child to first child ( temp uint)
+0:41        move second child to first child ( temp uint)
 0:41          'h' ( temp uint)
 0:41          Test condition and select ( temp uint): no shortcircuit
 0:41            Condition
@@ -249,7 +249,7 @@ gl_FragCoord origin is upper left
 0:41            Constant:
 0:41              0 (const uint)
 0:42      Sequence
-0:42        mwpe second child to first child ( temp uint)
+0:42        move second child to first child ( temp uint)
 0:42          'i' ( temp uint)
 0:42          Test condition and select ( temp uint): no shortcircuit
 0:42            Condition
@@ -265,7 +265,7 @@ gl_FragCoord origin is upper left
 0:42            Constant:
 0:42              1 (const uint)
 0:43      Sequence
-0:43        mwpe second child to first child ( temp uint)
+0:43        move second child to first child ( temp uint)
 0:43          'j' ( temp uint)
 0:43          Convert int to uint ( temp uint)
 0:43            Test condition and select ( temp int): no shortcircuit
@@ -311,10 +311,10 @@ gl_FragCoord origin is upper left
 0:27  Function Definition: PixelShaderFunction( ( temp void)
 0:27    Function Parameters: 
 0:?     Sequence
-0:27      mwpe second child to first child ( temp 4-component vector of float)
+0:27      move second child to first child ( temp 4-component vector of float)
 0:?         'input' ( temp 4-component vector of float)
 0:?         'input' (layout( location=0) in 4-component vector of float)
-0:27      mwpe second child to first child ( temp 4-component vector of float)
+0:27      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:27        Function Call: @PixelShaderFunction(vf4; ( temp 4-component vector of float)
 0:?           'input' ( temp 4-component vector of float)
@@ -404,7 +404,7 @@ gl_FragCoord origin is upper left
 0:16    Function Parameters: 
 0:?     Sequence
 0:17      Sequence
-0:17        mwpe second child to first child ( temp 4-component vector of float)
+0:17        move second child to first child ( temp 4-component vector of float)
 0:17          'ret' ( temp 4-component vector of float)
 0:17          Test condition and select ( temp 4-component vector of float): no shortcircuit
 0:17            Condition
@@ -451,27 +451,27 @@ gl_FragCoord origin is upper left
 0:27      'input' ( in 4-component vector of float)
 0:?     Sequence
 0:28      Sequence
-0:28        mwpe second child to first child ( temp int)
+0:28        move second child to first child ( temp int)
 0:28          'a' ( temp int)
 0:28          Constant:
 0:28            5 (const int)
 0:29      Sequence
-0:29        mwpe second child to first child ( temp int)
+0:29        move second child to first child ( temp int)
 0:29          'b' ( temp int)
 0:29          Constant:
 0:29            6 (const int)
 0:30      Sequence
-0:30        mwpe second child to first child ( temp int)
+0:30        move second child to first child ( temp int)
 0:30          'c' ( temp int)
 0:30          Constant:
 0:30            7 (const int)
 0:31      Sequence
-0:31        mwpe second child to first child ( temp int)
+0:31        move second child to first child ( temp int)
 0:31          'd' ( temp int)
 0:31          Constant:
 0:31            7 (const int)
 0:32      Sequence
-0:32        mwpe second child to first child ( temp 4-component vector of float)
+0:32        move second child to first child ( temp 4-component vector of float)
 0:32          'ret' ( temp 4-component vector of float)
 0:34          add ( temp 4-component vector of float)
 0:33            add ( temp 4-component vector of float)
@@ -493,35 +493,35 @@ gl_FragCoord origin is upper left
 0:35                'd' ( temp int)
 0:35              'input' ( in 4-component vector of float)
 0:37      Comma ( temp int)
-0:37        mwpe second child to first child ( temp int)
+0:37        move second child to first child ( temp int)
 0:37          'e' ( temp int)
-0:37          mwpe second child to first child ( temp int)
+0:37          move second child to first child ( temp int)
 0:37            'a' ( temp int)
 0:37            Test condition and select ( temp int): no shortcircuit
 0:37              Condition
 0:37              Convert int to bool ( temp bool)
 0:37                'b' ( temp int)
 0:37              true case
-0:37              mwpe second child to first child ( temp int)
+0:37              move second child to first child ( temp int)
 0:37                'c' ( temp int)
 0:37                'd' ( temp int)
 0:37              false case
 0:37              Constant:
 0:37                10 (const int)
-0:37        mwpe second child to first child ( temp int)
+0:37        move second child to first child ( temp int)
 0:37          'b' ( temp int)
 0:37          Test condition and select ( temp int): no shortcircuit
 0:37            Condition
 0:37            Convert int to bool ( temp bool)
 0:37              'a' ( temp int)
 0:37            true case
-0:37            mwpe second child to first child ( temp int)
+0:37            move second child to first child ( temp int)
 0:37              'd' ( temp int)
 0:37              'c' ( temp int)
 0:37            false case
 0:37            Constant:
 0:37              11 (const int)
-0:39      mwpe second child to first child ( temp 4-component vector of float)
+0:39      move second child to first child ( temp 4-component vector of float)
 0:39        'f' ( temp 4-component vector of float)
 0:39        Test condition and select ( temp 4-component vector of float): no shortcircuit
 0:39          Condition
@@ -545,7 +545,7 @@ gl_FragCoord origin is upper left
 0:39              'd' ( temp int)
 0:39            'input' ( in 4-component vector of float)
 0:40      Sequence
-0:40        mwpe second child to first child ( temp uint)
+0:40        move second child to first child ( temp uint)
 0:40          'g' ( temp uint)
 0:40          Test condition and select ( temp uint): no shortcircuit
 0:40            Condition
@@ -561,7 +561,7 @@ gl_FragCoord origin is upper left
 0:40            Constant:
 0:40              0 (const uint)
 0:41      Sequence
-0:41        mwpe second child to first child ( temp uint)
+0:41        move second child to first child ( temp uint)
 0:41          'h' ( temp uint)
 0:41          Test condition and select ( temp uint): no shortcircuit
 0:41            Condition
@@ -577,7 +577,7 @@ gl_FragCoord origin is upper left
 0:41            Constant:
 0:41              0 (const uint)
 0:42      Sequence
-0:42        mwpe second child to first child ( temp uint)
+0:42        move second child to first child ( temp uint)
 0:42          'i' ( temp uint)
 0:42          Test condition and select ( temp uint): no shortcircuit
 0:42            Condition
@@ -593,7 +593,7 @@ gl_FragCoord origin is upper left
 0:42            Constant:
 0:42              1 (const uint)
 0:43      Sequence
-0:43        mwpe second child to first child ( temp uint)
+0:43        move second child to first child ( temp uint)
 0:43          'j' ( temp uint)
 0:43          Convert int to uint ( temp uint)
 0:43            Test condition and select ( temp int): no shortcircuit
@@ -639,10 +639,10 @@ gl_FragCoord origin is upper left
 0:27  Function Definition: PixelShaderFunction( ( temp void)
 0:27    Function Parameters: 
 0:?     Sequence
-0:27      mwpe second child to first child ( temp 4-component vector of float)
+0:27      move second child to first child ( temp 4-component vector of float)
 0:?         'input' ( temp 4-component vector of float)
 0:?         'input' (layout( location=0) in 4-component vector of float)
-0:27      mwpe second child to first child ( temp 4-component vector of float)
+0:27      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:27        Function Call: @PixelShaderFunction(vf4; ( temp 4-component vector of float)
 0:?           'input' ( temp 4-component vector of float)

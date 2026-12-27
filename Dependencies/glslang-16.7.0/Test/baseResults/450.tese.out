@@ -16,7 +16,7 @@ ERROR: node is still EOpNull!
 0:11  Function Definition: main( ( global void)
 0:11    Function Parameters: 
 0:13    Sequence
-0:13      mwpe second child to first child ( temp float)
+0:13      move second child to first child ( temp float)
 0:13        direct index ( temp float CullDistance)
 0:13          gl_CullDistance: direct index for structure ( out 3-element array of float CullDistance)
 0:13            'anon@0' ( out block{ out 3-element array of float CullDistance gl_CullDistance})
@@ -57,7 +57,7 @@ ERROR: node is still EOpNull!
 0:11  Function Definition: main( ( global void)
 0:11    Function Parameters: 
 0:13    Sequence
-0:13      mwpe second child to first child ( temp float)
+0:13      move second child to first child ( temp float)
 0:13        direct index ( temp float CullDistance)
 0:13          gl_CullDistance: direct index for structure ( out 3-element array of float CullDistance)
 0:13            'anon@0' ( out block{ out 3-element array of float CullDistance gl_CullDistance})

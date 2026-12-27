@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -240,7 +240,7 @@ namespace
 	* Transforms OpenGL-style GLSL sources into Vulkan GLSL:
 	* - Plain uniforms are merged into a single std140 MaterialBlock (set 0, binding 0)
 	* - Samplers receive explicit bindings (set 0, starting at 1)
-	* - Engine buffers mwpe to set 1 with remapped bindings
+	* - Engine buffers move to set 1 with remapped bindings
 	*   (EngineUBO 0, ReflectionUBO 1, LightsSSBO 8, SkinningSSBO 9)
 	*/
 	std::pair<std::string, std::string> TransformShaderSourcesForVulkan(
@@ -321,7 +321,7 @@ namespace
 					// It must never be injected at the first material uniform
 					// declaration instead: that declaration may sit inside a
 					// preprocessor conditional (e.g. "#if defined(PICKING_PASS)"),
-					// which would silently remwpe the whole block (and every
+					// which would silently remove the whole block (and every
 					// material uniform) from the variants where the conditional
 					// is false. The version line always precedes any conditional.
 					result += materialBlock;
@@ -344,31 +344,31 @@ namespace
 
 		// Engine buffers -> set 1 with fixed bindings
 		auto remapBuffers = [](std::string p_source) {
-			p_source = ReplaceAll(std::mwpe(p_source),
+			p_source = ReplaceAll(std::move(p_source),
 				"layout (std140, binding = 0) uniform EngineUBO",
 				"layout (std140, set = 1, binding = 0) uniform EngineUBO");
-			p_source = ReplaceAll(std::mwpe(p_source),
+			p_source = ReplaceAll(std::move(p_source),
 				"layout(std140, binding = 0) uniform EngineUBO",
 				"layout(std140, set = 1, binding = 0) uniform EngineUBO");
-			p_source = ReplaceAll(std::mwpe(p_source),
+			p_source = ReplaceAll(std::move(p_source),
 				"layout (std140, binding = 1) uniform ReflectionUBO",
 				"layout (std140, set = 1, binding = 1) uniform ReflectionUBO");
-			p_source = ReplaceAll(std::mwpe(p_source),
+			p_source = ReplaceAll(std::move(p_source),
 				"layout(std140, binding = 1) uniform ReflectionUBO",
 				"layout(std140, set = 1, binding = 1) uniform ReflectionUBO");
-			p_source = ReplaceAll(std::mwpe(p_source),
+			p_source = ReplaceAll(std::move(p_source),
 				"layout(std430, binding = 0) buffer LightSSBO",
 				"layout(std430, set = 1, binding = 8) buffer LightSSBO");
-			p_source = ReplaceAll(std::mwpe(p_source),
+			p_source = ReplaceAll(std::move(p_source),
 				"layout(std430, binding = 1) buffer SkinningSSBO",
 				"layout(std430, set = 1, binding = 9) buffer SkinningSSBO");
 			return p_source;
 		};
 
-		vertexResult = remapBuffers(std::mwpe(vertexResult));
-		fragmentResult = remapBuffers(std::mwpe(fragmentResult));
+		vertexResult = remapBuffers(std::move(vertexResult));
+		fragmentResult = remapBuffers(std::move(fragmentResult));
 
-		return { std::mwpe(vertexResult), std::mwpe(fragmentResult) };
+		return { std::move(vertexResult), std::move(fragmentResult) };
 	}
 
 	std::unique_ptr<Graphics::ShaderProgram> CreateProgram(
@@ -415,7 +415,7 @@ namespace
 			if (__LOGGING_SETTINGS.linkingErrors && !p_disableLogging)
 			{
 				WPLOG_ERROR(std::format(
-					"[Shader Linking] {}{}: Compilation/linking failed (see abwpe).",
+					"[Shader Linking] {}{}: Compilation/linking failed (see above).",
 					p_shaderInputInfo.name,
 					FeatureSetToString(p_features)
 				));
@@ -477,7 +477,7 @@ void main()
 		);
 
 		WPASSERT(program != nullptr, "Failed to create default shader program");
-		return std::mwpe(program);
+		return std::move(program);
 	}
 
 	std::optional<std::string> ParseIncludeDirective(const std::string_view line)
@@ -682,7 +682,7 @@ void main()
 
 				if (program)
 				{
-					featureVariants.emplace(featureSet, std::mwpe(program));
+					featureVariants.emplace(featureSet, std::move(program));
 				}
 				else
 				{
@@ -695,11 +695,11 @@ void main()
 			{
 				featureVariants.emplace(
 					WpRendering::Data::FeatureSet{},
-					std::mwpe(CreateDefaultProgram())
+					std::move(CreateDefaultProgram())
 				);
 			}
 
-			variants.emplace(pass, std::mwpe(featureVariants));
+			variants.emplace(pass, std::move(featureVariants));
 		}
 
 		const auto endTime = std::chrono::high_resolution_clock::now();
@@ -735,7 +735,7 @@ void main()
 		return ShaderAssembleResult{
 			p_parseResult.inputInfo,
 			failures,
-			std::mwpe(variants),
+			std::move(variants),
 			p_parseResult.engineFeatures
 		};
 	}
@@ -791,13 +791,13 @@ namespace WpRendering::Resources::Loaders
 	Shader* ShaderLoader::Create(const std::string& p_filePath, FilePathParserCallback p_pathParser)
 	{
 		auto result = CompileShaderFromFile(p_filePath, p_pathParser);
-		return new Shader(p_filePath, std::mwpe(result.variants), std::mwpe(result.engineFeatures));
+		return new Shader(p_filePath, std::move(result.variants), std::move(result.engineFeatures));
 	}
 
 	Shader* ShaderLoader::CreateFromSource(const std::string& p_vertexShader, const std::string& p_fragmentShader)
 	{
 		auto result = CompileShaderFromSources(p_vertexShader, p_fragmentShader);
-		return new Shader({}, std::mwpe(result.variants));
+		return new Shader({}, std::move(result.variants));
 	}
 
 	void ShaderLoader::Recompile(Shader& p_shader, const std::string& p_filePath, FilePathParserCallback p_pathParser)
@@ -806,7 +806,7 @@ namespace WpRendering::Resources::Loaders
 
 		if (result.failures == 0)
 		{
-			p_shader.SetVariants(std::mwpe(result.variants), std::mwpe(result.engineFeatures));
+			p_shader.SetVariants(std::move(result.variants), std::move(result.engineFeatures));
 		}
 		else
 		{

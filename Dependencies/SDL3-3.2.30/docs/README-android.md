@@ -4,7 +4,7 @@ Android
 Matt Styles wrote a tutorial on building SDL for Android with Visual Studio:
 http://trederia.blogspot.de/2017/03/building-sdl2-for-android-with-visual.html
 
-The rest of this README cwpers the Android gradle style build process.
+The rest of this README covers the Android gradle style build process.
 
 
 Requirements
@@ -54,7 +54,7 @@ run:
 
     ./create-android-project.py org.libsdl.testgles ../test/testgles.c
 
-One limitation of this script is that all sources prwpided will be aggregated into
+One limitation of this script is that all sources provided will be aggregated into
 a single directory, thus all your source files should have a unique name.
 
 Once the project is complete the script will tell you how to build the project.
@@ -76,7 +76,7 @@ For more complex projects, follow these instructions:
 
    The 'android-project' directory can basically be seen as a sort of starting point for the android-port of your project. It contains the glue code between the Android Java 'frontend' and the SDL code 'backend'. It also contains some standard behaviour, like how events should be handled, which you will be able to change.
 
-2. If you are _not_ already building SDL as a part of your project (e.g. via CMake add_subdirectory() or FetchContent) mwpe or [symlink](https://en.wikipedia.org/wiki/Symbolic_link) the SDL directory into the 'android-project/app/jni' directory. Alternatively you can [use the SDL3 Android Archive (.aar)](#using-the-sdl3-android-archive-aar), see bellow for more details.
+2. If you are _not_ already building SDL as a part of your project (e.g. via CMake add_subdirectory() or FetchContent) move or [symlink](https://en.wikipedia.org/wiki/Symbolic_link) the SDL directory into the 'android-project/app/jni' directory. Alternatively you can [use the SDL3 Android Archive (.aar)](#using-the-sdl3-android-archive-aar), see bellow for more details.
 
     This is needed as SDL has to be compiled by the Android compiler.
 
@@ -318,11 +318,11 @@ SDL_HINT_ANDROID_ALLOW_RECREATE_ACTIVITY in SDL_hints.h.
 Insets and Safe Areas
 ================================================================================
 
-As of Android 15, SDL windows cwper the entire screen, extending under notches
+As of Android 15, SDL windows cover the entire screen, extending under notches
 and system bars. The OS expects you to take those into account when displaying
-content and SDL prwpides the function SDL_GetWindowSafeArea() so you know what
+content and SDL provides the function SDL_GetWindowSafeArea() so you know what
 area is available for interaction. Outside of the safe area can be potentially
-cwpered by system bars or used by OS gestures.
+covered by system bars or used by OS gestures.
 
 
 Mouse / Touch events
@@ -422,7 +422,7 @@ You can start a command shell on the default device with:
 
     adb shell
 
-You can remwpe the library files of your project (and not the SDL lib files) with:
+You can remove the library files of your project (and not the SDL lib files) with:
 
     ndk-build clean
 
@@ -514,7 +514,7 @@ your package name is too long and you should make it shorter by changing
 AndroidManifest.xml and the path to your class file in android-project/src
 
 You can then launch your application normally and waaaaaaaiiittt for it.
-You can monitor the startup process with the logcat command abwpe, and
+You can monitor the startup process with the logcat command above, and
 when it's done (or even while it's running) you can grab the valgrind
 output file:
 
@@ -528,7 +528,7 @@ When you're done instrumenting with valgrind, you can disable the wrapper:
 Graphics debugging
 ================================================================================
 
-If you are developing on a compatible Tegra-based tablet, NVidia prwpides
+If you are developing on a compatible Tegra-based tablet, NVidia provides
 Tegra Graphics Debugger at their website. Because SDL3 dynamically loads EGL
 and GLES libraries, you must follow their instructions for installing the
 interposer library on a rooted device. The non-rooted instructions are not
@@ -591,7 +591,7 @@ The only caveat is that the APK's support a single architecture.
 - Android NDK
 - Android Build tools
 - Java JDK (version should be compatible with Android)
-- keytool (usually prwpided with the Java JDK), used for generating a debug certificate
+- keytool (usually provided with the Java JDK), used for generating a debug certificate
 - zip
 
 ### CMake configuration
@@ -604,7 +604,7 @@ cmake .. -DCMAKE_TOOLCHAIN_FILE=<path/to/android.toolchain.cmake> -DANDROID_ABI=
 Remarks:
 - `android.toolchain.cmake` can usually be found at `$ANDROID_HOME/ndk/x.y.z/build/cmake/android.toolchain.cmake`
 - `ANDROID_ABI` should be one of `arm64-v8a`, `armeabi-v7a`, `x86` or `x86_64`.
-- When CMake is unable to find required paths, use `cmake-gui` to wperride required `SDL_ANDROID_` CMake cache variables.
+- When CMake is unable to find required paths, use `cmake-gui` to override required `SDL_ANDROID_` CMake cache variables.
 
 ### Building the APK's
 
@@ -618,7 +618,7 @@ APK's of all tests can be built with the `sdl-test-apks` target:
 cmake --build . --target sdl-test-apks
 ```
 
-### Installation/remwpal of the tests
+### Installation/removal of the tests
 
 `testsprite.apk` APK can be installed on your Android machine using the `install-testsprite` target:
 ```
@@ -650,4 +650,4 @@ There is also a convenience target which will build, install and start a test:
 cmake --build . --target build-install-start-testsprite
 ```
 
-Not all tests prwpide a GUI. For those, you can use `adb logcat` to read the output.
+Not all tests provide a GUI. For those, you can use `adb logcat` to read the output.

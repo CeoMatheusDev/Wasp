@@ -111,7 +111,7 @@ GL_AMD_gpu_shader_half_float
 GL_EXT_shader_explicit_arithmetic_types
 GL_NV_gpu_shader5
 GL_EXT_shader_explicit_arithmetic_types_float16
-ERROR: 0:94: 'func2' : no matching wperloaded function found 
+ERROR: 0:94: 'func2' : no matching overloaded function found 
 ERROR: 0:100: '' :  syntax error, unexpected IDENTIFIER
 ERROR: 28 compilation errors.  No code generated.
 

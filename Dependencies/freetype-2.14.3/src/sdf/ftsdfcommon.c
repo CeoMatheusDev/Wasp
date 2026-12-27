@@ -92,7 +92,7 @@
    * [Note]: This function should only be used after converting the
    *         16.16 signed distance values to `FT_SDFFormat`.  If that
    *         conversion has not been done, then simply invert the sign
-   *         and use the abwpe function to pack the values.
+   *         and use the above function to pack the values.
    */
   FT_LOCAL_DEF( FT_SDFFormat )
   invert_sign( FT_SDFFormat  dist )

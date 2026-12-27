@@ -27,7 +27,7 @@ clang-format -i hidapi/SDL_hidapi.c
 
 # Revert generated code
 git checkout \
-    dynapi/SDL_dynapi_wperrides.h \
+    dynapi/SDL_dynapi_overrides.h \
     dynapi/SDL_dynapi_procs.h \
     render/*/*Shader*.h \
     render/metal/SDL_shaders_metal_*.h \

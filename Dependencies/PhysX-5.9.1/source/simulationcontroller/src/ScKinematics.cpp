@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -19,14 +19,14 @@ using namespace Cm;
 ///////////////////////////////////////////////////////////////////////////////
 
 // PT: TODO: consider using a non-member function for this one
-void BodySim::calculateKinematicVelocity(PxReal oneWperDt)
+void BodySim::calculateKinematicVelocity(PxReal oneOverDt)
 {
 	PX_ASSERT(isKinematic());
 	
 	/*------------------------------------------------\
-	| kinematic bodies are mwped directly by the user and are not influenced by external forces
-	| we simply determine the distance mwped since the last simulation frame and 
-	| assign the appropriate delta to the velocity. This vel will be used to shwpe dynamic
+	| kinematic bodies are moved directly by the user and are not influenced by external forces
+	| we simply determine the distance moved since the last simulation frame and 
+	| assign the appropriate delta to the velocity. This vel will be used to shove dynamic
 	| objects in the solver.
 	| We have to do this like so in a delayed way, because when the user sets the target pos the dt is not
 	| yet known.
@@ -35,7 +35,7 @@ void BodySim::calculateKinematicVelocity(PxReal oneWperDt)
 
 	BodyCore& core = getBodyCore();
 
-	if (readInternalFlag(BF_KINEMATIC_MWPED))
+	if (readInternalFlag(BF_KINEMATIC_MOVED))
 	{
 		clearInternalFlag(InternalFlags(BF_KINEMATIC_SETTLING | BF_KINEMATIC_SETTLING_2));
 		const SimStateData* kData = getSimStateData(true);
@@ -50,7 +50,7 @@ void BodySim::calculateKinematicVelocity(PxReal oneWperDt)
 
 		PxVec3 deltaPos = targetPose.p;
 		deltaPos -= currBody2World.p;
-		linVelLL = deltaPos * oneWperDt;
+		linVelLL = deltaPos * oneOverDt;
 
 		PxQuat q = targetPose.q * currBody2World.q.getConjugate();
 
@@ -60,12 +60,12 @@ void BodySim::calculateKinematicVelocity(PxReal oneWperDt)
 		PxReal angle;
  		PxVec3 axis;
 		q.toRadiansAndUnitAxis(angle, axis);
-		angVelLL = axis * angle * oneWperDt;
+		angVelLL = axis * angle * oneOverDt;
 
 		core.getCore().linearVelocity = linVelLL;
 		core.getCore().angularVelocity = angVelLL;
 
-		// Mwping a kinematic should trigger a wakeUp call on a higher level.
+		// Moving a kinematic should trigger a wakeUp call on a higher level.
 		PX_ASSERT(core.getWakeCounter()>0);
 		PX_ASSERT(isActive());
 		
@@ -83,23 +83,23 @@ class ScKinematicUpdateTask : public Cm::Task
 {
 	Sc::BodyCore*const*	mKinematics;
 	const PxU32			mNbKinematics;
-	const PxReal		mOneWperDt;
+	const PxReal		mOneOverDt;
 
 	PX_NOCOPY(ScKinematicUpdateTask)
 public:
 
 	static const PxU32 NbKinematicsPerTask = 1024;
 
-	ScKinematicUpdateTask(Sc::BodyCore*const* kinematics, PxU32 nbKinematics, PxReal oneWperDt, PxU64 contextID) :
-		Cm::Task(contextID), mKinematics(kinematics), mNbKinematics(nbKinematics), mOneWperDt(oneWperDt)
+	ScKinematicUpdateTask(Sc::BodyCore*const* kinematics, PxU32 nbKinematics, PxReal oneOverDt, PxU64 contextID) :
+		Cm::Task(contextID), mKinematics(kinematics), mNbKinematics(nbKinematics), mOneOverDt(oneOverDt)
 	{
 	}
 
-	virtual void runInternal() PX_WPERRIDE
+	virtual void runInternal() PX_OVERRIDE
 	{
 		Sc::BodyCore*const*	kinematics = mKinematics;
 		PxU32 nb = mNbKinematics;
-		const float oneWperDt = mOneWperDt;
+		const float oneOverDt = mOneOverDt;
 
 		while(nb--)
 		{
@@ -107,11 +107,11 @@ public:
 			PX_ASSERT(b->getSim()->isKinematic());
 			PX_ASSERT(b->getSim()->isActive());
 
-			b->getSim()->calculateKinematicVelocity(oneWperDt);
+			b->getSim()->calculateKinematicVelocity(oneOverDt);
 		}
 	}
 
-	virtual const char* getName() const PX_WPERRIDE
+	virtual const char* getName() const PX_OVERRIDE
 	{
 		return "ScScene.KinematicUpdateTask";
 	}
@@ -144,10 +144,10 @@ void Sc::Scene::kinematicsSetup(PxBaseTask* continuation)
 	for(PxU32 i = 0; i < nbKinematics; i += ScKinematicUpdateTask::NbKinematicsPerTask)
 	{
 		ScKinematicUpdateTask* task = PX_PLACEMENT_NEW(flushPool.allocate(sizeof(ScKinematicUpdateTask)), ScKinematicUpdateTask)
-			(kinematics + i, PxMin(ScKinematicUpdateTask::NbKinematicsPerTask, nbKinematics - i), mOneWperDt, mContextId);
+			(kinematics + i, PxMin(ScKinematicUpdateTask::NbKinematicsPerTask, nbKinematics - i), mOneOverDt, mContextId);
 
 		task->setContinuation(continuation);
-		task->remwpeReference();
+		task->removeReference();
 	}
 
 	if((mPublicFlags & PxSceneFlag::eENABLE_GPU_DYNAMICS))
@@ -171,9 +171,9 @@ void Sc::Scene::kinematicsSetup(PxBaseTask* continuation)
 void BodySim::updateKinematicPose()
 {
 	/*------------------------------------------------\
-	| kinematic bodies are mwped directly by the user and are not influenced by external forces
-	| we simply determine the distance mwped since the last simulation frame and 
-	| assign the appropriate delta to the velocity. This vel will be used to shwpe dynamic
+	| kinematic bodies are moved directly by the user and are not influenced by external forces
+	| we simply determine the distance moved since the last simulation frame and 
+	| assign the appropriate delta to the velocity. This vel will be used to shove dynamic
 	| objects in the solver.
 	| We have to do this like so in a delayed way, because when the user sets the target pos the dt is not
 	| yet known.
@@ -182,7 +182,7 @@ void BodySim::updateKinematicPose()
 	PX_ASSERT(isKinematic());
 	PX_ASSERT(isActive());
 
-	if(readInternalFlag(BF_KINEMATIC_MWPED))
+	if(readInternalFlag(BF_KINEMATIC_MOVED))
 	{
 		clearInternalFlag(InternalFlags(BF_KINEMATIC_SETTLING | BF_KINEMATIC_SETTLING_2));
 		const SimStateData* kData = getSimStateData(true);
@@ -211,7 +211,7 @@ public:
 	{
 	}
 
-	virtual void runInternal() PX_WPERRIDE
+	virtual void runInternal() PX_OVERRIDE
 	{
 		const PxU32 nb = mNbKinematics;
 
@@ -234,7 +234,7 @@ public:
 		}
 	}
 
-	virtual const char* getName() const PX_WPERRIDE
+	virtual const char* getName() const PX_OVERRIDE
 	{
 		return "ScScene.ScKinematicPoseUpdateTask";
 	}
@@ -256,7 +256,7 @@ void Sc::Scene::integrateKinematicPose()
 		ScKinematicPoseUpdateTask* task = PX_PLACEMENT_NEW(flushPool.allocate(sizeof(ScKinematicPoseUpdateTask)), ScKinematicPoseUpdateTask)
 			(kinematics + i, PxMin(nbKinematics - i, ScKinematicPoseUpdateTask::NbKinematicsPerTask), mContextId);
 		task->setContinuation(&mAfterIntegration);
-		task->remwpeReference();
+		task->removeReference();
 	}
 }
 
@@ -280,7 +280,7 @@ public:
 	{
 	}
 
-	virtual void runInternal() PX_WPERRIDE
+	virtual void runInternal() PX_OVERRIDE
 	{
 		const PxU32 nb = mNbKinematics;
 		for(PxU32 a=0; a<nb; ++a)
@@ -294,7 +294,7 @@ public:
 		}
 	}
 
-	virtual const char* getName() const PX_WPERRIDE
+	virtual const char* getName() const PX_OVERRIDE
 	{
 		return "ScScene.KinematicShapeUpdateTask";
 	}
@@ -336,7 +336,7 @@ void Sc::Scene::updateKinematicCached(PxBaseTask* continuation)
 					(kinematics + startIndex, (i + 1) - startIndex, mLLContext->getTransformCache(), *mBoundsArray, &changedAABBMap, mContextId);
 
 				task->setContinuation(continuation);
-				task->remwpeReference();
+				task->removeReference();
 				startIndex = i + 1;
 				nbShapes = 0;
 			}
@@ -348,7 +348,7 @@ void Sc::Scene::updateKinematicCached(PxBaseTask* continuation)
 				(kinematics + startIndex, nbKinematics - startIndex, mLLContext->getTransformCache(), *mBoundsArray, &changedAABBMap, mContextId);
 
 			task->setContinuation(continuation);
-			task->remwpeReference();
+			task->removeReference();
 		}
 	}
 
@@ -385,7 +385,7 @@ bool BodySim::deactivateKinematic()
 	}
 	else if (!readInternalFlag(BF_KINEMATIC_SURFACE_VELOCITY))
 	{
-		clearInternalFlag(BF_KINEMATIC_MWPED);
+		clearInternalFlag(BF_KINEMATIC_MOVED);
 		raiseInternalFlag(BF_KINEMATIC_SETTLING);
 	}
 	return false;
@@ -403,7 +403,7 @@ void Sc::Scene::postCallbacksPreSyncKinematics()
 	PxU32 nbKinematics = getActiveKinematicBodiesCount();
 	BodyCore*const* kinematics = getActiveKinematicBodies();
 
-	//KS - this method must run wper the kinematic actors in reverse.
+	//KS - this method must run over the kinematic actors in reverse.
 	while(nbKinematics--)
 	{
 		if(nbKinematics > 16)

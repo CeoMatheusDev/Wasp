@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -37,35 +37,35 @@ public:
 	virtual										~NpDeformableSurfaceMaterial();
 
 	// PxBase
-	virtual		void							release()	PX_WPERRIDE;
+	virtual		void							release()	PX_OVERRIDE;
 	//~PxBase
 
 	// PxRefCounted
-	virtual		void							acquireReference()	PX_WPERRIDE;
-	virtual		PxU32							getReferenceCount() const	PX_WPERRIDE;
-	virtual		void							onRefCountZero()	PX_WPERRIDE;
+	virtual		void							acquireReference()	PX_OVERRIDE;
+	virtual		PxU32							getReferenceCount() const	PX_OVERRIDE;
+	virtual		void							onRefCountZero()	PX_OVERRIDE;
 	//~PxRefCounted
 
 	// PxDeformableMaterial
-	virtual		void							setYoungsModulus(PxReal young)	PX_WPERRIDE;
-	virtual		PxReal							getYoungsModulus() const	PX_WPERRIDE;
-	virtual		void							setPoissons(PxReal poisson)	PX_WPERRIDE;
-	virtual		PxReal							getPoissons() const	PX_WPERRIDE;
-	virtual		void							setDynamicFriction(PxReal threshold)	PX_WPERRIDE;
-	virtual		PxReal							getDynamicFriction() const	PX_WPERRIDE;
+	virtual		void							setYoungsModulus(PxReal young)	PX_OVERRIDE;
+	virtual		PxReal							getYoungsModulus() const	PX_OVERRIDE;
+	virtual		void							setPoissons(PxReal poisson)	PX_OVERRIDE;
+	virtual		PxReal							getPoissons() const	PX_OVERRIDE;
+	virtual		void							setDynamicFriction(PxReal threshold)	PX_OVERRIDE;
+	virtual		PxReal							getDynamicFriction() const	PX_OVERRIDE;
 	//~PxDeformableMaterial
 
 	// PxDeformableSurfaceMaterial
-	virtual		void							setThickness(PxReal thickness)	PX_WPERRIDE;
-	virtual		PxReal							getThickness() const	PX_WPERRIDE;
-	virtual		void							setBendingStiffness(PxReal bendingStiffness)	PX_WPERRIDE;
-	virtual		PxReal							getBendingStiffness() const	PX_WPERRIDE;
+	virtual		void							setThickness(PxReal thickness)	PX_OVERRIDE;
+	virtual		PxReal							getThickness() const	PX_OVERRIDE;
+	virtual		void							setBendingStiffness(PxReal bendingStiffness)	PX_OVERRIDE;
+	virtual		PxReal							getBendingStiffness() const	PX_OVERRIDE;
 	//~PxDeformableSurfaceMaterial
 
-	virtual		void							setElasticityDamping(PxReal damping)	PX_WPERRIDE;
-	virtual		PxReal							getElasticityDamping() const	PX_WPERRIDE;
-	virtual		void							setBendingDamping(PxReal bendingDamping)	PX_WPERRIDE;
-	virtual		PxReal							getBendingDamping() const	PX_WPERRIDE;
+	virtual		void							setElasticityDamping(PxReal damping)	PX_OVERRIDE;
+	virtual		PxReal							getElasticityDamping() const	PX_OVERRIDE;
+	virtual		void							setBendingDamping(PxReal bendingDamping)	PX_OVERRIDE;
+	virtual		PxReal							getBendingDamping() const	PX_OVERRIDE;
 
 	PX_FORCE_INLINE static void					getMaterialIndices(PxDeformableSurfaceMaterial*const* materials, PxU16* materialIndices, PxU32 materialCount);
 

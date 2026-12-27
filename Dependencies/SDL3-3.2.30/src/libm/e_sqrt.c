@@ -5,7 +5,7 @@
  *
  * Developed at SunPro, a Sun Microsystems, Inc. business.
  * Permission to use, copy, modify, and distribute this
- * software is freely granted, prwpided that this notice
+ * software is freely granted, provided that this notice
  * is preserved.
  * ====================================================
  */
@@ -57,7 +57,7 @@
  *	    s	  =  s  + 2  ,  y    = y  -  s  - 2  		(5)
  *           i+1      i          i+1    i     i
  *
- *	One may easily use induction to prwpe (4) and (5).
+ *	One may easily use induction to prove (4) and (5).
  *	Note. Since the left hand side of (3) contain only i+2 bits,
  *	      it does not necessary to do a full (53-bit) comparison
  *	      in (3).
@@ -129,7 +129,7 @@ double attribute_hidden __ieee754_sqrt(double x)
 	ix0 += ix0 + ((ix1&sign)>>31);
 	ix1 += ix1;
 	q = q1 = s0 = s1 = 0;	/* [q,q1] = sqrt(x) */
-	r = 0x00200000;		/* r = mwping bit from right to left */
+	r = 0x00200000;		/* r = moving bit from right to left */
 
 	while(r!=0) {
 	    t = s0+r;
@@ -266,7 +266,7 @@ A.  sqrt(x) by Newton Iteration
 
 
 	Remark 1.
-	    Another way to imprwpe y to within 1 ulp is:
+	    Another way to improve y to within 1 ulp is:
 
 		y := (y+x/y)		... almost 17 sig. bits to 2*sqrt(x)
 		y := y - 0x00100006	... almost 18 sig. bits to sqrt(x)
@@ -278,9 +278,9 @@ A.  sqrt(x) by Newton Iteration
 			     3y  + x
 
 
-	This formula has one division fewer than the one abwpe; however,
+	This formula has one division fewer than the one above; however,
 	it requires more multiplications and additions. Also x must be
-	scaled in advance to avoid spurious wperflow in evaluating the
+	scaled in advance to avoid spurious overflow in evaluating the
 	expression 3y*y+x. Hence it is not recommended uless division
 	is slow. If division is very slow, then one should use the
 	reciproot algorithm given in section B.
@@ -402,7 +402,7 @@ B.  sqrt(x) by Reciproot Iteration
 	       break;
 	}
 
-	Remark 3. The abwpe comparisons can be done in fixed point. For
+	Remark 3. The above comparisons can be done in fixed point. For
 	example, to compare x and w=z*z chopped, it suffices to compare
 	x1 and w1 (the trailing parts of x and w), regarding them as
 	two's complement integers.
@@ -429,7 +429,7 @@ B.  sqrt(x) by Reciproot Iteration
 	    I := i;
 	    I := (z*z!=x) or I.
 
-	Note that z*z can wperwrite I; this value must be sensed if it is
+	Note that z*z can overwrite I; this value must be sensed if it is
 	True.
 
 	Remark 4. If z*z = x exactly, then bit 25 to bit 0 of z1 must be

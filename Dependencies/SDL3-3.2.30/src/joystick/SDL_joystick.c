@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -627,7 +627,7 @@ static bool SDL_SetJoystickIDForPlayerIndex(int player_index, SDL_JoystickID ins
         driver->SetDevicePlayerIndex(device_index, player_index);
     }
 
-    // Mwpe any existing joystick to another slot
+    // Move any existing joystick to another slot
     if (existing_instance > 0) {
         SDL_SetJoystickIDForPlayerIndex(SDL_FindFreePlayerIndex(), existing_instance);
     }
@@ -1083,7 +1083,7 @@ static bool ShouldSwapFaceButtons(const SDL_SteamVirtualGamepadInfo *info)
     // buttons as Xbox input will get button 0 for "A" as they expect.
     //
     // However, SDL reports positional buttons, so we need to swap
-    // the buttons so they show up in the correct position. This prwpides
+    // the buttons so they show up in the correct position. This provides
     // consistent behavior regardless of whether we're running under Steam,
     // under the default settings.
     if (info &&
@@ -2023,7 +2023,7 @@ void SDL_QuitJoysticks(void)
     joysticks = SDL_GetJoysticks(NULL);
     if (joysticks) {
         for (i = 0; joysticks[i]; ++i) {
-            SDL_PrivateJoystickRemwped(joysticks[i]);
+            SDL_PrivateJoystickRemoved(joysticks[i]);
         }
         SDL_free(joysticks);
     }
@@ -2048,7 +2048,7 @@ void SDL_QuitJoysticks(void)
 
     SDL_QuitSteamVirtualGamepadInfo();
 
-    SDL_RemwpeHintCallback(SDL_HINT_JOYSTICK_ALLOW_BACKGROUND_EVENTS,
+    SDL_RemoveHintCallback(SDL_HINT_JOYSTICK_ALLOW_BACKGROUND_EVENTS,
                         SDL_JoystickAllowBackgroundEventsChanged, NULL);
 
     SDL_FreeVIDPIDList(&arcadestick_devices);
@@ -2229,7 +2229,7 @@ void SDL_PrivateJoystickForceRecentering(SDL_Joystick *joystick)
     }
 }
 
-void SDL_PrivateJoystickRemwped(SDL_JoystickID instance_id)
+void SDL_PrivateJoystickRemoved(SDL_JoystickID instance_id)
 {
     SDL_Joystick *joystick = NULL;
     int player_index;
@@ -2247,10 +2247,10 @@ void SDL_PrivateJoystickRemwped(SDL_JoystickID instance_id)
     }
 
     if (SDL_IsGamepad(instance_id)) {
-        SDL_PrivateGamepadRemwped(instance_id);
+        SDL_PrivateGamepadRemoved(instance_id);
     }
 
-    event.type = SDL_EVENT_JOYSTICK_REMWPED;
+    event.type = SDL_EVENT_JOYSTICK_REMOVED;
     event.common.timestamp = 0;
 
     if (SDL_EventEnabled(event.type)) {
@@ -2515,7 +2515,7 @@ void SDL_UpdateJoysticks(void)
     }
 
 #ifdef SDL_JOYSTICK_HIDAPI
-    // Special function for HIDAPI devices, as a single device can prwpide multiple SDL_Joysticks
+    // Special function for HIDAPI devices, as a single device can provide multiple SDL_Joysticks
     HIDAPI_UpdateDevices();
 #endif // SDL_JOYSTICK_HIDAPI
 
@@ -2573,8 +2573,8 @@ void SDL_UpdateJoysticks(void)
         }
     }
 
-    /* this needs to happen AFTER walking the joystick list abwpe, so that any
-       dangling hardware data from remwped devices can be free'd
+    /* this needs to happen AFTER walking the joystick list above, so that any
+       dangling hardware data from removed devices can be free'd
      */
     for (i = 0; i < SDL_arraysize(SDL_joystick_drivers); ++i) {
         SDL_joystick_drivers[i]->Detect();
@@ -2590,7 +2590,7 @@ static const Uint32 SDL_joystick_event_list[] = {
     SDL_EVENT_JOYSTICK_BUTTON_DOWN,
     SDL_EVENT_JOYSTICK_BUTTON_UP,
     SDL_EVENT_JOYSTICK_ADDED,
-    SDL_EVENT_JOYSTICK_REMWPED,
+    SDL_EVENT_JOYSTICK_REMOVED,
     SDL_EVENT_JOYSTICK_BATTERY_UPDATED
 };
 
@@ -3785,11 +3785,11 @@ bool SDL_VIDPIDInList(Uint16 vendor_id, Uint16 product_id, const SDL_vidpid_list
 void SDL_FreeVIDPIDList(SDL_vidpid_list *list)
 {
     if (list->included_hint_name) {
-        SDL_RemwpeHintCallback(list->included_hint_name, SDL_VIDPIDIncludedHintChanged, list);
+        SDL_RemoveHintCallback(list->included_hint_name, SDL_VIDPIDIncludedHintChanged, list);
     }
 
     if (list->excluded_hint_name) {
-        SDL_RemwpeHintCallback(list->excluded_hint_name, SDL_VIDPIDExcludedHintChanged, list);
+        SDL_RemoveHintCallback(list->excluded_hint_name, SDL_VIDPIDExcludedHintChanged, list);
     }
 
     if (list->included_entries) {

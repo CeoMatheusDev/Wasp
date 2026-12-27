@@ -25,10 +25,10 @@ namespace physx { namespace profile {
 		virtual void addClient( PxProfileEventBufferClient& inClient ) = 0;
 
 		/**
-		\brief Remwpes a client.
-		\param inClient Client to remwpe.
+		\brief Removes a client.
+		\param inClient Client to remove.
 		*/
-		virtual void remwpeClient( PxProfileEventBufferClient& inClient ) = 0;
+		virtual void removeClient( PxProfileEventBufferClient& inClient ) = 0;
 
 		/**
 		\brief Check if manager has clients.
@@ -54,10 +54,10 @@ namespace physx { namespace profile {
 		virtual void addClient( PxProfileZoneClient& inClient ) = 0;
 
 		/**
-		\brief Remwpes a client.
-		\param inClient Client to remwpe.
+		\brief Removes a client.
+		\param inClient Client to remove.
 		*/
-		virtual void remwpeClient( PxProfileZoneClient& inClient ) = 0;
+		virtual void removeClient( PxProfileZoneClient& inClient ) = 0;
 
 		/**
 		\brief Check if manager has clients.

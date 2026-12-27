@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -23,24 +23,24 @@ using namespace Gu;
 
 namespace {
 
-	class HfTrianglesEntityReport2 : public WperlapReport, public LimitedResults
+	class HfTrianglesEntityReport2 : public OverlapReport, public LimitedResults
 	{
 	public:
 		HfTrianglesEntityReport2(
 			PxU32* results, PxU32 maxResults, PxU32 startIndex,
 			HeightFieldUtil& hfUtil,
 			const PxVec3& boxCenter, const PxVec3& boxExtents, const PxQuat& boxRot,
-			bool aabbWperlap) :
+			bool aabbOverlap) :
 				LimitedResults	(results, maxResults, startIndex),
 				mHfUtil			(hfUtil),
-				mAABBWperlap	(aabbWperlap)
+				mAABBOverlap	(aabbOverlap)
 		{
 			buildFrom(mBox2Hf, boxCenter, boxExtents, boxRot);
 		}
 
-		virtual bool reportTouchedTris(PxU32 nbEntities, const PxU32* entities) PX_WPERRIDE
+		virtual bool reportTouchedTris(PxU32 nbEntities, const PxU32* entities) PX_OVERRIDE
 		{
-			if(mAABBWperlap)
+			if(mAABBOverlap)
 			{
 				while(nbEntities--)
 					if(!add(*entities++))
@@ -67,7 +67,7 @@ namespace {
 
 			HeightFieldUtil&	mHfUtil;
 			BoxPadded			mBox2Hf;
-			bool				mAABBWperlap;
+			bool				mAABBOverlap;
 
 	private:
 		HfTrianglesEntityReport2& operator=(const HfTrianglesEntityReport2&);
@@ -99,10 +99,10 @@ void physx::PxMeshQuery::getTriangle(const PxHeightFieldGeometry& hfGeom, const 
 
 ///////////////////////////////////////////////////////////////////////////////
 
-PxU32 physx::PxMeshQuery::findWperlapTriangleMesh(
+PxU32 physx::PxMeshQuery::findOverlapTriangleMesh(
 	const PxGeometry& geom, const PxTransform& geomPose,
 	const PxTriangleMeshGeometry& meshGeom, const PxTransform& meshPose,
-	PxU32* results, PxU32 maxResults, PxU32 startIndex, bool& wperflow, PxGeometryQueryFlags queryFlags)
+	PxU32* results, PxU32 maxResults, PxU32 startIndex, bool& overflow, PxGeometryQueryFlags queryFlags)
 {
 	PX_SIMD_GUARD_CNDT(queryFlags & PxGeometryQueryFlag::eSIMD_GUARD)
 
@@ -143,17 +143,17 @@ PxU32 physx::PxMeshQuery::findWperlapTriangleMesh(
 
 		default:
 		{
-			PX_CHECK_MSG(false, "findWperlapTriangleMesh: Only box, capsule and sphere geometries are supported.");
+			PX_CHECK_MSG(false, "findOverlapTriangleMesh: Only box, capsule and sphere geometries are supported.");
 		}
 	}
 
-	wperflow = limitedResults.mWperflow;
+	overflow = limitedResults.mOverflow;
 	return limitedResults.mNbResults;
 }
 
 ///////////////////////////////////////////////////////////////////////////////
 
-bool physx::PxMeshQuery::findWperlapTriangleMesh(	PxReportCallback<PxGeomIndexPair>& callback,
+bool physx::PxMeshQuery::findOverlapTriangleMesh(	PxReportCallback<PxGeomIndexPair>& callback,
 													const PxTriangleMeshGeometry& meshGeom0, const PxTransform& meshPose0,
 													const PxTriangleMeshGeometry& meshGeom1, const PxTransform& meshPose1,
 													PxGeometryQueryFlags queryFlags, PxMeshMeshQueryFlags meshMeshFlags, float tolerance)
@@ -165,13 +165,13 @@ bool physx::PxMeshQuery::findWperlapTriangleMesh(	PxReportCallback<PxGeomIndexPa
 
 	// PT: only implemented for BV4
 	if(!tm0 || !tm1 || tm0->getConcreteType()!=PxConcreteType::eTRIANGLE_MESH_BVH34 || tm1->getConcreteType()!=PxConcreteType::eTRIANGLE_MESH_BVH34)
-		return PxGetFoundation().error(PxErrorCode::eINVALID_OPERATION, PX_FL, "PxMeshQuery::findWperlapTriangleMesh(): only available between two BVH34 triangles meshes.");
+		return PxGetFoundation().error(PxErrorCode::eINVALID_OPERATION, PX_FL, "PxMeshQuery::findOverlapTriangleMesh(): only available between two BVH34 triangles meshes.");
 
 	// PT: ...so we don't need a table like for the other ops, just go straight to BV4
 	return intersectMeshVsMesh_BV4(callback, *tm0, meshPose0, meshGeom0.scale, *tm1, meshPose1, meshGeom1.scale, meshMeshFlags, tolerance);
 }
 
-bool physx::PxMeshQuery::findWperlapTriangleMesh(	PxReportCallback<PxGeomIndexClosePair>& callback,
+bool physx::PxMeshQuery::findOverlapTriangleMesh(	PxReportCallback<PxGeomIndexClosePair>& callback,
 													const PxTriangleMeshGeometry& meshGeom0, const PxTransform& meshPose0,
 													const PxTriangleMeshGeometry& meshGeom1, const PxTransform& meshPose1,
 													PxGeometryQueryFlags queryFlags, PxMeshMeshQueryFlags meshMeshFlags, float tolerance)
@@ -183,7 +183,7 @@ bool physx::PxMeshQuery::findWperlapTriangleMesh(	PxReportCallback<PxGeomIndexCl
 
 	// PT: only implemented for BV4
 	if(!tm0 || !tm1 || tm0->getConcreteType()!=PxConcreteType::eTRIANGLE_MESH_BVH34 || tm1->getConcreteType()!=PxConcreteType::eTRIANGLE_MESH_BVH34)
-		return PxGetFoundation().error(PxErrorCode::eINVALID_OPERATION, PX_FL, "PxMeshQuery::findWperlapTriangleMesh(): only available between two BVH34 triangles meshes.");
+		return PxGetFoundation().error(PxErrorCode::eINVALID_OPERATION, PX_FL, "PxMeshQuery::findOverlapTriangleMesh(): only available between two BVH34 triangles meshes.");
 
 	// PT: ...so we don't need a table like for the other ops, just go straight to BV4
 	return distanceMeshVsMesh_BV4(callback, *tm0, meshPose0, meshGeom0.scale, *tm1, meshPose1, meshGeom1.scale, meshMeshFlags, tolerance);
@@ -191,9 +191,9 @@ bool physx::PxMeshQuery::findWperlapTriangleMesh(	PxReportCallback<PxGeomIndexCl
 
 ///////////////////////////////////////////////////////////////////////////////
 
-PxU32 physx::PxMeshQuery::findWperlapHeightField(	const PxGeometry& geom, const PxTransform& geomPose,
+PxU32 physx::PxMeshQuery::findOverlapHeightField(	const PxGeometry& geom, const PxTransform& geomPose,
 													const PxHeightFieldGeometry& hfGeom, const PxTransform& hfPose,
-													PxU32* results, PxU32 maxResults, PxU32 startIndex, bool& wperflow, PxGeometryQueryFlags queryFlags)
+													PxU32* results, PxU32 maxResults, PxU32 startIndex, bool& overflow, PxGeometryQueryFlags queryFlags)
 {
 	PX_SIMD_GUARD_CNDT(queryFlags & PxGeometryQueryFlag::eSIMD_GUARD)
 
@@ -206,7 +206,7 @@ PxU32 physx::PxMeshQuery::findWperlapHeightField(	const PxGeometry& geom, const 
 		{
 			const PxCapsuleGeometry& cap = static_cast<const PxCapsuleGeometry&>(geom);
 			boxGeom.halfExtents = PxVec3(cap.halfHeight+cap.radius, cap.radius, cap.radius);
-			// PT: TODO: imprwpe these bounds - see computeCapsuleBounds
+			// PT: TODO: improve these bounds - see computeCapsuleBounds
 		}
 		break;
 		case PxGeometryType::eSPHERE:
@@ -214,7 +214,7 @@ PxU32 physx::PxMeshQuery::findWperlapHeightField(	const PxGeometry& geom, const 
 			const PxSphereGeometry& sph = static_cast<const PxSphereGeometry&>(geom);
 			boxGeom.halfExtents = PxVec3(sph.radius);
 
-			// PT: TODO: could this codepath be imprwped using the following?
+			// PT: TODO: could this codepath be improved using the following?
 			//PxBounds3 localBounds;
 			//const PxVec3 localSphereCenter = getLocalSphereData(localBounds, pose0, pose1, sphereGeom.radius);
 		}
@@ -224,8 +224,8 @@ PxU32 physx::PxMeshQuery::findWperlapHeightField(	const PxGeometry& geom, const 
 		break;
 		default:
 		{
-			wperflow = false;
-			PX_CHECK_AND_RETURN_VAL(false, "findWperlapHeightField: Only box, sphere and capsule queries are supported.", false);
+			overflow = false;
+			PX_CHECK_AND_RETURN_VAL(false, "findOverlapHeightField: Only box, sphere and capsule queries are supported.", false);
 		}
 	}
 
@@ -240,8 +240,8 @@ PxU32 physx::PxMeshQuery::findWperlapHeightField(	const PxGeometry& geom, const 
 	HeightFieldUtil hfUtil(hfGeom);
 	HfTrianglesEntityReport2 entityReport(results, maxResults, startIndex, hfUtil, localPose0.p, boxGeom.halfExtents, localPose0.q, isAABB);
 
-	hfUtil.wperlapAABBTriangles(bounds, entityReport);
-	wperflow = entityReport.mWperflow;
+	hfUtil.overlapAABBTriangles(bounds, entityReport);
+	overflow = entityReport.mOverflow;
 	return entityReport.mNbResults;
 }
 

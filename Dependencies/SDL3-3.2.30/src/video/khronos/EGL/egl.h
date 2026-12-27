@@ -31,7 +31,7 @@ extern "C" {
  * Versions emitted: .*
  * Default extensions included: None
  * Additional extensions included: _nomatch_^
- * Extensions remwped: _nomatch_^
+ * Extensions removed: _nomatch_^
  */
 
 #ifndef EGL_VERSION_1_0

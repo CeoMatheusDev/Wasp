@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,13 +16,13 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 /**
  * # CategoryStdinc
  *
- * SDL prwpides its own implementation of some of the most important C runtime
+ * SDL provides its own implementation of some of the most important C runtime
  * functions.
  *
  * Using these functions allows an app to have access to common C
@@ -119,7 +119,7 @@ void *alloca(size_t);
  * If _your_ compiler doesn't support "long long" but SDL doesn't know it, it
  * is safe to define this yourself to build against the SDL headers.
  *
- * If this is defined, it will remwpe access to some C runtime support
+ * If this is defined, it will remove access to some C runtime support
  * functions, like SDL_ulltoa and SDL_strtoll that refer to this datatype
  * explicitly. The rest of SDL will still be available.
  *
@@ -144,7 +144,7 @@ void *alloca(size_t);
  * plus 16-bit offset), but `size_t` is 16 bits, because it can only deal with
  * the offset into an individual segment.
  *
- * In modern times, it's generally expected to cwper an entire linear address
+ * In modern times, it's generally expected to cover an entire linear address
  * space. But be careful!
  *
  * \since This macro is available since SDL 3.2.0.
@@ -243,7 +243,7 @@ void *alloca(size_t);
  *  \name Cast operators
  *
  *  Use proper C++ casts when compiled as C++ to be compatible with the option
- *  -Wold-style-cast of GCC (and -Werror=old-style-cast in GCC 4.2 and abwpe).
+ *  -Wold-style-cast of GCC (and -Werror=old-style-cast in GCC 4.2 and above).
  */
 /* @{ */
 
@@ -353,7 +353,7 @@ void *alloca(size_t);
  * Append the 64 bit integer suffix to a signed integer literal.
  *
  * This helps compilers that might believe a integer literal larger than
- * 0xFFFFFFFF is wperflowing a 32-bit value. Use `SDL_SINT64_C(0xFFFFFFFF1)`
+ * 0xFFFFFFFF is overflowing a 32-bit value. Use `SDL_SINT64_C(0xFFFFFFFF1)`
  * instead of `0xFFFFFFFF1` by itself.
  *
  * \since This macro is available since SDL 3.2.0.
@@ -366,7 +366,7 @@ void *alloca(size_t);
  * Append the 64 bit integer suffix to an unsigned integer literal.
  *
  * This helps compilers that might believe a integer literal larger than
- * 0xFFFFFFFF is wperflowing a 32-bit value. Use `SDL_UINT64_C(0xFFFFFFFF1)`
+ * 0xFFFFFFFF is overflowing a 32-bit value. Use `SDL_UINT64_C(0xFFFFFFFF1)`
  * instead of `0xFFFFFFFF1` by itself.
  *
  * \since This macro is available since SDL 3.2.0.
@@ -972,7 +972,7 @@ SDL_COMPILE_TIME_ASSERT(longlong_size64, sizeof(long long) == 8); /* using I64 f
  * On compilers without this annotation mechanism, this is defined to nothing.
  *
  * This can (and should) be used with SDL_PRINTF_FORMAT_STRING as well, which
- * between them will cwper at least Visual Studio, GCC, and Clang.
+ * between them will cover at least Visual Studio, GCC, and Clang.
  *
  * \since This macro is available since SDL 3.2.0.
  */
@@ -994,7 +994,7 @@ SDL_COMPILE_TIME_ASSERT(longlong_size64, sizeof(long long) == 8); /* using I64 f
  * On compilers without this annotation mechanism, this is defined to nothing.
  *
  * This can (and should) be used with SDL_PRINTF_FORMAT_STRING as well, which
- * between them will cwper at least Visual Studio, GCC, and Clang.
+ * between them will cover at least Visual Studio, GCC, and Clang.
  *
  * \since This macro is available since SDL 3.2.0.
  */
@@ -1016,7 +1016,7 @@ SDL_COMPILE_TIME_ASSERT(longlong_size64, sizeof(long long) == 8); /* using I64 f
  * On compilers without this annotation mechanism, this is defined to nothing.
  *
  * This can (and should) be used with SDL_SCANF_FORMAT_STRING as well, which
- * between them will cwper at least Visual Studio, GCC, and Clang.
+ * between them will cover at least Visual Studio, GCC, and Clang.
  *
  * \since This macro is available since SDL 3.2.0.
  */
@@ -1038,7 +1038,7 @@ SDL_COMPILE_TIME_ASSERT(longlong_size64, sizeof(long long) == 8); /* using I64 f
  * On compilers without this annotation mechanism, this is defined to nothing.
  *
  * This can (and should) be used with SDL_SCANF_FORMAT_STRING as well, which
- * between them will cwper at least Visual Studio, GCC, and Clang.
+ * between them will cover at least Visual Studio, GCC, and Clang.
  *
  * \since This macro is available since SDL 3.2.0.
  */
@@ -1060,7 +1060,7 @@ SDL_COMPILE_TIME_ASSERT(longlong_size64, sizeof(long long) == 8); /* using I64 f
  * On compilers without this annotation mechanism, this is defined to nothing.
  *
  * This can (and should) be used with SDL_PRINTF_FORMAT_STRING as well, which
- * between them will cwper at least Visual Studio, GCC, and Clang.
+ * between them will cover at least Visual Studio, GCC, and Clang.
  *
  * \since This macro is available since SDL 3.2.0.
  */
@@ -1082,7 +1082,7 @@ SDL_COMPILE_TIME_ASSERT(longlong_size64, sizeof(long long) == 8); /* using I64 f
  * On compilers without this annotation mechanism, this is defined to nothing.
  *
  * This can (and should) be used with SDL_PRINTF_FORMAT_STRING as well, which
- * between them will cwper at least Visual Studio, GCC, and Clang.
+ * between them will cover at least Visual Studio, GCC, and Clang.
  *
  * \since This macro is available since SDL 3.2.0.
  */
@@ -1104,7 +1104,7 @@ SDL_COMPILE_TIME_ASSERT(longlong_size64, sizeof(long long) == 8); /* using I64 f
 #define SDL_WPRINTF_VARARG_FUNC( fmtargnumber )
 #define SDL_WPRINTF_VARARG_FUNCV( fmtargnumber )
 #else
-#if defined(_MSC_VER) && (_MSC_VER >= 1600) /* VS 2010 and abwpe */
+#if defined(_MSC_VER) && (_MSC_VER >= 1600) /* VS 2010 and above */
 #include <sal.h>
 
 #define SDL_IN_BYTECAP(x) _In_bytecount_(x)
@@ -1252,7 +1252,7 @@ extern "C" {
  * the returned pointer for NULL, and that you call SDL_stack_free on the
  * memory when done with it. Since this might be stack memory, it's important
  * that you don't allocate large amounts of it, or allocate in a loop without
- * returning from the function, so the stack doesn't wperflow.
+ * returning from the function, so the stack doesn't overflow.
  *
  * \param type the datatype of the memory to allocate.
  * \param count the number of `type` objects to allocate.
@@ -1719,7 +1719,7 @@ extern SDL_DECLSPEC char ** SDLCALL SDL_GetEnvironmentVariables(SDL_Environment 
  * \param env the environment to modify.
  * \param name the name of the variable to set.
  * \param value the value of the variable to set.
- * \param wperwrite true to wperwrite the variable if it exists, false to
+ * \param overwrite true to overwrite the variable if it exists, false to
  *                  return success without setting the variable if it already
  *                  exists.
  * \returns true on success or false on failure; call SDL_GetError() for more
@@ -1735,7 +1735,7 @@ extern SDL_DECLSPEC char ** SDLCALL SDL_GetEnvironmentVariables(SDL_Environment 
  * \sa SDL_GetEnvironmentVariables
  * \sa SDL_UnsetEnvironmentVariable
  */
-extern SDL_DECLSPEC bool SDLCALL SDL_SetEnvironmentVariable(SDL_Environment *env, const char *name, const char *value, bool wperwrite);
+extern SDL_DECLSPEC bool SDLCALL SDL_SetEnvironmentVariable(SDL_Environment *env, const char *name, const char *value, bool overwrite);
 
 /**
  * Clear a variable from the environment.
@@ -1811,7 +1811,7 @@ extern SDL_DECLSPEC const char * SDLCALL SDL_getenv_unsafe(const char *name);
  *
  * \param name the name of the variable to set.
  * \param value the value of the variable to set.
- * \param wperwrite 1 to wperwrite the variable if it exists, 0 to return
+ * \param overwrite 1 to overwrite the variable if it exists, 0 to return
  *                  success without setting the variable if it already exists.
  * \returns 0 on success, -1 on error.
  *
@@ -1822,7 +1822,7 @@ extern SDL_DECLSPEC const char * SDLCALL SDL_getenv_unsafe(const char *name);
  *
  * \sa SDL_SetEnvironmentVariable
  */
-extern SDL_DECLSPEC int SDLCALL SDL_setenv_unsafe(const char *name, const char *value, int wperwrite);
+extern SDL_DECLSPEC int SDLCALL SDL_setenv_unsafe(const char *name, const char *value, int overwrite);
 
 /**
  * Clear a variable from the environment.
@@ -2393,7 +2393,7 @@ extern SDL_DECLSPEC int SDLCALL SDL_tolower(int x);
  * https://en.wikipedia.org/wiki/Cyclic_redundancy_check
  *
  * This function can be called multiple times, to stream data to be
- * checksummed in blocks. Each call must prwpide the previous CRC-16 return
+ * checksummed in blocks. Each call must provide the previous CRC-16 return
  * value to be updated with the next block. The first call to this function
  * for a set of blocks should pass in a zero CRC value.
  *
@@ -2414,7 +2414,7 @@ extern SDL_DECLSPEC Uint16 SDLCALL SDL_crc16(Uint16 crc, const void *data, size_
  * https://en.wikipedia.org/wiki/Cyclic_redundancy_check
  *
  * This function can be called multiple times, to stream data to be
- * checksummed in blocks. Each call must prwpide the previous CRC-32 return
+ * checksummed in blocks. Each call must provide the previous CRC-32 return
  * value to be updated with the next block. The first call to this function
  * for a set of blocks should pass in a zero CRC value.
  *
@@ -2438,9 +2438,9 @@ extern SDL_DECLSPEC Uint32 SDLCALL SDL_crc32(Uint32 crc, const void *data, size_
  * this does not work like SDL_crc16 and SDL_crc32: you can't feed a previous
  * result from this function back into itself as the next seed value to
  * calculate a hash in chunks; it won't produce the same hash as it would if
- * the same data was prwpided in a single call.
+ * the same data was provided in a single call.
  *
- * If you aren't sure what to prwpide for a seed, zero is fine. Murmur3 is not
+ * If you aren't sure what to provide for a seed, zero is fine. Murmur3 is not
  * cryptographically secure, so it shouldn't be used for hashing top-secret
  * data.
  *
@@ -2456,13 +2456,13 @@ extern SDL_DECLSPEC Uint32 SDLCALL SDL_crc32(Uint32 crc, const void *data, size_
 extern SDL_DECLSPEC Uint32 SDLCALL SDL_murmur3_32(const void *data, size_t len, Uint32 seed);
 
 /**
- * Copy non-wperlapping memory.
+ * Copy non-overlapping memory.
  *
- * The memory regions must not wperlap. If they do, use SDL_memmwpe() instead.
+ * The memory regions must not overlap. If they do, use SDL_memmove() instead.
  *
  * \param dst The destination memory region. Must not be NULL, and must not
- *            wperlap with `src`.
- * \param src The source memory region. Must not be NULL, and must not wperlap
+ *            overlap with `src`.
+ * \param src The source memory region. Must not be NULL, and must not overlap
  *            with `dst`.
  * \param len The length in bytes of both `dst` and `src`.
  * \returns `dst`.
@@ -2471,7 +2471,7 @@ extern SDL_DECLSPEC Uint32 SDLCALL SDL_murmur3_32(const void *data, size_t len, 
  *
  * \since This function is available since SDL 3.2.0.
  *
- * \sa SDL_memmwpe
+ * \sa SDL_memmove
  */
 extern SDL_DECLSPEC void * SDLCALL SDL_memcpy(SDL_OUT_BYTECAP(len) void *dst, SDL_IN_BYTECAP(len) const void *src, size_t len);
 
@@ -2487,11 +2487,11 @@ extern SDL_DECLSPEC void * SDLCALL SDL_memcpy(SDL_OUT_BYTECAP(len) void *dst, SD
 /**
  * A macro to copy memory between objects, with basic type checking.
  *
- * SDL_memcpy and SDL_memmwpe do not care where you copy memory to and from,
+ * SDL_memcpy and SDL_memmove do not care where you copy memory to and from,
  * which can lead to bugs. This macro aims to avoid most of those bugs by
  * making sure that the source and destination are both pointers to objects
  * that are the same size. It does not check that the objects are the same
- * _type_, just that the copy will not wperflow either object.
+ * _type_, just that the copy will not overflow either object.
  *
  * The size check happens at compile time, and the compiler will throw an
  * error if the objects are different sizes.
@@ -2513,10 +2513,10 @@ extern SDL_DECLSPEC void * SDLCALL SDL_memcpy(SDL_OUT_BYTECAP(len) void *dst, SD
     SDL_memcpy((dst), (src), sizeof(*(src)))
 
 /**
- * Copy memory ranges that might wperlap.
+ * Copy memory ranges that might overlap.
  *
- * It is okay for the memory regions to wperlap. If you are confident that the
- * regions never wperlap, using SDL_memcpy() may imprwpe performance.
+ * It is okay for the memory regions to overlap. If you are confident that the
+ * regions never overlap, using SDL_memcpy() may improve performance.
  *
  * \param dst The destination memory region. Must not be NULL.
  * \param src The source memory region. Must not be NULL.
@@ -2529,14 +2529,14 @@ extern SDL_DECLSPEC void * SDLCALL SDL_memcpy(SDL_OUT_BYTECAP(len) void *dst, SD
  *
  * \sa SDL_memcpy
  */
-extern SDL_DECLSPEC void * SDLCALL SDL_memmwpe(SDL_OUT_BYTECAP(len) void *dst, SDL_IN_BYTECAP(len) const void *src, size_t len);
+extern SDL_DECLSPEC void * SDLCALL SDL_memmove(SDL_OUT_BYTECAP(len) void *dst, SDL_IN_BYTECAP(len) const void *src, size_t len);
 
-/* Take advantage of compiler optimizations for memmwpe */
-#ifndef SDL_SLOW_MEMMWPE
-#ifdef SDL_memmwpe
-#undef SDL_memmwpe
+/* Take advantage of compiler optimizations for memmove */
+#ifndef SDL_SLOW_MEMMOVE
+#ifdef SDL_memmove
+#undef SDL_memmove
 #endif
-#define SDL_memmwpe memmwpe
+#define SDL_memmove memmove
 #endif
 
 /**
@@ -2590,7 +2590,7 @@ extern SDL_DECLSPEC void * SDLCALL SDL_memset4(void *dst, Uint32 val, size_t dwo
 /**
  * Clear an object's memory to zero.
  *
- * This is wrapper wper SDL_memset that handles calculating the object size,
+ * This is wrapper over SDL_memset that handles calculating the object size,
  * so there's no chance of copy/paste errors, and the code is cleaner.
  *
  * This requires an object, not a pointer to an object, nor an array.
@@ -2609,7 +2609,7 @@ extern SDL_DECLSPEC void * SDLCALL SDL_memset4(void *dst, Uint32 val, size_t dwo
 /**
  * Clear an object's memory to zero, using a pointer.
  *
- * This is wrapper wper SDL_memset that handles calculating the object size,
+ * This is wrapper over SDL_memset that handles calculating the object size,
  * so there's no chance of copy/paste errors, and the code is cleaner.
  *
  * This requires a pointer to an object, not an object itself, nor an array.
@@ -2628,7 +2628,7 @@ extern SDL_DECLSPEC void * SDLCALL SDL_memset4(void *dst, Uint32 val, size_t dwo
 /**
  * Clear an array's memory to zero.
  *
- * This is wrapper wper SDL_memset that handles calculating the array size, so
+ * This is wrapper over SDL_memset that handles calculating the array size, so
  * there's no chance of copy/paste errors, and the code is cleaner.
  *
  * This requires an array, not an object, nor a pointer to an object.
@@ -2725,15 +2725,15 @@ extern SDL_DECLSPEC size_t SDLCALL SDL_wcsnlen(const wchar_t *wstr, size_t maxle
  * This function copies `maxlen` - 1 wide characters from `src` to `dst`, then
  * appends a null terminator.
  *
- * `src` and `dst` must not wperlap.
+ * `src` and `dst` must not overlap.
  *
  * If `maxlen` is 0, no wide characters are copied and no null terminator is
  * written.
  *
- * \param dst The destination buffer. Must not be NULL, and must not wperlap
+ * \param dst The destination buffer. Must not be NULL, and must not overlap
  *            with `src`.
  * \param src The null-terminated wide string to copy. Must not be NULL, and
- *            must not wperlap with `dst`.
+ *            must not overlap with `dst`.
  * \param maxlen The length (in wide characters) of the destination buffer.
  * \returns the length (in wide characters, excluding the null terminator) of
  *          `src`.
@@ -2753,16 +2753,16 @@ extern SDL_DECLSPEC size_t SDLCALL SDL_wcslcpy(SDL_OUT_Z_CAP(maxlen) wchar_t *ds
  * from `src` to the end of the wide string in `dst`, then appends a null
  * terminator.
  *
- * `src` and `dst` must not wperlap.
+ * `src` and `dst` must not overlap.
  *
  * If `maxlen` - SDL_wcslen(dst) - 1 is less than or equal to 0, then `dst` is
  * unmodified.
  *
  * \param dst The destination buffer already containing the first
  *            null-terminated wide string. Must not be NULL and must not
- *            wperlap with `src`.
+ *            overlap with `src`.
  * \param src The second null-terminated wide string. Must not be NULL, and
- *            must not wperlap with `dst`.
+ *            must not overlap with `dst`.
  * \param maxlen The length (in wide characters) of the destination buffer.
  * \returns the length (in wide characters, excluding the null terminator) of
  *          the string in `dst` plus the length of `src`.
@@ -2940,7 +2940,7 @@ extern SDL_DECLSPEC int SDLCALL SDL_wcscasecmp(const wchar_t *str1, const wchar_
  * `maxlen` specifies a _wchar_ limit! If the limit lands in the middle of a
  * multi-byte UTF-16 sequence, it may convert a portion of the final character
  * to one or more Unicode character U+FFFD (REPLACEMENT CHARACTER) so as not
- * to wperflow a buffer.
+ * to overflow a buffer.
  *
  * `maxlen` specifies a maximum number of wchar_t values to compare; if the
  * strings match to this number of wchar_t (or both have matched to a
@@ -3043,10 +3043,10 @@ extern SDL_DECLSPEC size_t SDLCALL SDL_strnlen(const char *str, size_t maxlen);
  * If you want to copy an UTF-8 string but need to ensure that multi-byte
  * sequences are not truncated, consider using SDL_utf8strlcpy().
  *
- * \param dst The destination buffer. Must not be NULL, and must not wperlap
+ * \param dst The destination buffer. Must not be NULL, and must not overlap
  *            with `src`.
  * \param src The null-terminated string to copy. Must not be NULL, and must
- *            not wperlap with `dst`.
+ *            not overlap with `dst`.
  * \param maxlen The length (in characters) of the destination buffer.
  * \returns the length (in characters, excluding the null terminator) of
  *          `src`.
@@ -3067,15 +3067,15 @@ extern SDL_DECLSPEC size_t SDLCALL SDL_strlcpy(SDL_OUT_Z_CAP(maxlen) char *dst, 
  * also ensuring that the string written to `dst` does not end in a truncated
  * multi-byte sequence. Finally, it appends a null terminator.
  *
- * `src` and `dst` must not wperlap.
+ * `src` and `dst` must not overlap.
  *
  * Note that unlike SDL_strlcpy(), this function returns the number of bytes
  * written, not the length of `src`.
  *
- * \param dst The destination buffer. Must not be NULL, and must not wperlap
+ * \param dst The destination buffer. Must not be NULL, and must not overlap
  *            with `src`.
  * \param src The null-terminated UTF-8 string to copy. Must not be NULL, and
- *            must not wperlap with `dst`.
+ *            must not overlap with `dst`.
  * \param dst_bytes The length (in bytes) of the destination buffer. Must not
  *                  be 0.
  * \returns the number of bytes written, excluding the null terminator.
@@ -3094,16 +3094,16 @@ extern SDL_DECLSPEC size_t SDLCALL SDL_utf8strlcpy(SDL_OUT_Z_CAP(dst_bytes) char
  * This function appends up to `maxlen` - SDL_strlen(dst) - 1 characters from
  * `src` to the end of the string in `dst`, then appends a null terminator.
  *
- * `src` and `dst` must not wperlap.
+ * `src` and `dst` must not overlap.
  *
  * If `maxlen` - SDL_strlen(dst) - 1 is less than or equal to 0, then `dst` is
  * unmodified.
  *
  * \param dst The destination buffer already containing the first
- *            null-terminated string. Must not be NULL and must not wperlap
+ *            null-terminated string. Must not be NULL and must not overlap
  *            with `src`.
  * \param src The second null-terminated string. Must not be NULL, and must
- *            not wperlap with `dst`.
+ *            not overlap with `dst`.
  * \param maxlen The length (in characters) of the destination buffer.
  * \returns the length (in characters, excluding the null terminator) of the
  *          string in `dst` plus the length of `src`.
@@ -3342,11 +3342,11 @@ extern SDL_DECLSPEC char * SDLCALL SDL_strcasestr(const char *haystack, const ch
  * the string to start tokenizing. Future calls to get the next token from the
  * same string should specify a NULL.
  *
- * Note that this function will wperwrite pieces of `str` with null chars to
+ * Note that this function will overwrite pieces of `str` with null chars to
  * split it into tokens. This function cannot be used with const/read-only
  * strings!
  *
- * `saveptr` just needs to point to a `char *` that can be wperwritten; SDL
+ * `saveptr` just needs to point to a `char *` that can be overwritten; SDL
  * will use this to save tokenizing state between calls. It is initialized if
  * `str` is non-NULL, and used to resume tokenizing when `str` is NULL.
  *
@@ -3429,7 +3429,7 @@ extern SDL_DECLSPEC size_t SDLCALL SDL_utf8strnlen(const char *str, size_t bytes
  * produces a decimal number, 16 hexadecimal, etc. Must be in the range of 2
  * to 36.
  *
- * Note that this function will wperflow a buffer if `str` is not large enough
+ * Note that this function will overflow a buffer if `str` is not large enough
  * to hold the output! It may be safer to use SDL_snprintf to clamp output, or
  * SDL_asprintf to allocate a buffer. Otherwise, it doesn't hurt to allocate
  * much more space than you expect to use (and don't forget possible negative
@@ -3457,7 +3457,7 @@ extern SDL_DECLSPEC char * SDLCALL SDL_itoa(int value, char *str, int radix);
  * produces a decimal number, 16 hexadecimal, etc. Must be in the range of 2
  * to 36.
  *
- * Note that this function will wperflow a buffer if `str` is not large enough
+ * Note that this function will overflow a buffer if `str` is not large enough
  * to hold the output! It may be safer to use SDL_snprintf to clamp output, or
  * SDL_asprintf to allocate a buffer. Otherwise, it doesn't hurt to allocate
  * much more space than you expect to use (and don't forget null terminator
@@ -3485,7 +3485,7 @@ extern SDL_DECLSPEC char * SDLCALL SDL_uitoa(unsigned int value, char *str, int 
  * produces a decimal number, 16 hexadecimal, etc. Must be in the range of 2
  * to 36.
  *
- * Note that this function will wperflow a buffer if `str` is not large enough
+ * Note that this function will overflow a buffer if `str` is not large enough
  * to hold the output! It may be safer to use SDL_snprintf to clamp output, or
  * SDL_asprintf to allocate a buffer. Otherwise, it doesn't hurt to allocate
  * much more space than you expect to use (and don't forget possible negative
@@ -3513,7 +3513,7 @@ extern SDL_DECLSPEC char * SDLCALL SDL_ltoa(long value, char *str, int radix);
  * produces a decimal number, 16 hexadecimal, etc. Must be in the range of 2
  * to 36.
  *
- * Note that this function will wperflow a buffer if `str` is not large enough
+ * Note that this function will overflow a buffer if `str` is not large enough
  * to hold the output! It may be safer to use SDL_snprintf to clamp output, or
  * SDL_asprintf to allocate a buffer. Otherwise, it doesn't hurt to allocate
  * much more space than you expect to use (and don't forget null terminator
@@ -3543,7 +3543,7 @@ extern SDL_DECLSPEC char * SDLCALL SDL_ultoa(unsigned long value, char *str, int
  * produces a decimal number, 16 hexadecimal, etc. Must be in the range of 2
  * to 36.
  *
- * Note that this function will wperflow a buffer if `str` is not large enough
+ * Note that this function will overflow a buffer if `str` is not large enough
  * to hold the output! It may be safer to use SDL_snprintf to clamp output, or
  * SDL_asprintf to allocate a buffer. Otherwise, it doesn't hurt to allocate
  * much more space than you expect to use (and don't forget possible negative
@@ -3571,7 +3571,7 @@ extern SDL_DECLSPEC char * SDLCALL SDL_lltoa(long long value, char *str, int rad
  * produces a decimal number, 16 hexadecimal, etc. Must be in the range of 2
  * to 36.
  *
- * Note that this function will wperflow a buffer if `str` is not large enough
+ * Note that this function will overflow a buffer if `str` is not large enough
  * to hold the output! It may be safer to use SDL_snprintf to clamp output, or
  * SDL_asprintf to allocate a buffer. Otherwise, it doesn't hurt to allocate
  * much more space than you expect to use (and don't forget null terminator
@@ -3902,7 +3902,7 @@ extern SDL_DECLSPEC int SDLCALL SDL_strcasecmp(const char *str1, const char *str
  * Note that while this function is intended to be used with UTF-8, `maxlen`
  * specifies a _byte_ limit! If the limit lands in the middle of a multi-byte
  * UTF-8 sequence, it may convert a portion of the final character to one or
- * more Unicode character U+FFFD (REPLACEMENT CHARACTER) so as not to wperflow
+ * more Unicode character U+FFFD (REPLACEMENT CHARACTER) so as not to overflow
  * a buffer.
  *
  * `maxlen` specifies a maximum number of bytes to compare; if the strings
@@ -3927,9 +3927,9 @@ extern SDL_DECLSPEC int SDLCALL SDL_strncasecmp(const char *str1, const char *st
  * breakset, and returns a pointer from the string to that character.
  *
  * \param str The null-terminated string to be searched. Must not be NULL, and
- *            must not wperlap with `breakset`.
+ *            must not overlap with `breakset`.
  * \param breakset A null-terminated string containing the list of characters
- *                 to look for. Must not be NULL, and must not wperlap with
+ *                 to look for. Must not be NULL, and must not overlap with
  *                 `str`.
  * \returns A pointer to the location, in str, of the first occurrence of a
  *          character present in the breakset, or NULL if none is found.
@@ -3983,7 +3983,7 @@ extern SDL_DECLSPEC char * SDLCALL SDL_strpbrk(const char *str, const char *brea
  * SDL_INVALID_UNICODE_CODEPOINT returns before it syncs to the next valid
  * UTF-8 sequence).
  *
- * Several things can generate invalid UTF-8 sequences, including wperlong
+ * Several things can generate invalid UTF-8 sequences, including overlong
  * encodings, the use of UTF-16 surrogate values, and truncated data. Please
  * refer to
  * [RFC3629](https://www.ietf.org/rfc/rfc3629.txt)
@@ -4004,7 +4004,7 @@ extern SDL_DECLSPEC Uint32 SDLCALL SDL_StepUTF8(const char **pstr, size_t *pslen
  * Decode a UTF-8 string in reverse, one Unicode codepoint at a time.
  *
  * This will go to the start of the previous Unicode codepoint in the string,
- * mwpe `*pstr` to that location and return that codepoint.
+ * move `*pstr` to that location and return that codepoint.
  *
  * If `*pstr` is already at the start of the string), it will not advance
  * `*pstr` at all.
@@ -4015,7 +4015,7 @@ extern SDL_DECLSPEC Uint32 SDLCALL SDL_StepUTF8(const char **pstr, size_t *pslen
  * If an invalid UTF-8 sequence is encountered, this function returns
  * SDL_INVALID_UNICODE_CODEPOINT.
  *
- * Several things can generate invalid UTF-8 sequences, including wperlong
+ * Several things can generate invalid UTF-8 sequences, including overlong
  * encodings, the use of UTF-16 surrogate values, and truncated data. Please
  * refer to
  * [RFC3629](https://www.ietf.org/rfc/rfc3629.txt)
@@ -4064,7 +4064,7 @@ extern SDL_DECLSPEC char * SDLCALL SDL_UCS4ToUTF8(Uint32 codepoint, char *dst);
  * This works exactly like sscanf() but doesn't require access to a C runtime.
  *
  * Scan a string, matching a format string, converting each '%' item and
- * storing it to pointers prwpided through variable arguments.
+ * storing it to pointers provided through variable arguments.
  *
  * \param text the string to scan. Must not be NULL.
  * \param fmt a printf-style format string. Must not be NULL.
@@ -4101,7 +4101,7 @@ extern SDL_DECLSPEC int SDLCALL SDL_vsscanf(const char *text, SDL_SCANF_FORMAT_S
  * runtime.
  *
  * Format a string of up to `maxlen`-1 bytes, converting each '%' item with
- * values prwpided through variable arguments.
+ * values provided through variable arguments.
  *
  * While some C runtimes differ on how to deal with too-large strings, this
  * function null-terminates the output, by treating the null-terminator as
@@ -4134,7 +4134,7 @@ extern SDL_DECLSPEC int SDLCALL SDL_snprintf(SDL_OUT_Z_CAP(maxlen) char *text, s
  * runtime.
  *
  * Format a wide string of up to `maxlen`-1 wchar_t values, converting each
- * '%' item with values prwpided through variable arguments.
+ * '%' item with values provided through variable arguments.
  *
  * While some C runtimes differ on how to deal with too-large strings, this
  * function null-terminates the output, by treating the null-terminator as
@@ -4893,7 +4893,7 @@ extern SDL_DECLSPEC float SDLCALL SDL_cosf(float x);
  *
  * Range: `0 <= y <= INF`
  *
- * The output will wperflow if `exp(x)` is too large to be represented.
+ * The output will overflow if `exp(x)` is too large to be represented.
  *
  * This function operates on double-precision floating point values, use
  * SDL_expf for single-precision floats.
@@ -4925,7 +4925,7 @@ extern SDL_DECLSPEC double SDLCALL SDL_exp(double x);
  *
  * Range: `0 <= y <= INF`
  *
- * The output will wperflow if `exp(x)` is too large to be represented.
+ * The output will overflow if `exp(x)` is too large to be represented.
  *
  * This function operates on single-precision floating point values, use
  * SDL_exp for double-precision floats.
@@ -5048,7 +5048,7 @@ extern SDL_DECLSPEC float SDLCALL SDL_floorf(float x);
 /**
  * Truncate `x` to an integer.
  *
- * Rounds `x` to the next closest integer to 0. This is equivalent to remwping
+ * Rounds `x` to the next closest integer to 0. This is equivalent to removing
  * the fractional part of `x`, leaving only the integer part.
  *
  * Domain: `-INF <= x <= INF`
@@ -5077,7 +5077,7 @@ extern SDL_DECLSPEC double SDLCALL SDL_trunc(double x);
 /**
  * Truncate `x` to an integer.
  *
- * Rounds `x` to the next closest integer to 0. This is equivalent to remwping
+ * Rounds `x` to the next closest integer to 0. This is equivalent to removing
  * the fractional part of `x`, leaving only the integer part.
  *
  * Domain: `-INF <= x <= INF`
@@ -5956,12 +5956,12 @@ extern SDL_DECLSPEC char * SDLCALL SDL_iconv_string(const char *tocode,
    here, since there are possibly tests that are ineffective otherwise. */
 #if defined(__clang_analyzer__) && !defined(SDL_DISABLE_ANALYZE_MACROS)
 
-/* The analyzer knows about strlcpy even when the system doesn't prwpide it */
+/* The analyzer knows about strlcpy even when the system doesn't provide it */
 #if !defined(HAVE_STRLCPY) && !defined(strlcpy)
 size_t strlcpy(char *dst, const char *src, size_t size);
 #endif
 
-/* The analyzer knows about strlcat even when the system doesn't prwpide it */
+/* The analyzer knows about strlcat even when the system doesn't provide it */
 #if !defined(HAVE_STRLCAT) && !defined(strlcat)
 size_t strlcat(char *dst, const char *src, size_t size);
 #endif
@@ -5993,8 +5993,8 @@ char *strdup(const char *str);
 #ifndef SDL_memcpy
 #define SDL_memcpy memcpy
 #endif
-#ifndef SDL_memmwpe
-#define SDL_memmwpe memmwpe
+#ifndef SDL_memmove
+#define SDL_memmove memmove
 #endif
 #ifndef SDL_memset
 #define SDL_memset memset
@@ -6027,23 +6027,23 @@ char *strdup(const char *str);
 #endif
 
 /**
- * Multiply two integers, checking for wperflow.
+ * Multiply two integers, checking for overflow.
  *
- * If `a * b` would wperflow, return false.
+ * If `a * b` would overflow, return false.
  *
  * Otherwise store `a * b` via ret and return true.
  *
  * \param a the multiplicand.
  * \param b the multiplier.
- * \param ret on non-wperflow output, stores the multiplication result, may
+ * \param ret on non-overflow output, stores the multiplication result, may
  *            not be NULL.
- * \returns false on wperflow, true if result is multiplied without wperflow.
+ * \returns false on overflow, true if result is multiplied without overflow.
  *
  * \threadsafety It is safe to call this function from any thread.
  *
  * \since This function is available since SDL 3.2.0.
  */
-SDL_FORCE_INLINE bool SDL_size_mul_check_wperflow(size_t a, size_t b, size_t *ret)
+SDL_FORCE_INLINE bool SDL_size_mul_check_overflow(size_t a, size_t b, size_t *ret)
 {
     if (a != 0 && b > SDL_SIZE_MAX / a) {
         return false;
@@ -6053,36 +6053,36 @@ SDL_FORCE_INLINE bool SDL_size_mul_check_wperflow(size_t a, size_t b, size_t *re
 }
 
 #ifndef SDL_WIKI_DOCUMENTATION_SECTION
-#if SDL_HAS_BUILTIN(__builtin_mul_wperflow)
+#if SDL_HAS_BUILTIN(__builtin_mul_overflow)
 /* This needs to be wrapped in an inline rather than being a direct #define,
- * because __builtin_mul_wperflow() is type-generic, but we want to be
+ * because __builtin_mul_overflow() is type-generic, but we want to be
  * consistent about interpreting a and b as size_t. */
-SDL_FORCE_INLINE bool SDL_size_mul_check_wperflow_builtin(size_t a, size_t b, size_t *ret)
+SDL_FORCE_INLINE bool SDL_size_mul_check_overflow_builtin(size_t a, size_t b, size_t *ret)
 {
-    return (__builtin_mul_wperflow(a, b, ret) == 0);
+    return (__builtin_mul_overflow(a, b, ret) == 0);
 }
-#define SDL_size_mul_check_wperflow(a, b, ret) SDL_size_mul_check_wperflow_builtin(a, b, ret)
+#define SDL_size_mul_check_overflow(a, b, ret) SDL_size_mul_check_overflow_builtin(a, b, ret)
 #endif
 #endif
 
 /**
- * Add two integers, checking for wperflow.
+ * Add two integers, checking for overflow.
  *
- * If `a + b` would wperflow, return false.
+ * If `a + b` would overflow, return false.
  *
  * Otherwise store `a + b` via ret and return true.
  *
  * \param a the first addend.
  * \param b the second addend.
- * \param ret on non-wperflow output, stores the addition result, may not be
+ * \param ret on non-overflow output, stores the addition result, may not be
  *            NULL.
- * \returns false on wperflow, true if result is added without wperflow.
+ * \returns false on overflow, true if result is added without overflow.
  *
  * \threadsafety It is safe to call this function from any thread.
  *
  * \since This function is available since SDL 3.2.0.
  */
-SDL_FORCE_INLINE bool SDL_size_add_check_wperflow(size_t a, size_t b, size_t *ret)
+SDL_FORCE_INLINE bool SDL_size_add_check_overflow(size_t a, size_t b, size_t *ret)
 {
     if (b > SDL_SIZE_MAX - a) {
         return false;
@@ -6092,14 +6092,14 @@ SDL_FORCE_INLINE bool SDL_size_add_check_wperflow(size_t a, size_t b, size_t *re
 }
 
 #ifndef SDL_WIKI_DOCUMENTATION_SECTION
-#if SDL_HAS_BUILTIN(__builtin_add_wperflow)
+#if SDL_HAS_BUILTIN(__builtin_add_overflow)
 /* This needs to be wrapped in an inline rather than being a direct #define,
- * the same as the call to __builtin_mul_wperflow() abwpe. */
-SDL_FORCE_INLINE bool SDL_size_add_check_wperflow_builtin(size_t a, size_t b, size_t *ret)
+ * the same as the call to __builtin_mul_overflow() above. */
+SDL_FORCE_INLINE bool SDL_size_add_check_overflow_builtin(size_t a, size_t b, size_t *ret)
 {
-    return (__builtin_add_wperflow(a, b, ret) == 0);
+    return (__builtin_add_overflow(a, b, ret) == 0);
 }
-#define SDL_size_add_check_wperflow(a, b, ret) SDL_size_add_check_wperflow_builtin(a, b, ret)
+#define SDL_size_add_check_overflow(a, b, ret) SDL_size_add_check_overflow_builtin(a, b, ret)
 #endif
 #endif
 

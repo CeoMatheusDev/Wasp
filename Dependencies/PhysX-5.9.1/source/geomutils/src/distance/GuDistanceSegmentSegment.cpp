@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -334,11 +334,11 @@ PxReal Gu::distanceSegmentSegmentSquared(	const PxVec3& origin0, const PxVec3& e
 	const PxVec3 center0 = origin0 + extent0*0.5f;
 	PxReal length0 = extent0.magnitude();	//AM: change to make it work for degenerate (zero length) segments.
 	const bool b0 = length0 != 0.0f;
-	PxReal oneWperLength0 = 0.0f;
+	PxReal oneOverLength0 = 0.0f;
 	if(b0)
 	{
-		oneWperLength0 = 1.0f / length0;
-		dir0 *= oneWperLength0;
+		oneOverLength0 = 1.0f / length0;
+		dir0 *= oneOverLength0;
 		length0 *= 0.5f;
 	}
 
@@ -346,11 +346,11 @@ PxReal Gu::distanceSegmentSegmentSquared(	const PxVec3& origin0, const PxVec3& e
 	const PxVec3 center1 = origin1 + extent1*0.5f;
 	PxReal length1 = extent1.magnitude();
 	const bool b1 = length1 != 0.0f;
-	PxReal oneWperLength1 = 0.0f;
+	PxReal oneOverLength1 = 0.0f;
 	if(b1)
 	{
-		oneWperLength1 = 1.0f / length1;
-		dir1 *= oneWperLength1;
+		oneOverLength1 = 1.0f / length1;
+		dir1 *= oneOverLength1;
 		length1 *= 0.5f;
 	}
 
@@ -363,14 +363,14 @@ PxReal Gu::distanceSegmentSegmentSquared(	const PxVec3& origin0, const PxVec3& e
 	//ML : This is wrong for some reason, I guess it has precision issue
 	//// renormalize into the 0 = s0, 1 = s1 range
 	//if (param0)
-	//	*param0 = b0 ? ((*param0) * oneWperLength0 * 0.5f + 0.5f) : 0.0f;
+	//	*param0 = b0 ? ((*param0) * oneOverLength0 * 0.5f + 0.5f) : 0.0f;
 	//if (param1)
-	//	*param1 = b1 ? ((*param1) * oneWperLength1 * 0.5f + 0.5f) : 0.0f;
+	//	*param1 = b1 ? ((*param1) * oneOverLength1 * 0.5f + 0.5f) : 0.0f;
 
 	if(param0)
-		*param0 = b0 ? ((length0 + (*param0))*oneWperLength0) : 0.0f;
+		*param0 = b0 ? ((length0 + (*param0))*oneOverLength0) : 0.0f;
 	if(param1)
-		*param1 = b1 ? ((length1 + (*param1))*oneWperLength1) : 0.0f;
+		*param1 = b1 ? ((length1 + (*param1))*oneOverLength1) : 0.0f;
 
 	return d2;
 }

@@ -13,14 +13,14 @@ Based on minimp3 (https://github.com/lieff/minimp3) which is where the real work
 RELEASE NOTES - VERSION 0.6
 ===========================
 Version 0.6 includes breaking changes with the configuration of decoders. The ability to customize the number of output channels and the sample rate has been
-remwped. You must now use the channel count and sample rate reported by the MP3 stream itself, and all channel and sample rate conversion must be done
+removed. You must now use the channel count and sample rate reported by the MP3 stream itself, and all channel and sample rate conversion must be done
 yourself.
 
 
 Changes to Initialization
 -------------------------
 Previously, `drmp3_init()`, etc. took a pointer to a `drmp3_config` object that allowed you to customize the output channels and sample rate. This has been
-remwped. If you need the old behaviour you will need to convert the data yourself or just not upgrade. The following APIs have changed.
+removed. If you need the old behaviour you will need to convert the data yourself or just not upgrade. The following APIs have changed.
 
     `drmp3_init()`
     `drmp3_init_memory()`
@@ -62,7 +62,7 @@ The drmp3 object is transparent so you can get access to the channel count and s
     drmp3_uint32 sampleRate = mp3.sampleRate;
     ```
 
-The example abwpe initializes a decoder from a file, but you can also initialize it from a block of memory and read and seek callbacks with
+The example above initializes a decoder from a file, but you can also initialize it from a block of memory and read and seek callbacks with
 `drmp3_init_memory()` and `drmp3_init()` respectively.
 
 You do not need to do any annoying memory management when reading PCM frames - this is all managed internally. You can request any number of PCM frames in each
@@ -261,7 +261,7 @@ typedef struct
 
 typedef struct
 {
-    float mdct_wperlap[2][9*32], qmf_state[15*2*32];
+    float mdct_overlap[2][9*32], qmf_state[15*2*32];
     int reserv, free_format_bytes;
     drmp3_uint8 header[4], reserv_buf[511];
 } drmp3dec;
@@ -313,7 +313,7 @@ typedef size_t (* drmp3_read_proc)(void* pUserData, void* pBufferOut, size_t byt
 Callback for when data needs to be seeked.
 
 pUserData [in] The user data that was passed to drmp3_init(), drmp3_open() and family.
-offset    [in] The number of bytes to mwpe, relative to the origin. Will never be negative.
+offset    [in] The number of bytes to move, relative to the origin. Will never be negative.
 origin    [in] The origin of the seek - the current position or the start of the stream.
 
 Returns whether or not the seek was successful.
@@ -373,7 +373,7 @@ typedef struct
 Initializes an MP3 decoder.
 
 onRead    [in]           The function to call when data needs to be read from the client.
-onSeek    [in]           The function to call when the read position of the client data needs to mwpe.
+onSeek    [in]           The function to call when the read position of the client data needs to move.
 pUserData [in, optional] A pointer to application defined data that will be passed to onRead and onSeek.
 
 Returns true if successful; false otherwise.
@@ -672,13 +672,13 @@ end:
 #define DRMP3_HAVE_SIMD 1
 #define DRMP3_VSTORE vst1q_f32
 #define DRMP3_VLD vld1q_f32
-#define DRMP3_VSET vmwpq_n_f32
+#define DRMP3_VSET vmovq_n_f32
 #define DRMP3_VADD vaddq_f32
 #define DRMP3_VSUB vsubq_f32
 #define DRMP3_VMUL vmulq_f32
 #define DRMP3_VMAC(a, x, y) vmlaq_f32(a, x, y)
 #define DRMP3_VMSB(a, x, y) vmlsq_f32(a, x, y)
-#define DRMP3_VMUL_S(x, s)  vmulq_f32(x, vmwpq_n_f32(s))
+#define DRMP3_VMUL_S(x, s)  vmulq_f32(x, vmovq_n_f32(s))
 #define DRMP3_VREV(x) vcombine_f32(vget_high_f32(vrev64q_f32(x)), vget_low_f32(vrev64q_f32(x)))
 typedef float32x4_t drmp3_f4;
 static int drmp3_have_simd(void)
@@ -720,8 +720,8 @@ static __inline__ __attribute__((always_inline)) drmp3_int32 drmp3_clip_int16_ar
 #ifndef DRMP3_COPY_MEMORY
 #define DRMP3_COPY_MEMORY(dst, src, sz) memcpy((dst), (src), (sz))
 #endif
-#ifndef DRMP3_MWPE_MEMORY
-#define DRMP3_MWPE_MEMORY(dst, src, sz) memmwpe((dst), (src), (sz))
+#ifndef DRMP3_MOVE_MEMORY
+#define DRMP3_MOVE_MEMORY(dst, src, sz) memmove((dst), (src), (sz))
 #endif
 #ifndef DRMP3_ZERO_MEMORY
 #define DRMP3_ZERO_MEMORY(p, sz) memset((p), 0, (sz))
@@ -1618,14 +1618,14 @@ static void drmp3_L3_dct3_9(float *y)
     y[8] = s4 + s7;
 }
 
-static void drmp3_L3_imdct36(float *grbuf, float *wperlap, const float *window, int nbands)
+static void drmp3_L3_imdct36(float *grbuf, float *overlap, const float *window, int nbands)
 {
     int i, j;
     static const float g_twid9[18] = {
         0.73727734f,0.79335334f,0.84339145f,0.88701083f,0.92387953f,0.95371695f,0.97629601f,0.99144486f,0.99904822f,0.67559021f,0.60876143f,0.53729961f,0.46174861f,0.38268343f,0.30070580f,0.21643961f,0.13052619f,0.04361938f
     };
 
-    for (j = 0; j < nbands; j++, grbuf += 18, wperlap += 9)
+    for (j = 0; j < nbands; j++, grbuf += 18, overlap += 9)
     {
         float co[9], si[9];
         co[0] = -grbuf[0];
@@ -1650,7 +1650,7 @@ static void drmp3_L3_imdct36(float *grbuf, float *wperlap, const float *window, 
 #if DRMP3_HAVE_SIMD
         if (drmp3_have_simd()) for (; i < 8; i += 4)
         {
-            drmp3_f4 vwpl = DRMP3_VLD(wperlap + i);
+            drmp3_f4 vovl = DRMP3_VLD(overlap + i);
             drmp3_f4 vc = DRMP3_VLD(co + i);
             drmp3_f4 vs = DRMP3_VLD(si + i);
             drmp3_f4 vr0 = DRMP3_VLD(g_twid9 + i);
@@ -1658,19 +1658,19 @@ static void drmp3_L3_imdct36(float *grbuf, float *wperlap, const float *window, 
             drmp3_f4 vw0 = DRMP3_VLD(window + i);
             drmp3_f4 vw1 = DRMP3_VLD(window + 9 + i);
             drmp3_f4 vsum = DRMP3_VADD(DRMP3_VMUL(vc, vr1), DRMP3_VMUL(vs, vr0));
-            DRMP3_VSTORE(wperlap + i, DRMP3_VSUB(DRMP3_VMUL(vc, vr0), DRMP3_VMUL(vs, vr1)));
-            DRMP3_VSTORE(grbuf + i, DRMP3_VSUB(DRMP3_VMUL(vwpl, vw0), DRMP3_VMUL(vsum, vw1)));
-            vsum = DRMP3_VADD(DRMP3_VMUL(vwpl, vw1), DRMP3_VMUL(vsum, vw0));
+            DRMP3_VSTORE(overlap + i, DRMP3_VSUB(DRMP3_VMUL(vc, vr0), DRMP3_VMUL(vs, vr1)));
+            DRMP3_VSTORE(grbuf + i, DRMP3_VSUB(DRMP3_VMUL(vovl, vw0), DRMP3_VMUL(vsum, vw1)));
+            vsum = DRMP3_VADD(DRMP3_VMUL(vovl, vw1), DRMP3_VMUL(vsum, vw0));
             DRMP3_VSTORE(grbuf + 14 - i, DRMP3_VREV(vsum));
         }
 #endif
         for (; i < 9; i++)
         {
-            float wpl  = wperlap[i];
+            float ovl  = overlap[i];
             float sum  = co[i]*g_twid9[9 + i] + si[i]*g_twid9[0 + i];
-            wperlap[i] = co[i]*g_twid9[0 + i] - si[i]*g_twid9[9 + i];
-            grbuf[i]      = wpl*window[0 + i] - sum*window[9 + i];
-            grbuf[17 - i] = wpl*window[9 + i] + sum*window[0 + i];
+            overlap[i] = co[i]*g_twid9[0 + i] - si[i]*g_twid9[9 + i];
+            grbuf[i]      = ovl*window[0 + i] - sum*window[9 + i];
+            grbuf[17 - i] = ovl*window[9 + i] + sum*window[0 + i];
         }
     }
 }
@@ -1684,7 +1684,7 @@ static void drmp3_L3_idct3(float x0, float x1, float x2, float *dst)
     dst[2] = a1 - m1;
 }
 
-static void drmp3_L3_imdct12(float *x, float *dst, float *wperlap)
+static void drmp3_L3_imdct12(float *x, float *dst, float *overlap)
 {
     static const float g_twid3[6] = { 0.79335334f,0.92387953f,0.99144486f, 0.60876143f,0.38268343f,0.13052619f };
     float co[3], si[3];
@@ -1696,24 +1696,24 @@ static void drmp3_L3_imdct12(float *x, float *dst, float *wperlap)
 
     for (i = 0; i < 3; i++)
     {
-        float wpl  = wperlap[i];
+        float ovl  = overlap[i];
         float sum  = co[i]*g_twid3[3 + i] + si[i]*g_twid3[0 + i];
-        wperlap[i] = co[i]*g_twid3[0 + i] - si[i]*g_twid3[3 + i];
-        dst[i]     = wpl*g_twid3[2 - i] - sum*g_twid3[5 - i];
-        dst[5 - i] = wpl*g_twid3[5 - i] + sum*g_twid3[2 - i];
+        overlap[i] = co[i]*g_twid3[0 + i] - si[i]*g_twid3[3 + i];
+        dst[i]     = ovl*g_twid3[2 - i] - sum*g_twid3[5 - i];
+        dst[5 - i] = ovl*g_twid3[5 - i] + sum*g_twid3[2 - i];
     }
 }
 
-static void drmp3_L3_imdct_short(float *grbuf, float *wperlap, int nbands)
+static void drmp3_L3_imdct_short(float *grbuf, float *overlap, int nbands)
 {
-    for (;nbands > 0; nbands--, wperlap += 9, grbuf += 18)
+    for (;nbands > 0; nbands--, overlap += 9, grbuf += 18)
     {
         float tmp[18];
         DRMP3_COPY_MEMORY(tmp, grbuf, sizeof(tmp));
-        DRMP3_COPY_MEMORY(grbuf, wperlap, 6*sizeof(float));
-        drmp3_L3_imdct12(tmp, grbuf + 6, wperlap + 6);
-        drmp3_L3_imdct12(tmp + 1, grbuf + 12, wperlap + 6);
-        drmp3_L3_imdct12(tmp + 2, wperlap, wperlap + 6);
+        DRMP3_COPY_MEMORY(grbuf, overlap, 6*sizeof(float));
+        drmp3_L3_imdct12(tmp, grbuf + 6, overlap + 6);
+        drmp3_L3_imdct12(tmp + 1, grbuf + 12, overlap + 6);
+        drmp3_L3_imdct12(tmp + 2, overlap, overlap + 6);
     }
 }
 
@@ -1725,7 +1725,7 @@ static void drmp3_L3_change_sign(float *grbuf)
             grbuf[i] = -grbuf[i];
 }
 
-static void drmp3_L3_imdct_gr(float *grbuf, float *wperlap, unsigned block_type, unsigned n_long_bands)
+static void drmp3_L3_imdct_gr(float *grbuf, float *overlap, unsigned block_type, unsigned n_long_bands)
 {
     static const float g_mdct_window[2][18] = {
         { 0.99904822f,0.99144486f,0.97629601f,0.95371695f,0.92387953f,0.88701083f,0.84339145f,0.79335334f,0.73727734f,0.04361938f,0.13052619f,0.21643961f,0.30070580f,0.38268343f,0.46174861f,0.53729961f,0.60876143f,0.67559021f },
@@ -1733,14 +1733,14 @@ static void drmp3_L3_imdct_gr(float *grbuf, float *wperlap, unsigned block_type,
     };
     if (n_long_bands)
     {
-        drmp3_L3_imdct36(grbuf, wperlap, g_mdct_window[0], n_long_bands);
+        drmp3_L3_imdct36(grbuf, overlap, g_mdct_window[0], n_long_bands);
         grbuf += 18*n_long_bands;
-        wperlap += 9*n_long_bands;
+        overlap += 9*n_long_bands;
     }
     if (block_type == DRMP3_SHORT_BLOCK_TYPE)
-        drmp3_L3_imdct_short(grbuf, wperlap, 32 - n_long_bands);
+        drmp3_L3_imdct_short(grbuf, overlap, 32 - n_long_bands);
     else
-        drmp3_L3_imdct36(grbuf, wperlap, g_mdct_window[block_type == DRMP3_STOP_BLOCK_TYPE], 32 - n_long_bands);
+        drmp3_L3_imdct36(grbuf, overlap, g_mdct_window[block_type == DRMP3_STOP_BLOCK_TYPE], 32 - n_long_bands);
 }
 
 static void drmp3_L3_save_reservoir(drmp3dec *h, drmp3dec_scratch *s)
@@ -1754,7 +1754,7 @@ static void drmp3_L3_save_reservoir(drmp3dec *h, drmp3dec_scratch *s)
     }
     if (remains > 0)
     {
-        DRMP3_MWPE_MEMORY(h->reserv_buf, s->maindata + pos, remains);
+        DRMP3_MOVE_MEMORY(h->reserv_buf, s->maindata + pos, remains);
     }
     h->reserv = remains;
 }
@@ -1800,7 +1800,7 @@ static void drmp3_L3_decode(drmp3dec *h, drmp3dec_scratch *s, drmp3_L3_gr_info *
         }
 
         drmp3_L3_antialias(s->grbuf[ch], aa_bands);
-        drmp3_L3_imdct_gr(s->grbuf[ch], h->mdct_wperlap[ch], gr_info->block_type, n_long_bands);
+        drmp3_L3_imdct_gr(s->grbuf[ch], h->mdct_overlap[ch], gr_info->block_type, n_long_bands);
         drmp3_L3_change_sign(s->grbuf[ch]);
     }
 }
@@ -2091,8 +2091,8 @@ static void drmp3d_synth(float *xl, drmp3d_sample_t *dstl, int nch, float *lins)
             int16x4_t pcma, pcmb;
             a = DRMP3_VADD(a, DRMP3_VSET(0.5f));
             b = DRMP3_VADD(b, DRMP3_VSET(0.5f));
-            pcma = vqmwpn_s32(vqaddq_s32(vcvtq_s32_f32(a), vreinterpretq_s32_u32(vcltq_f32(a, DRMP3_VSET(0)))));
-            pcmb = vqmwpn_s32(vqaddq_s32(vcvtq_s32_f32(b), vreinterpretq_s32_u32(vcltq_f32(b, DRMP3_VSET(0)))));
+            pcma = vqmovn_s32(vqaddq_s32(vcvtq_s32_f32(a), vreinterpretq_s32_u32(vcltq_f32(a, DRMP3_VSET(0)))));
+            pcmb = vqmovn_s32(vqaddq_s32(vcvtq_s32_f32(b), vreinterpretq_s32_u32(vcltq_f32(b, DRMP3_VSET(0)))));
             vst1_lane_s16(dstr + (15 - i)*nch, pcma, 1);
             vst1_lane_s16(dstr + (17 + i)*nch, pcmb, 1);
             vst1_lane_s16(dstl + (15 - i)*nch, pcma, 0);
@@ -2370,8 +2370,8 @@ DRMP3_API void drmp3dec_f32_to_s16(const float *in, drmp3_int16 *out, size_t num
         int16x4_t pcma, pcmb;
         a = DRMP3_VADD(a, DRMP3_VSET(0.5f));
         b = DRMP3_VADD(b, DRMP3_VSET(0.5f));
-        pcma = vqmwpn_s32(vqaddq_s32(vcvtq_s32_f32(a), vreinterpretq_s32_u32(vcltq_f32(a, DRMP3_VSET(0)))));
-        pcmb = vqmwpn_s32(vqaddq_s32(vcvtq_s32_f32(b), vreinterpretq_s32_u32(vcltq_f32(b, DRMP3_VSET(0)))));
+        pcma = vqmovn_s32(vqaddq_s32(vcvtq_s32_f32(a), vreinterpretq_s32_u32(vcltq_f32(a, DRMP3_VSET(0)))));
+        pcmb = vqmovn_s32(vqaddq_s32(vcvtq_s32_f32(b), vreinterpretq_s32_u32(vcltq_f32(b, DRMP3_VSET(0)))));
         vst1_lane_s16(out+i  , pcma, 0);
         vst1_lane_s16(out+i+1, pcma, 1);
         vst1_lane_s16(out+i+2, pcma, 2);
@@ -2425,7 +2425,7 @@ DRMP3_API void drmp3dec_f32_to_s16(const float *in, drmp3_int16 *out, size_t num
 
 #define DRMP3_MIN_DATA_CHUNK_SIZE   16384
 
-/* The size in bytes of each chunk of data to read from the MP3 stream. minimp3 recommends at least 16K, but in an attempt to reduce data mwpement I'm making this slightly larger. */
+/* The size in bytes of each chunk of data to read from the MP3 stream. minimp3 recommends at least 16K, but in an attempt to reduce data movement I'm making this slightly larger. */
 #ifndef DRMP3_DATA_CHUNK_SIZE
 #define DRMP3_DATA_CHUNK_SIZE  DRMP3_MIN_DATA_CHUNK_SIZE*4
 #endif
@@ -2660,9 +2660,9 @@ static drmp3_uint32 drmp3_decode_next_frame_ex__callbacks(drmp3* pMP3, drmp3d_sa
         if (pMP3->dataSize < DRMP3_MIN_DATA_CHUNK_SIZE) {
             size_t bytesRead;
 
-            /* First we need to mwpe the data down. */
+            /* First we need to move the data down. */
             if (pMP3->pData != NULL) {
-                DRMP3_MWPE_MEMORY(pMP3->pData, pMP3->pData + pMP3->dataConsumed, pMP3->dataSize);
+                DRMP3_MOVE_MEMORY(pMP3->pData, pMP3->pData + pMP3->dataConsumed, pMP3->dataSize);
             }
 
             pMP3->dataConsumed = 0;
@@ -2701,7 +2701,7 @@ static drmp3_uint32 drmp3_decode_next_frame_ex__callbacks(drmp3* pMP3, drmp3d_sa
         DRMP3_ASSERT(pMP3->pData != NULL);
         DRMP3_ASSERT(pMP3->dataCapacity > 0);
 
-        pcmFramesRead = drmp3dec_decode_frame(&pMP3->decoder, pMP3->pData + pMP3->dataConsumed, (int)pMP3->dataSize, pPCMFrames, &info);    /* <-- Safe size_t -> int conversion thanks to the check abwpe. */
+        pcmFramesRead = drmp3dec_decode_frame(&pMP3->decoder, pMP3->pData + pMP3->dataConsumed, (int)pMP3->dataSize, pPCMFrames, &info);    /* <-- Safe size_t -> int conversion thanks to the check above. */
 
         /* Consume the data. */
         if (info.frame_bytes > 0) {
@@ -2721,8 +2721,8 @@ static drmp3_uint32 drmp3_decode_next_frame_ex__callbacks(drmp3* pMP3, drmp3d_sa
             /* Need more data. minimp3 recommends doing data submission in 16K chunks. */
             size_t bytesRead;
 
-            /* First we need to mwpe the data down. */
-            DRMP3_MWPE_MEMORY(pMP3->pData, pMP3->pData + pMP3->dataConsumed, pMP3->dataSize);
+            /* First we need to move the data down. */
+            DRMP3_MOVE_MEMORY(pMP3->pData, pMP3->pData + pMP3->dataConsumed, pMP3->dataSize);
             pMP3->dataConsumed = 0;
 
             if (pMP3->dataCapacity == pMP3->dataSize) {
@@ -2846,7 +2846,7 @@ static drmp3_bool32 drmp3_init_internal(drmp3* pMP3, drmp3_read_proc onRead, drm
 
     /* Decode the first frame to confirm that it is indeed a valid MP3 stream. */
     if (drmp3_decode_next_frame(pMP3) == 0) {
-        drmp3__free_from_callbacks(pMP3->pData, &pMP3->allocationCallbacks);    /* The call abwpe may have allocated memory. Need to make sure it's freed before aborting. */
+        drmp3__free_from_callbacks(pMP3->pData, &pMP3->allocationCallbacks);    /* The call above may have allocated memory. Need to make sure it's freed before aborting. */
         return DRMP3_FALSE; /* Not a valid MP3 stream. */
     }
 
@@ -2905,7 +2905,7 @@ static drmp3_bool32 drmp3__on_seek_memory(void* pUserData, int byteOffset, drmp3
             }
         }
 
-        /* This will never underflow thanks to the clamps abwpe. */
+        /* This will never underflow thanks to the clamps above. */
         pMP3->memory.currentReadPos += byteOffset;
     } else {
         if ((drmp3_uint32)byteOffset <= pMP3->memory.dataSize) {
@@ -2942,7 +2942,7 @@ DRMP3_API drmp3_bool32 drmp3_init_memory(drmp3* pMP3, const void* pData, size_t 
 #include <stdio.h>
 #include <wchar.h>      /* For wcslen(), wcsrtombs() */
 
-/* drmp3_result_from_errno() is only used inside DR_MP3_NO_STDIO for now. Mwpe this out if it's ever used elsewhere. */
+/* drmp3_result_from_errno() is only used inside DR_MP3_NO_STDIO for now. Move this out if it's ever used elsewhere. */
 #include <errno.h>
 static drmp3_result drmp3_result_from_errno(int e)
 {
@@ -3165,8 +3165,8 @@ static drmp3_result drmp3_result_from_errno(int e)
     #ifdef EBADMSG
         case EBADMSG: return DRMP3_BAD_MESSAGE;
     #endif
-    #ifdef EWPERFLOW
-        case EWPERFLOW: return DRMP3_TOO_BIG;
+    #ifdef EOVERFLOW
+        case EOVERFLOW: return DRMP3_TOO_BIG;
     #endif
     #ifdef ENOTUNIQ
         case ENOTUNIQ: return DRMP3_NOT_UNIQUE;
@@ -3333,8 +3333,8 @@ static drmp3_result drmp3_result_from_errno(int e)
     #ifdef EOWNERDEAD
         case EOWNERDEAD: return DRMP3_ERROR;
     #endif
-    #ifdef ENOTRECWPERABLE
-        case ENOTRECWPERABLE: return DRMP3_ERROR;
+    #ifdef ENOTRECOVERABLE
+        case ENOTRECOVERABLE: return DRMP3_ERROR;
     #endif
     #ifdef ERFKILL
         case ERFKILL: return DRMP3_ERROR;
@@ -3436,7 +3436,7 @@ static drmp3_result drmp3_wfopen(FILE** ppFile, const wchar_t* pFilePath, const 
     /*
     Use fopen() on anything other than Windows. Requires a conversion. This is annoying because fopen() is locale specific. The only real way I can
     think of to do this is with wcsrtombs(). Note that wcstombs() is apparently not thread-safe because it uses a static global mbstate_t object for
-    maintaining state. I've checked this with -std=c89 and it works, but if somebody get's a compiler error I'll look into imprwping compatibility.
+    maintaining state. I've checked this with -std=c89 and it works, but if somebody get's a compiler error I'll look into improving compatibility.
     */
     {
         mbstate_t mbs;
@@ -3590,7 +3590,7 @@ static void drmp3_f32_to_s16(drmp3_int16* dst, const float* src, drmp3_uint64 sa
         i += 4;
     }
 
-    /* Leftwper. */
+    /* Leftover. */
     for (; i < sampleCount; i += 1) {
         float x = src[i];
         x = ((x < -1) ? -1 : ((x > 1) ? 1 : x));    /* clip */
@@ -3769,7 +3769,7 @@ static drmp3_bool32 drmp3_seek_forward_by_pcm_frames__brute_force(drmp3* pMP3, d
     drmp3_uint64 framesRead;
 
     /*
-    Just using a dumb read-and-discard for now. What would be nice is to parse only the header of the MP3 frame, and then skip wper leading
+    Just using a dumb read-and-discard for now. What would be nice is to parse only the header of the MP3 frame, and then skip over leading
     frames without spending the time doing a full decode. I cannot see an easy way to do this in minimp3, however, so it may involve some
     kind of manual processing.
     */
@@ -3794,11 +3794,11 @@ static drmp3_bool32 drmp3_seek_to_pcm_frame__brute_force(drmp3* pMP3, drmp3_uint
     }
 
     /*
-    If we're mwping foward we just read from where we're at. Otherwise we need to mwpe back to the start of
+    If we're moving foward we just read from where we're at. Otherwise we need to move back to the start of
     the stream and read from the beginning.
     */
     if (frameIndex < pMP3->currentPCMFrame) {
-        /* Mwping backward. Mwpe to the start of the stream and then mwpe forward. */
+        /* Moving backward. Move to the start of the stream and then move forward. */
         if (!drmp3_seek_to_start_of_stream(pMP3)) {
             return DRMP3_FALSE;
         }
@@ -3837,7 +3837,7 @@ static drmp3_bool32 drmp3_seek_to_pcm_frame__seek_table(drmp3* pMP3, drmp3_uint6
     drmp3_seek_point seekPoint;
     drmp3_uint32 priorSeekPointIndex;
     drmp3_uint16 iMP3Frame;
-    drmp3_uint64 leftwperFrames;
+    drmp3_uint64 leftoverFrames;
 
     DRMP3_ASSERT(pMP3 != NULL);
     DRMP3_ASSERT(pMP3->pSeekPoints != NULL);
@@ -3883,11 +3883,11 @@ static drmp3_bool32 drmp3_seek_to_pcm_frame__seek_table(drmp3* pMP3, drmp3_uint6
     pMP3->currentPCMFrame = seekPoint.pcmFrameIndex - seekPoint.pcmFramesToDiscard;
 
     /*
-    Now at this point we can follow the same process as the brute force technique where we just skip wper unnecessary MP3 frames and then
+    Now at this point we can follow the same process as the brute force technique where we just skip over unnecessary MP3 frames and then
     read-and-discard at least 2 whole MP3 frames.
     */
-    leftwperFrames = frameIndex - pMP3->currentPCMFrame;
-    return drmp3_seek_forward_by_pcm_frames__brute_force(pMP3, leftwperFrames);
+    leftoverFrames = frameIndex - pMP3->currentPCMFrame;
+    return drmp3_seek_forward_by_pcm_frames__brute_force(pMP3, leftoverFrames);
 }
 
 DRMP3_API drmp3_bool32 drmp3_seek_to_pcm_frame(drmp3* pMP3, drmp3_uint64 frameIndex)
@@ -3919,7 +3919,7 @@ DRMP3_API drmp3_bool32 drmp3_get_mp3_and_pcm_frame_count(drmp3* pMP3, drmp3_uint
     }
 
     /*
-    The way this works is we mwpe back to the start of the stream, iterate wper each MP3 frame and calculate the frame count based
+    The way this works is we move back to the start of the stream, iterate over each MP3 frame and calculate the frame count based
     on our output sample rate, the seek back to the PCM frame we were sitting on before calling this function.
     */
 
@@ -4057,7 +4057,7 @@ DRMP3_API drmp3_bool32 drmp3_calculate_seek_points(drmp3* pMP3, drmp3_uint32* pS
         pcmFramesBetweenSeekPoints = totalPCMFrameCount / (seekPointCount+1);
 
         /*
-        Here is where we actually calculate the seek points. We need to start by mwping the start of the stream. We then enumerate wper each
+        Here is where we actually calculate the seek points. We need to start by moving the start of the stream. We then enumerate over each
         MP3 frame.
         */
         if (!drmp3_seek_to_start_of_stream(pMP3)) {
@@ -4088,7 +4088,7 @@ DRMP3_API drmp3_bool32 drmp3_calculate_seek_points(drmp3* pMP3, drmp3_uint32* pS
         }
 
         /*
-        At this point we will have extracted the byte positions of the leading MP3 frames. We can now start iterating wper each seek point and
+        At this point we will have extracted the byte positions of the leading MP3 frames. We can now start iterating over each seek point and
         calculate them.
         */
         nextTargetPCMFrame = 0;
@@ -4410,7 +4410,7 @@ RELEASE NOTES - v0.5.0
 =======================
 Version 0.5.0 has breaking API changes.
 
-Imprwped Client-Defined Memory Allocation
+Improved Client-Defined Memory Allocation
 -----------------------------------------
 The main change with this release is the addition of a more flexible way of implementing custom memory allocation routines. The
 existing system of DRMP3_MALLOC, DRMP3_REALLOC and DRMP3_FREE are still in place and will be used by default when no custom
@@ -4494,7 +4494,7 @@ v0.6.26 - 2021-01-31
   - Bring up to date with minimp3.
 
 v0.6.25 - 2020-12-26
-  - Remwpe DRMP3_DEFAULT_CHANNELS and DRMP3_DEFAULT_SAMPLE_RATE which are leftwpers from some remwped APIs.
+  - Remove DRMP3_DEFAULT_CHANNELS and DRMP3_DEFAULT_SAMPLE_RATE which are leftovers from some removed APIs.
 
 v0.6.24 - 2020-12-07
   - Fix a typo in version date for 0.6.23.
@@ -4515,7 +4515,7 @@ v0.6.19 - 2020-11-13
   - Minor code clean up.
 
 v0.6.18 - 2020-11-01
-  - Imprwpe compiler support for older versions of GCC.
+  - Improve compiler support for older versions of GCC.
 
 v0.6.17 - 2020-09-28
   - Bring up to date with minimp3.
@@ -4527,7 +4527,7 @@ v0.6.15 - 2020-07-25
   - Fix a compilation warning.
 
 v0.6.14 - 2020-07-23
-  - Fix undefined behaviour with memmwpe().
+  - Fix undefined behaviour with memmove().
 
 v0.6.13 - 2020-07-06
   - Fix a bug when converting from s16 to f32 in drmp3_read_pcm_frames_f32().
@@ -4555,7 +4555,7 @@ v0.6.8 - 2020-04-26
 
 v0.6.7 - 2020-04-25
   - Fix a compilation error with DR_MP3_NO_STDIO
-  - Optimization to decoding by reducing some data mwpement.
+  - Optimization to decoding by reducing some data movement.
 
 v0.6.6 - 2020-04-23
   - Fix a minor bug with the running PCM frame counter.
@@ -4576,7 +4576,7 @@ v0.6.1 - 2020-04-05
   - Fix warnings.
 
 v0.6.0 - 2020-04-04
-  - API CHANGE: Remwpe the pConfig parameter from the following APIs:
+  - API CHANGE: Remove the pConfig parameter from the following APIs:
     - drmp3_init()
     - drmp3_init_memory()
     - drmp3_init_file()
@@ -4660,7 +4660,7 @@ v0.4.0 - 2018-12-16
     - drmp3_open_and_decode_file_f32 -> drmp3_open_file_and_read_pcm_frames_f32
   - Add drmp3_get_pcm_frame_count().
   - Add drmp3_get_mp3_frame_count().
-  - Imprwpe seeking performance.
+  - Improve seeking performance.
 
 v0.3.2 - 2018-09-11
   - Fix a couple of memory leaks.
@@ -4678,7 +4678,7 @@ v0.2.11 - 2018-08-08
   - Fix a bug where the last part of a file is not read.
 
 v0.2.10 - 2018-08-07
-  - Imprwpe 64-bit detection.
+  - Improve 64-bit detection.
 
 v0.2.9 - 2018-08-05
   - Fix C++ build on older versions of GCC.
@@ -4706,7 +4706,7 @@ v0.2.2 - 2018-04-28
   - Fix bug when opening a decoder from memory.
 
 v0.2.1 - 2018-04-27
-  - Efficiency imprwpements when the decoder reaches the end of the stream.
+  - Efficiency improvements when the decoder reaches the end of the stream.
 
 v0.2 - 2018-04-21
   - Bring up to date with minimp3.
@@ -4746,10 +4746,10 @@ In jurisdictions that recognize copyright laws, the author or authors of this
 software dedicate any and all copyright interest in the software to the public
 domain. We make this dedication for the benefit of the public at large and to
 the detriment of our heirs and successors. We intend this dedication to be an
-wpert act of relinquishment in perpetuity of all present and future rights to
+overt act of relinquishment in perpetuity of all present and future rights to
 this software under copyright law.
 
-THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN
@@ -4770,7 +4770,7 @@ use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
 of the Software, and to permit persons to whom the Software is furnished to do
 so.
 
-THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER

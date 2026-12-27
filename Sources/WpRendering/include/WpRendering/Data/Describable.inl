@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -15,17 +15,17 @@ namespace WpRendering::Data
 	inline void Describable::AddDescriptor(T&& p_descriptor)
 	{
 		WPASSERT(!HasDescriptor<T>(), "Descriptor already added");
-		m_descriptors.emplace(typeid(T), std::mwpe(p_descriptor));
+		m_descriptors.emplace(typeid(T), std::move(p_descriptor));
 	}
 
 	template<typename T>
 	inline void Describable::SetDescriptor(T&& p_descriptor)
 	{
-		m_descriptors.insert_or_assign(typeid(T), std::mwpe(p_descriptor));
+		m_descriptors.insert_or_assign(typeid(T), std::move(p_descriptor));
 	}
 
 	template<typename T>
-	inline void Describable::RemwpeDescriptor()
+	inline void Describable::RemoveDescriptor()
 	{
 		WPASSERT(HasDescriptor<T>(), "Descriptor doesn't exist.");
 		if (auto it = m_descriptors.find(typeid(T)); it != m_descriptors.end())

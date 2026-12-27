@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -31,7 +31,7 @@ namespace WpUI::Widgets::Buttons
 		ButtonColored(const std::string& p_label = "", const Types::Color& p_color = {}, const WpMaths::FVector2& p_size =WpMaths::FVector2(0.f, 0.f), bool p_enableAlpha = true);
 
 	protected:
-		void _Draw_Impl() wperride;
+		void _Draw_Impl() override;
 
 	public:
 		std::string label;

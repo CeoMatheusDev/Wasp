@@ -3,7 +3,7 @@
 :: Reset errorlevel status (don't inherit from caller) 
 @call :ECHO_AND_RESET_ERROR
 
-:: You can remwpe this section if you do your own manual configuration of the dev machines
+:: You can remove this section if you do your own manual configuration of the dev machines
 call :CONFIGURE
 if %errorlevel% neq 0 ( exit /b %errorlevel% )
 
@@ -20,7 +20,7 @@ if "%1"=="install" goto :SET_VAR_PATH
 "%PM_PYTHON%" -S -s -u -E "%PM_MODULE%" %* %PM_VAR_PATH_ARG%
 if %errorlevel% neq 0 ( exit /b %errorlevel% )
 
-:: Marshall environment variables into the current environment if they have been generated and remwpe temporary file
+:: Marshall environment variables into the current environment if they have been generated and remove temporary file
 if exist "%PM_VAR_PATH%" (
 	for /F "usebackq tokens=*" %%A in ("%PM_VAR_PATH%") do set "%%A"
 )

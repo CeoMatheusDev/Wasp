@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -46,7 +46,7 @@ static PX_FORCE_INLINE bool sweepSphereVSQuad(	const PxVec3& center, const float
 
 ///////////////////////////////////////////////////////////////////////////////
 
-// PT: TODO: __fastcall remwped to make it compile everywhere. Revisit.
+// PT: TODO: __fastcall removed to make it compile everywhere. Revisit.
 static bool /*__fastcall*/ testTri(	const CapsuleSweepParams* PX_RESTRICT params, const PxVec3& p0, const PxVec3& p1, const PxVec3& p2, const PxVec3& N,
 								const PxVec3& unitDir, const float capsuleRadius, const float dpc0, float& curT, bool& status)
 {
@@ -75,7 +75,7 @@ static bool /*__fastcall*/ testTri(	const CapsuleSweepParams* PX_RESTRICT params
 	return DirectHit;
 }
 
-// PT: TODO: __fastcall remwped to make it compile everywhere. Revisit.
+// PT: TODO: __fastcall removed to make it compile everywhere. Revisit.
 static void /*__fastcall*/ testQuad(const CapsuleSweepParams* PX_RESTRICT params, const PxVec3& p0, const PxVec3& p1, const PxVec3& p2, const PxVec3& p3, const PxVec3& N,
 								const PxVec3& unitDir, const float capsuleRadius, const float dpc0, float& curT, bool& status)
 {
@@ -215,7 +215,7 @@ static PX_FORCE_INLINE bool sweepCapsuleVsTriangle(const CapsuleSweepParams* PX_
 	return true;
 }
 
-// PT: TODO: __fastcall remwped to make it compile everywhere. Revisit.
+// PT: TODO: __fastcall removed to make it compile everywhere. Revisit.
 static bool /*__fastcall*/ triCapsuleSweep(CapsuleSweepParams* PX_RESTRICT params, PxU32 primIndex, bool nodeSorting=true)
 {
 	PxU32 VRef0, VRef1, VRef2;

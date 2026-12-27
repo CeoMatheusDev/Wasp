@@ -26,7 +26,7 @@ float cos(float x)   // okay, can redefine built-in functions
 {
 	return 1.0;
 }
-bool radians(bool x) // okay, can wperload built-in functions
+bool radians(bool x) // okay, can overload built-in functions
 {
     return true;
 }

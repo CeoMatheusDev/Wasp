@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -53,7 +53,7 @@ static PX_FORCE_INLINE void projectTriangle(const PxVec3& dir, const PxVec3* PX_
 typedef	PxIntBool RetType;
 typedef	PxIntBool MTDType;
 
-#define TEST_WPERLAP									\
+#define TEST_OVERLAP									\
 	const float d0 = triMin0 - triMax1;					\
 	const float d1 = triMax0 - triMin1;					\
 	const MTDType bIntersect = (d0<=0.0f && d1>=0.0f);	\
@@ -73,15 +73,15 @@ static PX_FORCE_INLINE RetType testAxis(
 
 	////////
 
-	TEST_WPERLAP
+	TEST_OVERLAP
 
 	const float v = dir.dot(axis);
 	if(PxAbs(v) < DIR_DOT_AXIS_EPSILON)
 		return bIntersect;
-	const float oneWperV = -1.0f / v;
+	const float oneOverV = -1.0f / v;
 
-	const float t0_ = d0 * oneWperV;
-	const float t1_ = d1 * oneWperV;
+	const float t0_ = d0 * oneOverV;
+	const float t1_ = d1 * oneOverV;
 	const float t0 = PxMin(t0_, t1_);
 	const float t1 = PxMax(t0_, t1_);
 
@@ -166,7 +166,7 @@ static PX_FORCE_INLINE int processTimeOfImpactResults(
 	if(tfirst <= 0.0f)
 	{
 		// PT: in very rare cases where everything falls below the 1.0e-6f limit we can reach this place with tfirst
-		// left to its initial value. This does not mean we had an initial wperlap, so we should not return "tcoll = 0"
+		// left to its initial value. This does not mean we had an initial overlap, so we should not return "tcoll = 0"
 		// in this case. Safest course of action is to pretend there were no collisions.
 		if(tfirst == -FLT_MAX)
 			return 0;
@@ -246,9 +246,9 @@ static PX_FORCE_INLINE int testSeparationAxes_Scalar(
 		if(PxAbs(v) < DIR_DOT_AXIS_EPSILON)
 			return bIntersect;
 
-		const float oneWperV = -1.0f / v;
-		const float t0_ = d0 * oneWperV;
-		const float t1_ = d1 * oneWperV;
+		const float oneOverV = -1.0f / v;
+		const float t0_ = d0 * oneOverV;
+		const float t1_ = d1 * oneOverV;
 		const float t0 = PxMin(t0_, t1_);
 		const float t1 = PxMax(t0_, t1_);
 #endif
@@ -358,9 +358,9 @@ static PX_FORCE_INLINE int testSeparationAxes_Scalar(
 		const Vec4V epsilonV = V4Load(DIR_DOT_AXIS_EPSILON);
 		BStoreA(V4IsGrtr(epsilonV, V4Abs(vV)), cndt);	//if(PxAbs(v) < DIR_DOT_AXIS_EPSILON)
 
-		const Vec4V oneWperVV = V4Neg(V4Recip(vV));		//const float oneWperV = -1.0f / v;
-		const Vec4V t0_V = V4Mul(d0V, oneWperVV);		//const float t0_ = d0 * oneWperV;
-		const Vec4V t1_V = V4Mul(d1V, oneWperVV);		//const float t1_ = d1 * oneWperV;
+		const Vec4V oneOverVV = V4Neg(V4Recip(vV));		//const float oneOverV = -1.0f / v;
+		const Vec4V t0_V = V4Mul(d0V, oneOverVV);		//const float t0_ = d0 * oneOverV;
+		const Vec4V t1_V = V4Mul(d1V, oneOverVV);		//const float t1_ = d1 * oneOverV;
 		const Vec4V t0V = V4Min(t0_V, t1_V);			//const float t0 = PxMin(t0_, t1_);
 		const Vec4V t1V = V4Max(t0_V, t1_V);			//const float t1 = PxMax(t0_, t1_);
 		V4StoreA(t0V, t0);
@@ -688,7 +688,7 @@ static PX_FORCE_INLINE int triTriSweep(
 
 namespace
 {
-	class TrianglePrwpider
+	class TriangleProvider
 	{
 		const void*		mTriangles;
 		const PxVec3*	mVerts;
@@ -697,13 +697,13 @@ namespace
 		PxMat33			mRot;
 
 		public:
-		TrianglePrwpider(const PxTriangleMeshGeometry& meshGeom, const PxQuat& rot);
+		TriangleProvider(const PxTriangleMeshGeometry& meshGeom, const PxQuat& rot);
 
 		void getTriangle(PxTrianglePadded& tri, const PxTransform& meshPose, PxU32 triangleIndex)	const;
 	};
 };
 
-TrianglePrwpider::TrianglePrwpider(const PxTriangleMeshGeometry& meshGeom, const PxQuat& rot) :
+TriangleProvider::TriangleProvider(const PxTriangleMeshGeometry& meshGeom, const PxQuat& rot) :
 	mTriangles(meshGeom.triangleMesh->getTriangles()),
 	mVerts(meshGeom.triangleMesh->getVertices()),
 	m16BitIndices(meshGeom.triangleMesh->getTriangleMeshFlags() & PxTriangleMeshFlag::e16_BIT_INDICES),
@@ -720,7 +720,7 @@ TrianglePrwpider::TrianglePrwpider(const PxTriangleMeshGeometry& meshGeom, const
 	}
 }
 
-void TrianglePrwpider::getTriangle(PxTrianglePadded& tri, const PxTransform& meshPose, PxU32 triangleIndex) const
+void TriangleProvider::getTriangle(PxTrianglePadded& tri, const PxTransform& meshPose, PxU32 triangleIndex) const
 {
 	PxU32 vref0, vref1, vref2;
 	Gu::getVertexReferences(vref0, vref1, vref2, triangleIndex, mTriangles, m16BitIndices);
@@ -735,7 +735,7 @@ static PX_FORCE_INLINE void accumulate(PxVec3& disp, PxTransform& meshPose0, con
 	const PxVec3 accum = dir * (sep - offset);
 	disp += accum;
 	//meshPose0.p += accum;
-	meshPose0.p = disp;	// we can use disp directly here because we mwped to mesh0 space
+	meshPose0.p = disp;	// we can use disp directly here because we moved to mesh0 space
 }
 
 static PX_FORCE_INLINE float computeBoundsExtent(const PxTriangle& tri)
@@ -754,8 +754,8 @@ PxVec3 Gu::depenetrateMeshesRef(const PxTriangleMeshGeometry& meshGeom0, const P
 
 	PX_SIMD_GUARD
 
-	const TrianglePrwpider trianglePrwpider0(meshGeom0, pose0.q);
-	const TrianglePrwpider trianglePrwpider1(meshGeom1, pose1.q);
+	const TriangleProvider triangleProvider0(meshGeom0, pose0.q);
+	const TriangleProvider triangleProvider1(meshGeom1, pose1.q);
 
 	PxTransform meshPose0(PxVec3(0.0f), pose0.q);
 	const PxTransform meshPose1(pose1.p - pose0.p, pose1.q);
@@ -772,7 +772,7 @@ PxVec3 Gu::depenetrateMeshesRef(const PxTriangleMeshGeometry& meshGeom0, const P
 	const PxMeshMeshQueryFlags meshMeshFlags = PxMeshMeshQueryFlag::eDEFAULT|PxMeshMeshQueryFlag::eRESERVED3;
 	const float tolerance = 0.0f;
 
-	PxArray<PxGeomIndexPair> wperlaps;
+	PxArray<PxGeomIndexPair> overlaps;
 
 	PxVec3 disp(0.0f);
 	PxU32 iter = 0;
@@ -784,16 +784,16 @@ PxVec3 Gu::depenetrateMeshesRef(const PxTriangleMeshGeometry& meshGeom0, const P
 		class MyPxReportCallback : public PxDynamicArrayReportCallback<PxGeomIndexPair>
 		{
 			public:
-							MyPxReportCallback(PxArray<PxGeomIndexPair>& wperlaps) : PxDynamicArrayReportCallback(wperlaps)	{}
+							MyPxReportCallback(PxArray<PxGeomIndexPair>& overlaps) : PxDynamicArrayReportCallback(overlaps)	{}
 
 			PX_FORCE_INLINE	PxU32					getNbPairs()	const	{ return mResults.size();	}
 			PX_FORCE_INLINE	const PxGeomIndexPair*	getPairs()		const	{ return mResults.begin();	}
 		};
 
-		wperlaps.clear();
-		MyPxReportCallback callback(wperlaps);
+		overlaps.clear();
+		MyPxReportCallback callback(overlaps);
 
-		bool status = PxMeshQuery::findWperlapTriangleMesh(callback, meshGeom0, meshPose0, meshGeom1, meshPose1, queryFlags, meshMeshFlags, tolerance);
+		bool status = PxMeshQuery::findOverlapTriangleMesh(callback, meshGeom0, meshPose0, meshGeom1, meshPose1, queryFlags, meshMeshFlags, tolerance);
 		PX_UNUSED(status);
 		const PxU32 nbPairs = callback.getNbPairs();
 		const PxGeomIndexPair* pairs = callback.getPairs();
@@ -805,8 +805,8 @@ PxVec3 Gu::depenetrateMeshesRef(const PxTriangleMeshGeometry& meshGeom0, const P
 		PxTrianglePadded tri0, tri1, offsetTri0;
 		for(PxU32 i=0;i<nbPairs;i++)
 		{
-			trianglePrwpider0.getTriangle(tri0, meshPose0, pairs[i].id0);
-			trianglePrwpider1.getTriangle(tri1, meshPose1, pairs[i].id1);
+			triangleProvider0.getTriangle(tri0, meshPose0, pairs[i].id0);
+			triangleProvider1.getTriangle(tri1, meshPose1, pairs[i].id1);
 
 			float scale = 1.0f;
 			bool tryAgain = true;
@@ -830,7 +830,7 @@ PxVec3 Gu::depenetrateMeshesRef(const PxTriangleMeshGeometry& meshGeom0, const P
 				{
 					toi -= offset;
 					// PT: the displacement from the first pair might have resolved collisions for subsequent pairs already.
-					// In this case we can get a positive TOI, which we should discard (as if the initial wperlap query would not
+					// In this case we can get a positive TOI, which we should discard (as if the initial overlap query would not
 					// have returned these pairs). Failing to do so (i.e. adding positive TOIs to sep) is a mistake, it undoes the
 					// progress made so far, can make the query significantly slower, or make it fail entirely.
 					if(toi < 0.0f)
@@ -844,7 +844,7 @@ PxVec3 Gu::depenetrateMeshesRef(const PxTriangleMeshGeometry& meshGeom0, const P
 							// PT: we detected a clearly invalid result and need to decide what to do about it. A strategy that works is
 							// to scale up the source triangles by an order of magnitude and recompute the result. Another strategy is
 							// simply to discard the result and ignore that pair. Due to the iterative nature of the algorithm other pairs
-							// take wper and depenetrate meshes anyway. The 'supportRestart' bool selects which strategy is applied.
+							// take over and depenetrate meshes anyway. The 'supportRestart' bool selects which strategy is applied.
 							if(!tryAgain && scale == 1.0f)
 							{
 								if(log)
@@ -920,7 +920,7 @@ static PX_FORCE_INLINE void setRotation(PxMat44& m, const PxQuat& q)
 	V4StoreU(Vec4V_From_Vec3V(column2V), &m.column2.x);
 }
 
-bool BV4_WperlapMeshVsMesh(	PxReportCallback<PxGeomIndexPair>& callback,
+bool BV4_OverlapMeshVsMesh(	PxReportCallback<PxGeomIndexPair>& callback,
 							const BV4Tree& tree0, const BV4Tree& tree1, const PxMat44* mat0to1, const PxMat44* mat1to0,
 							const PxTransform& meshPose0, const PxTransform& meshPose1,
 							const PxMeshScale& meshScale0, const PxMeshScale& meshScale1,
@@ -960,14 +960,14 @@ PxVec3 Gu::depenetrateMeshes(const PxTriangleMeshGeometry& meshGeom0, const PxTr
 	class Sweeper : public PxReportCallback<PxGeomIndexPair>
 	{
 		public:
-		const TrianglePrwpider	mTrianglePrwpider0;
-		const TrianglePrwpider	mTrianglePrwpider1;
+		const TriangleProvider	mTriangleProvider0;
+		const TriangleProvider	mTriangleProvider1;
 		PxTransform				mMeshPose0;
 		PxTransform				mMeshPose1;
 		PxVec3					mDir;
 
 		Sweeper(const PxTriangleMeshGeometry& meshGeom0, const PxTriangleMeshGeometry& meshGeom1, const PxTransform& pose0, const PxTransform& pose1, const PxVec3& dir) :
-			mTrianglePrwpider0(meshGeom0, pose0.q), mTrianglePrwpider1(meshGeom1, pose1.q)
+			mTriangleProvider0(meshGeom0, pose0.q), mTriangleProvider1(meshGeom1, pose1.q)
 		{
 			this->mBuffer = &mPair;
 			this->mCapacity = 1;
@@ -983,13 +983,13 @@ PxVec3 Gu::depenetrateMeshes(const PxTriangleMeshGeometry& meshGeom0, const PxTr
 			mSep = 0.0f;
 		}
 
-		virtual	bool	flushResults(PxU32 nbItems, const PxGeomIndexPair* pair) PX_WPERRIDE
+		virtual	bool	flushResults(PxU32 nbItems, const PxGeomIndexPair* pair) PX_OVERRIDE
 		{
 			PX_UNUSED(nbItems);
 			PX_ASSERT(nbItems == 1);
 			PxTrianglePadded tri0, tri1, offsetTri0;
-			mTrianglePrwpider0.getTriangle(tri0, mMeshPose0, pair->id0);
-			mTrianglePrwpider1.getTriangle(tri1, mMeshPose1, pair->id1);
+			mTriangleProvider0.getTriangle(tri0, mMeshPose0, pair->id0);
+			mTriangleProvider1.getTriangle(tri1, mMeshPose1, pair->id1);
 
 			//const float offset = computeBoundsExtent(tri0) + computeBoundsExtent(tri1) + DEP_OFFSET;
 			const float be0 = computeBoundsExtent(tri0);
@@ -1102,7 +1102,7 @@ PxVec3 Gu::depenetrateMeshes(const PxTriangleMeshGeometry& meshGeom0, const PxTr
 			{
 				updatePos(World0to1.column3, sweeper.mMeshPose0, sweeper.mMeshPose1.p, qinv1);
 				updatePos(World1to0.column3, sweeper.mMeshPose1, sweeper.mMeshPose0.p, qinv0);
-				BV4_WperlapMeshVsMesh(sweeper, tree0, tree1, TM0to1, TM1to0, sweeper.mMeshPose0, sweeper.mMeshPose1, meshGeom0.scale, meshGeom1.scale, meshMeshFlags, 0.0f);
+				BV4_OverlapMeshVsMesh(sweeper, tree0, tree1, TM0to1, TM1to0, sweeper.mMeshPose0, sweeper.mMeshPose1, meshGeom0.scale, meshGeom1.scale, meshMeshFlags, 0.0f);
 			}
 
 			if(sweeper.mSep != 0.0f)
@@ -1126,7 +1126,7 @@ PxVec3 Gu::depenetrateMeshes(const PxTriangleMeshGeometry& meshGeom0, const PxTr
 				{
 					updatePos(World0to1.column3, sweeper.mMeshPose0, sweeper.mMeshPose1.p, qinv1);
 					updatePos(World1to0.column3, sweeper.mMeshPose1, sweeper.mMeshPose0.p, qinv0);
-					BV4_WperlapMeshVsMesh(sweeper, tree0, tree1, TM0to1, TM1to0, sweeper.mMeshPose0, sweeper.mMeshPose1, meshGeom0.scale, meshGeom1.scale, meshMeshFlags, 0.0f);
+					BV4_OverlapMeshVsMesh(sweeper, tree0, tree1, TM0to1, TM1to0, sweeper.mMeshPose0, sweeper.mMeshPose1, meshGeom0.scale, meshGeom1.scale, meshMeshFlags, 0.0f);
 				}
 
 				if(sweeper.mSep != 0.0f)
@@ -1330,7 +1330,7 @@ void Gu::createLocalCluster(LocalCluster& mesh, const PxTriangleMeshGeometry& me
 
 	if(edgeList)
 	{
-		// PT: TODO: revisit that edgelist code, it's been butchered wper the years
+		// PT: TODO: revisit that edgelist code, it's been butchered over the years
 		const EdgeTriangleData* edgeTriangleData = edgeList->getEdgeTriangles();
 		const EdgeDescData* edgeToTriangle = edgeList->getEdgeToTriangles();
 		const PxU32* faceByEdge = edgeList->getFacesByEdges();
@@ -1369,10 +1369,10 @@ void Gu::createLocalCluster(LocalCluster& mesh, const PxTriangleMeshGeometry& me
 		const PxGeometryQueryFlags queryFlags = PxGeometryQueryFlag::eDEFAULT;
 		//const PxGeometryQueryFlags queryFlags = PxGeometryQueryFlag::Enum(0);
 
-		// PT: TODO: why don't we have a callback version for box-vs-mesh findWperlapTriangleMesh ?
+		// PT: TODO: why don't we have a callback version for box-vs-mesh findOverlapTriangleMesh ?
 		PxU32 results[1024];
-		bool wperflow;
-		const PxU32 nbTris = PxMeshQuery::findWperlapTriangleMesh(boxGeom, boxPose, meshGeomNoScale, PxTransform(PxIdentity), results, 1024, 0, wperflow, queryFlags);
+		bool overflow;
+		const PxU32 nbTris = PxMeshQuery::findOverlapTriangleMesh(boxGeom, boxPose, meshGeomNoScale, PxTransform(PxIdentity), results, 1024, 0, overflow, queryFlags);
 		if(nbTris)
 		{
 			sort3(vref0, vref1, vref2);

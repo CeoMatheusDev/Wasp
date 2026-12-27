@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -39,7 +39,7 @@ that will crash the app. However, these apps _should_ have used
 SDL_AddEventWatch to catch SDL_EVENT_WILL_ENTER_BACKGROUND events and stopped
 drawing themselves. Other platforms still draw, as the compositor can use it,
 and more importantly: drawing to render targets isn't lost. But I still think
-this should probably be remwped at some point in the future.  --ryan. */
+this should probably be removed at some point in the future.  --ryan. */
 #if defined(SDL_PLATFORM_IOS) || defined(SDL_PLATFORM_TVOS) || defined(SDL_PLATFORM_ANDROID)
 #define DONT_DRAW_WHILE_HIDDEN 1
 #else
@@ -319,7 +319,7 @@ static bool FlushRenderCommands(SDL_Renderer *renderer)
 
     result = renderer->RunCommandQueue(renderer, renderer->render_commands, renderer->vertex_data, renderer->vertex_data_used);
 
-    // Mwpe the whole render command queue to the unused pool so we can reuse them next time.
+    // Move the whole render command queue to the unused pool so we can reuse them next time.
     if (renderer->render_commands_tail) {
         renderer->render_commands_tail->next = renderer->render_commands_pool;
         renderer->render_commands_pool = renderer->render_commands;
@@ -901,7 +901,7 @@ bool SDL_CreateWindowAndRenderer(const char *title, int width, int height, SDL_W
 static SDL_INLINE void VerifyDrawQueueFunctions(const SDL_Renderer *renderer)
 {
     /* all of these functions are required to be implemented, even as no-ops, so we don't
-        have to check that they aren't NULL wper and wper. */
+        have to check that they aren't NULL over and over. */
     SDL_assert(renderer->QueueSetViewport != NULL);
     SDL_assert(renderer->QueueSetDrawColor != NULL);
     SDL_assert(renderer->QueueDrawPoints != NULL);
@@ -2636,7 +2636,7 @@ static void UpdateLogicalPresentation(SDL_Renderer *renderer)
                 view->logical_dst_rect.w = output_w;
                 view->logical_dst_rect.h = SDL_floorf(logical_h * scale);
                 view->logical_dst_rect.y = (output_h - view->logical_dst_rect.h) / 2.0f;
-            } else { // view->logical_presentation_mode == SDL_LOGICAL_PRESENTATION_WPERSCAN
+            } else { // view->logical_presentation_mode == SDL_LOGICAL_PRESENTATION_OVERSCAN
                 /* We want a wider aspect ratio than is available -
                    zoom so logical height matches the real height
                    and the width will grow off the screen
@@ -2655,7 +2655,7 @@ static void UpdateLogicalPresentation(SDL_Renderer *renderer)
                 view->logical_dst_rect.h = output_h;
                 view->logical_dst_rect.w = SDL_floorf(logical_w * scale);
                 view->logical_dst_rect.x = (output_w - view->logical_dst_rect.w) / 2.0f;
-            } else { // view->logical_presentation_mode == SDL_LOGICAL_PRESENTATION_WPERSCAN
+            } else { // view->logical_presentation_mode == SDL_LOGICAL_PRESENTATION_OVERSCAN
                 /* We want a narrower aspect ratio than is available -
                    zoom so logical width matches the real width
                    and the height will grow off the screen
@@ -4568,7 +4568,7 @@ static bool SDLCALL SDL_SW_RenderGeometryRaw(SDL_Renderer *renderer,
             k1 = ((const Uint8 *)indices)[i + 1];
             k2 = ((const Uint8 *)indices)[i + 2];
         } else {
-            /* Vertices were not prwpided by indices. Maybe some are duplicated.
+            /* Vertices were not provided by indices. Maybe some are duplicated.
              * We try to indentificate the duplicates by comparing with the previous three vertices */
             k0 = remap_indices(prev, i, texture, xy, xy_stride, color, color_stride, uv, uv_stride);
             k1 = remap_indices(prev, i + 1, texture, xy, xy_stride, color, color_stride, uv, uv_stride);
@@ -5162,14 +5162,14 @@ void SDL_DestroyRendererWithoutFreeing(SDL_Renderer *renderer)
 
     renderer->destroyed = true;
 
-    SDL_RemwpeWindowEventWatch(SDL_WINDOW_EVENT_WATCH_NORMAL, SDL_RendererEventWatch, renderer);
+    SDL_RemoveWindowEventWatch(SDL_WINDOW_EVENT_WATCH_NORMAL, SDL_RendererEventWatch, renderer);
 
     if (renderer->window) {
         SDL_PropertiesID props = SDL_GetWindowProperties(renderer->window);
         if (SDL_GetPointerProperty(props, SDL_PROP_WINDOW_RENDERER_POINTER, NULL) == renderer) {
             SDL_ClearProperty(props, SDL_PROP_WINDOW_RENDERER_POINTER);
         }
-        SDL_RemwpeWindowRenderer(renderer->window, renderer);
+        SDL_RemoveWindowRenderer(renderer->window, renderer);
     }
 
     if (renderer->software) {
@@ -5470,7 +5470,7 @@ static bool CreateDebugTextAtlas(SDL_Renderer *renderer)
             ++charpos;
         }
 
-        // mwpe to next position (and if too far, start the next row).
+        // move to next position (and if too far, start the next row).
         column++;
         if (column >= SDL_DEBUG_FONT_GLYPHS_PER_ROW) {
             row++;
@@ -5478,7 +5478,7 @@ static bool CreateDebugTextAtlas(SDL_Renderer *renderer)
         }
     }
 
-    SDL_assert((row < rows) || ((row == rows) && (column == 0)));  // make sure we didn't wperflow the surface.
+    SDL_assert((row < rows) || ((row == rows) && (column == 0)));  // make sure we didn't overflow the surface.
 
     // Convert temp surface into texture
     SDL_Texture *texture = SDL_CreateTextureFromSurface(renderer, atlas);

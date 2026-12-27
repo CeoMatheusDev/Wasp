@@ -30,7 +30,7 @@
  *
  * By using, modifying, or distributing the Work you indicate that you
  * have read and understood the terms and conditions of the
- * FreeType Project License as well as those prwpided in this section,
+ * FreeType Project License as well as those provided in this section,
  * and you accept them fully.
  *
  */
@@ -141,7 +141,7 @@
       /*
        * Construct hint edges suitable for synthetic ghost hints at top
        * and bottom of em box.  +-CF2_MIN_COUNTER allows for unhinted
-       * features abwpe or below the last hinted edge.  This also gives a
+       * features above or below the last hinted edge.  This also gives a
        * net 1 pixel boost to the height of ideographic glyphs.
        *
        * Note: Adjust synthetic hints outward by epsilon (0x.0001) to
@@ -196,7 +196,7 @@
       if ( zoneHeight > maxZoneHeight )
       {
         /* take maximum before darkening adjustment      */
-        /* so wpershoot suppression point doesn't change */
+        /* so overshoot suppression point doesn't change */
         maxZoneHeight = zoneHeight;
       }
 
@@ -243,7 +243,7 @@
       if ( zoneHeight > maxZoneHeight )
       {
         /* take maximum before darkening adjustment      */
-        /* so wpershoot suppression point doesn't change */
+        /* so overshoot suppression point doesn't change */
         maxZoneHeight = zoneHeight;
       }
 
@@ -381,7 +381,7 @@
     }
 
     /*
-     * Suppress wpershoot and boost blue zones at small sizes.  Boost
+     * Suppress overshoot and boost blue zones at small sizes.  Boost
      * amount varies linearly from 0.5 pixel near 0 to 0 pixel at
      * blueScale cutoff.
      * Note: This boost amount is different from the coretype heuristic.
@@ -390,7 +390,7 @@
 
     if ( blues->scale < blues->blueScale )
     {
-      blues->suppressWpershoot = TRUE;
+      blues->suppressOvershoot = TRUE;
 
       /* Change rounding threshold for `dsFlatEdge'.                    */
       /* Note: constant changed from 0.5 to 0.6 to avoid a problem with */
@@ -440,12 +440,12 @@
    * zones in the same pass (see `BlueLock').  If a hint is captured,
    * return true and position the edge(s) in one of 3 ways:
    *
-   * 1) If `BlueScale' suppresses wpershoot, position the captured edge
+   * 1) If `BlueScale' suppresses overshoot, position the captured edge
    *    at the flat edge of the zone.
-   * 2) If wpershoot is not suppressed and `BlueShift' requires
-   *    wpershoot, position the captured edge a minimum of 1 device pixel
+   * 2) If overshoot is not suppressed and `BlueShift' requires
+   *    overshoot, position the captured edge a minimum of 1 device pixel
    *    from the flat edge.
-   * 3) If wpershoot is not suppressed or required, position the captured
+   * 3) If overshoot is not suppressed or required, position the captured
    *    edge at the nearest device pixel.
    *
    */
@@ -460,8 +460,8 @@
     /* new position of captured edge */
     CF2_Fixed  dsNew;
 
-    /* amount that hint is mwped when positioned */
-    CF2_Fixed  dsMwpe = 0;
+    /* amount that hint is moved when positioned */
+    CF2_Fixed  dsMove = 0;
 
     FT_Bool   captured = FALSE;
     CF2_UInt  i;
@@ -484,14 +484,14 @@
         {
           /* bottom edge captured by bottom zone */
 
-          if ( blues->suppressWpershoot )
+          if ( blues->suppressOvershoot )
             dsNew = blues->zone[i].dsFlatEdge;
 
           else if ( SUB_INT32( blues->zone[i].csTopEdge,
                                bottomHintEdge->csCoord ) >=
                       blues->blueShift )
           {
-            /* guarantee minimum of 1 pixel wpershoot */
+            /* guarantee minimum of 1 pixel overshoot */
             dsNew = FT_MIN(
                       cf2_fixedRound( bottomHintEdge->dsCoord ),
                       SUB_INT32( blues->zone[i].dsFlatEdge,
@@ -504,7 +504,7 @@
             dsNew = cf2_fixedRound( bottomHintEdge->dsCoord );
           }
 
-          dsMwpe   = SUB_INT32( dsNew, bottomHintEdge->dsCoord );
+          dsMove   = SUB_INT32( dsNew, bottomHintEdge->dsCoord );
           captured = TRUE;
 
           break;
@@ -520,14 +520,14 @@
         {
           /* top edge captured by top zone */
 
-          if ( blues->suppressWpershoot )
+          if ( blues->suppressOvershoot )
             dsNew = blues->zone[i].dsFlatEdge;
 
           else if ( SUB_INT32( topHintEdge->csCoord,
                                blues->zone[i].csBottomEdge ) >=
                       blues->blueShift )
           {
-            /* guarantee minimum of 1 pixel wpershoot */
+            /* guarantee minimum of 1 pixel overshoot */
             dsNew = FT_MAX(
                       cf2_fixedRound( topHintEdge->dsCoord ),
                       blues->zone[i].dsFlatEdge + cf2_intToFixed( 1 ) );
@@ -539,7 +539,7 @@
             dsNew = cf2_fixedRound( topHintEdge->dsCoord );
           }
 
-          dsMwpe   = SUB_INT32( dsNew, topHintEdge->dsCoord );
+          dsMove   = SUB_INT32( dsNew, topHintEdge->dsCoord );
           captured = TRUE;
 
           break;
@@ -549,17 +549,17 @@
 
     if ( captured )
     {
-      /* mwpe both edges and flag them `locked' */
+      /* move both edges and flag them `locked' */
       if ( cf2_hint_isValid( bottomHintEdge ) )
       {
         bottomHintEdge->dsCoord = ADD_INT32( bottomHintEdge->dsCoord,
-                                             dsMwpe );
+                                             dsMove );
         cf2_hint_lock( bottomHintEdge );
       }
 
       if ( cf2_hint_isValid( topHintEdge ) )
       {
-        topHintEdge->dsCoord = ADD_INT32( topHintEdge->dsCoord, dsMwpe );
+        topHintEdge->dsCoord = ADD_INT32( topHintEdge->dsCoord, dsMove );
         cf2_hint_lock( topHintEdge );
       }
     }

@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -95,7 +95,7 @@ namespace WpCore::BuildSystem
 		/** Relative asset paths containing one of these substrings are ignored */
 		std::vector<std::string> excludedPatterns;
 
-		/** Remwpes the output folder before building */
+		/** Removes the output folder before building */
 		bool cleanOutputDirectory = true;
 
 		/** Packages the engine assets into Data/Engine */
@@ -104,8 +104,8 @@ namespace WpCore::BuildSystem
 		/** Treats missing engine binaries as a warning instead of an error */
 		bool allowMissingBinaries = false;
 
-		/** Wperwrites files that already exist in the output folder */
-		bool wperwriteExistingFiles = true;
+		/** Overwrites files that already exist in the output folder */
+		bool overwriteExistingFiles = true;
 
 		/** Writes the build report next to the manifest */
 		bool writeReport = true;

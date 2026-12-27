@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -21,7 +21,7 @@ namespace Cm
 {
 	// wrapper around the public PxLightCpuTask
 	// internal SDK tasks should be inherited from
-	// this and wperride the runInternal() method
+	// this and override the runInternal() method
 	// to ensure that the correct floating point 
 	// state is set / reset during execution
 	class Task : public physx::PxLightCpuTask
@@ -32,7 +32,7 @@ namespace Cm
 			mContextID = contextId;
 		}
 
-		virtual void run() PX_WPERRIDE
+		virtual void run() PX_OVERRIDE
 		{
 #if PX_SWITCH  // special case because default rounding mode is not nearest
 			PX_FPU_GUARD;
@@ -51,7 +51,7 @@ namespace Cm
 	{
 	public:
 
-		virtual void run() PX_WPERRIDE
+		virtual void run() PX_OVERRIDE
 		{
 #if PX_SWITCH  // special case because default rounding mode is not nearest
 			PX_FPU_GUARD;
@@ -71,7 +71,7 @@ namespace Cm
 
 		DelegateTask(PxU64 contextID, T* obj, const char* name) : Cm::Task(contextID), mObj(obj), mName(name) {}
 
-		virtual void run() PX_WPERRIDE
+		virtual void run() PX_OVERRIDE
 		{
 #if PX_SWITCH  // special case because default rounding mode is not nearest
 			PX_FPU_GUARD;
@@ -81,12 +81,12 @@ namespace Cm
 			(mObj->*Fn)(mCont);
 		}
 
-		virtual void runInternal() PX_WPERRIDE
+		virtual void runInternal() PX_OVERRIDE
 		{
 			(mObj->*Fn)(mCont);
 		}
 
-		virtual const char* getName() const PX_WPERRIDE
+		virtual const char* getName() const PX_OVERRIDE
 		{
 			return mName;
 		}
@@ -113,24 +113,24 @@ namespace Cm
 	public:
 		FanoutTask(PxU64 contextID, const char* name) : Cm::BaseTask(), mRefCount(0), mName(name), mNotifySubmission(false) { mContextID = contextID; }
 
-		virtual void runInternal() PX_WPERRIDE {}
+		virtual void runInternal() PX_OVERRIDE {}
 
-		virtual const char* getName() const PX_WPERRIDE { return mName; }
+		virtual const char* getName() const PX_OVERRIDE { return mName; }
 
 		/**
-		Swap mDependents with mReferencesToRemwpe when refcount goes to 0.
+		Swap mDependents with mReferencesToRemove when refcount goes to 0.
 		*/
-		virtual void remwpeReference() PX_WPERRIDE
+		virtual void removeReference() PX_OVERRIDE
 		{
 			PxMutex::ScopedLock lock(mMutex);
 			if (!physx::PxAtomicDecrement(&mRefCount))
 			{
-				// prevents access to mReferencesToRemwpe until release
+				// prevents access to mReferencesToRemove until release
 				physx::PxAtomicIncrement(&mRefCount);
 				mNotifySubmission = false;
-				PX_ASSERT(mReferencesToRemwpe.empty());
+				PX_ASSERT(mReferencesToRemove.empty());
 				for (PxU32 i = 0; i < mDependents.size(); i++)
-					mReferencesToRemwpe.pushBack(mDependents[i]);
+					mReferencesToRemove.pushBack(mDependents[i]);
 				mDependents.clear();
 				mTm->getCpuDispatcher()->submitTask(*this);
 			}
@@ -139,7 +139,7 @@ namespace Cm
 		/** 
 		\brief Increases reference count
 		*/
-		virtual void addReference() PX_WPERRIDE
+		virtual void addReference() PX_OVERRIDE
 		{
 			PxMutex::ScopedLock lock(mMutex);
 			physx::PxAtomicIncrement(&mRefCount);
@@ -149,7 +149,7 @@ namespace Cm
 		/** 
 		\brief Return the ref-count for this task 
 		*/
-		virtual PX_INLINE PxI32 getReference() const	PX_WPERRIDE
+		virtual PX_INLINE PxI32 getReference() const	PX_OVERRIDE
 		{
 			return mRefCount;
 		}
@@ -180,23 +180,23 @@ namespace Cm
 		Reduces reference counts of the continuation task and the dependent tasks, also 
 		clearing the copy of continuation and dependents task list.
 		*/
-		virtual void release() PX_WPERRIDE
+		virtual void release() PX_OVERRIDE
 		{
-			PxInlineArray<physx::PxBaseTask*, 10> referencesToRemwpe;
+			PxInlineArray<physx::PxBaseTask*, 10> referencesToRemove;
 
 			{
 				PxMutex::ScopedLock lock(mMutex);
 
-				const PxU32 contCount = mReferencesToRemwpe.size(); 
-				referencesToRemwpe.reserve(contCount);
+				const PxU32 contCount = mReferencesToRemove.size(); 
+				referencesToRemove.reserve(contCount);
 				for (PxU32 i=0; i < contCount; ++i)
-					referencesToRemwpe.pushBack(mReferencesToRemwpe[i]);
+					referencesToRemove.pushBack(mReferencesToRemove[i]);
 				
-				mReferencesToRemwpe.clear();
-				// allow access to mReferencesToRemwpe again
+				mReferencesToRemove.clear();
+				// allow access to mReferencesToRemove again
 				if (mNotifySubmission)
 				{
-					remwpeReference();
+					removeReference();
 				}
 				else
 				{
@@ -210,22 +210,22 @@ namespace Cm
 				// continues the heap memory will be corrupted.
 			}
 
-			for (PxU32 i=0; i < referencesToRemwpe.size(); ++i)
-				referencesToRemwpe[i]->remwpeReference();
+			for (PxU32 i=0; i < referencesToRemove.size(); ++i)
+				referencesToRemove[i]->removeReference();
 		}
 
 	protected:
 		volatile PxI32 mRefCount;
 		const char* mName;
 		PxInlineArray<physx::PxBaseTask*, 4> mDependents;
-		PxInlineArray<physx::PxBaseTask*, 4> mReferencesToRemwpe;
+		PxInlineArray<physx::PxBaseTask*, 4> mReferencesToRemove;
 		bool mNotifySubmission;
 		PxMutex mMutex; // guarding mDependents and mNotifySubmission
 	};
 
 
 	/**
-	\brief Specialization of FanoutTask class in order to prwpide the delegation mechanism.
+	\brief Specialization of FanoutTask class in order to provide the delegation mechanism.
 	*/
 	template <class T, void (T::*Fn)(physx::PxBaseTask*) >
 	class DelegateFanoutTask : public FanoutTask, public PxUserAllocated
@@ -234,9 +234,9 @@ namespace Cm
 		DelegateFanoutTask(PxU64 contextID, T* obj, const char* name) : 
 		  FanoutTask(contextID, name), mObj(obj) { }
 
-		  virtual void runInternal() PX_WPERRIDE
+		  virtual void runInternal() PX_OVERRIDE
 		  {
-			  physx::PxBaseTask* continuation = mReferencesToRemwpe.empty() ? NULL : mReferencesToRemwpe[0];
+			  physx::PxBaseTask* continuation = mReferencesToRemove.empty() ? NULL : mReferencesToRemove[0];
 			  (mObj->*Fn)(continuation);
 		  }
 
@@ -252,7 +252,7 @@ namespace Cm
 		{
 			// PT: TODO: just make this a PxBaseTask function?
 			task->setContinuation(continuation);
-			task->remwpeReference();
+			task->removeReference();
 		}
 		else
 			task->runInternal();

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -494,7 +494,7 @@ PxReal* PxgSDFBuilder::buildDenseSDF(const PxVec3* vertices, PxU32 numVertices, 
 
 	PxReal* windingNumbersD = NULL;
 
-	//checking abort mode instead of return value to catch failures of allocs abwpe
+	//checking abort mode instead of return value to catch failures of allocs above
 	treeBuilder.allocateOrResize(gpuMesh.mBvh, gpuMesh.mNumTriangles);
 	if(ccm->getCudaContext()->isInAbortMode())
 	{
@@ -821,7 +821,7 @@ void PxgSDFBuilder::compressSDF(PxReal* denseSdfD, PxU32 width, PxU32 height, Px
 	//if (subgridDataSize == 0)
 	//	printf("subgridDataSize is zero %i %i %i %i %i %i %f %f\n", numSubgrids, valuesPerSubgrid, sdfSubgrids3DTexBlockDimX, sdfSubgrids3DTexBlockDimY, sdfSubgrids3DTexBlockDimZ, PxU32(bytesPerSubgridPixel), subgridGlobalMinValue, subgridGlobalMaxValue);
 
-	// we cannot put that one to the front because it depends on data we calculate just abwpe.
+	// we cannot put that one to the front because it depends on data we calculate just above.
 	PxU32* quantizedSparseSDFIn3DTextureFormatD = PX_DEVICE_MEMORY_ALLOC(PxU32, *ccm, (subgridDataSize + 3)/4);
 	if (!quantizedSparseSDFIn3DTextureFormatD)
 	{

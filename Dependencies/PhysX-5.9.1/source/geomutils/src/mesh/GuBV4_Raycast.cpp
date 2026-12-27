@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -40,7 +40,7 @@ class RaycastHitInternalUV : public RaycastHitInternal
 //#define DotV	V4Dot3_SSE42
 
 template<class T>
-static PX_FORCE_INLINE PxIntBool SimdRayTriWperlapT(PxGeomRaycastHit& mStabbedFace, const PxVec3& vert0, const PxVec3& vert1, const PxVec3& vert2, const T* PX_RESTRICT params)
+static PX_FORCE_INLINE PxIntBool SimdRayTriOverlapT(PxGeomRaycastHit& mStabbedFace, const PxVec3& vert0, const PxVec3& vert1, const PxVec3& vert2, const T* PX_RESTRICT params)
 {
 	// Find vectors for two edges sharing vert0
 	const Vec4V vert0V = V4LoadU(&vert0.x);
@@ -113,11 +113,11 @@ static PX_FORCE_INLINE PxIntBool SimdRayTriWperlapT(PxGeomRaycastHit& mStabbedFa
 			return 0;
 
 		// Else go on
-		// const float OneWperDet = 1.0f / det;
-		const FloatV oneWperDetV = FDiv(FLoad(1.0f), detV);
-		FStore(FMul(dV, oneWperDetV), &mStabbedFace.distance);	// mStabbedFace.distance = d * OneWperDet;
-		FStore(FMul(uV, oneWperDetV), &mStabbedFace.u);			// mStabbedFace.u = u * OneWperDet;
-		FStore(FMul(vV, oneWperDetV), &mStabbedFace.v);			// mStabbedFace.v = v * OneWperDet;
+		// const float OneOverDet = 1.0f / det;
+		const FloatV oneOverDetV = FDiv(FLoad(1.0f), detV);
+		FStore(FMul(dV, oneOverDetV), &mStabbedFace.distance);	// mStabbedFace.distance = d * OneOverDet;
+		FStore(FMul(uV, oneOverDetV), &mStabbedFace.u);			// mStabbedFace.u = u * OneOverDet;
+		FStore(FMul(vV, oneOverDetV), &mStabbedFace.v);			// mStabbedFace.v = v * OneOverDet;
 		return 1;
 	}
 	else
@@ -127,15 +127,15 @@ static PX_FORCE_INLINE PxIntBool SimdRayTriWperlapT(PxGeomRaycastHit& mStabbedFa
 		BoolV res = FIsGrtr(localEpsilonV, FAbs(detV));
 
 		const FloatV oneV = FLoad(1.0f);
-		const FloatV oneWperDetV = FDiv(oneV, detV);		// const float OneWperDet = 1.0f / det;
+		const FloatV oneOverDetV = FDiv(oneV, detV);		// const float OneOverDet = 1.0f / det;
 
-		const FloatV uV = FMul(DotV(tvecV, pvecV), oneWperDetV);	// const float u = tvec.dot(pvec) * OneWperDet;
+		const FloatV uV = FMul(DotV(tvecV, pvecV), oneOverDetV);	// const float u = tvec.dot(pvec) * OneOverDet;
 
 		// Calculate V parameter and test bounds
-		const FloatV vV = FMul(DotV(localDirV, qvecV), oneWperDetV);	// const float v = params->mLocalDir_Padded.dot(qvec) * OneWperDet;
+		const FloatV vV = FMul(DotV(localDirV, qvecV), oneOverDetV);	// const float v = params->mLocalDir_Padded.dot(qvec) * OneOverDet;
 
 		// Calculate t, ray intersects triangle
-		const FloatV dV = FMul(DotV(edge2V, qvecV), oneWperDetV);	// const float d = edge2.dot(qvec) * OneWperDet;
+		const FloatV dV = FMul(DotV(edge2V, qvecV), oneOverDetV);	// const float d = edge2.dot(qvec) * OneOverDet;
 /*
 		if(u<-params->mGeomEpsilon || u>1.0f+params->mGeomEpsilon)
 			return 0;
@@ -162,7 +162,7 @@ static PX_FORCE_INLINE PxIntBool SimdRayTriWperlapT(PxGeomRaycastHit& mStabbedFa
 }
 
 template<class T>
-static PX_FORCE_INLINE PxIntBool SimdRayTriWperlapT2(PxGeomRaycastHit& mStabbedFace, const PxVec3& vert0, const PxVec3& vert1, const PxVec3& vert2, const T* PX_RESTRICT params)
+static PX_FORCE_INLINE PxIntBool SimdRayTriOverlapT2(PxGeomRaycastHit& mStabbedFace, const PxVec3& vert0, const PxVec3& vert1, const PxVec3& vert2, const T* PX_RESTRICT params)
 {
 	// Find vectors for two edges sharing vert0
 	const Vec4V vert0V = V4LoadU(&vert0.x);
@@ -216,11 +216,11 @@ static PX_FORCE_INLINE PxIntBool SimdRayTriWperlapT2(PxGeomRaycastHit& mStabbedF
 			return 0;
 
 		// Else go on
-		// const float OneWperDet = 1.0f / det;
-		const FloatV oneWperDetV = FDiv(FLoad(1.0f), detV);
-		FStore(FMul(dV, oneWperDetV), &mStabbedFace.distance);	// mStabbedFace.distance = d * OneWperDet;
-		FStore(FMul(uV, oneWperDetV), &mStabbedFace.u);			// mStabbedFace.u = u * OneWperDet;
-		FStore(FMul(vV, oneWperDetV), &mStabbedFace.v);			// mStabbedFace.v = v * OneWperDet;
+		// const float OneOverDet = 1.0f / det;
+		const FloatV oneOverDetV = FDiv(FLoad(1.0f), detV);
+		FStore(FMul(dV, oneOverDetV), &mStabbedFace.distance);	// mStabbedFace.distance = d * OneOverDet;
+		FStore(FMul(uV, oneOverDetV), &mStabbedFace.u);			// mStabbedFace.u = u * OneOverDet;
+		FStore(FMul(vV, oneOverDetV), &mStabbedFace.v);			// mStabbedFace.v = v * OneOverDet;
 		return 1;
 	}
 	else
@@ -241,15 +241,15 @@ static PX_FORCE_INLINE PxIntBool SimdRayTriWperlapT2(PxGeomRaycastHit& mStabbedF
 
 
 		const FloatV oneV = FLoad(1.0f);
-		const FloatV oneWperDetV = FDiv(oneV, detV);		// const float OneWperDet = 1.0f / det;
+		const FloatV oneOverDetV = FDiv(oneV, detV);		// const float OneOverDet = 1.0f / det;
 
-		const FloatV uV = FMul(DotV(tvecV, pvecV), oneWperDetV);	// const float u = tvec.dot(pvec) * OneWperDet;
+		const FloatV uV = FMul(DotV(tvecV, pvecV), oneOverDetV);	// const float u = tvec.dot(pvec) * OneOverDet;
 
 		// Calculate V parameter and test bounds
-		const FloatV vV = FMul(DotV(localDirV, qvecV), oneWperDetV);	// const float v = params->mLocalDir_Padded.dot(qvec) * OneWperDet;
+		const FloatV vV = FMul(DotV(localDirV, qvecV), oneOverDetV);	// const float v = params->mLocalDir_Padded.dot(qvec) * OneOverDet;
 
 		// Calculate t, ray intersects triangle
-		const FloatV dV = FMul(DotV(edge2V, qvecV), oneWperDetV);	// const float d = edge2.dot(qvec) * OneWperDet;
+		const FloatV dV = FMul(DotV(edge2V, qvecV), oneOverDetV);	// const float d = edge2.dot(qvec) * OneOverDet;
 
 		res = BOr(res, FIsGrtr(FZero(), FMin(dV, FMin(FAdd(uV, geomEpsilonV), FAdd(vV, geomEpsilonV)))));
 		res = BOr(res, FIsGrtr(FMax(uV, FAdd(uV, vV)), FAdd(oneV, geomEpsilonV)));
@@ -267,13 +267,13 @@ static PX_FORCE_INLINE PxIntBool SimdRayTriWperlapT2(PxGeomRaycastHit& mStabbedF
 #endif
 
 template<class T>
-static PX_FORCE_INLINE PxIntBool RayTriWperlapT(PxGeomRaycastHit& mStabbedFace, const PxVec3& vert0, const PxVec3& vert1, const PxVec3& vert2, const T* PX_RESTRICT params)
+static PX_FORCE_INLINE PxIntBool RayTriOverlapT(PxGeomRaycastHit& mStabbedFace, const PxVec3& vert0, const PxVec3& vert1, const PxVec3& vert2, const T* PX_RESTRICT params)
 {
 #ifdef USE_SIMD_RAY_VS_TRI
 	if(0)
-		return SimdRayTriWperlapT(mStabbedFace, vert0, vert1, vert2, params);
+		return SimdRayTriOverlapT(mStabbedFace, vert0, vert1, vert2, params);
 	if(0)
-		return SimdRayTriWperlapT2(mStabbedFace, vert0, vert1, vert2, params);
+		return SimdRayTriOverlapT2(mStabbedFace, vert0, vert1, vert2, params);
 #endif	
 
 	// Find vectors for two edges sharing vert0
@@ -324,21 +324,21 @@ static PX_FORCE_INLINE PxIntBool RayTriWperlapT(PxGeomRaycastHit& mStabbedFace, 
 			return 0;
 #endif
 		// Else go on
-		const float OneWperDet = 1.0f / det;
-		mStabbedFace.distance = d * OneWperDet;
-		mStabbedFace.u = u * OneWperDet;
-		mStabbedFace.v = v * OneWperDet;
+		const float OneOverDet = 1.0f / det;
+		mStabbedFace.distance = d * OneOverDet;
+		mStabbedFace.u = u * OneOverDet;
+		mStabbedFace.v = v * OneOverDet;
 	}
 	else
 	{
 		if(PxAbs(det)<GU_CULLING_EPSILON_RAY_TRIANGLE)
 			return 0;
 
-		const float OneWperDet = 1.0f / det;
+		const float OneOverDet = 1.0f / det;
 
 		const PxVec3 tvec = params->mOrigin_Padded - vert0;
 
-		const float u = tvec.dot(pvec) * OneWperDet;
+		const float u = tvec.dot(pvec) * OneOverDet;
 		if(u<-params->mGeomEpsilon || u>1.0f+params->mGeomEpsilon)
 			return 0;
 
@@ -346,12 +346,12 @@ static PX_FORCE_INLINE PxIntBool RayTriWperlapT(PxGeomRaycastHit& mStabbedFace, 
 		const PxVec3 qvec = tvec.cross(edge1);
 
 		// Calculate V parameter and test bounds
-		const float v = params->mLocalDir_Padded.dot(qvec) * OneWperDet;
+		const float v = params->mLocalDir_Padded.dot(qvec) * OneOverDet;
 		if(v < -params->mGeomEpsilon || (u + v) > 1.0f + params->mGeomEpsilon)
 			return 0;
 
 		// Calculate t, ray intersects triangle
-		const float d = edge2.dot(qvec) * OneWperDet;
+		const float d = edge2.dot(qvec) * OneOverDet;
 		// Intersection point is valid if distance is positive (else it can just be a face behind the orig point)
 		if(d<0.0f)
 			return 0;
@@ -434,7 +434,7 @@ public:
 			PxU32 VRef0, VRef1, VRef2;
 			getVertexReferences(VRef0, VRef1, VRef2, primIndex, params->mTris32, params->mTris16);
 
-			if(RayTriWperlapT<RayParams_Raycast>(StabbedFace, params->mVerts[VRef0], params->mVerts[VRef1], params->mVerts[VRef2], params))
+			if(RayTriOverlapT<RayParams_Raycast>(StabbedFace, params->mVerts[VRef0], params->mVerts[VRef1], params->mVerts[VRef2], params))
 			{
 #ifndef TEST_DISTANCE_INSIDE_RAY_TRI
 				if(StabbedFace.distance<params->mStabbedFace.mDistance)	//### just for a corner case UT in PhysX :(
@@ -468,7 +468,7 @@ public:
 
 			PX_ALIGN_PREFIX(16)	char buffer[sizeof(PxGeomRaycastHit)] PX_ALIGN_SUFFIX(16);
 			PxGeomRaycastHit& StabbedFace = reinterpret_cast<PxGeomRaycastHit&>(buffer);
-			if(RayTriWperlapT<RayParams_Raycast>(StabbedFace, params->mVerts[VRef0], params->mVerts[VRef1], params->mVerts[VRef2], params))
+			if(RayTriOverlapT<RayParams_Raycast>(StabbedFace, params->mVerts[VRef0], params->mVerts[VRef1], params->mVerts[VRef2], params))
 			{
 #ifndef TEST_DISTANCE_INSIDE_RAY_TRI
 				if(StabbedFace.distance<params->mStabbedFace.mDistance)	//### just for a corner case UT in PhysX :(
@@ -600,7 +600,7 @@ static PX_FORCE_INLINE void setupRayParams(ParamsT* PX_RESTRICT params, const Px
 //	#define NEW_VERSION
 #endif // PX_INTEL_FAMILY && !PX_SIMD_DISABLED
 
-static PX_FORCE_INLINE /*PX_NOINLINE*/ PxIntBool BV4_SegmentAABBWperlap(const BVDataPacked* PX_RESTRICT node, const RayParams* PX_RESTRICT params)
+static PX_FORCE_INLINE /*PX_NOINLINE*/ PxIntBool BV4_SegmentAABBOverlap(const BVDataPacked* PX_RESTRICT node, const RayParams* PX_RESTRICT params)
 {
 #ifdef NEW_VERSION
 	SSE_CONST4(maskV,	0x7fffffff);
@@ -663,7 +663,7 @@ static PX_FORCE_INLINE /*PX_NOINLINE*/ PxIntBool BV4_SegmentAABBWperlap(const BV
 	}
 }
 #else
-static PX_FORCE_INLINE /*PX_NOINLINE*/ PxIntBool BV4_SegmentAABBWperlap(const PxVec3& center, const PxVec3& extents, const RayParams* PX_RESTRICT params)
+static PX_FORCE_INLINE /*PX_NOINLINE*/ PxIntBool BV4_SegmentAABBOverlap(const PxVec3& center, const PxVec3& extents, const RayParams* PX_RESTRICT params)
 {
 	const PxU32 maskI = 0x7fffffff;
 
@@ -675,7 +675,7 @@ static PX_FORCE_INLINE /*PX_NOINLINE*/ PxIntBool BV4_SegmentAABBWperlap(const Px
 	__m128 absDV = _mm_and_ps(DV, _mm_load1_ps((float*)&maskI));
 	
 	absDV = _mm_cmpgt_ps(absDV, V4Add(extentsV, fdirV));
-	const PxU32 test = (PxU32)_mm_mwpemask_ps(absDV);
+	const PxU32 test = (PxU32)_mm_movemask_ps(absDV);
 	if(test&7)
 		return 0;
 
@@ -694,7 +694,7 @@ static PX_FORCE_INLINE /*PX_NOINLINE*/ PxIntBool BV4_SegmentAABBWperlap(const Px
 
 		__m128 absfV = _mm_and_ps(fV, _mm_load1_ps((float*)&maskI));
 		absfV = _mm_cmpgt_ps(absfV, fg);
-		const PxU32 test2 = (PxU32)_mm_mwpemask_ps(absfV);
+		const PxU32 test2 = (PxU32)_mm_movemask_ps(absfV);
 		if(test2&7)
 			return 0;
 		return 1;
@@ -752,7 +752,7 @@ public:
 
 			PX_ALIGN_PREFIX(16)	char buffer[sizeof(PxGeomRaycastHit)] PX_ALIGN_SUFFIX(16);
 			PxGeomRaycastHit& StabbedFace = reinterpret_cast<PxGeomRaycastHit&>(buffer);
-			if(RayTriWperlapT<RayParams_Raycast>(StabbedFace, p0, p1, p2, params))
+			if(RayTriOverlapT<RayParams_Raycast>(StabbedFace, p0, p1, p2, params))
 			{
 #ifndef TEST_DISTANCE_INSIDE_RAY_TRI
 				if(StabbedFace.distance<params->mStabbedFace.mDistance)
@@ -840,7 +840,7 @@ public:
 			getVertexReferences(VRef0, VRef1, VRef2, primIndex, params->mTris32, params->mTris16);
 
 			PxGeomRaycastHit& StabbedFace = *reinterpret_cast<PxGeomRaycastHit*>(params->mHits);
-			if(RayTriWperlapT<RayParams_Raycast>(StabbedFace, params->mVerts[VRef0], params->mVerts[VRef1], params->mVerts[VRef2], params))
+			if(RayTriOverlapT<RayParams_Raycast>(StabbedFace, params->mVerts[VRef0], params->mVerts[VRef1], params->mVerts[VRef2], params))
 			{
 #ifndef TEST_DISTANCE_INSIDE_RAY_TRI
 				if(StabbedFace.distance<params->mStabbedFace.mDistance)

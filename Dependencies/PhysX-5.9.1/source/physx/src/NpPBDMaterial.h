@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -37,47 +37,47 @@ namespace physx
 		virtual							~NpPBDMaterial();
 
 		// PxBase
-		virtual		void				release()	PX_WPERRIDE;
+		virtual		void				release()	PX_OVERRIDE;
 		//~PxBase
 
 		// PxRefCounted
-		virtual		void				acquireReference()	PX_WPERRIDE;
-		virtual		PxU32				getReferenceCount() const	PX_WPERRIDE;
-		virtual		void				onRefCountZero()	PX_WPERRIDE;
+		virtual		void				acquireReference()	PX_OVERRIDE;
+		virtual		PxU32				getReferenceCount() const	PX_OVERRIDE;
+		virtual		void				onRefCountZero()	PX_OVERRIDE;
 		//~PxRefCounted
 		
 		// PxParticleMaterial
-		virtual		void				setFriction(PxReal friction)	PX_WPERRIDE;
-		virtual		PxReal				getFriction() const	PX_WPERRIDE;
-		virtual		void				setDamping(PxReal damping)	PX_WPERRIDE;
-		virtual		PxReal				getDamping() const	PX_WPERRIDE;
-		virtual		void				setAdhesion(PxReal adhesion)	PX_WPERRIDE;
-		virtual		PxReal				getAdhesion() const	PX_WPERRIDE;
-		virtual		void				setGravityScale(PxReal scale)	PX_WPERRIDE;
-		virtual		PxReal				getGravityScale() const	PX_WPERRIDE;
-		virtual		void				setAdhesionRadiusScale(PxReal scale)	PX_WPERRIDE;
-		virtual		PxReal				getAdhesionRadiusScale() const	PX_WPERRIDE;
+		virtual		void				setFriction(PxReal friction)	PX_OVERRIDE;
+		virtual		PxReal				getFriction() const	PX_OVERRIDE;
+		virtual		void				setDamping(PxReal damping)	PX_OVERRIDE;
+		virtual		PxReal				getDamping() const	PX_OVERRIDE;
+		virtual		void				setAdhesion(PxReal adhesion)	PX_OVERRIDE;
+		virtual		PxReal				getAdhesion() const	PX_OVERRIDE;
+		virtual		void				setGravityScale(PxReal scale)	PX_OVERRIDE;
+		virtual		PxReal				getGravityScale() const	PX_OVERRIDE;
+		virtual		void				setAdhesionRadiusScale(PxReal scale)	PX_OVERRIDE;
+		virtual		PxReal				getAdhesionRadiusScale() const	PX_OVERRIDE;
 		//~PxParticleMaterial
 
 		// PxPBDMaterial
-		virtual		void				setViscosity(PxReal viscosity)	PX_WPERRIDE;
-		virtual		PxReal				getViscosity() const	PX_WPERRIDE;
-		virtual		void				setVorticityConfinement(PxReal vorticityConfinement)	PX_WPERRIDE;
-		virtual		PxReal				getVorticityConfinement() const	PX_WPERRIDE;
-		virtual		void				setSurfaceTension(PxReal surfaceTension)	PX_WPERRIDE;
-		virtual		PxReal				getSurfaceTension() const	PX_WPERRIDE;
-		virtual		void				setCohesion(PxReal cohesion)	PX_WPERRIDE;
-		virtual		PxReal				getCohesion() const	PX_WPERRIDE;
-		virtual		void				setLift(PxReal lift)	PX_WPERRIDE;
-		virtual		PxReal				getLift() const	PX_WPERRIDE;
-		virtual		void				setDrag(PxReal drag)	PX_WPERRIDE;
-		virtual		PxReal				getDrag() const	PX_WPERRIDE;
-		virtual		void				setCFLCoefficient(PxReal coefficient)	PX_WPERRIDE;
-		virtual		PxReal				getCFLCoefficient() const	PX_WPERRIDE;
-		virtual		void				setParticleFrictionScale(PxReal scale)	PX_WPERRIDE;
-		virtual		PxReal				getParticleFrictionScale() const	PX_WPERRIDE;
-		virtual		void				setParticleAdhesionScale(PxReal adhesion)	PX_WPERRIDE;
-		virtual		PxReal				getParticleAdhesionScale() const	PX_WPERRIDE;
+		virtual		void				setViscosity(PxReal viscosity)	PX_OVERRIDE;
+		virtual		PxReal				getViscosity() const	PX_OVERRIDE;
+		virtual		void				setVorticityConfinement(PxReal vorticityConfinement)	PX_OVERRIDE;
+		virtual		PxReal				getVorticityConfinement() const	PX_OVERRIDE;
+		virtual		void				setSurfaceTension(PxReal surfaceTension)	PX_OVERRIDE;
+		virtual		PxReal				getSurfaceTension() const	PX_OVERRIDE;
+		virtual		void				setCohesion(PxReal cohesion)	PX_OVERRIDE;
+		virtual		PxReal				getCohesion() const	PX_OVERRIDE;
+		virtual		void				setLift(PxReal lift)	PX_OVERRIDE;
+		virtual		PxReal				getLift() const	PX_OVERRIDE;
+		virtual		void				setDrag(PxReal drag)	PX_OVERRIDE;
+		virtual		PxReal				getDrag() const	PX_OVERRIDE;
+		virtual		void				setCFLCoefficient(PxReal coefficient)	PX_OVERRIDE;
+		virtual		PxReal				getCFLCoefficient() const	PX_OVERRIDE;
+		virtual		void				setParticleFrictionScale(PxReal scale)	PX_OVERRIDE;
+		virtual		PxReal				getParticleFrictionScale() const	PX_OVERRIDE;
+		virtual		void				setParticleAdhesionScale(PxReal adhesion)	PX_OVERRIDE;
+		virtual		PxReal				getParticleAdhesionScale() const	PX_OVERRIDE;
 		//~PxPBDMaterial
 
 		PX_FORCE_INLINE static void		getMaterialIndices(NpPBDMaterial*const* materials, PxU16* materialIndices, PxU32 materialCount);

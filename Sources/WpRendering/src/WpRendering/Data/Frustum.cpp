@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -21,7 +21,7 @@ enum FrustumSide
 	FRONT = 5		// The FRONT side of the frustum
 };
 
-// Like abwpe, instead of saying a number for the ABC and D of the plane, we
+// Like above, instead of saying a number for the ABC and D of the plane, we
 // want to be more descriptive.
 enum PlaneData
 {
@@ -67,7 +67,7 @@ void WpRendering::Data::Frustum::CalculateFrustum(const WpMaths::FMatrix4& p_vie
 	float const* clip = columnMajorViewProjection.data;
 
 	// Now we actually want to get the sides of the frustum.  To do this we take
-	// the clipping planes we received abwpe and extract the sides from them.
+	// the clipping planes we received above and extract the sides from them.
 
 	// This will extract the RIGHT side of the frustum
 	m_frustum[RIGHT][A] = clip[3] - clip[0];
@@ -144,7 +144,7 @@ bool WpRendering::Data::Frustum::PointInFrustum(float x, float y, float z) const
 	// of this code should be quite obvious and easy to figure out yourself.
 	// In case don't know the plane equation, it might be a good idea to look
 	// at our Plane Collision tutorial at www.GameTutorials.com in OpenGL Tutorials.
-	// I will briefly go wper it here.  (A,B,C) is the (X,Y,Z) of the normal to the plane.
+	// I will briefly go over it here.  (A,B,C) is the (X,Y,Z) of the normal to the plane.
 	// They are the same thing... but just called ABC because you don't want to say:
 	// (x*x + y*y + z*z + d = 0).  That would be wrong, so they substitute them.
 	// the (x, y, z) in the equation is the point that you are testing.  The D is
@@ -223,7 +223,7 @@ bool WpRendering::Data::Frustum::CubeInFrustum(float x, float y, float z, float 
 
 	// *Note* - This will sometimes say that a cube is inside the frustum when it isn't.
 	// This happens when all the corners of the bounding box are not behind any one plane.
-	// This is rare and shouldn't effect the wperall rendering speed.
+	// This is rare and shouldn't effect the overall rendering speed.
 
 	for (int i = 0; i < 6; i++)
 	{

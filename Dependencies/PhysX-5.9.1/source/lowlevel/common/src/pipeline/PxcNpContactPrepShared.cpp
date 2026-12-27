@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -23,7 +23,7 @@ using namespace aos;
 
 static PX_FORCE_INLINE void copyContactPoint(PxContact* PX_RESTRICT point, const PxContactPoint* PX_RESTRICT cp)
 {
-	// PT: TODO: consider mwping "separation" right after "point" in both structures, to copy both at the same time.
+	// PT: TODO: consider moving "separation" right after "point" in both structures, to copy both at the same time.
 //	point->contact = cp->point;
 	const Vec4V contactV = V4LoadA(&cp->point.x);	// PT: V4LoadA safe because 'point' is aligned.
 	V4StoreU(contactV, &point->contact.x);
@@ -174,34 +174,34 @@ PxU32 physx::writeCompressedContact(const PxContactPoint* const PX_RESTRICT cont
 
 	if(contactStreamPool && !isModifiable && additionalHeaderSize == 0) //If the contacts are modifiable, we **DON'T** allocate them in GPU pinned memory. This will be handled later when they're modified
 	{
-		bool isWperflown = false;
+		bool isOverflown = false;
 
 		PxU32 contactIndex = PxU32(PxAtomicAdd(&contactStreamPool->mSharedDataIndex, PxI32(requiredContactSize)));
 		
-		if (contactStreamPool->isWperflown())
+		if (contactStreamPool->isOverflown())
 		{
-			PX_WARN_ONCE("Contact buffer wperflow detected, please increase its size in the scene desc!\n");
-			isWperflown = true;
+			PX_WARN_ONCE("Contact buffer overflow detected, please increase its size in the scene desc!\n");
+			isOverflown = true;
 		}
 		
 		contactData = contactStreamPool->mDataStream + contactStreamPool->mDataStreamSize - contactIndex;
 	
 		const PxU32 patchIndex = PxU32(PxAtomicAdd(&patchStreamPool->mSharedDataIndex, PxI32(requiredPatchSize)));
 		
-		if (patchStreamPool->isWperflown())
+		if (patchStreamPool->isOverflown())
 		{
-			PX_WARN_ONCE("Patch buffer wperflow detected, please increase its size in the scene desc!\n");
-			isWperflown = true;
+			PX_WARN_ONCE("Patch buffer overflow detected, please increase its size in the scene desc!\n");
+			isOverflown = true;
 		}
 
 		patchData = patchStreamPool->mDataStream + patchStreamPool->mDataStreamSize - patchIndex;
 
 		PxU32 frictionPatchesIndex = PxTo32(PxAtomicAdd(&frictionPatchesStreamPool->mSharedDataIndex, PxI32(frictionPatchesSize)));
 		
-		if (frictionPatchesStreamPool->isWperflown())
+		if (frictionPatchesStreamPool->isOverflown())
 		{
-			PX_WARN_ONCE("Friction patch buffer wperflow detected, please increase its size in the scene desc!\n");
-			isWperflown = true;
+			PX_WARN_ONCE("Friction patch buffer overflow detected, please increase its size in the scene desc!\n");
+			isOverflown = true;
 		}
 
 		frictionPatchesData = frictionPatchesStreamPool->mDataStream + frictionPatchesStreamPool->mDataStreamSize - frictionPatchesIndex;
@@ -211,10 +211,10 @@ PxU32 physx::writeCompressedContact(const PxContactPoint* const PX_RESTRICT cont
 			contactForceByteSize = isMeshType ? contactForceByteSize * 2 : contactForceByteSize;
 			contactIndex = PxU32(PxAtomicAdd(&forceStreamPool->mSharedDataIndex, PxI32(contactForceByteSize)));
 			
-			if (forceStreamPool->isWperflown())
+			if (forceStreamPool->isOverflown())
 			{
-				PX_WARN_ONCE("Force buffer wperflow detected, please increase its size in the scene desc!\n");
-				isWperflown = true;
+				PX_WARN_ONCE("Force buffer overflow detected, please increase its size in the scene desc!\n");
+				isOverflown = true;
 			}
 			forceData = reinterpret_cast<PxReal*>(forceStreamPool->mDataStream + forceStreamPool->mDataStreamSize - contactIndex);
 			if (isMeshType)
@@ -223,7 +223,7 @@ PxU32 physx::writeCompressedContact(const PxContactPoint* const PX_RESTRICT cont
 
 		totalRequiredSize = requiredContactSize + requiredPatchSize;
 
-		if (isWperflown)
+		if (isOverflown)
 		{
 			patchData = NULL;
 			contactData = NULL;

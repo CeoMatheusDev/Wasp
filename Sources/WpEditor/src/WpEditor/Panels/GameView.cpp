@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -29,8 +29,8 @@ WpEditor::Panels::GameView::GameView
 		WpRendering::Features::EFeatureExecutionPolicy::ALWAYS
 	>();
 
-	WpCore::Helpers::InputHelpers::SetMousePositionPrwpider([this]() { return GetMousePosition(); });
-	WpCore::Helpers::InputHelpers::SetViewportSizePrwpider([this]() {
+	WpCore::Helpers::InputHelpers::SetMousePositionProvider([this]() { return GetMousePosition(); });
+	WpCore::Helpers::InputHelpers::SetViewportSizeProvider([this]() {
 		const auto [width, height] = GetSafeSize();
 		return WpMaths::FVector2{ static_cast<float>(width), static_cast<float>(height) };
 	});

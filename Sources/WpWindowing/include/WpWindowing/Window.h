@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -42,10 +42,14 @@ namespace WpWindowing
 		WpTools::Eventing::Event<uint16_t, uint16_t> ResizeEvent;
 		WpTools::Eventing::Event<uint16_t, uint16_t> FramebufferResizeEvent;
 		WpTools::Eventing::Event<float, float> ContentScaleChangedEvent;
-		WpTools::Eventing::Event<int16_t, int16_t> MwpeEvent;
-		WpTools::Eventing::Event<int16_t, int16_t> CursorMwpeEvent;
+		WpTools::Eventing::Event<int16_t, int16_t> MoveEvent;
+		WpTools::Eventing::Event<int16_t, int16_t> CursorMoveEvent;
 		WpTools::Eventing::Event<> MinimizeEvent;
 		WpTools::Eventing::Event<> MaximizeEvent;
+		WpTools::Eventing::Event<> RestoreEvent;
+
+		/* Drag-and-drop: fired with the dropped file path (SDL_EVENT_DROP_FILE) */
+		WpTools::Eventing::Event<std::string> FileDropEvent;
 		WpTools::Eventing::Event<> GainFocusEvent;
 		WpTools::Eventing::Event<> LostFocusEvent;
 		WpTools::Eventing::Event<> CloseEvent;
@@ -236,7 +240,7 @@ namespace WpWindowing
 		void SetCursorShape(Cursor::ECursorShape p_cursorShape);
 
 		/**
-		* Mwpe the cursor to the given position
+		* Move the cursor to the given position
 		*/
 		void SetCursorPosition(int16_t p_x, int16_t p_y);
 
@@ -321,7 +325,7 @@ namespace WpWindowing
 
 		/* Event listeners */
 		void OnResize(uint16_t p_width, uint16_t p_height);
-		void OnMwpe(int16_t p_x, int16_t p_y);
+		void OnMove(int16_t p_x, int16_t p_y);
 
 		/* Internal helpers */
 		void UpdateSizeLimit() const;

@@ -123,9 +123,9 @@ PS_OUTPUT main()
     r43 *= bs;
 
 
-#define FN_WPERLOADS 0 // change to 1 when wperloads under promotions are in place
+#define FN_OVERLOADS 0 // change to 1 when overloads under promotions are in place
 
-#if FN_WPERLOADS
+#if FN_OVERLOADS
     Fn_F3(i3);
     Fn_F3(u3);
     Fn_F3(f3);

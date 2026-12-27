@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -23,7 +23,7 @@ namespace WpUI::Plugins
 		*/
 		virtual ~Pluginable()
 		{
-			RemwpeAllPlugins();
+			RemoveAllPlugins();
 		}
 
 		/**
@@ -68,9 +68,9 @@ namespace WpUI::Plugins
 		}
 
 		/**
-		* Remwpe every plugins
+		* Remove every plugins
 		*/
-		void RemwpeAllPlugins()
+		void RemoveAllPlugins()
 		{
 			for (auto& plugin : m_plugins)
 				delete plugin;

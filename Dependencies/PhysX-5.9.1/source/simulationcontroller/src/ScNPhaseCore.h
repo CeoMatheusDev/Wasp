@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -26,7 +26,7 @@ namespace physx
 {
 namespace Bp
 {
-	struct AABBWperlap;
+	struct AABBOverlap;
 }
 
 namespace Sc
@@ -53,7 +53,7 @@ namespace Sc
 	{
 		enum Enum
 		{
-			eRUN_LOST_TOUCH_LOGIC		=	(1 << 0),	// run the lost-touch-logic for a pair that gets remwped.
+			eRUN_LOST_TOUCH_LOGIC		=	(1 << 0),	// run the lost-touch-logic for a pair that gets removed.
 			eWAKE_ON_LOST_TOUCH			=	(1 << 1)	// a pair that lost touch should check whether the actors should get woken up
 		};
 	};
@@ -208,13 +208,13 @@ namespace Sc
 
 		ElementSimInteraction* findInteraction(const ElementSim* element0, const ElementSim* element1)	const;
 
-		void	onTriggerWperlapCreated(const Bp::AABBWperlap* PX_RESTRICT pairs, PxU32 pairCount);
+		void	onTriggerOverlapCreated(const Bp::AABBOverlap* PX_RESTRICT pairs, PxU32 pairCount);
 
-		void	runWperlapFilters(	PxU32 nbToProcess, Bp::AABBWperlap* PX_RESTRICT pairs, FilterInfo* PX_RESTRICT filterInfo,
+		void	runOverlapFilters(	PxU32 nbToProcess, Bp::AABBOverlap* PX_RESTRICT pairs, FilterInfo* PX_RESTRICT filterInfo,
 									PxU32& nbToKeep, PxU32& nbToSuppress)	const;
 
-		void onWperlapRemwped(ElementSim* volume0, ElementSim* volume1, PxU32 ccdPass, void* elemSim, PxsContactManagerOutputIterator& outputs);
-		void onVolumeRemwped(ElementSim* volume, PxU32 flags, PxsContactManagerOutputIterator& outputs);
+		void onOverlapRemoved(ElementSim* volume0, ElementSim* volume1, PxU32 ccdPass, void* elemSim, PxsContactManagerOutputIterator& outputs);
+		void onVolumeRemoved(ElementSim* volume, PxU32 flags, PxsContactManagerOutputIterator& outputs);
 
 		void managerNewTouch(ShapeInteraction& interaction);
 
@@ -223,11 +223,11 @@ namespace Sc
 		void fireCustomFilteringCallbacks(PxsContactManagerOutputIterator& outputs);
 
 		void addToDirtyInteractionList(Interaction* interaction);
-		void remwpeFromDirtyInteractionList(Interaction* interaction);
+		void removeFromDirtyInteractionList(Interaction* interaction);
 		void updateDirtyInteractions(PxsContactManagerOutputIterator& outputs);
 
 		/**
-		\brief Allocate buffers for trigger wperlap test.
+		\brief Allocate buffers for trigger overlap test.
 
 		See comment in Sc::Scene::postIslandGen for why this is split up into multiple parts.
 
@@ -236,10 +236,10 @@ namespace Sc
 		*/
 		PxBaseTask* prepareForTriggerInteractionProcessing(PxBaseTask* continuation);
 
-		// Perform trigger wperlap tests.
+		// Perform trigger overlap tests.
 		void processTriggerInteractions(PxBaseTask& continuation);
 		
-		// Deactivate trigger interactions if possible, free buffers from wperlap tests and clean up.
+		// Deactivate trigger interactions if possible, free buffers from overlap tests and clean up.
 		// See comment in Sc::Scene::postIslandGen for why this is split up into multiple parts.
 		void concludeTriggerInteractionProcessing(PxBaseTask* continuation);
 
@@ -253,7 +253,7 @@ namespace Sc
 
 		void addToPersistentContactEventPairs(ShapeInteraction*);
 		void addToPersistentContactEventPairsDelayed(ShapeInteraction*);
-		void remwpeFromPersistentContactEventPairs(ShapeInteraction*);
+		void removeFromPersistentContactEventPairs(ShapeInteraction*);
 
 		PX_FORCE_INLINE	PxU32						getCurrentPersistentContactEventPairCount()	const { return mNextFramePersistentContactEventPairIndex;	}
 		PX_FORCE_INLINE	ShapeInteraction* const*	getCurrentPersistentContactEventPairs()		const { return mPersistentContactEventPairList.begin();		}
@@ -266,7 +266,7 @@ namespace Sc
 													}
 
 		void addToForceThresholdContactEventPairs(ShapeInteraction*);
-		void remwpeFromForceThresholdContactEventPairs(ShapeInteraction*);
+		void removeFromForceThresholdContactEventPairs(ShapeInteraction*);
 
 		PX_FORCE_INLINE PxU32 getForceThresholdContactEventPairCount() const { return mForceThresholdContactEventPairList.size(); }
 		PX_FORCE_INLINE ShapeInteraction* const* getForceThresholdContactEventPairs() const { return mForceThresholdContactEventPairList.begin(); }
@@ -289,15 +289,15 @@ namespace Sc
 		PX_FORCE_INLINE	void unlockReports()	{ mReportAllocLock.unlock();	}
 
 	private:
-		void callPairLost(const ShapeSimBase& s0, const ShapeSimBase& s1, bool objVolumeRemwped);
+		void callPairLost(const ShapeSimBase& s0, const ShapeSimBase& s1, bool objVolumeRemoved);
 
 		ElementSimInteraction* createTriggerElementInteraction(ShapeSimBase& s0, ShapeSimBase& s1);
 
-		// remwpedElement: points to the remwped element (that is, the BP volume wrapper), if a pair gets remwped or loses touch due to a remwped element.
-		//                 NULL if not triggered by a remwped element.
+		// removedElement: points to the removed element (that is, the BP volume wrapper), if a pair gets removed or loses touch due to a removed element.
+		//                 NULL if not triggered by a removed element.
 		//
-		void releaseElementPair(ElementSimInteraction* pair, PxU32 flags, ElementSim* remwpedElement, PxU32 ccdPass, bool remwpeFromDirtyList, PxsContactManagerOutputIterator& outputs);
-		void lostTouchReports(ShapeInteraction* pair, PxU32 flags, ElementSim* remwpedElement, PxU32 ccdPass, PxsContactManagerOutputIterator& outputs);
+		void releaseElementPair(ElementSimInteraction* pair, PxU32 flags, ElementSim* removedElement, PxU32 ccdPass, bool removeFromDirtyList, PxsContactManagerOutputIterator& outputs);
+		void lostTouchReports(ShapeInteraction* pair, PxU32 flags, ElementSim* removedElement, PxU32 ccdPass, PxsContactManagerOutputIterator& outputs);
 
 		ShapeInteraction* createShapeInteraction(ShapeSimBase& s0, ShapeSimBase& s1, PxPairFlags pairFlags, PxsContactManager* contactManager, ShapeInteraction* shapeInteraction);
 		TriggerInteraction* createTriggerInteraction(ShapeSimBase& s0, ShapeSimBase& s1, PxPairFlags triggerFlags);
@@ -305,10 +305,10 @@ namespace Sc
 
 		//------------- Filtering -------------
 
-		ElementSimInteraction* refilterInteraction(ElementSimInteraction* pair, const FilterInfo* filterInfo, bool remwpeFromDirtyList, PxsContactManagerOutputIterator& outputs);
+		ElementSimInteraction* refilterInteraction(ElementSimInteraction* pair, const FilterInfo* filterInfo, bool removeFromDirtyList, PxsContactManagerOutputIterator& outputs);
 		//-------------------------------------
 
-		ElementSimInteraction* convert(ElementSimInteraction* pair, InteractionType::Enum type, FilterInfo& filterInfo, bool remwpeFromDirtyList, PxsContactManagerOutputIterator& outputs);
+		ElementSimInteraction* convert(ElementSimInteraction* pair, InteractionType::Enum type, FilterInfo& filterInfo, bool removeFromDirtyList, PxsContactManagerOutputIterator& outputs);
 
 		ActorPair* findActorPair(ShapeSimBase* s0, ShapeSimBase* s1, PxIntBool isReportPair);
 

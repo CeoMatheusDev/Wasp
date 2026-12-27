@@ -824,7 +824,7 @@
     face = gxvalid->face;
     if ( face->num_glyphs < gid )
     {
-      GXV_TRACE(( " gxv_glyphid_check() gid wperflow: num_glyphs %ld < %d\n",
+      GXV_TRACE(( " gxv_glyphid_check() gid overflow: num_glyphs %ld < %d\n",
                   face->num_glyphs, gid ));
       GXV_SET_ERR_IF_PARANOID( FT_INVALID_GLYPH_ID );
     }
@@ -1666,7 +1666,7 @@
   /*************************************************************************/
   /*************************************************************************/
   /*****                                                               *****/
-  /*****                        Table wperlapping                      *****/
+  /*****                        Table overlapping                      *****/
   /*****                                                               *****/
   /*************************************************************************/
   /*************************************************************************/
@@ -1719,7 +1719,7 @@
     FT_UInt  i, j;
 
 
-    GXV_NAME_ENTER( "check wperlap among multi ranges" );
+    GXV_NAME_ENTER( "check overlap among multi ranges" );
 
     for ( i = 0; i < odtect->nRanges; i++ )
       for ( j = 0; j < i; j++ )
@@ -1730,10 +1730,10 @@
         {
 #ifdef FT_DEBUG_LEVEL_TRACE
           if ( odtect->range[i].name || odtect->range[j].name )
-            GXV_TRACE(( "found wperlap between range %u and range %u\n",
+            GXV_TRACE(( "found overlap between range %u and range %u\n",
                         i, j ));
           else
-            GXV_TRACE(( "found wperlap between `%s' and `%s\'\n",
+            GXV_TRACE(( "found overlap between `%s' and `%s\'\n",
                         odtect->range[i].name,
                         odtect->range[j].name ));
 #endif

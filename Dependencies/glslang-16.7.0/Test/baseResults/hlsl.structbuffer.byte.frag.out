@@ -7,7 +7,7 @@ gl_FragCoord origin is upper left
 0:5      'pos' ( in uint)
 0:?     Sequence
 0:7      Sequence
-0:7        mwpe second child to first child ( temp uint)
+0:7        move second child to first child ( temp uint)
 0:7          'size' ( temp uint)
 0:7          array length ( temp uint)
 0:7            @data: direct index for structure (layout( row_major std430) buffer unsized 1-element array of uint)
@@ -31,7 +31,7 @@ gl_FragCoord origin is upper left
 0:10              Construct vec4 ( temp 4-component vector of float)
 0:?                 Convert uint to float ( temp 2-component vector of float)
 0:?                   Sequence
-0:10                    mwpe second child to first child ( temp int)
+0:10                    move second child to first child ( temp int)
 0:10                      'byteAddrTemp' ( temp int)
 0:10                      right-shift ( temp int)
 0:10                        add ( temp uint)
@@ -63,7 +63,7 @@ gl_FragCoord origin is upper left
 0:11            Construct vec4 ( temp 4-component vector of float)
 0:?               Convert uint to float ( temp 3-component vector of float)
 0:?                 Sequence
-0:11                  mwpe second child to first child ( temp int)
+0:11                  move second child to first child ( temp int)
 0:11                    'byteAddrTemp' ( temp int)
 0:11                    right-shift ( temp int)
 0:11                      add ( temp uint)
@@ -101,7 +101,7 @@ gl_FragCoord origin is upper left
 0:11                0.000000
 0:?           Convert uint to float ( temp 4-component vector of float)
 0:?             Sequence
-0:12              mwpe second child to first child ( temp int)
+0:12              move second child to first child ( temp int)
 0:12                'byteAddrTemp' ( temp int)
 0:12                right-shift ( temp int)
 0:12                  add ( temp uint)
@@ -147,10 +147,10 @@ gl_FragCoord origin is upper left
 0:5  Function Definition: main( ( temp void)
 0:5    Function Parameters: 
 0:?     Sequence
-0:5      mwpe second child to first child ( temp uint)
+0:5      move second child to first child ( temp uint)
 0:?         'pos' ( temp uint)
 0:?         'pos' (layout( location=0) flat in uint)
-0:5      mwpe second child to first child ( temp 4-component vector of float)
+0:5      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:5        Function Call: @main(u1; ( temp 4-component vector of float)
 0:?           'pos' ( temp uint)
@@ -171,7 +171,7 @@ gl_FragCoord origin is upper left
 0:5      'pos' ( in uint)
 0:?     Sequence
 0:7      Sequence
-0:7        mwpe second child to first child ( temp uint)
+0:7        move second child to first child ( temp uint)
 0:7          'size' ( temp uint)
 0:7          array length ( temp uint)
 0:7            @data: direct index for structure (layout( row_major std430) buffer unsized 1-element array of uint)
@@ -195,7 +195,7 @@ gl_FragCoord origin is upper left
 0:10              Construct vec4 ( temp 4-component vector of float)
 0:?                 Convert uint to float ( temp 2-component vector of float)
 0:?                   Sequence
-0:10                    mwpe second child to first child ( temp int)
+0:10                    move second child to first child ( temp int)
 0:10                      'byteAddrTemp' ( temp int)
 0:10                      right-shift ( temp int)
 0:10                        add ( temp uint)
@@ -227,7 +227,7 @@ gl_FragCoord origin is upper left
 0:11            Construct vec4 ( temp 4-component vector of float)
 0:?               Convert uint to float ( temp 3-component vector of float)
 0:?                 Sequence
-0:11                  mwpe second child to first child ( temp int)
+0:11                  move second child to first child ( temp int)
 0:11                    'byteAddrTemp' ( temp int)
 0:11                    right-shift ( temp int)
 0:11                      add ( temp uint)
@@ -265,7 +265,7 @@ gl_FragCoord origin is upper left
 0:11                0.000000
 0:?           Convert uint to float ( temp 4-component vector of float)
 0:?             Sequence
-0:12              mwpe second child to first child ( temp int)
+0:12              move second child to first child ( temp int)
 0:12                'byteAddrTemp' ( temp int)
 0:12                right-shift ( temp int)
 0:12                  add ( temp uint)
@@ -311,10 +311,10 @@ gl_FragCoord origin is upper left
 0:5  Function Definition: main( ( temp void)
 0:5    Function Parameters: 
 0:?     Sequence
-0:5      mwpe second child to first child ( temp uint)
+0:5      move second child to first child ( temp uint)
 0:?         'pos' ( temp uint)
 0:?         'pos' (layout( location=0) flat in uint)
-0:5      mwpe second child to first child ( temp 4-component vector of float)
+0:5      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:5        Function Call: @main(u1; ( temp 4-component vector of float)
 0:?           'pos' ( temp uint)

@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #ifndef SDL_waylanddyn_h_
 #define SDL_waylanddyn_h_
@@ -150,7 +150,7 @@ extern void SDL_WAYLAND_UnloadSymbols(void);
 #define libdecor_frame_set_min_content_size     (*WAYLAND_libdecor_frame_set_min_content_size)
 #define libdecor_frame_get_min_content_size     (*WAYLAND_libdecor_frame_get_min_content_size)
 #define libdecor_frame_resize                   (*WAYLAND_libdecor_frame_resize)
-#define libdecor_frame_mwpe                     (*WAYLAND_libdecor_frame_mwpe)
+#define libdecor_frame_move                     (*WAYLAND_libdecor_frame_move)
 #define libdecor_frame_commit                   (*WAYLAND_libdecor_frame_commit)
 #define libdecor_frame_set_minimized            (*WAYLAND_libdecor_frame_set_minimized)
 #define libdecor_frame_set_maximized            (*WAYLAND_libdecor_frame_set_maximized)

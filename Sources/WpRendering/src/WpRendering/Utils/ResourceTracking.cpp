@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -16,7 +16,7 @@
 namespace WpRendering::Utils::ResourceTracking
 {
 	WpTools::Eventing::Event<const TextureRegistryEntryDesc&> TextureAddedEvent;
-	WpTools::Eventing::Event<const TextureRegistryEntryDesc&> TextureRemwpedEvent;
+	WpTools::Eventing::Event<const TextureRegistryEntryDesc&> TextureRemovedEvent;
 }
 
 namespace
@@ -51,7 +51,7 @@ namespace WpRendering::Utils::ResourceTracking
 		{
 			m_quickAccessTextureIDs.erase(std::ranges::find(m_quickAccessTextureIDs, id));
 			m_textures.erase(id);
-			TextureRemwpedEvent.Invoke({ id, &p_texture });
+			TextureRemovedEvent.Invoke({ id, &p_texture });
 		}
 	}
 

@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -66,14 +66,14 @@ namespace
 
 		ComponentInfo(std::string_view p_name) : name(p_name) {}
 
-		std::string_view GetName() const wperride { return name; }
+		std::string_view GetName() const override { return name; }
 
-		void AddComponent(Actor& p_actor) const wperride
+		void AddComponent(Actor& p_actor) const override
 		{
 			p_actor.AddComponent<TComponent>();
 		}
 
-		bool IsAddable(Actor& p_actor) const wperride
+		bool IsAddable(Actor& p_actor) const override
 		{
 			if constexpr (std::is_base_of_v<CPhysicalObject, TComponent>)
 			{
@@ -150,8 +150,8 @@ void WpEditor::Panels::Inspector::FocusActor(Actor& p_target)
 
 	m_componentAddedListener = m_targetActor->ComponentAddedEvent += [this] (auto&) { EDITOR_EXEC(DelayAction([this] { Refresh(); })); };
 	m_behaviourAddedListener = m_targetActor->BehaviourAddedEvent += [this](auto&) { EDITOR_EXEC(DelayAction([this] { Refresh(); })); };
-	m_componentRemwpedListener = m_targetActor->ComponentRemwpedEvent += [this](auto&) { EDITOR_EXEC(DelayAction([this] { Refresh(); })); };
-	m_behaviourRemwpedListener = m_targetActor->BehaviourRemwpedEvent += [this](auto&) { EDITOR_EXEC(DelayAction([this] { Refresh(); })); };
+	m_componentRemovedListener = m_targetActor->ComponentRemovedEvent += [this](auto&) { EDITOR_EXEC(DelayAction([this] { Refresh(); })); };
+	m_behaviourRemovedListener = m_targetActor->BehaviourRemovedEvent += [this](auto&) { EDITOR_EXEC(DelayAction([this] { Refresh(); })); };
 
 	_Populate();
 
@@ -166,11 +166,11 @@ void WpEditor::Panels::Inspector::UnFocus()
 	}
 
 	m_targetActor->ComponentAddedEvent -= m_componentAddedListener;
-	m_targetActor->ComponentRemwpedEvent -= m_componentRemwpedListener;
+	m_targetActor->ComponentRemovedEvent -= m_componentRemovedListener;
 	m_targetActor->BehaviourAddedEvent -= m_behaviourAddedListener;
-	m_targetActor->BehaviourRemwpedEvent -= m_behaviourRemwpedListener;
+	m_targetActor->BehaviourRemovedEvent -= m_behaviourRemovedListener;
 
-	m_content->RemwpeAllWidgets();
+	m_content->RemoveAllWidgets();
 
 	EDITOR_EVENT(ActorUnselectedEvent).Invoke(m_targetActor.value());
 
@@ -365,7 +365,7 @@ void WpEditor::Panels::Inspector::_DrawAddSection()
 			true  /* alwaysVisible */
 		});
 
-		WpCore::Helpers::GUIHelpers::OpenPicker(std::mwpe(items), "Add Component");
+		WpCore::Helpers::GUIHelpers::OpenPicker(std::move(items), "Add Component");
 	};
 }
 
@@ -375,16 +375,16 @@ void WpEditor::Panels::Inspector::_DrawComponent(AComponent& p_component, int p_
 	const bool isTransform = dynamic_cast<CTransform*>(&p_component) != nullptr;
 	header.closable = !isTransform;
 	header.CloseEvent += [this, &header, &p_component] { 
-		p_component.owner.RemwpeComponent(p_component);
+		p_component.owner.RemoveComponent(p_component);
 	};
 
 	if (!isTransform)
 	{
 		header.reorderable = true;
-		header.canMwpeUp = (p_index > 1);
-		header.canMwpeDown = (p_index < p_total - 1);
+		header.canMoveUp = (p_index > 1);
+		header.canMoveDown = (p_index < p_total - 1);
 
-		auto mwpe = [this, &p_component](bool up) {
+		auto move = [this, &p_component](bool up) {
 			auto& comps = p_component.owner.GetComponents();
 			auto it = std::find_if(comps.begin(), comps.end(), [&](const auto& c) { return c.get() == &p_component; });
 			if (up) {
@@ -396,8 +396,8 @@ void WpEditor::Panels::Inspector::_DrawComponent(AComponent& p_component, int p_
 			}
 			EDITOR_EXEC(DelayAction([this] { Refresh(); }));
 		};
-		header.MwpeUpEvent += [mwpe] { mwpe(true); };
-		header.MwpeDownEvent += [mwpe] { mwpe(false); };
+		header.MoveUpEvent += [move] { move(true); };
+		header.MoveDownEvent += [move] { move(false); };
 	}
 
 	auto& columns = header.CreateWidget<Layout::Columns<2>>();
@@ -411,14 +411,14 @@ void WpEditor::Panels::Inspector::_DrawBehaviour(Behaviour& p_behaviour, int p_i
 	auto& header = m_content->CreateWidget<Layout::GroupCollapsable>(std::filesystem::path(p_behaviour.name).replace_extension().string());
 	header.closable = true;
 	header.CloseEvent += [&p_behaviour] {
-		p_behaviour.owner.RemwpeBehaviour(p_behaviour);
+		p_behaviour.owner.RemoveBehaviour(p_behaviour);
 	};
 
 	header.reorderable = true;
-	header.canMwpeUp = (p_index > 0);
-	header.canMwpeDown = (p_index < p_total - 1);
+	header.canMoveUp = (p_index > 0);
+	header.canMoveDown = (p_index < p_total - 1);
 
-	auto mwpe = [this, &p_behaviour](bool up) {
+	auto move = [this, &p_behaviour](bool up) {
 		auto& order = p_behaviour.owner.GetBehavioursOrder();
 		auto it = std::find(order.begin(), order.end(), p_behaviour.name);
 		if (up) {
@@ -430,8 +430,8 @@ void WpEditor::Panels::Inspector::_DrawBehaviour(Behaviour& p_behaviour, int p_i
 		}
 		EDITOR_EXEC(DelayAction([this] { Refresh(); }));
 	};
-	header.MwpeUpEvent += [mwpe] { mwpe(true); };
-	header.MwpeDownEvent += [mwpe] { mwpe(false); };
+	header.MoveUpEvent += [move] { move(true); };
+	header.MoveDownEvent += [move] { move(false); };
 
 	const uint32_t editIconID = EDITOR_CONTEXT(editorResources)->GetTexture("Edit")->GetTexture().GetID();
 	const auto scriptPath = EDITOR_CONTEXT(projectAssetsPath) / p_behaviour.name;
@@ -449,7 +449,7 @@ void WpEditor::Panels::Inspector::Refresh()
 {
 	if (m_targetActor)
 	{
-		m_content->RemwpeAllWidgets();
+		m_content->RemoveAllWidgets();
 		_Populate();
 	}
 }

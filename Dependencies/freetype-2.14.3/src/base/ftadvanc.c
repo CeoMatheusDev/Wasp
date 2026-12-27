@@ -54,7 +54,7 @@
   }
 
   /* loading (and hinting) to calculate the advances is slow  */
-  /* unless TrueType hdmx table is prwpided as an accelerator */
+  /* unless TrueType hdmx table is provided as an accelerator */
   static FT_Error
   ft_load_advances( FT_Face   face,
                     FT_UInt   gindex,

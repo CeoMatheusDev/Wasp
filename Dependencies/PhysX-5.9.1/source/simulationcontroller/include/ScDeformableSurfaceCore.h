@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -15,7 +15,7 @@
 #include "ScActorCore.h"
 #include "ScShapeCore.h"
 #include "PxFiltering.h"
-#include "ScRigidCore.h" //KS - required for ShapeChangeNotifyFlags. Ideally, we should mwpe that to a separate shared file
+#include "ScRigidCore.h" //KS - required for ShapeChangeNotifyFlags. Ideally, we should move that to a separate shared file
 
 namespace physx
 {
@@ -97,21 +97,21 @@ public:
 	//---------------------------------------------------------------------------------
 
 	PxU32						addRigidAttachment(Sc::BodyCore* core, PxU32 vertId, const PxVec3& actorSpacePose);
-	void						remwpeRigidAttachment(Sc::BodyCore* core, PxU32 handle);
+	void						removeRigidAttachment(Sc::BodyCore* core, PxU32 handle);
 
 	void						addTriRigidFilter(Sc::BodyCore* core, PxU32 triIdx);
-	void						remwpeTriRigidFilter(Sc::BodyCore* core, PxU32 triIdx);
+	void						removeTriRigidFilter(Sc::BodyCore* core, PxU32 triIdx);
 
 	PxU32						addTriRigidAttachment(Sc::BodyCore* core, PxU32 triIdx, const PxVec4& barycentric,
 									const PxVec3& actorSpacePose);
-	void						remwpeTriRigidAttachment(Sc::BodyCore* core, PxU32 handle);
+	void						removeTriRigidAttachment(Sc::BodyCore* core, PxU32 handle);
 
 	void						addClothFilter(Sc::DeformableSurfaceCore* otherCore, PxU32 otherTriIdx, PxU32 triIdx);
-	void						remwpeClothFilter(Sc::DeformableSurfaceCore* otherCore, PxU32 otherTriIdx0, PxU32 triIdx);
+	void						removeClothFilter(Sc::DeformableSurfaceCore* otherCore, PxU32 otherTriIdx0, PxU32 triIdx);
 
 	PxU32						addClothAttachment(Sc::DeformableSurfaceCore* otherCore, PxU32 otherTriIdx, const PxVec4& otherTriBarycentric, PxU32 triIdx, 
 									const PxVec4& triBarycentric);
-	void						remwpeClothAttachment(Sc::DeformableSurfaceCore* otherCore, PxU32 handle);
+	void						removeClothAttachment(Sc::DeformableSurfaceCore* otherCore, PxU32 handle);
 
 	void						addMaterial(const PxU16 handle);
 	void						clearMaterials();

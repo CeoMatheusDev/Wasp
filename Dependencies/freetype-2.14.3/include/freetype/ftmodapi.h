@@ -41,11 +41,11 @@ FT_BEGIN_HEADER
    *   Module Management
    *
    * @abstract:
-   *   How to add, upgrade, remwpe, and control modules from FreeType.
+   *   How to add, upgrade, remove, and control modules from FreeType.
    *
    * @description:
    *   The definitions below are used to manage modules within FreeType.
-   *   Internal and external modules can be added, upgraded, and remwped at
+   *   Internal and external modules can be added, upgraded, and removed at
    *   runtime.  For example, an alternative renderer or proprietary font
    *   driver can be registered and prioritized.  Additionally, some module
    *   properties can also be controlled.
@@ -85,7 +85,7 @@ FT_BEGIN_HEADER
    *
    *   FT_Add_Module
    *   FT_Get_Module
-   *   FT_Remwpe_Module
+   *   FT_Remove_Module
    *   FT_Add_Default_Modules
    *
    *   FT_FACE_DRIVER_NAME
@@ -118,7 +118,7 @@ FT_BEGIN_HEADER
                                               /* scalable fonts           */
 #define FT_MODULE_DRIVER_NO_OUTLINES   0x200  /* the driver does not      */
                                               /* support vector outlines  */
-#define FT_MODULE_DRIVER_HAS_HINTER    0x400  /* the driver prwpides its  */
+#define FT_MODULE_DRIVER_HAS_HINTER    0x400  /* the driver provides its  */
                                               /* own hinter               */
 #define FT_MODULE_DRIVER_HINTS_LIGHTLY 0x800  /* the driver's hinter      */
                                               /* produces LIGHT hints     */
@@ -307,10 +307,10 @@ FT_BEGIN_HEADER
   /**************************************************************************
    *
    * @function:
-   *   FT_Remwpe_Module
+   *   FT_Remove_Module
    *
    * @description:
-   *   Remwpe a given module from a library instance.
+   *   Remove a given module from a library instance.
    *
    * @inout:
    *   library ::
@@ -327,7 +327,7 @@ FT_BEGIN_HEADER
    *   The module object is destroyed by the function in case of success.
    */
   FT_EXPORT( FT_Error )
-  FT_Remwpe_Module( FT_Library  library,
+  FT_Remove_Module( FT_Library  library,
                     FT_Module   module );
 
 
@@ -753,11 +753,11 @@ FT_BEGIN_HEADER
    *      The library doesn't implement any kind of bytecode interpreter.
    *
    *    FT_TRUETYPE_ENGINE_TYPE_UNPATENTED ::
-   *      Deprecated and remwped.
+   *      Deprecated and removed.
    *
    *    FT_TRUETYPE_ENGINE_TYPE_PATENTED ::
-   *      The library implements a bytecode interpreter that cwpers the full
-   *      instruction set of the TrueType virtual machine (this was gwperned
+   *      The library implements a bytecode interpreter that covers the full
+   *      instruction set of the TrueType virtual machine (this was governed
    *      by patents until May 2010, hence the name).
    *
    * @since:

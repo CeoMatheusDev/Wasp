@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -102,8 +102,8 @@ namespace physx
 		mComputeUnconstrainedEvent(NULL),
 		mNeedsKinematicUpdate(false)
 #if PX_SUPPORT_OMNI_PVD		
-		,mWpdDataBuffer(allocDesc.hostAlloc, PxsHeapStats::eARTICULATION)
-		,mWpdIndexBuffer(allocDesc.hostAlloc, PxsHeapStats::eARTICULATION)
+		,mOvdDataBuffer(allocDesc.hostAlloc, PxsHeapStats::eARTICULATION)
+		,mOvdIndexBuffer(allocDesc.hostAlloc, PxsHeapStats::eARTICULATION)
 #endif
 	{
 		PxScopedCudaLock _lock(*mCudaContextManager);
@@ -131,8 +131,8 @@ namespace physx
 		mCudaContext->eventDestroy(mFlushArticulationDataEvent);
 		mCudaContext->eventDestroy(mComputeUnconstrainedEvent);
 #if PX_SUPPORT_OMNI_PVD		
-		mWpdDataBuffer.reset();
-		mWpdIndexBuffer.reset();
+		mOvdDataBuffer.reset();
+		mOvdIndexBuffer.reset();
 #endif
 	}
 
@@ -1218,38 +1218,38 @@ namespace physx
 
 #if PX_SUPPORT_OMNI_PVD
 
-	void PxgArticulationCore::wpdArticulationCallback(const void* PX_RESTRICT data, const PxRigidDynamicGPUIndex* PX_RESTRICT gpuIndices,
+	void PxgArticulationCore::ovdArticulationCallback(const void* PX_RESTRICT data, const PxRigidDynamicGPUIndex* PX_RESTRICT gpuIndices,
 		PxArticulationGPUAPIWriteType::Enum dataType, PxU32 nbElements,
 		PxU32 maxLinks, PxU32 maxDofs, PxU32 maxFixedTendons, PxU32 maxTendonJoints, PxU32 maxSpatialTendons, PxU32 maxSpatialTendonAttachments)
 	{
 		PxgSimulationController* controller = mGpuContext->getSimulationController();
-		const PxsSimulationControllerWPDCallbacks* wpdCallback = controller->getWPDCallbacks();
-		if (controller->getEnableWPDReadback() && wpdCallback)
+		const PxsSimulationControllerOVDCallbacks* ovdCallback = controller->getOVDCallbacks();
+		if (controller->getEnableOVDReadback() && ovdCallback)
 		{
 			PxU32 nbrSubElementsPerBlock;
 			PxU32 blockSize;
-			wpdCallback->getArticulationDataElements(dataType, maxLinks, maxDofs, maxFixedTendons, maxTendonJoints, maxSpatialTendons, maxSpatialTendonAttachments, nbrSubElementsPerBlock, blockSize);
+			ovdCallback->getArticulationDataElements(dataType, maxLinks, maxDofs, maxFixedTendons, maxTendonJoints, maxSpatialTendons, maxSpatialTendonAttachments, nbrSubElementsPerBlock, blockSize);
 
 			PxU32 dataBufferBytes = PxU32(blockSize) * PxU32(nbElements);
-			mWpdDataBuffer.resizeUninitialized(dataBufferBytes);
+			mOvdDataBuffer.resizeUninitialized(dataBufferBytes);
 
 			PxU32 indexBufferBytes = sizeof(PxArticulationGPUIndex) * nbElements;
-			mWpdIndexBuffer.resizeUninitialized(indexBufferBytes);
+			mOvdIndexBuffer.resizeUninitialized(indexBufferBytes);
 
-			if (mWpdDataBuffer.begin() && mWpdIndexBuffer.begin())
+			if (mOvdDataBuffer.begin() && mOvdIndexBuffer.begin())
 			{
 				////////////////////////////////////////////////////////////////////////////////
 				// Copy the forces and gpuIndices from GPU -> CPU
 				////////////////////////////////////////////////////////////////////////////////
-				PxCUresult resultData = mCudaContext->memcpyDtoH(mWpdDataBuffer.begin(), CUdeviceptr(data), dataBufferBytes);
-				PxCUresult resultIndices = mCudaContext->memcpyDtoH(mWpdIndexBuffer.begin(), CUdeviceptr(gpuIndices), indexBufferBytes);
+				PxCUresult resultData = mCudaContext->memcpyDtoH(mOvdDataBuffer.begin(), CUdeviceptr(data), dataBufferBytes);
+				PxCUresult resultIndices = mCudaContext->memcpyDtoH(mOvdIndexBuffer.begin(), CUdeviceptr(gpuIndices), indexBufferBytes);
 				if (!resultData && !resultIndices)
 				{
 					////////////////////////////////////////////////////////////////////////////////
 					// Transform from GPUIndices to indices into the PxgBodySimManager mBody array
 					////////////////////////////////////////////////////////////////////////////////
 					PxgBodySimManager& bodyManager = mGpuContext->getSimulationController()->getBodySimManager();
-					PxArticulationGPUIndex* gpuIndicesCPU = reinterpret_cast<PxArticulationGPUIndex*>(mWpdIndexBuffer.begin());
+					PxArticulationGPUIndex* gpuIndicesCPU = reinterpret_cast<PxArticulationGPUIndex*>(mOvdIndexBuffer.begin());
 					for (PxU32 i = 0; i < nbElements; i++)
 					{
 						gpuIndicesCPU[i] = bodyManager.mRemapToNodeMap[gpuIndicesCPU[i]];
@@ -1258,8 +1258,8 @@ namespace physx
 					////////////////////////////////////////////////////////////////////////////////
 					// Call NpDirectGPUAPI layer callback
 					////////////////////////////////////////////////////////////////////////////////
-					controller->getWPDCallbacks()->processArticulationSet(reinterpret_cast<Dy::FeatherstoneArticulation**>(controller->getBodySimManager().mBodies.begin()),
-						mWpdDataBuffer.begin(), reinterpret_cast<PxArticulationGPUIndex*>(mWpdIndexBuffer.begin()), dataType, nbElements,
+					controller->getOVDCallbacks()->processArticulationSet(reinterpret_cast<Dy::FeatherstoneArticulation**>(controller->getBodySimManager().mBodies.begin()),
+						mOvdDataBuffer.begin(), reinterpret_cast<PxArticulationGPUIndex*>(mOvdIndexBuffer.begin()), dataType, nbElements,
 						maxLinks, maxDofs, maxFixedTendons, maxTendonJoints, maxSpatialTendons, maxSpatialTendonAttachments);
 				}
 			}
@@ -1279,7 +1279,7 @@ namespace physx
 		}
 
 #if PX_SUPPORT_OMNI_PVD
-		wpdArticulationCallback(data, gpuIndices, dataType, nbElements, maxLinks, maxDofs, maxFixedTendons, maxTendonJoints, maxSpatialTendons, maxSpatialTendonAttachments);
+		ovdArticulationCallback(data, gpuIndices, dataType, nbElements, maxLinks, maxDofs, maxFixedTendons, maxTendonJoints, maxSpatialTendons, maxSpatialTendonAttachments);
 #endif
 
 		switch(dataType)
@@ -1677,7 +1677,7 @@ namespace physx
 			const PxU32 numWarpPerBlock = 2;
 
 			// most GPUs we care about can do 16 blocks per SM, assuming 40 SMs (mid-range 30 series) we can run 640 blocks concurrently.
-			// This will obviouly depend on the hardware. So we wpersubscribe a bit and see where it's going.
+			// This will obviouly depend on the hardware. So we oversubscribe a bit and see where it's going.
 			// AD: could potentially query the device properties to optimize this, but not sure whether this is worth it.
 			// in the end, the tradeoff is also about not launching too many blocks that don't do anything, so a smaller
 			// grid that loops is probably better.

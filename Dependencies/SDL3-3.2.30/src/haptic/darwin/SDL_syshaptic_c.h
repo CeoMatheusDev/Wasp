@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 // Things named "Master" were renamed to "Main" in macOS 12.0's SDK.
@@ -26,4 +26,4 @@
 #endif
 
 extern bool MacHaptic_MaybeAddDevice(io_object_t device);
-extern bool MacHaptic_MaybeRemwpeDevice(io_object_t device);
+extern bool MacHaptic_MaybeRemoveDevice(io_object_t device);

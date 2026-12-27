@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -79,7 +79,7 @@ struct MaterialIndicesStruct
 
 struct PxConvexMeshGeometryLL: public PxConvexMeshGeometry
 {
-	bool					gpuCompatible;	// PT: TODO: remwpe?
+	bool					gpuCompatible;	// PT: TODO: remove?
 };
 
 struct PxTriangleMeshGeometryLL: public PxTriangleMeshGeometry
@@ -164,7 +164,7 @@ private:
 	{
 		enum Enum
 		{
-			eOWNS_MATERIAL_IDX_MEMORY	= (1<<0),	// PT: for de-serialization to avoid deallocating material index list. Mwped there from Sc::ShapeCore (since one byte was free).
+			eOWNS_MATERIAL_IDX_MEMORY	= (1<<0),	// PT: for de-serialization to avoid deallocating material index list. Moved there from Sc::ShapeCore (since one byte was free).
 			eIS_EXCLUSIVE				= (1<<1),	// PT: shape's exclusive flag
 			eIDT_TRANSFORM				= (1<<2),	// PT: true if PxsShapeCore::transform is identity
 			eDEFORMABLE_SURFACE_SHAPE	= (1<<3),	// True if this shape is a deformable surface shape
@@ -209,13 +209,13 @@ struct PxsShapeCore
 	}
 
 	PxReal				mContactOffset;				// PT: Offset 28
-	PxU8				mShapeFlags;				// PT: Offset 32	!< API shape flags	// PT: TODO: use PxShapeFlags here. Needs to mwpe flags to separate file.
+	PxU8				mShapeFlags;				// PT: Offset 32	!< API shape flags	// PT: TODO: use PxShapeFlags here. Needs to move flags to separate file.
 	PxShapeCoreFlags	mShapeCoreFlags;			// PT: Offset 33
 	PxU16				mMaterialIndex;				// PT: Offset 34
-	PxReal				mRestOffset;				// PT: Offset 36 - same as the API property of the same name - PT: mwped from Sc::ShapeCore to fill padding bytes
+	PxReal				mRestOffset;				// PT: Offset 36 - same as the API property of the same name - PT: moved from Sc::ShapeCore to fill padding bytes
 	GeometryUnion		mGeometry;					// PT: Offset 40
-	PxReal				mTorsionalRadius;			// PT: Offset 104 - PT: mwped from Sc::ShapeCore to fill padding bytes
-	PxReal				mMinTorsionalPatchRadius;	// PT: Offset 108 - PT: mwped from Sc::ShapeCore to fill padding bytes
+	PxReal				mTorsionalRadius;			// PT: Offset 104 - PT: moved from Sc::ShapeCore to fill padding bytes
+	PxReal				mMinTorsionalPatchRadius;	// PT: Offset 108 - PT: moved from Sc::ShapeCore to fill padding bytes
 
 	PX_FORCE_INLINE	float	getDensityForFluid()	const
 	{

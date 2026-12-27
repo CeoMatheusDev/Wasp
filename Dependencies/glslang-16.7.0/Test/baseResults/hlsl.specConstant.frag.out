@@ -6,7 +6,7 @@ gl_FragCoord origin is upper left
 0:6    Function Parameters: 
 0:?     Sequence
 0:8      Sequence
-0:8        mwpe second child to first child ( temp uint)
+0:8        move second child to first child ( temp uint)
 0:8          'i' ( temp uint)
 0:8          Constant:
 0:8            0 (const uint)
@@ -23,7 +23,7 @@ gl_FragCoord origin is upper left
 0:8              'index' ( specialization-constant const uint)
 0:8                2 (const uint)
 0:8          Loop Body
-0:9          mwpe second child to first child ( temp 4-component vector of float)
+0:9          move second child to first child ( temp 4-component vector of float)
 0:9            'r' ( temp 4-component vector of float)
 0:9            Construct vec4 ( temp 4-component vector of float)
 0:9              Convert uint to float ( temp float)
@@ -52,7 +52,7 @@ gl_FragCoord origin is upper left
 0:6  Function Definition: main( ( temp void)
 0:6    Function Parameters: 
 0:?     Sequence
-0:6      mwpe second child to first child ( temp 4-component vector of float)
+0:6      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:6        Function Call: @main( ( temp 4-component vector of float)
 0:?   Linker Objects
@@ -76,7 +76,7 @@ gl_FragCoord origin is upper left
 0:6    Function Parameters: 
 0:?     Sequence
 0:8      Sequence
-0:8        mwpe second child to first child ( temp uint)
+0:8        move second child to first child ( temp uint)
 0:8          'i' ( temp uint)
 0:8          Constant:
 0:8            0 (const uint)
@@ -93,7 +93,7 @@ gl_FragCoord origin is upper left
 0:8              'index' ( specialization-constant const uint)
 0:8                2 (const uint)
 0:8          Loop Body
-0:9          mwpe second child to first child ( temp 4-component vector of float)
+0:9          move second child to first child ( temp 4-component vector of float)
 0:9            'r' ( temp 4-component vector of float)
 0:9            Construct vec4 ( temp 4-component vector of float)
 0:9              Convert uint to float ( temp float)
@@ -122,7 +122,7 @@ gl_FragCoord origin is upper left
 0:6  Function Definition: main( ( temp void)
 0:6    Function Parameters: 
 0:?     Sequence
-0:6      mwpe second child to first child ( temp 4-component vector of float)
+0:6      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:6        Function Call: @main( ( temp 4-component vector of float)
 0:?   Linker Objects

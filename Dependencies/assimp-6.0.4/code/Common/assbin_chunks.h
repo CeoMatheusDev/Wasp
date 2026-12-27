@@ -7,8 +7,8 @@
 /**
 @page assfile .ASS File formats
 
-@section wper Wperview
-Assimp prwpides its own interchange format, which is intended to applications which need
+@section over Overview
+Assimp provides its own interchange format, which is intended to applications which need
 to serialize 3D-models and to reload them quickly. Assimp's file formats are designed to
 be read by Assimp itself. They encode additional information needed by Assimp to optimize
 its postprocessing pipeline. If you once apply specific steps to a scene, then save it
@@ -21,7 +21,7 @@ the 'aiScene' data structure returned by the APIs. The focus for the binary form
 flavour, <tt>.assxml</tt> or simply .xml, is just a plain-to-xml conversion of aiScene.
 
 ASSBIN is Assimp's binary interchange format. assimp_cmd (<tt>&lt;root&gt;/tools/assimp_cmd</tt>) is able to
-write it and the core library prwpides a loader for it.
+write it and the core library provides a loader for it.
 
 @section assxml XML File format
 
@@ -98,7 +98,7 @@ byte[64]    Reserved for future use
 
 integer     Magic chunk ID (ASSBIN_CHUNK_XXX)
 integer     Chunk data length, in bytes
-                (unknown chunks are possible, a good reader skips wper them)
+                (unknown chunks are possible, a good reader skips over them)
                 (chunk-data-length does not include the first two integers)
 
 byte[n]     chunk-data-length bytes of data, depending on the chunk type

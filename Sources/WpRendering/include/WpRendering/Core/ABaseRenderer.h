@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -19,7 +19,7 @@
 namespace WpRendering::Core
 {
 	/**
-	* A simple base renderer that doesn't handle any object binding, but prwpide a strong base for other renderers
+	* A simple base renderer that doesn't handle any object binding, but provide a strong base for other renderers
 	* to implement their own logic.
 	*/
 	class ABaseRenderer : public IRenderer
@@ -55,7 +55,7 @@ namespace WpRendering::Core
 
 		/**
 		* Create a pipeline state object.
-		* The settings are set with default settings prwpided by the renderer
+		* The settings are set with default settings provided by the renderer
 		*/
 		Data::PipelineState CreatePipelineState() const;
 

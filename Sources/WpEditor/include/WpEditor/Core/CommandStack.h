@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -102,7 +102,7 @@ namespace WpEditor::Core
 		bool CanRedo() const;
 
 		/**
-		* Remwpes the whole history
+		* Removes the whole history
 		*/
 		void Clear();
 

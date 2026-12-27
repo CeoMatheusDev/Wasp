@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -14,7 +14,7 @@ namespace Cm
 {
 
 /**
-\brief	Virtual allocator callback used to prwpide run-time defined allocators to foundation types like Array or Bitmap.
+\brief	Virtual allocator callback used to provide run-time defined allocators to foundation types like Array or Bitmap.
 */
 class VirtualAllocatorCallback
 {

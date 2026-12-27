@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -238,8 +238,8 @@ static void COREMEDIA_CloseDevice(SDL_Camera *device)
         if (session) {
             hidden.session = nil;
             [session stopRunning];
-            [session remwpeInput:[session.inputs objectAtIndex:0]];
-            [session remwpeOutput:(AVCaptureVideoDataOutput*)[session.outputs objectAtIndex:0]];
+            [session removeInput:[session.inputs objectAtIndex:0]];
+            [session removeOutput:(AVCaptureVideoDataOutput*)[session.outputs objectAtIndex:0]];
             session = nil;
         }
 
@@ -461,15 +461,15 @@ static void COREMEDIA_DetectDevices(void)
             AVCaptureDeviceTypeBuiltInWideAngleCamera
         ];
 
-        AVCaptureDeviceDiscwperySession *discwperySession = [AVCaptureDeviceDiscwperySession
-                        discwperySessionWithDeviceTypes:device_types
+        AVCaptureDeviceDiscoverySession *discoverySession = [AVCaptureDeviceDiscoverySession
+                        discoverySessionWithDeviceTypes:device_types
                         mediaType:AVMediaTypeVideo
                         position:AVCaptureDevicePositionUnspecified];
 
-        devices = discwperySession.devices;
+        devices = discoverySession.devices;
         // !!! FIXME: this can use Key Value Observation to get hotplug events.
     } else {
-        // this is deprecated but works back to macOS 10.7; 10.15 added AVCaptureDeviceDiscwperySession as a replacement.
+        // this is deprecated but works back to macOS 10.7; 10.15 added AVCaptureDeviceDiscoverySession as a replacement.
         devices = [AVCaptureDevice devicesWithMediaType:AVMediaTypeVideo];
         // !!! FIXME: this can use AVCaptureDeviceWasConnectedNotification and AVCaptureDeviceWasDisconnectedNotification with NSNotificationCenter to get hotplug events.
     }
@@ -495,7 +495,7 @@ static bool COREMEDIA_Init(SDL_CameraDriverImpl *impl)
     impl->FreeDeviceHandle = COREMEDIA_FreeDeviceHandle;
     impl->Deinitialize = COREMEDIA_Deinitialize;
 
-    impl->PrwpidesOwnCallbackThread = true;
+    impl->ProvidesOwnCallbackThread = true;
 
     return true;
 }

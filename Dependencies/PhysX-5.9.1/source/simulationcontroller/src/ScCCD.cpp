@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -27,7 +27,7 @@ void BodySim::addToSpeculativeCCDMap()
 	}
 }
 
-void BodySim::remwpeFromSpeculativeCCDMap()
+void BodySim::removeFromSpeculativeCCDMap()
 {
 	if(mNodeIndex.isValid())
 	{
@@ -111,14 +111,14 @@ public:
 		mNbBodies				(0)
 	{}
 
-	virtual void runInternal() PX_WPERRIDE
+	virtual void runInternal() PX_OVERRIDE
 	{
 		const PxU32 nb = mNbBodies;
 		for(PxU32 i=0; i<nb; i++)
 			mBodySims[i]->updateContactDistance(mContactDistances, mDt, mBoundsArray);
 	}
 
-	virtual const char* getName() const PX_WPERRIDE { return "SpeculativeCCDContactDistanceUpdateTask"; }
+	virtual const char* getName() const PX_OVERRIDE { return "SpeculativeCCDContactDistanceUpdateTask"; }
 
 private:
 	PX_NOCOPY(SpeculativeCCDContactDistanceUpdateTask)
@@ -134,12 +134,12 @@ public:
 		mArticulation			(sim)
 	{}
 
-	virtual void runInternal() PX_WPERRIDE
+	virtual void runInternal() PX_OVERRIDE
 	{
 		updateLinksContactDistances(mArticulation, mContactDistances, mDt, mBoundsArray);
 	}
 
-	virtual const char* getName() const PX_WPERRIDE { return "SpeculativeCCDContactDistanceArticulationUpdateTask"; }
+	virtual const char* getName() const PX_OVERRIDE { return "SpeculativeCCDContactDistanceArticulationUpdateTask"; }
 
 private:
 	PX_NOCOPY(SpeculativeCCDContactDistanceArticulationUpdateTask)
@@ -160,8 +160,8 @@ void Sc::Scene::updateContactDistances(PxBaseTask* continuation)
 	bool hasContactDistanceChanged = mHasContactDistanceChanged;
 
 	// PT: TODO: it is quite unfortunate that we cannot shortcut parsing the bitmaps. Consider switching to arrays.
-	// We remwpe sleeping bodies from the map but we never shrink it....
-	// We use a bitmap because we remwpe sleeping bodies from the structure in BodySim::deactivate(), i.e. the lookup
+	// We remove sleeping bodies from the map but we never shrink it....
+	// We use a bitmap because we remove sleeping bodies from the structure in BodySim::deactivate(), i.e. the lookup
 	// must be fast (we cannot just use an O(n) search on PxArray). We could use an intrusive index in BodySim though.
 
 	// PT: why do we do that on sleeping bodies? Why don't we use mActiveBodies?
@@ -203,7 +203,7 @@ void Sc::Scene::updateContactDistances(PxBaseTask* continuation)
 				// PT: ### changedMap pattern #1
 				// PT: The task function will only touch the shapes whose body has the speculative flag and
 				// isn't frozen, but here we mark all shapes as changed no matter what. It is most likely fine
-				// because the map only contains objects that have the speculative flag enabled, and we remwpe
+				// because the map only contains objects that have the speculative flag enabled, and we remove
 				// sleeping objects from it (which should include frozen objects).
 
 				// PT: we test some bodySim data and one bit of each ShapeSim here, not great.
@@ -269,7 +269,7 @@ void Sc::Scene::updateContactDistances(PxBaseTask* continuation)
 				{
 					SpeculativeCCDContactDistanceArticulationUpdateTask* articulationUpdateTask = PX_PLACEMENT_NEW(pool.allocate(sizeof(SpeculativeCCDContactDistanceArticulationUpdateTask)), SpeculativeCCDContactDistanceArticulationUpdateTask)(mContextId, mContactDistance->begin(), mDt, *mBoundsArray, articulationSim);
 					articulationUpdateTask->setContinuation(continuation);
-					articulationUpdateTask->remwpeReference();
+					articulationUpdateTask->removeReference();
 				}
 				else
 				{
@@ -361,7 +361,7 @@ void Sc::Scene::updateCCDMultiPass(PxBaseTask* parentContinuation)
 	{
 		if(mContactReportsNeedPostSolverVelocity)
 		{
-			// the CCD code will wperwrite the post solver body velocities, hence, we need to extract the info
+			// the CCD code will overwrite the post solver body velocities, hence, we need to extract the info
 			// first if any CCD enabled pair requested it.
 			collectPostSolverVelocitiesBeforeCCD();
 		}
@@ -397,8 +397,8 @@ void Sc::Scene::updateCCDMultiPass(PxBaseTask* parentContinuation)
 
 		mCCDBroadPhase[0].setContinuation(parentContinuation);
 		mCCDBroadPhaseAABB[0].setContinuation(&mCCDBroadPhase[0]);
-		mCCDBroadPhase[0].remwpeReference();
-		mCCDBroadPhaseAABB[0].remwpeReference();
+		mCCDBroadPhase[0].removeReference();
+		mCCDBroadPhaseAABB[0].removeReference();
 	}
 }
 
@@ -410,23 +410,23 @@ class UpdateCCDBoundsTask : public Cm::Task
 	PxsTransformCache*	mTransformCache;
 	BodySim**			mBodySims;
 	PxU32				mNbToProcess;
-	PxI32*				mNumFastMwpingShapes;
+	PxI32*				mNumFastMovingShapes;
 
 public:
 
 	static const PxU32 MaxPerTask = 256;
 
-	UpdateCCDBoundsTask(PxU64 contextID, Bp::BoundsArray* boundsArray, PxsTransformCache* transformCache, BodySim** bodySims, PxU32 nbToProcess, PxI32* numFastMwpingShapes) :
+	UpdateCCDBoundsTask(PxU64 contextID, Bp::BoundsArray* boundsArray, PxsTransformCache* transformCache, BodySim** bodySims, PxU32 nbToProcess, PxI32* numFastMovingShapes) :
 		Cm::Task			(contextID),
 		mBoundArray			(boundsArray),
 		mTransformCache		(transformCache),
 		mBodySims			(bodySims), 
 		mNbToProcess		(nbToProcess),
-		mNumFastMwpingShapes(numFastMwpingShapes)
+		mNumFastMovingShapes(numFastMovingShapes)
 	{
 	}
 
-	virtual const char* getName() const PX_WPERRIDE { return "UpdateCCDBoundsTask";}
+	virtual const char* getName() const PX_OVERRIDE { return "UpdateCCDBoundsTask";}
 
 	PxIntBool	updateSweptBounds(ShapeSim* sim, BodySim* body)
 	{
@@ -446,12 +446,12 @@ public:
 
 		const float ccdThreshold = computeCCDThreshold(shapeGeom);
 		PxBounds3 bounds = Gu::computeBounds(shapeGeom, endPose);
-		PxIntBool isFastMwping;
+		PxIntBool isFastMoving;
 		if(1)
 		{
-			// PT: this alternative implementation avoids computing the start bounds for slow mwping objects.
-			isFastMwping = (shape2World.p - endPose.p).magnitudeSquared() >= ccdThreshold * ccdThreshold ? 1 : 0;
-			if(isFastMwping)
+			// PT: this alternative implementation avoids computing the start bounds for slow moving objects.
+			isFastMoving = (shape2World.p - endPose.p).magnitudeSquared() >= ccdThreshold * ccdThreshold ? 1 : 0;
+			if(isFastMoving)
 			{
 				const PxBounds3 startBounds = Gu::computeBounds(shapeGeom, shape2World);
 				bounds.include(startBounds);
@@ -461,9 +461,9 @@ public:
 		{
 			const PxBounds3 startBounds = Gu::computeBounds(shapeGeom, shape2World);
 
-			isFastMwping = (startBounds.getCenter() - bounds.getCenter()).magnitudeSquared() >= ccdThreshold * ccdThreshold ? 1 : 0;
+			isFastMoving = (startBounds.getCenter() - bounds.getCenter()).magnitudeSquared() >= ccdThreshold * ccdThreshold ? 1 : 0;
 
-			if(isFastMwping)
+			if(isFastMoving)
 				bounds.include(startBounds);
 		}
 
@@ -473,16 +473,16 @@ public:
 
 		mBoundArray->setBounds(bounds, elementID);
 
-		return isFastMwping;
+		return isFastMoving;
 	}
 
-	virtual void runInternal() PX_WPERRIDE
+	virtual void runInternal() PX_OVERRIDE
 	{
 		PxU32 activeShapes = 0;
 		const PxU32 nb = mNbToProcess;
 		for(PxU32 i=0; i<nb; i++)
 		{
-			PxU32 isFastMwping = 0;
+			PxU32 isFastMoving = 0;
 			BodySim& bodySim = *mBodySims[i];
 
 			PxU32 nbElems = bodySim.getNbElements();
@@ -492,17 +492,17 @@ public:
 				ShapeSim* sim = static_cast<ShapeSim*>(*elems++);
 				if(sim->getFlags() & PxU32(PxShapeFlag::eSIMULATION_SHAPE | PxShapeFlag::eTRIGGER_SHAPE))
 				{
-					const PxIntBool fastMwpingShape = updateSweptBounds(sim, &bodySim);
-					activeShapes += fastMwpingShape;
+					const PxIntBool fastMovingShape = updateSweptBounds(sim, &bodySim);
+					activeShapes += fastMovingShape;
 
-					isFastMwping = isFastMwping | fastMwpingShape;
+					isFastMoving = isFastMoving | fastMovingShape;
 				}
 			}
 
-			bodySim.getLowLevelBody().getCore().isFastMwping = isFastMwping!=0;
+			bodySim.getLowLevelBody().getCore().isFastMoving = isFastMoving!=0;
 		}
 
-		PxAtomicAdd(mNumFastMwpingShapes, PxI32(activeShapes));
+		PxAtomicAdd(mNumFastMovingShapes, PxI32(activeShapes));
 	}
 };
 }
@@ -517,7 +517,7 @@ void Sc::Scene::ccdBroadPhaseAABB(PxBaseTask* continuation)
 
 	Cm::FlushPool& flushPool = mLLContext->getTaskPool();
 
-	mNumFastMwpingShapes = 0;
+	mNumFastMovingShapes = 0;
 
 	//If we are on the 1st pass or we had some sweep hits previous CCD pass, we need to run CCD again
 	if(currentPass == 0 || mCCDContext->getNumSweepHits())
@@ -526,9 +526,9 @@ void Sc::Scene::ccdBroadPhaseAABB(PxBaseTask* continuation)
 		for(PxU32 i = 0; i < mCcdBodies.size(); i+= UpdateCCDBoundsTask::MaxPerTask)
 		{
 			const PxU32 nbToProcess = PxMin(UpdateCCDBoundsTask::MaxPerTask, mCcdBodies.size() - i);
-			UpdateCCDBoundsTask* task = PX_PLACEMENT_NEW(flushPool.allocate(sizeof(UpdateCCDBoundsTask)), UpdateCCDBoundsTask)(mContextId, mBoundsArray, &transformCache, &mCcdBodies[i], nbToProcess, &mNumFastMwpingShapes);
+			UpdateCCDBoundsTask* task = PX_PLACEMENT_NEW(flushPool.allocate(sizeof(UpdateCCDBoundsTask)), UpdateCCDBoundsTask)(mContextId, mBoundsArray, &transformCache, &mCcdBodies[i], nbToProcess, &mNumFastMovingShapes);
 			task->setContinuation(continuation);
-			task->remwpeReference();
+			task->removeReference();
 		}
 	}
 }
@@ -542,7 +542,7 @@ void Sc::Scene::ccdBroadPhase(PxBaseTask* continuation)
 	mCCDPass = currentPass+1;
 
 	//If we are on the 1st pass or we had some sweep hits previous CCD pass, we need to run CCD again
-	if( (currentPass == 0 || mCCDContext->getNumSweepHits()) && mNumFastMwpingShapes != 0)
+	if( (currentPass == 0 || mCCDContext->getNumSweepHits()) && mNumFastMovingShapes != 0)
 	{
 		const PxU32 currIndex = currentPass & 1;
 		const PxU32 nextIndex = 1 - currIndex;
@@ -568,14 +568,14 @@ void Sc::Scene::ccdBroadPhase(PxBaseTask* continuation)
 		//mAABBManager->updateAABBsAndBP(numCpuTasks, mLLContext->getTaskPool(), &mLLContext->getScratchAllocator(), false, continuationTask, NULL);
 
 		//Allow the CCD task chain to continue
-		mPostCCDPass[currIndex].remwpeReference();
-		mUpdateCCDSinglePass3[currIndex].remwpeReference();
-		mUpdateCCDSinglePass2[currIndex].remwpeReference();
-		mUpdateCCDSinglePass[currIndex].remwpeReference();
+		mPostCCDPass[currIndex].removeReference();
+		mUpdateCCDSinglePass3[currIndex].removeReference();
+		mUpdateCCDSinglePass2[currIndex].removeReference();
+		mUpdateCCDSinglePass[currIndex].removeReference();
 		if(currentPass != (ccdMaxPasses - 1))
 		{
-			mCCDBroadPhase[nextIndex].remwpeReference();
-			mCCDBroadPhaseAABB[nextIndex].remwpeReference();
+			mCCDBroadPhase[nextIndex].removeReference();
+			mCCDBroadPhaseAABB[nextIndex].removeReference();
 		}
 	}
 	else if (currentPass == 0)
@@ -631,7 +631,7 @@ void Sc::Scene::updateCCDSinglePassStage3(PxBaseTask* continuation)
 	//reset thread context in a place we know all tasks possibly accessing it, are in sync with. (see US6664)
 	mLLContext->resetThreadContexts();
 
-	mCCDContext->updateCCD(mDt, continuation, mSimpleIslandManager->getAccurateIslandSim(), (mPublicFlags & PxSceneFlag::eDISABLE_CCD_RESWEEP), mNumFastMwpingShapes);
+	mCCDContext->updateCCD(mDt, continuation, mSimpleIslandManager->getAccurateIslandSim(), (mPublicFlags & PxSceneFlag::eDISABLE_CCD_RESWEEP), mNumFastMovingShapes);
 }
 
 static PX_FORCE_INLINE Sc::ShapeInteraction* getSI(PxvContactManagerTouchEvent& evt)

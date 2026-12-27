@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -25,7 +25,7 @@ namespace WpTools::Eventing
 	}
 
 	template<class... ArgTypes>
-	bool Event<ArgTypes...>::RemwpeListener(ListenerID p_listenerID)
+	bool Event<ArgTypes...>::RemoveListener(ListenerID p_listenerID)
 	{
 		return m_callbacks.erase(p_listenerID) != 0;
 	}
@@ -33,11 +33,11 @@ namespace WpTools::Eventing
 	template<class... ArgTypes>
 	bool Event<ArgTypes...>::operator-=(ListenerID p_listenerID)
 	{
-		return RemwpeListener(p_listenerID);
+		return RemoveListener(p_listenerID);
 	}
 
 	template<class... ArgTypes>
-	void Event<ArgTypes...>::RemwpeAllListeners()
+	void Event<ArgTypes...>::RemoveAllListeners()
 	{
 		m_callbacks.clear();
 	}

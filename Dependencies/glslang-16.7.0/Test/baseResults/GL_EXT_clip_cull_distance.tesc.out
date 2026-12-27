@@ -6,7 +6,7 @@ vertices = 3
 0:14  Function Definition: main( ( global void)
 0:14    Function Parameters: 
 0:16    Sequence
-0:16      mwpe second child to first child ( temp highp 4-component vector of float)
+0:16      move second child to first child ( temp highp 4-component vector of float)
 0:16        gl_Position: direct index for structure ( out highp 4-component vector of float Position)
 0:16          indirect index ( temp block{ out highp 4-component vector of float Position gl_Position,  out 4-element array of highp float ClipDistance gl_ClipDistance,  out 2-element array of highp float CullDistance gl_CullDistance})
 0:16            'gl_out' ( out 3-element array of block{ out highp 4-component vector of float Position gl_Position,  out 4-element array of highp float ClipDistance gl_ClipDistance,  out 2-element array of highp float CullDistance gl_CullDistance})
@@ -19,7 +19,7 @@ vertices = 3
 0:16            'gl_InvocationID' ( in highp int InvocationID)
 0:16          Constant:
 0:16            0 (const int)
-0:17      mwpe second child to first child ( temp highp float)
+0:17      move second child to first child ( temp highp float)
 0:17        direct index ( temp highp float ClipDistance)
 0:17          gl_ClipDistance: direct index for structure ( out 4-element array of highp float ClipDistance)
 0:17            indirect index ( temp block{ out highp 4-component vector of float Position gl_Position,  out 4-element array of highp float ClipDistance gl_ClipDistance,  out 2-element array of highp float CullDistance gl_CullDistance})
@@ -38,7 +38,7 @@ vertices = 3
 0:17              2 (const int)
 0:17          Constant:
 0:17            2 (const int)
-0:18      mwpe second child to first child ( temp highp float)
+0:18      move second child to first child ( temp highp float)
 0:18        direct index ( temp highp float CullDistance)
 0:18          gl_CullDistance: direct index for structure ( out 2-element array of highp float CullDistance)
 0:18            indirect index ( temp block{ out highp 4-component vector of float Position gl_Position,  out 4-element array of highp float ClipDistance gl_ClipDistance,  out 2-element array of highp float CullDistance gl_CullDistance})
@@ -57,7 +57,7 @@ vertices = 3
 0:18              3 (const int)
 0:18          Constant:
 0:18            1 (const int)
-0:19      mwpe second child to first child ( temp highp float)
+0:19      move second child to first child ( temp highp float)
 0:19        direct index ( patch temp highp float TessLevelOuter)
 0:19          'gl_TessLevelOuter' ( patch out 4-element array of highp float TessLevelOuter)
 0:19          Constant:
@@ -78,7 +78,7 @@ vertices = 3
 0:14  Function Definition: main( ( global void)
 0:14    Function Parameters: 
 0:16    Sequence
-0:16      mwpe second child to first child ( temp highp 4-component vector of float)
+0:16      move second child to first child ( temp highp 4-component vector of float)
 0:16        gl_Position: direct index for structure ( out highp 4-component vector of float Position)
 0:16          indirect index ( temp block{ out highp 4-component vector of float Position gl_Position,  out 4-element array of highp float ClipDistance gl_ClipDistance,  out 2-element array of highp float CullDistance gl_CullDistance})
 0:16            'gl_out' ( out 3-element array of block{ out highp 4-component vector of float Position gl_Position,  out 4-element array of highp float ClipDistance gl_ClipDistance,  out 2-element array of highp float CullDistance gl_CullDistance})
@@ -91,7 +91,7 @@ vertices = 3
 0:16            'gl_InvocationID' ( in highp int InvocationID)
 0:16          Constant:
 0:16            0 (const int)
-0:17      mwpe second child to first child ( temp highp float)
+0:17      move second child to first child ( temp highp float)
 0:17        direct index ( temp highp float ClipDistance)
 0:17          gl_ClipDistance: direct index for structure ( out 4-element array of highp float ClipDistance)
 0:17            indirect index ( temp block{ out highp 4-component vector of float Position gl_Position,  out 4-element array of highp float ClipDistance gl_ClipDistance,  out 2-element array of highp float CullDistance gl_CullDistance})
@@ -110,7 +110,7 @@ vertices = 3
 0:17              2 (const int)
 0:17          Constant:
 0:17            2 (const int)
-0:18      mwpe second child to first child ( temp highp float)
+0:18      move second child to first child ( temp highp float)
 0:18        direct index ( temp highp float CullDistance)
 0:18          gl_CullDistance: direct index for structure ( out 2-element array of highp float CullDistance)
 0:18            indirect index ( temp block{ out highp 4-component vector of float Position gl_Position,  out 4-element array of highp float ClipDistance gl_ClipDistance,  out 2-element array of highp float CullDistance gl_CullDistance})
@@ -129,7 +129,7 @@ vertices = 3
 0:18              3 (const int)
 0:18          Constant:
 0:18            1 (const int)
-0:19      mwpe second child to first child ( temp highp float)
+0:19      move second child to first child ( temp highp float)
 0:19        direct index ( patch temp highp float TessLevelOuter)
 0:19          'gl_TessLevelOuter' ( patch out 4-element array of highp float TessLevelOuter)
 0:19          Constant:

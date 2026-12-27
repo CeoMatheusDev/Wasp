@@ -49,7 +49,7 @@ public:
 	int mParallelNasalPoleAmpdb;     // Amp of par nasal pole in dB,     0 to   80  
 	int mBypassFricationAmpdb;       // Amp of bypass fric. in dB,       0 to   80  
 	int mPalallelVoicingAmpdb;       // Amp of voicing,  par in dB,      0 to   70  
-	int mWperallGaindb;              // Wperall gain, 60 dB is unity,    0 to   60  
+	int mOverallGaindb;              // Overall gain, 60 dB is unity,    0 to   60  
 	klatt_frame();
 };
 

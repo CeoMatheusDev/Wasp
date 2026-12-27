@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -75,7 +75,7 @@ PxgCudaBroadPhaseSap::PxgCudaBroadPhaseSap(const PxGpuBroadPhaseDesc& desc, PxgC
 	mDesc								(desc),
 	mNumOfBoxes							(0),
 	mUpdateData_CreatedHandleSize		(0),
-	mUpdateData_RemwpedHandleSize		(0),
+	mUpdateData_RemovedHandleSize		(0),
 #ifdef SUPPORT_UPDATE_HANDLES_ARRAY_FOR_GPU
 	mUpdateData_UpdatedHandleSize		(0),
 #endif
@@ -84,9 +84,9 @@ PxgCudaBroadPhaseSap::PxgCudaBroadPhaseSap(const PxGpuBroadPhaseDesc& desc, PxgC
 	mCudaContextManager					(cudaContextManager),
 	mCudaContext						(cudaContextManager->getCudaContext()),
 	mCreatedHandlesBuf					(allocDesc.deviceAlloc, PxsHeapStats::eBROADPHASE),
-	mRemwpedHandlesBuf					(allocDesc.deviceAlloc, PxsHeapStats::eBROADPHASE),
+	mRemovedHandlesBuf					(allocDesc.deviceAlloc, PxsHeapStats::eBROADPHASE),
 #ifdef SUPPORT_UPDATE_HANDLES_ARRAY_FOR_GPU
-	// PT: looks like this stuff used to be here but got remwped for some reason!
+	// PT: looks like this stuff used to be here but got removed for some reason!
 	mUpdatedHandlesBuf					(allocDesc.deviceAlloc, PxsHeapStats::eBROADPHASE),
 #endif
 	mBoxFpBoundsBuf						(allocDesc.deviceAlloc, PxsHeapStats::eBROADPHASE),
@@ -115,9 +115,9 @@ PxgCudaBroadPhaseSap::PxgCudaBroadPhaseSap(const PxGpuBroadPhaseDesc& desc, PxgC
 	mStartRegionsTotalBuf				(allocDesc.deviceAlloc, PxsHeapStats::eBROADPHASE),
 	mOrderedActiveRegionHandlesTotalBuf	(allocDesc.deviceAlloc, PxsHeapStats::eBROADPHASE),
 	mOrderedStartRegionHandlesTotalBuf	(allocDesc.deviceAlloc, PxsHeapStats::eBROADPHASE),
-	mWperlapChecksRegionBuf				(allocDesc.deviceAlloc, PxsHeapStats::eBROADPHASE),
-	mBlockWperlapChecksRegionBuf		(allocDesc.deviceAlloc, PxsHeapStats::eBROADPHASE),
-	mWperlapChecksHandleRegionBuf		(allocDesc.deviceAlloc, PxsHeapStats::eBROADPHASE),
+	mOverlapChecksRegionBuf				(allocDesc.deviceAlloc, PxsHeapStats::eBROADPHASE),
+	mBlockOverlapChecksRegionBuf		(allocDesc.deviceAlloc, PxsHeapStats::eBROADPHASE),
+	mOverlapChecksHandleRegionBuf		(allocDesc.deviceAlloc, PxsHeapStats::eBROADPHASE),
 	mIncrementalComparisons				(allocDesc.deviceAlloc, PxsHeapStats::eBROADPHASE),
 	mIncrementalBlockComparisons		(allocDesc.deviceAlloc, PxsHeapStats::eBROADPHASE),
 	mAggregateReportBlockBuf			(allocDesc.deviceAlloc, PxsHeapStats::eBROADPHASE),
@@ -168,7 +168,7 @@ PxgCudaBroadPhaseSap::PxgCudaBroadPhaseSap(const PxGpuBroadPhaseDesc& desc, PxgC
 	mRSDescsWOR.resize(6);
 	
 	mRegionAccumTotal = 0;
-	mWperlapChecksTotalRegion = 0;
+	mOverlapChecksTotalRegion = 0;
 	mStartRegionAccumTotal = 0;
 
 	mFoundPairsBuf.allocate(mMaxFoundLostPairs * sizeof(PxgBroadPhasePair), PX_FL);
@@ -245,7 +245,7 @@ void PxgCudaBroadPhaseSap::gpuDMAUp(const Bp::BroadPhaseUpdateData& updateData, 
 
 	//mCudaContext->memcpyHtoDAsync(constraintsPerPartitiond, constraintsPerPartitionIter.begin(), sizeof(PxU32) * numConstraintsPerPartition, mStream);
 
-	mUpdateData_RemwpedHandleSize = updateData.getNumRemwpedHandles();
+	mUpdateData_RemovedHandleSize = updateData.getNumRemovedHandles();
 	mUpdateData_CreatedHandleSize = updateData.getNumCreatedHandles();
 #ifdef SUPPORT_UPDATE_HANDLES_ARRAY_FOR_GPU
 	mUpdateData_UpdatedHandleSize = updateData.getNumUpdatedHandles();
@@ -257,10 +257,10 @@ void PxgCudaBroadPhaseSap::gpuDMAUp(const Bp::BroadPhaseUpdateData& updateData, 
 
 	mUpdateData_BoxesCapacity = updateData.getCapacity();
 
-	mNumOfBoxes = mNumOfBoxes + mUpdateData_CreatedHandleSize - mUpdateData_RemwpedHandleSize; 
+	mNumOfBoxes = mNumOfBoxes + mUpdateData_CreatedHandleSize - mUpdateData_RemovedHandleSize; 
 
-	//We need to add on remwpedHandleSize because these handles are temporarily also in the projection buffer
-	const PxU32 nbProjections = (mNumOfBoxes + mUpdateData_RemwpedHandleSize) * 2; 
+	//We need to add on removedHandleSize because these handles are temporarily also in the projection buffer
+	const PxU32 nbProjections = (mNumOfBoxes + mUpdateData_RemovedHandleSize) * 2; 
 	const PxU32 paddedProjections = (nbProjections + 3)&(~3);
 
 	mOldIntegerBoundsBuf.allocateCopyOldDataAsync(mUpdateData_BoxesCapacity * sizeof(PxgIntegerAABB), mCudaContext, mStream, PX_FL);
@@ -314,9 +314,9 @@ void PxgCudaBroadPhaseSap::gpuDMAUp(const Bp::BroadPhaseUpdateData& updateData, 
 	mOrderedActiveRegionHandlesTotalBuf.allocate(totalNbProjectionRegions * sizeof(int), PX_FL);
 	mOrderedStartRegionHandlesTotalBuf.allocate(totalNbProjectionRegions * sizeof(int), PX_FL);
 
-	mWperlapChecksRegionBuf.allocate(64 * mNumOfBoxes * sizeof(regionWperlapType), PX_FL);
-	mBlockWperlapChecksRegionBuf.allocate(PxgBPKernelGridDim::BP_OUTPUT_WPERLAPCHECKS_HISTOGRAM * sizeof(regionWperlapType), PX_FL);
-	mWperlapChecksHandleRegionBuf.allocate(64 * mNumOfBoxes * sizeof(PxgHandleRegion), PX_FL);
+	mOverlapChecksRegionBuf.allocate(64 * mNumOfBoxes * sizeof(regionOverlapType), PX_FL);
+	mBlockOverlapChecksRegionBuf.allocate(PxgBPKernelGridDim::BP_OUTPUT_OVERLAPCHECKS_HISTOGRAM * sizeof(regionOverlapType), PX_FL);
+	mOverlapChecksHandleRegionBuf.allocate(64 * mNumOfBoxes * sizeof(PxgHandleRegion), PX_FL);
 	mRegionRangeBuf.allocate(mUpdateData_BoxesCapacity * sizeof(PxgIntegerRegion), PX_FL);
 	mStartRegionAccumBuf.allocate(nbProjections * sizeof(int), PX_FL);
 	mBlockStartRegionAccumBuf.allocate(PxgBPKernelGridDim::BP_OUTPUT_START_REGION_HISTOGRAM * sizeof(int), PX_FL);
@@ -326,7 +326,7 @@ void PxgCudaBroadPhaseSap::gpuDMAUp(const Bp::BroadPhaseUpdateData& updateData, 
 
 	//allocate enough memory for GPU. All this data is input from the AABB manager this frame
 	mCreatedHandlesBuf.allocate(mUpdateData_CreatedHandleSize * sizeof(PxU32), PX_FL);
-	mRemwpedHandlesBuf.allocate(mUpdateData_RemwpedHandleSize * sizeof(PxU32), PX_FL);
+	mRemovedHandlesBuf.allocate(mUpdateData_RemovedHandleSize * sizeof(PxU32), PX_FL);
 #ifdef SUPPORT_UPDATE_HANDLES_ARRAY_FOR_GPU
 	mUpdatedHandlesBuf.allocate(mUpdateData_UpdatedHandleSize * sizeof(PxU32), PX_FL);
 #endif
@@ -334,7 +334,7 @@ void PxgCudaBroadPhaseSap::gpuDMAUp(const Bp::BroadPhaseUpdateData& updateData, 
 	mNewIntegerBoundsBuf.allocate(mUpdateData_BoxesCapacity * sizeof(PxgIntegerAABB), PX_FL);
 		
 	//mBoxFpBoundsBuf and mBoxContactDistancesBuf need to be allocated before particle updateBound kernel
-	//we mwpe the allocation to gpuDmaUpSharedData. Particle system don't need mBoxGroupsBuf. However, if
+	//we move the allocation to gpuDmaUpSharedData. Particle system don't need mBoxGroupsBuf. However, if
 	//we dma up those three buffers based on the state changed so it will make sense to group those buffer together
 	//mBoxFpBoundsBuf.allocate(mBoxesCapacity * sizeof(PxBounds3));
 	//mBoxContactDistancesBuf.allocate(mBoxesCapacity * sizeof(PxReal));
@@ -345,7 +345,7 @@ void PxgCudaBroadPhaseSap::gpuDMAUp(const Bp::BroadPhaseUpdateData& updateData, 
 
 	//DMA the update data to GPU
 	mCudaContext->memcpyHtoDAsync(mCreatedHandlesBuf.getDevicePtr(), updateData.getCreatedHandles(), sizeof(int) * mUpdateData_CreatedHandleSize, mStream);
-	mCudaContext->memcpyHtoDAsync(mRemwpedHandlesBuf.getDevicePtr(), updateData.getRemwpedHandles(), sizeof(int) * mUpdateData_RemwpedHandleSize, mStream);
+	mCudaContext->memcpyHtoDAsync(mRemovedHandlesBuf.getDevicePtr(), updateData.getRemovedHandles(), sizeof(int) * mUpdateData_RemovedHandleSize, mStream);
 #ifdef SUPPORT_UPDATE_HANDLES_ARRAY_FOR_GPU
 	mCudaContext->memcpyHtoDAsync(mUpdatedHandlesBuf.getDevicePtr(), updateData.getUpdatedHandles(), sizeof(int) * mUpdateData_UpdatedHandleSize, mStream);
 #endif
@@ -428,7 +428,7 @@ void PxgCudaBroadPhaseSap::gpuDMABack(const PxgBroadPhaseDesc& desc)
 			mCudaContext->streamSynchronize(mStream);
 	}
 
-	mWperlapChecksTotalRegion = desc.wperlapChecksTotalRegion;
+	mOverlapChecksTotalRegion = desc.overlapChecksTotalRegion;
 	mStartRegionAccumTotal = desc.startRegionAccumTotal;
 	mRegionAccumTotal = desc.regionAccumTotal;
 
@@ -441,7 +441,7 @@ void PxgCudaBroadPhaseSap::gpuDMABack(const PxgBroadPhaseDesc& desc)
 	// desc.sharedFound/LostPairIndex is the total size of the lists.
 	// desc.sharedFound/LostAggPairIndex is the number of aggregates in the list.
 	//
-	// but it gets more complicated. These counts wperflow, but internally we only write until the maxLostFoundPairs
+	// but it gets more complicated. These counts overflow, but internally we only write until the maxLostFoundPairs
 	// value to make sure we're not going out of bounds. So the total value in the descriptor is only really useful
 	// if we are below the max, otherwise we need to correct.
 	//
@@ -458,7 +458,7 @@ void PxgCudaBroadPhaseSap::gpuDMABack(const PxgBroadPhaseDesc& desc)
 	PX_CATCH_UNDEFINED_ENABLE_SIM_STATS
 #endif
 
-	if (desc.found_lost_pairs_wperflow_flags)
+	if (desc.found_lost_pairs_overflow_flags)
 	{
 		PxGetFoundation().error(PxErrorCode::eINVALID_PARAMETER, PX_FL,
 			"The application needs to increase PxGpuDynamicsMemoryConfig::foundLostPairsCapacity to %i, otherwise, the simulation will miss interactions\n", foundLostPairsNeeded);
@@ -735,11 +735,11 @@ void PxgCudaBroadPhaseSap::translateAABBsKernel()
 	_launch<GPU_BP_DEBUG>(PROLOG, PxgKernelIds::BP_TRANSLATE_AABBS, nbBlocks, 1, 1, PxgBPKernelBlockDim::BP_TRANSLATE_AABBS, 1, 1, 0, EPILOG);
 }
 
-void PxgCudaBroadPhaseSap::markRemwpedPairsKernel()
+void PxgCudaBroadPhaseSap::markRemovedPairsKernel()
 {
-	PX_PROFILE_ZONE("PxgCudaBroadPhaseSap.markRemwpedPairsKernel", mContextID);
+	PX_PROFILE_ZONE("PxgCudaBroadPhaseSap.markRemovedPairsKernel", mContextID);
 
-	if(mUpdateData_RemwpedHandleSize)
+	if(mUpdateData_RemovedHandleSize)
 	{
 		CUdeviceptr bpDescd = mBPDescBuf.getDevicePtr();
 		KERNEL_PARAM_TYPE kernelParams[] = { CUDA_KERNEL_PARAM(bpDescd) };
@@ -748,11 +748,11 @@ void PxgCudaBroadPhaseSap::markRemwpedPairsKernel()
 	}
 }
 
-void PxgCudaBroadPhaseSap::markRemwpedPairsProjectionsKernel()
+void PxgCudaBroadPhaseSap::markRemovedPairsProjectionsKernel()
 {
-	PX_PROFILE_ZONE("PxgCudaBroadPhaseSap.markRemwpedPairsProjectionsKernel", mContextID);
+	PX_PROFILE_ZONE("PxgCudaBroadPhaseSap.markRemovedPairsProjectionsKernel", mContextID);
 		
-	if(mUpdateData_RemwpedHandleSize)
+	if(mUpdateData_RemovedHandleSize)
 	{
 		CUdeviceptr bpDescd = mBPDescBuf.getDevicePtr();
 		KERNEL_PARAM_TYPE kernelParams[] = { CUDA_KERNEL_PARAM(bpDescd) };
@@ -765,7 +765,7 @@ void PxgCudaBroadPhaseSap::markUpdatedPairsKernel()
 {
 	PX_PROFILE_ZONE("PxgCudaBroadPhaseSap.markUpdatedPairsKernel", mContextID);
 
-	//if(mUpdatedHandleSize != 0)	// PT: TODO: why was this remwped? ==> probably because the GPU code started reading from the AABB manager bitmap directly (which created the "evil coupling" we found before)
+	//if(mUpdatedHandleSize != 0)	// PT: TODO: why was this removed? ==> probably because the GPU code started reading from the AABB manager bitmap directly (which created the "evil coupling" we found before)
 	{
 		CUdeviceptr bpDescd = mBPDescBuf.getDevicePtr();
 		KERNEL_PARAM_TYPE kernelParams[] = { CUDA_KERNEL_PARAM(bpDescd) };
@@ -822,7 +822,7 @@ void PxgCudaBroadPhaseSap::computeRegionHistogramKernel()
 
 	if(mUpdateData_CreatedHandleSize)
 	{
-		const PxU32 nbProjections = (mNumOfBoxes + mUpdateData_RemwpedHandleSize) * 2; 
+		const PxU32 nbProjections = (mNumOfBoxes + mUpdateData_RemovedHandleSize) * 2; 
 		const PxU32 totalNbProjectionRegions = (nbProjections*64 + 3)&(~3);
 
 		//zero regions
@@ -865,7 +865,7 @@ void PxgCudaBroadPhaseSap::performIncrementalSapKernel()
 {
 	PX_PROFILE_ZONE("PxgCudaBroadPhaseSap.performIncrementalSapKernel", mContextID);
 
-	//if(mUpdatedHandleSize != 0)	// PT: TODO: why was this remwped?
+	//if(mUpdatedHandleSize != 0)	// PT: TODO: why was this removed?
 	{
 		CUdeviceptr bpDescd = mBPDescBuf.getDevicePtr();
 		KERNEL_PARAM_TYPE kernelParams[] = { CUDA_KERNEL_PARAM(bpDescd) };
@@ -886,9 +886,9 @@ void PxgCudaBroadPhaseSap::generateNewPairsKernel()
 		CUdeviceptr bpDescd = mBPDescBuf.getDevicePtr();
 		KERNEL_PARAM_TYPE kernelParams[] = { CUDA_KERNEL_PARAM(bpDescd) };
 
-		_launch<GPU_BP_DEBUG>(PROLOG, PxgKernelIds::BP_WRITEOUT_WPERLAPCHECKS_HISTOGRAM_NEWBOUNDS, PxgBPKernelGridDim::BP_WRITEOUT_WPERLAPCHECKS_HISTOGRAM_NEWBOUNDS, 1, 1, PxgBPKernelBlockDim::BP_WRITEOUT_WPERLAPCHECKS_HISTOGRAM_NEWBOUNDS, 1, 1, 0, EPILOG);
-		_launch<GPU_BP_DEBUG>(PROLOG, PxgKernelIds::BP_COMPUTE_WPERLAPCHECKS_HISTOGRAM, PxgBPKernelGridDim::BP_COMPUTE_WPERLAPCHECKS_HISTOGRAM, 1, 1, PxgBPKernelBlockDim::BP_COMPUTE_WPERLAPCHECKS_HISTOGRAM, 1, 1, 0, EPILOG);
-		_launch<GPU_BP_DEBUG>(PROLOG, PxgKernelIds::BP_OUTPUT_WPERLAPCHECKS_HISTOGRAM, PxgBPKernelGridDim::BP_OUTPUT_WPERLAPCHECKS_HISTOGRAM, 1, 1, PxgBPKernelBlockDim::BP_OUTPUT_WPERLAPCHECKS_HISTOGRAM, 1, 1, 0, EPILOG);
+		_launch<GPU_BP_DEBUG>(PROLOG, PxgKernelIds::BP_WRITEOUT_OVERLAPCHECKS_HISTOGRAM_NEWBOUNDS, PxgBPKernelGridDim::BP_WRITEOUT_OVERLAPCHECKS_HISTOGRAM_NEWBOUNDS, 1, 1, PxgBPKernelBlockDim::BP_WRITEOUT_OVERLAPCHECKS_HISTOGRAM_NEWBOUNDS, 1, 1, 0, EPILOG);
+		_launch<GPU_BP_DEBUG>(PROLOG, PxgKernelIds::BP_COMPUTE_OVERLAPCHECKS_HISTOGRAM, PxgBPKernelGridDim::BP_COMPUTE_OVERLAPCHECKS_HISTOGRAM, 1, 1, PxgBPKernelBlockDim::BP_COMPUTE_OVERLAPCHECKS_HISTOGRAM, 1, 1, 0, EPILOG);
+		_launch<GPU_BP_DEBUG>(PROLOG, PxgKernelIds::BP_OUTPUT_OVERLAPCHECKS_HISTOGRAM, PxgBPKernelGridDim::BP_OUTPUT_OVERLAPCHECKS_HISTOGRAM, 1, 1, PxgBPKernelBlockDim::BP_OUTPUT_OVERLAPCHECKS_HISTOGRAM, 1, 1, 0, EPILOG);
 		_launch<GPU_BP_DEBUG>(PROLOG, PxgKernelIds::BP_GENERATE_FOUNDPAIR_NEWBOUNDS, PxgBPKernelGridDim::BP_GENERATE_FOUNDPAIR_NEWBOUNDS, 1, 1, PxgBPKernelBlockDim::BP_GENERATE_FOUNDPAIR_NEWBOUNDS, 1, 1, 0, EPILOG);
 	}
 
@@ -959,12 +959,12 @@ void PxgCudaBroadPhaseSap::updateDescriptor(PxgBroadPhaseDesc& desc)
 	// PT: added this here
 	PxMemZero(&desc, sizeof(PxgBroadPhaseDesc));
 
-	const PxU32 previousBoxes = mNumOfBoxes + mUpdateData_RemwpedHandleSize - mUpdateData_CreatedHandleSize;
+	const PxU32 previousBoxes = mNumOfBoxes + mUpdateData_RemovedHandleSize - mUpdateData_CreatedHandleSize;
 		
 	desc.updateData_createdHandles = reinterpret_cast<PxU32*>(mCreatedHandlesBuf.getDevicePtr());
 	desc.numCreatedHandles = mUpdateData_CreatedHandleSize;
-	desc.updateData_remwpedHandles = reinterpret_cast<PxU32*>(mRemwpedHandlesBuf.getDevicePtr());
-	desc.numRemwpedHandles = mUpdateData_RemwpedHandleSize;
+	desc.updateData_removedHandles = reinterpret_cast<PxU32*>(mRemovedHandlesBuf.getDevicePtr());
+	desc.numRemovedHandles = mUpdateData_RemovedHandleSize;
 	
 	// PT: TODO: replace with adapter? I think this won't work without the bitmaps anyway?
 	if(mAABBManager)
@@ -975,7 +975,7 @@ void PxgCudaBroadPhaseSap::updateDescriptor(PxgBroadPhaseDesc& desc)
 			desc.aabbMngr_changedHandleMap = reinterpret_cast<PxU32*>(mAABBManager->getChangedAABBMgrHandles());
 			desc.aabbMngr_changedHandleBitMapWordCounts = mAABBManager->getChangedAABBMgActorHandleMap().getWordCount();
 			desc.aabbMngr_addedHandleMap = reinterpret_cast<PxU32*>(mAABBManager->getAddedHandles());
-			desc.aabbMngr_remwpedHandleMap = reinterpret_cast<PxU32*>(mAABBManager->getRemwpedHandles());
+			desc.aabbMngr_removedHandleMap = reinterpret_cast<PxU32*>(mAABBManager->getRemovedHandles());
 			desc.aabbMngr_aggregatedBoundHandles = reinterpret_cast<PxU32*>(mAABBManager->getAggregatedBounds());
 		}
 
@@ -1062,9 +1062,9 @@ void PxgCudaBroadPhaseSap::updateDescriptor(PxgBroadPhaseDesc& desc)
 	desc.orderedActiveRegionHandles = reinterpret_cast<PxU32*>(mOrderedActiveRegionHandlesTotalBuf.getDevicePtr());
 	desc.orderedStartRegionHandles = reinterpret_cast<PxU32*>(mOrderedStartRegionHandlesTotalBuf.getDevicePtr());
 
-	desc.blockWperlapChecksRegion = reinterpret_cast<regionWperlapType*>(mBlockWperlapChecksRegionBuf.getDevicePtr());
-	desc.wperlapChecksRegion = reinterpret_cast<regionWperlapType*>(mWperlapChecksRegionBuf.getDevicePtr());
-	desc.wperlapChecksHandleRegiones = reinterpret_cast<PxgHandleRegion*>(mWperlapChecksHandleRegionBuf.getDevicePtr());
+	desc.blockOverlapChecksRegion = reinterpret_cast<regionOverlapType*>(mBlockOverlapChecksRegionBuf.getDevicePtr());
+	desc.overlapChecksRegion = reinterpret_cast<regionOverlapType*>(mOverlapChecksRegionBuf.getDevicePtr());
+	desc.overlapChecksHandleRegiones = reinterpret_cast<PxgHandleRegion*>(mOverlapChecksHandleRegionBuf.getDevicePtr());
 	desc.regionRange = reinterpret_cast<PxgIntegerRegion*>(mRegionRangeBuf.getDevicePtr());
 	desc.startRegionAccum = reinterpret_cast<PxU32*>(mStartRegionAccumBuf.getDevicePtr());
 	desc.blockStartRegionAccum = reinterpret_cast<PxU32*>(mBlockStartRegionAccumBuf.getDevicePtr());
@@ -1079,9 +1079,9 @@ void PxgCudaBroadPhaseSap::updateDescriptor(PxgBroadPhaseDesc& desc)
 	desc.startRegionAccumTotal = 0;
 
 	desc.regionAccumTotal = mRegionAccumTotal;
-	desc.wperlapChecksTotalRegion = mWperlapChecksTotalRegion;
+	desc.overlapChecksTotalRegion = mOverlapChecksTotalRegion;
 	desc.max_found_lost_pairs = mMaxFoundLostPairs;
-	desc.found_lost_pairs_wperflow_flags = false;
+	desc.found_lost_pairs_overflow_flags = false;
 
 	desc.max_found_lost_agg_pairs = mMaxAggFoundLostPairs;
 }
@@ -1091,7 +1091,7 @@ void PxgCudaBroadPhaseSap::update(PxcScratchAllocator* /*scratchAllocator*/, con
 	PX_PROFILE_ZONE("PxgCudaBroadPhaseSap.update", mContextID);
 
 	// PT: TODO: this function is now the only place left using getGpuStateChanged() and getStateChanged()
-	// PT: TODO: could we mwpe this outside of the update call to sever this last connection?
+	// PT: TODO: could we move this outside of the update call to sever this last connection?
 	*mEventMapped = 0;
 
 	PxScopedCudaLock _lock_(*mCudaContextManager);
@@ -1102,7 +1102,7 @@ void PxgCudaBroadPhaseSap::update(PxcScratchAllocator* /*scratchAllocator*/, con
 	const bool gpuStateChanged = updateData.getGpuStateChanged();
 	bool forcedUpdate = false;
 
-	if((updateData.getNumCreatedHandles() + updateData.getNumRemwpedHandles()) == 0 && !updateData.getStateChanged() && !gpuStateChanged)
+	if((updateData.getNumCreatedHandles() + updateData.getNumRemovedHandles()) == 0 && !updateData.getStateChanged() && !gpuStateChanged)
 	{
 		if (mForceUpdate)
 		{
@@ -1117,9 +1117,9 @@ void PxgCudaBroadPhaseSap::update(PxcScratchAllocator* /*scratchAllocator*/, con
 
 	mForceUpdate = !forcedUpdate;
 
-	// PT: not all kernels are needed for all cases (added / updated / remwped).
+	// PT: not all kernels are needed for all cases (added / updated / removed).
 	// For an easier time analysing the code, it can be good to only trace the code needed for
-	// "one shot queries", ignoring the bits needed for updated & remwped objects.
+	// "one shot queries", ignoring the bits needed for updated & removed objects.
 	const bool oneShotQuery = false;
 
 	// translate from FP bounds to integer bounds
@@ -1127,8 +1127,8 @@ void PxgCudaBroadPhaseSap::update(PxcScratchAllocator* /*scratchAllocator*/, con
 
 	if(!oneShotQuery)
 	{
-		//we mark pairs as remwped but we didn't change their projections in the previous frame's box handles
-		markRemwpedPairsKernel();
+		//we mark pairs as removed but we didn't change their projections in the previous frame's box handles
+		markRemovedPairsKernel();
 
 		//we mark pairs as updated(update projections) in the current frame's box handles
 		if(gpuStateChanged)
@@ -1146,16 +1146,16 @@ void PxgCudaBroadPhaseSap::update(PxcScratchAllocator* /*scratchAllocator*/, con
 			performIncrementalSapKernel();
 	}
 
-	if(mUpdateData_RemwpedHandleSize)
+	if(mUpdateData_RemovedHandleSize)
 	{
 		//we need to recalculate the sap box because we resort the projections and handles based on the updated pairs
 		initializeSapBoxKernel(previousNumOfBoxes, false);
 
-		//we need to reset the projections for the remwped pairs so that they can be shuffled to the end of the array after sort
-		markRemwpedPairsProjectionsKernel();
+		//we need to reset the projections for the removed pairs so that they can be shuffled to the end of the array after sort
+		markRemovedPairsProjectionsKernel();
 	}
 
-	if(mUpdateData_CreatedHandleSize || mUpdateData_RemwpedHandleSize)
+	if(mUpdateData_CreatedHandleSize || mUpdateData_RemovedHandleSize)
 	{
 		markCreatedPairsKernel();
 	

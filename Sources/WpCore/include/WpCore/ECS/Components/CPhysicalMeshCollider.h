@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -79,27 +79,27 @@ namespace WpCore::ECS::Components
 		*/
 		bool UpdateCollisionMesh(bool p_force = false);
 
-		virtual void OnAwake() wperride;
+		virtual void OnAwake() override;
 
 		/**
 		* Serialize the component
 		* @param p_doc
 		* @param p_node
 		*/
-		virtual void OnSerialize(tinyxml2::XMLDocument& p_doc, tinyxml2::XMLNode* p_node) wperride;
+		virtual void OnSerialize(tinyxml2::XMLDocument& p_doc, tinyxml2::XMLNode* p_node) override;
 
 		/**
 		* Deserialize the component
 		* @param p_doc
 		* @param p_node
 		*/
-		virtual void OnDeserialize(tinyxml2::XMLDocument& p_doc, tinyxml2::XMLNode* p_node) wperride;
+		virtual void OnDeserialize(tinyxml2::XMLDocument& p_doc, tinyxml2::XMLNode* p_node) override;
 
 		/**
 		* Defines how the component should be drawn in the inspector
 		* @param p_root
 		*/
-		virtual void OnInspector(WpUI::Internal::WidgetContainer& p_root) wperride;
+		virtual void OnInspector(WpUI::Internal::WidgetContainer& p_root) override;
 
 	protected:
 		/**
@@ -115,7 +115,7 @@ namespace WpCore::ECS::Components
 
 		/**
 		* Fills the wireframe cache from the source geometry.
-		* Colliders whose cooked shape differs from the source mesh (convex hull) wperride it.
+		* Colliders whose cooked shape differs from the source mesh (convex hull) override it.
 		* @param p_geometry
 		*/
 		virtual void BuildWireframe(const Utils::MeshGeometry& p_geometry);

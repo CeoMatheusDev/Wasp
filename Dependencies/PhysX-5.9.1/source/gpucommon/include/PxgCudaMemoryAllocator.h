@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -18,7 +18,7 @@ namespace physx
 {
 	class PxCudaContext;
 
-	// Whenever possible, use the macros prwpided below instead of these functions.
+	// Whenever possible, use the macros provided below instead of these functions.
 	void*	PxgCudaDeviceMemoryAllocate(PxCudaContext& cudaContext, size_t size, const char* filename, PxI32 line);
 	void	PxgCudaDeviceMemoryDeallocate(PxCudaContext& cudaContext, void* ptr);
 	void*	PxgPinnedMemoryAllocate(PxCudaContext& cudaContext, size_t size, PxU32 flags, const char* filename, PxI32 line);

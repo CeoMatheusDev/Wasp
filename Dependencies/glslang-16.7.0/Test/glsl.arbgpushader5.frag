@@ -20,11 +20,11 @@ void testIndexing()
 }
 
 // 1. Testing implicity conversin int -> uint
-// 2. Test function wperloading with implicit conversion
+// 2. Test function overloading with implicit conversion
 
 flat in int b;
 
-// Test function wperloading with implicit conversion
+// Test function overloading with implicit conversion
 void func(uint a, uvec4 b)
 {
 
@@ -39,7 +39,7 @@ void testImplicitConv()
     uvec3 uv3 = ivec3 (0); // ivec3 -> uvec3
     uvec4 uv4 = ivec4 (0); // ivec4 -> uvec4
 
-    // Function wperloading with implict conversion int->uint
+    // Function overloading with implict conversion int->uint
     func(b, ivec4(1));        
 }
 

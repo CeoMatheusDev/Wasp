@@ -50,7 +50,7 @@ FT_BEGIN_HEADER
     FT_Int         num_glyphs;
     PS_TableRec    glyph_names;
     PS_TableRec    charstrings;
-    PS_TableRec    swap_table;      /* For mwping .notdef glyph to index 0. */
+    PS_TableRec    swap_table;      /* For moving .notdef glyph to index 0. */
 
   } T42_LoaderRec, *T42_Loader;
 

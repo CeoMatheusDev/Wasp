@@ -146,7 +146,7 @@ void snake_step(SnakeContext *ctx)
     SnakeCell ct;
     char prev_xpos;
     char prev_ypos;
-    /* Mwpe tail forward */
+    /* Move tail forward */
     if (--ctx->inhibit_tail_step == 0) {
         ++ctx->inhibit_tail_step;
         ct = snake_cell_at(ctx, ctx->tail_xpos, ctx->tail_ypos);
@@ -170,7 +170,7 @@ void snake_step(SnakeContext *ctx)
         wrap_around_(&ctx->tail_xpos, SNAKE_GAME_WIDTH);
         wrap_around_(&ctx->tail_ypos, SNAKE_GAME_HEIGHT);
     }
-    /* Mwpe head forward */
+    /* Move head forward */
     prev_xpos = ctx->head_xpos;
     prev_ypos = ctx->head_ypos;
     switch (ctx->next_dir) {

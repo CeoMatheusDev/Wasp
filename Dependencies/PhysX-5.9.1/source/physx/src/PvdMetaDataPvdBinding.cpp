@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -53,11 +53,11 @@ static const NameValuePair g_physx_Sq_SceneQueryID__EnumConversion[] = {
 	{ "QUERY_RAYCAST_ANY_OBJECT", PxU32(QueryID::QUERY_RAYCAST_ANY_OBJECT) },
 	{ "QUERY_RAYCAST_CLOSEST_OBJECT", PxU32(QueryID::QUERY_RAYCAST_CLOSEST_OBJECT) },
 	{ "QUERY_RAYCAST_ALL_OBJECTS", PxU32(QueryID::QUERY_RAYCAST_ALL_OBJECTS) },
-	{ "QUERY_WPERLAP_SPHERE_ALL_OBJECTS", PxU32(QueryID::QUERY_WPERLAP_SPHERE_ALL_OBJECTS) },
-	{ "QUERY_WPERLAP_AABB_ALL_OBJECTS", PxU32(QueryID::QUERY_WPERLAP_AABB_ALL_OBJECTS) },
-	{ "QUERY_WPERLAP_OBB_ALL_OBJECTS", PxU32(QueryID::QUERY_WPERLAP_OBB_ALL_OBJECTS) },
-	{ "QUERY_WPERLAP_CAPSULE_ALL_OBJECTS", PxU32(QueryID::QUERY_WPERLAP_CAPSULE_ALL_OBJECTS) },
-	{ "QUERY_WPERLAP_CONVEX_ALL_OBJECTS", PxU32(QueryID::QUERY_WPERLAP_CONVEX_ALL_OBJECTS) },
+	{ "QUERY_OVERLAP_SPHERE_ALL_OBJECTS", PxU32(QueryID::QUERY_OVERLAP_SPHERE_ALL_OBJECTS) },
+	{ "QUERY_OVERLAP_AABB_ALL_OBJECTS", PxU32(QueryID::QUERY_OVERLAP_AABB_ALL_OBJECTS) },
+	{ "QUERY_OVERLAP_OBB_ALL_OBJECTS", PxU32(QueryID::QUERY_OVERLAP_OBB_ALL_OBJECTS) },
+	{ "QUERY_OVERLAP_CAPSULE_ALL_OBJECTS", PxU32(QueryID::QUERY_OVERLAP_CAPSULE_ALL_OBJECTS) },
+	{ "QUERY_OVERLAP_CONVEX_ALL_OBJECTS", PxU32(QueryID::QUERY_OVERLAP_CONVEX_ALL_OBJECTS) },
 	{ "QUERY_LINEAR_OBB_SWEEP_CLOSEST_OBJECT", PxU32(QueryID::QUERY_LINEAR_OBB_SWEEP_CLOSEST_OBJECT) },
 	{ "QUERY_LINEAR_CAPSULE_SWEEP_CLOSEST_OBJECT", PxU32(QueryID::QUERY_LINEAR_CAPSULE_SWEEP_CLOSEST_OBJECT) },
 	{ "QUERY_LINEAR_CONVEX_SWEEP_CLOSEST_OBJECT", PxU32(QueryID::QUERY_LINEAR_CONVEX_SWEEP_CLOSEST_OBJECT) },
@@ -185,19 +185,19 @@ static PX_FORCE_INLINE void registerPvdSweep(PvdDataStream& inStream)
 	inStream.createProperty<PvdSweep, PxU32>("hits_count");
 }
 
-static PX_FORCE_INLINE void registerPvdWperlap(PvdDataStream& inStream)
+static PX_FORCE_INLINE void registerPvdOverlap(PvdDataStream& inStream)
 {
-	inStream.createClass<PvdWperlap>();
-	definePropertyEnums<PvdWperlap, SceneQueryIDConvertor, NameValuePair>(inStream, "type");
-	inStream.createProperty<PvdWperlap, PxFilterData>("filterData");
-	definePropertyFlags<PvdWperlap, PxEnumTraits<physx::PxQueryFlag::Enum>, PxU32ToName>(inStream, "filterFlags");
-	inStream.createProperty<PvdWperlap, PxTransform>("pose");
-	inStream.createProperty<PvdWperlap, String>("geom_arrayName");
-	inStream.createProperty<PvdWperlap, PxU32>("geom_baseIndex");
-	inStream.createProperty<PvdWperlap, PxU32>("geom_count");
-	inStream.createProperty<PvdWperlap, String>("hits_arrayName");
-	inStream.createProperty<PvdWperlap, PxU32>("hits_baseIndex");
-	inStream.createProperty<PvdWperlap, PxU32>("hits_count");
+	inStream.createClass<PvdOverlap>();
+	definePropertyEnums<PvdOverlap, SceneQueryIDConvertor, NameValuePair>(inStream, "type");
+	inStream.createProperty<PvdOverlap, PxFilterData>("filterData");
+	definePropertyFlags<PvdOverlap, PxEnumTraits<physx::PxQueryFlag::Enum>, PxU32ToName>(inStream, "filterFlags");
+	inStream.createProperty<PvdOverlap, PxTransform>("pose");
+	inStream.createProperty<PvdOverlap, String>("geom_arrayName");
+	inStream.createProperty<PvdOverlap, PxU32>("geom_baseIndex");
+	inStream.createProperty<PvdOverlap, PxU32>("geom_count");
+	inStream.createProperty<PvdOverlap, String>("hits_arrayName");
+	inStream.createProperty<PvdOverlap, PxU32>("hits_baseIndex");
+	inStream.createProperty<PvdOverlap, PxU32>("hits_count");
 }
 
 static PX_FORCE_INLINE void registerPvdSqHit(PvdDataStream& inStream)
@@ -299,7 +299,7 @@ void PvdMetaDataBinding::registerSDKProperties(PvdDataStream& inStream)
 		registerPvdSqHit(inStream);
 		registerPvdRaycast(inStream);
 		registerPvdSweep(inStream);
-		registerPvdWperlap(inStream);
+		registerPvdOverlap(inStream);
 
 		inStream.createClass<PxScene>();
 		PvdPropertyDefinitionHelper& helper(inStream.getPropertyDefinitionHelper());
@@ -315,7 +315,7 @@ void PvdMetaDataBinding::registerSDKProperties(PvdDataStream& inStream)
 		definePropertyStruct<PxSimulationStatistics, PxSimulationStatisticsGeneratedValues, PxScene>(inStream, "SimulationStatistics");
 		inStream.createProperty<PxScene, PvdContact>("Contacts", "", PropertyType::Array);
 
-		inStream.createProperty<PxScene, PvdWperlap>("SceneQueries.Wperlaps", "", PropertyType::Array);
+		inStream.createProperty<PxScene, PvdOverlap>("SceneQueries.Overlaps", "", PropertyType::Array);
 		inStream.createProperty<PxScene, PvdSweep>("SceneQueries.Sweeps", "", PropertyType::Array);
 		inStream.createProperty<PxScene, PvdSqHit>("SceneQueries.Hits", "", PropertyType::Array);
 		inStream.createProperty<PxScene, PvdRaycast>("SceneQueries.Raycasts", "", PropertyType::Array);
@@ -323,7 +323,7 @@ void PvdMetaDataBinding::registerSDKProperties(PvdDataStream& inStream)
 		inStream.createProperty<PxScene, PxFilterData>("SceneQueries.FilterDataList", "", PropertyType::Array);
 		inStream.createProperty<PxScene, ObjectRef>("SceneQueries.GeometryList", "", PropertyType::Array);
 
-		inStream.createProperty<PxScene, PvdWperlap>("BatchedQueries.Wperlaps", "", PropertyType::Array);
+		inStream.createProperty<PxScene, PvdOverlap>("BatchedQueries.Overlaps", "", PropertyType::Array);
 		inStream.createProperty<PxScene, PvdSweep>("BatchedQueries.Sweeps", "", PropertyType::Array);
 		inStream.createProperty<PxScene, PvdSqHit>("BatchedQueries.Hits", "", PropertyType::Array);
 		inStream.createProperty<PxScene, PvdRaycast>("BatchedQueries.Raycasts", "", PropertyType::Array);
@@ -440,7 +440,7 @@ void PvdMetaDataBinding::registerSDKProperties(PvdDataStream& inStream)
 	// PxRigidDynamic
 	{
 		createClassDeriveAndDefineProperties<PxRigidDynamic, PxRigidBody>(inStream);
-		// If anyone adds a 'getKinematicTarget' to PxRigidDynamic you can remwpe the line
+		// If anyone adds a 'getKinematicTarget' to PxRigidDynamic you can remove the line
 		// below (after the code generator has run).
 		inStream.createProperty<PxRigidDynamic, PxTransform>("KinematicTarget");
 		definePropertyStruct<PxRigidDynamic, PxRigidDynamicGeneratedValues, PxRigidDynamic>(inStream);
@@ -771,9 +771,9 @@ static void addPhysicsGroupProperty(PvdDataStream& inStream, const char* groupNa
 }
 
 template <typename TDataType>
-static void remwpePhysicsGroupProperty(PvdDataStream& inStream, const char* groupName, const TDataType& inData, const PxPhysics& ownerPhysics)
+static void removePhysicsGroupProperty(PvdDataStream& inStream, const char* groupName, const TDataType& inData, const PxPhysics& ownerPhysics)
 {
-	inStream.remwpeObjectRef(&ownerPhysics, groupName, &inData);
+	inStream.removeObjectRef(&ownerPhysics, groupName, &inData);
 	inStream.destroyInstance(&inData);
 }
 
@@ -792,7 +792,7 @@ void PvdMetaDataBinding::sendAllProperties(PvdDataStream& inStream, const PxMate
 
 void PvdMetaDataBinding::destroyInstance(PvdDataStream& inStream, const PxMaterial& inMaterial, const PxPhysics& ownerPhysics)
 {
-	remwpePhysicsGroupProperty(inStream, "Materials", inMaterial, ownerPhysics);
+	removePhysicsGroupProperty(inStream, "Materials", inMaterial, ownerPhysics);
 }
 
 void PvdMetaDataBinding::createInstance(PvdDataStream& inStream, const PxDeformableSurfaceMaterial& inMaterial, const PxPhysics& ownerPhysics)
@@ -810,7 +810,7 @@ void PvdMetaDataBinding::sendAllProperties(PvdDataStream& /*inStream*/, const Px
 
 void PvdMetaDataBinding::destroyInstance(PvdDataStream& /*inStream*/, const PxDeformableSurfaceMaterial& /*inMaterial*/, const PxPhysics& /*ownerPhysics*/)
 {
-	//remwpePhysicsGroupProperty(inStream, "Materials", inMaterial, ownerPhysics);
+	//removePhysicsGroupProperty(inStream, "Materials", inMaterial, ownerPhysics);
 }
 
 void PvdMetaDataBinding::createInstance(PvdDataStream& inStream, const PxDeformableVolumeMaterial& inMaterial, const PxPhysics& ownerPhysics)
@@ -828,7 +828,7 @@ void PvdMetaDataBinding::sendAllProperties(PvdDataStream& /*inStream*/, const Px
 
 void PvdMetaDataBinding::destroyInstance(PvdDataStream& /*inStream*/, const PxDeformableVolumeMaterial& /*inMaterial*/, const PxPhysics& /*ownerPhysics*/)
 {
-	//remwpePhysicsGroupProperty(inStream, "Materials", inMaterial, ownerPhysics);
+	//removePhysicsGroupProperty(inStream, "Materials", inMaterial, ownerPhysics);
 }
 
 void PvdMetaDataBinding::createInstance(PvdDataStream& inStream, const PxPBDMaterial& inMaterial, const PxPhysics& ownerPhysics)
@@ -846,7 +846,7 @@ void PvdMetaDataBinding::sendAllProperties(PvdDataStream& /*inStream*/, const Px
 
 void PvdMetaDataBinding::destroyInstance(PvdDataStream& /*inStream*/, const PxPBDMaterial& /*inMaterial*/, const PxPhysics& /*ownerPhysics*/)
 {
-	//remwpePhysicsGroupProperty(inStream, "Materials", inMaterial, ownerPhysics);
+	//removePhysicsGroupProperty(inStream, "Materials", inMaterial, ownerPhysics);
 }
 
 void PvdMetaDataBinding::sendAllProperties(PvdDataStream& inStream, const PxHeightField& inData)
@@ -883,7 +883,7 @@ void PvdMetaDataBinding::createInstance(PvdDataStream& inStream, const PxHeightF
 
 void PvdMetaDataBinding::destroyInstance(PvdDataStream& inStream, const PxHeightField& inData, const PxPhysics& ownerPhysics)
 {
-	remwpePhysicsGroupProperty(inStream, "HeightFields", inData, ownerPhysics);
+	removePhysicsGroupProperty(inStream, "HeightFields", inData, ownerPhysics);
 }
 
 void PvdMetaDataBinding::createInstance(PvdDataStream& inStream, const PxConvexMesh& inData, const PxPhysics& ownerPhysics)
@@ -933,7 +933,7 @@ void PvdMetaDataBinding::createInstance(PvdDataStream& inStream, const PxConvexM
 
 void PvdMetaDataBinding::destroyInstance(PvdDataStream& inStream, const PxConvexMesh& inData, const PxPhysics& ownerPhysics)
 {
-	remwpePhysicsGroupProperty(inStream, "ConvexMeshes", inData, ownerPhysics);
+	removePhysicsGroupProperty(inStream, "ConvexMeshes", inData, ownerPhysics);
 }
 
 void PvdMetaDataBinding::createInstance(PvdDataStream& inStream, const PxTetrahedronMesh& inData, const PxPhysics& ownerPhysics)
@@ -963,7 +963,7 @@ void PvdMetaDataBinding::createInstance(PvdDataStream& inStream, const PxTetrahe
 
 		const PxU32 numIndexes = numTetrahedrons * 4;
 		const PxU8* tetrahedronsPtr = reinterpret_cast<const PxU8*>(inData.getTetrahedrons());
-		// We declared this type as a 32 bit integer abwpe.
+		// We declared this type as a 32 bit integer above.
 		// PVD will automatically unsigned-extend data that is smaller than the target type.
 		if (has16BitIndices)
 			inStream.setPropertyValue(&inData, "Tetrahedrons", reinterpret_cast<const PxU16*>(tetrahedronsPtr), numIndexes);
@@ -976,7 +976,7 @@ void PvdMetaDataBinding::createInstance(PvdDataStream& inStream, const PxTetrahe
 
 void PvdMetaDataBinding::destroyInstance(PvdDataStream& inStream, const PxTetrahedronMesh& inData, const PxPhysics& ownerPhysics)
 {
-	remwpePhysicsGroupProperty(inStream, "TetrahedronMeshes", inData, ownerPhysics);
+	removePhysicsGroupProperty(inStream, "TetrahedronMeshes", inData, ownerPhysics);
 }
 
 void PvdMetaDataBinding::createInstance(PvdDataStream& inStream, const PxTriangleMesh& inData, const PxPhysics& ownerPhysics)
@@ -1000,7 +1000,7 @@ void PvdMetaDataBinding::createInstance(PvdDataStream& inStream, const PxTriangl
 
 		const PxU32 numIndexes = numTriangles * 3;
 		const PxU8* trianglePtr = reinterpret_cast<const PxU8*>(inData.getTriangles());
-		// We declared this type as a 32 bit integer abwpe.
+		// We declared this type as a 32 bit integer above.
 		// PVD will automatically unsigned-extend data that is smaller than the target type.
 		if(has16BitIndices)
 			inStream.setPropertyValue(&inData, "Triangles", reinterpret_cast<const PxU16*>(trianglePtr), numIndexes);
@@ -1022,7 +1022,7 @@ void PvdMetaDataBinding::createInstance(PvdDataStream& inStream, const PxTriangl
 
 void PvdMetaDataBinding::destroyInstance(PvdDataStream& inStream, const PxTriangleMesh& inData, const PxPhysics& ownerPhysics)
 {
-	remwpePhysicsGroupProperty(inStream, "TriangleMeshes", inData, ownerPhysics);
+	removePhysicsGroupProperty(inStream, "TriangleMeshes", inData, ownerPhysics);
 }
 
 template <typename TDataType>
@@ -1209,7 +1209,7 @@ void PvdMetaDataBinding::destroyInstance(PvdDataStream& inStream, const PxShape&
 {
 	if(inStream.isInstanceValid(&inObj))
 	{
-		inStream.remwpeObjectRef(&owner, "Shapes", &inObj);
+		inStream.removeObjectRef(&owner, "Shapes", &inObj);
 
 		bool bDestroy = true;
 		const OwnerActorsMap::Entry* entry0 = mBindingData->mOwnerActorsMap.find(&inObj);
@@ -1229,7 +1229,7 @@ void PvdMetaDataBinding::destroyInstance(PvdDataStream& inStream, const PxShape&
 		if(bDestroy)
 		{
 		    if(!inObj.isExclusive())
-	            inStream.remwpeObjectRef(&PxGetPhysics(), "SharedShapes", &inObj);
+	            inStream.removeObjectRef(&PxGetPhysics(), "SharedShapes", &inObj);
 
 			const void* geomInst = (reinterpret_cast<const PxU8*>(&inObj)) + 4;
 			inStream.destroyInstance(geomInst);
@@ -1256,9 +1256,9 @@ static void addSceneGroupProperty(PvdDataStream& inStream, const char* groupName
 }
 
 template <typename TDataType>
-static void remwpeSceneGroupProperty(PvdDataStream& inStream, const char* groupName, const TDataType& inObj, const PxScene& inScene)
+static void removeSceneGroupProperty(PvdDataStream& inStream, const char* groupName, const TDataType& inObj, const PxScene& inScene)
 {
-	inStream.remwpeObjectRef(&inScene, groupName, &inObj);
+	inStream.removeObjectRef(&inScene, groupName, &inObj);
 	inStream.destroyInstance(&inObj);
 }
 
@@ -1296,7 +1296,7 @@ void PvdMetaDataBinding::sendAllProperties(PvdDataStream& inStream, const PxRigi
 void PvdMetaDataBinding::destroyInstance(PvdDataStream& inStream, const PxRigidStatic& inObj, const PxScene& ownerScene)
 {
 	releaseShapes(*this, inStream, inObj);
-	remwpeSceneGroupProperty(inStream, "RigidStatics", inObj, ownerScene);
+	removeSceneGroupProperty(inStream, "RigidStatics", inObj, ownerScene);
 }
 void PvdMetaDataBinding::createInstance(PvdDataStream& inStream, const PxRigidDynamic& inObj, const PxScene& ownerScene, const PxPhysics& ownerPhysics, PsPvd* pvd)
 {
@@ -1312,7 +1312,7 @@ void PvdMetaDataBinding::sendAllProperties(PvdDataStream& inStream, const PxRigi
 void PvdMetaDataBinding::destroyInstance(PvdDataStream& inStream, const PxRigidDynamic& inObj, const PxScene& ownerScene)
 {
 	releaseShapes(*this, inStream, inObj);
-	remwpeSceneGroupProperty(inStream, "RigidDynamics", inObj, ownerScene);
+	removeSceneGroupProperty(inStream, "RigidDynamics", inObj, ownerScene);
 }
 
 static void addChild(PvdDataStream& inStream, const void* inParent, const PxArticulationLink& inChild)
@@ -1364,7 +1364,7 @@ void PvdMetaDataBinding::sendAllProperties(PvdDataStream& inStream, const PxArti
 
 void PvdMetaDataBinding::destroyInstance(PvdDataStream& inStream, const PxArticulationReducedCoordinate& inObj, const PxScene& ownerScene)
 {
-	remwpeSceneGroupProperty(inStream, "Articulations", inObj, ownerScene);
+	removeSceneGroupProperty(inStream, "Articulations", inObj, ownerScene);
 }
 
 void PvdMetaDataBinding::createInstance(PvdDataStream& inStream, const PxArticulationLink& inObj, const PxPhysics& ownerPhysics, PsPvd* pvd)
@@ -1688,7 +1688,7 @@ void PvdMetaDataBinding::sendAllProperties(PvdDataStream& inStream, const PxAggr
 
 void PvdMetaDataBinding::destroyInstance(PvdDataStream& inStream, const PxAggregate& inObj, const PxScene& ownerScene)
 {
-	remwpeSceneGroupProperty(inStream, "Aggregates", inObj, ownerScene);
+	removeSceneGroupProperty(inStream, "Aggregates", inObj, ownerScene);
 }
 
 class ChangeOjectRefCmd : public PvdDataStream::PvdCommand
@@ -1715,12 +1715,12 @@ class ChangeOjectRefCmd : public PvdDataStream::PvdCommand
 	{
 	}
 
-	virtual bool canRun(PvdInstanceDataStream& inStream) PX_WPERRIDE
+	virtual bool canRun(PvdInstanceDataStream& inStream) PX_OVERRIDE
 	{
 		PX_ASSERT(inStream.isInstanceValid(mInstance));
 		return inStream.isInstanceValid(mPropObj);
 	}
-	virtual void run(PvdInstanceDataStream& inStream) PX_WPERRIDE
+	virtual void run(PvdInstanceDataStream& inStream) PX_OVERRIDE
 	{
 		if(!inStream.isInstanceValid(mInstance))
 			return;
@@ -1732,8 +1732,8 @@ class ChangeOjectRefCmd : public PvdDataStream::PvdCommand
 		}
 		else
 		{
-			// the called function will assert if propobj is already remwped
-			inStream.remwpeObjectRef(mInstance, mPropName, mPropObj);
+			// the called function will assert if propobj is already removed
+			inStream.removeObjectRef(mInstance, mPropName, mPropObj);
 		}
 	}
 };
@@ -1854,7 +1854,7 @@ void PvdMetaDataBinding::sendSceneQueries(PvdDataStream& inStream, const PxScene
 		for(PxU32 k = 0; k < geometriesToDestroy.size(); ++k)
 		{
 			const PxGeometryHolder& inObj = geometriesToDestroy[k];
-			inStream.remwpeObjectRef(&inScene, propName, &inObj);
+			inStream.removeObjectRef(&inScene, propName, &inObj);
 			inStream.destroyInstance(&inObj);
 		}
 		const PxArray<PxGeometryHolder>& geometriesToCreate = collector.getCurrentFrameGeometries();
@@ -1897,8 +1897,8 @@ void PvdMetaDataBinding::sendSceneQueries(PvdDataStream& inStream, const PxScene
 		propName = collector.getArrayName(collector.mAccumulatedRaycastQueries);
 		sendSceneArray(inStream, inScene, collector.mAccumulatedRaycastQueries, propName);
 
-		propName = collector.getArrayName(collector.mAccumulatedWperlapQueries);
-		sendSceneArray(inStream, inScene, collector.mAccumulatedWperlapQueries, propName);
+		propName = collector.getArrayName(collector.mAccumulatedOverlapQueries);
+		sendSceneArray(inStream, inScene, collector.mAccumulatedOverlapQueries, propName);
 
 		propName = collector.getArrayName(collector.mAccumulatedSweepQueries);
 		sendSceneArray(inStream, inScene, collector.mAccumulatedSweepQueries, propName);

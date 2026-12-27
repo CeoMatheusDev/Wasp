@@ -34,22 +34,22 @@ class HIDDeviceUSB implements HIDDevice {
         return String.format("%s/%x/%x/%d", mDevice.getDeviceName(), mDevice.getVendorId(), mDevice.getProductId(), mInterfaceIndex);
     }
 
-    @Wperride
+    @Override
     public int getId() {
         return mDeviceId;
     }
 
-    @Wperride
+    @Override
     public int getVendorId() {
         return mDevice.getVendorId();
     }
 
-    @Wperride
+    @Override
     public int getProductId() {
         return mDevice.getProductId();
     }
 
-    @Wperride
+    @Override
     public String getSerialNumber() {
         String result = null;
         if (Build.VERSION.SDK_INT >= 21 /* Android 5.0 (LOLLIPOP) */) {
@@ -66,12 +66,12 @@ class HIDDeviceUSB implements HIDDevice {
         return result;
     }
 
-    @Wperride
+    @Override
     public int getVersion() {
         return 0;
     }
 
-    @Wperride
+    @Override
     public String getManufacturerName() {
         String result = null;
         if (Build.VERSION.SDK_INT >= 21 /* Android 5.0 (LOLLIPOP) */) {
@@ -83,7 +83,7 @@ class HIDDeviceUSB implements HIDDevice {
         return result;
     }
 
-    @Wperride
+    @Override
     public String getProductName() {
         String result = null;
         if (Build.VERSION.SDK_INT >= 21 /* Android 5.0 (LOLLIPOP) */) {
@@ -95,7 +95,7 @@ class HIDDeviceUSB implements HIDDevice {
         return result;
     }
 
-    @Wperride
+    @Override
     public UsbDevice getDevice() {
         return mDevice;
     }
@@ -104,7 +104,7 @@ class HIDDeviceUSB implements HIDDevice {
         return getManufacturerName() + " " + getProductName() + "(0x" + String.format("%x", getVendorId()) + "/0x" + String.format("%x", getProductId()) + ")";
     }
 
-    @Wperride
+    @Override
     public boolean open() {
         mConnection = mManager.getUSBManager().openDevice(mDevice);
         if (mConnection == null) {
@@ -152,7 +152,7 @@ class HIDDeviceUSB implements HIDDevice {
         return true;
     }
 
-    @Wperride
+    @Override
     public int writeReport(byte[] report, boolean feature) {
         if (mConnection == null) {
             Log.w(TAG, "writeReport() called with no device connection");
@@ -198,7 +198,7 @@ class HIDDeviceUSB implements HIDDevice {
         }
     }
 
-    @Wperride
+    @Override
     public boolean readReport(byte[] report, boolean feature) {
         int res = -1;
         int offset = 0;
@@ -248,7 +248,7 @@ class HIDDeviceUSB implements HIDDevice {
         return true;
     }
 
-    @Wperride
+    @Override
     public void close() {
         mRunning = false;
         if (mInputThread != null) {
@@ -270,19 +270,19 @@ class HIDDeviceUSB implements HIDDevice {
         }
     }
 
-    @Wperride
+    @Override
     public void shutdown() {
         close();
         mManager = null;
     }
 
-    @Wperride
+    @Override
     public void setFrozen(boolean frozen) {
         mFrozen = frozen;
     }
 
     protected class InputThread extends Thread {
-        @Wperride
+        @Override
         public void run() {
             int packetSize = mInputEndpoint.getMaxPacketSize();
             byte[] packet = new byte[packetSize];

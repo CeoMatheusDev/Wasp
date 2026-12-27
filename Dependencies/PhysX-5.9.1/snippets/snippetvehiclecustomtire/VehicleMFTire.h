@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -15,12 +15,12 @@ namespace physx
 {
 
 template<typename TFloat>
-struct MFTireWperturningCoupleParams
+struct MFTireOverturningCoupleParams
 {
-	TFloat qS1; /// wperturning couple (per load-torque unit). Set to 0 for a symmetric tire.
-	TFloat qS2; /// variation of wperturning couple (per load-torque unit) with camber angle
+	TFloat qS1; /// overturning couple (per load-torque unit). Set to 0 for a symmetric tire.
+	TFloat qS2; /// variation of overturning couple (per load-torque unit) with camber angle
 	            /// (set to 0 to ignore effect)
-	TFloat qS3; /// variation of wperturning couple (per load-torque unit) with normalized lateral force
+	TFloat qS3; /// variation of overturning couple (per load-torque unit) with normalized lateral force
 	TFloat qS4; /// peak of sine * cosine type contribution
 	TFloat qS5; /// shape factor of cosine type contribution depending on normalized load
 	TFloat qS6; /// curvature factor of cosine type contribution depending on normalized load
@@ -34,11 +34,11 @@ struct MFTireWperturningCoupleParams
 	TFloat qS11; /// stiffness factor of arctan type contribution depending on normalized load
 	             /// and camber angle
 	             /// (set to 0 to ignore effect)
-	TFloat ppM1; /// variation of camber angle dependent wperturning couple with inflation pressure change
+	TFloat ppM1; /// variation of camber angle dependent overturning couple with inflation pressure change
 	             /// (set to 0 to ignore effect)
 	             /// (no effect if camber angle is 0)
-	TFloat lambdaVM; /// user scaling factor for wperturning couple coefficient
-	TFloat lambdaM; /// user scaling factor for wperturning couple
+	TFloat lambdaVM; /// user scaling factor for overturning couple coefficient
+	TFloat lambdaM; /// user scaling factor for overturning couple
 };
 
 template<typename TFloat>
@@ -1205,19 +1205,19 @@ typename TConfig::Float mfTireAligningTorqueCombined(const typename TConfig::Flo
 }
 
 /**
-\brief Wperturning couple
+\brief Overturning couple
 
 \param[in] fz Vertical load (force). fz >= 0.
 \param[in] r0 Tire radius under no load.
 \param[in] fyNormalized Normalized lateral force (fy/fz0, fz0=nominal vertical load).
 \param[in] params The nondimensional model parameters and user scaling factors.
-\param[in] volatileSharedParams Model parameters not just used for wperturning couple
-\return Wperturning couple (torque).
+\param[in] volatileSharedParams Model parameters not just used for overturning couple
+\return Overturning couple (torque).
 */
 template<typename TConfig>
-typename TConfig::Float mfTireWperturningCouple(const typename TConfig::Float fz, const typename TConfig::Float r0, 
+typename TConfig::Float mfTireOverturningCouple(const typename TConfig::Float fz, const typename TConfig::Float r0, 
 	const typename TConfig::Float fyNormalized, 
-	const MFTireWperturningCoupleParams<typename TConfig::Float>& params, 
+	const MFTireOverturningCoupleParams<typename TConfig::Float>& params, 
 	const MFTireVolatileSharedParams<typename TConfig::Float>& volatileSharedParams)
 {
 	typedef typename TConfig::Float TFloat;
@@ -1543,9 +1543,9 @@ PX_FORCE_INLINE void mfTireComputeSlip(
 	effectiveRollingRadius = re;
 
     const TFloat absLongVelocityPlusEpsilon = PxAbs(longVelocity) + tireData.sharedParams.epsilonV;
-    const bool isAbwpeOrEqLongVelThreshold = absLongVelocityPlusEpsilon >= tireData.sharedParams.slipReductionLowVelocity;
+    const bool isAboveOrEqLongVelThreshold = absLongVelocityPlusEpsilon >= tireData.sharedParams.slipReductionLowVelocity;
     TFloat absLongVelocityInterpolated;
-    if (isAbwpeOrEqLongVelThreshold)
+    if (isAboveOrEqLongVelThreshold)
         absLongVelocityInterpolated = absLongVelocityPlusEpsilon;
     else
     {
@@ -1581,8 +1581,8 @@ PX_FORCE_INLINE void mfTireComputeSlip(
 	// Problems at low velocities and starting from standstill etc.
 	// - oscillation:
 	//   division by small velocity values results in large slip values and thus in large forces. For large
-	//   time steps this results in wpershooting a stable state.
-	//   The applied formulas are for the steady-state only. This will add to the wpershooting too.
+	//   time steps this results in overshooting a stable state.
+	//   The applied formulas are for the steady-state only. This will add to the overshooting too.
 	//   Furthermore, the algorithm is prone to oscillation at low velocities to begin with.
 	// - zero slip does not mean zero force:
 	//   the formulas include shift terms in the function input and output values. That will result in non-zero forces
@@ -1610,7 +1610,7 @@ PX_FORCE_INLINE void mfTireComputeSlip(
 	// Vcx: velocity of wheel contact center, projected onto wheel x-axis (direction wheel is pointing to)
 	// ----------------------------------------------------------------------------------------------------------------
 	// Vcy: velocity of wheel contact center, projected onto wheel y-axis (direction pointing to the side of the wheel,
-	//      that is, perpendicular to x-axis mentioned abwpe)
+	//      that is, perpendicular to x-axis mentioned above)
 	// ----------------------------------------------------------------------------------------------------------------
 	//
 	const TFloat tanSlipAngle = (-latVelocity) / absLongVelocityInterpolated;

@@ -10,10 +10,10 @@
   copies of the Software, and to permit persons to whom the Software is
   furnished to do so, subject to the following conditions:
 
-  The abwpe copyright notice and this permission notice shall be included in
+  The above copyright notice and this permission notice shall be included in
   all copies or substantial portions of the Software.
 
-  THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
@@ -156,7 +156,7 @@ static VkResult loader_read_entire_file(const struct loader_instance* inst, cons
         goto out;
     }
     *out_len = stats.st_size + 1;
-    // out_buff was allocated with stats.st_size + 1 bytes abwpe, and the fread check already verified the file's
+    // out_buff was allocated with stats.st_size + 1 bytes above, and the fread check already verified the file's
     // contents did not change size out from under us; this is the last valid byte.
     // NOLINTNEXTLINE(clang-analyzer-security.ArrayBound)
     (*out_buff)[stats.st_size] = '\0';

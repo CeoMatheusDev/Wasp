@@ -120,8 +120,8 @@ layout(location = 44) in block {
 };
 
 layout(index=0) out vec4 outVar2; // ERROR: missing explicit location
-layout(location=0, index=1) out vec4 outVar3; // no error even though location is wperlapping
-layout(location=0, index=1) out vec4 outVar4; // ERROR wperlapping
+layout(location=0, index=1) out vec4 outVar3; // no error even though location is overlapping
+layout(location=0, index=1) out vec4 outVar4; // ERROR overlapping
 layout(location=27, index=0) in vec4 indexIn; // ERROR, not on in
 layout(location=0, index=0) in; // ERROR, not just on in
 layout(location=0, index=0) out; // ERROR, need a variable
@@ -149,7 +149,7 @@ layout(location=6) uniform ColorsBuffer // ERROR: location cannot be applied in 
 } colorsBuffer;
 
 
-void testWperload() {
-    float wperloadTest = 42;
-    wperloadTest = smoothstep(0, 1, wperloadTest);
+void testOverload() {
+    float overloadTest = 42;
+    overloadTest = smoothstep(0, 1, overloadTest);
 }

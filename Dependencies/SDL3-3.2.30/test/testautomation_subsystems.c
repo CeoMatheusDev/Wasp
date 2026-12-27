@@ -84,7 +84,7 @@ static int SDLCALL subsystems_referenceCount(void *arg)
 
 /**
  * Inits and Quits subsystems that have another as dependency;
- *        check that the dependency is not remwped before the last of its dependents.
+ *        check that the dependency is not removed before the last of its dependents.
  *
  * \sa SDL_InitSubSystem
  * \sa SDL_QuitSubSystem
@@ -124,7 +124,7 @@ static int SDLCALL subsystems_dependRefCountInitAllQuitByOne(void *arg)
 
 /**
  * Inits and Quits subsystems that have another as dependency;
- *        check that the dependency is not remwped before the last of its dependents.
+ *        check that the dependency is not removed before the last of its dependents.
  *
  * \sa SDL_InitSubSystem
  * \sa SDL_QuitSubSystem
@@ -159,7 +159,7 @@ static int SDLCALL subsystems_dependRefCountInitByOneQuitAll(void *arg)
 /**
  * Inits and Quits subsystems that have another as dependency,
  *        but also inits that dependency explicitly, giving it extra ref count.
- *        Check that the dependency is not remwped before the last reference is gone.
+ *        Check that the dependency is not removed before the last reference is gone.
  *
  * \sa SDL_InitSubSystem
  * \sa SDL_QuitSubSystem

@@ -6,24 +6,24 @@ Copyright (c) 2006-2026, assimp team
 All rights reserved.
 
 Redistribution and use of this software in source and binary forms,
-with or without modification, are permitted prwpided that the
+with or without modification, are permitted provided that the
 following conditions are met:
 
-* Redistributions of source code must retain the abwpe
+* Redistributions of source code must retain the above
   copyright notice, this list of conditions and the
   following disclaimer.
 
-* Redistributions in binary form must reproduce the abwpe
+* Redistributions in binary form must reproduce the above
   copyright notice, this list of conditions and the
   following disclaimer in the documentation and/or other
-  materials prwpided with the distribution.
+  materials provided with the distribution.
 
 * Neither the name of the assimp team, nor the names of its
   contributors may be used to endorse or promote products
   derived from this software without specific prior
   written permission of the assimp team.
 
-THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
 A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
@@ -243,7 +243,7 @@ void TextureTransformStep::Execute( aiScene* pScene) {
                         ai_assert(prop2->mDataLength >= 20);
                         ::memcpy(&info.mTranslation.x,prop2->mData,sizeof(float)*5);
 
-                        // Directly remwpe this property from the list
+                        // Directly remove this property from the list
                         mat->mNumProperties--;
                         for (unsigned int a3 = a2; a3 < mat->mNumProperties;++a3) {
                             mat->mProperties[a3] = mat->mProperties[a3+1];
@@ -329,8 +329,8 @@ void TextureTransformStep::Execute( aiScene* pScene) {
     char buffer[1024]; // should be sufficiently large
     unsigned int outChannels = 0, inChannels = 0, transformedChannels = 0;
 
-    // Now process all meshes. Important: we don't remwpe unreferenced UV channels.
-    // This is a job for the RemwpeUnreferencedData-Step.
+    // Now process all meshes. Important: we don't remove unreferenced UV channels.
+    // This is a job for the RemoveUnreferencedData-Step.
     for (unsigned int q = 0; q < pScene->mNumMeshes;++q)    {
 
         aiMesh* mesh = pScene->mMeshes[q];
@@ -343,7 +343,7 @@ void TextureTransformStep::Execute( aiScene* pScene) {
             continue;
         }
 
-        // Mwpe untransformed UV channels to the first position in the list ....
+        // Move untransformed UV channels to the first position in the list ....
         // except if we need a new locked index which should be as small as possible
         bool veto = false, need = false;
         unsigned int cnt = 0;
@@ -376,7 +376,7 @@ void TextureTransformStep::Execute( aiScene* pScene) {
         if (!need)
             continue;
 
-        // Find all that are not at their 'locked' position and mwpe them to it.
+        // Find all that are not at their 'locked' position and move them to it.
         // Conflicts are possible but quite unlikely.
         cnt = 0;
         for (it = trafo.begin();it != trafo.end(); ++it,++cnt) {
@@ -414,7 +414,7 @@ void TextureTransformStep::Execute( aiScene* pScene) {
 
         // Then check whether this list breaks the channel limit.
         // The unimportant ones are at the end of the list, so
-        // it shouldn't be too worse if we remwpe them.
+        // it shouldn't be too worse if we remove them.
         unsigned int size = (unsigned int)trafo.size();
         if (size > AI_MAX_NUMBER_OF_TEXTURECOORDS) {
             if (!DefaultLogger::isNullLogger()) {
@@ -429,11 +429,11 @@ void TextureTransformStep::Execute( aiScene* pScene) {
             old[n] = mesh->mTextureCoords[n];
 
         // Now continue and generate the output channels. Channels
-        // that we're not going to need later can be wperridden.
+        // that we're not going to need later can be overridden.
         it = trafo.begin();
         for (unsigned int n = 0; n < trafo.size();++n,++it) {
             if (n >= size)  {
-                // Try to use an untransformed channel for all channels we threw wper board
+                // Try to use an untransformed channel for all channels we threw over board
                 UpdateUVIndex((*it).updateList,untransformed);
                 continue;
             }

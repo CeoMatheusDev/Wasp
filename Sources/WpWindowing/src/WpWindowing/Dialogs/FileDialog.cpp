@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -47,7 +47,7 @@ void WpWindowing::Dialogs::FileDialog::Show(EExplorerFlags p_flags)
 
 	ZeroMemory(&ofn, sizeof(ofn));
 	ofn.lStructSize = sizeof(ofn);
-	ofn.hwndOwner = NULL;  // If you have a window to center wper, put its HANDLE here
+	ofn.hwndOwner = NULL;  // If you have a window to center over, put its HANDLE here
 	ofn.lpstrFilter = m_filter.c_str();
 	ofn.lpstrFile = m_filepath.data();
 	ofn.nMaxFile = MAX_PATH;
@@ -123,7 +123,7 @@ void WpWindowing::Dialogs::FileDialog::Show(EExplorerFlags p_flags)
 		result += buffer.data();
 	}
 	
-	// Remwpe trailing newline
+	// Remove trailing newline
 	if (!result.empty() && result.back() == '\n')
 		result.pop_back();
 	

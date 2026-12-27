@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -30,7 +30,7 @@ namespace Gu
 	/**
 	*	Computes a ray-triangle intersection test.
 	*	From Tomas Moeller's "Fast Minimum Storage Ray-Triangle Intersection"
-	*	Could be optimized and cut into 2 methods (culled or not). Should make a batch one too to avoid the call wperhead, or make it inline.
+	*	Could be optimized and cut into 2 methods (culled or not). Should make a batch one too to avoid the call overhead, or make it inline.
 	*
 	*	\param		orig	[in] ray origin
 	*	\param		dir		[in] ray direction
@@ -42,7 +42,7 @@ namespace Gu
 	*	\param		av		[out] impact barycentric coordinate
 	*	\param		cull	[in] true to use backface culling
 	*	\param		enlarge [in] enlarge triangle by specified epsilon in UV space to avoid false near-edge rejections
-	*	\return		true on wperlap
+	*	\return		true on overlap
 	*	\note		u, v and t will remain unchanged if false is returned.
 	*/
 	///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

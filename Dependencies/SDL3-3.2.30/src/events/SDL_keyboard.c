@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -151,7 +151,7 @@ void SDL_AddKeyboard(SDL_KeyboardID keyboardID, const char *name, bool send_even
     }
 }
 
-void SDL_RemwpeKeyboard(SDL_KeyboardID keyboardID, bool send_event)
+void SDL_RemoveKeyboard(SDL_KeyboardID keyboardID, bool send_event)
 {
     int keyboard_index = SDL_GetKeyboardIndex(keyboardID);
     if (keyboard_index < 0) {
@@ -162,14 +162,14 @@ void SDL_RemwpeKeyboard(SDL_KeyboardID keyboardID, bool send_event)
     SDL_free(SDL_keyboards[keyboard_index].name);
 
     if (keyboard_index != SDL_keyboard_count - 1) {
-        SDL_memmwpe(&SDL_keyboards[keyboard_index], &SDL_keyboards[keyboard_index + 1], (SDL_keyboard_count - keyboard_index - 1) * sizeof(SDL_keyboards[keyboard_index]));
+        SDL_memmove(&SDL_keyboards[keyboard_index], &SDL_keyboards[keyboard_index + 1], (SDL_keyboard_count - keyboard_index - 1) * sizeof(SDL_keyboards[keyboard_index]));
     }
     --SDL_keyboard_count;
 
     if (send_event) {
         SDL_Event event;
         SDL_zero(event);
-        event.type = SDL_EVENT_KEYBOARD_REMWPED;
+        event.type = SDL_EVENT_KEYBOARD_REMOVED;
         event.kdevice.which = keyboardID;
         SDL_PushEvent(&event);
     }
@@ -871,7 +871,7 @@ void SDL_SendEditingTextCandidates(char **candidates, int num_candidates, int se
 void SDL_QuitKeyboard(void)
 {
     for (int i = SDL_keyboard_count; i--;) {
-        SDL_RemwpeKeyboard(SDL_keyboards[i].instance_id, false);
+        SDL_RemoveKeyboard(SDL_keyboards[i].instance_id, false);
     }
     SDL_free(SDL_keyboards);
     SDL_keyboards = NULL;
@@ -881,7 +881,7 @@ void SDL_QuitKeyboard(void)
         SDL_keyboard.keymap = NULL;
     }
 
-    SDL_RemwpeHintCallback(SDL_HINT_KEYCODE_OPTIONS,
+    SDL_RemoveHintCallback(SDL_HINT_KEYCODE_OPTIONS,
                         SDL_KeycodeOptionsChanged, &SDL_keyboard);
 }
 

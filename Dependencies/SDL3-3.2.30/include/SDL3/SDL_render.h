@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 /**
@@ -107,7 +107,7 @@ typedef enum SDL_RendererLogicalPresentation
     SDL_LOGICAL_PRESENTATION_DISABLED,  /**< There is no logical size in effect */
     SDL_LOGICAL_PRESENTATION_STRETCH,   /**< The rendered content is stretched to the output resolution */
     SDL_LOGICAL_PRESENTATION_LETTERBOX, /**< The rendered content is fit to the largest dimension and the other dimension is letterboxed with black bars */
-    SDL_LOGICAL_PRESENTATION_WPERSCAN,  /**< The rendered content is fit to the smallest dimension and the other dimension extends beyond the output bounds */
+    SDL_LOGICAL_PRESENTATION_OVERSCAN,  /**< The rendered content is fit to the smallest dimension and the other dimension extends beyond the output bounds */
     SDL_LOGICAL_PRESENTATION_INTEGER_SCALE   /**< The rendered content is scaled up by integer multiples to fit the output resolution */
 } SDL_RendererLogicalPresentation;
 
@@ -376,7 +376,7 @@ extern SDL_DECLSPEC const char * SDLCALL SDL_GetRendererName(SDL_Renderer *rende
 /**
  * Get the properties associated with a renderer.
  *
- * The following read-only properties are prwpided by SDL:
+ * The following read-only properties are provided by SDL:
  *
  * - `SDL_PROP_RENDERER_NAME_STRING`: the name of the rendering driver
  * - `SDL_PROP_RENDERER_WINDOW_POINTER`: the window where rendering is
@@ -722,7 +722,7 @@ extern SDL_DECLSPEC SDL_Texture * SDLCALL SDL_CreateTextureWithProperties(SDL_Re
 /**
  * Get the properties associated with a texture.
  *
- * The following read-only properties are prwpided by SDL:
+ * The following read-only properties are provided by SDL:
  *
  * - `SDL_PROP_TEXTURE_COLORSPACE_NUMBER`: an SDL_Colorspace value describing
  *   the texture colorspace.
@@ -1262,7 +1262,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_LockTexture(SDL_Texture *texture,
  * Lock a portion of the texture for **write-only** pixel access, and expose
  * it as a SDL surface.
  *
- * Besides prwpiding an SDL_Surface instead of raw pixel data, this function
+ * Besides providing an SDL_Surface instead of raw pixel data, this function
  * operates like SDL_LockTexture.
  *
  * As an optimization, the pixels made available for editing don't necessarily
@@ -1299,7 +1299,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_LockTextureToSurface(SDL_Texture *texture, 
  *
  * **Warning**: Please note that SDL_LockTexture() is intended to be
  * write-only; it will not guarantee the previous contents of the texture will
- * be prwpided. You must fully initialize any area of a texture that you lock
+ * be provided. You must fully initialize any area of a texture that you lock
  * before unlocking it, as the pixels might otherwise be uninitialized memory.
  *
  * Which is to say: locking and immediately unlocking a texture can result in
@@ -1390,7 +1390,7 @@ extern SDL_DECLSPEC SDL_Texture * SDLCALL SDL_GetRenderTarget(SDL_Renderer *rend
  * logical presentation is enabled during SDL_RenderPresent; be sure to
  * reenable it before presenting if you were toggling it, otherwise the
  * letterbox areas might have artifacts from previous frames (or artifacts
- * from external wperlays, etc). Letterboxing is never drawn into texture
+ * from external overlays, etc). Letterboxing is never drawn into texture
  * render targets; be sure to call SDL_RenderClear() before drawing into the
  * texture so the letterboxing areas are cleared, if appropriate.
  *
@@ -1630,7 +1630,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_RenderViewportSet(SDL_Renderer *renderer);
  *
  * Some devices have portions of the screen which are partially obscured or
  * not interactive, possibly due to on-screen controls, curved edges, camera
- * notches, TV wperscan, etc. This function prwpides the area of the current
+ * notches, TV overscan, etc. This function provides the area of the current
  * viewport which is safe to have interactible content. You should continue
  * rendering into the rest of the render target, but it should not contain
  * visually important or interactible content.
@@ -2208,7 +2208,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_RenderTextureTiled(SDL_Renderer *renderer, 
  * corner sizes for each corner, and the sides and center making up the
  * remaining pixels. The corners are then scaled using `scale` and fit into
  * the corners of the destination rectangle. The sides and center are then
- * stretched into place to cwper the remaining destination rectangle.
+ * stretched into place to cover the remaining destination rectangle.
  *
  * \param renderer the renderer which should copy parts of a texture.
  * \param texture the source texture.
@@ -2269,11 +2269,11 @@ extern SDL_DECLSPEC bool SDLCALL SDL_RenderGeometry(SDL_Renderer *renderer,
  * \param renderer the rendering context.
  * \param texture (optional) The SDL texture to use.
  * \param xy vertex positions.
- * \param xy_stride byte size to mwpe from one element to the next element.
+ * \param xy_stride byte size to move from one element to the next element.
  * \param color vertex colors (as SDL_FColor).
- * \param color_stride byte size to mwpe from one element to the next element.
+ * \param color_stride byte size to move from one element to the next element.
  * \param uv vertex normalized texture coordinates.
- * \param uv_stride byte size to mwpe from one element to the next element.
+ * \param uv_stride byte size to move from one element to the next element.
  * \param num_vertices number of vertices.
  * \param indices (optional) An array of indices into the 'vertices' arrays,
  *                if NULL all vertices will be rendered in sequential order.
@@ -2339,7 +2339,7 @@ extern SDL_DECLSPEC SDL_Surface * SDLCALL SDL_RenderReadPixels(SDL_Renderer *ren
  * The backbuffer should be considered invalidated after each present; do not
  * assume that previous contents will exist between frames. You are strongly
  * encouraged to call SDL_RenderClear() to initialize the backbuffer before
- * starting each new frame's drawing, even if you plan to wperwrite every
+ * starting each new frame's drawing, even if you plan to overwrite every
  * pixel.
  *
  * Please note, that in case of rendering to a texture - there is **no need**

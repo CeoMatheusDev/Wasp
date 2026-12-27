@@ -5,7 +5,7 @@ Shader version: 410
 0:7    Function Parameters: 
 0:9    Sequence
 0:9      Sequence
-0:9        mwpe second child to first child ( temp int)
+0:9        move second child to first child ( temp int)
 0:9          'test' ( temp int)
 0:9          Constant:
 0:9            16 (const int)
@@ -26,7 +26,7 @@ Shader version: 410
 0:7    Function Parameters: 
 0:9    Sequence
 0:9      Sequence
-0:9        mwpe second child to first child ( temp int)
+0:9        move second child to first child ( temp int)
 0:9          'test' ( temp int)
 0:9          Constant:
 0:9            16 (const int)

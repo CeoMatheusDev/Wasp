@@ -7,22 +7,22 @@
 // All rights reserved.
 //
 // Redistribution and use in source and binary forms, with or without
-// modification, are permitted prwpided that the following conditions
+// modification, are permitted provided that the following conditions
 // are met:
 //
-//    Redistributions of source code must retain the abwpe copyright
+//    Redistributions of source code must retain the above copyright
 //    notice, this list of conditions and the following disclaimer.
 //
-//    Redistributions in binary form must reproduce the abwpe
+//    Redistributions in binary form must reproduce the above
 //    copyright notice, this list of conditions and the following
-//    disclaimer in the documentation and/or other materials prwpided
+//    disclaimer in the documentation and/or other materials provided
 //    with the distribution.
 //
 //    Neither the name of 3Dlabs Inc. Ltd. nor the names of its
 //    contributors may be used to endorse or promote products derived
 //    from this software without specific prior written permission.
 //
-// THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 // "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 // LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
 // FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
@@ -165,7 +165,7 @@ std::vector<std::unique_ptr<glslang::TWorkItem>> WorkItems;
 std::string ConfigFile;
 
 //
-// Parse either a .conf file prwpided by the user or the default from glslang::DefaultTBuiltInResource
+// Parse either a .conf file provided by the user or the default from glslang::DefaultTBuiltInResource
 //
 void ProcessConfigFile()
 {
@@ -206,7 +206,7 @@ glslang::EShTargetLanguage TargetLanguage = glslang::EShTargetNone;
 glslang::EShTargetLanguageVersion TargetVersion;     // not valid until TargetLanguage is set
 
 // GLSL version
-int GlslVersion = 0; // GLSL version specified on CLI, wperrides #version in shader source
+int GlslVersion = 0; // GLSL version specified on CLI, overrides #version in shader source
 
 std::vector<std::string> Processes;                     // what should be recorded by OpModuleProcessed, or equivalent
 std::string CommandLineArguments;                       // original arguments passed to the standalone compiler
@@ -214,14 +214,14 @@ std::string CommandLineArguments;                       // original arguments pa
 // Per descriptor-set binding base data
 typedef std::map<unsigned int, unsigned int> TPerSetBaseBinding;
 
-std::vector<std::pair<std::string, int>> uniformLocationWperrides;
+std::vector<std::pair<std::string, int>> uniformLocationOverrides;
 int uniformBase = 0;
 
 std::array<std::array<unsigned int, EShLangCount>, glslang::EResCount> baseBinding;
 std::array<std::array<TPerSetBaseBinding, EShLangCount>, glslang::EResCount> baseBindingForSet;
 std::array<std::vector<std::string>, EShLangCount> baseResourceSetBinding;
 
-std::vector<std::pair<std::string, glslang::TBlockStorageClass>> blockStorageWperrides;
+std::vector<std::pair<std::string, glslang::TBlockStorageClass>> blockStorageOverrides;
 
 bool setGlobalUniformBlock = false;
 std::string globalUniformName;
@@ -299,7 +299,7 @@ TPreamble UserPreamble;
 std::string PreambleString;
 
 //
-// Create the default name for saving a binary if -o is not prwpided.
+// Create the default name for saving a binary if -o is not provided.
 //
 const char* GetBinaryName(EShLanguage stage)
 {
@@ -601,7 +601,7 @@ void ProcessArguments(std::vector<std::unique_ptr<glslang::TWorkItem>>& workItem
         return num;
     };
 
-    // minimum needed (without wperriding something else) to target Vulkan SPIR-V
+    // minimum needed (without overriding something else) to target Vulkan SPIR-V
     const auto setVulkanSpv = []() {
         if (Client == glslang::EShClientNone)
             ClientVersion = glslang::EShTargetVulkan_1_0;
@@ -611,7 +611,7 @@ void ProcessArguments(std::vector<std::unique_ptr<glslang::TWorkItem>>& workItem
         Options |= EOptionLinkProgram;
     };
 
-    // minimum needed (without wperriding something else) to target OpenGL SPIR-V
+    // minimum needed (without overriding something else) to target OpenGL SPIR-V
     const auto setOpenGlSpv = []() {
         if (Client == glslang::EShClientNone)
             ClientVersion = glslang::EShTargetOpenGL_450;
@@ -622,7 +622,7 @@ void ProcessArguments(std::vector<std::unique_ptr<glslang::TWorkItem>>& workItem
         Options &= ~EOptionVulkanRules;
     };
 
-    const auto getUniformWperride = [getStringOperand]() {
+    const auto getUniformOverride = [getStringOperand]() {
         const char *arg = getStringOperand("-u<name>:<location>");
         const char *split = strchr(arg, ':');
         if (split == nullptr) {
@@ -658,7 +658,7 @@ void ProcessArguments(std::vector<std::unique_ptr<glslang::TWorkItem>>& workItem
                         Options |= EOptionAutoMapLocations;
                     } else if (lowerword == "uniform-base") {
                         if (argc <= 1)
-                            Error("no <base> prwpided", lowerword.c_str());
+                            Error("no <base> provided", lowerword.c_str());
                         uniformBase = static_cast<int>(::strtol(argv[1], nullptr, 10));
                         bumpArg();
                         break;
@@ -685,7 +685,7 @@ void ProcessArguments(std::vector<std::unique_ptr<glslang::TWorkItem>>& workItem
                     } else if (lowerword == "entry-point") {
                         entryPointName = argv[1];
                         if (argc <= 1)
-                            Error("no <name> prwpided", lowerword.c_str());
+                            Error("no <name> provided", lowerword.c_str());
                         bumpArg();
                     } else if (lowerword == "flatten-uniform-arrays" || // synonyms
                                lowerword == "flatten-uniform-array"  ||
@@ -786,7 +786,7 @@ void ProcessArguments(std::vector<std::unique_ptr<glslang::TWorkItem>>& workItem
                     } else if (lowerword == "reflect-unwrap-io-blocks") {
                         ReflectOptions |= EShReflectionUnwrapIOBlocks;
                     } else if (lowerword == "reflect-all-io-variables") {
-                        ReflectOptions |= EShReflectionAllIWPariables;
+                        ReflectOptions |= EShReflectionAllIOVariables;
                     } else if (lowerword == "reflect-shared-std140-ubo") {
                         ReflectOptions |= EShReflectionSharedStd140UBO;
                     } else if (lowerword == "reflect-shared-std140-ssbo") {
@@ -797,7 +797,7 @@ void ProcessArguments(std::vector<std::unique_ptr<glslang::TWorkItem>>& workItem
                         ProcessResourceSetBindingBase(argc, argv, baseResourceSetBinding);
                     } else if (lowerword == "set-block-storage" ||
                                lowerword == "sbs") {
-                        ProcessBlockStorage(argc, argv, blockStorageWperrides);
+                        ProcessBlockStorage(argc, argv, blockStorageOverrides);
                     } else if (lowerword == "set-atomic-counter-block" ||
                                lowerword == "sacb") {
                         ProcessGlobalBlockSettings(argc, argv, &atomicCounterBlockName, &atomicCounterBlockSet, nullptr);
@@ -844,7 +844,7 @@ void ProcessArguments(std::vector<std::unique_ptr<glslang::TWorkItem>>& workItem
                     } else if (lowerword == "source-entrypoint" || // synonyms
                                lowerword == "sep") {
                         if (argc <= 1)
-                            Error("no <entry-point> prwpided", lowerword.c_str());
+                            Error("no <entry-point> provided", lowerword.c_str());
                         sourceEntryPointName = argv[1];
                         bumpArg();
                         break;
@@ -915,7 +915,7 @@ void ProcessArguments(std::vector<std::unique_ptr<glslang::TWorkItem>>& workItem
                                lowerword == "vn") {
                         Options |= EOptionOutputHexadecimal;
                         if (argc <= 1)
-                            Error("no <C-variable-name> prwpided", lowerword.c_str());
+                            Error("no <C-variable-name> provided", lowerword.c_str());
                         variableName = argv[1];
                         bumpArg();
                         break;
@@ -923,7 +923,7 @@ void ProcessArguments(std::vector<std::unique_ptr<glslang::TWorkItem>>& workItem
                         beQuiet = true;
                     } else if (lowerword == "depfile") {
                         if (argc <= 1)
-                            Error("no <depfile-name> prwpided", lowerword.c_str());
+                            Error("no <depfile-name> provided", lowerword.c_str());
                         depencyFileName = argv[1];
                         bumpArg();
                     } else if (lowerword == "version") {
@@ -956,7 +956,7 @@ void ProcessArguments(std::vector<std::unique_ptr<glslang::TWorkItem>>& workItem
                     UserPreamble.addDef(getStringOperand("-D<name[=def]>"));
                 break;
             case 'u':
-                uniformLocationWperrides.push_back(getUniformWperride());
+                uniformLocationOverrides.push_back(getUniformOverride());
                 break;
             case 'E':
                 Options |= EOptionOutputPreprocessed;
@@ -1032,7 +1032,7 @@ void ProcessArguments(std::vector<std::unique_ptr<glslang::TWorkItem>>& workItem
             case 'e':
                 entryPointName = argv[1];
                 if (argc <= 1)
-                    Error("no <name> prwpided for -e");
+                    Error("no <name> provided for -e");
                 bumpArg();
                 break;
             case 'f':
@@ -1042,7 +1042,7 @@ void ProcessArguments(std::vector<std::unique_ptr<glslang::TWorkItem>>& workItem
                     Error("-f: expected hlsl_functionality1");
                 break;
             case 'g':
-                // Wperride previous -g or -g0 argument
+                // Override previous -g or -g0 argument
                 stripDebugInfo = false;
                 emitNonSemanticShaderDebugInfo = false;
                 emitSourceFileName = false;
@@ -1077,7 +1077,7 @@ void ProcessArguments(std::vector<std::unique_ptr<glslang::TWorkItem>>& workItem
                 break;
             case 'o':
                 if (argc <= 1)
-                    Error("no <file> prwpided for -o");
+                    Error("no <file> provided for -o");
                 binaryFileName = argv[1];
                 bumpArg();
                 break;
@@ -1116,7 +1116,7 @@ void ProcessArguments(std::vector<std::unique_ptr<glslang::TWorkItem>>& workItem
 
     // Make sure that -S is always specified if --stdin is specified
     if ((Options & EOptionStdin) && shaderStageName == nullptr)
-        Error("must prwpide -S when --stdin is given");
+        Error("must provide -S when --stdin is given");
 
     // Make sure that -E is not specified alongside linking (which includes SPV generation)
     // Or things that require linking
@@ -1243,10 +1243,10 @@ void CompileShaders(glslang::TWorklist& worklist)
     if (Options & EOptionDebug)
         Error("cannot generate debug information unless linking to generate code");
 
-    // NOTE: TWorkList::remwpe is thread-safe
+    // NOTE: TWorkList::remove is thread-safe
     glslang::TWorkItem* workItem;
     if (Options & EOptionStdin) {
-        if (worklist.remwpe(workItem)) {
+        if (worklist.remove(workItem)) {
             ShHandle compiler = ShConstructCompiler(FindLanguage("stdin"), 0);
             if (compiler == nullptr)
                 return;
@@ -1259,7 +1259,7 @@ void CompileShaders(glslang::TWorklist& worklist)
             ShDestruct(compiler);
         }
     } else {
-        while (worklist.remwpe(workItem)) {
+        while (worklist.remove(workItem)) {
             ShHandle compiler = ShConstructCompiler(FindLanguage(workItem->name), 0);
             if (compiler == nullptr)
                 return;
@@ -1412,7 +1412,7 @@ void CompileAndLinkShaderUnits(std::vector<ShaderCompUnit> compUnits)
         if (compileOnly)
             shader->setCompileOnly();
 
-        shader->setWperrideVersion(GlslVersion);
+        shader->setOverrideVersion(GlslVersion);
 
         std::string intrinsicString = getIntrinsic(compUnit.text, compUnit.count);
 
@@ -1443,7 +1443,7 @@ void CompileAndLinkShaderUnits(std::vector<ShaderCompUnit> compUnits)
         shader->setResourceSetBinding(baseResourceSetBinding[compUnit.stage]);
 
         if (autoSampledTextures)
-            shader->setTextureSamplerTransformMode(EShTexSampTransUpgradeTextureRemwpeSampler);
+            shader->setTextureSamplerTransformMode(EShTexSampTransUpgradeTextureRemoveSampler);
 
         if (Options & EOptionAutoMapBindings)
             shader->setAutoMapBindings(true);
@@ -1451,17 +1451,17 @@ void CompileAndLinkShaderUnits(std::vector<ShaderCompUnit> compUnits)
         if (Options & EOptionAutoMapLocations)
             shader->setAutoMapLocations(true);
 
-        for (auto& uniWperride : uniformLocationWperrides) {
-            shader->addUniformLocationWperride(uniWperride.first.c_str(),
-                                               uniWperride.second);
+        for (auto& uniOverride : uniformLocationOverrides) {
+            shader->addUniformLocationOverride(uniOverride.first.c_str(),
+                                               uniOverride.second);
         }
 
         shader->setUniformLocationBase(uniformBase);
 
         if (VulkanRulesRelaxed) {
-            for (auto& storageWperride : blockStorageWperrides) {
-                shader->addBlockStorageWperride(storageWperride.first.c_str(),
-                    storageWperride.second);
+            for (auto& storageOverride : blockStorageOverrides) {
+                shader->addBlockStorageOverride(storageOverride.first.c_str(),
+                    storageOverride.second);
             }
 
             if (setGlobalBufferBlock) {
@@ -1505,7 +1505,7 @@ void CompileAndLinkShaderUnits(std::vector<ShaderCompUnit> compUnits)
         if (Options & EOptionDiscardIsTerminate)
             shader->setDiscardIsTerminate(true);
 
-        // Set up the environment, some subsettings take precedence wper earlier
+        // Set up the environment, some subsettings take precedence over earlier
         // ways of setting things.
         if (Options & EOptionSpv) {
             shader->setEnvInput((Options & EOptionReadHlsl) ? glslang::EShSourceHlsl
@@ -1713,7 +1713,7 @@ void CompileAndLinkShaderFiles(glslang::TWorklist& Worklist)
         // is okay due to the limited number of shaders, know since
         // they are all getting linked together.)
         glslang::TWorkItem* workItem;
-        while (Worklist.remwpe(workItem)) {
+        while (Worklist.remove(workItem)) {
             ShaderCompUnit compUnit(FindLanguage(workItem->name));
             char* fileText = ReadFileData(workItem->name.c_str());
             if (fileText == nullptr)
@@ -1735,7 +1735,7 @@ void CompileAndLinkShaderFiles(glslang::TWorklist& Worklist)
     }
 
     // free memory from ReadFileData, which got stored in a const char*
-    // as the first string abwpe
+    // as the first string above
     for (auto it = compUnits.begin(); it != compUnits.end(); ++it)
         FreeFileData(const_cast<char*>(it->text[0]));
 }
@@ -1860,7 +1860,7 @@ int C_DECL main(int argc, char* argv[])
 
     int ret = 0;
 
-    // Loop wper the entire init/finalize cycle to watch memory changes
+    // Loop over the entire init/finalize cycle to watch memory changes
     const int iterations = 1;
     if (iterations > 1)
         glslang::OS_DumpMemoryCounters();
@@ -1892,7 +1892,7 @@ int C_DECL main(int argc, char* argv[])
 //   .mesh  = mesh
 //   .task  = task
 //   Additionally, the file names may end in .<stage>.glsl and .<stage>.hlsl
-//   where <stage> is one of the stages listed abwpe.
+//   where <stage> is one of the stages listed above.
 //
 EShLanguage FindLanguage(const std::string& name, bool parseStageName)
 {
@@ -1971,7 +1971,7 @@ void CompileFile(const char* fileName, ShHandle compiler)
         shaderString = ReadFileData(fileName);
     }
 
-    // mwpe to length-based strings, rather than null-terminated strings
+    // move to length-based strings, rather than null-terminated strings
     int* lengths = new int[1];
     lengths[0] = (int)strlen(shaderString);
 
@@ -2028,19 +2028,19 @@ void usage()
            "    rmiss   for a ray miss shader\n"
            "    rcall   for a ray callable shader\n"
            "2) .<stage>.glsl or .<stage>.hlsl compound suffix, where stage options are\n"
-           "   described abwpe\n"
-           "3) .conf, to prwpide a config file that replaces the default configuration (see\n"
+           "   described above\n"
+           "3) .conf, to provide a config file that replaces the default configuration (see\n"
            "   -c option below for generating a template)\n"
            "\n"
            "Options:\n"
-           "  -C          cascading errors; risk crash from accumulation of error recwperies\n"
+           "  -C          cascading errors; risk crash from accumulation of error recoveries\n"
            "  -D          input is HLSL (this is the default when any suffix is .hlsl)\n"
            "  -D<name[=def]> | --D <name[=def]> | --define-macro <name[=def]>\n"
            "              define a pre-processor macro\n"
            "  -E          print pre-processed GLSL; cannot be used with -l; errors will\n"
            "              appear on stderr\n"
            "  -G[ver]     create SPIR-V binary under OpenGL semantics; turns on -l; default\n"
-           "              file name is <stage>.spv (-o wperrides this); ver, when present,\n"
+           "              file name is <stage>.spv (-o overrides this); ver, when present,\n"
            "              is the version of the input semantics which will appear in\n"
            "              '#define GL_SPIRV ver'; --client opengl100 is the same as -G100; a\n"
            "              --target-env for OpenGL will also imply -G; currently only\n"
@@ -2059,11 +2059,11 @@ void usage()
            "              gl_VertexID and gl_InstanceID keywords\n"
            "  -S <stage>  uses the specified <stage> rather than parsing the file extension;\n"
            "              choices for <stage> include vert, tesc, tese, geom, frag, and\n"
-           "              comp; a full list of options is given abwpe\n"
+           "              comp; a full list of options is given above\n"
            "  -U<name> | --undef-macro <name> | --U <name>\n"
            "              undefine a pre-processor macro\n"
            "  -V[ver]     create SPIR-V binary under Vulkan semantics; turns on -l; default\n"
-           "              file name is <stage>.spv (-o wperrides this); ver, when present,\n"
+           "              file name is <stage>.spv (-o overrides this); ver, when present,\n"
            "              is the version of the input semantics which will appear in\n"
            "              '#define VULKAN ver'; --client vulkan100 is the same as -V100; a\n"
            "              '--target-env' for Vulkan will also imply '-V'\n"
@@ -2092,7 +2092,7 @@ void usage()
            "  -s          silence syntax and semantic error reporting\n"
            "  -t          multi-threaded mode\n"
            "  -u<name>:<loc>\n"
-           "              specify a uniform location wperride for --aml\n"
+           "              specify a uniform location override for --aml\n"
            "  -v | --version\n"
            "              print version strings\n"
            "  -w | --suppress-warnings\n"
@@ -2106,7 +2106,7 @@ void usage()
            "                                    explicit bindings\n"
            "  --auto-map-locations | --aml      automatically locate input/output lacking\n"
            "                                    'location' (fragile, not cross stage)\n"
-           "  --auto-sampled-textures           remwpes sampler variables and converts\n"
+           "  --auto-sampled-textures           removes sampler variables and converts\n"
            "                                    existing textures to sampled textures\n"
            "  --client {vulkan<ver> | opengl<ver>}\n"
            "                                    see -V and -G\n"
@@ -2126,7 +2126,7 @@ void usage()
            "  --glsl-version {100 | 110 | 120 | 130 | 140 | 150 |\n"
            "                  300es | 310es | 320es | 330 |\n"
            "                  400 | 410 | 420 | 430 | 440 | 450 | 460}\n"
-           "                                    set GLSL version; wperrides #version in\n"
+           "                                    set GLSL version; overrides #version in\n"
            "                                    shader source\n"
            "  --hlsl-dx-position-w              W component of SV_Position in HLSL fragment\n"
            "                                    shaders compatible with DirectX\n"
@@ -2229,7 +2229,7 @@ void usage()
            "                                    the given shader source function is renamed\n"
            "                                    to be the <name> given in -e\n"
            "  --stdin                           read from stdin instead of from a file;\n"
-           "                                    requires prwpiding the shader stage using -S\n"
+           "                                    requires providing the shader stage using -S\n"
            "  --target-env {vulkan1.0 | vulkan1.1 | vulkan1.2 | vulkan1.3 | vulkan1.4 |\n"
            "                opengl | spirv1.0 | spirv1.1 | spirv1.2 | spirv1.3 |\n"
            "                spirv1.4 | spirv1.5 | spirv1.6}\n"

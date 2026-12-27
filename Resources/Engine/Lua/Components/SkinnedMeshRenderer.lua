@@ -19,11 +19,11 @@ function SkinnedMeshRenderer:GetLayerCount() end
 ---@return integer
 function SkinnedMeshRenderer:AddLayer() end
 
---- Remwpes an animation layer, shifting the following layers down by one.
+--- Removes an animation layer, shifting the following layers down by one.
 --- Fails when the index is invalid or when only one layer remains
 ---@param layer integer
 ---@return boolean
-function SkinnedMeshRenderer:RemwpeLayer(layer) end
+function SkinnedMeshRenderer:RemoveLayer(layer) end
 
 --- Starts/resumes animation playback on a layer
 ---@param layer? integer
@@ -122,8 +122,8 @@ function SkinnedMeshRenderer:GetAnimationCount(layer) end
 function SkinnedMeshRenderer:GetAnimationName(index, layer) end
 
 --- Sets the active animation clip of a layer by index or name, returns true on success
----@wperload fun(self: SkinnedMeshRenderer, name: string, layer?: integer): boolean
----@wperload fun(self: SkinnedMeshRenderer, index: integer|nil, layer?: integer): boolean
+---@overload fun(self: SkinnedMeshRenderer, name: string, layer?: integer): boolean
+---@overload fun(self: SkinnedMeshRenderer, index: integer|nil, layer?: integer): boolean
 ---@return boolean
 function SkinnedMeshRenderer:SetAnimation(...) end
 

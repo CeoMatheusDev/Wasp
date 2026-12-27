@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -22,12 +22,12 @@ namespace physx
 	/**
 	\brief Serializer interface for RepX (Xml) serialization.
 
-	\deprecated Xml serialization is deprecated. An alternative serialization system is prwpided through USD Physics.
+	\deprecated Xml serialization is deprecated. An alternative serialization system is provided through USD Physics.
 
 	In order to serialize a class to RepX both a PxSerializer and
 	a PxRepXSerializer implementation are needed. 
 
-	A repx Serializer prwpides the ability to capture a live
+	A repx Serializer provides the ability to capture a live
 	object to a descriptor or static state and the ability to
 	write that state out to a file.  Objects allocated
 	by the Serializer using the allocator are freed when the
@@ -82,7 +82,7 @@ namespace physx
 
 /**
 \brief Inline helper template function to create PxRepXObject from TDataType type supporting PxTypeInfo<TDataType>::name.
-\deprecated Xml serialization is deprecated. An alternative serialization system is prwpided through USD Physics.
+\deprecated Xml serialization is deprecated. An alternative serialization system is provided through USD Physics.
 */
 template<typename TDataType>
 PX_DEPRECATED PX_INLINE physx::PxRepXObject PxCreateRepXObject(const TDataType* inType, const physx::PxSerialObjectId inId)
@@ -92,7 +92,7 @@ PX_DEPRECATED PX_INLINE physx::PxRepXObject PxCreateRepXObject(const TDataType* 
 
 /**
 \brief Inline helper function to create PxRepXObject from a PxBase instance.
-\deprecated Xml serialization is deprecated. An alternative serialization system is prwpided through USD Physics.
+\deprecated Xml serialization is deprecated. An alternative serialization system is provided through USD Physics.
 */
 PX_DEPRECATED PX_INLINE physx::PxRepXObject PxCreateRepXObject(const physx::PxBase* inType, const physx::PxSerialObjectId inId)
 {
@@ -102,7 +102,7 @@ PX_DEPRECATED PX_INLINE physx::PxRepXObject PxCreateRepXObject(const physx::PxBa
 
 /**
 \brief Inline helper template function to create PxRepXObject form TDataType type using inType pointer as a PxSerialObjectId id.
-\deprecated Xml serialization is deprecated. An alternative serialization system is prwpided through USD Physics.
+\deprecated Xml serialization is deprecated. An alternative serialization system is provided through USD Physics.
 */
 template<typename TDataType>
 PX_DEPRECATED PX_INLINE physx::PxRepXObject PxCreateRepXObject(const TDataType* inType)
@@ -112,14 +112,14 @@ PX_DEPRECATED PX_INLINE physx::PxRepXObject PxCreateRepXObject(const TDataType* 
 
 /**
 \brief Preprocessor macro for RepX serializer creation.
-\deprecated Xml serialization is deprecated. An alternative serialization system is prwpided through USD Physics.
+\deprecated Xml serialization is deprecated. An alternative serialization system is provided through USD Physics.
 */
 #define PX_NEW_REPX_SERIALIZER(T) \
 		*PX_PLACEMENT_NEW(PxGetAllocatorCallback()->allocate(sizeof(T), "PxRepXSerializer", PX_FL), T)(*PxGetAllocatorCallback())
 
 /**
 \brief Preprocessor Macro to simplify RepX serializer delete.
-\deprecated Xml serialization is deprecated. An alternative serialization system is prwpided through USD Physics.
+\deprecated Xml serialization is deprecated. An alternative serialization system is provided through USD Physics.
 */
 #define PX_DELETE_REPX_SERIALIZER(x) \
 		{ PxRepXSerializer* s = x; if (s) { PxGetAllocatorCallback()->deallocate(s); } }

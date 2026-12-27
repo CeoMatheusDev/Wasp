@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -36,13 +36,13 @@
 	PxVec3& worldPoint,					\
 	const PxF32 toiEstimate,			\
 	PxU32& outCCDFaceIndex,				\
-	const PxReal fastMwpingThreshold
+	const PxReal fastMovingThreshold
 
 #define GU_SWEEP_ESTIMATE_ARGS			\
 	const CCDShape& shape0,				\
 	const CCDShape& shape1,				\
 	const PxReal restDistance,			\
-	const PxReal fastMwpingThreshold
+	const PxReal fastMovingThreshold
 
 #define GU_SWEEP_METHOD_ARGS_UNUSED		\
 	const Gu::CCDShape& /*shape0*/,		\
@@ -56,7 +56,7 @@
 	PxVec3& /*worldPoint*/,				\
 	const PxF32 /*toiEstimate*/,		\
 	PxU32& /*outCCDFaceIndex*/,			\
-	const PxReal /*fastMwpingThreshold*/
+	const PxReal /*fastMovingThreshold*/
 
 namespace physx
 {
@@ -65,7 +65,7 @@ namespace Gu
 	struct CCDShape
 	{
 		const PxGeometry*	mGeometry;
-		PxReal				mFastMwpingThreshold;		//The CCD threshold for this shape
+		PxReal				mFastMovingThreshold;		//The CCD threshold for this shape
 		PxTransform			mPrevTransform;				//This shape's previous transform
 		PxTransform			mCurrentTransform;			//This shape's current transform
 		PxVec3				mExtents;					//The extents of this shape's AABB

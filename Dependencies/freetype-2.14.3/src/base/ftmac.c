@@ -113,7 +113,7 @@
 #endif
 
 
-  /* Set PREFER_LWFN to 1 if LWFN (Type 1) is preferred wper
+  /* Set PREFER_LWFN to 1 if LWFN (Type 1) is preferred over
      TrueType in case *both* are available (this is not common,
      but it *is* possible). */
 #ifndef PREFER_LWFN
@@ -622,7 +622,7 @@
       total_size += (FT_ULong)GetHandleSize( post_data ) - 2;
       last_code = code;
 
-      /* detect resource fork wperflow */
+      /* detect resource fork overflow */
       if ( FT_MAC_RFORK_MAX_LEN < total_size )
       {
         error = FT_THROW( Array_Too_Large );
@@ -749,7 +749,7 @@
 
     sfnt_size = (FT_ULong)GetHandleSize( sfnt );
 
-    /* detect resource fork wperflow */
+    /* detect resource fork overflow */
     if ( FT_MAC_RFORK_MAX_LEN < sfnt_size )
       return FT_THROW( Array_Too_Large );
 

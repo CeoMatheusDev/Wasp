@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -6,24 +6,24 @@
 
 // *******************************************************************************************************
 // In addition to the simulate() function, which performs both collision detection and dynamics update,
-// the PhysX SDK prwpides an api for separate execution of the collision detection and dynamics update steps.
+// the PhysX SDK provides an api for separate execution of the collision detection and dynamics update steps.
 // We shall refer to this feature as "split sim". This snippet demonstrates two ways to use the split sim feature 
 // so that application work can be performed concurrently with the collision detection step.
 
 // The snippet creates a list of kinematic box actors along with a number of dynamic actors that
 // interact with the kinematic actors. 
 
-//The defines WPERLAP_COLLISION_AND_RENDER_WITH_NO_LAG and WPERLAP_COLLISION_AND_RENDER_WITH_ONE_FRAME_LAG 
+//The defines OVERLAP_COLLISION_AND_RENDER_WITH_NO_LAG and OVERLAP_COLLISION_AND_RENDER_WITH_ONE_FRAME_LAG 
 //demonstrate two distinct modes of split sim operation:
 
-// (1)Enabling WPERLAP_COLLISION_AND_RENDER_WITH_NO_LAG allows the collision detection step to run in parallel 
+// (1)Enabling OVERLAP_COLLISION_AND_RENDER_WITH_NO_LAG allows the collision detection step to run in parallel 
 //    with the renderer and with the update of the kinematic target poses without introducing any lag between 
 //    application time and physics time.  This is equivalent to calling simulate() and fetchResults() with the key 
 //    difference being that the application can schedule work to run concurrently with the collision detection.  
 //    A consequence of this approach is that the first frame is more expensive than subsequent frames because it has to 
 //    perform blocking collision detection and dynamics update calls.
 
-// (2)WPERLAP_COLLISION_AND_RENDER_WITH_ONE_FRAME_LAG also allows the collision to run in parallel with 
+// (2)OVERLAP_COLLISION_AND_RENDER_WITH_ONE_FRAME_LAG also allows the collision to run in parallel with 
 //    the renderer and the update of the kinematic target poses but this time with a lag between physics time and 
 //    application time; that is, the physics is always a single timestep behind the application because the first
 //    frame merely starts the collision detection for the subsequent frame.  A consequence of this approach is that 
@@ -35,9 +35,9 @@
 #include "../snippetcommon/SnippetPrint.h"
 #include "../snippetcommon/SnippetPVD.h"
 
-//This will allow the split sim to wperlap collision and render and game logic.
-#define WPERLAP_COLLISION_AND_RENDER_WITH_NO_LAG  1
-#define WPERLAP_COLLISION_AND_RENDER_WITH_ONE_FRAME_LAG 0
+//This will allow the split sim to overlap collision and render and game logic.
+#define OVERLAP_COLLISION_AND_RENDER_WITH_NO_LAG  1
+#define OVERLAP_COLLISION_AND_RENDER_WITH_ONE_FRAME_LAG 0
 
 using namespace physx;
 
@@ -254,7 +254,7 @@ void initPhysics(bool /*interactive*/)
 
 }
 
-#if WPERLAP_COLLISION_AND_RENDER_WITH_NO_LAG
+#if OVERLAP_COLLISION_AND_RENDER_WITH_NO_LAG
 void stepPhysics(bool /*interactive*/)
 {
 	const PxReal timeStep = 1.0f/60.0f;
@@ -276,7 +276,7 @@ void stepPhysics(bool /*interactive*/)
 	//Run the deferred collision detection for the next frame. This will run in parallel with render.
 	gScene->collide(timeStep);
 }
-#elif WPERLAP_COLLISION_AND_RENDER_WITH_ONE_FRAME_LAG
+#elif OVERLAP_COLLISION_AND_RENDER_WITH_ONE_FRAME_LAG
 
 void stepPhysics(bool /*interactive*/)
 {
@@ -318,7 +318,7 @@ void stepPhysics(bool /*interactive*/)
 
 void cleanupPhysics(bool /*interactive*/)
 {
-#if WPERLAP_COLLISION_AND_RENDER_WITH_NO_LAG || WPERLAP_COLLISION_AND_RENDER_WITH_ONE_FRAME_LAG
+#if OVERLAP_COLLISION_AND_RENDER_WITH_NO_LAG || OVERLAP_COLLISION_AND_RENDER_WITH_ONE_FRAME_LAG
 	//Close out remainder of previously running scene. If we don't do this, it will be implicitly done
 	//in gScene->release() but a warning will be issued.
 	gScene->fetchCollision(true);

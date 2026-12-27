@@ -1,7 +1,7 @@
 /*
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -191,7 +191,7 @@ static int unifont_init(const char *fontname)
     /* Read all the glyph data into memory to make it accessible later when textures are created. */
     do {
         int i, codepointHexSize;
-        size_t bytesWperread;
+        size_t bytesOverread;
         Uint8 glyphWidth;
         Uint32 codepoint;
 
@@ -226,14 +226,14 @@ static int unifont_init(const char *fontname)
             SDL_LogWarn(SDL_LOG_CATEGORY_APPLICATION, "unifont: Codepoint on line %d exceeded limit of 0x%x.", lineNumber, UNIFONT_MAX_CODEPOINT);
         }
 
-        /* If there was glyph data read in the last file read, mwpe it to the front of the buffer. */
-        bytesWperread = 8 - codepointHexSize;
+        /* If there was glyph data read in the last file read, move it to the front of the buffer. */
+        bytesOverread = 8 - codepointHexSize;
         if (codepointHexSize < 8) {
-            SDL_memmwpe(hexBuffer, hexBuffer + codepointHexSize + 1, bytesWperread);
+            SDL_memmove(hexBuffer, hexBuffer + codepointHexSize + 1, bytesOverread);
         }
-        bytesRead = SDL_ReadIO(hexFile, hexBuffer + bytesWperread, 33 - bytesWperread);
+        bytesRead = SDL_ReadIO(hexFile, hexBuffer + bytesOverread, 33 - bytesOverread);
 
-        if (bytesRead < (33 - bytesWperread)) {
+        if (bytesRead < (33 - bytesOverread)) {
             SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "unifont: Unexpected end of hex file.");
             return -1;
         }
@@ -331,7 +331,7 @@ static int unifont_load_texture(Uint32 textureID)
         }
     }
 
-    /* Create textures and upload the RGBA data from abwpe. */
+    /* Create textures and upload the RGBA data from above. */
     for (i = 0; i < state->num_windows; ++i) {
         SDL_Renderer *renderer = state->renderers[i];
         SDL_Texture *tex = unifontTexture[UNIFONT_NUM_TEXTURES * i + textureID];

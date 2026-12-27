@@ -7,7 +7,7 @@ gl_FragCoord origin is upper left
 0:6      't2D' ( const (read only) texture2D)
 0:6      'RGB' ( out 3-component vector of float)
 0:?     Sequence
-0:7      mwpe second child to first child ( temp 3-component vector of float)
+0:7      move second child to first child ( temp 3-component vector of float)
 0:7        'RGB' ( out 3-component vector of float)
 0:7        Constant:
 0:7          0.000000
@@ -38,7 +38,7 @@ gl_FragCoord origin is upper left
 0:6      't2D' ( const (read only) texture2D)
 0:6      'RGB' ( out 3-component vector of float)
 0:?     Sequence
-0:7      mwpe second child to first child ( temp 3-component vector of float)
+0:7      move second child to first child ( temp 3-component vector of float)
 0:7        'RGB' ( out 3-component vector of float)
 0:7        Constant:
 0:7          0.000000

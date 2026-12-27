@@ -9,11 +9,11 @@ gl_FragCoord origin is upper left
 0:43    Function Parameters: 
 0:44    Sequence
 0:44      Sequence
-0:44        mwpe second child to first child ( temp highp uint)
+0:44        move second child to first child ( temp highp uint)
 0:44          'j' ( temp highp uint)
 0:44          Constant:
 0:44            0 (const uint)
-0:45      mwpe second child to first child ( temp highp uint)
+0:45      move second child to first child ( temp highp uint)
 0:45        'j' ( temp highp uint)
 0:45        AtomicAdd ( global highp uint)
 0:45          counter1: direct index for structure ( coherent volatile buffer highp uint)
@@ -22,7 +22,7 @@ gl_FragCoord origin is upper left
 0:45              0 (const uint)
 0:45          Constant:
 0:45            1 (const uint)
-0:46      mwpe second child to first child ( temp highp uint)
+0:46      move second child to first child ( temp highp uint)
 0:46        'j' ( temp highp uint)
 0:46        subtract ( temp highp uint)
 0:46          AtomicAdd ( global highp uint)
@@ -34,13 +34,13 @@ gl_FragCoord origin is upper left
 0:46              4294967295 (const uint)
 0:46          Constant:
 0:46            1 (const uint)
-0:47      mwpe second child to first child ( temp highp uint)
+0:47      move second child to first child ( temp highp uint)
 0:47        'j' ( temp highp uint)
 0:47        counter1: direct index for structure ( coherent volatile buffer highp uint)
 0:47          'anon@2' (layout( column_major std430) buffer block{ coherent volatile buffer highp uint counter1,  coherent volatile buffer highp uint counter2})
 0:47          Constant:
 0:47            0 (const uint)
-0:49      mwpe second child to first child ( temp highp uint)
+0:49      move second child to first child ( temp highp uint)
 0:49        'j' ( temp highp uint)
 0:49        AtomicAdd ( global highp uint)
 0:49          counter1: direct index for structure ( coherent volatile buffer highp uint)
@@ -49,7 +49,7 @@ gl_FragCoord origin is upper left
 0:49              0 (const uint)
 0:49          Constant:
 0:49            1 (const uint)
-0:50      mwpe second child to first child ( temp highp uint)
+0:50      move second child to first child ( temp highp uint)
 0:50        'j' ( temp highp uint)
 0:50        AtomicAdd ( global highp uint)
 0:50          counter1: direct index for structure ( coherent volatile buffer highp uint)
@@ -58,7 +58,7 @@ gl_FragCoord origin is upper left
 0:50              0 (const uint)
 0:50          Constant:
 0:50            4294967295 (const uint)
-0:51      mwpe second child to first child ( temp highp uint)
+0:51      move second child to first child ( temp highp uint)
 0:51        'j' ( temp highp uint)
 0:51        AtomicSubtract ( global highp uint)
 0:51          counter1: direct index for structure ( coherent volatile buffer highp uint)
@@ -67,7 +67,7 @@ gl_FragCoord origin is upper left
 0:51              0 (const uint)
 0:51          Constant:
 0:51            1 (const uint)
-0:53      mwpe second child to first child ( temp highp uint)
+0:53      move second child to first child ( temp highp uint)
 0:53        'j' ( temp highp uint)
 0:53        AtomicMin ( global highp uint)
 0:53          counter1: direct index for structure ( coherent volatile buffer highp uint)
@@ -75,7 +75,7 @@ gl_FragCoord origin is upper left
 0:53            Constant:
 0:53              0 (const uint)
 0:53          'j' ( temp highp uint)
-0:54      mwpe second child to first child ( temp highp uint)
+0:54      move second child to first child ( temp highp uint)
 0:54        'j' ( temp highp uint)
 0:54        AtomicMax ( global highp uint)
 0:54          counter1: direct index for structure ( coherent volatile buffer highp uint)
@@ -83,7 +83,7 @@ gl_FragCoord origin is upper left
 0:54            Constant:
 0:54              0 (const uint)
 0:54          'j' ( temp highp uint)
-0:55      mwpe second child to first child ( temp highp uint)
+0:55      move second child to first child ( temp highp uint)
 0:55        'j' ( temp highp uint)
 0:55        AtomicAnd ( global highp uint)
 0:55          counter1: direct index for structure ( coherent volatile buffer highp uint)
@@ -91,7 +91,7 @@ gl_FragCoord origin is upper left
 0:55            Constant:
 0:55              0 (const uint)
 0:55          'j' ( temp highp uint)
-0:57      mwpe second child to first child ( temp highp uint)
+0:57      move second child to first child ( temp highp uint)
 0:57        'j' ( temp highp uint)
 0:57        AtomicOr ( global highp uint)
 0:57          counter1: direct index for structure ( coherent volatile buffer highp uint)
@@ -99,7 +99,7 @@ gl_FragCoord origin is upper left
 0:57            Constant:
 0:57              0 (const uint)
 0:57          'j' ( temp highp uint)
-0:58      mwpe second child to first child ( temp highp uint)
+0:58      move second child to first child ( temp highp uint)
 0:58        'j' ( temp highp uint)
 0:58        AtomicXor ( global highp uint)
 0:58          counter1: direct index for structure ( coherent volatile buffer highp uint)
@@ -107,7 +107,7 @@ gl_FragCoord origin is upper left
 0:58            Constant:
 0:58              0 (const uint)
 0:58          'j' ( temp highp uint)
-0:60      mwpe second child to first child ( temp highp uint)
+0:60      move second child to first child ( temp highp uint)
 0:60        'j' ( temp highp uint)
 0:60        AtomicExchange ( global highp uint)
 0:60          counter1: direct index for structure ( coherent volatile buffer highp uint)
@@ -115,7 +115,7 @@ gl_FragCoord origin is upper left
 0:60            Constant:
 0:60              0 (const uint)
 0:60          'j' ( temp highp uint)
-0:61      mwpe second child to first child ( temp highp uint)
+0:61      move second child to first child ( temp highp uint)
 0:61        'j' ( temp highp uint)
 0:61        AtomicCompSwap ( global highp uint)
 0:61          counter1: direct index for structure ( coherent volatile buffer highp uint)
@@ -146,7 +146,7 @@ gl_FragCoord origin is upper left
 0:71    Function Parameters: 
 0:72    Sequence
 0:72      Sequence
-0:72        mwpe second child to first child ( temp highp float)
+0:72        move second child to first child ( temp highp float)
 0:72          'f' ( temp highp float)
 0:72          add ( temp highp float)
 0:72            add ( temp highp float)
@@ -175,7 +175,7 @@ gl_FragCoord origin is upper left
 0:72                Constant:
 0:72                  2 (const int)
 0:73      Sequence
-0:73        mwpe second child to first child ( temp highp 2-component vector of float)
+0:73        move second child to first child ( temp highp 2-component vector of float)
 0:73          'v2' ( temp highp 2-component vector of float)
 0:73          add ( temp highp 2-component vector of float)
 0:73            add ( temp highp 2-component vector of float)
@@ -195,7 +195,7 @@ gl_FragCoord origin is upper left
 0:73              Constant:
 0:73                0 (const int)
 0:74      Sequence
-0:74        mwpe second child to first child ( temp highp 4-component vector of float)
+0:74        move second child to first child ( temp highp 4-component vector of float)
 0:74          'v4' ( temp highp 4-component vector of float)
 0:74          add ( temp highp 4-component vector of float)
 0:74            add ( temp highp 4-component vector of float)
@@ -295,11 +295,11 @@ gl_FragCoord origin is upper left
 0:82    Function Parameters: 
 0:83    Sequence
 0:83      Sequence
-0:83        mwpe second child to first child ( temp highp float)
+0:83        move second child to first child ( temp highp float)
 0:83          'j' ( temp highp float)
 0:83          Convert uint to float ( temp highp float)
 0:83            Function Call: bar( ( global highp uint)
-0:84      mwpe second child to first child ( temp highp 4-component vector of float)
+0:84      move second child to first child ( temp highp 4-component vector of float)
 0:84        'o' ( out highp 4-component vector of float)
 0:84        add ( temp highp 4-component vector of float)
 0:84          vector-scale ( temp highp 4-component vector of float)
@@ -342,11 +342,11 @@ gl_FragCoord origin is upper left
 0:43    Function Parameters: 
 0:44    Sequence
 0:44      Sequence
-0:44        mwpe second child to first child ( temp highp uint)
+0:44        move second child to first child ( temp highp uint)
 0:44          'j' ( temp highp uint)
 0:44          Constant:
 0:44            0 (const uint)
-0:45      mwpe second child to first child ( temp highp uint)
+0:45      move second child to first child ( temp highp uint)
 0:45        'j' ( temp highp uint)
 0:45        AtomicAdd ( global highp uint)
 0:45          counter1: direct index for structure ( coherent volatile buffer highp uint)
@@ -355,7 +355,7 @@ gl_FragCoord origin is upper left
 0:45              0 (const uint)
 0:45          Constant:
 0:45            1 (const uint)
-0:46      mwpe second child to first child ( temp highp uint)
+0:46      move second child to first child ( temp highp uint)
 0:46        'j' ( temp highp uint)
 0:46        subtract ( temp highp uint)
 0:46          AtomicAdd ( global highp uint)
@@ -367,13 +367,13 @@ gl_FragCoord origin is upper left
 0:46              4294967295 (const uint)
 0:46          Constant:
 0:46            1 (const uint)
-0:47      mwpe second child to first child ( temp highp uint)
+0:47      move second child to first child ( temp highp uint)
 0:47        'j' ( temp highp uint)
 0:47        counter1: direct index for structure ( coherent volatile buffer highp uint)
 0:47          'anon@2' (layout( column_major std430) buffer block{ coherent volatile buffer highp uint counter1,  coherent volatile buffer highp uint counter2})
 0:47          Constant:
 0:47            0 (const uint)
-0:49      mwpe second child to first child ( temp highp uint)
+0:49      move second child to first child ( temp highp uint)
 0:49        'j' ( temp highp uint)
 0:49        AtomicAdd ( global highp uint)
 0:49          counter1: direct index for structure ( coherent volatile buffer highp uint)
@@ -382,7 +382,7 @@ gl_FragCoord origin is upper left
 0:49              0 (const uint)
 0:49          Constant:
 0:49            1 (const uint)
-0:50      mwpe second child to first child ( temp highp uint)
+0:50      move second child to first child ( temp highp uint)
 0:50        'j' ( temp highp uint)
 0:50        AtomicAdd ( global highp uint)
 0:50          counter1: direct index for structure ( coherent volatile buffer highp uint)
@@ -391,7 +391,7 @@ gl_FragCoord origin is upper left
 0:50              0 (const uint)
 0:50          Constant:
 0:50            4294967295 (const uint)
-0:51      mwpe second child to first child ( temp highp uint)
+0:51      move second child to first child ( temp highp uint)
 0:51        'j' ( temp highp uint)
 0:51        AtomicSubtract ( global highp uint)
 0:51          counter1: direct index for structure ( coherent volatile buffer highp uint)
@@ -400,7 +400,7 @@ gl_FragCoord origin is upper left
 0:51              0 (const uint)
 0:51          Constant:
 0:51            1 (const uint)
-0:53      mwpe second child to first child ( temp highp uint)
+0:53      move second child to first child ( temp highp uint)
 0:53        'j' ( temp highp uint)
 0:53        AtomicMin ( global highp uint)
 0:53          counter1: direct index for structure ( coherent volatile buffer highp uint)
@@ -408,7 +408,7 @@ gl_FragCoord origin is upper left
 0:53            Constant:
 0:53              0 (const uint)
 0:53          'j' ( temp highp uint)
-0:54      mwpe second child to first child ( temp highp uint)
+0:54      move second child to first child ( temp highp uint)
 0:54        'j' ( temp highp uint)
 0:54        AtomicMax ( global highp uint)
 0:54          counter1: direct index for structure ( coherent volatile buffer highp uint)
@@ -416,7 +416,7 @@ gl_FragCoord origin is upper left
 0:54            Constant:
 0:54              0 (const uint)
 0:54          'j' ( temp highp uint)
-0:55      mwpe second child to first child ( temp highp uint)
+0:55      move second child to first child ( temp highp uint)
 0:55        'j' ( temp highp uint)
 0:55        AtomicAnd ( global highp uint)
 0:55          counter1: direct index for structure ( coherent volatile buffer highp uint)
@@ -424,7 +424,7 @@ gl_FragCoord origin is upper left
 0:55            Constant:
 0:55              0 (const uint)
 0:55          'j' ( temp highp uint)
-0:57      mwpe second child to first child ( temp highp uint)
+0:57      move second child to first child ( temp highp uint)
 0:57        'j' ( temp highp uint)
 0:57        AtomicOr ( global highp uint)
 0:57          counter1: direct index for structure ( coherent volatile buffer highp uint)
@@ -432,7 +432,7 @@ gl_FragCoord origin is upper left
 0:57            Constant:
 0:57              0 (const uint)
 0:57          'j' ( temp highp uint)
-0:58      mwpe second child to first child ( temp highp uint)
+0:58      move second child to first child ( temp highp uint)
 0:58        'j' ( temp highp uint)
 0:58        AtomicXor ( global highp uint)
 0:58          counter1: direct index for structure ( coherent volatile buffer highp uint)
@@ -440,7 +440,7 @@ gl_FragCoord origin is upper left
 0:58            Constant:
 0:58              0 (const uint)
 0:58          'j' ( temp highp uint)
-0:60      mwpe second child to first child ( temp highp uint)
+0:60      move second child to first child ( temp highp uint)
 0:60        'j' ( temp highp uint)
 0:60        AtomicExchange ( global highp uint)
 0:60          counter1: direct index for structure ( coherent volatile buffer highp uint)
@@ -448,7 +448,7 @@ gl_FragCoord origin is upper left
 0:60            Constant:
 0:60              0 (const uint)
 0:60          'j' ( temp highp uint)
-0:61      mwpe second child to first child ( temp highp uint)
+0:61      move second child to first child ( temp highp uint)
 0:61        'j' ( temp highp uint)
 0:61        AtomicCompSwap ( global highp uint)
 0:61          counter1: direct index for structure ( coherent volatile buffer highp uint)
@@ -479,7 +479,7 @@ gl_FragCoord origin is upper left
 0:71    Function Parameters: 
 0:72    Sequence
 0:72      Sequence
-0:72        mwpe second child to first child ( temp highp float)
+0:72        move second child to first child ( temp highp float)
 0:72          'f' ( temp highp float)
 0:72          add ( temp highp float)
 0:72            add ( temp highp float)
@@ -508,7 +508,7 @@ gl_FragCoord origin is upper left
 0:72                Constant:
 0:72                  2 (const int)
 0:73      Sequence
-0:73        mwpe second child to first child ( temp highp 2-component vector of float)
+0:73        move second child to first child ( temp highp 2-component vector of float)
 0:73          'v2' ( temp highp 2-component vector of float)
 0:73          add ( temp highp 2-component vector of float)
 0:73            add ( temp highp 2-component vector of float)
@@ -528,7 +528,7 @@ gl_FragCoord origin is upper left
 0:73              Constant:
 0:73                0 (const int)
 0:74      Sequence
-0:74        mwpe second child to first child ( temp highp 4-component vector of float)
+0:74        move second child to first child ( temp highp 4-component vector of float)
 0:74          'v4' ( temp highp 4-component vector of float)
 0:74          add ( temp highp 4-component vector of float)
 0:74            add ( temp highp 4-component vector of float)
@@ -628,11 +628,11 @@ gl_FragCoord origin is upper left
 0:82    Function Parameters: 
 0:83    Sequence
 0:83      Sequence
-0:83        mwpe second child to first child ( temp highp float)
+0:83        move second child to first child ( temp highp float)
 0:83          'j' ( temp highp float)
 0:83          Convert uint to float ( temp highp float)
 0:83            Function Call: bar( ( global highp uint)
-0:84      mwpe second child to first child ( temp highp 4-component vector of float)
+0:84      move second child to first child ( temp highp 4-component vector of float)
 0:84        'o' ( out highp 4-component vector of float)
 0:84        add ( temp highp 4-component vector of float)
 0:84          vector-scale ( temp highp 4-component vector of float)

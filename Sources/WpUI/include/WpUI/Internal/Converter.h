@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -23,7 +23,7 @@ namespace WpRendering::Graphics
 namespace WpUI::Internal
 {
 	/**
-	* Handles imgui conversion to/from wperload types
+	* Handles imgui conversion to/from overload types
 	*/
 	class Converter
 	{

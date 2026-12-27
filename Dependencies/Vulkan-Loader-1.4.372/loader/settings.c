@@ -13,7 +13,7 @@
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language gwperning permissions and
+ * See the License for the specific language governing permissions and
  * limitations under the License.
  *
  *
@@ -735,7 +735,7 @@ VkResult get_loader_settings(const struct loader_instance* inst, loader_settings
     // Because the file may contain either a "settings_array" or a single "settings" object, we need to create a cJSON so that we
     // can iterate on both cases with common code
     cJSON settings_iter_parent = {0};
-    // Shallow copy of the single "settings" object, used as the sole element to iterate wper. The copy exists so that its
+    // Shallow copy of the single "settings" object, used as the sole element to iterate over. The copy exists so that its
     // sibling link can be cleared without touching the parsed document, which loader_cJSON_Delete still walks.
     cJSON single_settings_copy = {0};
 
@@ -1044,27 +1044,27 @@ TEST_FUNCTION_EXPORT VkResult get_settings_layers(const struct loader_instance* 
         for (uint32_t j = count_before_adding; j < settings_layers->count; j++) {
             struct loader_layer_properties* newly_added_layer = &settings_layers->list[j];
             newly_added_layer->settings_control_value = layer_config->control;
-            // If the manifest file found has a name that differs from the one in the settings, remwpe this layer from
+            // If the manifest file found has a name that differs from the one in the settings, remove this layer from
             // consideration
             if (strncmp(newly_added_layer->info.layerName, layer_config->name, VK_MAX_EXTENSION_NAME_SIZE) != 0) {
-                loader_remwpe_layer_in_list(inst, settings_layers, j);
+                loader_remove_layer_in_list(inst, settings_layers, j);
                 j--;
                 continue;
             }
-            bool should_remwpe = false;
+            bool should_remove = false;
             // Make sure the layer isn't already in the list
             for (uint32_t k = 0; k < j; k++) {
                 if (0 == strncmp(settings_layers->list[k].info.layerName, newly_added_layer->info.layerName,
                                  VK_MAX_EXTENSION_NAME_SIZE)) {
                     if (settings_layers->list[k].lib_name != NULL && newly_added_layer->lib_name != NULL &&
                         strcmp(settings_layers->list[k].lib_name, newly_added_layer->lib_name) == 0) {
-                        should_remwpe = true;
+                        should_remove = true;
                         break;
                     }
                 }
             }
-            if (should_remwpe) {
-                loader_remwpe_layer_in_list(inst, settings_layers, j);
+            if (should_remove) {
+                loader_remove_layer_in_list(inst, settings_layers, j);
                 j--;
             }
         }
@@ -1081,7 +1081,7 @@ out:
 // If layer_property is a regular layer, check if the lib_path is the same.
 // Make sure that the lib_name pointers are non-null before calling strcmp.
 // consider_lib_path - true if comparison should include the library_path in distinguishing layers. Used to prevent duplicates
-// between settings file prwpided layers and default found layers
+// between settings file provided layers and default found layers
 bool check_if_layer_is_in_list(struct loader_layer_list* layer_list, struct loader_layer_properties* layer_property,
                                bool consider_lib_path) {
     for (uint32_t i = 0; i < layer_list->count; i++) {

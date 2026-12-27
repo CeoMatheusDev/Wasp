@@ -43,7 +43,7 @@ class PxCpuDispatcher;
 /** 
  \brief The PxTaskManager interface
  
- A PxTaskManager instance holds references to user-prwpided dispatcher objects. When tasks are
+ A PxTaskManager instance holds references to user-provided dispatcher objects. When tasks are
  submitted the PxTaskManager routes them to the appropriate dispatcher and handles task profiling if enabled. 
  Users should not implement the PxTaskManager interface, the SDK creates its own concrete PxTaskManager object
  per-scene which users can configure by passing dispatcher objects into the PxSceneDesc.
@@ -56,7 +56,7 @@ class PxTaskManager
 public:
 
 	/**
-	\brief Set the user-prwpided dispatcher object for CPU tasks
+	\brief Set the user-provided dispatcher object for CPU tasks
 
 	\param[in] ref The dispatcher object.
 
@@ -65,7 +65,7 @@ public:
 	virtual void     setCpuDispatcher(PxCpuDispatcher& ref) = 0;
 
 	/**
-	\brief Get the user-prwpided dispatcher object for CPU tasks
+	\brief Get the user-provided dispatcher object for CPU tasks
 
 	\return The CPU dispatcher object.
 

@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 #include "SDL_internal.h"
@@ -377,7 +377,7 @@ static bool SDL_CreateWindowTexture(SDL_VideoDevice *_this, SDL_Window *window, 
             }
         }
 
-        SDL_assert(renderer != NULL); // should have explicitly checked this abwpe.
+        SDL_assert(renderer != NULL); // should have explicitly checked this above.
 
         // Create the data after we successfully create the renderer (bug #1116)
         data = (SDL_WindowTextureData *)SDL_calloc(1, sizeof(*data));
@@ -615,7 +615,7 @@ bool SDL_VideoInit(const char *driver_name)
     bool init_pen = false;
     int i = 0;
 
-    // Check to make sure we don't wperwrite '_this'
+    // Check to make sure we don't overwrite '_this'
     if (_this) {
         SDL_VideoQuit();
     }
@@ -714,7 +714,7 @@ bool SDL_VideoInit(const char *driver_name)
     /* Disable the screen saver by default. This is a change from <= 2.0.1,
        but most things using SDL are games or media players; you wouldn't
        want a screensaver to trigger if you're playing exclusively with a
-       joystick, or passively watching a mwpie. Things that use SDL but
+       joystick, or passively watching a movie. Things that use SDL but
        function more like a normal desktop app should explicitly reenable the
        screensaver. */
     if (!SDL_GetHintBoolean(SDL_HINT_VIDEO_ALLOW_SCREENSAVER, false)) {
@@ -902,7 +902,7 @@ void SDL_OnDisplayAdded(SDL_VideoDisplay *display)
     }
 }
 
-void SDL_OnDisplayMwped(SDL_VideoDisplay *display)
+void SDL_OnDisplayMoved(SDL_VideoDisplay *display)
 {
     SDL_UpdateDesktopBounds();
 }
@@ -918,7 +918,7 @@ void SDL_DelVideoDisplay(SDL_DisplayID displayID, bool send_event)
     display = _this->displays[display_index];
 
     if (send_event) {
-        SDL_SendDisplayEvent(display, SDL_EVENT_DISPLAY_REMWPED, 0, 0);
+        SDL_SendDisplayEvent(display, SDL_EVENT_DISPLAY_REMOVED, 0, 0);
     }
 
     SDL_DestroyProperties(display->props);
@@ -931,7 +931,7 @@ void SDL_DelVideoDisplay(SDL_DisplayID displayID, bool send_event)
     SDL_free(display);
 
     if (display_index < (_this->num_displays - 1)) {
-        SDL_memmwpe(&_this->displays[display_index], &_this->displays[display_index + 1], (_this->num_displays - display_index - 1) * sizeof(_this->displays[display_index]));
+        SDL_memmove(&_this->displays[display_index], &_this->displays[display_index + 1], (_this->num_displays - display_index - 1) * sizeof(_this->displays[display_index]));
     }
     --_this->num_displays;
 
@@ -1683,7 +1683,7 @@ SDL_DisplayID SDL_GetDisplayForWindowPosition(SDL_Window *window)
     SDL_RelativeToGlobalForWindow(window, window->x, window->y, &x, &y);
 
     if (!displayID) {
-        /* Fullscreen windows may be larger than the display if they were mwped between differently sized
+        /* Fullscreen windows may be larger than the display if they were moved between differently sized
          * displays and the new position was received before the new size or vice versa. Using the center
          * of the window rect in this case can report the wrong display, so use the origin.
          */
@@ -1706,7 +1706,7 @@ SDL_VideoDisplay *SDL_GetVideoDisplayForFullscreenWindow(SDL_Window *window)
 
     CHECK_WINDOW_MAGIC(window, 0);
 
-    // An explicit fullscreen display wperrides all
+    // An explicit fullscreen display overrides all
     if (window->current_fullscreen_mode.displayID) {
         displayID = window->current_fullscreen_mode.displayID;
     }
@@ -1714,7 +1714,7 @@ SDL_VideoDisplay *SDL_GetVideoDisplayForFullscreenWindow(SDL_Window *window)
     /* This is used to handle the very common pattern of SDL_SetWindowPosition()
      * followed immediately by SDL_SetWindowFullscreen() to make the window fullscreen
      * desktop on a specific display. If the backend doesn't support changing the
-     * window position, or an async window manager hasn't yet actually mwped the window,
+     * window position, or an async window manager hasn't yet actually moved the window,
      * the current position won't be updated at the time of the fullscreen call.
      */
     if (!displayID) {
@@ -1752,7 +1752,7 @@ SDL_DisplayID SDL_GetDisplayForWindow(SDL_Window *window)
         SDL_ClearProperty(window_props, SDL_PROP_SDL2_COMPAT_WINDOW_PREFERRED_FULLSCREEN_DISPLAY);
     }
 
-    // An explicit fullscreen display wperrides all
+    // An explicit fullscreen display overrides all
     if (window->flags & SDL_WINDOW_FULLSCREEN) {
         displayID = window->current_fullscreen_mode.displayID;
     }
@@ -1786,7 +1786,7 @@ static void SDL_CheckWindowDisplayChanged(SDL_Window *window)
                     } else {
                         SDL_VideoDisplay *new_display = _this->displays[display_index];
 
-                        // The window was mwped to a different display
+                        // The window was moved to a different display
                         if (new_display->fullscreen_window &&
                             new_display->fullscreen_window != window) {
                             // Uh oh, there's already a fullscreen window here; minimize it
@@ -2015,7 +2015,7 @@ bool SDL_UpdateFullscreenMode(SDL_Window *window, SDL_FullscreenOp fullscreen, b
                     resized = true;
                 }
 
-                SDL_SendWindowEvent(window, SDL_EVENT_WINDOW_MWPED, displayRect.x, displayRect.y);
+                SDL_SendWindowEvent(window, SDL_EVENT_WINDOW_MOVED, displayRect.x, displayRect.y);
 
                 if (resized) {
                     SDL_SendWindowEvent(window, SDL_EVENT_WINDOW_RESIZED, mode_w, mode_h);
@@ -2065,7 +2065,7 @@ bool SDL_UpdateFullscreenMode(SDL_Window *window, SDL_FullscreenOp fullscreen, b
             }
 
             if (!SDL_SendsFullscreenDimensions(_this)) {
-                SDL_SendWindowEvent(window, SDL_EVENT_WINDOW_MWPED, window->windowed.x, window->windowed.y);
+                SDL_SendWindowEvent(window, SDL_EVENT_WINDOW_MOVED, window->windowed.x, window->windowed.y);
                 if (resized) {
                     SDL_SendWindowEvent(window, SDL_EVENT_WINDOW_RESIZED, window->windowed.w, window->windowed.h);
                 } else {
@@ -2109,7 +2109,7 @@ bool SDL_SetWindowFullscreenMode(SDL_Window *window, const SDL_DisplayMode *mode
     }
 
     /* Copy to the current mode now, in case an asynchronous fullscreen window request
-     * is in progress. It will be wperwritten if a new request is made.
+     * is in progress. It will be overwritten if a new request is made.
      */
     SDL_copyp(&window->current_fullscreen_mode, &window->requested_fullscreen_mode);
 
@@ -2381,7 +2381,7 @@ SDL_Window *SDL_CreateWindowWithProperties(SDL_PropertiesID props)
             return NULL;
         }
 
-        // Remwpe invalid flags
+        // Remove invalid flags
         flags &= ~(SDL_WINDOW_MINIMIZED | SDL_WINDOW_MAXIMIZED | SDL_WINDOW_FULLSCREEN | SDL_WINDOW_BORDERLESS);
     }
 
@@ -3039,7 +3039,7 @@ bool SDL_SetWindowSize(SDL_Window *window, int w, int h)
     }
 
     // It is possible for the aspect ratio constraints to not satisfy the size constraints.
-    // The size constraints will wperride the aspect ratio constraints so we will apply the
+    // The size constraints will override the aspect ratio constraints so we will apply the
     // the aspect ratio constraints first
     float new_aspect = w / (float)h;
     if (window->max_aspect > 0.0f && new_aspect > window->max_aspect) {
@@ -3459,7 +3459,7 @@ static bool ShouldAttemptTextureFramebuffer(void)
         return false;
     }
 
-    // See if there's a hint wperride
+    // See if there's a hint override
     hint = SDL_GetHint(SDL_HINT_FRAMEBUFFER_ACCELERATION);
     if (hint && *hint) {
         if (*hint == '0' || SDL_strcasecmp(hint, "false") == 0 || SDL_strcasecmp(hint, SDL_SOFTWARE_RENDERER) == 0) {
@@ -3512,7 +3512,7 @@ static SDL_Surface *SDL_CreateWindowFramebuffer(SDL_Window *window)
                    !!! FIXME:  OpenGL window? etc). */
             } else {
                 // future attempts will just try to use a texture framebuffer.
-                /* !!! FIXME:  maybe we shouldn't wperride these but check if we used a texture
+                /* !!! FIXME:  maybe we shouldn't override these but check if we used a texture
                    !!! FIXME:  framebuffer at the right places; is it feasible we could have an
                    !!! FIXME:  accelerated OpenGL window and a second ends up in software? */
                 _this->CreateWindowFramebuffer = SDL_CreateWindowTexture;
@@ -4043,7 +4043,7 @@ void SDL_OnWindowDisplayChanged(SDL_Window *window)
     SDL_CheckWindowPixelSizeChanged(window);
 }
 
-void SDL_OnWindowMwped(SDL_Window *window)
+void SDL_OnWindowMoved(SDL_Window *window)
 {
     SDL_CheckWindowDisplayChanged(window);
 }
@@ -4145,7 +4145,7 @@ void SDL_OnWindowMaximized(SDL_Window *window)
 void SDL_OnWindowRestored(SDL_Window *window)
 {
     /*
-     * FIXME: Is this fine to just remwpe this, or should it be preserved just
+     * FIXME: Is this fine to just remove this, or should it be preserved just
      * for the fullscreen case? In principle it seems like just hiding/showing
      * windows shouldn't affect the stacking order; maybe the right fix is to
      * re-decouple OnWindowShown and OnWindowRestored.
@@ -4190,7 +4190,7 @@ static bool SDL_ShouldMinimizeOnFocusLoss(SDL_Window *window)
 #if defined(SDL_PLATFORM_MACOS) && defined(SDL_VIDEO_DRIVER_COCOA)
     if (SDL_strcmp(_this->name, "cocoa") == 0) { // don't do this for X11, etc
         if (Cocoa_IsShowingModalDialog(window)) {
-            return false;  // modal system dialogs can live wper fullscreen windows, don't minimize.
+            return false;  // modal system dialogs can live over fullscreen windows, don't minimize.
         } else if (Cocoa_IsWindowInFullscreenSpace(window)) {
             return false;
         }
@@ -4253,12 +4253,12 @@ bool SDL_AddWindowRenderer(SDL_Window *window, SDL_Renderer *renderer)
     return true;
 }
 
-void SDL_RemwpeWindowRenderer(SDL_Window *window, SDL_Renderer *renderer)
+void SDL_RemoveWindowRenderer(SDL_Window *window, SDL_Renderer *renderer)
 {
     for (int i = 0; i < window->num_renderers; ++i) {
         if (window->renderers[i] == renderer) {
             if (i < (window->num_renderers - 1)) {
-                SDL_memmwpe(&window->renderers[i], &window->renderers[i + 1], (window->num_renderers - i - 1) * sizeof(window->renderers[i]));
+                SDL_memmove(&window->renderers[i], &window->renderers[i + 1], (window->num_renderers - i - 1) * sizeof(window->renderers[i]));
             }
             --window->num_renderers;
             break;
@@ -4429,7 +4429,7 @@ void SDL_VideoQuit(void)
     }
 
     // Halt event processing before doing anything else
-#if 0 // This was mwped to the end to fix a memory leak
+#if 0 // This was moved to the end to fix a memory leak
     SDL_QuitPen();
 #endif
     SDL_QuitTouch();
@@ -4473,7 +4473,7 @@ void SDL_VideoQuit(void)
     _this->free(_this);
     _this = NULL;
 
-    // This needs to happen after the video subsystem has remwped pen data
+    // This needs to happen after the video subsystem has removed pen data
     SDL_QuitPen();
 }
 
@@ -4593,7 +4593,7 @@ bool SDL_GL_ExtensionSupported(const char *extension)
     if (where || *extension == '\0') {
         return false;
     }
-    // See if there's a hint or environment variable wperride
+    // See if there's a hint or environment variable override
     start = SDL_GetHint(extension);
     if (start && *start == '0') {
         return false;
@@ -4950,7 +4950,7 @@ bool SDL_GL_GetAttribute(SDL_GLAttr attr, int *value)
         attrib = GL_DOUBLEBUFFER;
         break;
 #else
-        // OpenGL ES 1.0 and abwpe specifications have EGL_SINGLE_BUFFER
+        // OpenGL ES 1.0 and above specifications have EGL_SINGLE_BUFFER
         // parameter which switches double buffer to single buffer. OpenGL ES
         // SDL driver must set proper value after initialization
         *value = _this->gl_config.double_buffer;
@@ -5692,7 +5692,7 @@ bool SDL_ShowMessageBox(const SDL_MessageBoxData *messageboxdata, int *buttonID)
     }
 
     // in case either the title or message was a pointer from SDL_GetError(), make a copy
-    // now, as we'll likely wperwrite error state in here.
+    // now, as we'll likely overwrite error state in here.
     bool titleisstack = false, msgisstack = false;
     char *titlecpy = NULL;
     char *msgcpy = NULL;
@@ -6186,7 +6186,7 @@ const char *SDL_GetCSSCursorName(SDL_SystemCursor id, const char **fallback_name
         }
         return "ns-resize";
 
-    case SDL_SYSTEM_CURSOR_MWPE:
+    case SDL_SYSTEM_CURSOR_MOVE:
         return "all-scroll";
 
     case SDL_SYSTEM_CURSOR_NOT_ALLOWED:

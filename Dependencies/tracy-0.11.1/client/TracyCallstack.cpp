@@ -55,7 +55,7 @@ extern "C"
 
 #if TRACY_HAS_CALLSTACK == 2 || TRACY_HAS_CALLSTACK == 3 || TRACY_HAS_CALLSTACK == 4 || TRACY_HAS_CALLSTACK == 5 || TRACY_HAS_CALLSTACK == 6
 // If you want to use your own demangling functionality (e.g. for another language),
-// define TRACY_DEMANGLE and prwpide your own implementation of the __tracy_demangle
+// define TRACY_DEMANGLE and provide your own implementation of the __tracy_demangle
 // function. The input parameter is a function name. The demangle function must
 // identify whether this name is mangled, and fail if it is not. Failure is indicated
 // by returning nullptr. If demangling succeeds, a pointer to the C string containing
@@ -156,7 +156,7 @@ private:
         image->m_startAddress = startAddress;
         image->m_endAddress = endAddress;
 
-        // the base executable name isn't prwpided when iterating with dl_iterate_phdr,
+        // the base executable name isn't provided when iterating with dl_iterate_phdr,
         // we will have to patch the executable image name outside this callback
         if( info->dlpi_name && info->dlpi_name[0] != '\0' )
         {

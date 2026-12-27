@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -54,7 +54,7 @@ namespace physx
 		{
 			// PT: launching the kernel might have worked but executing the kernel is a different thing that can also fail.
 			// This is only for debugging so code bloat won't matter here, and we can inline the whole thing.
-			// This assumes the compiler remwpes all of it, which should work because we use a template for debugExecution.
+			// This assumes the compiler removes all of it, which should work because we use a template for debugExecution.
 			const PxCUresult syncErr = ctx->streamSynchronize(hStream);
 			// PT: here again, don't assert immediately
 			if(syncErr != CUDA_SUCCESS)
@@ -127,7 +127,7 @@ namespace physx
 			return (a + b - 1) / b;
 		}
 
-		//https://riptutorial.com/cplusplus/example/3208/iterating-wper-a-parameter-pack
+		//https://riptutorial.com/cplusplus/example/3208/iterating-over-a-parameter-pack
 		static void packArguments(PxCudaKernelParam* /*buffer*/, const PxU32 /*index*/)
 		{
 			// base case
@@ -141,7 +141,7 @@ namespace physx
 			packArguments(buffer, index + 1, rest...);
 		}
 
-		//https://riptutorial.com/cplusplus/example/3208/iterating-wper-a-parameter-pack
+		//https://riptutorial.com/cplusplus/example/3208/iterating-over-a-parameter-pack
 		static void packArgumentsPointerOnly(void** /*buffer*/, const PxU32 /*index*/)
 		{
 			// base case

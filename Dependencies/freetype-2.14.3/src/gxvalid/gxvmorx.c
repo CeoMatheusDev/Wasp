@@ -67,7 +67,7 @@
       GXV_Validate_Func  func;
 
       FT_ULong  length;
-      FT_ULong  cwperage;
+      FT_ULong  coverage;
 #ifdef GXV_LOAD_UNUSED_VARS
       FT_ULong  subFeatureFlags;
 #endif
@@ -77,7 +77,7 @@
 
       GXV_LIMIT_CHECK( 4 + 4 + 4 );
       length          = FT_NEXT_ULONG( p );
-      cwperage        = FT_NEXT_ULONG( p );
+      coverage        = FT_NEXT_ULONG( p );
 #ifdef GXV_LOAD_UNUSED_VARS
       subFeatureFlags = FT_NEXT_ULONG( p );
 #else
@@ -87,12 +87,12 @@
       GXV_TRACE(( "validating chain subtable %d/%d (%lu bytes)\n",
                   i + 1, nSubtables, length ));
 
-      type = cwperage & 0x0007;
+      type = coverage & 0x0007;
       rest = length - ( 4 + 4 + 4 );
       GXV_LIMIT_CHECK( rest );
 
-      /* morx cwperage consists of mort_cwperage & 16bit padding */
-      gxv_mort_cwperage_validate( (FT_UShort)( ( cwperage >> 16 ) | cwperage ),
+      /* morx coverage consists of mort_coverage & 16bit padding */
+      gxv_mort_coverage_validate( (FT_UShort)( ( coverage >> 16 ) | coverage ),
                                   gxvalid );
       if ( type > 5 )
         FT_INVALID_FORMAT;

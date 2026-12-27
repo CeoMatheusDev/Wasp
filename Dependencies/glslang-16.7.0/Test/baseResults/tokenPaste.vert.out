@@ -13,17 +13,17 @@ ERROR: 8 compilation errors.  No code generated.
 Shader version: 450
 ERROR: node is still EOpNull!
 0:52  Sequence
-0:52    mwpe second child to first child ( temp int)
+0:52    move second child to first child ( temp int)
 0:52      'a' ( global int)
 0:52      Constant:
 0:52        11 (const int)
 0:70  Sequence
-0:70    mwpe second child to first child ( temp int)
+0:70    move second child to first child ( temp int)
 0:70      'cop' ( global int)
 0:70      Constant:
 0:70        160 (const int)
 0:71  Sequence
-0:71    mwpe second child to first child ( temp bool)
+0:71    move second child to first child ( temp bool)
 0:71      'dop' ( global bool)
 0:71      Constant:
 0:71        true (const bool)
@@ -31,7 +31,7 @@ ERROR: node is still EOpNull!
 0:75    Function Parameters: 
 0:77    Sequence
 0:77      Sequence
-0:77        mwpe second child to first child ( temp int)
+0:77        move second child to first child ( temp int)
 0:77          'e' ( temp int)
 0:77          Constant:
 0:77            16 (const int)
@@ -40,7 +40,7 @@ ERROR: node is still EOpNull!
 0:78        Constant:
 0:78          2 (const int)
 0:81      Sequence
-0:81        mwpe second child to first child ( temp bool)
+0:81        move second child to first child ( temp bool)
 0:81          'f' ( temp bool)
 0:81          Compare Greater Than ( temp bool)
 0:81            'e' ( temp int)
@@ -80,17 +80,17 @@ ERROR: Linking vertex stage: Missing entry point: Each stage requires one entry 
 Shader version: 450
 ERROR: node is still EOpNull!
 0:52  Sequence
-0:52    mwpe second child to first child ( temp int)
+0:52    move second child to first child ( temp int)
 0:52      'a' ( global int)
 0:52      Constant:
 0:52        11 (const int)
 0:70  Sequence
-0:70    mwpe second child to first child ( temp int)
+0:70    move second child to first child ( temp int)
 0:70      'cop' ( global int)
 0:70      Constant:
 0:70        160 (const int)
 0:71  Sequence
-0:71    mwpe second child to first child ( temp bool)
+0:71    move second child to first child ( temp bool)
 0:71      'dop' ( global bool)
 0:71      Constant:
 0:71        true (const bool)

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -15,8 +15,8 @@ namespace physx
 {
 #endif
 
-// These types have been deprecated (remwped) in PhysX 3.4. We typedef them to the new types here for easy migration from 3.3 to 3.4.
-// We will not remwpe these aliases for convenience.
+// These types have been deprecated (removed) in PhysX 3.4. We typedef them to the new types here for easy migration from 3.3 to 3.4.
+// We will not remove these aliases for convenience.
 typedef PxQueryHit				PxSceneQueryHit;
 typedef PxQueryFilterData		PxSceneQueryFilterData;
 typedef PxQueryFilterCallback	PxSceneQueryFilterCallback;
@@ -27,8 +27,8 @@ typedef PxHitFlags				PxSceneQueryFlags;
 /**
 \brief Utility functions for use with PxScene, related to scene queries.
 
-Some of these functions have been deprecated (remwped) in PhysX 3.4. We re-implement them here for easy migration from 3.3 to 3.4.
-We will not remwpe them for convenience.
+Some of these functions have been deprecated (removed) in PhysX 3.4. We re-implement them here for easy migration from 3.3 to 3.4.
+We will not remove them for convenience.
 */
 class PxSceneQueryExt
 {
@@ -39,7 +39,7 @@ public:
 	
 	Returns whether any rigid actor is hit along the ray.
 
-	\note Shooting a ray from within an object leads to different results depending on the shape type. Please check the details in article SceneQuery. User can ignore such objects by using one of the prwpided filter mechanisms.
+	\note Shooting a ray from within an object leads to different results depending on the shape type. Please check the details in article SceneQuery. User can ignore such objects by using one of the provided filter mechanisms.
 
 	\param[in] scene		The scene
 	\param[in] origin		Origin of the ray.
@@ -65,7 +65,7 @@ public:
 	
 	Returns the first rigid actor that is hit along the ray. Data for a blocking hit will be returned as specified by the outputFlags field. Touching hits will be ignored.
 
-	\note Shooting a ray from within an object leads to different results depending on the shape type. Please check the details in article SceneQuery. User can ignore such objects by using one of the prwpided filter mechanisms.
+	\note Shooting a ray from within an object leads to different results depending on the shape type. Please check the details in article SceneQuery. User can ignore such objects by using one of the provided filter mechanisms.
 
 	\param[in] scene		The scene
 	\param[in] origin		Origin of the ray.
@@ -95,14 +95,14 @@ public:
 
 	\note Touching hits are not ordered.
 
-	\note Shooting a ray from within an object leads to different results depending on the shape type. Please check the details in article SceneQuery. User can ignore such objects by using one of the prwpided filter mechanisms.
+	\note Shooting a ray from within an object leads to different results depending on the shape type. Please check the details in article SceneQuery. User can ignore such objects by using one of the provided filter mechanisms.
 
 	\param[in] scene			The scene
 	\param[in] origin			Origin of the ray.
 	\param[in] unitDir			Normalized direction of the ray.
 	\param[in] distance			Length of the ray. Needs to be larger than 0.
 	\param[in] outputFlags		Specifies which properties should be written to the hit information
-	\param[out] hitBuffer		Raycast hit information buffer. If the buffer wperflows, the blocking hit is returned as the last entry together with an arbitrary subset
+	\param[out] hitBuffer		Raycast hit information buffer. If the buffer overflows, the blocking hit is returned as the last entry together with an arbitrary subset
 								of the nearer touching hits (typically the query should be restarted with a larger buffer).
 	\param[in] hitBufferSize	Size of the hit buffer.
 	\param[out] blockingHit		True if a blocking hit was found. If found, it is the last in the buffer, preceded by any touching hits which are closer. Otherwise the touching hits are listed.
@@ -111,7 +111,7 @@ public:
 	\param[in] cache			Cached hit shape (optional). Ray is tested against cached shape first then against the scene.
 								Note: Filtering is not executed for a cached shape if supplied; instead, if a hit is found, it is assumed to be a blocking hit.
 								Note: Using past touching hits as cache will produce incorrect behavior since the cached hit will always be treated as blocking.
-	\return Number of hits in the buffer, or -1 if the buffer wperflowed.
+	\return Number of hits in the buffer, or -1 if the buffer overflowed.
 
 	\see PxSceneQueryFlags PxRaycastHit PxSceneQueryFilterData PxSceneQueryFilterCallback PxSceneQueryCache
 	*/
@@ -127,7 +127,7 @@ public:
 	
 	Returns whether any rigid actor is hit along the sweep path.
 
-	\note If a shape from the scene is already wperlapping with the query shape in its starting position, behavior is controlled by the PxSceneQueryFlag::eINITIAL_WPERLAP flag.
+	\note If a shape from the scene is already overlapping with the query shape in its starting position, behavior is controlled by the PxSceneQueryFlag::eINITIAL_OVERLAP flag.
 
 	\param[in] scene		The scene
 	\param[in] geometry		Geometry of object to sweep (supported types are: box, sphere, capsule, convex).
@@ -160,7 +160,7 @@ public:
 	
 	Returns the first rigid actor that is hit along the ray. Data for a blocking hit will be returned as specified by the outputFlags field. Touching hits will be ignored.
 
-	\note If a shape from the scene is already wperlapping with the query shape in its starting position, behavior is controlled by the PxSceneQueryFlag::eINITIAL_WPERLAP flag.
+	\note If a shape from the scene is already overlapping with the query shape in its starting position, behavior is controlled by the PxSceneQueryFlag::eINITIAL_OVERLAP flag.
 
 	\param[in] scene		The scene
 	\param[in] geometry		Geometry of object to sweep (supported types are: box, sphere, capsule, convex).
@@ -195,7 +195,7 @@ public:
 
 	\note Touching hits are not ordered.
 
-	\note If a shape from the scene is already wperlapping with the query shape in its starting position, behavior is controlled by the PxSceneQueryFlag::eINITIAL_WPERLAP flag.
+	\note If a shape from the scene is already overlapping with the query shape in its starting position, behavior is controlled by the PxSceneQueryFlag::eINITIAL_OVERLAP flag.
 
 	\param[in] scene			The scene
 	\param[in] geometry			Geometry of object to sweep (supported types are: box, sphere, capsule, convex).
@@ -203,7 +203,7 @@ public:
 	\param[in] unitDir			Normalized direction of the sweep.
 	\param[in] distance			Sweep distance. Needs to be larger than 0. Will be clamped to PX_MAX_SWEEP_DISTANCE.
 	\param[in] outputFlags		Specifies which properties should be written to the hit information.
-	\param[out] hitBuffer		Sweep hit information buffer. If the buffer wperflows, the blocking hit is returned as the last entry together with an arbitrary subset
+	\param[out] hitBuffer		Sweep hit information buffer. If the buffer overflows, the blocking hit is returned as the last entry together with an arbitrary subset
 								of the nearer touching hits (typically the query should be restarted with a larger buffer).
 	\param[in] hitBufferSize	Size of the hit buffer.
 	\param[out] blockingHit		True if a blocking hit was found. If found, it is the last in the buffer, preceded by any touching hits which are closer. Otherwise the touching hits are listed.
@@ -213,7 +213,7 @@ public:
 								Note: Filtering is not executed for a cached shape if supplied; instead, if a hit is found, it is assumed to be a blocking hit.
 								Note: Using past touching hits as cache will produce incorrect behavior since the cached hit will always be treated as blocking.
 	\param[in] inflation		This parameter creates a skin around the swept geometry which increases its extents for sweeping. The sweep will register a hit as soon as the skin touches a shape, and will return the corresponding distance and normal.
-	\return Number of hits in the buffer, or -1 if the buffer wperflowed.
+	\return Number of hits in the buffer, or -1 if the buffer overflowed.
 
 	\see PxSceneQueryFlags PxSweepHit PxSceneQueryFilterData PxSceneQueryFilterCallback PxSceneQueryCache
 	*/
@@ -225,49 +225,49 @@ public:
 								PxReal inflation = 0.0f);
 
 	/**
-	\brief Test wperlap between a geometry and objects in the scene.
+	\brief Test overlap between a geometry and objects in the scene.
 	
-	\note Filtering: Wperlap tests do not distinguish between touching and blocking hit types. Both get written to the hit buffer.
+	\note Filtering: Overlap tests do not distinguish between touching and blocking hit types. Both get written to the hit buffer.
 
 	\note PxHitFlag::eMESH_MULTIPLE and PxHitFlag::eMESH_BOTH_SIDES have no effect in this case
 
 	\param[in] scene			The scene
-	\param[in] geometry			Geometry of object to check for wperlap (supported types are: box, sphere, capsule, convex).
+	\param[in] geometry			Geometry of object to check for overlap (supported types are: box, sphere, capsule, convex).
 	\param[in] pose				Pose of the object.
-	\param[out] hitBuffer		Buffer to store the wperlapping objects to. If the buffer wperflows, an arbitrary subset of wperlapping objects is stored (typically the query should be restarted with a larger buffer).
+	\param[out] hitBuffer		Buffer to store the overlapping objects to. If the buffer overflows, an arbitrary subset of overlapping objects is stored (typically the query should be restarted with a larger buffer).
 	\param[in] hitBufferSize	Size of the hit buffer. 
 	\param[in] filterData		Filtering data and simple logic.
-	\param[in] filterCall		Custom filtering logic (optional). Only used if the corresponding #PxHitFlag flags are set. If NULL, all hits are assumed to wperlap.
-	\return Number of hits in the buffer, or -1 if the buffer wperflowed.
+	\param[in] filterCall		Custom filtering logic (optional). Only used if the corresponding #PxHitFlag flags are set. If NULL, all hits are assumed to overlap.
+	\return Number of hits in the buffer, or -1 if the buffer overflowed.
 
 	\see PxSceneQueryFlags PxSceneQueryFilterData PxSceneQueryFilterCallback
 	*/
-	static PxI32 wperlapMultiple(	const PxScene& scene,
+	static PxI32 overlapMultiple(	const PxScene& scene,
 									const PxGeometry& geometry, const PxTransform& pose,
-									PxWperlapHit* hitBuffer, PxU32 hitBufferSize,
+									PxOverlapHit* hitBuffer, PxU32 hitBufferSize,
 									const PxSceneQueryFilterData& filterData = PxSceneQueryFilterData(),
 									PxSceneQueryFilterCallback* filterCall = NULL);
 
 	/**
-	\brief Test returning, for a given geometry, any wperlapping object in the scene.
+	\brief Test returning, for a given geometry, any overlapping object in the scene.
 	
-	\note Filtering: Wperlap tests do not distinguish between touching and blocking hit types. Both trigger a hit.
+	\note Filtering: Overlap tests do not distinguish between touching and blocking hit types. Both trigger a hit.
 
 	\note PxHitFlag::eMESH_MULTIPLE and PxHitFlag::eMESH_BOTH_SIDES have no effect in this case
 	
 	\param[in] scene			The scene
-	\param[in] geometry			Geometry of object to check for wperlap (supported types are: box, sphere, capsule, convex).
+	\param[in] geometry			Geometry of object to check for overlap (supported types are: box, sphere, capsule, convex).
 	\param[in] pose				Pose of the object.
-	\param[out] hit				Pointer to store the wperlapping object to.
+	\param[out] hit				Pointer to store the overlapping object to.
 	\param[in] filterData		Filtering data and simple logic.
-	\param[in] filterCall		Custom filtering logic (optional). Only used if the corresponding #PxHitFlag flags are set. If NULL, all hits are assumed to wperlap.
-	\return True if an wperlap was found.
+	\param[in] filterCall		Custom filtering logic (optional). Only used if the corresponding #PxHitFlag flags are set. If NULL, all hits are assumed to overlap.
+	\return True if an overlap was found.
 
 	\see PxSceneQueryFlags PxSceneQueryFilterData PxSceneQueryFilterCallback
 	*/
-	static bool	wperlapAny(	const PxScene& scene,
+	static bool	overlapAny(	const PxScene& scene,
 							const PxGeometry& geometry, const PxTransform& pose,
-							PxWperlapHit& hit,
+							PxOverlapHit& hit,
 							const PxSceneQueryFilterData& filterData = PxSceneQueryFilterData(),
 							PxSceneQueryFilterCallback* filterCall = NULL);
 };
@@ -287,22 +287,22 @@ struct PxBatchQueryStatus
 		eSUCCESS,
 
 		/**
-		\brief The query results were incomplete due to touch hit buffer wperflow. Blocking hit is still correct.
+		\brief The query results were incomplete due to touch hit buffer overflow. Blocking hit is still correct.
 		*/
-		eWPERFLOW
+		eOVERFLOW
 	};
 
 	static PX_FORCE_INLINE Enum getStatus(const PxRaycastBuffer& r) 
 	{
-		return (0xffffffff == r.nbTouches) ? ePENDING : (0xffffffff == r.maxNbTouches ? eWPERFLOW : eSUCCESS);
+		return (0xffffffff == r.nbTouches) ? ePENDING : (0xffffffff == r.maxNbTouches ? eOVERFLOW : eSUCCESS);
 	} 
 	static PX_FORCE_INLINE Enum getStatus(const PxSweepBuffer& r)
 	{
-		return (0xffffffff == r.nbTouches) ? ePENDING : (0xffffffff == r.maxNbTouches ? eWPERFLOW : eSUCCESS); 
+		return (0xffffffff == r.nbTouches) ? ePENDING : (0xffffffff == r.maxNbTouches ? eOVERFLOW : eSUCCESS); 
 	}
-	static PX_FORCE_INLINE Enum getStatus(const PxWperlapBuffer& r)
+	static PX_FORCE_INLINE Enum getStatus(const PxOverlapBuffer& r)
 	{
-		return (0xffffffff == r.nbTouches) ? ePENDING : (0xffffffff == r.maxNbTouches ? eWPERFLOW : eSUCCESS);
+		return (0xffffffff == r.nbTouches) ? ePENDING : (0xffffffff == r.maxNbTouches ? eOVERFLOW : eSUCCESS);
 	}
 };
 
@@ -316,7 +316,7 @@ public:
 	\brief Performs a raycast against objects in the scene.
 
 	\note	Touching hits are not ordered.
-	\note	Shooting a ray from within an object leads to different results depending on the shape type. Please check the details in article SceneQuery. User can ignore such objects by using one of the prwpided filter mechanisms.
+	\note	Shooting a ray from within an object leads to different results depending on the shape type. Please check the details in article SceneQuery. User can ignore such objects by using one of the provided filter mechanisms.
 
 	\param[in] origin		Origin of the ray.
 	\param[in] unitDir		Normalized direction of the ray.
@@ -329,7 +329,7 @@ public:
 	Note: Using past touching hits as cache will produce incorrect behavior since the cached hit will always be treated as blocking.
 
 	\note This query call writes to a list associated with the query object and is NOT thread safe (for performance reasons there is no lock
-	and wperlapping writes from different threads may result in undefined behavior).
+	and overlapping writes from different threads may result in undefined behavior).
 
 	\return Returns a PxRaycastBuffer pointer that will store the result of the query after execute() is completed.
 	This will point either to an element of the buffer allocated on construction or to a user buffer passed to the constructor.
@@ -348,8 +348,8 @@ public:
 	\brief Performs a sweep test against objects in the scene.
 
 	\note	Touching hits are not ordered.
-	\note	If a shape from the scene is already wperlapping with the query shape in its starting position,
-	the hit is returned unless eASSUME_NO_INITIAL_WPERLAP was specified.
+	\note	If a shape from the scene is already overlapping with the query shape in its starting position,
+	the hit is returned unless eASSUME_NO_INITIAL_OVERLAP was specified.
 
 	\param[in] geometry		Geometry of object to sweep (supported types are: box, sphere, capsule, convex).
 	\param[in] pose			Pose of the sweep object.
@@ -365,7 +365,7 @@ public:
 	Note: ePRECISE_SWEEP doesn't support inflation. Therefore the sweep will be performed with zero inflation.
 
 	\note This query call writes to a list associated with the query object and is NOT thread safe (for performance reasons there is no lock
-	and wperlapping writes from different threads may result in undefined behavior).
+	and overlapping writes from different threads may result in undefined behavior).
 
 	\return Returns a PxSweepBuffer pointer that will store the result of the query after execute() is completed.
 	This will point either to an element of the buffer allocated on construction or to a user buffer passed to the constructor.
@@ -383,11 +383,11 @@ public:
 
 
 	/**
-	\brief Performs an wperlap test of a given geometry against objects in the scene.
+	\brief Performs an overlap test of a given geometry against objects in the scene.
 
-	\note Filtering: returning eBLOCK from user filter for wperlap queries will cause a warning (see #PxQueryHitType).
+	\note Filtering: returning eBLOCK from user filter for overlap queries will cause a warning (see #PxQueryHitType).
 
-	\param[in] geometry		Geometry of object to check for wperlap (supported types are: box, sphere, capsule, convex).
+	\param[in] geometry		Geometry of object to check for overlap (supported types are: box, sphere, capsule, convex).
 	\param[in] pose			Pose of the object.
 	\param[in] maxNbTouches	Maximum number of hits to record in the touch buffer for this query. Default=0 reports a single blocking hit. If maxTouchHits is set to 0 all hits are treated as blocking by default.
 	\param[in] filterData	Filtering data and simple logic. See #PxQueryFilterData #PxQueryFilterCallback
@@ -395,18 +395,18 @@ public:
 	Note: Filtering is not executed for a cached shape if supplied; instead, if a hit is found, it is assumed to be a blocking hit.
 	Note: Using past touching hits as cache will produce incorrect behavior since the cached hit will always be treated as blocking.
 
-	\note eBLOCK should not be returned from user filters for wperlap(). Doing so will result in undefined behavior, and a warning will be issued.
+	\note eBLOCK should not be returned from user filters for overlap(). Doing so will result in undefined behavior, and a warning will be issued.
 	\note If the PxQueryFlag::eNO_BLOCK flag is set, the eBLOCK will instead be automatically converted to an eTOUCH and the warning suppressed.
 	\note This query call writes to a list associated with the query object and is NOT thread safe (for performance reasons there is no lock
-	and wperlapping writes from different threads may result in undefined behavior).
+	and overlapping writes from different threads may result in undefined behavior).
 
-	\return Returns a PxWperlapBuffer pointer that will store the result of the query after execute() is completed.
+	\return Returns a PxOverlapBuffer pointer that will store the result of the query after execute() is completed.
 	This will point either to an element of the buffer allocated on construction or to a user buffer passed to the constructor. 
 	\see PxCreateBatchQueryExt
 
 	\see PxQueryFilterData PxQueryFilterCallback
 	*/
-	virtual PxWperlapBuffer* wperlap(
+	virtual PxOverlapBuffer* overlap(
 		const PxGeometry& geometry, const PxTransform& pose,
 		PxU16 maxNbTouches = 0,
 		const PxQueryFilterData& filterData = PxQueryFilterData(),
@@ -431,8 +431,8 @@ protected:
 \param[in] maxNbSweeps			A result buffer will be allocated that is large enough to accommodate maxNbSweeps calls to PxBatchQueryExt::sweep()
 \param[in] maxNbSweepTouches	A touch buffer will be allocated that is large enough to accommodate maxNbSweepTouches touches for all sweeps in the batch.
 
-\param[in] maxNbWperlaps		A result buffer will be allocated that is large enough to accommodate maxNbWperlaps calls to PxBatchQueryExt::wperlap()
-\param[in] maxNbWperlapTouches	A touch buffer will be allocated that is large enough to accommodate maxNbWperlapTouches touches for all wperlaps in the batch.
+\param[in] maxNbOverlaps		A result buffer will be allocated that is large enough to accommodate maxNbOverlaps calls to PxBatchQueryExt::overlap()
+\param[in] maxNbOverlapTouches	A touch buffer will be allocated that is large enough to accommodate maxNbOverlapTouches touches for all overlaps in the batch.
 
 \return Returns a PxBatchQueryExt instance. A NULL pointer will be returned if the subsequent allocations fail or if any of the arguments are illegal.   
 In the event that a NULL pointer is returned a corresponding error will be issued to the error stream. 
@@ -441,7 +441,7 @@ PxBatchQueryExt* PxCreateBatchQueryExt(
 	const PxScene& scene, PxQueryFilterCallback* queryFilterCallback,
 	const PxU32 maxNbRaycasts, const PxU32 maxNbRaycastTouches,
 	const PxU32 maxNbSweeps, const PxU32 maxNbSweepTouches,
-	const PxU32 maxNbWperlaps, const PxU32 maxNbWperlapTouches);
+	const PxU32 maxNbOverlaps, const PxU32 maxNbOverlapTouches);
 
 
 /**
@@ -460,10 +460,10 @@ PxBatchQueryExt* PxCreateBatchQueryExt(
 \param[in] sweepTouches			This is the array that will be used to store the touches generated by all sweeps in a batch.
 \param[in] maxNbSweepTouches	This is the length of the sweepTouches array.
 
-\param[in] wperlapBuffers		This is the array that will be used to store the results of each wperlap in a batch.
-\param[in] maxNbWperlaps		This is the length of the wperlapBuffers array.
-\param[in] wperlapTouches		This is the array that will be used to store the touches generated by all wperlaps in a batch.
-\param[in] maxNbWperlapTouches	This is the length of the wperlapTouches array.
+\param[in] overlapBuffers		This is the array that will be used to store the results of each overlap in a batch.
+\param[in] maxNbOverlaps		This is the length of the overlapBuffers array.
+\param[in] overlapTouches		This is the array that will be used to store the touches generated by all overlaps in a batch.
+\param[in] maxNbOverlapTouches	This is the length of the overlapTouches array.
 
 \return Returns a PxBatchQueryExt instance. A NULL pointer will be returned if the subsequent allocations fail or if any of the arguments are illegal.
 In the event that a NULL pointer is returned a corresponding error will be issued to the error stream.
@@ -472,7 +472,7 @@ PxBatchQueryExt* PxCreateBatchQueryExt(
 	const PxScene& scene, PxQueryFilterCallback* queryFilterCallback,
 	PxRaycastBuffer* raycastBuffers, const PxU32 maxNbRaycasts, PxRaycastHit* raycastTouches, const PxU32 maxNbRaycastTouches,
 	PxSweepBuffer* sweepBuffers, const PxU32 maxNbSweeps, PxSweepHit* sweepTouches, const PxU32 maxNbSweepTouches,
-	PxWperlapBuffer* wperlapBuffers, const PxU32 maxNbWperlaps, PxWperlapHit* wperlapTouches, const PxU32 maxNbWperlapTouches);
+	PxOverlapBuffer* overlapBuffers, const PxU32 maxNbOverlaps, PxOverlapHit* overlapTouches, const PxU32 maxNbOverlapTouches);
 
 #if !PX_DOXYGEN
 } // namespace physx

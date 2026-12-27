@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -27,8 +27,8 @@ namespace Bp
 									mAggregates	(NULL)
 								{}
 
-		virtual const char*		getName() const PX_WPERRIDE { return "AggregateBoundsComputationTask"; }
-		virtual void			runInternal() PX_WPERRIDE;
+		virtual const char*		getName() const PX_OVERRIDE { return "AggregateBoundsComputationTask"; }
+		virtual void			runInternal() PX_OVERRIDE;
 
 				void			Init(AABBManager* manager, PxU32 start, PxU32 nb, Aggregate** aggregates)
 								{
@@ -50,8 +50,8 @@ namespace Bp
 	public:
 								PreBpUpdateTask(PxU64 contextId) : Cm::Task(contextId), mManager(NULL), mNumCpuTasks(0)	{}
 
-		virtual const char*		getName() const PX_WPERRIDE { return "PreBpUpdateTask"; }
-		virtual void			runInternal() PX_WPERRIDE;
+		virtual const char*		getName() const PX_OVERRIDE { return "PreBpUpdateTask"; }
+		virtual void			runInternal() PX_OVERRIDE;
 
 				void			Init(AABBManager* manager, PxU32 numCpuTasks)
 								{

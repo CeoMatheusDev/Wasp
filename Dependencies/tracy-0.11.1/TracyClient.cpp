@@ -29,7 +29,7 @@
 #include "client/tracy_rpmalloc.cpp"
 #include "client/TracyDxt1.cpp"
 #include "client/TracyAlloc.cpp"
-#include "client/TracyWperride.cpp"
+#include "client/TracyOverride.cpp"
 #include "client/TracyKCore.cpp"
 
 #if defined(TRACY_HAS_CALLSTACK)

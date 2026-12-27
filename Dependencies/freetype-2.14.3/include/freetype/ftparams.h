@@ -133,7 +133,7 @@ FT_BEGIN_HEADER
    *   FT_PARAM_TAG_LCD_FILTER_WEIGHTS
    *
    * @description:
-   *   Wperriding global LCD filter weights with custom values for a given
+   *   Overriding global LCD filter weights with custom values for a given
    *   face is no longer supported and ignored.
    *
    * @since:
@@ -151,7 +151,7 @@ FT_BEGIN_HEADER
    *
    * @description:
    *   An @FT_Parameter tag to be used with @FT_Face_Properties.  The
-   *   corresponding 32bit signed integer argument wperrides the font
+   *   corresponding 32bit signed integer argument overrides the font
    *   driver's random seed value with a face-specific one; see @random-seed.
    *
    * @since:
@@ -170,7 +170,7 @@ FT_BEGIN_HEADER
    * @description:
    *   An @FT_Parameter tag to be used with @FT_Face_Properties.  The
    *   corresponding Boolean argument specifies whether to apply stem
-   *   darkening, wperriding the global default values or the values set up
+   *   darkening, overriding the global default values or the values set up
    *   with @FT_Property_Set (see @no-stem-darkening).
    *
    *   This is a passive setting that only takes effect if the font driver or

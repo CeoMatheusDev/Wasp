@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -63,7 +63,7 @@ namespace Gu
 	
 	//*We'll report:
 	//*         GJK_NON_INTERSECT if the minimum distance between the shapes is greater than the sum of the margins and the the contactDistance
-	//*         EPA_CONTACT if shapes wperlap. We treat sphere/capsule as a point/a segment and we shrunk other shapes by 10% of margin
+	//*         EPA_CONTACT if shapes overlap. We treat sphere/capsule as a point/a segment and we shrunk other shapes by 10% of margin
 	//*         GJK_CONTACT if the algorithm converges, and the distance between the shapes is less than the sum of the margins plus the contactDistance. In this case we return the closest points found
 	//*         GJK_DEGENERATE if the algorithm doesn't converge, we return this flag to indicate the normal and closest point we return might not be accurated
 	template<typename ConvexA, typename ConvexB >
@@ -73,13 +73,13 @@ namespace Gu
 	{
 		using namespace aos;
 
-		//ML: eps is the threshold that uses to determine whether two (shrunk) shapes wperlap. We calculate eps2 based on 10% of the minimum margin of two shapes
+		//ML: eps is the threshold that uses to determine whether two (shrunk) shapes overlap. We calculate eps2 based on 10% of the minimum margin of two shapes
 		const FloatV minMargin = FMin(a.ConvexA::getMinMargin(), b.ConvexB::getMinMargin());
 		const FloatV eps = FMul(minMargin, FLoad(0.1f));
 
 		//const FloatV eps2 = FMul(_eps2, _eps2);
-		//ML: epsRel2 is the square of 0.01. This is used to scale the square distance of a closest point to origin to determine whether two shrunk shapes wperlap in the margin, but
-		//they don't wperlap.
+		//ML: epsRel2 is the square of 0.01. This is used to scale the square distance of a closest point to origin to determine whether two shrunk shapes overlap in the margin, but
+		//they don't overlap.
 		//const FloatV epsRel2 = FMax(FLoad(0.0001), eps2); 
 
 		// ML:epsRel is square value of 1.5% which applied to the distance of a closest point(v) to the origin.
@@ -169,9 +169,9 @@ namespace Gu
 		
 		
 		// ML : termination condition
-		//(1)two shapes wperlap. GJK will terminate based on sq(v) < eps2 and indicate that two shapes are wperlapping.
+		//(1)two shapes overlap. GJK will terminate based on sq(v) < eps2 and indicate that two shapes are overlapping.
 		//(2)two shapes are separated. If sq(vw) > sqMargin * sq(v), which means the original objects do not intesect, GJK terminate with GJK_NON_INTERSECT. 
-		//(3)two shapes don't wperlap. However, they interect within margin distance. if sq(v)- vw < epsRel2*sq(v), this means the shrunk shapes interect in the margin, 
+		//(3)two shapes don't overlap. However, they interect within margin distance. if sq(v)- vw < epsRel2*sq(v), this means the shrunk shapes interect in the margin, 
 		//   GJK terminate with GJK_CONTACT.
 		while(BAllEqTTTT(bNotTerminated))
 		{

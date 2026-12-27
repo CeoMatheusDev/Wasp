@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -40,7 +40,7 @@ static void visualizeTouchedTriangles(PxU32 nbTrisToRender, PxU32 startIndex, co
 		return;
 
 	PxVec3 yy = -offset;
-	yy += upDirection * gDebugVisOffset;	// PT: mwpe slightly in the up direction
+	yy += upDirection * gDebugVisOffset;	// PT: move slightly in the up direction
 
 	for(PxU32 i=0; i<nbTrisToRender; i++)
 	{
@@ -493,8 +493,8 @@ static void outputMeshToStream(	PxShape* meshShape, const PxRigidActor* actor, c
 	const PxTransform boxPose(tmpBounds.getCenter());
 
 	// Collide AABB against current mesh
-	PxMeshWperlapUtil wperlapUtil;
-	const PxU32 nbTouchedTris = wperlapUtil.findWperlap(boxGeom, boxPose, triGeom, meshPose);
+	PxMeshOverlapUtil overlapUtil;
+	const PxU32 nbTouchedTris = overlapUtil.findOverlap(boxGeom, boxPose, triGeom, meshPose);
 
 	const PxVec3 offset(float(-origin.x), float(-origin.y), float(-origin.z));
 
@@ -506,7 +506,7 @@ static void outputMeshToStream(	PxShape* meshShape, const PxRigidActor* actor, c
 	touchedMesh->mNbTris				= nbTouchedTris;
 	touchedMesh->mIndexWorldTriangles	= worldTriangles.size();
 
-	const PxU32* PX_RESTRICT indices = wperlapUtil.getResults();
+	const PxU32* PX_RESTRICT indices = overlapUtil.getResults();
 
 	if(params.mSlopeLimit!=0.0f)
 	{
@@ -637,8 +637,8 @@ static void outputHeightFieldToStream(	PxShape* hfShape, const PxRigidActor* act
 	const PxTransform boxPose(tmpBounds.getCenter());
 
 	// Collide AABB against current heightfield
-	PxMeshWperlapUtil wperlapUtil;
-	const PxU32 nbTouchedTris = wperlapUtil.findWperlap(boxGeom, boxPose, hfGeom, heightfieldPose);
+	PxMeshOverlapUtil overlapUtil;
+	const PxU32 nbTouchedTris = overlapUtil.findOverlap(boxGeom, boxPose, hfGeom, heightfieldPose);
 
 	const PxVec3 offset(float(-origin.x), float(-origin.y), float(-origin.z));
 
@@ -650,7 +650,7 @@ static void outputHeightFieldToStream(	PxShape* hfShape, const PxRigidActor* act
 	touchedMesh->mNbTris				= nbTouchedTris;
 	touchedMesh->mIndexWorldTriangles	= worldTriangles.size();
 
-	const PxU32* PX_RESTRICT indices = wperlapUtil.getResults();
+	const PxU32* PX_RESTRICT indices = overlapUtil.getResults();
 
 	if(params.mSlopeLimit!=0.0f)
 	{
@@ -777,12 +777,12 @@ static void outputConvexToStream(PxShape* convexShape, const PxRigidActor* actor
 	PxU32* TF;
 
 	// Collide AABB against current mesh
-	// The wperlap function doesn't exist for convexes so let's just dump all tris
+	// The overlap function doesn't exist for convexes so let's just dump all tris
 	PxConvexMesh& cm = *cg.convexMesh;
 
 	// PT: convex triangles are not exposed anymore so we need to access convex polygons & triangulate them
 
-	// PT: TODO: this is copied from "DrawObjects", mwpe this to a shared place. Actually a helper directly in PxConvexMesh would be useful.
+	// PT: TODO: this is copied from "DrawObjects", move this to a shared place. Actually a helper directly in PxConvexMesh would be useful.
 	PxU32 Nb = 0;
 	{
 		const PxU32 nbPolys = cm.getNbPolygons();
@@ -948,21 +948,21 @@ void Cct::findTouchedGeometry(
 	const PxVec3 extents = tmpBounds.getExtents();
 
 	const PxU32 size = 100;
-	PxWperlapHit hits[size];
+	PxOverlapHit hits[size];
 
 	PxQueryFilterData sceneQueryFilterData = filter.mFilterData ? PxQueryFilterData(*filter.mFilterData, sqFilterFlags) : PxQueryFilterData(sqFilterFlags);
 
-	PxWperlapBuffer hitBuffer(hits, size);
+	PxOverlapBuffer hitBuffer(hits, size);
 	sceneQueryFilterData.flags |= PxQueryFlag::eNO_BLOCK; // fix for DE8255
 	PxU32 numberHits = 0;
 	if (extents.x > 0.0f && extents.y > 0.0f && extents.z > 0.0f) 
 	{
-		scene->wperlap(PxBoxGeometry(extents), PxTransform(center), hitBuffer, sceneQueryFilterData, filter.mFilterCallback);
+		scene->overlap(PxBoxGeometry(extents), PxTransform(center), hitBuffer, sceneQueryFilterData, filter.mFilterCallback);
 		numberHits = hitBuffer.getNbAnyHits();
 	}
 	for(PxU32 i = 0; i < numberHits; i++)
 	{
-		const PxWperlapHit& hit = hitBuffer.getAnyHit(i);
+		const PxOverlapHit& hit = hitBuffer.getAnyHit(i);
 		PxShape* shape = hit.shape;
 		PxRigidActor* actor = hit.actor;
 		if(!shape || !actor)

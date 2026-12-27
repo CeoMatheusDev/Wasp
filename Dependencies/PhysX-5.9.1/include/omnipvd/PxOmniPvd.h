@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -11,17 +11,17 @@
 class OmniPvdWriter;
 class OmniPvdFileWriteStream;
 
-// The WPD integration version:
+// The OVD integration version:
 // 
 //   Major version indicates breaking changes in how PhysX SDK objects
 //   are streamed using the OmniPVD API, or if certain attributes changed
-//   name/type or set size, or was remwped, hence subtractive changes.
+//   name/type or set size, or was removed, hence subtractive changes.
 // 
 //   Minor version version indicates non-breaking changes such as the
 //   addition of a class or attribute on top of those already existing,
 //   hence additive changes.
-#define PX_PHYSICS_WPD_INTEGRATION_VERSION_MAJOR 3
-#define PX_PHYSICS_WPD_INTEGRATION_VERSION_MINOR 1
+#define PX_PHYSICS_OVD_INTEGRATION_VERSION_MAJOR 3
+#define PX_PHYSICS_OVD_INTEGRATION_VERSION_MINOR 1
 
 #if !PX_DOXYGEN
 namespace physx
@@ -127,7 +127,7 @@ public:
 \brief Creates an instance of the OmniPvd object
 
 Creates an instance of the OmniPvd class. There may be only one instance of this class per process. Calling this method after an instance
-has been created already will return the same instance wper and wper.
+has been created already will return the same instance over and over.
 
 \param foundation Foundation instance (see PxFoundation)
 

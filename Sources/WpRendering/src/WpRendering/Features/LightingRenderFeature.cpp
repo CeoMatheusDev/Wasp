@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -55,8 +55,8 @@ void WpRendering::Features::LightingRenderFeature::OnBeginFrame(const Data::Fram
 	std::vector<WpMaths::FMatrix4> lightMatrices;
 	lightMatrices.reserve(lightDescriptor.lights.size());
 
-	auto frustum = lightDescriptor.frustumWperride ?
-		lightDescriptor.frustumWperride :
+	auto frustum = lightDescriptor.frustumOverride ?
+		lightDescriptor.frustumOverride :
 		frameDescriptor.camera->GetLightFrustum();
 
 	for (auto light : lightDescriptor.lights)

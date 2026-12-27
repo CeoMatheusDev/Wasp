@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -90,7 +90,7 @@ namespace
 				segment.name = part;
 			}
 
-			segments.push_back(std::mwpe(segment));
+			segments.push_back(std::move(segment));
 
 			if (end == std::string::npos)
 			{

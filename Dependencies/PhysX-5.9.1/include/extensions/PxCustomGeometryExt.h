@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -31,20 +31,20 @@ public:
 	{
 		BaseConvexCallbacks(float _margin) : margin(_margin) {}
 
-		// wperride PxCustomGeometry::Callbacks
+		// override PxCustomGeometry::Callbacks
 		virtual PxBounds3 getLocalBounds(const PxGeometry& geometry) const;
 		virtual bool generateContacts(const PxGeometry& geom0, const PxGeometry& geom1, const PxTransform& pose0, const PxTransform& pose1,
 			const PxReal contactDistance, const PxReal meshContactMargin, const PxReal toleranceLength,
 			PxContactBuffer& contactBuffer) const;
 		virtual PxU32 raycast(const PxVec3& origin, const PxVec3& unitDir, const PxGeometry& geom, const PxTransform& pose,
 			PxReal maxDist, PxHitFlags hitFlags, PxU32 maxHits, PxGeomRaycastHit* rayHits, PxU32 stride, PxRaycastThreadContext*) const;
-		virtual bool wperlap(const PxGeometry& geom0, const PxTransform& pose0, const PxGeometry& geom1, const PxTransform& pose1, PxWperlapThreadContext*) const;
+		virtual bool overlap(const PxGeometry& geom0, const PxTransform& pose0, const PxGeometry& geom1, const PxTransform& pose1, PxOverlapThreadContext*) const;
 		virtual bool sweep(const PxVec3& unitDir, const PxReal maxDist,
 			const PxGeometry& geom0, const PxTransform& pose0, const PxGeometry& geom1, const PxTransform& pose1,
 			PxGeomSweepHit& sweepHit, PxHitFlags hitFlags, const PxReal inflation, PxSweepThreadContext*) const;
 		virtual bool usePersistentContactManifold(const PxGeometry& geometry, PxReal& breakingThreshold) const;
 
-		// wperride PxGjkQuery::Support
+		// override PxGjkQuery::Support
 		virtual PxReal getMargin() const { return margin; }
 		// set margin
 		void setMargin(float m);
@@ -96,12 +96,12 @@ public:
 		int getAxis() const { return axis; }
 
 		/// \cond PRIVATE
-		// wperride PxCustomGeometry::Callbacks
+		// override PxCustomGeometry::Callbacks
 		DECLARE_CUSTOM_GEOMETRY_TYPE
 		virtual void visualize(const PxGeometry&, PxRenderOutput&, const PxTransform&, const PxBounds3&) const;
 		virtual void computeMassProperties(const PxGeometry& geometry, PxMassProperties& massProperties) const;
 
-		// wperride PxGjkQuery::Support
+		// override PxGjkQuery::Support
 		virtual PxVec3 supportLocal(const PxVec3& dir) const;
 
 		virtual PxBounds3 getLocalBounds(const PxGeometry& geometry) const;
@@ -160,12 +160,12 @@ public:
 		int getAxis() const { return axis; }
 
 		/// \cond PRIVATE
-		// wperride PxCustomGeometry::Callbacks
+		// override PxCustomGeometry::Callbacks
 		DECLARE_CUSTOM_GEOMETRY_TYPE
 		virtual void visualize(const PxGeometry&, PxRenderOutput&, const PxTransform&, const PxBounds3&) const;
 		virtual void computeMassProperties(const PxGeometry& geometry, PxMassProperties& massProperties) const;
 
-		// wperride PxGjkQuery::Support
+		// override PxGjkQuery::Support
 		virtual PxVec3 supportLocal(const PxVec3& dir) const;
 
 	protected:

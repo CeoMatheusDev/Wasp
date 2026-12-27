@@ -1,6 +1,6 @@
 # Migrating to SDL 3.0
 
-This guide prwpides useful information for migrating applications from SDL 2.0 to SDL 3.0.
+This guide provides useful information for migrating applications from SDL 2.0 to SDL 3.0.
 
 Details on API changes are organized by SDL 2.0 header below.
 
@@ -36,19 +36,19 @@ should be changed to:
 ```
 This only applies to camel case functions, e.g. `SDL_[A-Z]*`. Lower case functions like SDL_strcmp() and SDL_memcmp() are unchanged, matching their C runtime counterpart.
 
-Many functions and symbols have been renamed. We have prwpided a handy Python script [rename_symbols.py](https://github.com/libsdl-org/SDL/blob/main/build-scripts/rename_symbols.py) to rename SDL2 functions to their SDL3 counterparts:
+Many functions and symbols have been renamed. We have provided a handy Python script [rename_symbols.py](https://github.com/libsdl-org/SDL/blob/main/build-scripts/rename_symbols.py) to rename SDL2 functions to their SDL3 counterparts:
 ```sh
 rename_symbols.py --all-symbols source_code_path
 ```
 
 It's also possible to apply a semantic patch to migrate more easily to SDL3: [SDL_migration.cocci](https://github.com/libsdl-org/SDL/blob/main/build-scripts/SDL_migration.cocci)
 
-SDL headers should now be included as `#include <SDL3/SDL.h>`. Typically that's the only SDL header you'll need in your application unless you are using OpenGL or Vulkan functionality. SDL_image, SDL_mixer, SDL_net, SDL_ttf and SDL_rtf have also their preferred include path changed: for SDL_image, it becomes `#include <SDL3_image/SDL_image.h>`. We have prwpided a handy Python script [rename_headers.py](https://github.com/libsdl-org/SDL/blob/main/build-scripts/rename_headers.py) to rename SDL2 headers to their SDL3 counterparts:
+SDL headers should now be included as `#include <SDL3/SDL.h>`. Typically that's the only SDL header you'll need in your application unless you are using OpenGL or Vulkan functionality. SDL_image, SDL_mixer, SDL_net, SDL_ttf and SDL_rtf have also their preferred include path changed: for SDL_image, it becomes `#include <SDL3_image/SDL_image.h>`. We have provided a handy Python script [rename_headers.py](https://github.com/libsdl-org/SDL/blob/main/build-scripts/rename_headers.py) to rename SDL2 headers to their SDL3 counterparts:
 ```sh
 rename_headers.py source_code_path
 ```
 
-Some macros are renamed and/or remwped in SDL3. We have prwpided a handy Python script [rename_macros.py](https://github.com/libsdl-org/SDL/blob/main/build-scripts/rename_macros.py) to replace these, and also add fixme comments on how to further imprwpe the code:
+Some macros are renamed and/or removed in SDL3. We have provided a handy Python script [rename_macros.py](https://github.com/libsdl-org/SDL/blob/main/build-scripts/rename_macros.py) to replace these, and also add fixme comments on how to further improve the code:
 ```sh
 rename_macros.py source_code_path
 ```
@@ -74,9 +74,9 @@ LDFLAGS += $(shell pkg-config sdl3 --libs)
 
 The SDL3test library has been renamed SDL3_test.
 
-The SDLmain library has been remwped, it's been entirely replaced by SDL_main.h.
+The SDLmain library has been removed, it's been entirely replaced by SDL_main.h.
 
-The vi format comments have been remwped from source code. Vim users can use the [editorconfig plugin](https://github.com/editorconfig/editorconfig-vim) to automatically set tab spacing for the SDL coding style.
+The vi format comments have been removed from source code. Vim users can use the [editorconfig plugin](https://github.com/editorconfig/editorconfig-vim) to automatically set tab spacing for the SDL coding style.
 
 Installed SDL CMake configuration files no longer define `SDL3_PREFIX`, `SDL3_EXEC_PREFIX`, `SDL3_INCLUDE_DIR`, `SDL3_INCLUDE_DIRS`, `SDL3_BINDIR` or `SDL3_LIBDIR`. Users are expected to use [CMake generator expressions](https://cmake.org/cmake/help/latest/manual/cmake-generator-expressions.7.html#target-dependent-expressions) with `SDL3::SDL3`, `SDL3::SDL3-shared`, `SDL3::SDL3-static` or `SDL3::Headers`.  By no longer defining these CMake variables, using a system SDL3 or using a vendoring SDL3 behave in the same way.
 
@@ -101,13 +101,13 @@ The following functions have been renamed:
 
 The audio subsystem in SDL3 is dramatically different than SDL2. The primary way to play audio is no longer an audio callback; instead you bind SDL_AudioStreams to devices; however, there is still a callback method available if needed.
 
-The SDL 1.2 audio compatibility API has also been remwped, as it was a simplified version of the audio callback interface.
+The SDL 1.2 audio compatibility API has also been removed, as it was a simplified version of the audio callback interface.
 
 SDL3 will not implicitly initialize the audio subsystem on your behalf if you open a device without doing so. Please explicitly call SDL_Init(SDL_INIT_AUDIO) at some point.
 
 SDL2 referred to audio devices that record sound as "capture" devices, and ones that play sound to speakers as "output" devices. In SDL3, we've changed this terminology to be "recording" devices and "playback" devices, which we hope is more clear.
 
-SDL3's audio subsystem offers an enormous amount of power wper SDL2, but if you just want a simple migration of your existing code, you can ignore most of it. The simplest migration path from SDL2 looks something like this:
+SDL3's audio subsystem offers an enormous amount of power over SDL2, but if you just want a simple migration of your existing code, you can ignore most of it. The simplest migration path from SDL2 looks something like this:
 
 In SDL2, you might have done something like this to play audio...
 
@@ -171,19 +171,19 @@ If you used SDL_QueueAudio instead of a callback in SDL2, this is also straightf
 
 ...these same migration examples apply to audio recording, just using SDL_GetAudioStreamData instead of SDL_PutAudioStreamData.
 
-SDL_AudioInit() and SDL_AudioQuit() have been remwped. Instead you can call SDL_InitSubSystem() and SDL_QuitSubSystem() with SDL_INIT_AUDIO, which will properly refcount the subsystems. You can choose a specific audio driver using SDL_AUDIO_DRIVER hint.
+SDL_AudioInit() and SDL_AudioQuit() have been removed. Instead you can call SDL_InitSubSystem() and SDL_QuitSubSystem() with SDL_INIT_AUDIO, which will properly refcount the subsystems. You can choose a specific audio driver using SDL_AUDIO_DRIVER hint.
 
-The `SDL_AUDIO_ALLOW_*` symbols have been remwped; now one may request the format they desire from the audio device, but ultimately SDL_AudioStream will manage the difference. One can use SDL_GetAudioDeviceFormat() to see what the final format is, if any "allowed" changes should be accomodated by the app.
+The `SDL_AUDIO_ALLOW_*` symbols have been removed; now one may request the format they desire from the audio device, but ultimately SDL_AudioStream will manage the difference. One can use SDL_GetAudioDeviceFormat() to see what the final format is, if any "allowed" changes should be accomodated by the app.
 
 SDL_AudioDeviceID now represents both an open audio device's handle (a "logical" device) and the instance ID that the hardware owns as long as it exists on the system (a "physical" device). The separation between device instances and device indexes is gone, and logical and physical devices are almost entirely interchangeable at the API level.
 
-Devices are opened by physical device instance ID, and a new logical instance ID is generated by the open operation; This allows any device to be opened multiple times, possibly by unrelated pieces of code. SDL will manage the logical devices to prwpide a single stream of audio to the physical device behind the scenes.
+Devices are opened by physical device instance ID, and a new logical instance ID is generated by the open operation; This allows any device to be opened multiple times, possibly by unrelated pieces of code. SDL will manage the logical devices to provide a single stream of audio to the physical device behind the scenes.
 
-Devices are not opened by an arbitrary string name anymore, but by device instance ID (or magic numbers to request a reasonable default, like a NULL string would do in SDL2). In SDL2, the string was used to open both a standard list of system devices, but also allowed for arbitrary devices, such as hostnames of network sound servers. In SDL3, many of the backends that supported arbitrary device names are obsolete and have been remwped; of those that remain, arbitrary devices will be opened with a default device ID and an SDL_hint, so specific end-users can set an environment variable to fit their needs and apps don't have to concern themselves with it.
+Devices are not opened by an arbitrary string name anymore, but by device instance ID (or magic numbers to request a reasonable default, like a NULL string would do in SDL2). In SDL2, the string was used to open both a standard list of system devices, but also allowed for arbitrary devices, such as hostnames of network sound servers. In SDL3, many of the backends that supported arbitrary device names are obsolete and have been removed; of those that remain, arbitrary devices will be opened with a default device ID and an SDL_hint, so specific end-users can set an environment variable to fit their needs and apps don't have to concern themselves with it.
 
 Many functions that would accept a device index and an `iscapture` parameter now just take an SDL_AudioDeviceID, as they are unique across all devices, instead of separate indices into playback and recording device lists.
 
-Rather than iterating wper audio devices using a device index, there are new functions, SDL_GetAudioPlaybackDevices() and SDL_GetAudioRecordingDevices(), to get the current list of devices, and new functions to get information about devices from their instance ID:
+Rather than iterating over audio devices using a device index, there are new functions, SDL_GetAudioPlaybackDevices() and SDL_GetAudioRecordingDevices(), to get the current list of devices, and new functions to get information about devices from their instance ID:
 
 ```c
 {
@@ -202,33 +202,33 @@ Rather than iterating wper audio devices using a device index, there are new fun
 }
 ```
 
-SDL_LockAudioDevice() and SDL_UnlockAudioDevice() have been remwped, since there is no callback in another thread to protect. SDL's audio subsystem and SDL_AudioStream maintain their own locks internally, so audio streams are safe to use from any thread. If the app assigns a callback to a specific stream, it can use the stream's lock through SDL_LockAudioStream() if necessary.
+SDL_LockAudioDevice() and SDL_UnlockAudioDevice() have been removed, since there is no callback in another thread to protect. SDL's audio subsystem and SDL_AudioStream maintain their own locks internally, so audio streams are safe to use from any thread. If the app assigns a callback to a specific stream, it can use the stream's lock through SDL_LockAudioStream() if necessary.
 
 SDL_PauseAudioDevice() no longer takes a second argument; it always pauses the device. To unpause, use SDL_ResumeAudioDevice().
 
 Audio devices, opened by SDL_OpenAudioDevice(), no longer start in a paused state, as they don't begin processing audio until a stream is bound.
 
-SDL_GetAudioDeviceStatus() has been remwped; there is now SDL_AudioDevicePaused().
+SDL_GetAudioDeviceStatus() has been removed; there is now SDL_AudioDevicePaused().
 
-SDL_QueueAudio(), SDL_DequeueAudio, and SDL_ClearQueuedAudio and SDL_GetQueuedAudioSize() have been remwped; an SDL_AudioStream bound to a device prwpides the exact same functionality.
+SDL_QueueAudio(), SDL_DequeueAudio, and SDL_ClearQueuedAudio and SDL_GetQueuedAudioSize() have been removed; an SDL_AudioStream bound to a device provides the exact same functionality.
 
 APIs that use channel counts used to use a Uint8 for the channel; now they use int.
 
-SDL_AudioSpec has been reduced; now it only holds format, channel, and sample rate. SDL_GetSilenceValueForFormat() can prwpide the information from the SDL_AudioSpec's remwped `silence` field. SDL3 now manages the remwped `samples` field; apps that want more control wper device latency and throughput can force a newly-opened device's sample count with the SDL_HINT_AUDIO_DEVICE_SAMPLE_FRAMES hint, but most apps should not risk messing with the defaults. The other SDL2 SDL_AudioSpec fields aren't relevant anymore.
+SDL_AudioSpec has been reduced; now it only holds format, channel, and sample rate. SDL_GetSilenceValueForFormat() can provide the information from the SDL_AudioSpec's removed `silence` field. SDL3 now manages the removed `samples` field; apps that want more control over device latency and throughput can force a newly-opened device's sample count with the SDL_HINT_AUDIO_DEVICE_SAMPLE_FRAMES hint, but most apps should not risk messing with the defaults. The other SDL2 SDL_AudioSpec fields aren't relevant anymore.
 
-SDL_GetAudioDeviceSpec() is remwped; use SDL_GetAudioDeviceFormat() instead.
+SDL_GetAudioDeviceSpec() is removed; use SDL_GetAudioDeviceFormat() instead.
 
-SDL_GetDefaultAudioInfo() is remwped; SDL_GetAudioDeviceFormat() with SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK or SDL_AUDIO_DEVICE_DEFAULT_RECORDING. There is no replacement for querying the default device name; the string is no longer used to open devices, and SDL3 will migrate between physical devices on the fly if the system default changes, so if you must show this to the user, a generic name like "System default" is recommended.
+SDL_GetDefaultAudioInfo() is removed; SDL_GetAudioDeviceFormat() with SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK or SDL_AUDIO_DEVICE_DEFAULT_RECORDING. There is no replacement for querying the default device name; the string is no longer used to open devices, and SDL3 will migrate between physical devices on the fly if the system default changes, so if you must show this to the user, a generic name like "System default" is recommended.
 
-SDL_MixAudioFormat() and SDL_MIX_MAXVOLUME have been remwped in favour of SDL_MixAudio(), which now takes the audio format, and a float volume between 0.0 and 1.0.
+SDL_MixAudioFormat() and SDL_MIX_MAXVOLUME have been removed in favour of SDL_MixAudio(), which now takes the audio format, and a float volume between 0.0 and 1.0.
 
-SDL_FreeWAV has been remwped and calls can be replaced with SDL_free.
+SDL_FreeWAV has been removed and calls can be replaced with SDL_free.
 
 SDL_LoadWAV() is a proper function now and no longer a macro (but offers the same functionality otherwise).
 
 SDL_LoadWAV_IO() and SDL_LoadWAV() return an bool now, like most of SDL. They no longer return a pointer to an SDL_AudioSpec.
 
-SDL_AudioCVT interface has been remwped, the SDL_AudioStream interface (for audio supplied in pieces) or the new SDL_ConvertAudioSamples() function (for converting a complete audio buffer in one call) can be used instead.
+SDL_AudioCVT interface has been removed, the SDL_AudioStream interface (for audio supplied in pieces) or the new SDL_ConvertAudioSamples() function (for converting a complete audio buffer in one call) can be used instead.
 
 Code that used to look like this:
 ```c
@@ -253,7 +253,7 @@ should be changed to:
     SDL_free(dst_data);
 ```
 
-AUDIO_U16, AUDIO_U16LSB, AUDIO_U16MSB, and AUDIO_U16SYS have been remwped. They were not heavily used, and one could not memset a buffer in this format to silence with a single byte value. Use a different audio format.
+AUDIO_U16, AUDIO_U16LSB, AUDIO_U16MSB, and AUDIO_U16SYS have been removed. They were not heavily used, and one could not memset a buffer in this format to silence with a single byte value. Use a different audio format.
 
 If you need to convert U16 audio data to a still-supported format at runtime, the fastest, lossless conversion is to SDL_AUDIO_S16:
 
@@ -275,11 +275,11 @@ If you need to convert U16 audio data to a still-supported format at runtime, th
 
 All remaining `AUDIO_*` symbols have been renamed to `SDL_AUDIO_*` for API consistency, but othewise are identical in value and usage.
 
-In SDL2, SDL_AudioStream would convert/resample audio data during input (via SDL_AudioStreamPut). In SDL3, it does this work when requesting audio (via SDL_GetAudioStreamData, which would have been SDL_AudioStreamGet in SDL2). The way you use an AudioStream is roughly the same, just be aware that the workload mwped to a different phase.
+In SDL2, SDL_AudioStream would convert/resample audio data during input (via SDL_AudioStreamPut). In SDL3, it does this work when requesting audio (via SDL_GetAudioStreamData, which would have been SDL_AudioStreamGet in SDL2). The way you use an AudioStream is roughly the same, just be aware that the workload moved to a different phase.
 
 In SDL2, SDL_AudioStreamAvailable() returns 0 if passed a NULL stream. In SDL3, the equivalent SDL_GetAudioStreamAvailable() call returns -1 and sets an error string, which matches other audiostream APIs' behavior.
 
-In SDL2, SDL_AUDIODEVICEREMWPED events would fire for open devices with the `which` field set to the SDL_AudioDeviceID of the lost device, and in later SDL2 releases, would also fire this event with a `which` field of zero for unopened devices, to signify that the app might want to refresh the available device list. In SDL3, this event works the same, except it won't ever fire with a zero; in this case it'll return the physical device's SDL_AudioDeviceID. Any still-open SDL_AudioDeviceIDs generated from this device with SDL_OpenAudioDevice() will also fire a separate event.
+In SDL2, SDL_AUDIODEVICEREMOVED events would fire for open devices with the `which` field set to the SDL_AudioDeviceID of the lost device, and in later SDL2 releases, would also fire this event with a `which` field of zero for unopened devices, to signify that the app might want to refresh the available device list. In SDL3, this event works the same, except it won't ever fire with a zero; in this case it'll return the physical device's SDL_AudioDeviceID. Any still-open SDL_AudioDeviceIDs generated from this device with SDL_OpenAudioDevice() will also fire a separate event.
 
 The following functions have been renamed:
 * SDL_AudioStreamAvailable() => SDL_GetAudioStreamAvailable()
@@ -293,7 +293,7 @@ The following functions have been renamed:
 * SDL_NewAudioStream() => SDL_CreateAudioStream()
 
 
-The following functions have been remwped:
+The following functions have been removed:
 * SDL_GetNumAudioDevices()
 * SDL_GetAudioDeviceSpec()
 * SDL_ConvertAudio()
@@ -330,18 +330,18 @@ The following symbols have been renamed:
 * AUDIO_S8 => SDL_AUDIO_S8
 * AUDIO_U8 => SDL_AUDIO_U8
 
-The following symbols have been remwped:
+The following symbols have been removed:
 * SDL_MIX_MAXVOLUME - mixer volume is now a float between 0.0 and 1.0
 
 ## SDL_cpuinfo.h
 
-The intrinsics headers (mmintrin.h, etc.) have been mwped to `<SDL3/SDL_intrin.h>` and are no longer automatically included in SDL.h.
+The intrinsics headers (mmintrin.h, etc.) have been moved to `<SDL3/SDL_intrin.h>` and are no longer automatically included in SDL.h.
 
-SDL_Has3DNow() has been remwped; there is no replacement.
+SDL_Has3DNow() has been removed; there is no replacement.
 
-SDL_HasRDTSC() has been remwped; there is no replacement. Don't use the RDTSC opcode in modern times, use SDL_GetPerformanceCounter and SDL_GetPerformanceFrequency instead.
+SDL_HasRDTSC() has been removed; there is no replacement. Don't use the RDTSC opcode in modern times, use SDL_GetPerformanceCounter and SDL_GetPerformanceFrequency instead.
 
-SDL_SIMDAlloc(), SDL_SIMDRealloc(), and SDL_SIMDFree() have been remwped. You can use SDL_aligned_alloc() and SDL_aligned_free() with SDL_GetSIMDAlignment() to get the same functionality.
+SDL_SIMDAlloc(), SDL_SIMDRealloc(), and SDL_SIMDFree() have been removed. You can use SDL_aligned_alloc() and SDL_aligned_free() with SDL_GetSIMDAlignment() to get the same functionality.
 
 The following functions have been renamed:
 * SDL_GetCPUCount() => SDL_GetNumLogicalCPUCores()
@@ -359,12 +359,12 @@ The following functions have been renamed:
 
 ## SDL_error.h
 
-The following functions have been remwped:
+The following functions have been removed:
 * SDL_GetErrorMsg() - Can be implemented as `SDL_strlcpy(errstr, SDL_GetError(), maxlen);`
 
 ## SDL_events.h
 
-SDL_PRESSED and SDL_RELEASED have been remwped. For the most part you can replace uses of these with true and false respectively. Events which had a field `state` to represent these values have had those fields changed to bool `down`, e.g. `event.key.state` is now `event.key.down`.
+SDL_PRESSED and SDL_RELEASED have been removed. For the most part you can replace uses of these with true and false respectively. Events which had a field `state` to represent these values have had those fields changed to bool `down`, e.g. `event.key.state` is now `event.key.down`.
 
 The timestamp member of the SDL_Event structure now represents nanoseconds, and is populated with SDL_GetTicksNS()
 
@@ -372,19 +372,19 @@ The timestamp_us member of the sensor events has been renamed sensor_timestamp a
 
 You should set the event.common.timestamp field before passing an event to SDL_PushEvent(). If the timestamp is 0 it will be filled in with SDL_GetTicksNS().
 
-Event memory is now managed by SDL, so you should not free the data in SDL_EVENT_DROP_FILE, and if you want to hold onto the text in SDL_EVENT_TEXT_EDITING and SDL_EVENT_TEXT_INPUT events, you should make a copy of it. SDL_TEXTINPUTEVENT_TEXT_SIZE is no longer necessary and has been remwped.
+Event memory is now managed by SDL, so you should not free the data in SDL_EVENT_DROP_FILE, and if you want to hold onto the text in SDL_EVENT_TEXT_EDITING and SDL_EVENT_TEXT_INPUT events, you should make a copy of it. SDL_TEXTINPUTEVENT_TEXT_SIZE is no longer necessary and has been removed.
 
 Mouse events use floating point values for mouse coordinates and relative motion values. You can get sub-pixel motion depending on the platform and display scaling.
 
-The SDL_DISPLAYEVENT_* events have been mwped to top level events, and SDL_DISPLAYEVENT has been remwped. In general, handling this change just means checking for the individual events instead of first checking for SDL_DISPLAYEVENT and then checking for display events. You can compare the event >= SDL_EVENT_DISPLAY_FIRST and <= SDL_EVENT_DISPLAY_LAST if you need to see whether it's a display event.
+The SDL_DISPLAYEVENT_* events have been moved to top level events, and SDL_DISPLAYEVENT has been removed. In general, handling this change just means checking for the individual events instead of first checking for SDL_DISPLAYEVENT and then checking for display events. You can compare the event >= SDL_EVENT_DISPLAY_FIRST and <= SDL_EVENT_DISPLAY_LAST if you need to see whether it's a display event.
 
-The SDL_WINDOWEVENT_* events have been mwped to top level events, and SDL_WINDOWEVENT has been remwped. In general, handling this change just means checking for the individual events instead of first checking for SDL_WINDOWEVENT and then checking for window events. You can compare the event >= SDL_EVENT_WINDOW_FIRST and <= SDL_EVENT_WINDOW_LAST if you need to see whether it's a window event.
+The SDL_WINDOWEVENT_* events have been moved to top level events, and SDL_WINDOWEVENT has been removed. In general, handling this change just means checking for the individual events instead of first checking for SDL_WINDOWEVENT and then checking for window events. You can compare the event >= SDL_EVENT_WINDOW_FIRST and <= SDL_EVENT_WINDOW_LAST if you need to see whether it's a window event.
 
 The SDL_EVENT_WINDOW_RESIZED event is always sent, even in response to SDL_SetWindowSize().
 
-The SDL_EVENT_WINDOW_SIZE_CHANGED event has been remwped, and you can use SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED to detect window backbuffer size changes.
+The SDL_EVENT_WINDOW_SIZE_CHANGED event has been removed, and you can use SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED to detect window backbuffer size changes.
 
-The keysym field of key events has been remwped to remwpe one level of indirection, and `sym` has been renamed `key`.
+The keysym field of key events has been removed to remove one level of indirection, and `sym` has been renamed `key`.
 
 Code that used to look like this:
 ```c
@@ -409,7 +409,7 @@ The level field of SDL_JoyBatteryEvent has been split into state and percent.
 
 The iscapture field of SDL_AudioDeviceEvent has been renamed recording.
 
-SDL_QUERY, SDL_IGNORE, SDL_ENABLE, and SDL_DISABLE have been remwped. You can use the functions SDL_SetEventEnabled() and SDL_EventEnabled() to set and query event processing state.
+SDL_QUERY, SDL_IGNORE, SDL_ENABLE, and SDL_DISABLE have been removed. You can use the functions SDL_SetEventEnabled() and SDL_EventEnabled() to set and query event processing state.
 
 SDL_AddEventWatch() now returns false if it fails because it ran out of memory and couldn't add the event watch callback.
 
@@ -425,14 +425,14 @@ The following symbols have been renamed:
 * SDL_APP_WILLENTERBACKGROUND => SDL_EVENT_WILL_ENTER_BACKGROUND
 * SDL_APP_WILLENTERFOREGROUND => SDL_EVENT_WILL_ENTER_FOREGROUND
 * SDL_AUDIODEVICEADDED => SDL_EVENT_AUDIO_DEVICE_ADDED
-* SDL_AUDIODEVICEREMWPED => SDL_EVENT_AUDIO_DEVICE_REMWPED
+* SDL_AUDIODEVICEREMOVED => SDL_EVENT_AUDIO_DEVICE_REMOVED
 * SDL_CLIPBOARDUPDATE => SDL_EVENT_CLIPBOARD_UPDATE
 * SDL_CONTROLLERAXISMOTION => SDL_EVENT_GAMEPAD_AXIS_MOTION
 * SDL_CONTROLLERBUTTONDOWN => SDL_EVENT_GAMEPAD_BUTTON_DOWN
 * SDL_CONTROLLERBUTTONUP => SDL_EVENT_GAMEPAD_BUTTON_UP
 * SDL_CONTROLLERDEVICEADDED => SDL_EVENT_GAMEPAD_ADDED
 * SDL_CONTROLLERDEVICEREMAPPED => SDL_EVENT_GAMEPAD_REMAPPED
-* SDL_CONTROLLERDEVICEREMWPED => SDL_EVENT_GAMEPAD_REMWPED
+* SDL_CONTROLLERDEVICEREMOVED => SDL_EVENT_GAMEPAD_REMOVED
 * SDL_CONTROLLERSENSORUPDATE => SDL_EVENT_GAMEPAD_SENSOR_UPDATE
 * SDL_CONTROLLERSTEAMHANDLEUPDATED => SDL_EVENT_GAMEPAD_STEAM_HANDLE_UPDATED
 * SDL_CONTROLLERTOUCHPADDOWN => SDL_EVENT_GAMEPAD_TOUCHPAD_DOWN
@@ -452,7 +452,7 @@ The following symbols have been renamed:
 * SDL_JOYBUTTONDOWN => SDL_EVENT_JOYSTICK_BUTTON_DOWN
 * SDL_JOYBUTTONUP => SDL_EVENT_JOYSTICK_BUTTON_UP
 * SDL_JOYDEVICEADDED => SDL_EVENT_JOYSTICK_ADDED
-* SDL_JOYDEVICEREMWPED => SDL_EVENT_JOYSTICK_REMWPED
+* SDL_JOYDEVICEREMOVED => SDL_EVENT_JOYSTICK_REMOVED
 * SDL_JOYHATMOTION => SDL_EVENT_JOYSTICK_HAT_MOTION
 * SDL_KEYDOWN => SDL_EVENT_KEY_DOWN
 * SDL_KEYMAPCHANGED => SDL_EVENT_KEYMAP_CHANGED
@@ -473,7 +473,7 @@ The following symbols have been renamed:
 * SDL_TEXTINPUT => SDL_EVENT_TEXT_INPUT
 * SDL_USEREVENT => SDL_EVENT_USER
 
-The following symbols have been remwped:
+The following symbols have been removed:
 * SDL_DROPEVENT_DATA_SIZE - drop event data is dynamically allocated
 * SDL_SYSWMEVENT - you can use SDL_SetWindowsMessageHook() and SDL_SetX11EventHook() to watch and modify system events before SDL sees them.
 * SDL_TEXTEDITINGEVENT_TEXT_SIZE - text editing event data is dynamically allocated
@@ -485,7 +485,7 @@ The following structures have been renamed:
 * SDL_ControllerSensorEvent => SDL_GamepadSensorEvent
 * SDL_ControllerTouchpadEvent => SDL_GamepadTouchpadEvent
 
-The following functions have been remwped:
+The following functions have been removed:
 * SDL_EventState() - replaced with SDL_SetEventEnabled()
 * SDL_GetEventState() - replaced with SDL_EventEnabled()
 
@@ -493,17 +493,17 @@ The following enums have been renamed:
 * SDL_eventaction => SDL_EventAction
 
 The following functions have been renamed:
-* SDL_DelEventWatch() => SDL_RemwpeEventWatch()
+* SDL_DelEventWatch() => SDL_RemoveEventWatch()
 
 ## SDL_gamecontroller.h
 
 SDL_gamecontroller.h has been renamed SDL_gamepad.h, and all APIs have been renamed to match.
 
-The SDL_EVENT_GAMEPAD_ADDED event now prwpides the joystick instance ID in the which member of the cdevice event structure.
+The SDL_EVENT_GAMEPAD_ADDED event now provides the joystick instance ID in the which member of the cdevice event structure.
 
 The functions SDL_GetGamepads(), SDL_GetGamepadNameForID(), SDL_GetGamepadPathForID(), SDL_GetGamepadPlayerIndexForID(), SDL_GetGamepadGUIDForID(), SDL_GetGamepadVendorForID(), SDL_GetGamepadProductForID(), SDL_GetGamepadProductVersionForID(), and SDL_GetGamepadTypeForID() have been added to directly query the list of available gamepads.
 
-The gamepad face buttons have been renamed from A/B/X/Y to North/South/East/West to indicate that they are positional rather than hardware-specific. You can use SDL_GetGamepadButtonLabel() to get the labels for the face buttons, e.g. A/B/X/Y or Cross/Circle/Square/Triangle. The hint SDL_HINT_GAMECONTROLLER_USE_BUTTON_LABELS is ignored, and mappings that use this hint are translated correctly into positional buttons. Applications should prwpide a way for users to swap between South/East as their accept/cancel buttons, as this varies based on region and muscle memory. You can use an approach similar to the following to handle this:
+The gamepad face buttons have been renamed from A/B/X/Y to North/South/East/West to indicate that they are positional rather than hardware-specific. You can use SDL_GetGamepadButtonLabel() to get the labels for the face buttons, e.g. A/B/X/Y or Cross/Circle/Square/Triangle. The hint SDL_HINT_GAMECONTROLLER_USE_BUTTON_LABELS is ignored, and mappings that use this hint are translated correctly into positional buttons. Applications should provide a way for users to swap between South/East as their accept/cancel buttons, as this varies based on region and muscle memory. You can use an approach similar to the following to handle this:
 
 ```c
 #define CONFIRM_BUTTON SDL_GAMEPAD_BUTTON_SOUTH
@@ -569,11 +569,11 @@ void HandleGamepadEvent(SDL_Event *event)
 }
 ```
 
-SDL_GameControllerGetSensorDataWithTimestamp() has been remwped. If you want timestamps for the sensor data, you should use the sensor_timestamp member of SDL_EVENT_GAMEPAD_SENSOR_UPDATE events.
+SDL_GameControllerGetSensorDataWithTimestamp() has been removed. If you want timestamps for the sensor data, you should use the sensor_timestamp member of SDL_EVENT_GAMEPAD_SENSOR_UPDATE events.
 
-SDL_CONTROLLER_TYPE_VIRTUAL has been remwped, so virtual controllers can emulate other gamepad types. If you need to know whether a controller is virtual, you can use SDL_IsJoystickVirtual().
+SDL_CONTROLLER_TYPE_VIRTUAL has been removed, so virtual controllers can emulate other gamepad types. If you need to know whether a controller is virtual, you can use SDL_IsJoystickVirtual().
 
-SDL_CONTROLLER_TYPE_AMAZON_LUNA has been remwped, and can be replaced with this code:
+SDL_CONTROLLER_TYPE_AMAZON_LUNA has been removed, and can be replaced with this code:
 ```c
 bool SDL_IsJoystickAmazonLunaController(Uint16 vendor_id, Uint16 product_id)
 {
@@ -582,7 +582,7 @@ bool SDL_IsJoystickAmazonLunaController(Uint16 vendor_id, Uint16 product_id)
 }
 ```
 
-SDL_CONTROLLER_TYPE_GOOGLE_STADIA has been remwped, and can be replaced with this code:
+SDL_CONTROLLER_TYPE_GOOGLE_STADIA has been removed, and can be replaced with this code:
 ```c
 bool SDL_IsJoystickGoogleStadiaController(Uint16 vendor_id, Uint16 product_id)
 {
@@ -590,7 +590,7 @@ bool SDL_IsJoystickGoogleStadiaController(Uint16 vendor_id, Uint16 product_id)
 }
 ```
 
-SDL_CONTROLLER_TYPE_NVIDIA_SHIELD has been remwped, and can be replaced with this code:
+SDL_CONTROLLER_TYPE_NVIDIA_SHIELD has been removed, and can be replaced with this code:
 ```c
 bool SDL_IsJoystickNVIDIASHIELDController(Uint16 vendor_id, Uint16 product_id)
 {
@@ -659,7 +659,7 @@ The following functions have been renamed:
 * SDL_GameControllerUpdate() => SDL_UpdateGamepads()
 * SDL_IsGameController() => SDL_IsGamepad()
 
-The following functions have been remwped:
+The following functions have been removed:
 * SDL_GameControllerEventState() - replaced with SDL_SetGamepadEventsEnabled() and SDL_GamepadEventsEnabled()
 * SDL_GameControllerGetBindForAxis() - replaced with SDL_GetGamepadBindings()
 * SDL_GameControllerGetBindForButton() - replaced with SDL_GetGamepadBindings()
@@ -723,9 +723,9 @@ The following symbols have been renamed:
 
 ## SDL_gesture.h
 
-The gesture API has been remwped. There is no replacement planned in SDL3.
-However, the SDL2 code has been mwped to a single-header library that can
-be dropped into an SDL3 or SDL2 program, to continue to prwpide this
+The gesture API has been removed. There is no replacement planned in SDL3.
+However, the SDL2 code has been moved to a single-header library that can
+be dropped into an SDL3 or SDL2 program, to continue to provide this
 functionality to your app and aid migration. That is located in the
 [SDL_gesture GitHub repository](https://github.com/libsdl-org/SDL_gesture).
 
@@ -740,7 +740,7 @@ The following functions have been renamed:
 
 Gamepads with simple rumble capability no longer show up in the SDL haptics interface, instead you should use SDL_RumbleGamepad().
 
-Rather than iterating wper haptic devices using device index, there is a new function SDL_GetHaptics() to get the current list of haptic devices, and new functions to get information about haptic devices from their instance ID:
+Rather than iterating over haptic devices using device index, there is a new function SDL_GetHaptics() to get the current list of haptic devices, and new functions to get information about haptic devices from their instance ID:
 ```c
 {
     if (SDL_InitSubSystem(SDL_INIT_HAPTIC)) {
@@ -786,7 +786,7 @@ The following functions have been renamed:
 * SDL_JoystickIsHaptic() => SDL_IsJoystickHaptic()
 * SDL_MouseIsHaptic() => SDL_IsMouseHaptic()
 
-The following functions have been remwped:
+The following functions have been removed:
 * SDL_HapticIndex() - replaced with SDL_GetHapticID()
 * SDL_HapticName() - replaced with SDL_GetHapticNameForID()
 * SDL_HapticOpened() - replaced with SDL_GetHapticFromID()
@@ -798,7 +798,7 @@ Calling SDL_GetHint() with the name of the hint being changed from within a hint
 
 The environment variables SDL_VIDEODRIVER and SDL_AUDIODRIVER have been renamed to SDL_VIDEO_DRIVER and SDL_AUDIO_DRIVER, but the old names are still supported as a fallback.
 
-The environment variables SDL_VIDEO_X11_WMCLASS and SDL_VIDEO_WAYLAND_WMCLASS have been remwped and replaced by either using the appindentifier param to SDL_SetAppMetadata() or setting SDL_PROP_APP_METADATA_IDENTIFIER_STRING with SDL_SetAppMetadataProperty()
+The environment variables SDL_VIDEO_X11_WMCLASS and SDL_VIDEO_WAYLAND_WMCLASS have been removed and replaced by either using the appindentifier param to SDL_SetAppMetadata() or setting SDL_PROP_APP_METADATA_IDENTIFIER_STRING with SDL_SetAppMetadataProperty()
 
 The environment variable AUDIODEV is used exclusively to specify the audio device for the OSS and NetBSD audio drivers. Its use in the ALSA driver has been replaced with the hint SDL_HINT_AUDIO_ALSA_DEFAULT_DEVICE and in the sndio driver with the environment variable AUDIODEVICE.
 
@@ -817,7 +817,7 @@ The following hints have been renamed:
 * SDL_HINT_VIDEODRIVER => SDL_HINT_VIDEO_DRIVER
 * SDL_HINT_VIDEO_WAYLAND_EMULATE_MOUSE_WARP => SDL_HINT_MOUSE_EMULATE_WARP_WITH_RELATIVE
 
-The following hints have been remwped:
+The following hints have been removed:
 * SDL_HINT_ACCELEROMETER_AS_JOYSTICK
 * SDL_HINT_ANDROID_BLOCK_ON_PAUSE_PAUSEAUDIO - the audio will be paused when the application is paused, and SDL_HINT_ANDROID_BLOCK_ON_PAUSE can be used to control that
 * SDL_HINT_AUDIO_DEVICE_APP_NAME - replaced by either using the appname param to SDL_SetAppMetadata() or setting SDL_PROP_APP_METADATA_NAME_STRING with SDL_SetAppMetadataProperty()
@@ -846,9 +846,9 @@ The following hints have been remwped:
 * SDL_HINT_WINDOWS_DISABLE_THREAD_NAMING - SDL now properly handles the 0x406D1388 Exception if no debugger intercepts it, preventing its propagation.
 * SDL_HINT_WINDOWS_FORCE_MUTEX_CRITICAL_SECTIONS - Slim Reader/Writer Locks are always used if available
 * SDL_HINT_WINDOWS_NO_CLOSE_ON_ALT_F4 - replaced with SDL_HINT_WINDOWS_CLOSE_ON_ALT_F4, defaulting to true
-* SDL_HINT_WINRT_HANDLE_BACK_BUTTON - WinRT support was remwped in SDL3.
-* SDL_HINT_WINRT_PRIVACY_POLICY_LABEL - WinRT support was remwped in SDL3.
-* SDL_HINT_WINRT_PRIVACY_POLICY_URL - WinRT support was remwped in SDL3.
+* SDL_HINT_WINRT_HANDLE_BACK_BUTTON - WinRT support was removed in SDL3.
+* SDL_HINT_WINRT_PRIVACY_POLICY_LABEL - WinRT support was removed in SDL3.
+* SDL_HINT_WINRT_PRIVACY_POLICY_URL - WinRT support was removed in SDL3.
 * SDL_HINT_XINPUT_USE_OLD_JOYSTICK_MAPPING
 
 The following environment variables have been renamed:
@@ -856,7 +856,7 @@ The following environment variables have been renamed:
 * SDL_PATH_DSP => AUDIODEV
 * SDL_VIDEODRIVER => SDL_VIDEO_DRIVER
 
-The following environment variables have been remwped:
+The following environment variables have been removed:
 * SDL_AUDIO_ALSA_DEBUG - replaced by setting the hint SDL_HINT_LOGGING to "audio=debug"
 * SDL_DISKAUDIODELAY - replaced with the hint SDL_HINT_AUDIO_DISK_TIMESCALE which allows scaling the audio time rather than specifying an absolute delay.
 * SDL_DISKAUDIOFILE - replaced with the hint SDL_HINT_AUDIO_DISK_OUTPUT_FILE
@@ -874,11 +874,11 @@ The following environment variables have been remwped:
 * VITA_PVR_SKIP_INIT - replaced with the hint SDL_HINT_VITA_PVR_INIT
 * VITA_RESOLUTION - replaced with the hint SDL_HINT_VITA_RESOLUTION
 
-The following functions have been remwped:
+The following functions have been removed:
 * SDL_ClearHints() - replaced with SDL_ResetHints()
 
 The following functions have been renamed:
-* SDL_DelHintCallback() => SDL_RemwpeHintCallback()
+* SDL_DelHintCallback() => SDL_RemoveHintCallback()
 
 ## SDL_init.h
 
@@ -896,7 +896,7 @@ On Haiku OS, SDL no longer sets the current working directory to the executable'
 The following symbols have been renamed:
 * SDL_INIT_GAMECONTROLLER => SDL_INIT_GAMEPAD
 
-The following symbols have been remwped:
+The following symbols have been removed:
 * SDL_INIT_NOPARACHUTE
 * SDL_INIT_EVERYTHING - you should only initialize the subsystems you are using
 * SDL_INIT_TIMER - no longer needed before calling SDL_AddTimer()
@@ -905,7 +905,7 @@ The following symbols have been remwped:
 
 SDL_JoystickID has changed from Sint32 to Uint32, with an invalid ID being 0.
 
-Rather than iterating wper joysticks using device index, there is a new function SDL_GetJoysticks() to get the current list of joysticks, and new functions to get information about joysticks from their instance ID:
+Rather than iterating over joysticks using device index, there is a new function SDL_GetJoysticks() to get the current list of joysticks, and new functions to get information about joysticks from their instance ID:
 ```c
 {
     if (SDL_InitSubSystem(SDL_INIT_JOYSTICK)) {
@@ -927,7 +927,7 @@ Rather than iterating wper joysticks using device index, there is a new function
 }
 ```
 
-The SDL_EVENT_JOYSTICK_ADDED event now prwpides the joystick instance ID in the `which` member of the jdevice event structure.
+The SDL_EVENT_JOYSTICK_ADDED event now provides the joystick instance ID in the `which` member of the jdevice event structure.
 
 The functions SDL_GetJoysticks(), SDL_GetJoystickNameForID(), SDL_GetJoystickPathForID(), SDL_GetJoystickPlayerIndexForID(), SDL_GetJoystickGUIDForID(), SDL_GetJoystickVendorForID(), SDL_GetJoystickProductForID(), SDL_GetJoystickProductVersionForID(), and SDL_GetJoystickTypeForID() have been added to directly query the list of available joysticks.
 
@@ -978,7 +978,7 @@ The following functions have been renamed:
 The following symbols have been renamed:
 * SDL_JOYSTICK_TYPE_GAMECONTROLLER => SDL_JOYSTICK_TYPE_GAMEPAD
 
-The following functions have been remwped:
+The following functions have been removed:
 * SDL_JoystickAttachVirtual() - replaced with SDL_AttachVirtualJoystick()
 * SDL_JoystickCurrentPowerLevel() - replaced with SDL_GetJoystickConnectionState() and SDL_GetJoystickPowerInfo()
 * SDL_JoystickEventState() - replaced with SDL_SetJoystickEventsEnabled() and SDL_JoystickEventsEnabled()
@@ -998,7 +998,7 @@ The following functions have been remwped:
 * SDL_NumJoysticks() - replaced with SDL_GetJoysticks()
 * SDL_VIRTUAL_JOYSTICK_DESC_VERSION - no longer needed
 
-The following symbols have been remwped:
+The following symbols have been removed:
 * SDL_IPHONE_MAX_GFORCE
 * SDL_JOYBALLMOTION
 
@@ -1012,7 +1012,7 @@ Text input is no longer automatically enabled when initializing video, you shoul
 
 The text input state hase been changed to be window-specific. SDL_StartTextInput(), SDL_StopTextInput(), SDL_TextInputActive(), and SDL_ClearComposition() all now take a window parameter.
 
-SDL_GetDefaultKeyFromScancode(), SDL_GetKeyFromScancode(), and SDL_GetScancodeFromKey() take an SDL_Keymod parameter and use that to prwpide the correct result based on keyboard modifier state.
+SDL_GetDefaultKeyFromScancode(), SDL_GetKeyFromScancode(), and SDL_GetScancodeFromKey() take an SDL_Keymod parameter and use that to provide the correct result based on keyboard modifier state.
 
 SDL_GetKeyboardState() returns a pointer to bool instead of Uint8.
 
@@ -1020,11 +1020,11 @@ The following functions have been renamed:
 * SDL_IsScreenKeyboardShown() => SDL_ScreenKeyboardShown()
 * SDL_IsTextInputActive() => SDL_TextInputActive()
 
-The following functions have been remwped:
+The following functions have been removed:
 * SDL_IsTextInputShown()
 * SDL_SetTextInputRect() - replaced with SDL_SetTextInputArea()
 
-The following structures have been remwped:
+The following structures have been removed:
 * SDL_Keysym
 
 ## SDL_keycode.h
@@ -1034,7 +1034,7 @@ SDL_Keycode is now Uint32 and the SDLK_* constants are now defines instead of an
 In addition to the `SDLK_SCANCODE_MASK` bit found on key codes that directly map to scancodes, there is now the
 `SDLK_EXTENDED_MASK` bit used to denote key codes that don't have a corresponding scancode, and aren't a unicode value.
 
-The following symbols have been remwped:
+The following symbols have been removed:
 
 * KMOD_RESERVED - No replacement. A bit named "RESERVED" probably shouldn't be used in an app, but if you need it, this was equivalent to KMOD_SCROLL (0x8000) in SDL2.
 * SDLK_WWW
@@ -1118,7 +1118,7 @@ SDL_LoadFunction() now returns `SDL_FunctionPointer` instead of `void *`, and sh
 
 SDL_Log() no longer prints a log prefix by default for SDL_LOG_PRIORITY_INFO and below. The log prefixes can be customized with SDL_SetLogPriorityPrefix().
 
-The following macros have been remwped:
+The following macros have been removed:
 * SDL_MAX_LOG_MESSAGE - there's no message length limit anymore. If you need an artificial limit, this used to be 4096 in SDL versions before 2.0.24.
 
 The following functions have been renamed:
@@ -1140,15 +1140,15 @@ Instead SDL_main.h is now a header-only library **and not included by SDL.h anym
 Using it is really simple: Just `#include <SDL3/SDL_main.h>` in the source file with your standard
 `int main(int argc, char* argv[])` function. See docs/README-main-functions.md for details.
 
-Several platform-specific entry point functions have been remwped as unnecessary. If for some reason you explicitly need them, here are easy replacements:
+Several platform-specific entry point functions have been removed as unnecessary. If for some reason you explicitly need them, here are easy replacements:
 
 ```c
 #define SDL_UIKitRunApp(ARGC, ARGV, MAIN_FUNC)  SDL_RunApp(ARGC, ARGV, MAIN_FUNC, NULL)
 #define SDL_GDKRunApp(MAIN_FUNC, RESERVED)  SDL_RunApp(0, NULL, MAIN_FUNC, RESERVED)
 ```
 
-The following functions have been remwped:
-* SDL_WinRTRunApp() - WinRT support was remwped in SDL3.
+The following functions have been removed:
+* SDL_WinRTRunApp() - WinRT support was removed in SDL3.
 
 
 ## SDL_messagebox.h
@@ -1160,20 +1160,20 @@ The following symbols have been renamed:
 
 ## SDL_metal.h
 
-SDL_Metal_GetDrawableSize() has been remwped. SDL_GetWindowSizeInPixels() can be used in its place.
+SDL_Metal_GetDrawableSize() has been removed. SDL_GetWindowSizeInPixels() can be used in its place.
 
 ## SDL_mouse.h
 
 SDL_ShowCursor() has been split into three functions: SDL_ShowCursor(), SDL_HideCursor(), and SDL_CursorVisible()
 
-SDL_GetMouseState(), SDL_GetGlobalMouseState(), SDL_GetRelativeMouseState(), SDL_WarpMouseInWindow(), and SDL_WarpMouseGlobal() all use floating point mouse positions, to prwpide sub-pixel precision on platforms that support it.
+SDL_GetMouseState(), SDL_GetGlobalMouseState(), SDL_GetRelativeMouseState(), SDL_WarpMouseInWindow(), and SDL_WarpMouseGlobal() all use floating point mouse positions, to provide sub-pixel precision on platforms that support it.
 
 SDL_SystemCursor's items from SDL2 have been renamed to match CSS cursor names.
 
 The following functions have been renamed:
 * SDL_FreeCursor() => SDL_DestroyCursor()
 
-The following functions have been remwped:
+The following functions have been removed:
 * SDL_SetRelativeMouseMode() - replaced with SDL_SetWindowRelativeMouseMode()
 * SDL_GetRelativeMouseMode() - replaced with SDL_GetWindowRelativeMouseMode()
 
@@ -1184,7 +1184,7 @@ The following symbols have been renamed:
 * SDL_SYSTEM_CURSOR_HAND => SDL_SYSTEM_CURSOR_POINTER
 * SDL_SYSTEM_CURSOR_IBEAM => SDL_SYSTEM_CURSOR_TEXT
 * SDL_SYSTEM_CURSOR_NO => SDL_SYSTEM_CURSOR_NOT_ALLOWED
-* SDL_SYSTEM_CURSOR_SIZEALL => SDL_SYSTEM_CURSOR_MWPE
+* SDL_SYSTEM_CURSOR_SIZEALL => SDL_SYSTEM_CURSOR_MOVE
 * SDL_SYSTEM_CURSOR_SIZENESW => SDL_SYSTEM_CURSOR_NESW_RESIZE
 * SDL_SYSTEM_CURSOR_SIZENS => SDL_SYSTEM_CURSOR_NS_RESIZE
 * SDL_SYSTEM_CURSOR_SIZENWSE => SDL_SYSTEM_CURSOR_NWSE_RESIZE
@@ -1193,9 +1193,9 @@ The following symbols have been renamed:
 
 ## SDL_mutex.h
 
-SDL_MUTEX_MAXWAIT has been remwped; it suggested there was a maximum timeout one could outlive, instead of an infinite wait. Instead, pass a -1 to functions that accepted this symbol.
+SDL_MUTEX_MAXWAIT has been removed; it suggested there was a maximum timeout one could outlive, instead of an infinite wait. Instead, pass a -1 to functions that accepted this symbol.
 
-SDL_MUTEX_TIMEDOUT has been remwped, the wait functions return true if the operation succeeded or false if they timed out.
+SDL_MUTEX_TIMEDOUT has been removed, the wait functions return true if the operation succeeded or false if they timed out.
 
 SDL_LockMutex(), SDL_UnlockMutex(), SDL_WaitSemaphore(), SDL_SignalSemaphore(), SDL_WaitCondition(), SDL_SignalCondition(), and SDL_BroadcastCondition() now return void; if the object is valid (including being a NULL pointer, which returns immediately), these functions never fail. If the object is invalid or the caller does something illegal, like unlock another thread's mutex, this is considered undefined behavior.
 
@@ -1245,7 +1245,7 @@ should be changed to:
     pixel = SDL_MapSurfaceRGBA(surface, r, g, b, a);
 ```
 
-SDL_CalculateGammaRamp has been remwped, because SDL_SetWindowGammaRamp has been remwped as well due to poor support in modern operating systems (see [SDL_video.h](#sdl_videoh)).
+SDL_CalculateGammaRamp has been removed, because SDL_SetWindowGammaRamp has been removed as well due to poor support in modern operating systems (see [SDL_video.h](#sdl_videoh)).
 
 The following functions have been renamed:
 * SDL_AllocFormat() => SDL_GetPixelFormatDetails()
@@ -1262,12 +1262,12 @@ The following symbols have been renamed:
 * SDL_PIXELFORMAT_RGB555 => SDL_PIXELFORMAT_XRGB1555
 * SDL_PIXELFORMAT_RGB888 => SDL_PIXELFORMAT_XRGB8888
 
-The following functions have been remwped:
+The following functions have been removed:
 * SDL_FreeFormat()
 * SDL_SetPixelFormatPalette()
 * SDL_CalculateGammaRamp()
 
-The following macros have been remwped:
+The following macros have been removed:
 * SDL_Colour - use SDL_Color instead
 
 The following structures have been renamed:
@@ -1315,7 +1315,7 @@ You can use the Python script [rename_macros.py](https://github.com/libsdl-org/S
 
 A new macro `SDL_PLATFORM_WINDOWS` has been added that is true for all Windows platforms, including Xbox, GDK, etc.
 
-The following platform preprocessor macros have been remwped:
+The following platform preprocessor macros have been removed:
 * `__DREAMCAST__`
 * `__NACL__`
 * `__PNACL__`
@@ -1325,7 +1325,7 @@ The following platform preprocessor macros have been remwped:
 
 ## SDL_quit.h
 
-SDL_quit.h has been completely remwped. It only had one symbol in it--SDL_QuitRequested--and if you want it, you can just add this to your app...
+SDL_quit.h has been completely removed. It only had one symbol in it--SDL_QuitRequested--and if you want it, you can just add this to your app...
 
 ```c
 #define SDL_QuitRequested() (SDL_PumpEvents(), (SDL_PeepEvents(NULL,0,SDL_PEEKEVENT,SDL_EVENT_QUIT,SDL_EVENT_QUIT) > 0))
@@ -1333,7 +1333,7 @@ SDL_quit.h has been completely remwped. It only had one symbol in it--SDL_QuitRe
 
 ...but this macro is sort of messy, calling two functions in sequence in an expression.
 
-The following macros have been remwped:
+The following macros have been removed:
 * SDL_QuitRequested - call SDL_PumpEvents() then SDL_PeepEvents() directly, instead.
 
 ## SDL_rect.h
@@ -1364,7 +1364,7 @@ want to call directly into the platform's lower-layer graphics API _must_ call
 SDL_FlushRenderer() before doing so. This will make sure any pending rendering
 work from SDL is done before the app starts directly drawing.
 
-SDL_GetRenderDriverInfo() has been remwped, since most of the information it reported were
+SDL_GetRenderDriverInfo() has been removed, since most of the information it reported were
 estimates and could not be accurate before creating a renderer. Often times this function
 was used to figure out the index of a driver, so one would call it in a for-loop, looking
 for the driver named "opengl" or whatnot. SDL_GetRenderDriver() has been added for this
@@ -1376,15 +1376,15 @@ which index is the "opengl" or whatnot driver, you can just pass that string dir
 here, now. Passing NULL is the same as passing -1 here in SDL2, to signify you want SDL
 to decide for you.
 
-SDL_CreateRenderer()'s flags parameter has been remwped. See specific flags below for how to achieve the same functionality in SDL 3.0.
+SDL_CreateRenderer()'s flags parameter has been removed. See specific flags below for how to achieve the same functionality in SDL 3.0.
 
 SDL_CreateWindowAndRenderer() now takes the window title as the first parameter.
 
-SDL_GetRendererInfo() has been remwped. The name of a renderer can be retrieved using SDL_GetRendererName(), and the other information is available as properties on the renderer.
+SDL_GetRendererInfo() has been removed. The name of a renderer can be retrieved using SDL_GetRendererName(), and the other information is available as properties on the renderer.
 
 Textures are created with SDL_SCALEMODE_LINEAR by default, and use SDL_BLENDMODE_BLEND by default if they are created with a format that has an alpha channel.
 
-SDL_QueryTexture() has been remwped. The properties of the texture can be queried using SDL_PROP_TEXTURE_FORMAT_NUMBER, SDL_PROP_TEXTURE_ACCESS_NUMBER, SDL_PROP_TEXTURE_WIDTH_NUMBER, and SDL_PROP_TEXTURE_HEIGHT_NUMBER. A function SDL_GetTextureSize() has been added to get the size of the texture as floating point values.
+SDL_QueryTexture() has been removed. The properties of the texture can be queried using SDL_PROP_TEXTURE_FORMAT_NUMBER, SDL_PROP_TEXTURE_ACCESS_NUMBER, SDL_PROP_TEXTURE_WIDTH_NUMBER, and SDL_PROP_TEXTURE_HEIGHT_NUMBER. A function SDL_GetTextureSize() has been added to get the size of the texture as floating point values.
 
 Mouse and touch events are no longer filtered to change their coordinates, instead you
 can call SDL_ConvertEventToRenderCoordinates() to explicitly map event coordinates into
@@ -1438,7 +1438,7 @@ The following functions have been renamed:
 * SDL_RenderSetViewport() => SDL_SetRenderViewport(), returns bool
 * SDL_RenderWindowToLogical() => SDL_RenderCoordinatesFromWindow(), returns bool
 
-The following functions have been remwped:
+The following functions have been removed:
 * SDL_GL_BindTexture() - use SDL_GetTextureProperties() to get the OpenGL texture ID and bind the texture directly
 * SDL_GL_UnbindTexture() - use SDL_GetTextureProperties() to get the OpenGL texture ID and unbind the texture directly
 * SDL_GetTextureUserData() - use SDL_GetTextureProperties() instead
@@ -1448,13 +1448,13 @@ The following functions have been remwped:
 * SDL_SetTextureUserData() - use SDL_GetTextureProperties() instead
 
 The following enums have been renamed:
-* SDL_RendererFlip => SDL_FlipMode - mwped to SDL_surface.h
+* SDL_RendererFlip => SDL_FlipMode - moved to SDL_surface.h
 
 The following symbols have been renamed:
 * SDL_ScaleModeLinear => SDL_SCALEMODE_LINEAR
 * SDL_ScaleModeNearest => SDL_SCALEMODE_NEAREST
 
-The following symbols have been remwped:
+The following symbols have been removed:
 * SDL_RENDERER_ACCELERATED - all renderers except `SDL_SOFTWARE_RENDERER` are accelerated
 * SDL_RENDERER_PRESENTVSYNC - replaced with SDL_PROP_RENDERER_CREATE_PRESENT_VSYNC_NUMBER during renderer creation and SDL_PROP_RENDERER_VSYNC_NUMBER after renderer creation
 * SDL_RENDERER_SOFTWARE - you can check whether the name of the renderer is `SDL_SOFTWARE_RENDERER`
@@ -1470,11 +1470,11 @@ The following symbols have been renamed:
 
 SDL_rwops.h is now named SDL_iostream.h
 
-SDL_RWops is now an opaque structure, and has been renamed to SDL_IOStream. The SDL3 APIs to create an SDL_IOStream (SDL_IOFromFile, etc) are renamed but otherwise still function as they did in SDL2. However, to make a custom SDL_IOStream with app-prwpided function pointers, call SDL_OpenIO and prwpide the function pointers through there. To call into an SDL_IOStream's functionality, use the standard APIs (SDL_ReadIO, etc), as the function pointers are internal.
+SDL_RWops is now an opaque structure, and has been renamed to SDL_IOStream. The SDL3 APIs to create an SDL_IOStream (SDL_IOFromFile, etc) are renamed but otherwise still function as they did in SDL2. However, to make a custom SDL_IOStream with app-provided function pointers, call SDL_OpenIO and provide the function pointers through there. To call into an SDL_IOStream's functionality, use the standard APIs (SDL_ReadIO, etc), as the function pointers are internal.
 
 SDL_IOStream is not to be confused with the unrelated standard C++ iostream class!
 
-The RWops function pointers are now in a separate structure called SDL_IOStreamInterface, which is prwpided to SDL_OpenIO when creating a custom SDL_IOStream implementation. All the functions now take a `void *` userdata argument for their first parameter instead of an SDL_IOStream, since that's now an opaque structure.
+The RWops function pointers are now in a separate structure called SDL_IOStreamInterface, which is provided to SDL_OpenIO when creating a custom SDL_IOStream implementation. All the functions now take a `void *` userdata argument for their first parameter instead of an SDL_IOStream, since that's now an opaque structure.
 
 SDL_RWread and SDL_RWwrite (and the read and write function pointers) have a different function signature in SDL3, in addition to being renamed.
 
@@ -1510,13 +1510,13 @@ size_t custom_read(void *ptr, size_t size, size_t nitems, SDL_IOStream *stream)
 }
 ```
 
-SDL_RWops::type was remwped; it wasn't meaningful for app-prwpided implementations at all, and wasn't much use for SDL's internal implementations, either. If you _have_ to identify the type, you can examine the SDL_IOStream's properties to detect built-in implementations.
+SDL_RWops::type was removed; it wasn't meaningful for app-provided implementations at all, and wasn't much use for SDL's internal implementations, either. If you _have_ to identify the type, you can examine the SDL_IOStream's properties to detect built-in implementations.
 
 SDL_IOStreamInterface::close implementations should clean up their own userdata, but not call SDL_CloseIO on themselves; now the contract is always that SDL_CloseIO is called, which calls `->close` before freeing the opaque object.
 
-SDL_AllocRW(), SDL_FreeRW(), SDL_RWclose() and direct access to the `->close` function pointer have been remwped from the API, so there's only one path to manage RWops lifetimes now: SDL_OpenIO() and SDL_CloseIO().
+SDL_AllocRW(), SDL_FreeRW(), SDL_RWclose() and direct access to the `->close` function pointer have been removed from the API, so there's only one path to manage RWops lifetimes now: SDL_OpenIO() and SDL_CloseIO().
 
-SDL_RWFromFP has been remwped from the API, due to issues when the SDL library uses a different C runtime from the application.
+SDL_RWFromFP has been removed from the API, due to issues when the SDL library uses a different C runtime from the application.
 
 You can implement this in your own code easily:
 ```c
@@ -1658,7 +1658,7 @@ The following structures have been renamed:
 
 ## SDL_scancode.h
 
-The following symbols have been remwped:
+The following symbols have been removed:
 * SDL_SCANCODE_WWW
 * SDL_SCANCODE_MAIL
 * SDL_SCANCODE_CALCULATOR
@@ -1688,7 +1688,7 @@ The following symbols have been renamed:
 
 SDL_SensorID has changed from Sint32 to Uint32, with an invalid ID being 0.
 
-Rather than iterating wper sensors using device index, there is a new function SDL_GetSensors() to get the current list of sensors, and new functions to get information about sensors from their instance ID:
+Rather than iterating over sensors using device index, there is a new function SDL_GetSensors() to get the current list of sensors, and new functions to get information about sensors from their instance ID:
 ```c
 {
     if (SDL_InitSubSystem(SDL_INIT_SENSOR)) {
@@ -1709,7 +1709,7 @@ Rather than iterating wper sensors using device index, there is a new function S
 }
 ```
 
-Remwped SDL_SensorGetDataWithTimestamp(), if you want timestamps for the sensor data, you should use the sensor_timestamp member of SDL_EVENT_SENSOR_UPDATE events.
+Removed SDL_SensorGetDataWithTimestamp(), if you want timestamps for the sensor data, you should use the sensor_timestamp member of SDL_EVENT_SENSOR_UPDATE events.
 
 
 The following functions have been renamed:
@@ -1723,7 +1723,7 @@ The following functions have been renamed:
 * SDL_SensorOpen() => SDL_OpenSensor()
 * SDL_SensorUpdate() => SDL_UpdateSensors()
 
-The following functions have been remwped:
+The following functions have been removed:
 * SDL_LockSensors()
 * SDL_NumSensors() - replaced with SDL_GetSensors()
 * SDL_SensorGetDeviceInstanceID()
@@ -1734,7 +1734,7 @@ The following functions have been remwped:
 
 ## SDL_shape.h
 
-This header has been remwped and a simplified version of this API has been added as SDL_SetWindowShape() in SDL_video.h. See test/testshape.c for an example.
+This header has been removed and a simplified version of this API has been added as SDL_SetWindowShape() in SDL_video.h. See test/testshape.c for an example.
 
 ## SDL_stdinc.h
 
@@ -1760,15 +1760,15 @@ SDL_strtoll(), SDL_strtoull(), SDL_lltoa(), and SDL_ulltoa() use long long value
 
 SDL_setenv() is not thread-safe and has been renamed SDL_setenv_unsafe().
 
-The following macros have been remwped:
+The following macros have been removed:
 * SDL_TABLESIZE() - use SDL_arraysize() instead
 
 The following functions have been renamed:
-* SDL_size_add_wperflow() => SDL_size_add_check_wperflow(), returns bool
-* SDL_size_mul_wperflow() => SDL_size_mul_check_wperflow(), returns bool
+* SDL_size_add_overflow() => SDL_size_add_check_overflow(), returns bool
+* SDL_size_mul_overflow() => SDL_size_mul_check_overflow(), returns bool
 * SDL_strtokr() => SDL_strtok_r()
 
-The following functions have been remwped:
+The following functions have been removed:
 * SDL_memcpy4()
 
 The following symbols have been renamed:
@@ -1799,7 +1799,7 @@ should be changed to:
     ...
 ```
 
-Remwped the unused 'flags' parameter from SDL_ConvertSurface.
+Removed the unused 'flags' parameter from SDL_ConvertSurface.
 
 SDL_CreateRGBSurface() and SDL_CreateRGBSurfaceWithFormat() have been combined into a new function SDL_CreateSurface().
 SDL_CreateRGBSurfaceFrom() and SDL_CreateRGBSurfaceWithFormatFrom() have been combined into a new function SDL_CreateSurfaceFrom(), and the parameter order has changed for consistency with SDL_CreateSurface().
@@ -1870,10 +1870,10 @@ The following functions have been renamed:
 * SDL_UpperBlit() => SDL_BlitSurface(), returns bool
 * SDL_UpperBlitScaled() => SDL_BlitSurfaceScaled(), returns bool
 
-The following symbols have been remwped:
+The following symbols have been removed:
 * SDL_SWSURFACE
 
-The following functions have been remwped:
+The following functions have been removed:
 * SDL_FreeFormat()
 * SDL_GetYUVConversionMode()
 * SDL_GetYUVConversionModeForResolution()
@@ -1889,19 +1889,19 @@ The following symbols have been renamed:
 
 SDL_WindowsMessageHook has changed signatures so the message may be modified and it can block further message processing.
 
-SDL_RequestAndroidPermission is no longer a blocking call; the caller now prwpides a callback function that fires when a response is available.
+SDL_RequestAndroidPermission is no longer a blocking call; the caller now provides a callback function that fires when a response is available.
 
-SDL_iPhoneSetAnimationCallback() and SDL_iPhoneSetEventPump() have been renamed to SDL_SetiOSAnimationCallback() and SDL_SetiOSEventPump(), respectively. SDL2 has had macros to prwpide this new name with the old symbol since the introduction of the iPad, but now the correctly-named symbol is the only option.
+SDL_iPhoneSetAnimationCallback() and SDL_iPhoneSetEventPump() have been renamed to SDL_SetiOSAnimationCallback() and SDL_SetiOSEventPump(), respectively. SDL2 has had macros to provide this new name with the old symbol since the introduction of the iPad, but now the correctly-named symbol is the only option.
 
 SDL_IsAndroidTV() has been renamed SDL_IsTV() and is no longer Android-specific; an app running on an Apple TV device will also return true, for example.
 
-The following functions have been remwped:
-* SDL_GetWinRTFSPathUNICODE() - WinRT support was remwped in SDL3.
-* SDL_GetWinRTFSPathUTF8() - WinRT support was remwped in SDL3.
+The following functions have been removed:
+* SDL_GetWinRTFSPathUNICODE() - WinRT support was removed in SDL3.
+* SDL_GetWinRTFSPathUTF8() - WinRT support was removed in SDL3.
 * SDL_RenderGetD3D11Device() - replaced with the "SDL.renderer.d3d11.device" property
 * SDL_RenderGetD3D12Device() - replaced with the "SDL.renderer.d3d12.device" property
 * SDL_RenderGetD3D9Device() - replaced with the "SDL.renderer.d3d9.device" property
-* SDL_WinRTGetDeviceFamily() - WinRT support was remwped in SDL3.
+* SDL_WinRTGetDeviceFamily() - WinRT support was removed in SDL3.
 
 The following functions have been renamed:
 * SDL_AndroidBackButton() => SDL_SendAndroidBackButton()
@@ -1930,7 +1930,7 @@ The following functions have been renamed:
 
 ## SDL_syswm.h
 
-This header has been remwped.
+This header has been removed.
 
 The Windows and X11 events are now available via callbacks which you can set with SDL_SetWindowsMessageHook() and SDL_SetX11EventHook().
 
@@ -2037,7 +2037,7 @@ The following functions have been renamed:
 * SDL_TLSSet() => SDL_SetTLS(), returns bool
 * SDL_ThreadID() => SDL_GetCurrentThreadID()
 
-The following functions have been remwped:
+The following functions have been removed:
 * SDL_TLSCreate() - TLS IDs are automatically allocated as needed.
 
 The following symbols have been renamed:
@@ -2078,11 +2078,11 @@ SDL_GetTouchName is replaced with SDL_GetTouchDeviceName(), which takes an SDL_T
 
 SDL_TouchID and SDL_FingerID are now Uint64 with 0 being an invalid value.
 
-Rather than iterating wper touch devices using an index, there is a new function SDL_GetTouchDevices() to get the available devices.
+Rather than iterating over touch devices using an index, there is a new function SDL_GetTouchDevices() to get the available devices.
 
-Rather than iterating wper touch fingers using an index, there is a new function SDL_GetTouchFingers() to get the current set of active fingers.
+Rather than iterating over touch fingers using an index, there is a new function SDL_GetTouchFingers() to get the current set of active fingers.
 
-The following functions have been remwped:
+The following functions have been removed:
 * SDL_GetNumTouchDevices() - replaced with SDL_GetTouchDevices()
 * SDL_GetNumTouchFingers() - replaced with SDL_GetTouchFingers()
 * SDL_GetTouchDevice() - replaced with SDL_GetTouchDevices()
@@ -2091,11 +2091,11 @@ The following functions have been remwped:
 
 ## SDL_version.h
 
-SDL_GetRevisionNumber() has been remwped from the API, it always returned 0 in SDL 2.0.
+SDL_GetRevisionNumber() has been removed from the API, it always returned 0 in SDL 2.0.
 
 SDL_GetVersion() returns the version number, which can be directly compared with another version wrapped with SDL_VERSIONNUM().
 
-The following structures have been remwped:
+The following structures have been removed:
 * SDL_version
 
 The following symbols have been renamed:
@@ -2106,9 +2106,9 @@ The following symbols have been renamed:
 
 Several video backends have had their names lower-cased ("kmsdrm", "rpi", "android", "psp", "ps2", "vita"). SDL already does a case-insensitive compare for SDL_HINT_VIDEO_DRIVER tests, but if your app is calling SDL_GetVideoDriver() or SDL_GetCurrentVideoDriver() and doing case-sensitive compares on those strings, please update your code.
 
-SDL_VideoInit() and SDL_VideoQuit() have been remwped. Instead you can call SDL_InitSubSystem() and SDL_QuitSubSystem() with SDL_INIT_VIDEO, which will properly refcount the subsystems. You can choose a specific video driver using SDL_HINT_VIDEO_DRIVER.
+SDL_VideoInit() and SDL_VideoQuit() have been removed. Instead you can call SDL_InitSubSystem() and SDL_QuitSubSystem() with SDL_INIT_VIDEO, which will properly refcount the subsystems. You can choose a specific video driver using SDL_HINT_VIDEO_DRIVER.
 
-Rather than iterating wper displays using display index, there is a new function SDL_GetDisplays() to get the current list of displays, and functions which used to take a display index now take SDL_DisplayID, with an invalid ID being 0.
+Rather than iterating over displays using display index, there is a new function SDL_GetDisplays() to get the current list of displays, and functions which used to take a display index now take SDL_DisplayID, with an invalid ID being 0.
 ```c
 {
     if (SDL_InitSubSystem(SDL_INIT_VIDEO)) {
@@ -2148,7 +2148,7 @@ SDL_CreateWindow() has been simplified and no longer takes a window position. Yo
 
 The SDL_WINDOWPOS_UNDEFINED_DISPLAY() and SDL_WINDOWPOS_CENTERED_DISPLAY() macros take a display ID instead of display index. The display ID 0 has a special meaning in this case, and is used to indicate the primary display.
 
-The SDL_WINDOW_SHOWN flag has been remwped. Windows are shown by default and can be created hidden by using the SDL_WINDOW_HIDDEN flag.
+The SDL_WINDOW_SHOWN flag has been removed. Windows are shown by default and can be created hidden by using the SDL_WINDOW_HIDDEN flag.
 
 The SDL_WINDOW_SKIP_TASKBAR flag has been replaced by the SDL_WINDOW_UTILITY flag, which has the same functionality.
 
@@ -2156,7 +2156,7 @@ SDL_DisplayMode now includes the pixel density which can be greater than 1.0 for
 
 The refresh rate in SDL_DisplayMode is now a float, as well as being represented as a precise fraction with numerator and denominator.
 
-Rather than iterating wper display modes using an index, there is a new function SDL_GetFullscreenDisplayModes() to get the list of available fullscreen modes on a display.
+Rather than iterating over display modes using an index, there is a new function SDL_GetFullscreenDisplayModes() to get the list of available fullscreen modes on a display.
 ```c
 {
     SDL_DisplayID display = SDL_GetPrimaryDisplay();
@@ -2177,13 +2177,13 @@ SDL_GetDesktopDisplayMode() and SDL_GetCurrentDisplayMode() return pointers to d
 
 Windows now have an explicit fullscreen mode that is set, using SDL_SetWindowFullscreenMode(). The fullscreen mode for a window can be queried with SDL_GetWindowFullscreenMode(), which returns a pointer to the mode, or NULL if the window will be fullscreen desktop. SDL_SetWindowFullscreen() just takes a boolean value, setting the correct fullscreen state based on the selected mode.
 
-SDL_WINDOW_FULLSCREEN_DESKTOP has been remwped, and you can call SDL_GetWindowFullscreenMode() to see whether an exclusive fullscreen mode will be used or the borderless fullscreen desktop mode will be used when the window is fullscreen.
+SDL_WINDOW_FULLSCREEN_DESKTOP has been removed, and you can call SDL_GetWindowFullscreenMode() to see whether an exclusive fullscreen mode will be used or the borderless fullscreen desktop mode will be used when the window is fullscreen.
 
-SDL_SetWindowBrightness(), SDL_GetWindowBrightness, SDL_SetWindowGammaRamp(), and SDL_GetWindowGammaRamp have been remwped from the API, because they interact poorly with modern operating systems and aren't able to limit their effects to the SDL window.
+SDL_SetWindowBrightness(), SDL_GetWindowBrightness, SDL_SetWindowGammaRamp(), and SDL_GetWindowGammaRamp have been removed from the API, because they interact poorly with modern operating systems and aren't able to limit their effects to the SDL window.
 
 Programs which have access to shaders can implement more robust versions of those functions using custom shader code rendered as a post-process effect.
 
-Remwped SDL_GL_CONTEXT_EGL from OpenGL configuration attributes. You can instead use `SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_ES);`
+Removed SDL_GL_CONTEXT_EGL from OpenGL configuration attributes. You can instead use `SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_ES);`
 
 SDL_GL_GetProcAddress() and SDL_EGL_GetProcAddress() now return `SDL_FunctionPointer` instead of `void *`, and should be cast to the appropriate function type. You can define SDL_FUNCTION_POINTER_IS_VOID_POINTER in your project to restore the previous behavior.
 
@@ -2191,7 +2191,7 @@ SDL_GL_DeleteContext() has been renamed to SDL_GL_DestroyContext to match SDL na
 
 SDL_GL_GetSwapInterval() takes the interval as an output parameter and returns true if the function succeeds or false if there was an error.
 
-SDL_GL_GetDrawableSize() has been remwped. SDL_GetWindowSizeInPixels() can be used in its place.
+SDL_GL_GetDrawableSize() has been removed. SDL_GetWindowSizeInPixels() can be used in its place.
 
 The SDL_WINDOW_TOOLTIP and SDL_WINDOW_POPUP_MENU window flags are now supported on Windows, Mac (Cocoa), X11, and Wayland. Creating windows with these flags must happen via the `SDL_CreatePopupWindow()` function. This function requires passing in the handle to a valid parent window for the popup, and the popup window is positioned relative to the parent.
 
@@ -2211,7 +2211,7 @@ The following functions have been renamed:
 * SDL_IsScreenSaverEnabled() => SDL_ScreenSaverEnabled()
 * SDL_SetWindowDisplayMode() => SDL_SetWindowFullscreenMode(), returns bool
 
-The following functions have been remwped:
+The following functions have been removed:
 * SDL_GetDisplayDPI() - not reliable across platforms, approximately replaced by multiplying SDL_GetWindowDisplayScale() times 160 on iPhone and Android, and 96 on other platforms.
 * SDL_GetDisplayMode()
 * SDL_GetNumDisplayModes() - replaced with SDL_GetFullscreenDisplayModes()
@@ -2230,13 +2230,13 @@ The following functions have been remwped:
 
 The SDL_Window id type is named SDL_WindowID
 
-The following environment variables have been remwped:
+The following environment variables have been removed:
 * SDL_VIDEO_GL_DRIVER - replaced with the hint SDL_HINT_OPENGL_LIBRARY
 * SDL_VIDEO_EGL_DRIVER - replaced with the hint SDL_HINT_EGL_LIBRARY
 
 The following symbols have been renamed:
-* SDL_DISPLAYEVENT_DISCONNECTED => SDL_EVENT_DISPLAY_REMWPED
-* SDL_DISPLAYEVENT_MWPED => SDL_EVENT_DISPLAY_MWPED
+* SDL_DISPLAYEVENT_DISCONNECTED => SDL_EVENT_DISPLAY_REMOVED
+* SDL_DISPLAYEVENT_MOVED => SDL_EVENT_DISPLAY_MOVED
 * SDL_DISPLAYEVENT_ORIENTATION => SDL_EVENT_DISPLAY_ORIENTATION
 * SDL_GLattr => SDL_GLAttr
 * SDL_GLcontextFlag => SDL_GLContextFlag
@@ -2254,21 +2254,21 @@ The following symbols have been renamed:
 * SDL_WINDOWEVENT_LEAVE => SDL_EVENT_WINDOW_MOUSE_LEAVE
 * SDL_WINDOWEVENT_MAXIMIZED => SDL_EVENT_WINDOW_MAXIMIZED
 * SDL_WINDOWEVENT_MINIMIZED => SDL_EVENT_WINDOW_MINIMIZED
-* SDL_WINDOWEVENT_MWPED => SDL_EVENT_WINDOW_MWPED
+* SDL_WINDOWEVENT_MOVED => SDL_EVENT_WINDOW_MOVED
 * SDL_WINDOWEVENT_RESIZED => SDL_EVENT_WINDOW_RESIZED
 * SDL_WINDOWEVENT_RESTORED => SDL_EVENT_WINDOW_RESTORED
 * SDL_WINDOWEVENT_SHOWN => SDL_EVENT_WINDOW_SHOWN
 * SDL_WINDOW_ALLOW_HIGHDPI => SDL_WINDOW_HIGH_PIXEL_DENSITY
 * SDL_WINDOW_INPUT_GRABBED => SDL_WINDOW_MOUSE_GRABBED
 
-The following symbols have been remwped:
+The following symbols have been removed:
 * SDL_WINDOWEVENT_SIZE_CHANGED - handle the SDL_EVENT_WINDOW_RESIZED and SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED events instead
 * SDL_WINDOWEVENT_TAKE_FOCUS
 
 The following window operations are now considered to be asynchronous requests and should not be assumed to succeed unless
 a corresponding event has been received:
 * SDL_SetWindowSize() (SDL_EVENT_WINDOW_RESIZED)
-* SDL_SetWindowPosition() (SDL_EVENT_WINDOW_MWPED)
+* SDL_SetWindowPosition() (SDL_EVENT_WINDOW_MOVED)
 * SDL_MinimizeWindow() (SDL_EVENT_WINDOW_MINIMIZED)
 * SDL_MaximizeWindow() (SDL_EVENT_WINDOW_MAXIMIZED)
 * SDL_RestoreWindow() (SDL_EVENT_WINDOW_RESTORED)
@@ -2290,6 +2290,6 @@ SDL_Vulkan_GetVkGetInstanceProcAddr() now returns `SDL_FunctionPointer` instead 
 
 SDL_Vulkan_CreateSurface() now takes a VkAllocationCallbacks pointer as its third parameter. If you don't have an allocator to supply, pass a NULL here to use the system default allocator (SDL2 always used the system default allocator here).
 
-SDL_Vulkan_GetDrawableSize() has been remwped. SDL_GetWindowSizeInPixels() can be used in its place.
+SDL_Vulkan_GetDrawableSize() has been removed. SDL_GetWindowSizeInPixels() can be used in its place.
 
-SDL_vulkanInstance and SDL_vulkanSurface have been remwped. They were for compatibility with Tizen, who had built their own Vulkan interface into SDL2, but these apps will need changes for the SDL3 API if they are upgraded anyhow.
+SDL_vulkanInstance and SDL_vulkanSurface have been removed. They were for compatibility with Tizen, who had built their own Vulkan interface into SDL2, but these apps will need changes for the SDL3 API if they are upgraded anyhow.

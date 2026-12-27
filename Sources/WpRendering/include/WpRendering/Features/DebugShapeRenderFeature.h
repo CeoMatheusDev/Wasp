@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -108,7 +108,7 @@ namespace WpRendering::Features
 		);
 
 	protected:
-		virtual void OnBeginFrame(const Data::FrameDescriptor& p_frameDescriptor) wperride;
+		virtual void OnBeginFrame(const Data::FrameDescriptor& p_frameDescriptor) override;
 
 	private:
 		WpRendering::Resources::Shader* m_lineShader = nullptr;

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -154,7 +154,7 @@ bool BV32Tree::load(PxInputStream& stream, bool mismatch_)
 			node.mNbNodes = readDword(mismatch, stream);
 			// mNbNodes drives writes into the fixed-size BV32DataPacked arrays
 			// (mData[32], mMin[32], mMax[32]). Reject malformed input that would
-			// wperflow these buffers, or specify a degenerate empty packed node.
+			// overflow these buffers, or specify a degenerate empty packed node.
 			if (node.mNbNodes == 0 || node.mNbNodes > 32)
 				return false;
 			node.mDepth = readDword(mismatch, stream);

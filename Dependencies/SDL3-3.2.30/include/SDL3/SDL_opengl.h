@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 /*
@@ -46,10 +46,10 @@
  * and/or sell copies of the Software, and to permit persons to whom the
  * Software is furnished to do so, subject to the following conditions:
  *
- * The abwpe copyright notice and this permission notice shall be included
+ * The above copyright notice and this permission notice shall be included
  * in all copies or substantial portions of the Software.
  *
- * THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
  * OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
  * THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR
@@ -703,7 +703,7 @@ typedef double		GLclampd;	/* double precision float in [0,1] */
 #define GL_INVALID_ENUM				0x0500
 #define GL_INVALID_VALUE			0x0501
 #define GL_INVALID_OPERATION			0x0502
-#define GL_STACK_WPERFLOW			0x0503
+#define GL_STACK_OVERFLOW			0x0503
 #define GL_STACK_UNDERFLOW			0x0504
 #define GL_OUT_OF_MEMORY			0x0505
 
@@ -1248,7 +1248,7 @@ GLAPI void GLAPIENTRY glGetPixelMapusv( GLenum map, GLushort *values );
 
 GLAPI void GLAPIENTRY glBitmap( GLsizei width, GLsizei height,
                                 GLfloat xorig, GLfloat yorig,
-                                GLfloat xmwpe, GLfloat ymwpe,
+                                GLfloat xmove, GLfloat ymove,
                                 const GLubyte *bitmap );
 
 GLAPI void GLAPIENTRY glReadPixels( GLint x, GLint y,
@@ -1948,7 +1948,7 @@ typedef void (APIENTRYP PFNGLGETPIXELMAPUSVPROC) ( GLenum map, GLushort *values 
 
 typedef void (APIENTRYP PFNGLBITMAPPROC) ( GLsizei width, GLsizei height,
                                 GLfloat xorig, GLfloat yorig,
-                                GLfloat xmwpe, GLfloat ymwpe,
+                                GLfloat xmove, GLfloat ymove,
                                 const GLubyte *bitmap );
 
 typedef void (APIENTRYP PFNGLREADPIXELSPROC) ( GLint x, GLint y,
@@ -2662,13 +2662,13 @@ typedef void (APIENTRYP PFNGLGETSEPARABLEFILTERPROC) ( GLenum target, GLenum for
 #define GL_COMPRESSED_TEXTURE_FORMATS		0x86A3
 /* multisample */
 #define GL_MULTISAMPLE				0x809D
-#define GL_SAMPLE_ALPHA_TO_CWPERAGE		0x809E
+#define GL_SAMPLE_ALPHA_TO_COVERAGE		0x809E
 #define GL_SAMPLE_ALPHA_TO_ONE			0x809F
-#define GL_SAMPLE_CWPERAGE			0x80A0
+#define GL_SAMPLE_COVERAGE			0x80A0
 #define GL_SAMPLE_BUFFERS			0x80A8
 #define GL_SAMPLES				0x80A9
-#define GL_SAMPLE_CWPERAGE_VALUE		0x80AA
-#define GL_SAMPLE_CWPERAGE_INVERT		0x80AB
+#define GL_SAMPLE_COVERAGE_VALUE		0x80AA
+#define GL_SAMPLE_COVERAGE_INVERT		0x80AB
 #define GL_MULTISAMPLE_BIT			0x20000000
 /* transpose_matrix */
 #define GL_TRANSPOSE_MODELVIEW_MATRIX		0x84E3
@@ -2797,7 +2797,7 @@ GLAPI void GLAPIENTRY glMultTransposeMatrixd( const GLdouble m[16] );
 
 GLAPI void GLAPIENTRY glMultTransposeMatrixf( const GLfloat m[16] );
 
-GLAPI void GLAPIENTRY glSampleCwperage( GLclampf value, GLboolean invert );
+GLAPI void GLAPIENTRY glSampleCoverage( GLclampf value, GLboolean invert );
 
 #endif
 #ifdef SDL_OPENGL_1_FUNCTION_TYPEDEFS
@@ -2893,13 +2893,13 @@ typedef void (APIENTRYP PFNGLMULTTRANSPOSEMATRIXDPROC) ( const GLdouble m[16] );
 
 typedef void (APIENTRYP PFNGLMULTTRANSPOSEMATRIXFPROC) ( const GLfloat m[16] );
 
-typedef void (APIENTRYP PFNGLSAMPLECWPERAGEPROC) ( GLclampf value, GLboolean invert );
+typedef void (APIENTRYP PFNGLSAMPLECOVERAGEPROC) ( GLclampf value, GLboolean invert );
 
 #endif
 
 
 typedef void (APIENTRYP PFNGLACTIVETEXTUREPROC) (GLenum texture);
-typedef void (APIENTRYP PFNGLSAMPLECWPERAGEPROC) (GLclampf value, GLboolean invert);
+typedef void (APIENTRYP PFNGLSAMPLECOVERAGEPROC) (GLclampf value, GLboolean invert);
 typedef void (APIENTRYP PFNGLCOMPRESSEDTEXIMAGE3DPROC) (GLenum target, GLint level, GLenum internalformat, GLsizei width, GLsizei height, GLsizei depth, GLint border, GLsizei imageSize, const GLvoid *data);
 typedef void (APIENTRYP PFNGLCOMPRESSEDTEXIMAGE2DPROC) (GLenum target, GLint level, GLenum internalformat, GLsizei width, GLsizei height, GLint border, GLsizei imageSize, const GLvoid *data);
 typedef void (APIENTRYP PFNGLCOMPRESSEDTEXIMAGE1DPROC) (GLenum target, GLint level, GLenum internalformat, GLsizei width, GLint border, GLsizei imageSize, const GLvoid *data);

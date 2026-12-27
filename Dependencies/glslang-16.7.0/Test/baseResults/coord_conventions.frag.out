@@ -8,7 +8,7 @@ gl_FragCoord origin is upper left
 0:17  Function Definition: main( ( global void)
 0:17    Function Parameters: 
 0:19    Sequence
-0:19      mwpe second child to first child ( temp 4-component vector of float)
+0:19      move second child to first child ( temp 4-component vector of float)
 0:19        'myColor' (layout( location=0) out 4-component vector of float)
 0:19        Constant:
 0:19          0.200000
@@ -26,7 +26,7 @@ gl_FragCoord origin is upper left
 0:20            10.000000
 0:20        true case
 0:21        Sequence
-0:21          mwpe second child to first child ( temp float)
+0:21          move second child to first child ( temp float)
 0:21            direct index ( temp float)
 0:21              'myColor' (layout( location=0) out 4-component vector of float)
 0:21              Constant:
@@ -47,7 +47,7 @@ gl_FragCoord origin is upper left
 0:23                1 (const int)
 0:23        true case
 0:24        Sequence
-0:24          mwpe second child to first child ( temp float)
+0:24          move second child to first child ( temp float)
 0:24            direct index ( temp float)
 0:24              'myColor' (layout( location=0) out 4-component vector of float)
 0:24              Constant:
@@ -68,7 +68,7 @@ gl_FragCoord origin is upper left
 0:26                0 (const int)
 0:26        true case
 0:27        Sequence
-0:27          mwpe second child to first child ( temp float)
+0:27          move second child to first child ( temp float)
 0:27            direct index ( temp float)
 0:27              'myColor' (layout( location=0) out 4-component vector of float)
 0:27              Constant:
@@ -76,7 +76,7 @@ gl_FragCoord origin is upper left
 0:27            Constant:
 0:27              0.800000
 0:30      Sequence
-0:30        mwpe second child to first child ( temp 4-component vector of float)
+0:30        move second child to first child ( temp 4-component vector of float)
 0:30          'diff' ( temp 4-component vector of float)
 0:30          subtract ( temp 4-component vector of float)
 0:30            'gl_FragCoord' ( gl_FragCoord 4-component vector of float FragCoord)
@@ -92,7 +92,7 @@ gl_FragCoord origin is upper left
 0:31          Constant:
 0:31            0.001000
 0:31        true case
-0:32        mwpe second child to first child ( temp float)
+0:32        move second child to first child ( temp float)
 0:32          direct index ( temp float)
 0:32            'myColor' (layout( location=0) out 4-component vector of float)
 0:32            Constant:
@@ -110,7 +110,7 @@ gl_FragCoord origin is upper left
 0:33          Constant:
 0:33            0.001000
 0:33        true case
-0:34        mwpe second child to first child ( temp float)
+0:34        move second child to first child ( temp float)
 0:34          direct index ( temp float)
 0:34            'myColor' (layout( location=0) out 4-component vector of float)
 0:34            Constant:
@@ -137,7 +137,7 @@ gl_FragCoord origin is upper left
 0:17  Function Definition: main( ( global void)
 0:17    Function Parameters: 
 0:19    Sequence
-0:19      mwpe second child to first child ( temp 4-component vector of float)
+0:19      move second child to first child ( temp 4-component vector of float)
 0:19        'myColor' (layout( location=0) out 4-component vector of float)
 0:19        Constant:
 0:19          0.200000
@@ -155,7 +155,7 @@ gl_FragCoord origin is upper left
 0:20            10.000000
 0:20        true case
 0:21        Sequence
-0:21          mwpe second child to first child ( temp float)
+0:21          move second child to first child ( temp float)
 0:21            direct index ( temp float)
 0:21              'myColor' (layout( location=0) out 4-component vector of float)
 0:21              Constant:
@@ -176,7 +176,7 @@ gl_FragCoord origin is upper left
 0:23                1 (const int)
 0:23        true case
 0:24        Sequence
-0:24          mwpe second child to first child ( temp float)
+0:24          move second child to first child ( temp float)
 0:24            direct index ( temp float)
 0:24              'myColor' (layout( location=0) out 4-component vector of float)
 0:24              Constant:
@@ -197,7 +197,7 @@ gl_FragCoord origin is upper left
 0:26                0 (const int)
 0:26        true case
 0:27        Sequence
-0:27          mwpe second child to first child ( temp float)
+0:27          move second child to first child ( temp float)
 0:27            direct index ( temp float)
 0:27              'myColor' (layout( location=0) out 4-component vector of float)
 0:27              Constant:
@@ -205,7 +205,7 @@ gl_FragCoord origin is upper left
 0:27            Constant:
 0:27              0.800000
 0:30      Sequence
-0:30        mwpe second child to first child ( temp 4-component vector of float)
+0:30        move second child to first child ( temp 4-component vector of float)
 0:30          'diff' ( temp 4-component vector of float)
 0:30          subtract ( temp 4-component vector of float)
 0:30            'gl_FragCoord' ( gl_FragCoord 4-component vector of float FragCoord)
@@ -221,7 +221,7 @@ gl_FragCoord origin is upper left
 0:31          Constant:
 0:31            0.001000
 0:31        true case
-0:32        mwpe second child to first child ( temp float)
+0:32        move second child to first child ( temp float)
 0:32          direct index ( temp float)
 0:32            'myColor' (layout( location=0) out 4-component vector of float)
 0:32            Constant:
@@ -239,7 +239,7 @@ gl_FragCoord origin is upper left
 0:33          Constant:
 0:33            0.001000
 0:33        true case
-0:34        mwpe second child to first child ( temp float)
+0:34        move second child to first child ( temp float)
 0:34          direct index ( temp float)
 0:34            'myColor' (layout( location=0) out 4-component vector of float)
 0:34            Constant:

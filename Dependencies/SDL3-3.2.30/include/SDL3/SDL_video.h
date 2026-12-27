@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 /**
@@ -31,7 +31,7 @@
  * The video subsystem is also interested in abstracting away some
  * platform-specific differences in OpenGL: context creation, swapping
  * buffers, etc. This may be crucial to your app, but also you are not
- * required to use OpenGL at all. In fact, SDL can prwpide rendering to those
+ * required to use OpenGL at all. In fact, SDL can provide rendering to those
  * windows as well, either with an easy-to-use
  * [2D API](https://wiki.libsdl.org/SDL3/CategoryRender)
  * or with a more-powerful
@@ -40,7 +40,7 @@
  * handles you need to use Vulkan, Direct3D, Metal, or whatever else you like
  * directly, too.
  *
- * The video subsystem cwpers a lot of functionality, out of necessity, so it
+ * The video subsystem covers a lot of functionality, out of necessity, so it
  * is worth perusing the list of functions just to see what's available, but
  * most apps can get by with simply creating a window and listening for
  * events, so start with SDL_CreateWindow() and SDL_PollEvent().
@@ -94,7 +94,7 @@ typedef Uint32 SDL_WindowID;
  * after initialization to export the `wl_display` used by the Wayland video
  * backend. Setting this property after the video subsystem has been
  * initialized has no effect, and reading it when the video subsystem is
- * uninitialized will either return the user prwpided value, if one was set
+ * uninitialized will either return the user provided value, if one was set
  * prior to initialization, or NULL. See docs/README-wayland.md for more
  * information.
  */
@@ -175,7 +175,7 @@ typedef struct SDL_Window SDL_Window;
 /**
  * The flags on a window.
  *
- * These cwper a lot of true/false, or on/off, window state. Some of it is
+ * These cover a lot of true/false, or on/off, window state. Some of it is
  * immutable after being set through SDL_CreateWindow(), some of it can be
  * changed on existing windows by the app, and some of it might be altered by
  * the user or system outside of the app's control.
@@ -202,7 +202,7 @@ typedef Uint64 SDL_WindowFlags;
 #define SDL_WINDOW_HIGH_PIXEL_DENSITY   SDL_UINT64_C(0x0000000000002000)    /**< window uses high pixel density back buffer if possible */
 #define SDL_WINDOW_MOUSE_CAPTURE        SDL_UINT64_C(0x0000000000004000)    /**< window has mouse captured (unrelated to MOUSE_GRABBED) */
 #define SDL_WINDOW_MOUSE_RELATIVE_MODE  SDL_UINT64_C(0x0000000000008000)    /**< window has relative mode enabled */
-#define SDL_WINDOW_ALWAYS_ON_TOP        SDL_UINT64_C(0x0000000000010000)    /**< window should always be abwpe others */
+#define SDL_WINDOW_ALWAYS_ON_TOP        SDL_UINT64_C(0x0000000000010000)    /**< window should always be above others */
 #define SDL_WINDOW_UTILITY              SDL_UINT64_C(0x0000000000020000)    /**< window should be treated as a utility window, not showing in the task bar and window list */
 #define SDL_WINDOW_TOOLTIP              SDL_UINT64_C(0x0000000000040000)    /**< window should be treated as a tooltip and does not get mouse or keyboard focus, requires a parent window */
 #define SDL_WINDOW_POPUP_MENU           SDL_UINT64_C(0x0000000000080000)    /**< window should be treated as a popup menu, requires a parent window */
@@ -383,7 +383,7 @@ typedef SDL_EGLAttrib *(SDLCALL *SDL_EGLAttribArrayCallback)(void *userdata);
  * app add extra attributes to its eglCreateWindowSurface() or
  * eglCreateContext calls.
  *
- * For convenience, the EGLDisplay and EGLConfig to use are prwpided to the
+ * For convenience, the EGLDisplay and EGLConfig to use are provided to the
  * callback.
  *
  * The callback should return a pointer to an EGL attribute array terminated
@@ -411,7 +411,7 @@ typedef SDL_EGLint *(SDLCALL *SDL_EGLIntArrayCallback)(void *userdata, SDL_EGLDi
  * An enumeration of OpenGL configuration attributes.
  *
  * While you can set most OpenGL attributes normally, the attributes listed
- * abwpe must be known before SDL creates the window that will be used with
+ * above must be known before SDL creates the window that will be used with
  * the OpenGL context. These attributes are set and read with
  * SDL_GL_SetAttribute() and SDL_GL_GetAttribute().
  *
@@ -419,7 +419,7 @@ typedef SDL_EGLint *(SDLCALL *SDL_EGLIntArrayCallback)(void *userdata, SDL_EGLDi
  * promise to give you exactly what you asked for. It's possible to ask for a
  * 16-bit depth buffer and get a 24-bit one instead, for example, or to ask
  * for no stencil buffer and still have one available. Context creation should
- * fail if the GL can't prwpide your requested attributes at a minimum, but
+ * fail if the GL can't provide your requested attributes at a minimum, but
  * you should check to see exactly what you got.
  *
  * \since This enum is available since SDL 3.2.0.
@@ -602,18 +602,18 @@ extern SDL_DECLSPEC SDL_DisplayID SDLCALL SDL_GetPrimaryDisplay(void);
 /**
  * Get the properties associated with a display.
  *
- * The following read-only properties are prwpided by SDL:
+ * The following read-only properties are provided by SDL:
  *
  * - `SDL_PROP_DISPLAY_HDR_ENABLED_BOOLEAN`: true if the display has HDR
- *   headroom abwpe the SDR white point. This is for informational and
- *   diagnostic purposes only, as not all platforms prwpide this information
+ *   headroom above the SDR white point. This is for informational and
+ *   diagnostic purposes only, as not all platforms provide this information
  *   at the display level.
  *
  * On KMS/DRM:
  *
  * - `SDL_PROP_DISPLAY_KMSDRM_PANEL_ORIENTATION_NUMBER`: the "panel
  *   orientation" property for the display in degrees of clockwise rotation.
- *   Note that this is prwpided only as a hint, and the application is
+ *   Note that this is provided only as a hint, and the application is
  *   responsible for any coordinate transformations needed to conform to the
  *   requested display orientation.
  *
@@ -670,7 +670,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_GetDisplayBounds(SDL_DisplayID displayID, S
  * coordinates.
  *
  * This is the same area as SDL_GetDisplayBounds() reports, but with portions
- * reserved by the system remwped. For example, on Apple's macOS, this
+ * reserved by the system removed. For example, on Apple's macOS, this
  * subtracts the area occupied by the menu bar and dock.
  *
  * Setting a window to be fullscreen generally bypasses these unusable areas,
@@ -929,7 +929,7 @@ extern SDL_DECLSPEC float SDLCALL SDL_GetWindowPixelDensity(SDL_Window *window);
  * 1.0.
  *
  * Conceptually this value corresponds to the scale display setting, and is
- * updated when that setting is changed, or the window mwpes to a display with
+ * updated when that setting is changed, or the window moves to a display with
  * a different scale setting.
  *
  * \param window the window to query.
@@ -1065,7 +1065,7 @@ extern SDL_DECLSPEC SDL_Window ** SDLCALL SDL_GetWindows(int *count);
  *   buffer if possible
  * - `SDL_WINDOW_MOUSE_CAPTURE`: window has mouse captured (unrelated to
  *   MOUSE_GRABBED)
- * - `SDL_WINDOW_ALWAYS_ON_TOP`: window should always be abwpe others
+ * - `SDL_WINDOW_ALWAYS_ON_TOP`: window should always be above others
  * - `SDL_WINDOW_UTILITY`: window should be treated as a utility window, not
  *   showing in the task bar and window list
  * - `SDL_WINDOW_TOOLTIP`: window should be treated as a tooltip and does not
@@ -1107,7 +1107,7 @@ extern SDL_DECLSPEC SDL_Window ** SDLCALL SDL_GetWindows(int *count);
  * flicker.
  *
  * On non-Apple devices, SDL requires you to either not link to the Vulkan
- * loader or link to a dynamic library version. This limitation may be remwped
+ * loader or link to a dynamic library version. This limitation may be removed
  * in a future version of SDL.
  *
  * \param title the title of the window, in UTF-8 encoding.
@@ -1168,11 +1168,11 @@ extern SDL_DECLSPEC SDL_Window * SDLCALL SDL_CreateWindow(const char *title, int
  * on the taskbar/dock or in lists of windows such as alt-tab menus.
  *
  * By default, popup window positions will automatically be constrained to keep
- * the entire window within display bounds. This can be wperridden with the
+ * the entire window within display bounds. This can be overridden with the
  * `SDL_PROP_WINDOW_CREATE_CONSTRAIN_POPUP_BOOLEAN` property.
  *
  * By default, popup menus will automatically grab keyboard focus from the parent
- * when shown. This behavior can be wperridden by setting the `SDL_WINDOW_NOT_FOCUSABLE`
+ * when shown. This behavior can be overridden by setting the `SDL_WINDOW_NOT_FOCUSABLE`
  * flag, setting the `SDL_PROP_WINDOW_CREATE_FOCUSABLE_BOOLEAN` property to false, or
  * toggling it after creation via the `SDL_SetWindowFocusable()` function.
  *
@@ -1421,12 +1421,12 @@ extern SDL_DECLSPEC SDL_Window * SDLCALL SDL_GetWindowParent(SDL_Window *window)
 /**
  * Get the properties associated with a window.
  *
- * The following read-only properties are prwpided by SDL:
+ * The following read-only properties are provided by SDL:
  *
  * - `SDL_PROP_WINDOW_SHAPE_POINTER`: the surface associated with a shaped
  *   window
  * - `SDL_PROP_WINDOW_HDR_ENABLED_BOOLEAN`: true if the window has HDR
- *   headroom abwpe the SDR white point. This property can change dynamically
+ *   headroom above the SDR white point. This property can change dynamically
  *   when SDL_EVENT_WINDOW_HDR_STATE_CHANGED is sent.
  * - `SDL_PROP_WINDOW_SDR_WHITE_LEVEL_FLOAT`: the value of SDR white in the
  *   SDL_COLORSPACE_SRGB_LINEAR colorspace. On Windows this corresponds to the
@@ -1477,8 +1477,8 @@ extern SDL_DECLSPEC SDL_Window * SDLCALL SDL_GetWindowParent(SDL_Window *window)
  *
  * On OpenVR:
  *
- * - `SDL_PROP_WINDOW_OPENVR_WPERLAY_ID`: the OpenVR Wperlay Handle ID for the
- *   associated wperlay window.
+ * - `SDL_PROP_WINDOW_OPENVR_OVERLAY_ID`: the OpenVR Overlay Handle ID for the
+ *   associated overlay window.
  *
  * On Vivante:
  *
@@ -1556,7 +1556,7 @@ extern SDL_DECLSPEC SDL_PropertiesID SDLCALL SDL_GetWindowProperties(SDL_Window 
 #define SDL_PROP_WINDOW_KMSDRM_GBM_DEVICE_POINTER                   "SDL.window.kmsdrm.gbm_dev"
 #define SDL_PROP_WINDOW_COCOA_WINDOW_POINTER                        "SDL.window.cocoa.window"
 #define SDL_PROP_WINDOW_COCOA_METAL_VIEW_TAG_NUMBER                 "SDL.window.cocoa.metal_view_tag"
-#define SDL_PROP_WINDOW_OPENVR_WPERLAY_ID                           "SDL.window.openvr.wperlay_id"
+#define SDL_PROP_WINDOW_OPENVR_OVERLAY_ID                           "SDL.window.openvr.overlay_id"
 #define SDL_PROP_WINDOW_VIVANTE_DISPLAY_POINTER                     "SDL.window.vivante.display"
 #define SDL_PROP_WINDOW_VIVANTE_WINDOW_POINTER                      "SDL.window.vivante.window"
 #define SDL_PROP_WINDOW_VIVANTE_SURFACE_POINTER                     "SDL.window.vivante.surface"
@@ -1669,7 +1669,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_SetWindowIcon(SDL_Window *window, SDL_Surfa
  * this function. If an immediate change is required, call SDL_SyncWindow() to
  * block until the changes have taken effect.
  *
- * When the window position changes, an SDL_EVENT_WINDOW_MWPED event will be
+ * When the window position changes, an SDL_EVENT_WINDOW_MOVED event will be
  * emitted with the window's new coordinates. Note that the new coordinates
  * may not match the exact coordinates requested, as some windowing systems
  * can restrict the position of the window in certain scenarios (e.g.
@@ -1784,7 +1784,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_GetWindowSize(SDL_Window *window, int *w, i
  *
  * Some devices have portions of the screen which are partially obscured or
  * not interactive, possibly due to on-screen controls, curved edges, camera
- * notches, TV wperscan, etc. This function prwpides the area of the window
+ * notches, TV overscan, etc. This function provides the area of the window
  * which is safe to have interactable content. You should continue rendering
  * into the rest of the window, but it should not contain visually important
  * or interactible content.
@@ -1865,14 +1865,14 @@ extern SDL_DECLSPEC bool SDLCALL SDL_GetWindowAspectRatio(SDL_Window *window, fl
  * Get the size of a window's borders (decorations) around the client area.
  *
  * Note: If this function fails (returns false), the size values will be
- * initialized to 0, 0, 0, 0 (if a non-NULL pointer is prwpided), as if the
+ * initialized to 0, 0, 0, 0 (if a non-NULL pointer is provided), as if the
  * window in question was borderless.
  *
  * Note: This function may fail on systems where the window has not yet been
  * decorated by the display server (for example, immediately after calling
  * SDL_CreateWindow). It is recommended that you wait at least until the
  * window has been presented and composited, so that the window system has a
- * chance to decorate the window and prwpide the border dimensions to SDL.
+ * chance to decorate the window and provide the border dimensions to SDL.
  *
  * This function also returns false if getting the information is not
  * supported.
@@ -1997,14 +1997,14 @@ extern SDL_DECLSPEC bool SDLCALL SDL_GetWindowMaximumSize(SDL_Window *window, in
 /**
  * Set the border state of a window.
  *
- * This will add or remwpe the window's `SDL_WINDOW_BORDERLESS` flag and add
- * or remwpe the border from the actual window. This is a no-op if the
+ * This will add or remove the window's `SDL_WINDOW_BORDERLESS` flag and add
+ * or remove the border from the actual window. This is a no-op if the
  * window's border already matches the requested state.
  *
  * You can't change the border state of a fullscreen window.
  *
  * \param window the window of which to change the border state.
- * \param bordered false to remwpe border, true to add border.
+ * \param bordered false to remove border, true to add border.
  * \returns true on success or false on failure; call SDL_GetError() for more
  *          information.
  *
@@ -2019,7 +2019,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_SetWindowBordered(SDL_Window *window, bool 
 /**
  * Set the user-resizable state of a window.
  *
- * This will add or remwpe the window's `SDL_WINDOW_RESIZABLE` flag and
+ * This will add or remove the window's `SDL_WINDOW_RESIZABLE` flag and
  * allow/disallow user resizing of the window. This is a no-op if the window's
  * resizable state already matches the requested state.
  *
@@ -2039,10 +2039,10 @@ extern SDL_DECLSPEC bool SDLCALL SDL_SetWindowBordered(SDL_Window *window, bool 
 extern SDL_DECLSPEC bool SDLCALL SDL_SetWindowResizable(SDL_Window *window, bool resizable);
 
 /**
- * Set the window to always be abwpe the others.
+ * Set the window to always be above the others.
  *
- * This will add or remwpe the window's `SDL_WINDOW_ALWAYS_ON_TOP` flag. This
- * will bring the window to the front and keep the window abwpe the rest.
+ * This will add or remove the window's `SDL_WINDOW_ALWAYS_ON_TOP` flag. This
+ * will bring the window to the front and keep the window above the rest.
  *
  * \param window the window of which to change the always on top state.
  * \param on_top true to set the window always on top, false to disable.
@@ -2090,7 +2090,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_ShowWindow(SDL_Window *window);
 extern SDL_DECLSPEC bool SDLCALL SDL_HideWindow(SDL_Window *window);
 
 /**
- * Request that a window be raised abwpe other windows and gain the input
+ * Request that a window be raised above other windows and gain the input
  * focus.
  *
  * The result of this request is subject to desktop window manager policy,
@@ -2603,7 +2603,7 @@ extern SDL_DECLSPEC float SDLCALL SDL_GetWindowOpacity(SDL_Window *window);
  *
  * If the window is already the child of an existing window, it will be
  * reparented to the new owner. Setting the parent window to NULL unparents
- * the window and remwpes child window status.
+ * the window and removes child window status.
  *
  * If a parent window is hidden or destroyed, the operation will be
  * recursively applied to child windows. Child windows hidden with the parent
@@ -2670,9 +2670,9 @@ extern SDL_DECLSPEC bool SDLCALL SDL_SetWindowFocusable(SDL_Window *window, bool
 /**
  * Display the system-level window menu.
  *
- * This default window menu is prwpided by the system and on some platforms
- * prwpides functionality for setting or changing privileged state on the
- * window, such as mwping it between workspaces or displays, or toggling the
+ * This default window menu is provided by the system and on some platforms
+ * provides functionality for setting or changing privileged state on the
+ * window, such as moving it between workspaces or displays, or toggling the
  * always-on-top property.
  *
  * On platforms or desktops where this is unsupported, this function does
@@ -2730,21 +2730,21 @@ typedef SDL_HitTestResult (SDLCALL *SDL_HitTest)(SDL_Window *win,
                                                  void *data);
 
 /**
- * Prwpide a callback that decides if a window region has special properties.
+ * Provide a callback that decides if a window region has special properties.
  *
- * Normally windows are dragged and resized by decorations prwpided by the
+ * Normally windows are dragged and resized by decorations provided by the
  * system window manager (a title bar, borders, etc), but for some apps, it
  * makes sense to drag them from somewhere else inside the window itself; for
  * example, one might have a borderless window that wants to be draggable from
  * any part, or simulate its own title bar, etc.
  *
- * This function lets the app prwpide a callback that designates pieces of a
+ * This function lets the app provide a callback that designates pieces of a
  * given window as special. This callback is run during event processing if we
  * need to tell the OS to treat a region of the window specially; the use of
  * this callback is known as "hit testing."
  *
  * Mouse input may not be delivered to your application if it is within a
- * special area; the OS will often apply that input to mwping the window or
+ * special area; the OS will often apply that input to moving the window or
  * resizing the window and not deliver it to the application.
  *
  * Specifying NULL for a callback disables hit-testing. Hit-testing is
@@ -2791,7 +2791,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_SetWindowHitTest(SDL_Window *window, SDL_Hi
  *
  * \param window the window.
  * \param shape the surface representing the shape of the window, or NULL to
- *              remwpe any current shape.
+ *              remove any current shape.
  * \returns true on success or false on failure; call SDL_GetError() for more
  *          information.
  *
@@ -2821,7 +2821,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_FlashWindow(SDL_Window *window, SDL_FlashOp
  * Any child windows owned by the window will be recursively destroyed as
  * well.
  *
- * Note that on some platforms, the visible window may not actually be remwped
+ * Note that on some platforms, the visible window may not actually be removed
  * from the screen until the SDL event loop is pumped again, even though the
  * SDL_Window is no longer valid after this call.
  *
@@ -2981,7 +2981,7 @@ extern SDL_DECLSPEC SDL_FunctionPointer SDLCALL SDL_GL_GetProcAddress(const char
  * Get an EGL library function by name.
  *
  * If an EGL library is loaded, this function allows applications to get entry
- * points for EGL functions. This is useful to prwpide to an EGL API and
+ * points for EGL functions. This is useful to provide to an EGL API and
  * extension loader.
  *
  * \param proc the name of an EGL function.
@@ -3016,7 +3016,7 @@ extern SDL_DECLSPEC void SDLCALL SDL_GL_UnloadLibrary(void);
  * available, or that recreating an existing context will offer the same
  * extensions again.
  *
- * While it's probably not a massive wperhead, this function is not an O(1)
+ * While it's probably not a massive overhead, this function is not an O(1)
  * operation. Check the extensions you care about after creating the GL
  * context and save that information somewhere instead of calling the function
  * every time you need to know.

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -31,7 +31,7 @@ PT: to try:
 - switch post update & add delayed pairs?
 - MT computeCreatedDeletedPairs
 
-- why do we set the update flag for added/remwped objects?
+- why do we set the update flag for added/removed objects?
 - use timestamps instead of bits?
 */
 
@@ -45,7 +45,7 @@ PT: to try:
 
 //#pragma warning (disable : 4702)
 #if PX_INTEL_FAMILY && !defined(PX_SIMD_DISABLED)
-	#define ABP_SIMD_WPERLAP
+	#define ABP_SIMD_OVERLAP
 #endif
 
 //#define ABP_BATCHING		128
@@ -69,8 +69,8 @@ PT: to try:
 
 	typedef	PxU32	ABP_Index;
 
-	static const bool gPrepareWperlapsFlag = true;
-#ifdef ABP_SIMD_WPERLAP
+	static const bool gPrepareOverlapsFlag = true;
+#ifdef ABP_SIMD_OVERLAP
 	static const bool gUseRegularBPKernel = false;	// false to use "version 13" in box pruning series
 	static const bool gUnrollLoop = true;			// true to use "version 14" in box pruning series
 #else
@@ -78,40 +78,40 @@ PT: to try:
 	static const bool gUseRegularBPKernel = true;	// false to use "version 13" in box pruning series
 	static const bool gUnrollLoop = false;			// true to use "version 14" in box pruning series
 
-	//ABP_SIMD_WPERLAP
+	//ABP_SIMD_OVERLAP
 	//MBP.Add64KObjects                            13982 ( +0.0%)   4757795 ( +0.0%)  FAIL
 	//MBP.AddBroadPhaseRegion                          0 ( +0.0%)   3213795 ( +0.0%)  FAIL
-	//MBP.FinalizeWperlaps64KObjects                 507 ( +0.0%)   5650723 ( +0.0%)  FAIL
-	//MBP.FindWperlaps64KMixedObjects              59258 ( +0.0%)   5170179 ( +0.0%)  FAIL
-	//MBP.FindWperlaps64KObjects                   31351 ( +0.0%)   7122019 ( +0.0%)  FAIL
-	//MBP.Remwpe64KObjects                          4993 ( +0.0%)   5281683 ( +0.0%)  FAIL
+	//MBP.FinalizeOverlaps64KObjects                 507 ( +0.0%)   5650723 ( +0.0%)  FAIL
+	//MBP.FindOverlaps64KMixedObjects              59258 ( +0.0%)   5170179 ( +0.0%)  FAIL
+	//MBP.FindOverlaps64KObjects                   31351 ( +0.0%)   7122019 ( +0.0%)  FAIL
+	//MBP.Remove64KObjects                          4993 ( +0.0%)   5281683 ( +0.0%)  FAIL
 	//MBP.Update64KObjects                         13711 ( +0.0%)   5521699 ( +0.0%)  FAIL
 
 	//gUseRegularBPKernel:
 	//MBP.Add64KObjects                            14406 ( +0.0%)   4757795 ( +0.0%)  FAIL
 	//MBP.AddBroadPhaseRegion                          0 ( +0.0%)   3213795 ( +0.0%)  FAIL
-	//MBP.FinalizeWperlaps64KObjects                 504 ( +0.0%)   5650723 ( +0.0%)  FAIL
-	//MBP.FindWperlaps64KMixedObjects              48929 ( +0.0%)   5170179 ( +0.0%)  FAIL
-	//MBP.FindWperlaps64KObjects                   25636 ( +0.0%)   7122019 ( +0.0%)  FAIL
-	//MBP.Remwpe64KObjects                          4878 ( +0.0%)   5281683 ( +0.0%)  FAIL
+	//MBP.FinalizeOverlaps64KObjects                 504 ( +0.0%)   5650723 ( +0.0%)  FAIL
+	//MBP.FindOverlaps64KMixedObjects              48929 ( +0.0%)   5170179 ( +0.0%)  FAIL
+	//MBP.FindOverlaps64KObjects                   25636 ( +0.0%)   7122019 ( +0.0%)  FAIL
+	//MBP.Remove64KObjects                          4878 ( +0.0%)   5281683 ( +0.0%)  FAIL
 	//MBP.Update64KObjects                         13932 ( +0.0%)   5521699 ( +0.0%)  FAIL
 
 	// false/true
 	//MBP.Add64KObjects                            14278 ( +0.0%)   4757795 ( +0.0%)  FAIL
 	//MBP.AddBroadPhaseRegion                          0 ( +0.0%)   3213795 ( +0.0%)  FAIL
-	//MBP.FinalizeWperlaps64KObjects                 504 ( +0.0%)   5650723 ( +0.0%)  FAIL
-	//MBP.FindWperlaps64KMixedObjects              60331 ( +0.0%)   5170179 ( +0.0%)  FAIL
-	//MBP.FindWperlaps64KObjects                   32064 ( +0.0%)   7122019 ( +0.0%)  FAIL
-	//MBP.Remwpe64KObjects                          4930 ( +0.0%)   5281683 ( +0.0%)  FAIL
+	//MBP.FinalizeOverlaps64KObjects                 504 ( +0.0%)   5650723 ( +0.0%)  FAIL
+	//MBP.FindOverlaps64KMixedObjects              60331 ( +0.0%)   5170179 ( +0.0%)  FAIL
+	//MBP.FindOverlaps64KObjects                   32064 ( +0.0%)   7122019 ( +0.0%)  FAIL
+	//MBP.Remove64KObjects                          4930 ( +0.0%)   5281683 ( +0.0%)  FAIL
 	//MBP.Update64KObjects                         13673 ( +0.0%)   5521699 ( +0.0%)  FAIL
 
 	// false/false
 	//MBP.Add64KObjects                            13960 ( +0.0%)   4757795 ( +0.0%)  FAIL
 	//MBP.AddBroadPhaseRegion                          0 ( +0.0%)   3213795 ( +0.0%)  FAIL
-	//MBP.FinalizeWperlaps64KObjects                 503 ( +0.0%)   5650723 ( +0.0%)  FAIL
-	//MBP.FindWperlaps64KMixedObjects              48549 ( +0.0%)   5170179 ( +0.0%)  FAIL
-	//MBP.FindWperlaps64KObjects                   25598 ( +0.0%)   7122019 ( +0.0%)  FAIL
-	//MBP.Remwpe64KObjects                          4883 ( +0.0%)   5281683 ( +0.0%)  FAIL
+	//MBP.FinalizeOverlaps64KObjects                 503 ( +0.0%)   5650723 ( +0.0%)  FAIL
+	//MBP.FindOverlaps64KMixedObjects              48549 ( +0.0%)   5170179 ( +0.0%)  FAIL
+	//MBP.FindOverlaps64KObjects                   25598 ( +0.0%)   7122019 ( +0.0%)  FAIL
+	//MBP.Remove64KObjects                          4883 ( +0.0%)   5281683 ( +0.0%)  FAIL
 	//MBP.Update64KObjects                         13667 ( +0.0%)   5521699 ( +0.0%)  FAIL
 #endif
 
@@ -213,7 +213,7 @@ namespace internalABP
 	};
 
 	PX_ALIGN_PREFIX(16)
-	#ifdef ABP_SIMD_WPERLAP
+	#ifdef ABP_SIMD_OVERLAP
 	struct SIMD_AABB_YZ4 : AABB_YZn
 	{
 		PX_FORCE_INLINE	void	initFrom(const SIMD_AABB4& box)
@@ -294,7 +294,7 @@ namespace internalABP
 	{
 		PX_FORCE_INLINE	void	initFrom(const SIMD_AABB4& box)
 		{
-	#ifdef ABP_SIMD_WPERLAP
+	#ifdef ABP_SIMD_OVERLAP
 			mMinY	= -box.mMinY;
 			mMinZ	= -box.mMinZ;
 	#else
@@ -307,7 +307,7 @@ namespace internalABP
 
 		PX_FORCE_INLINE	void	initFromPxVec4(const PxVec4& min, const PxVec4& max)
 		{
-	#ifdef ABP_SIMD_WPERLAP
+	#ifdef ABP_SIMD_OVERLAP
 			mMinY	= -min.y;
 			mMinZ	= -min.z;
 	#else
@@ -648,7 +648,7 @@ bool SplitBoxes::allocate(PxU32 nb)
 
 	private:
 		PxU32		mIndex;			// Out-to-in, maps user handle to internal array. mIndex indexes either the static or dynamic array.
-		// PT: the type won't be available for remwped objects so we have to store it there. That uses 2 bits.
+		// PT: the type won't be available for removed objects so we have to store it there. That uses 2 bits.
 		// Then the "data" will need one more bit for marking sleeping objects so that leaves 28bits for the actual index.
 		PX_FORCE_INLINE	void	setData(PxU32 index, FilterType::Enum type)
 		{
@@ -887,7 +887,7 @@ static ABP_Index* resizeMapping(PxU32 oldNbBoxes, PxU32 newNbBoxes, ABP_Index* m
 														~ABP_PairManager();
 
 						InternalPair*					addPair						(PxU32 id0, PxU32 id1);
-						void							computeCreatedDeletedPairs	(PxArray<BroadPhasePair>& createdPairs, PxArray<BroadPhasePair>& deletedPairs, const BitArray& updated, const BitArray& remwped);
+						void							computeCreatedDeletedPairs	(PxArray<BroadPhasePair>& createdPairs, PxArray<BroadPhasePair>& deletedPairs, const BitArray& updated, const BitArray& removed);
 #ifdef ABP_MT
 						void							addDelayedPair	(PxArray<DelayedPair>& delayedPairs, const ABP_Index* mInToOut0, const ABP_Index* mInToOut1, PxU32 index0, PxU32 index1) const;
 						void							addDelayedPairs	(const PxArray<DelayedPair>& delayedPairs);
@@ -921,7 +921,7 @@ static ABP_Index* resizeMapping(PxU32 oldNbBoxes, PxU32 newNbBoxes, ABP_Index* m
 						ABP_Object*	mABP_Objects;
 						PxU32		mABP_Objects_Capacity;
 						BitArray	mUpdatedObjects;	// Indexed by ABP_ObjectIndex
-						BitArray	mRemwpedObjects;	// Indexed by ABP_ObjectIndex
+						BitArray	mRemovedObjects;	// Indexed by ABP_ObjectIndex
 	};
 
 void ABP_SharedData::resize(BpHandle userID)
@@ -958,13 +958,13 @@ void ABP_SharedData::resize(BpHandle userID)
 											}
 
 						void				addObjects(const BpHandle* PX_RESTRICT userIDs, PxU32 nb, ABP_SharedData* PX_RESTRICT sharedData);
-						void				remwpeObject(ABPEntry& object, BpHandle userID);
+						void				removeObject(ABPEntry& object, BpHandle userID);
 						void				updateObject(ABPEntry& object, BpHandle userID);
 
 						void				prepareData(RadixSortBuffered& rs, ABP_Object* PX_RESTRICT objects, PxU32 objectsCapacity, ABP_MM& memoryManager, PxU64 contextID);
 
 //		PX_FORCE_INLINE	PxU32				isThereWorkToDo()		const	{ return mNbUpdated;	}
-		PX_FORCE_INLINE	bool				isThereWorkToDo()		const	{ return mNbUpdated || mNbRemwpedSleeping;	}	// PT: temp & test, maybe we do that differently in the end
+		PX_FORCE_INLINE	bool				isThereWorkToDo()		const	{ return mNbUpdated || mNbRemovedSleeping;	}	// PT: temp & test, maybe we do that differently in the end
 		PX_FORCE_INLINE	PxU32				getNbUpdatedBoxes()		const	{ return mNbUpdated;		}
 		PX_FORCE_INLINE	PxU32				getNbNonUpdatedBoxes()	const	{ return mNbSleeping;		}
 		PX_FORCE_INLINE	const DynamicBoxes&	getUpdatedBoxes()		const	{ return mUpdatedBoxes;		}
@@ -996,10 +996,10 @@ void ABP_SharedData::resize(BpHandle userID)
 						PxU32				mNbSleeping;
 						DynamicBoxes		mSleepingBoxes;
 
-						// Remwped sleeping
-						PxU32				mNbRemwpedSleeping;
+						// Removed sleeping
+						PxU32				mNbRemovedSleeping;
 
-						void				purgeRemwpedFromSleeping(ABP_Object* PX_RESTRICT objects, PxU32 objectsCapacity);
+						void				purgeRemovedFromSleeping(ABP_Object* PX_RESTRICT objects, PxU32 objectsCapacity);
 	};
 
 BoxManager::BoxManager(FilterType::Enum type) :
@@ -1011,7 +1011,7 @@ BoxManager::BoxManager(FilterType::Enum type) :
 	mMaxNbUpdated			(0),
 	mInToOut_Sleeping		(NULL),
 	mNbSleeping				(0),
-	mNbRemwpedSleeping		(0)
+	mNbRemovedSleeping		(0)
 {
 }
 
@@ -1039,7 +1039,7 @@ static PX_FORCE_INLINE PxU32 markAsNewOrUpdated(PxU32 data)
 	return data | PX_SIGN_BITMASK;
 }
 
-static PX_FORCE_INLINE PxU32 remwpeNewOrUpdatedMark(PxU32 data)
+static PX_FORCE_INLINE PxU32 removeNewOrUpdatedMark(PxU32 data)
 {
 	return data & ~PX_SIGN_BITMASK;
 }
@@ -1091,7 +1091,7 @@ void BoxManager::addObjects(const BpHandle* PX_RESTRICT userIDs, PxU32 nb, ABP_S
 }
 
 // PT: TODO: inline this again
-void BoxManager::remwpeObject(ABPEntry& object, BpHandle userID)
+void BoxManager::removeObject(ABPEntry& object, BpHandle userID)
 {
 	PX_UNUSED(userID);
 	const PxU32 boxData = object.getData();
@@ -1101,19 +1101,19 @@ void BoxManager::remwpeObject(ABPEntry& object, BpHandle userID)
 		// Sleeping object.
 		PX_ASSERT(boxIndex<mNbSleeping);
 		PX_ASSERT(mInToOut_Sleeping[boxIndex]==userID);
-		PX_ASSERT(mInToOut_Sleeping[boxIndex] != INVALID_ID);	// PT: can that happen if we update and remwpe an object in the same frame or does the AABB take care of it?
+		PX_ASSERT(mInToOut_Sleeping[boxIndex] != INVALID_ID);	// PT: can that happen if we update and remove an object in the same frame or does the AABB take care of it?
 		mInToOut_Sleeping[boxIndex] = INVALID_ID;
-		mNbRemwpedSleeping++;
-		PX_ASSERT(mNbRemwpedSleeping<=mNbSleeping);
+		mNbRemovedSleeping++;
+		PX_ASSERT(mNbRemovedSleeping<=mNbSleeping);
 	}
 	else
 	{
-		// PT: remwpe active object, i.e. one that was previously in "updated" arrays. 
+		// PT: remove active object, i.e. one that was previously in "updated" arrays. 
 		PX_ASSERT(boxIndex<mNbUpdated);
 		PX_ASSERT(boxIndex<mMaxNbUpdated);
 		PX_ASSERT(mInToOut_Updated[boxIndex]==userID);
 		PX_ASSERT(mInToOut_Updated[boxIndex] != INVALID_ID);
-		// PT: TODO: do we need this at all? We could use 'userID' to access the remwped bitmap...
+		// PT: TODO: do we need this at all? We could use 'userID' to access the removed bitmap...
 		mInToOut_Updated[boxIndex] = INVALID_ID;
 	}
 }
@@ -1129,21 +1129,21 @@ void BoxManager::updateObject(ABPEntry& object, BpHandle userID)
 		// PT: benchmark for this codepath: MBP.UpdateSleeping
 
 		// Sleeping object. We must reactivate it, i.e:
-		// - remwpe it from the array of sleeping objects
+		// - remove it from the array of sleeping objects
 		// - add it to the array of active/updated objects
 
-		// First we remwpe:
+		// First we remove:
 		{
 			PX_ASSERT(boxIndex<mNbSleeping);
 			PX_ASSERT(mInToOut_Sleeping[boxIndex]==userID);
 			PX_ASSERT(mInToOut_Sleeping[boxIndex] != INVALID_ID);
 			mInToOut_Sleeping[boxIndex] = INVALID_ID;
-			mNbRemwpedSleeping++;
-			PX_ASSERT(mNbRemwpedSleeping<=mNbSleeping);
+			mNbRemovedSleeping++;
+			PX_ASSERT(mNbRemovedSleeping<=mNbSleeping);
 		}
 
 		// Then we add
-		// PT: TODO: revisit / imprwpe this maybe
+		// PT: TODO: revisit / improve this maybe
 		addObjects(&userID, 1, NULL);	// Don't pass sharedData because the bitmap has already been updated by the calling code
 	}
 	else
@@ -1184,44 +1184,44 @@ static PX_FORCE_INLINE void initSentinels(SIMD_AABB_X4* PX_RESTRICT boxesX, cons
 		boxesX[size+i].initSentinel();
 }
 
-void BoxManager::purgeRemwpedFromSleeping(ABP_Object* PX_RESTRICT objects, PxU32 objectsCapacity)
+void BoxManager::purgeRemovedFromSleeping(ABP_Object* PX_RESTRICT objects, PxU32 objectsCapacity)
 {
-	CHECKPOINT("purgeRemwpedFromSleeping\n");
+	CHECKPOINT("purgeRemovedFromSleeping\n");
 
 	PX_UNUSED(objectsCapacity);
-	PX_ASSERT(mNbRemwpedSleeping);
+	PX_ASSERT(mNbRemovedSleeping);
 	PX_ASSERT(mNbSleeping);
 
 	// PT: TODO: do we need to allocate separate buffers here?
 
 	// PT: we reach this codepath when:
 	// - no object has been added or updated
-	// - sleeping objects have been remwped
-	// So we have to purge the remwped objects from the sleeping array. We cannot entirely ignore the remwpals since we compute collisions
-	// between sleeping arrays and active arrays for bipartite cases. So we either have to remwpe the invalid entries immediately, or make
+	// - sleeping objects have been removed
+	// So we have to purge the removed objects from the sleeping array. We cannot entirely ignore the removals since we compute collisions
+	// between sleeping arrays and active arrays for bipartite cases. So we either have to remove the invalid entries immediately, or make
 	// sure they don't report collisions. We could ignore collisions when the remapped ID is "INVALID_ID" but that would be an additional
-	// test for each potential pair, i.e. it's a constant cost. We cannot tweak the remwped bounding boxes (e.g. mark them as empty) because
-	// they are sorted, and the tweak would break the sorting and the collision loop. Keeping all remwped objects in the array also means
-	// there is more data to parse all the time, i.e. there is a performance cost again. So for now we just remwpe all deleted entries here.
+	// test for each potential pair, i.e. it's a constant cost. We cannot tweak the removed bounding boxes (e.g. mark them as empty) because
+	// they are sorted, and the tweak would break the sorting and the collision loop. Keeping all removed objects in the array also means
+	// there is more data to parse all the time, i.e. there is a performance cost again. So for now we just remove all deleted entries here.
 	// ==> also tweaking the sleeping boxes might break the "merge sleeping" array code
-	PX_ASSERT(mNbRemwpedSleeping<=mNbSleeping);
+	PX_ASSERT(mNbRemovedSleeping<=mNbSleeping);
 
-	if(mNbRemwpedSleeping==mNbSleeping)
+	if(mNbRemovedSleeping==mNbSleeping)
 	{
-		// PT: remwpe everything
+		// PT: remove everything
 		mSleepingBoxes.reset();
 		PX_FREE(mInToOut_Sleeping);
-		mNbSleeping = mNbRemwpedSleeping = 0;
+		mNbSleeping = mNbRemovedSleeping = 0;
 		return;
 	}
 
-	const PxU32 expectedTotal = mNbSleeping - mNbRemwpedSleeping;
-	PxU32 nbRemwpedFound = 0;
+	const PxU32 expectedTotal = mNbSleeping - mNbRemovedSleeping;
+	PxU32 nbRemovedFound = 0;
 	PxU32 nbSleepingLeft = 0;
 	const PxU32 sleepCapacity = mSleepingBoxes.getCapacity();
 	if(expectedTotal>=sleepCapacity/2)
 	{
-		// PT: remwpe holes, keep same data buffers
+		// PT: remove holes, keep same data buffers
 		SIMD_AABB_X4* boxesX = mSleepingBoxes.getBoxes_X();
 		SIMD_AABB_YZ4* boxesYZ = mSleepingBoxes.getBoxes_YZ();
 		ABP_Index* remap = mInToOut_Sleeping;
@@ -1231,7 +1231,7 @@ void BoxManager::purgeRemwpedFromSleeping(ABP_Object* PX_RESTRICT objects, PxU32
 			const PxU32 boxIndex = remap[i];
 			if(boxIndex==INVALID_ID)
 			{
-				nbRemwpedFound++;
+				nbRemovedFound++;
 			}
 			else
 			{
@@ -1251,8 +1251,8 @@ void BoxManager::purgeRemwpedFromSleeping(ABP_Object* PX_RESTRICT objects, PxU32
 			}
 		}
 		PX_ASSERT(nbSleepingLeft==expectedTotal);
-		PX_ASSERT(nbSleepingLeft+nbRemwpedFound==mNbSleeping);
-		PX_UNUSED(nbRemwpedFound);
+		PX_ASSERT(nbSleepingLeft+nbRemovedFound==mNbSleeping);
+		PX_UNUSED(nbRemovedFound);
 
 		initSentinels(boxesX, expectedTotal);
 
@@ -1260,7 +1260,7 @@ void BoxManager::purgeRemwpedFromSleeping(ABP_Object* PX_RESTRICT objects, PxU32
 	}
 	else
 	{
-		// PT: remwpe holes, get fresh memory buffers
+		// PT: remove holes, get fresh memory buffers
 		SIMD_AABB_X4* dstBoxesX = reinterpret_cast<SIMD_AABB_X4*>(MBP_ALLOC(sizeof(SIMD_AABB_X4)*(expectedTotal+NB_SENTINELS)));
 		SIMD_AABB_YZ4* dstBoxesYZ = reinterpret_cast<SIMD_AABB_YZ4*>(MBP_ALLOC(sizeof(SIMD_AABB_YZ4)*(expectedTotal+NB_SENTINELS)));
 		initSentinels(dstBoxesX, expectedTotal);
@@ -1275,7 +1275,7 @@ void BoxManager::purgeRemwpedFromSleeping(ABP_Object* PX_RESTRICT objects, PxU32
 			const PxU32 boxIndex = srcRemap[i];
 			if(boxIndex==INVALID_ID)
 			{
-				nbRemwpedFound++;
+				nbRemovedFound++;
 			}
 			else
 			{
@@ -1292,7 +1292,7 @@ void BoxManager::purgeRemwpedFromSleeping(ABP_Object* PX_RESTRICT objects, PxU32
 			}
 		}
 		PX_ASSERT(nbSleepingLeft==expectedTotal);
-		PX_ASSERT(nbSleepingLeft+nbRemwpedFound==mNbSleeping);
+		PX_ASSERT(nbSleepingLeft+nbRemovedFound==mNbSleeping);
 
 		// PT: TODO: double check all this
 		mSleepingBoxes.init(expectedTotal, expectedTotal, dstBoxesX, dstBoxesYZ);
@@ -1301,7 +1301,7 @@ void BoxManager::purgeRemwpedFromSleeping(ABP_Object* PX_RESTRICT objects, PxU32
 		mInToOut_Sleeping = dstRemap;
 	}
 	mNbSleeping = expectedTotal;
-	mNbRemwpedSleeping = 0;
+	mNbRemovedSleeping = 0;
 }
 
 static PX_FORCE_INLINE PosXType2 getNextCandidateSorted(PxU32 offsetSorted, const PxU32 nbSorted, const SIMD_AABB_X4* PX_RESTRICT sortedDataX, const PxU32* PX_RESTRICT sleepingIndices)
@@ -1322,10 +1322,10 @@ void BoxManager::prepareData(RadixSortBuffered& /*rs*/, ABP_Object* PX_RESTRICT 
 	const PxU32 size = mNbUpdated;
 	if(!size)
 	{
-		if(mNbRemwpedSleeping)
+		if(mNbRemovedSleeping)
 		{
-			// PT: benchmark for this codepath: MBP.RemwpeHalfSleeping
-			purgeRemwpedFromSleeping(objects, objectsCapacity);
+			// PT: benchmark for this codepath: MBP.RemoveHalfSleeping
+			purgeRemovedFromSleeping(objects, objectsCapacity);
 		}
 		return;
 	}
@@ -1351,23 +1351,23 @@ void BoxManager::prepareData(RadixSortBuffered& /*rs*/, ABP_Object* PX_RESTRICT 
 	// 1) objects added this frame (from addObject(s))
 	// 2) objects updated this frame (from updateObject(s))
 	// 3) objects updated the frame before, not updated this frame, i.e. they are now "sleeping"
-	// 4) objects updated the frame before, then remwped (from remwpeObject(s))
+	// 4) objects updated the frame before, then removed (from removeObject(s))
 	//
 	// We split the current array into separate groups:
 	// - 1) & 2) go to "temp", count is "nbUpdated"
 	// - 3) go to "temp2", count is "nbSleeping"
 	// - 4) are filtered out. No special processing is needed because the updated data is always parsed/recreated here anyway.
-	//   So if we don't actively add remwped objects to the new buffers, they get remwped as a side-effect.
+	//   So if we don't actively add removed objects to the new buffers, they get removed as a side-effect.
 
 	PxU32 nbUpdated = 0;	// PT: number of objects updated this frame
 	PxU32 nbSleeping = 0;
-	PxU32 nbRemwped = 0;	// PT: number of remwped objects that were previously located in the udpated array
+	PxU32 nbRemoved = 0;	// PT: number of removed objects that were previously located in the udpated array
 
 	// PT: TODO: could we do the work within mInToOut_Updated?
 	// - updated objects have invalidated bounds so we don't need to preserve their order
 	// - we need to preserve the order of sleeping objects to avoid re-sorting them
 	// - we cannot use MTF since it breaks the order
-	// - parse backward and mwpe sleeping objects to the back? but then we might have to mwpe the sleeping boxes at the same time
+	// - parse backward and move sleeping objects to the back? but then we might have to move the sleeping boxes at the same time
 
 	for(PxU32 i=0;i<size;i++)
 	{
@@ -1375,7 +1375,7 @@ void BoxManager::prepareData(RadixSortBuffered& /*rs*/, ABP_Object* PX_RESTRICT 
 		const PxU32 index = remap[i];
 		if(index==INVALID_ID)
 		{
-			nbRemwped++;
+			nbRemoved++;
 		}
 		else
 		{
@@ -1392,9 +1392,9 @@ void BoxManager::prepareData(RadixSortBuffered& /*rs*/, ABP_Object* PX_RESTRICT 
 				if(!keys)
 					keys = reinterpret_cast<float*>(PX_ALLOC(size*sizeof(float), "tmp"));
 
-				// PT: in this version we compute the key on-the-fly, i.e. it will be computed twice wperall. We could make this
+				// PT: in this version we compute the key on-the-fly, i.e. it will be computed twice overall. We could make this
 				// faster by merging bounds and distances inside the AABB manager.
-				const BpHandle userID = remwpeNewOrUpdatedMark(index);
+				const BpHandle userID = removeNewOrUpdatedMark(index);
 
 				keys[nbUpdated] = bounds[userID].minimum.x - distances[userID];
 
@@ -1413,8 +1413,8 @@ void BoxManager::prepareData(RadixSortBuffered& /*rs*/, ABP_Object* PX_RESTRICT 
 			}
 		}
 	}
-	PX_ASSERT(nbRemwped + nbUpdated + nbSleeping == size);
-	PX_UNUSED(nbRemwped);
+	PX_ASSERT(nbRemoved + nbUpdated + nbSleeping == size);
+	PX_UNUSED(nbRemoved);
 
 	// PT: we must process the sleeping objects first, because the bounds of new sleeping objects are located in the existing updated buffers.
 	// PT: TODO: *HOWEVER* we could sort things right now and then reuse the "keys" buffer?
@@ -1428,7 +1428,7 @@ void BoxManager::prepareData(RadixSortBuffered& /*rs*/, ABP_Object* PX_RESTRICT 
 		float prevKey = -FLT_MAX;
 		for(PxU32 ii=0;ii<nbSleeping;ii++)
 		{
-			const PxU32 i = sleepingIndices[ii];	// PT: TODO: remwpe this indirection
+			const PxU32 i = sleepingIndices[ii];	// PT: TODO: remove this indirection
 			const PxU32 index = remap[i];
 			PX_ASSERT(index!=INVALID_ID);
 			PX_ASSERT(!(index & PX_SIGN_BITMASK));
@@ -1442,7 +1442,7 @@ void BoxManager::prepareData(RadixSortBuffered& /*rs*/, ABP_Object* PX_RESTRICT 
 			computeMBPBounds_Check(aabb, bounds, distances, userID);
 			PX_ASSERT(aabb.mMinX==key);
 
-	#ifdef ABP_SIMD_WPERLAP
+	#ifdef ABP_SIMD_OVERLAP
 			PX_ASSERT(boxesYZ[i].mMinY==-aabb.mMinY);
 			PX_ASSERT(boxesYZ[i].mMinZ==-aabb.mMinZ);
 	#else
@@ -1478,23 +1478,23 @@ void BoxManager::prepareData(RadixSortBuffered& /*rs*/, ABP_Object* PX_RESTRICT 
 			const SIMD_AABB_YZ4* PX_RESTRICT toSortDataYZ = mSleepingBoxes.getBoxes_YZ();
 			const ABP_Index* PX_RESTRICT toSortRemap = mInToOut_Sleeping;
 
-			PX_ASSERT(mNbRemwpedSleeping<=mNbSleeping);
+			PX_ASSERT(mNbRemovedSleeping<=mNbSleeping);
 #if PX_ENABLE_ASSERTS
 			{
-				PxU32 nbRemwpedFound=0;
+				PxU32 nbRemovedFound=0;
 				for(PxU32 i=0;i<mNbSleeping;i++)
 				{
 					if(toSortRemap[i]==INVALID_ID)
-						nbRemwpedFound++;
+						nbRemovedFound++;
 				}
-				PX_ASSERT(nbRemwpedFound==mNbRemwpedSleeping);
+				PX_ASSERT(nbRemovedFound==mNbRemovedSleeping);
 			}
 #endif
 			PosXType2 nextCandidateNonSorted = getNextCandidateNonSorted(offsetNonSorted, nbToSort, toSortDataX);
 
 			PosXType2 nextCandidateSorted = getNextCandidateSorted(offsetSorted, nbSorted, sortedDataX, sleepingIndices);
 
-			const PxU32 nbTotal = nbSorted + nbToSort - mNbRemwpedSleeping;
+			const PxU32 nbTotal = nbSorted + nbToSort - mNbRemovedSleeping;
 
 			SIMD_AABB_X4* dstBoxesX = reinterpret_cast<SIMD_AABB_X4*>(MBP_ALLOC(sizeof(SIMD_AABB_X4)*(nbTotal+NB_SENTINELS)));
 			SIMD_AABB_YZ4* dstBoxesYZ = reinterpret_cast<SIMD_AABB_YZ4*>(MBP_ALLOC(sizeof(SIMD_AABB_YZ4)*(nbTotal+NB_SENTINELS)));
@@ -1565,7 +1565,7 @@ void BoxManager::prepareData(RadixSortBuffered& /*rs*/, ABP_Object* PX_RESTRICT 
 			PX_FREE(mInToOut_Sleeping);
 			mInToOut_Sleeping = dstRemap;
 			mNbSleeping = nbTotal;
-			mNbRemwpedSleeping = 0;
+			mNbRemovedSleeping = 0;
 		}
 		else
 		{
@@ -1592,7 +1592,7 @@ void BoxManager::prepareData(RadixSortBuffered& /*rs*/, ABP_Object* PX_RESTRICT 
 			initSentinels(dstBoxesX, nbSleeping);
 			for(PxU32 ii=0;ii<nbSleeping;ii++)
 			{
-				const PxU32 i = sleepingIndices[ii];	// PT: TODO: remwpe this indirection
+				const PxU32 i = sleepingIndices[ii];	// PT: TODO: remove this indirection
 				const PxU32 index = remap[i];
 				PX_ASSERT(index!=INVALID_ID);
 				inToOut_Sleeping[ii] = index;
@@ -1611,15 +1611,15 @@ void BoxManager::prepareData(RadixSortBuffered& /*rs*/, ABP_Object* PX_RESTRICT 
 		// PT: no sleeping objects in updated buffer
 		if(mNbSleeping)
 		{
-			if(mNbRemwpedSleeping)
+			if(mNbRemovedSleeping)
 			{
 				// PT: benchmark for this codepath: MBP.UpdateSleeping
-				purgeRemwpedFromSleeping(objects, objectsCapacity);
+				purgeRemovedFromSleeping(objects, objectsCapacity);
 			}
 		}
 		else
 		{
-			PX_ASSERT(!mNbRemwpedSleeping);
+			PX_ASSERT(!mNbRemovedSleeping);
 		}
 	}
 
@@ -1711,7 +1711,7 @@ void BoxManager::prepareData(RadixSortBuffered& /*rs*/, ABP_Object* PX_RESTRICT 
 	}
 	else
 	{
-		// PT: benchmark for this codepath: MBP.MergeSleeping / MBP.Remwpe64KObjects
+		// PT: benchmark for this codepath: MBP.MergeSleeping / MBP.Remove64KObjects
 		CHECKPOINT("Free updated objects\n");
 
 		PX_FREE(keys);
@@ -1758,9 +1758,9 @@ static PX_FORCE_INLINE void outputPair(PairManagerMT& pairManager, PxU32 index0,
 	{
 		public:
 									ABP_InternalTask(ABP_TaskID id, PxU64 contextID) : mBP(NULL), mID(id)	{ setContextId(contextID);	}
-		virtual	const char*			getName()			const	PX_WPERRIDE	{ return "ABP_InternalTask";	}
-		virtual void				run()						PX_WPERRIDE;
-		virtual bool				isHighPriority()	const	PX_WPERRIDE	{ return true; }
+		virtual	const char*			getName()			const	PX_OVERRIDE	{ return "ABP_InternalTask";	}
+		virtual void				run()						PX_OVERRIDE;
+		virtual bool				isHighPriority()	const	PX_OVERRIDE	{ return true; }
 
 				BroadPhaseABP*		mBP;
 				const ABP_TaskID	mID;
@@ -1789,9 +1789,9 @@ static PX_FORCE_INLINE void outputPair(PairManagerMT& pairManager, PxU32 index0,
 	public:
 								ABP_LeafTask() : mType(0), mID(0)	{}
 
-		virtual	const char*		getName()			const	PX_WPERRIDE	{ return mType ? "BoxPruningLeafBipartiteTask" : "BoxPruningLeafCompleteTask";	}
-		virtual void			run()						PX_WPERRIDE;
-		virtual bool			isHighPriority()	const	PX_WPERRIDE	{ return true; }
+		virtual	const char*		getName()			const	PX_OVERRIDE	{ return mType ? "BoxPruningLeafBipartiteTask" : "BoxPruningLeafCompleteTask";	}
+		virtual void			run()						PX_OVERRIDE;
+		virtual bool			isHighPriority()	const	PX_OVERRIDE	{ return true; }
 
 		PxU16					mType;	// PT: complete (0) or bipartite (1)
 		PxU16					mID;
@@ -1825,9 +1825,9 @@ static PX_FORCE_INLINE void outputPair(PairManagerMT& pairManager, PxU32 index0,
 		public:
 							ABP_CompleteBoxPruningEndTask() : mStartTask(NULL)	{}
 
-		virtual	const char* getName()			const	PX_WPERRIDE	{ return "ABP_CompleteBoxPruningEndTask";	}
-		virtual void		run()						PX_WPERRIDE;
-		virtual bool		isHighPriority()	const	PX_WPERRIDE	{ return true; }
+		virtual	const char* getName()			const	PX_OVERRIDE	{ return "ABP_CompleteBoxPruningEndTask";	}
+		virtual void		run()						PX_OVERRIDE;
+		virtual bool		isHighPriority()	const	PX_OVERRIDE	{ return true; }
 
 		ABP_CompleteBoxPruningStartTask*	mStartTask;
 	};
@@ -1837,9 +1837,9 @@ static PX_FORCE_INLINE void outputPair(PairManagerMT& pairManager, PxU32 index0,
 		public:
 							ABP_CompleteBoxPruningStartTask();
 
-		virtual	const char* getName()			const	PX_WPERRIDE	{ return "ABP_CompleteBoxPruningStartTask";	}
-		virtual void		run()						PX_WPERRIDE;
-		virtual bool		isHighPriority()	const	PX_WPERRIDE	{ return true; }
+		virtual	const char* getName()			const	PX_OVERRIDE	{ return "ABP_CompleteBoxPruningStartTask";	}
+		virtual void		run()						PX_OVERRIDE;
+		virtual bool		isHighPriority()	const	PX_OVERRIDE	{ return true; }
 
 		void	setup(
 			//ABP_MM& memoryManager,
@@ -1886,22 +1886,22 @@ static PX_FORCE_INLINE void outputPair(PairManagerMT& pairManager, PxU32 index0,
 												ABP(PxU64 contextID);
 												~ABP();
 
-						void					preallocate(PxU32 nbObjects, PxU32 maxNbWperlaps);
+						void					preallocate(PxU32 nbObjects, PxU32 maxNbOverlaps);
 						void					reset();
 						void					freeBuffers();
 
 						void					addStaticObjects(const BpHandle* userIDs, PxU32 nb, PxU32 maxID);
 						void					addDynamicObjects(const BpHandle* userIDs, PxU32 nb, PxU32 maxID);
 						void					addKinematicObjects(const BpHandle* userIDs, PxU32 nb, PxU32 maxID);
-						void					remwpeObject(BpHandle userID);
+						void					removeObject(BpHandle userID);
 						void					updateObject(BpHandle userID);
-						void					findWperlaps(PxBaseTask* continuation, const Bp::FilterGroup::Enum* PX_RESTRICT groups, const bool* PX_RESTRICT lut);
+						void					findOverlaps(PxBaseTask* continuation, const Bp::FilterGroup::Enum* PX_RESTRICT groups, const bool* PX_RESTRICT lut);
 						PxU32					finalize(PxArray<BroadPhasePair>& createdPairs, PxArray<BroadPhasePair>& deletedPairs);
 						void					shiftOrigin(const PxVec3& shift, const PxBounds3* boundsArray, const PxReal* contactDistances);
 
 						void					setTransientData(const PxBounds3* bounds, const PxReal* contactDistance);
 
-						void					Region_prepareWperlaps();
+						void					Region_prepareOverlaps();
 
 						ABP_MM					mMM;
 						BoxManager				mSBM;
@@ -2208,7 +2208,7 @@ static const PxU8 gCodes[] = {	4, 4, 4, EMPTY_BOUNDS_BUCKET, 4, 3, 2, EMPTY_BOUN
 
 static PX_FORCE_INLINE PxU8 classifyBoxNew(const SIMD_AABB_YZ4& boxYZ, const float limitY, const float limitZ)
 {
-#ifdef ABP_SIMD_WPERLAP
+#ifdef ABP_SIMD_OVERLAP
 	// PT: mins have been negated for SIMD tests
 	const bool upperPart = (-boxYZ.mMinZ) > limitZ;
 	const bool rightPart = (-boxYZ.mMinY) > limitY;
@@ -2375,7 +2375,7 @@ void ABP_LeafTask::startCompleteWork(	PxU32 counter, const SIMD_AABB_X4* boxList
 		mID = PxU16(id);
 
 		setContinuation(continuation);
-		remwpeReference();
+		removeReference();
 	}
 }
 
@@ -2394,7 +2394,7 @@ void ABP_LeafTask::startBipartiteWork(	PxU32 counter0, const SIMD_AABB_X4* boxLi
 		mID = PxU16(id);
 
 		setContinuation(continuation);
-		remwpeReference();
+		removeReference();
 	}
 }
 
@@ -2667,8 +2667,8 @@ static void CompleteBoxPruning_Version16(
 		completeBoxPruningTask.mEndTask.setContinuation(continuation);
 		completeBoxPruningTask.setContinuation(&completeBoxPruningTask.mEndTask);
 
-		completeBoxPruningTask.mEndTask.remwpeReference();
-		completeBoxPruningTask.remwpeReference();
+		completeBoxPruningTask.mEndTask.removeReference();
+		completeBoxPruningTask.removeReference();
 		return;
 	}
 #endif
@@ -2953,7 +2953,7 @@ static void doCompleteBoxPruning_(
 	const SIMD_AABB_X4* PX_RESTRICT updatedDynamicBoxes_X = updatedBoxes.getBoxes_X();
 	const SIMD_AABB_YZ4* PX_RESTRICT updatedDynamicBoxes_YZ = updatedBoxes.getBoxes_YZ();
 
-	// PT: find sleeping-dynamics-vs-active-dynamics wperlaps
+	// PT: find sleeping-dynamics-vs-active-dynamics overlaps
 	if(nbNonUpdated)
 	{
 #ifdef ABP_MT2
@@ -2972,7 +2972,7 @@ static void doCompleteBoxPruning_(
 
 	///////
 
-	// PT: find active-dynamics-vs-active-dynamics wperlaps
+	// PT: find active-dynamics-vs-active-dynamics overlaps
 	if(1)
 	{
 		PX_UNUSED(memoryManager);
@@ -3002,9 +3002,9 @@ static void doCompleteBoxPruning_(
 	}
 }
 
-void ABP::Region_prepareWperlaps()
+void ABP::Region_prepareOverlaps()
 {
-	PX_PROFILE_ZONE("ABP - Region_prepareWperlaps", mContextID);
+	PX_PROFILE_ZONE("ABP - Region_prepareOverlaps", mContextID);
 
 	if(		!mDBM.isThereWorkToDo()
 		&&	!mKBM.isThereWorkToDo()
@@ -3021,8 +3021,8 @@ void ABP::Region_prepareWperlaps()
 	mRS.reset();
 }
 
-// Finds static-vs-dynamic and dynamic-vs-dynamic wperlaps
-static void findAllWperlaps(
+// Finds static-vs-dynamic and dynamic-vs-dynamic overlaps
+static void findAllOverlaps(
 #ifdef ABP_MT2
 	ABP_CompleteBoxPruningStartTask& completeBoxPruningTask,
 	ABP_LeafTask& leafTask0,
@@ -3038,7 +3038,7 @@ static void findAllWperlaps(
 
 	const PxU32 nbUpdatedBoxesDynamic = mDBM.getNbUpdatedBoxes();
 
-	// PT: find dynamics-vs-dynamics wperlaps. This is the "complete" query.
+	// PT: find dynamics-vs-dynamics overlaps. This is the "complete" query.
 	if(doComplete)
 		doCompleteBoxPruning_(
 #ifdef ABP_MT2
@@ -3048,7 +3048,7 @@ static void findAllWperlaps(
 #endif
 			memoryManager, &pairManager, mDBM, continuation, contextID);
 
-	// PT: find dynamics-vs-statics wperlaps. This is the "bipartite" query.
+	// PT: find dynamics-vs-statics overlaps. This is the "bipartite" query.
 	if(doBipartite)
 	{
 		const PxU32 nbUpdatedBoxesStatic = mSBM.getNbUpdatedBoxes();
@@ -3148,10 +3148,10 @@ ABP::~ABP()
 
 void ABP::freeBuffers()
 {
-	mShared.mRemwpedObjects.empty();
+	mShared.mRemovedObjects.empty();
 }
 
-void ABP::preallocate(PxU32 nbObjects, PxU32 maxNbWperlaps)
+void ABP::preallocate(PxU32 nbObjects, PxU32 maxNbOverlaps)
 {
 	if(nbObjects)
 	{
@@ -3167,7 +3167,7 @@ void ABP::preallocate(PxU32 nbObjects, PxU32 maxNbWperlaps)
 
 	// PT: TODO: here we should preallocate the box arrays but we don't know how many of them will be static / dynamic...
 
-	mPairManager.reserveMemory(maxNbWperlaps);
+	mPairManager.reserveMemory(maxNbOverlaps);
 }
 
 void ABP::addStaticObjects(const BpHandle* userID_, PxU32 nb, PxU32 maxID)
@@ -3195,10 +3195,10 @@ void ABP::addKinematicObjects(const BpHandle* userID_, PxU32 nb, PxU32 maxID)
 	mKBM.addObjects(userID_, nb, &mShared);
 }
 
-void ABP::remwpeObject(BpHandle userID)
+void ABP::removeObject(BpHandle userID)
 {
 	mShared.mUpdatedObjects.setBitChecked(userID);
-	mShared.mRemwpedObjects.setBitChecked(userID);
+	mShared.mRemovedObjects.setBitChecked(userID);
 
 	PX_ASSERT(userID<mShared.mABP_Objects_Capacity);
 	ABPEntry& object = mShared.mABP_Objects[userID];
@@ -3218,7 +3218,7 @@ void ABP::remwpeObject(BpHandle userID)
 	{
 		bm = &mDBM;
 	}
-	bm->remwpeObject(object, userID);
+	bm->removeObject(object, userID);
 
 	object.invalidateIndex();
 #if PX_DEBUG
@@ -3252,7 +3252,7 @@ void ABP::updateObject(BpHandle userID)
 }
 
 // PT: TODO: replace bits with timestamps?
-void ABP_PairManager::computeCreatedDeletedPairs(PxArray<BroadPhasePair>& createdPairs, PxArray<BroadPhasePair>& deletedPairs, const BitArray& updated, const BitArray& remwped)
+void ABP_PairManager::computeCreatedDeletedPairs(PxArray<BroadPhasePair>& createdPairs, PxArray<BroadPhasePair>& deletedPairs, const BitArray& updated, const BitArray& removed)
 {
 	// PT: parse all currently active pairs. The goal here is to generate the found/lost pairs, compared to previous frame.
 	// PT: TODO: MT?
@@ -3301,7 +3301,7 @@ void ABP_PairManager::computeCreatedDeletedPairs(PxArray<BroadPhasePair>& create
 			// is not always the case since we now handle "sleeping" objects directly within MBP. A pair
 			// of sleeping objects does not generate an 'addPair' call, so it ends up in this codepath.
 			// Nonetheless the sleeping pair should not be deleted. We can only delete pairs involving
-			// objects that have been actually mwped during the frame. This is the only case in which
+			// objects that have been actually moved during the frame. This is the only case in which
 			// a pair can indeed become 'lost'.
 			const PxU32 id0 = p.getId0();
 			const PxU32 id1 = p.getId1();
@@ -3314,7 +3314,7 @@ void ABP_PairManager::computeCreatedDeletedPairs(PxArray<BroadPhasePair>& create
 				// PT: by design (for better or worse) we do not report pairs to the client when
 				// one of the involved objects has been deleted. The pair must still be deleted
 				// from the MBP structure though.
-				if(!remwped.isSetChecked(id0) && !remwped.isSetChecked(id1))
+				if(!removed.isSetChecked(id0) && !removed.isSetChecked(id1))
 				{
 					// PT: doing the group-based filtering here is useless. The pair should not have
 					// been added in the first place.
@@ -3325,7 +3325,7 @@ void ABP_PairManager::computeCreatedDeletedPairs(PxArray<BroadPhasePair>& create
 				}
 
 				const PxU32 hashValue = hash(id0, id1) & mMask;
-				remwpePair(id0, id1, hashValue, i);
+				removePair(id0, id1, hashValue, i);
 				nbActivePairs--;
 			}
 			else i++;
@@ -3335,15 +3335,15 @@ void ABP_PairManager::computeCreatedDeletedPairs(PxArray<BroadPhasePair>& create
 	shrinkMemory();
 }
 
-void ABP::findWperlaps(PxBaseTask* continuation, const Bp::FilterGroup::Enum* PX_RESTRICT groups, const bool* PX_RESTRICT lut)
+void ABP::findOverlaps(PxBaseTask* continuation, const Bp::FilterGroup::Enum* PX_RESTRICT groups, const bool* PX_RESTRICT lut)
 {
-	PX_PROFILE_ZONE("ABP - findWperlaps", mContextID);
+	PX_PROFILE_ZONE("ABP - findOverlaps", mContextID);
 
 	mPairManager.mGroups = groups;
 	mPairManager.mLUT = lut;
 
-	if(!gPrepareWperlapsFlag)
-		Region_prepareWperlaps();
+	if(!gPrepareOverlapsFlag)
+		Region_prepareOverlaps();
 
 	bool doKineKine = true;
 	bool doStaticKine = true;
@@ -3363,13 +3363,13 @@ void ABP::findWperlaps(PxBaseTask* continuation, const Bp::FilterGroup::Enum* PX
 	// i.e. 2 "complete" queries and 3 "bipartite" queries.
 	//
 	// For bipartite:
-	// findAllWperlaps => ABP_LeafTask -> ABP_InternalTask (mTask1)
+	// findAllOverlaps => ABP_LeafTask -> ABP_InternalTask (mTask1)
 	// For complete:
-	// findAllWperlaps => ABP_CompleteBoxPruningStartTask -> ABP_CompleteBoxPruningEndTask -> ABP_InternalTask (mTask1)
+	// findAllOverlaps => ABP_CompleteBoxPruningStartTask -> ABP_CompleteBoxPruningEndTask -> ABP_InternalTask (mTask1)
 	//                 => ABP_LeafTask -> ABP_InternalTask (mTask1)
 
 	// Static-vs-dynamic (bipartite) and dynamic-vs-dynamic (complete)
-	findAllWperlaps(
+	findAllOverlaps(
 #ifdef ABP_MT2
 		mCompleteBoxPruningTask0,
 		mLeafTasks[0],
@@ -3381,7 +3381,7 @@ void ABP::findWperlaps(PxBaseTask* continuation, const Bp::FilterGroup::Enum* PX
 		mMM, mPairManager, mSBM, mDBM, true, true, continuation, mContextID);
 
 	// Static-vs-kinematics (bipartite) and kinematics-vs-kinematics (complete)
-	findAllWperlaps(
+	findAllOverlaps(
 #ifdef ABP_MT2
 		mCompleteBoxPruningTask1,
 		mLeafTasks[5],
@@ -3395,7 +3395,7 @@ void ABP::findWperlaps(PxBaseTask* continuation, const Bp::FilterGroup::Enum* PX
 	// Kinematics-vs-dynamics (bipartite)
 	if(1)
 	{
-		findAllWperlaps(
+		findAllOverlaps(
 	#ifdef ABP_MT2
 			mCompleteBoxPruningTask1,	// PT: that one won't be used so we can pass the same task here
 			mLeafTasks[10],
@@ -3451,7 +3451,7 @@ PxU32 ABP::finalize(PxArray<BroadPhasePair>& createdPairs, PxArray<BroadPhasePai
 	{
 		PX_PROFILE_ZONE("computeCreatedDeletedPairs", mContextID);
 
-		mPairManager.computeCreatedDeletedPairs(createdPairs, deletedPairs, mShared.mUpdatedObjects, mShared.mRemwpedObjects);
+		mPairManager.computeCreatedDeletedPairs(createdPairs, deletedPairs, mShared.mUpdatedObjects, mShared.mRemovedObjects);
 	}
 
 	mShared.mUpdatedObjects.clearAll();
@@ -3517,7 +3517,7 @@ void ABP::reset()
 	mShared.mABP_Objects_Capacity = 0;
 	mPairManager.purge();
 	mShared.mUpdatedObjects.empty();
-	mShared.mRemwpedObjects.empty();
+	mShared.mRemovedObjects.empty();
 }
 
 // PT: TODO: is is really ok to use "transient" data in this function?
@@ -3544,17 +3544,17 @@ using namespace internalABP;
 
 #define DEFAULT_CREATED_DELETED_PAIRS_CAPACITY 1024
 
-BroadPhaseABP::BroadPhaseABP(	PxU32 maxNbBroadPhaseWperlaps,
+BroadPhaseABP::BroadPhaseABP(	PxU32 maxNbBroadPhaseOverlaps,
 								PxU32 maxNbStaticShapes,
 								PxU32 maxNbDynamicShapes,
 								PxU64 contextID,
 								bool enableMT) :
 	mNbAdded		(0),
 	mNbUpdated		(0),
-	mNbRemwped		(0),
+	mNbRemoved		(0),
 	mCreatedHandles	(NULL),
 	mUpdatedHandles	(NULL),
-	mRemwpedHandles	(NULL),
+	mRemovedHandles	(NULL),
 	mGroups			(NULL),
 	mFilter			(NULL),
 	mContextID		(contextID),
@@ -3563,7 +3563,7 @@ BroadPhaseABP::BroadPhaseABP(	PxU32 maxNbBroadPhaseWperlaps,
 	mABP = PX_NEW(ABP)(contextID);
 
 	const PxU32 nbObjects = maxNbStaticShapes + maxNbDynamicShapes;
-	mABP->preallocate(nbObjects, maxNbBroadPhaseWperlaps);
+	mABP->preallocate(nbObjects, maxNbBroadPhaseOverlaps);
 
 	mCreated.reserve(DEFAULT_CREATED_DELETED_PAIRS_CAPACITY);
 	mDeleted.reserve(DEFAULT_CREATED_DELETED_PAIRS_CAPACITY);
@@ -3583,15 +3583,15 @@ void BroadPhaseABP::setUpdateData()
 {
 	PX_PROFILE_ZONE("BroadPhaseABP - setUpdateData", mContextID);
 
-	remwpeObjects();
+	removeObjects();
 	addObjects();
 	updateObjects();
 
 	PX_ASSERT(!mCreated.size());
 	PX_ASSERT(!mDeleted.size());
 
-	if(gPrepareWperlapsFlag)
-		mABP->Region_prepareWperlaps();
+	if(gPrepareOverlapsFlag)
+		mABP->Region_prepareOverlaps();
 }
 
 void BroadPhaseABP::update(PxcScratchAllocator* scratchAllocator, const BroadPhaseUpdateData& updateData, PxBaseTask* continuation)
@@ -3617,10 +3617,10 @@ void BroadPhaseABP::update(PxcScratchAllocator* scratchAllocator, const BroadPha
 		mFilter			= &updateData.getFilter();
 		mNbAdded		= updateData.getNumCreatedHandles();
 		mNbUpdated		= updateData.getNumUpdatedHandles();
-		mNbRemwped		= updateData.getNumRemwpedHandles();
+		mNbRemoved		= updateData.getNumRemovedHandles();
 		mCreatedHandles	= updateData.getCreatedHandles();
 		mUpdatedHandles	= updateData.getUpdatedHandles();
-		mRemwpedHandles	= updateData.getRemwpedHandles();
+		mRemovedHandles	= updateData.getRemovedHandles();
 	}
 
 	// PT: run single-threaded if forced to do so
@@ -3637,27 +3637,27 @@ void BroadPhaseABP::update(PxcScratchAllocator* scratchAllocator, const BroadPha
 		// Chain is: mTask0 (ABP_InternalTask) -> mTask1 (ABP_InternalTask) -> continuation
 		//
 		// These two initial tasks replicate the single-threaded pipeline below:
-		// - mTask0 does: setUpdateData() / findWperlaps()
+		// - mTask0 does: setUpdateData() / findOverlaps()
 		// - mTask1 does: finalize()
 		//
 		// We could run mTask0 right here in the calling code but we also put it in a task to not block the main thread.
-		// The only parallel parts so far are in findWperlaps(). We could do more eventually.
+		// The only parallel parts so far are in findOverlaps(). We could do more eventually.
 		//
 		// Differences between mTask0/mTask1 and the single-threaded pipeline:
-		// - findWperlaps() only starts extra tasks that will do the job in parallel
+		// - findOverlaps() only starts extra tasks that will do the job in parallel
 		// - addDelayedPairs()/addDelayedPairs2() take care of the pairs found in parallel "before" calling finalize()
 
 		mABP->mTask1.setContinuation(continuation);
 		mABP->mTask0.setContinuation(&mABP->mTask1);
 
-		mABP->mTask1.remwpeReference();
-		mABP->mTask0.remwpeReference();
+		mABP->mTask1.removeReference();
+		mABP->mTask0.removeReference();
 	}
 	else
 #endif
 	{
 		setUpdateData();
-		mABP->findWperlaps(continuation, mGroups, mFilter->getLUT());
+		mABP->findOverlaps(continuation, mGroups, mFilter->getLUT());
 		mABP->finalize(mCreated, mDeleted);
 	}
 }
@@ -3690,7 +3690,7 @@ void ABP_InternalTask::run()
 			for(PxU32 k=0; k<NB_BIP_TASKS; k++)
 				abp->mLeafTasks[k].mPairs.mDelayedPairs.resetOrClear();
 
-			abp->findWperlaps(getContinuation(), mBP->mGroups, mBP->mFilter->getLUT());
+			abp->findOverlaps(getContinuation(), mBP->mGroups, mBP->mFilter->getLUT());
 		}
 	}
 	else if(mID==ABP_TASK_1)
@@ -3707,21 +3707,21 @@ void ABP_InternalTask::run()
 }
 #endif
 
-void BroadPhaseABP::remwpeObjects()
+void BroadPhaseABP::removeObjects()
 {
-	PX_PROFILE_ZONE("BroadPhaseABP - remwpeObjects", mContextID);
+	PX_PROFILE_ZONE("BroadPhaseABP - removeObjects", mContextID);
 
-	PxU32 nbRemwped = mNbRemwped;
-	const BpHandle* remwped = mRemwpedHandles;
+	PxU32 nbRemoved = mNbRemoved;
+	const BpHandle* removed = mRemovedHandles;
 
-	if(!nbRemwped || !remwped)
+	if(!nbRemoved || !removed)
 		return;
 
-	while(nbRemwped--)
+	while(nbRemoved--)
 	{
-		const BpHandle index = *remwped++;
+		const BpHandle index = *removed++;
 		PX_ASSERT(index+1<mABP->mShared.mABP_Objects_Capacity);	// PT: we allocated one more box on purpose
-		mABP->remwpeObject(index);
+		mABP->removeObject(index);
 	}
 }
 
@@ -3879,20 +3879,20 @@ BroadPhaseUpdateError::Enum BroadPhaseABP::isValid(const BroadPhaseUpdateData& u
 			const BpHandle index = *updated++;
 			PX_ASSERT(index<nbObjects);
 			if(!objects[index].isValid())
-				return BroadPhaseUpdateError::eNOT_IN_DATABASE;	// This object has been remwped already, or never been added
+				return BroadPhaseUpdateError::eNOT_IN_DATABASE;	// This object has been removed already, or never been added
 		}
 	}
 
-	const BpHandle* remwped = updateData.getRemwpedHandles();
-	if(remwped)
+	const BpHandle* removed = updateData.getRemovedHandles();
+	if(removed)
 	{
-		PxU32 nbToGo = updateData.getNumRemwpedHandles();
+		PxU32 nbToGo = updateData.getNumRemovedHandles();
 		while(nbToGo--)
 		{
-			const BpHandle index = *remwped++;
+			const BpHandle index = *removed++;
 			PX_ASSERT(index<nbObjects);
 			if(!objects[index].isValid())
-				return BroadPhaseUpdateError::eALREADY_REMWPED;	// This object has been remwped already, or never been added
+				return BroadPhaseUpdateError::eALREADY_REMOVED;	// This object has been removed already, or never been added
 		}
 	}
 	return BroadPhaseUpdateError::eNO_ERROR;

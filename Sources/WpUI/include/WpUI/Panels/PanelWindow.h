@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -16,7 +16,7 @@
 namespace WpUI::Panels
 {
 	/**
-	* A PanelWindow is a panel that is localized and behave like a window (Mwpable, resizable...)
+	* A PanelWindow is a panel that is localized and behave like a window (Movable, resizable...)
 	*/
 	class PanelWindow : public APanelTransformable
 	{
@@ -60,9 +60,9 @@ namespace WpUI::Panels
 		bool IsOpened() const;
 
 		/**
-		* Returns true if the panel is hwpered
+		* Returns true if the panel is hovered
 		*/
-		bool IsHwpered() const;
+		bool IsHovered() const;
 
 		/**
 		* Returns true if the panel is focused
@@ -100,7 +100,7 @@ namespace WpUI::Panels
 		bool IsScrolledToTop() const;
 
 	protected:
-		void _Draw_Impl() wperride;
+		void _Draw_Impl() override;
 
 	public:
 		std::string name;
@@ -111,7 +111,7 @@ namespace WpUI::Panels
 		bool disabled = false;
 		bool resizable = true;
 		bool closable = false;
-		bool mwpable = true;
+		bool movable = true;
 		bool scrollable = true;
 		bool dockable = false;
 		bool hideBackground = false;
@@ -128,7 +128,7 @@ namespace WpUI::Panels
 
 	private:
 		bool m_opened = false;
-		bool m_hwpered = false;
+		bool m_hovered = false;
 		bool m_focused = false;
 		bool m_mustScrollToBottom = false;
 		bool m_mustScrollToTop = false;

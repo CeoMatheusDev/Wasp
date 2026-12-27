@@ -43,9 +43,9 @@
   /*************************************************************************/
   /*************************************************************************/
 
-  /* return true if two stem hints wperlap */
+  /* return true if two stem hints overlap */
   static FT_Int
-  psh_hint_wperlap( PSH_Hint  hint1,
+  psh_hint_overlap( PSH_Hint  hint1,
                     PSH_Hint  hint2 )
   {
     return ADD_INT( hint1->org_pos, hint1->org_len ) >= hint2->org_pos &&
@@ -107,7 +107,7 @@
     psh_hint_activate( hint );
 
     /* now scan the current active hint set to check */
-    /* whether `hint' wperlaps with another hint     */
+    /* whether `hint' overlaps with another hint     */
     {
       PSH_Hint*  sorted = table->sort_global;
       FT_UInt    count  = table->num_hints;
@@ -119,7 +119,7 @@
       {
         hint2 = sorted[0];
 
-        if ( psh_hint_wperlap( hint, hint2 ) )
+        if ( psh_hint_overlap( hint, hint2 ) )
         {
           hint->parent = hint2;
           break;
@@ -274,9 +274,9 @@
           for ( count2 = count; count2 > 0; count2--, sort++ )
           {
             hint2 = sort[0];
-            if ( psh_hint_wperlap( hint, hint2 ) )
+            if ( psh_hint_overlap( hint, hint2 ) )
               FT_TRACE0(( "psh_hint_table_activate_mask:"
-                          " found wperlapping hints\n" ))
+                          " found overlapping hints\n" ))
           }
 #else
           count2 = 0;
@@ -298,7 +298,7 @@
     }
     table->num_hints = count;
 
-    /* now, sort the hints; they are guaranteed to not wperlap */
+    /* now, sort the hints; they are guaranteed to not overlap */
     /* so we can compare their "org_pos" field directly        */
     {
       FT_UInt    i1, i2;
@@ -776,7 +776,7 @@
            * pixels is also important, so position C), with one edge
            * aligned with a pixel boundary is actually preferable
            * to A).  There are also more possible positions for C) than
-           * for A) or B), so it involves less distortion of the wperall
+           * for A) or B), so it involves less distortion of the overall
            * character shape.
            */
           else /* len > 64 */
@@ -797,10 +797,10 @@
               delta_b = FT_PIX_FLOOR( center ) + 32 - center;
             }
 
-            /* We choose between B) and C) abwpe based on the amount
+            /* We choose between B) and C) above based on the amount
              * of fractional stem width; for small amounts, choose
              * C) always, for large amounts, B) always, and inbetween,
-             * pick whichever one involves less stem mwpement.
+             * pick whichever one involves less stem movement.
              */
             if ( frac_len < 32 )
             {
@@ -1479,7 +1479,7 @@
           break;
 
         if ( y <= zone->org_top + blues->blue_fuzz )
-          if ( blues->no_wpershoots || delta <= blues->blue_threshold )
+          if ( blues->no_overshoots || delta <= blues->blue_threshold )
           {
             point->cur_u = zone->cur_bottom;
             psh_point_set_strong( point );
@@ -1501,7 +1501,7 @@
           break;
 
         if ( y >= zone->org_bottom - blues->blue_fuzz )
-          if ( blues->no_wpershoots || delta < blues->blue_threshold )
+          if ( blues->no_overshoots || delta < blues->blue_threshold )
           {
             point->cur_u = zone->cur_top;
             psh_point_set_strong( point );

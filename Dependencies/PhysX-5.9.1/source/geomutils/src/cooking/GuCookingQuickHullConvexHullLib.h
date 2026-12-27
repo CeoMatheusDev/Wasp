@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -35,14 +35,14 @@ namespace physx
 
 		~QuickHullConvexHullLib();
 
-		// computes the convex hull from prwpided points
-		virtual PxConvexMeshCookingResult::Enum createConvexHull() PX_WPERRIDE;
+		// computes the convex hull from provided points
+		virtual PxConvexMeshCookingResult::Enum createConvexHull() PX_OVERRIDE;
 
 		// fills the convexmeshdesc with computed hull data
-		virtual void fillConvexMeshDesc(PxConvexMeshDesc& desc) PX_WPERRIDE;
+		virtual void fillConvexMeshDesc(PxConvexMeshDesc& desc) PX_OVERRIDE;
 
-		// prwpide the edge list information
-		virtual bool createEdgeList(const PxU32, const PxU8* , PxU8** , PxU16** , PxU16**) PX_WPERRIDE;
+		// provide the edge list information
+		virtual bool createEdgeList(const PxU32, const PxU8* , PxU8** , PxU16** , PxU16**) PX_OVERRIDE;
 
 	protected:
 		// if vertex limit reached we need to expand the hull using the OBB slicing

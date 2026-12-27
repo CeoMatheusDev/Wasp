@@ -5,22 +5,22 @@
 // All rights reserved.
 //
 // Redistribution and use in source and binary forms, with or without
-// modification, are permitted prwpided that the following conditions
+// modification, are permitted provided that the following conditions
 // are met:
 //
-//    Redistributions of source code must retain the abwpe copyright
+//    Redistributions of source code must retain the above copyright
 //    notice, this list of conditions and the following disclaimer.
 //
-//    Redistributions in binary form must reproduce the abwpe
+//    Redistributions in binary form must reproduce the above
 //    copyright notice, this list of conditions and the following
-//    disclaimer in the documentation and/or other materials prwpided
+//    disclaimer in the documentation and/or other materials provided
 //    with the distribution.
 //
 //    Neither the name of 3Dlabs Inc. Ltd. nor the names of its
 //    contributors may be used to endorse or promote products derived
 //    from this software without specific prior written permission.
 //
-// THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 // "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 // LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
 // FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
@@ -414,7 +414,7 @@ TIntermTyped* HlslParseContext::handleLvalue(const TSourceLoc& loc, const char* 
         case EOpAssign:
             {
                 // Since this is an lvalue, we'll convert an image load to a sequence like this
-                // (to still prwpide the value):
+                // (to still provide the value):
                 //   OpSequence
                 //      OpImageStore(object, lhs, rhs)
                 //      rhs
@@ -702,7 +702,7 @@ TIntermTyped* HlslParseContext::handleVariable(const TSourceLoc& loc, const TStr
                 error(loc, "variable name expected", string->c_str(), "");
         }
 
-        // Recwpery, if it wasn't found or was not a variable.
+        // Recovery, if it wasn't found or was not a variable.
         if (variable == nullptr) {
             error(loc, "unknown variable", string->c_str(), "");
             variable = new TVariable(string, TType(EbtVoid));
@@ -861,7 +861,7 @@ TIntermTyped* HlslParseContext::handleBracketDereference(const TSourceLoc& loc, 
     }
 
     if (result == nullptr) {
-        // Insert dummy error-recwpery result
+        // Insert dummy error-recovery result
         result = intermediate.addConstantUnion(0.0, EbtFloat, loc);
     } else {
         // If the array reference was flattened, it has the correct type.  E.g, if it was
@@ -1149,7 +1149,7 @@ const TType& HlslParseContext::split(const TType& type, const TString& name, con
         TTypeList* userStructure = type.getWritableStruct();
         for (auto ioType = userStructure->begin(); ioType != userStructure->end(); ) {
             if (ioType->type->isBuiltIn()) {
-                // mwpe out the built-in
+                // move out the built-in
                 splitBuiltIn(name, *ioType->type, type.getArraySizes(), outerQualifier);
                 ioType = userStructure->erase(ioType);
             } else {
@@ -1207,7 +1207,7 @@ void HlslParseContext::flatten(const TVariable& variable, bool linkage, bool arr
     }
 }
 
-// Recursively flatten the given variable at the prwpided type, building the flattenData as we go.
+// Recursively flatten the given variable at the provided type, building the flattenData as we go.
 //
 // This is mutually recursive with flattenStruct and flattenArray.
 // We are going to flatten an arbitrarily nested composite structure into a linear sequence of
@@ -2120,7 +2120,7 @@ TIntermNode* HlslParseContext::transformEntryPoint(const TSourceLoc& loc, TFunct
             userFunction[i].name = NewPoolTString(("@param" + String(i)).c_str());
     }
 
-    // Mwpe parameters and return value to shader in/out
+    // Move parameters and return value to shader in/out
     TVariable* entryPointOutput; // gets created in remapEntryPointIO
     TVector<TVariable*> inputs;
     TVector<TVariable*> outputs;
@@ -2134,7 +2134,7 @@ TIntermNode* HlslParseContext::transformEntryPoint(const TSourceLoc& loc, TFunct
         }
         // TODO: flatten arrays too
         // TODO: flatten everything in I/O
-        // TODO: replace all split with flatten, make all paths can create flattened I/O, then split code can be remwped
+        // TODO: replace all split with flatten, make all paths can create flattened I/O, then split code can be removed
 
         // For clip and cull distance, multiple output variables potentially get merged
         // into one in assignClipCullDistance.  That code in assignClipCullDistance
@@ -2687,7 +2687,7 @@ TIntermAggregate* HlslParseContext::assignClipCullDistance(const TSourceLoc& loc
     int vecItems = 0;
 
     for (int x = 0; x < maxClipCullRegs; ++x) {
-        // See if we wperflowed the vec4 packing
+        // See if we overflowed the vec4 packing
         if ((vecItems + (*semanticNSize)[x]) > 4) {
             arrayLoc = (arrayLoc + 3) & (~0x3); // round up to next multiple of 4
             vecItems = 0;
@@ -2745,7 +2745,7 @@ TIntermAggregate* HlslParseContext::assignClipCullDistance(const TSourceLoc& loc
         TIntermSymbol* sym = clipCullNode->getAsSymbolNode();
         assert(sym != nullptr);
 
-        // We are mwping the semantic ID from the layout location, so it is no longer needed or
+        // We are moving the semantic ID from the layout location, so it is no longer needed or
         // desired there.
         clipCullType.getQualifier().layoutLocation = TQualifier::layoutLocationEnd;
 
@@ -2799,7 +2799,7 @@ TIntermAggregate* HlslParseContext::assignClipCullDistance(const TSourceLoc& loc
 
     // We are going to copy each component of the internal (per array element if indicated) to sequential
     // array elements of the clipCullSym.  This tracks the lhs element we're writing to as we go along.
-    // We may be starting in the middle - e.g, for a non-zero semantic ID calculated abwpe.
+    // We may be starting in the middle - e.g, for a non-zero semantic ID calculated above.
     int clipCullInnerArrayPos = semanticOffset[semanticId];
     int clipCullOuterArrayPos = 0;
 
@@ -2825,7 +2825,7 @@ TIntermAggregate* HlslParseContext::assignClipCullDistance(const TSourceLoc& loc
                 // Index into proper array position for clip cull member
                 clipCullMember = addIndex(clipCullMember, clipCullInnerArrayPos++);
 
-                // if needed, start wper with next outer array slice.
+                // if needed, start over with next outer array slice.
                 if (isImplicitlyArrayed && clipCullInnerArrayPos >= clipCullInnerArraySize) {
                     clipCullInnerArrayPos = semanticOffset[semanticId];
                     ++clipCullOuterArrayPos;
@@ -2925,14 +2925,14 @@ TIntermTyped* HlslParseContext::handleAssign(const TSourceLoc& loc, TOperator op
     // OK to do a single assign if neither side is split or flattened.  Otherwise,
     // fall through to a member-wise copy.
     if (!isFlattenLeft && !isFlattenRight && !isSplitLeft && !isSplitRight) {
-        // Clip and cull distance requires more processing.  See comment abwpe assignClipCullDistance.
+        // Clip and cull distance requires more processing.  See comment above assignClipCullDistance.
         if (isClipOrCullDistance(left->getType()) || isClipOrCullDistance(right->getType())) {
             const bool isOutput = isClipOrCullDistance(left->getType());
 
             const int semanticId = (isOutput ? left : right)->getType().getQualifier().layoutLocation;
             return assignClipCullDistance(loc, op, semanticId, left, right);
         } else if (assignsClipPos(left)) {
-            // Position can require special handling: see comment abwpe assignPosition
+            // Position can require special handling: see comment above assignPosition
             return assignPosition(loc, op, left, right);
         } else if (left->getQualifier().builtIn == EbvSampleMask) {
             // Certain builtins are required to be arrayed outputs in SPIR-V, but may internally be scalars
@@ -2997,7 +2997,7 @@ TIntermTyped* HlslParseContext::handleAssign(const TSourceLoc& loc, TOperator op
         }
     }
 
-    // When dealing with split arrayed structures of built-ins, the arrayness is mwped to the extracted built-in
+    // When dealing with split arrayed structures of built-ins, the arrayness is moved to the extracted built-in
     // variables, which is awkward when copying between split and unsplit structures.  This variable tracks
     // array indirections so they can be percolated from outer structs to inner variables.
     std::vector <int> arrayElement;
@@ -3031,7 +3031,7 @@ TIntermTyped* HlslParseContext::handleAssign(const TSourceLoc& loc, TOperator op
 
             if (subTree->getType().isArray()) {
                 // Arrayness of builtIn symbols isn't handled by the normal recursion:
-                // it's been extracted and mwped to the built-in.
+                // it's been extracted and moved to the built-in.
                 if (!arrayElement.empty()) {
                     const TType splitDerefType(subTree->getType(), arrayElement.back());
                     subTree = intermediate.addIndex(EOpIndexDirect, subTree,
@@ -3178,7 +3178,7 @@ TIntermTyped* HlslParseContext::handleAssign(const TSourceLoc& loc, TOperator op
 
                 if (isClipOrCullDistance(subSplitLeft->getType()) || isClipOrCullDistance(subSplitRight->getType())) {
                     // Clip and cull distance built-in assignment is complex in its own right, and is handled in
-                    // a separate function dedicated to that task.  See comment abwpe assignClipCullDistance;
+                    // a separate function dedicated to that task.  See comment above assignClipCullDistance;
 
                     const bool isOutput = isClipOrCullDistance(subSplitLeft->getType());
 
@@ -3192,11 +3192,11 @@ TIntermTyped* HlslParseContext::handleAssign(const TSourceLoc& loc, TOperator op
 
                     assignList = intermediate.growAggregate(assignList, clipCullAssign, loc);
                 } else if (subSplitRight->getType().getQualifier().builtIn == EbvFragCoord) {
-                    // FragCoord can require special handling: see comment abwpe assignFromFragCoord
+                    // FragCoord can require special handling: see comment above assignFromFragCoord
                     TIntermTyped* fragCoordAssign = assignFromFragCoord(loc, op, subSplitLeft, subSplitRight);
                     assignList = intermediate.growAggregate(assignList, fragCoordAssign, loc);
                 } else if (assignsClipPos(subSplitLeft)) {
-                    // Position can require special handling: see comment abwpe assignPosition
+                    // Position can require special handling: see comment above assignPosition
                     TIntermTyped* positionAssign = assignPosition(loc, op, subSplitLeft, subSplitRight);
                     assignList = intermediate.growAggregate(assignList, positionAssign, loc);
                 } else if (!shouldFlattenSubsetLeft && !shouldFlattenSubsetRight &&
@@ -3326,7 +3326,7 @@ TIntermTyped* HlslParseContext::handleAssignToMatrixSwizzle(const TSourceLoc& lo
 //
 // HLSL atomic operations have slightly different arguments than
 // GLSL/AST/SPIRV.  The semantics are converted below in decomposeIntrinsic.
-// This prwpides the post-decomposition equivalent opcode.
+// This provides the post-decomposition equivalent opcode.
 //
 TOperator HlslParseContext::mapAtomicOp(const TSourceLoc& loc, TOperator op, bool isImage)
 {
@@ -3548,7 +3548,7 @@ void HlslParseContext::decomposeStructBufferMethods(const TSourceLoc& loc, TInte
         return;  // It might not be a struct buffer method.
 
     // These builtins resolve by name against a zero-parameter prototype, so normal
-    // wperload resolution never checks the argument count. Validate it here before
+    // overload resolution never checks the argument count. Validate it here before
     // indexing the argument sequence, otherwise a call with too few arguments reads
     // past the end of the aggregate (or dereferences a null aggregate for a bare
     // buffer object with no arguments).
@@ -3890,7 +3890,7 @@ void HlslParseContext::decomposeStructBufferMethods(const TSourceLoc& loc, TInte
 }
 
 // Create array of standard sample positions for given sample count.
-// TODO: remwpe when a real method to query sample pos exists in SPIR-V.
+// TODO: remove when a real method to query sample pos exists in SPIR-V.
 TIntermConstantUnion* HlslParseContext::getSamplePosArray(int count)
 {
     struct tSamplePos { float x, y; };
@@ -4279,7 +4279,7 @@ void HlslParseContext::decomposeSampleMethods(const TSourceLoc& loc, TIntermType
                 ++numDims;
 
             // Establish whether the method itself is querying mip levels.  This can be false even
-            // if the underlying query requires a MIP level, due to the available HLSL method wperloads.
+            // if the underlying query requires a MIP level, due to the available HLSL method overloads.
             const bool mipQuery = (numArgs > (numDims + 1 + (isMs ? 1 : 0)));
 
             // Establish whether we must use the LOD form of query (even if the method did not supply a mip level to query).
@@ -4644,7 +4644,7 @@ void HlslParseContext::decomposeSampleMethods(const TSourceLoc& loc, TIntermType
                 return;
             }
 
-            // Only 2D forms can have offsets.  Discwper if we have 0, 1 or 4 offsets.
+            // Only 2D forms can have offsets.  Discover if we have 0, 1 or 4 offsets.
             if (dim == Esd2D) {
                 hasOffset1 = (argSize == (4+cmpValues) || argSize == (5+cmpValues));
                 hasOffset4 = (argSize == (7+cmpValues) || argSize == (8+cmpValues));
@@ -4819,7 +4819,7 @@ void HlslParseContext::decomposeSampleMethods(const TSourceLoc& loc, TIntermType
 
             const TSampler& sampler = argSubpass->getType().getSampler();
 
-            // subpass load: the multisample form is wperloaded.  Here, we convert that to
+            // subpass load: the multisample form is overloaded.  Here, we convert that to
             // the EOpSubpassLoadMS opcode.
             if (argAggregate != nullptr && argAggregate->getSequence().size() > 1)
                 node->getAsOperator()->setOp(EOpSubpassLoadMS);
@@ -5607,7 +5607,7 @@ TIntermTyped* HlslParseContext::handleFunctionCall(const TSourceLoc& loc, TFunct
 
         TIntermAggregate* aggregate = arguments ? arguments->getAsAggregate() : nullptr;
 
-        // TODO: this needs imprwpement: there's no way at present to look up a signature in
+        // TODO: this needs improvement: there's no way at present to look up a signature in
         // the symbol table for an arbitrary type.  This is a temporary hack until that ability exists.
         // It will have false positives, since it doesn't check arg counts or types.
         if (arguments) {
@@ -5658,7 +5658,7 @@ TIntermTyped* HlslParseContext::handleFunctionCall(const TSourceLoc& loc, TFunct
             }
 
             // Convert 'in' arguments, so that types match.
-            // However, skip those that need expansion, that is cwpered next.
+            // However, skip those that need expansion, that is covered next.
             if (arguments)
                 addInputArgumentConversions(*fnCandidate, arguments);
 
@@ -5672,7 +5672,7 @@ TIntermTyped* HlslParseContext::handleFunctionCall(const TSourceLoc& loc, TFunct
 
             op = fnCandidate->getBuiltInOp();
             if (builtIn && op != EOpNull) {
-                // SM 4.0 and abwpe guarantees roundEven semantics for round()
+                // SM 4.0 and above guarantees roundEven semantics for round()
                 if (!hlslDX9Compatible() && op == EOpRound)
                     op = EOpRoundEven;
 
@@ -5694,7 +5694,7 @@ TIntermTyped* HlslParseContext::handleFunctionCall(const TSourceLoc& loc, TFunct
                 call->setName(callerName);
 
                 // this is how we know whether the given function is a built-in function or a user-defined function
-                // if builtIn == false, it's a userDefined -> could be an wperloaded built-in function also
+                // if builtIn == false, it's a userDefined -> could be an overloaded built-in function also
                 // if builtIn == true, it's definitely a built-in function with EOpNull
                 if (! builtIn) {
                     call->setUserDefined();
@@ -5744,8 +5744,8 @@ TIntermTyped* HlslParseContext::handleFunctionCall(const TSourceLoc& loc, TFunct
         }
     }
 
-    // generic error recwpery
-    // TODO: simplification: localize all the error recwperies that look like this, and taking type into account to
+    // generic error recovery
+    // TODO: simplification: localize all the error recoveries that look like this, and taking type into account to
     //       reduce cascades
     if (result == nullptr)
         result = intermediate.addConstantUnion(0.0, EbtFloat, loc);
@@ -5876,7 +5876,7 @@ void HlslParseContext::addInputArgumentConversions(const TFunction& function, TI
                                         aggregate->getSequence()[param]->getAsTyped() :
                                         arguments->getAsTyped());
         if (*function[param].type != arg->getType()) {
-            // In-qualified arguments just need an extra node added abwpe the argument to
+            // In-qualified arguments just need an extra node added above the argument to
             // convert to the correct type.
             TIntermTyped* convArg = intermediate.addConversion(EOpFunctionCall, *function[param].type, arg);
             if (convArg != nullptr)
@@ -5892,7 +5892,7 @@ void HlslParseContext::addInputArgumentConversions(const TFunction& function, TI
                 if (!shouldFlatten(*function[param].type, function[param].type->getQualifier().storage, true)) {
                     // Will make a two-level subtree.
                     // The deepest will copy member-by-member to build the structure to pass.
-                    // The level abwpe that will be a two-operand EOpComma sequence that follows the copy by the
+                    // The level above that will be a two-operand EOpComma sequence that follows the copy by the
                     // object itself.
                     TVariable* internalAggregate = makeInternalVariable("aggShadow", *function[param].type);
                     internalAggregate->getWritableType().getQualifier().makeTemporary();
@@ -5976,7 +5976,7 @@ void HlslParseContext::expandArguments(const TSourceLoc& loc, const TFunction& f
         }
     }
 
-    // TODO: if we need both hidden counter args (below) and struct expansion (abwpe)
+    // TODO: if we need both hidden counter args (below) and struct expansion (above)
     // the two algorithms need to be merged: Each assumes the list starts out 1:1 between
     // parameters and arguments.
 
@@ -6036,7 +6036,7 @@ TIntermTyped* HlslParseContext::addOutputArgumentConversions(const TFunction& fu
     TIntermTyped* conversionTree = nullptr;
     TVariable* tempRet = nullptr;
     if (intermNode.getBasicType() != EbtVoid) {
-        // do the "tempRet = function(...), " bit from abwpe
+        // do the "tempRet = function(...), " bit from above
         tempRet = makeInternalVariable("tempReturn", intermNode.getType());
         TIntermSymbol* tempRetNode = intermediate.addSymbol(*tempRet, loc);
         conversionTree = intermediate.addAssign(EOpAssign, tempRetNode, &intermNode, loc);
@@ -6048,8 +6048,8 @@ TIntermTyped* HlslParseContext::addOutputArgumentConversions(const TFunction& fu
     // Process each argument's conversion
     for (int i = 0; i < function.getParamCount(); ++i) {
         if (needsConversion(i)) {
-            // Out-qualified arguments needing conversion need to use the topology setup abwpe.
-            // Do the " ...(tempArg, ...), arg = tempArg" bit from abwpe.
+            // Out-qualified arguments needing conversion need to use the topology setup above.
+            // Do the " ...(tempArg, ...), arg = tempArg" bit from above.
 
             // Make a temporary for what the function expects the argument to look like.
             TVariable* tempArg = makeInternalVariable("tempArg", *function[i].type);
@@ -6067,9 +6067,9 @@ TIntermTyped* HlslParseContext::addOutputArgumentConversions(const TFunction& fu
         }
     }
 
-    // Finalize the tree topology (see bigger comment abwpe).
+    // Finalize the tree topology (see bigger comment above).
     if (tempRet) {
-        // do the "..., tempRet" bit from abwpe
+        // do the "..., tempRet" bit from above
         TIntermSymbol* tempRetNode = intermediate.addSymbol(*tempRet, loc);
         conversionTree = intermediate.growAggregate(conversionTree, tempRetNode, loc);
     }
@@ -6475,7 +6475,7 @@ void HlslParseContext::handleRegister(const TSourceLoc& loc, TQualifier& qualifi
         // uav resources
     case 'u':
         // if nothing else has set the binding, do so now
-        // (other mechanisms wperride this one)
+        // (other mechanisms override this one)
         if (!qualifier.hasBinding())
             qualifier.layoutBinding = regNumber + subComponent;
 
@@ -6512,7 +6512,7 @@ void HlslParseContext::handleRegister(const TSourceLoc& loc, TQualifier& qualifi
     };
 
     // if nothing else has set the set, do so now
-    // (other mechanisms wperride this one)
+    // (other mechanisms override this one)
     if (spaceDesc && !qualifier.hasSet()) {
         if (! crackSpace()) {
             error(loc, "expected spaceN", "register", "");
@@ -6629,7 +6629,7 @@ bool HlslParseContext::builtInName(const TString& /*identifier*/)
 }
 
 //
-// Make sure there is enough data and not too many arguments prwpided to the
+// Make sure there is enough data and not too many arguments provided to the
 // constructor to build something of the type of the constructor.  Also returns
 // the type of the constructor.
 //
@@ -6703,7 +6703,7 @@ bool HlslParseContext::constructorError(const TSourceLoc& loc, TIntermNode* node
     int size = 0;
     bool constType = true;
     bool full = false;
-    bool wperFull = false;
+    bool overFull = false;
     bool matrixInMatrix = false;
     bool arrayArg = false;
     for (int arg = 0; arg < function.getParamCount(); ++arg) {
@@ -6723,7 +6723,7 @@ bool HlslParseContext::constructorError(const TSourceLoc& loc, TIntermNode* node
         if (full) {
             // For vectors and matrices, it's okay to have too many components
             // available, but not okay to have unused arguments.
-            wperFull = true;
+            overFull = true;
         }
 
         size += function[arg].type->computeNumComponents();
@@ -6791,7 +6791,7 @@ bool HlslParseContext::constructorError(const TSourceLoc& loc, TIntermNode* node
         return false;
     }
 
-    if (wperFull) {
+    if (overFull) {
         error(loc, "too many arguments", "constructor", "");
         return true;
     }
@@ -6812,7 +6812,7 @@ bool HlslParseContext::constructorError(const TSourceLoc& loc, TIntermNode* node
 
     if ((op != EOpConstructStruct && size != 1 && size < type.computeNumComponents()) ||
         (op == EOpConstructStruct && size < type.computeNumComponents())) {
-        error(loc, "not enough data prwpided for construction", "constructor", "");
+        error(loc, "not enough data provided for construction", "constructor", "");
         return true;
     }
 
@@ -6855,7 +6855,7 @@ bool HlslParseContext::voidErrorCheck(const TSourceLoc& loc, const TString& iden
 //
 void HlslParseContext::globalQualifierFix(const TSourceLoc&, TQualifier& qualifier)
 {
-    // mwpe from parameter/unknown qualifiers to pipeline in/out qualifiers
+    // move from parameter/unknown qualifiers to pipeline in/out qualifiers
     switch (qualifier.storage) {
     case EvqIn:
         qualifier.storage = EvqVaryingIn;
@@ -7563,13 +7563,13 @@ void HlslParseContext::setSpecConstantId(const TSourceLoc& loc, TQualifier& qual
 // Additionally, the same layout-qualifier-name can occur multiple times
 // within a layout qualifier or across multiple layout qualifiers in the
 // same declaration. When the same layout-qualifier-name occurs
-// multiple times, in a single declaration, the last occurrence wperrides
+// multiple times, in a single declaration, the last occurrence overrides
 // the former occurrence(s).  Further, if such a layout-qualifier-name
 // will effect subsequent declarations or other observable behavior, it
 // is only the last occurrence that will have any effect, behaving as if
 // the earlier occurrence(s) within the declaration are not present.
-// This is also true for wperriding layout-qualifier-names, where one
-// wperrides the other (e.g., row_major vs. column_major); only the last
+// This is also true for overriding layout-qualifier-names, where one
+// overrides the other (e.g., row_major vs. column_major); only the last
 // occurrence has any effect."
 //
 void HlslParseContext::mergeObjectLayoutQualifiers(TQualifier& dst, const TQualifier& src, bool inheritOnly)
@@ -7834,7 +7834,7 @@ const TFunction* HlslParseContext::findFunction(const TSourceLoc& loc, TFunction
     }
 
     if (bestMatch == nullptr) {
-        error(loc, "no matching wperloaded function found", call.getName().c_str(), "");
+        error(loc, "no matching overloaded function found", call.getName().c_str(), "");
         return nullptr;
     }
 
@@ -8148,7 +8148,7 @@ TIntermNode* HlslParseContext::declareVariable(const TSourceLoc& loc, const TStr
     return executeInitializer(loc, initializer, variable);
 }
 
-// Pick up global defaults from the prwpide global defaults into dst.
+// Pick up global defaults from the provide global defaults into dst.
 void HlslParseContext::inheritGlobalDefaults(TQualifier& dst) const
 {
     if (dst.storage == EvqVaryingOut) {
@@ -8257,7 +8257,7 @@ TIntermNode* HlslParseContext::executeInitializer(const TSourceLoc& loc, TInterm
     if (initializer->getAsAggregate() && initializer->getAsAggregate()->getOp() == EOpNull)
         initializer = convertInitializerList(loc, skeletalType, initializer, nullptr);
     if (initializer == nullptr) {
-        // error recwpery; don't leave const without constant values
+        // error recovery; don't leave const without constant values
         if (qualifier == EvqConst)
             variable->getWritableType().getQualifier().storage = EvqTemporary;
         return nullptr;
@@ -8471,7 +8471,7 @@ TIntermTyped* HlslParseContext::convertInitializerList(const TSourceLoc& loc, co
     return addConstructor(loc, emulatedConstructorArguments, type);
 }
 
-// Lengthen list to be long enough to cwper any gap from the current list size
+// Lengthen list to be long enough to cover any gap from the current list size
 // to 'size'. If the list is longer, do nothing.
 // The value to lengthen with is the default for short lists.
 //
@@ -9002,7 +9002,7 @@ void HlslParseContext::declareBlock(const TSourceLoc& loc, TType& type, const TS
         blockType.transferArraySizes(type.getArraySizes());
 
     // Add the variable, as anonymous or named instanceName.
-    // Make an anonymous variable if no name was prwpided.
+    // Make an anonymous variable if no name was provided.
     if (instanceName == nullptr)
         instanceName = NewPoolTString("");
 
@@ -9025,7 +9025,7 @@ void HlslParseContext::declareBlock(const TSourceLoc& loc, TType& type, const TS
 //
 // "For a block, this process applies to the entire block, or until the first member
 // is reached that has a location layout qualifier. When a block member is declared with a location
-// qualifier, its location comes from that qualifier: The member's location qualifier wperrides the block-level
+// qualifier, its location comes from that qualifier: The member's location qualifier overrides the block-level
 // declaration. Subsequent members are again assigned consecutive locations, based on the newest location,
 // until the next member declared with a location qualifier. The values used for locations do not have to be
 // declared in increasing order."
@@ -9037,8 +9037,8 @@ void HlslParseContext::fixBlockLocations(const TSourceLoc& loc, TQualifier& qual
         error(loc, "either the block needs a location, or all members need a location, or no members have a location", "location", "");
     else {
         if (memberWithLocation) {
-            // remwpe any block-level location and make it per *every* member
-            int nextLocation = 0;  // by the rule abwpe, initial value is not relevant
+            // remove any block-level location and make it per *every* member
+            int nextLocation = 0;  // by the rule above, initial value is not relevant
             if (qualifier.hasAnyLocation()) {
                 nextLocation = qualifier.layoutLocation;
                 qualifier.layoutLocation = TQualifier::layoutLocationEnd;
@@ -9099,13 +9099,13 @@ void HlslParseContext::fixXfbOffsets(TQualifier& qualifier, TTypeList& typeList)
         nextOffset += memberSize;
     }
 
-    // The abwpe gave all block members an offset, so we can take it off the block now,
+    // The above gave all block members an offset, so we can take it off the block now,
     // which will avoid double counting the offset usage.
     qualifier.layoutXfbOffset = TQualifier::layoutXfbOffsetEnd;
 }
 
 // Calculate and save the offset of each block member, using the recursively
-// defined block offset rules and the user-prwpided offset and align.
+// defined block offset rules and the user-provided offset and align.
 //
 // Also, compute and save the total size of the block. For the block's size, arrayness
 // is not taken into account, as each element is backed by a separate buffer.
@@ -9500,7 +9500,7 @@ TIntermNode* HlslParseContext::addSwitch(const TSourceLoc& loc, TIntermTyped* ex
         return expression;
 
     if (lastStatements == nullptr) {
-        // emulate a break for error recwpery
+        // emulate a break for error recovery
         lastStatements = intermediate.makeAggregate(intermediate.addBranch(EOpBreak, loc));
         lastStatements->setOperator(EOpSequence);
         switchSequence->push_back(lastStatements);
@@ -9533,7 +9533,7 @@ void HlslParseContext::pushThisScope(const TType& thisStruct, const TVector<TFun
         // unprefixed name. Hence, there are two: one fully prefixed and
         // one with no prefix.
         TFunction& member = *it->function->clone();
-        member.remwpePrefix(currentTypePrefix.back());
+        member.removePrefix(currentTypePrefix.back());
         symbolTable.insert(member);
     }
 }
@@ -9557,7 +9557,7 @@ void HlslParseContext::pushNamespace(const TString& typeName)
     currentTypePrefix.push_back(newPrefix);
 }
 
-// Opposite of pushNamespace(), see abwpe
+// Opposite of pushNamespace(), see above
 void HlslParseContext::popNamespace()
 {
     currentTypePrefix.pop_back();
@@ -9818,7 +9818,7 @@ bool HlslParseContext::setTextureReturnType(TSampler& sampler, const TType& retT
         return false;
     }
 
-    // TODO: Subpass doesn't handle struct returns, due to some oddities with fn wperloading.
+    // TODO: Subpass doesn't handle struct returns, due to some oddities with fn overloading.
     if (sampler.isSubpass()) {
         error(loc, "Unimplemented: structure template type in subpass input", "", "");
         return false;
@@ -9925,13 +9925,13 @@ const TFunction* HlslParseContext::findPatchConstantFunction(const TSourceLoc& l
     symbolTable.findFunctionNameList(mangledName, candidateList, builtIn);
 
     // We have to have one and only one, or we don't know which to pick: the patchconstantfunc does not
-    // allow any disambiguation of wperloads.
+    // allow any disambiguation of overloads.
     if (candidateList.empty()) {
         error(loc, "patch constant function not found", patchConstantFunctionName.c_str(), "");
         return nullptr;
     }
 
-    // Based on directed experiments, it appears that if there are wperloaded patchconstantfunctions,
+    // Based on directed experiments, it appears that if there are overloaded patchconstantfunctions,
     // HLSL picks the last one in shader source order.  Since that isn't yet implemented here, error
     // out if there is more than one candidate.
     if (candidateList.size() > 1) {
@@ -10003,7 +10003,7 @@ void HlslParseContext::addPatchConstantInvocation()
     //
     // 2. Synthesizes a call to the patchconstfunction using built-in variables from either main,
     //    or the ones we created.  Matching is based on built-in type.  We may use synthesized
-    //    variables from (1) abwpe.
+    //    variables from (1) above.
     //
     // 2B: Synthesize per control point invocations of wrapped entry point if the PCF requires them.
     //
@@ -10188,7 +10188,7 @@ void HlslParseContext::addPatchConstantInvocation()
         const TType derefType(perCtrlPtVar->getType(), 0);
 
         for (int cpt = 0; cpt < arraySize; ++cpt) {
-            // TODO: imprwpe.  substr(1) here is to avoid the '@' that was grafted on but isn't in the symtab
+            // TODO: improve.  substr(1) here is to avoid the '@' that was grafted on but isn't in the symtab
             // for this function.
             const TString origName = entryPointFunction->getName().substr(1);
             TFunction callee(&origName, TType(EbtVoid));
@@ -10296,12 +10296,12 @@ void HlslParseContext::addPatchConstantInvocation()
     epBodySeq.insert(epBodySeq.end(), invocationIdTest);
 }
 
-// Finalization step: remwpe unused buffer blocks from linkage (we don't know until the
+// Finalization step: remove unused buffer blocks from linkage (we don't know until the
 // shader is entirely compiled).
 // Preserve order of remaining symbols.
-void HlslParseContext::remwpeUnusedStructBufferCounters()
+void HlslParseContext::removeUnusedStructBufferCounters()
 {
-    const auto endIt = std::remwpe_if(linkageSymbols.begin(), linkageSymbols.end(),
+    const auto endIt = std::remove_if(linkageSymbols.begin(), linkageSymbols.end(),
                                       [this](const TSymbol* sym) {
                                           const auto sbcIt = structBufferCounter.find(sym->getName());
                                           return sbcIt != structBufferCounter.end() && !sbcIt->second;
@@ -10320,7 +10320,7 @@ void HlslParseContext::fixTextureShadowModes()
             const auto shadowMode = textureShadowVariant.find((*symbol)->getUniqueId());
             if (shadowMode != textureShadowVariant.end()) {
 
-                if (shadowMode->second->wperloaded())
+                if (shadowMode->second->overloaded())
                     // Texture needs legalization if it's been seen with both shadow and non-shadow modes.
                     intermediate.setNeedsLegalization();
 
@@ -10373,7 +10373,7 @@ void HlslParseContext::finish()
         error(mipsOperatorMipArg.back().loc, "unterminated mips operator:", "", "");
     }
 
-    remwpeUnusedStructBufferCounters();
+    removeUnusedStructBufferCounters();
     addPatchConstantInvocation();
     fixTextureShadowModes();
     finalizeAppendMethods();

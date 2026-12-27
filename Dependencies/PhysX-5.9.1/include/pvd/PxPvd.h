@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -57,7 +57,7 @@ struct PxPvdInstrumentationFlag
 
 			This flag works together with a PxCreatePhysics parameter,
 			trackOutstandingAllocations.  Using both of them together allows users to have
-			an accurate view of the wperall memory usage of the simulation at the cost of
+			an accurate view of the overall memory usage of the simulation at the cost of
 			a hashtable lookup per allocation/deallocation.  Again, PhysX makes a best effort
 			attempt not to allocate or deallocate during simulation so this hashtable lookup
 			tends to have no effect past the first frame.

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -16,9 +16,9 @@
 
 namespace physx { namespace profile {
 
-	struct NullEventNamePrwpider : public PxProfileNamePrwpider
+	struct NullEventNameProvider : public PxProfileNameProvider
 	{
-		virtual PxProfileNames getProfileNames() const PX_WPERRIDE { return PxProfileNames( 0, 0 ); }
+		virtual PxProfileNames getProfileNames() const PX_OVERRIDE { return PxProfileNames( 0, 0 ); }
 	};
 
 	class ZoneManagerImpl : public PxProfileZoneManager
@@ -46,10 +46,10 @@ namespace physx { namespace profile {
 			//This will cause a crash when the profile zone is released.
 			PX_ASSERT( mZones.size() == 0 );
 			while( mZones.size() )
-				remwpeProfileZone( *mZones.back() );
+				removeProfileZone( *mZones.back() );
 		}
 
-		virtual void addProfileZone( PxProfileZone& inSDK ) PX_WPERRIDE
+		virtual void addProfileZone( PxProfileZone& inSDK ) PX_OVERRIDE
 		{
 			TScopedLockType lock( &mMutex );
 			
@@ -60,7 +60,7 @@ namespace physx { namespace profile {
 				else //there must be two managers in the system somehow.
 				{
 					PX_ASSERT( false );
-					inSDK.getProfileZoneManager()->remwpeProfileZone( inSDK );
+					inSDK.getProfileZoneManager()->removeProfileZone( inSDK );
 				}
 			}
 			mZones.pushBack( &inSDK );
@@ -69,7 +69,7 @@ namespace physx { namespace profile {
 				mHandlers[idx]->onZoneAdded( inSDK );
 		}
 
-		virtual void remwpeProfileZone( PxProfileZone& inSDK ) PX_WPERRIDE
+		virtual void removeProfileZone( PxProfileZone& inSDK ) PX_OVERRIDE
 		{
 			TScopedLockType lock( &mMutex );
 			if ( inSDK.getProfileZoneManager() == NULL )
@@ -78,7 +78,7 @@ namespace physx { namespace profile {
 			else if ( inSDK.getProfileZoneManager() != this )
 			{
 				PX_ASSERT( false );
-				inSDK.getProfileZoneManager()->remwpeProfileZone( inSDK );
+				inSDK.getProfileZoneManager()->removeProfileZone( inSDK );
 				return;
 			}
 
@@ -88,20 +88,20 @@ namespace physx { namespace profile {
 				if ( mZones[idx] == &inSDK )
 				{
 					for ( uint32_t handler =0; handler < mHandlers.size(); ++handler )
-						mHandlers[handler]->onZoneRemwped( inSDK );
+						mHandlers[handler]->onZoneRemoved( inSDK );
 					mZones.replaceWithLast( idx );
 				}
 			}
 		}
 
-		virtual void flushProfileEvents() PX_WPERRIDE
+		virtual void flushProfileEvents() PX_OVERRIDE
 		{
 			uint32_t sdkCount = mZones.size();
 			for ( uint32_t idx = 0; idx < sdkCount; ++idx )
 				mZones[idx]->flushProfileEvents();
 		}
 
-		virtual void addProfileZoneHandler( PxProfileZoneHandler& inHandler ) PX_WPERRIDE
+		virtual void addProfileZoneHandler( PxProfileZoneHandler& inHandler ) PX_OVERRIDE
 		{
 			TScopedLockType lock( &mMutex );
 			mHandlers.pushBack( &inHandler );
@@ -109,11 +109,11 @@ namespace physx { namespace profile {
 				inHandler.onZoneAdded( *mZones[idx] );
 		}
 
-		virtual void remwpeProfileZoneHandler( PxProfileZoneHandler& inHandler ) PX_WPERRIDE
+		virtual void removeProfileZoneHandler( PxProfileZoneHandler& inHandler ) PX_OVERRIDE
 		{
 			TScopedLockType lock( &mMutex );
 			for( uint32_t idx = 0; idx < mZones.size(); ++idx )
-				inHandler.onZoneRemwped( *mZones[idx] );
+				inHandler.onZoneRemoved( *mZones[idx] );
 			for( uint32_t idx = 0; idx < mHandlers.size(); ++idx )
 			{
 				if ( mHandlers[idx] == &inHandler )
@@ -121,23 +121,23 @@ namespace physx { namespace profile {
 			}
 		}
 		
-		virtual PxProfileZone& createProfileZone( const char* inSDKName, PxProfileNamePrwpider* inPrwpider, uint32_t inEventBufferByteSize )
+		virtual PxProfileZone& createProfileZone( const char* inSDKName, PxProfileNameProvider* inProvider, uint32_t inEventBufferByteSize )
 		{
-			NullEventNamePrwpider nullPrwpider;
-			if ( inPrwpider == NULL )
-				inPrwpider = &nullPrwpider;
-			return createProfileZone( inSDKName, inPrwpider->getProfileNames(), inEventBufferByteSize );
+			NullEventNameProvider nullProvider;
+			if ( inProvider == NULL )
+				inProvider = &nullProvider;
+			return createProfileZone( inSDKName, inProvider->getProfileNames(), inEventBufferByteSize );
 		}
 		
 		
-		virtual PxProfileZone& createProfileZone( const char* inSDKName, PxProfileNames inNames, uint32_t inEventBufferByteSize ) PX_WPERRIDE
+		virtual PxProfileZone& createProfileZone( const char* inSDKName, PxProfileNames inNames, uint32_t inEventBufferByteSize ) PX_OVERRIDE
 		{
 			PxProfileZone& retval( PxProfileZone::createProfileZone( &mWrapper.getAllocator(), inSDKName, inNames, inEventBufferByteSize ) );
 			addProfileZone( retval );
 			return retval;
 		}
 
-		virtual void release() PX_WPERRIDE
+		virtual void release() PX_OVERRIDE
 		{  
 			PX_PROFILE_DELETE( mWrapper.getAllocator(), this );
 		}

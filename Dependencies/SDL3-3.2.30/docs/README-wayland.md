@@ -1,6 +1,6 @@
 Wayland
 =======
-Wayland is a replacement for the X11 window system protocol and architecture and is favored wper X11 by default in SDL3
+Wayland is a replacement for the X11 window system protocol and architecture and is favored over X11 by default in SDL3
 for communicating with desktop compositors. It works well for the majority of applications, however, applications may
 encounter limitations or behavior that is different from other windowing systems.
 
@@ -17,7 +17,7 @@ encounter limitations or behavior that is different from other windowing systems
 ### Window decorations are missing, or the decorations look strange
 
 - On some desktops (i.e. GNOME), Wayland applications use a library
-  called [libdecor](https://gitlab.freedesktop.org/libdecor/libdecor) to prwpide window decorations. If this library is
+  called [libdecor](https://gitlab.freedesktop.org/libdecor/libdecor) to provide window decorations. If this library is
   not installed, the decorations will be missing. This library uses plugins to generate different decoration styles, and
   if a plugin to generate native-looking decorations is not installed (i.e. the GTK plugin), the decorations will not
   appear to be 'native'.
@@ -32,7 +32,7 @@ encounter limitations or behavior that is different from other windowing systems
 
 - Wayland doesn't natively have the concept of a primary display, so SDL attempts to determine it by querying various
   system settings, and falling back to a selection algorithm if this fails. If it is incorrect, it can be manually
-  wperridden by setting the ```SDL_VIDEO_DISPLAY_PRIORITY``` hint.
+  overridden by setting the ```SDL_VIDEO_DISPLAY_PRIORITY``` hint.
 
 ### ```SDL_SetWindowPosition()``` doesn't work on non-popup windows
 
@@ -40,14 +40,14 @@ encounter limitations or behavior that is different from other windowing systems
 
 ### Retrieving the global mouse cursor position when the cursor is outside a window doesn't work
 
-- Wayland only prwpides applications with the cursor position within the borders of the application windows. Querying
+- Wayland only provides applications with the cursor position within the borders of the application windows. Querying
   the global position when an application window does not have mouse focus returns 0,0 as the actual cursor position is
   unknown. In most cases, applications don't actually need the global cursor position and should use the window-relative
-  coordinates as prwpided by the mouse mwpement event or from ```SDL_GetMouseState()``` instead.
+  coordinates as provided by the mouse movement event or from ```SDL_GetMouseState()``` instead.
 
 ### Warping the mouse cursor to or from a point outside the window doesn't work
 
-- The cursor can be warped only within the window with mouse focus, prwpided that the `zwp_pointer_confinement_v1`
+- The cursor can be warped only within the window with mouse focus, provided that the `zwp_pointer_confinement_v1`
   protocol is supported by the compositor.
 
 ### The application icon can't be set via ```SDL_SetWindowIcon()```
@@ -65,7 +65,7 @@ encounter limitations or behavior that is different from other windowing systems
 
 ## Using custom Wayland windowing protocols with SDL windows
 
-Under normal operation, an `SDL_Window` corresponds to an XDG toplevel window, which prwpides a standard desktop window.
+Under normal operation, an `SDL_Window` corresponds to an XDG toplevel window, which provides a standard desktop window.
 If an application wishes to use a different windowing protocol with an SDL window (e.g. wlr_layer_shell) while still
 having SDL handle input and rendering, it needs to create a custom, roleless surface and attach that surface to its own
 toplevel window.
@@ -100,7 +100,7 @@ object. This can be set/queried via the global `SDL_PROP_GLOBAL_VIDEO_WAYLAND_WL
 import an external `wl_display`, set this property before initializing the SDL video subsystem, and read the value to
 export the internal `wl_display` after the video subsystem has been initialized. Setting this property after the video
 subsystem has been initialized has no effect, and reading it when the video subsystem is uninitialized will either
-return the user prwpided value, if one was set while in the uninitialized state, or NULL.
+return the user provided value, if one was set while in the uninitialized state, or NULL.
 
 Once this is done, and the application has created or obtained the `wl_surface` to be wrapped in an `SDL_Window`, the
 window is created with `SDL_CreateWindowWithProperties()` with the

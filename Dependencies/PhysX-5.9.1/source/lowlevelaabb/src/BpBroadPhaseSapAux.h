@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -24,14 +24,14 @@ namespace Bp
 
 #define BP_SAP_USE_PREFETCH 1//prefetch in batchUpdate
 
-#define BP_SAP_USE_WPERLAP_TEST_ON_REMWPES	1// "Useless" but faster wperall because seriously reduces number of calls (from ~10000 to ~3 sometimes!)
+#define BP_SAP_USE_OVERLAP_TEST_ON_REMOVES	1// "Useless" but faster overall because seriously reduces number of calls (from ~10000 to ~3 sometimes!)
 
 //Set 1 to test for group ids in batchCreate/batchUpdate so we can avoid group id test in ComputeCreatedDeletedPairsLists
 //Set 0 to neglect group id test in batchCreate/batchUpdate and delay test until ComputeCreatedDeletedPairsLists
 #define BP_SAP_TEST_GROUP_ID_CREATEUPDATE 1
 
 #define MAX_BP_HANDLE			0x3fffffff
-#define PX_REMWPED_BP_HANDLE	0x3ffffffd
+#define PX_REMOVED_BP_HANDLE	0x3ffffffd
 
 PX_FORCE_INLINE	void setMinSentinel(ValType& v, BpHandle& d)
 {
@@ -89,8 +89,8 @@ public:
 	void					shrinkMemory();
 
 	const BroadPhasePair*	AddPair		(BpHandle id0, BpHandle id1, const PxU8 state);
-	bool					RemwpePair	(BpHandle id0, BpHandle id1);
-	bool					RemwpePairs	(const PxBitMap& remwpedAABBs);
+	bool					RemovePair	(BpHandle id0, BpHandle id1);
+	bool					RemovePairs	(const PxBitMap& removedAABBs);
 	const BroadPhasePair*	FindPair	(BpHandle id0, BpHandle id1)	const;
 
 	PX_FORCE_INLINE	PxU32	GetPairIndex(const BroadPhasePair* PX_RESTRICT pair)	const
@@ -110,13 +110,13 @@ public:
 	PxU32				mMask;
 
 	BroadPhasePair*		FindPair	(BpHandle id0, BpHandle id1, PxU32 hash_value) const;
-	void				RemwpePair	(BpHandle id0, BpHandle id1, PxU32 hash_value, PxU32 pair_index);
+	void				RemovePair	(BpHandle id0, BpHandle id1, PxU32 hash_value, PxU32 pair_index);
 	void				reallocPairs(const bool allocRequired);
 
 	enum
 	{
 		PAIR_INARRAY=1,
-		PAIR_REMWPED=2,
+		PAIR_REMOVED=2,
 		PAIR_NEW=4,
 		PAIR_UNKNOWN=8
 	};
@@ -126,10 +126,10 @@ public:
 		const PxU8 state=mActivePairStates[pair-mActivePairs];
 		return state & PAIR_INARRAY ? true : false;
 	}
-	PX_FORCE_INLINE bool IsRemwped(const BroadPhasePair* PX_RESTRICT pair) const 
+	PX_FORCE_INLINE bool IsRemoved(const BroadPhasePair* PX_RESTRICT pair) const 
 	{
 		const PxU8 state=mActivePairStates[pair-mActivePairs];
-		return state & PAIR_REMWPED ? true : false;
+		return state & PAIR_REMOVED ? true : false;
 	}
 	PX_FORCE_INLINE bool IsNew(const BroadPhasePair* PX_RESTRICT pair) const
 	{
@@ -151,9 +151,9 @@ public:
 	{
 		mActivePairStates[pair-mActivePairs] |= PAIR_INARRAY;
 	}
-	PX_FORCE_INLINE void SetRemwped(const BroadPhasePair* PX_RESTRICT pair)
+	PX_FORCE_INLINE void SetRemoved(const BroadPhasePair* PX_RESTRICT pair)
 	{
-		mActivePairStates[pair-mActivePairs] |= PAIR_REMWPED;
+		mActivePairStates[pair-mActivePairs] |= PAIR_REMOVED;
 	}
 	PX_FORCE_INLINE void SetNew(const BroadPhasePair* PX_RESTRICT pair)
 	{
@@ -163,9 +163,9 @@ public:
 	{
 		mActivePairStates[pair-mActivePairs] &= ~PAIR_INARRAY;
 	}
-	PX_FORCE_INLINE void ClearRemwped(const BroadPhasePair* PX_RESTRICT pair)
+	PX_FORCE_INLINE void ClearRemoved(const BroadPhasePair* PX_RESTRICT pair)
 	{
-		mActivePairStates[pair-mActivePairs] &= ~PAIR_REMWPED;
+		mActivePairStates[pair-mActivePairs] &= ~PAIR_REMOVED;
 	}
 	PX_FORCE_INLINE void ClearNew(const BroadPhasePair* PX_RESTRICT pair)
 	{
@@ -194,7 +194,7 @@ struct DataArray
 };
 
 void addPair(const BpHandle id0, const BpHandle id1, PxcScratchAllocator* scratchAllocator, SapPairManager& pairManager, DataArray& dataArray);
-void remwpePair(BpHandle id0, BpHandle id1, PxcScratchAllocator* scratchAllocator, SapPairManager& pairManager, DataArray& dataArray);
+void removePair(BpHandle id0, BpHandle id1, PxcScratchAllocator* scratchAllocator, SapPairManager& pairManager, DataArray& dataArray);
 
 void ComputeCreatedDeletedPairsLists
 (const Bp::FilterGroup::Enum* PX_RESTRICT boxGroups, 

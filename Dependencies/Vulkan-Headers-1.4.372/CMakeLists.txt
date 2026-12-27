@@ -77,7 +77,7 @@ if (VULKAN_HEADERS_ENABLE_MODULE)
     add_library(Vulkan::Module ALIAS Vulkan-Module)
     target_link_libraries(Vulkan-Module INTERFACE Vulkan::HppModule)
     set_target_properties(Vulkan-Module PROPERTIES
-        DEPRECATION "The Vulkan-Module and Vulkan::Module targets have been deprecated by the Vulkan-HppModule and Vulkan::HppModule targets respectively and will be remwped at a future date."
+        DEPRECATION "The Vulkan-Module and Vulkan::Module targets have been deprecated by the Vulkan-HppModule and Vulkan::HppModule targets respectively and will be removed at a future date."
     )
 endif()
 
@@ -90,7 +90,7 @@ if (VULKAN_HEADERS_ENABLE_INSTALL)
     include(GNUInstallDirs)
     include(CMakePackageConfigHelpers)
 
-    # Remwpe the module interface files from the header target if the named module installation is ENABLED.
+    # Remove the module interface files from the header target if the named module installation is ENABLED.
     # This ensures that the module interface files are only installed once.
     if(VULKAN_HEADERS_ENABLE_MODULE)
         set(CPPM_PATTERN "*.cppm")

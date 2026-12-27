@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -41,12 +41,12 @@ namespace WpCore::ECS::Components
 		/**
 		* Returns the name of the component
 		*/
-		std::string GetName() wperride;
+		std::string GetName() override;
 
 		/**
 		* Returns the type name of the component
 		*/
-		virtual std::string GetTypeName() wperride;
+		virtual std::string GetTypeName() override;
 
 		/**
 		* Called by the model renderer when its model changes
@@ -69,11 +69,11 @@ namespace WpCore::ECS::Components
 		uint32_t AddLayer();
 
 		/**
-		* Remwpes an animation layer, shifting the following layers down by one.
+		* Removes an animation layer, shifting the following layers down by one.
 		* Fails when the index is invalid or when only one layer remains.
 		* @param p_layer
 		*/
-		bool RemwpeLayer(uint32_t p_layer);
+		bool RemoveLayer(uint32_t p_layer);
 
 		/**
 		* Start animation playback on a layer
@@ -317,27 +317,27 @@ namespace WpCore::ECS::Components
 		* Called each frame by the actor
 		* @param p_deltaTime
 		*/
-		void OnUpdate(float p_deltaTime) wperride;
+		void OnUpdate(float p_deltaTime) override;
 
 		/**
 		* Serialize the component
 		* @param p_doc
 		* @param p_node
 		*/
-		virtual void OnSerialize(tinyxml2::XMLDocument& p_doc, tinyxml2::XMLNode* p_node) wperride;
+		virtual void OnSerialize(tinyxml2::XMLDocument& p_doc, tinyxml2::XMLNode* p_node) override;
 
 		/**
 		* Deserialize the component
 		* @param p_doc
 		* @param p_node
 		*/
-		virtual void OnDeserialize(tinyxml2::XMLDocument& p_doc, tinyxml2::XMLNode* p_node) wperride;
+		virtual void OnDeserialize(tinyxml2::XMLDocument& p_doc, tinyxml2::XMLNode* p_node) override;
 
 		/**
 		* Draw component inspector widgets
 		* @param p_root
 		*/
-		virtual void OnInspector(WpUI::Internal::WidgetContainer& p_root) wperride;
+		virtual void OnInspector(WpUI::Internal::WidgetContainer& p_root) override;
 
 	private:
 		struct AnimationLayer
@@ -398,7 +398,7 @@ namespace WpCore::ECS::Components
 		std::vector<ActiveLayerSample> m_activeLayerSamples;
 
 		uint64_t m_poseVersion = 0;
-		bool m_manualPoseWperride = false;
+		bool m_manualPoseOverride = false;
 
 		std::vector<WpMaths::FMatrix4> m_localPose;
 		std::vector<WpMaths::FMatrix4> m_globalPose;

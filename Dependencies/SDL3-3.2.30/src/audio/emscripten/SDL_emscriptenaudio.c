@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -110,7 +110,7 @@ static void EMSCRIPTENAUDIO_CloseDevice(SDL_AudioDevice *device)
             if (SDL3.audio_recording.stream !== undefined) {
                 var tracks = SDL3.audio_recording.stream.getAudioTracks();
                 for (var i = 0; i < tracks.length; i++) {
-                    SDL3.audio_recording.stream.remwpeTrack(tracks[i]);
+                    SDL3.audio_recording.stream.removeTrack(tracks[i]);
                 }
             }
             if (SDL3.audio_recording.scriptProcessorNode !== undefined) {
@@ -245,7 +245,7 @@ static bool EMSCRIPTENAUDIO_OpenDevice(SDL_AudioDevice *device)
                 //console.log('SDL audio recording: we DO NOT have a microphone! (' + error.name + ')...leaving silence callback running.');
             };
 
-            // we write silence to the audio callback until the microphone is available (user apprwpes use, etc).
+            // we write silence to the audio callback until the microphone is available (user approves use, etc).
             SDL3.audio_recording.silenceBuffer = SDL3.audioContext.createBuffer($0, $1, SDL3.audioContext.sampleRate);
             SDL3.audio_recording.silenceBuffer.getChannelData(0).fill(0.0);
             var silence_callback = function() {
@@ -319,7 +319,7 @@ static bool EMSCRIPTENAUDIO_Init(SDL_AudioDriverImpl *impl)
     impl->OnlyHasDefaultPlaybackDevice = true;
 
     // technically, this is just runs in idle time in the main thread, but it's close enough to a "thread" for our purposes.
-    impl->PrwpidesOwnCallbackThread = true;
+    impl->ProvidesOwnCallbackThread = true;
 
     // check availability
     available = MAIN_THREAD_EM_ASM_INT({

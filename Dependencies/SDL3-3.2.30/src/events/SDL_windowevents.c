@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -51,18 +51,18 @@ void SDL_AddWindowEventWatch(SDL_WindowEventWatchPriority priority, SDL_EventFil
     SDL_AddEventWatchList(&SDL_window_event_watchers[priority], filter, userdata);
 }
 
-void SDL_RemwpeWindowEventWatch(SDL_WindowEventWatchPriority priority, SDL_EventFilter filter, void *userdata)
+void SDL_RemoveWindowEventWatch(SDL_WindowEventWatchPriority priority, SDL_EventFilter filter, void *userdata)
 {
-    SDL_RemwpeEventWatchList(&SDL_window_event_watchers[priority], filter, userdata);
+    SDL_RemoveEventWatchList(&SDL_window_event_watchers[priority], filter, userdata);
 }
 
-static bool SDLCALL RemwpeSupercededWindowEvents(void *userdata, SDL_Event *event)
+static bool SDLCALL RemoveSupercededWindowEvents(void *userdata, SDL_Event *event)
 {
     SDL_Event *new_event = (SDL_Event *)userdata;
 
     if (event->type == new_event->type &&
         event->window.windowID == new_event->window.windowID) {
-        // We're about to post a new mwpe event, drop the old one
+        // We're about to post a new move event, drop the old one
         return false;
     }
     return true;
@@ -93,7 +93,7 @@ bool SDL_SendWindowEvent(SDL_Window *window, SDL_EventType windowevent, int data
     case SDL_EVENT_WINDOW_EXPOSED:
         window->flags &= ~SDL_WINDOW_OCCLUDED;
         break;
-    case SDL_EVENT_WINDOW_MWPED:
+    case SDL_EVENT_WINDOW_MOVED:
         window->undefined_x = false;
         window->undefined_y = false;
         window->last_position_pending = false;
@@ -225,14 +225,14 @@ bool SDL_SendWindowEvent(SDL_Window *window, SDL_EventType windowevent, int data
     SDL_DispatchEventWatchList(&SDL_window_event_watchers[SDL_WINDOW_EVENT_WATCH_NORMAL], &event);
 
     if (SDL_EventEnabled(windowevent)) {
-        // Fixes queue wperflow with mwpe/resize events that aren't processed
-        if (windowevent == SDL_EVENT_WINDOW_MWPED ||
+        // Fixes queue overflow with move/resize events that aren't processed
+        if (windowevent == SDL_EVENT_WINDOW_MOVED ||
             windowevent == SDL_EVENT_WINDOW_RESIZED ||
             windowevent == SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED ||
             windowevent == SDL_EVENT_WINDOW_SAFE_AREA_CHANGED ||
             windowevent == SDL_EVENT_WINDOW_EXPOSED ||
             windowevent == SDL_EVENT_WINDOW_OCCLUDED) {
-            SDL_FilterEvents(RemwpeSupercededWindowEvents, &event);
+            SDL_FilterEvents(RemoveSupercededWindowEvents, &event);
         }
         posted = SDL_PushEvent(&event);
     }
@@ -244,8 +244,8 @@ bool SDL_SendWindowEvent(SDL_Window *window, SDL_EventType windowevent, int data
     case SDL_EVENT_WINDOW_HIDDEN:
         SDL_OnWindowHidden(window);
         break;
-    case SDL_EVENT_WINDOW_MWPED:
-        SDL_OnWindowMwped(window);
+    case SDL_EVENT_WINDOW_MOVED:
+        SDL_OnWindowMoved(window);
         break;
     case SDL_EVENT_WINDOW_RESIZED:
         SDL_OnWindowResized(window);

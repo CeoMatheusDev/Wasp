@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -12,7 +12,7 @@ using namespace Vd;
 
 static const char* gName_PvdRaycast[2]			= { "SceneQueries.Raycasts",		"BatchedQueries.Raycasts" };
 static const char* gName_PvdSweep[2]			= { "SceneQueries.Sweeps",			"BatchedQueries.Sweeps" };
-static const char* gName_PvdWperlap[2]			= { "SceneQueries.Wperlaps",		"BatchedQueries.Wperlaps" };
+static const char* gName_PvdOverlap[2]			= { "SceneQueries.Overlaps",		"BatchedQueries.Overlaps" };
 static const char* gName_PvdSqHit[2]			= { "SceneQueries.Hits",			"BatchedQueries.Hits" };
 static const char* gName_PxTransform[2]			= { "SceneQueries.PoseList",		"BatchedQueries.PoseList" };
 static const char* gName_PxFilterData[2]		= { "SceneQueries.FilterDataList",	"BatchedQueries.FilterDataList" };
@@ -21,7 +21,7 @@ static const char* gName_PxGeometryHolder[2]	= { "SceneQueries.GeometryList",	"B
 PvdSceneQueryCollector::PvdSceneQueryCollector(Vd::PvdSceneClient* pvd, bool isBatched) :
 	mAccumulatedRaycastQueries	(gName_PvdRaycast),
 	mAccumulatedSweepQueries	(gName_PvdSweep),
-	mAccumulatedWperlapQueries	(gName_PvdWperlap),
+	mAccumulatedOverlapQueries	(gName_PvdOverlap),
 	mPvdSqHits					(gName_PvdSqHit),
 	mPoses						(gName_PxTransform),
 	mFilterData					(gName_PxFilterData),
@@ -109,22 +109,22 @@ void PvdSceneQueryCollector::sweep(const PxGeometry& geometry, const PxTransform
 	accumulate(sweepQuery, mAccumulatedSweepQueries, getArrayName(mPvdSqHits), mPvdSqHits, hit, hitsNum, fd);
 }
 
-void PvdSceneQueryCollector::wperlapMultiple(const PxGeometry& geometry, const PxTransform& pose, const PxWperlapHit* hit, PxU32 hitsNum, const PxQueryFilterData& fd)
+void PvdSceneQueryCollector::overlapMultiple(const PxGeometry& geometry, const PxTransform& pose, const PxOverlapHit* hit, PxU32 hitsNum, const PxQueryFilterData& fd)
 {
 	PxMutex::ScopedLock lock(mMutex);
 
-	PvdWperlap wperlapQuery;
-	pushBackT(getGeometries(mInUse), PxGeometryHolder(geometry), wperlapQuery.mGeometries, getArrayName(getGeometries(mInUse)));	// PT: TODO: optimize this. We memcopy once to the stack, then again to the array....
+	PvdOverlap overlapQuery;
+	pushBackT(getGeometries(mInUse), PxGeometryHolder(geometry), overlapQuery.mGeometries, getArrayName(getGeometries(mInUse)));	// PT: TODO: optimize this. We memcopy once to the stack, then again to the array....
 
 	const PxGeometryType::Enum type = geometry.getType();
-	if(type==PxGeometryType::eBOX)				wperlapQuery.mType = pose.q.isIdentity() ? QueryID::QUERY_WPERLAP_AABB_ALL_OBJECTS : QueryID::QUERY_WPERLAP_OBB_ALL_OBJECTS;
-	else if(type==PxGeometryType::eSPHERE)		wperlapQuery.mType = QueryID::QUERY_WPERLAP_SPHERE_ALL_OBJECTS;
-	else if(type==PxGeometryType::eCAPSULE)		wperlapQuery.mType = QueryID::QUERY_WPERLAP_CAPSULE_ALL_OBJECTS;
-	else if(type==PxGeometryType::eCONVEXMESH)	wperlapQuery.mType = QueryID::QUERY_WPERLAP_CONVEX_ALL_OBJECTS;
+	if(type==PxGeometryType::eBOX)				overlapQuery.mType = pose.q.isIdentity() ? QueryID::QUERY_OVERLAP_AABB_ALL_OBJECTS : QueryID::QUERY_OVERLAP_OBB_ALL_OBJECTS;
+	else if(type==PxGeometryType::eSPHERE)		overlapQuery.mType = QueryID::QUERY_OVERLAP_SPHERE_ALL_OBJECTS;
+	else if(type==PxGeometryType::eCAPSULE)		overlapQuery.mType = QueryID::QUERY_OVERLAP_CAPSULE_ALL_OBJECTS;
+	else if(type==PxGeometryType::eCONVEXMESH)	overlapQuery.mType = QueryID::QUERY_OVERLAP_CONVEX_ALL_OBJECTS;
 	else										PX_ASSERT(0);
-	wperlapQuery.mPose			= pose;
-	wperlapQuery.mFilterData	= fd.data;
+	overlapQuery.mPose			= pose;
+	overlapQuery.mFilterData	= fd.data;
 
-	accumulate(wperlapQuery, mAccumulatedWperlapQueries, getArrayName(mPvdSqHits), mPvdSqHits, hit, hitsNum, fd);
+	accumulate(overlapQuery, mAccumulatedOverlapQueries, getArrayName(mPvdSqHits), mPvdSqHits, hit, hitsNum, fd);
 }
 #endif

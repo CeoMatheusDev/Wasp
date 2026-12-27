@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 /*
@@ -31,19 +31,19 @@
  ***********************************************************************
  ** Copyright (C) 1990, RSA Data Security, Inc. All rights reserved.  **
  **                                                                   **
- ** License to copy and use this software is granted prwpided that    **
+ ** License to copy and use this software is granted provided that    **
  ** it is identified as the "RSA Data Security, Inc. MD5 Message-     **
  ** Digest Algorithm" in all material mentioning or referencing this  **
  ** software or this function.                                        **
  **                                                                   **
  ** License is also granted to make and use derivative works          **
- ** prwpided that such works are identified as "derived from the RSA  **
+ ** provided that such works are identified as "derived from the RSA  **
  ** Data Security, Inc. MD5 Message-Digest Algorithm" in all          **
  ** material mentioning or referencing the derived work.              **
  **                                                                   **
  ** RSA Data Security, Inc. makes no representations concerning       **
  ** either the merchantability of this software or the suitability    **
- ** of this software for any particular purpose.  It is prwpided "as  **
+ ** of this software for any particular purpose.  It is provided "as  **
  ** is" without express or implied warranty of any kind.              **
  **                                                                   **
  ** These notices must be retained in any copies of any part of this  **

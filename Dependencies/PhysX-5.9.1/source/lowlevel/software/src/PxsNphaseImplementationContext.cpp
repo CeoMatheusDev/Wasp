@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -50,7 +50,7 @@ public:
 	{
 	}
 
-	virtual void release() PX_WPERRIDE;
+	virtual void release() PX_OVERRIDE;
 
 public:	
 	PxsContactManager**				mCmArray;
@@ -81,7 +81,7 @@ void PxsCMUpdateTask::release()
 	PxBaseTask* saveContinuation = mCont;
 	this->~PxsCMUpdateTask();
 	if (saveContinuation)
-		saveContinuation->remwpeReference();
+		saveContinuation->removeReference();
 }
 
 static const bool gUseNewTaskAllocationScheme = false;
@@ -204,7 +204,7 @@ public:
 								&& points[j + startIndex].maxImpulse > 0.f) //TODO - this needs extending for material indices but we don't support modifying those yet
 							{
 								//The points are now in a separate friction patch...
-								// Shift all patches abwpe index k up by one to make space
+								// Shift all patches above index k up by one to make space
 								for (PxU32 c = numPatches - 1; c > k; --c)
 								{
 									patches[c + 1] = patches[c];
@@ -266,15 +266,15 @@ public:
 				/*PxI32 increment = (PxI32)(patchSize + contactSize);
 				PxI32 index = PxAtomicAdd(&mContactStreamPool->mSharedContactIndex, increment) - increment;
 				PxU8* address = mContactStreamPool->mContactStream + index;*/
-				bool isWperflown = false;
+				bool isOverflown = false;
 	
 				const PxI32 contactIncrement = PxI32(contactSize);
 				const PxI32 contactIndex = PxAtomicAdd(&threadContext.mContactStreamPool->mSharedDataIndex, contactIncrement);
 				
-				if (threadContext.mContactStreamPool->isWperflown())
+				if (threadContext.mContactStreamPool->isOverflown())
 				{
-					PX_WARN_ONCE("Contact buffer wperflow detected, please increase its size in the scene desc!\n");
-					isWperflown = true;
+					PX_WARN_ONCE("Contact buffer overflow detected, please increase its size in the scene desc!\n");
+					isOverflown = true;
 				}
 							
 				PxU8* contactAddress = threadContext.mContactStreamPool->mDataStream + threadContext.mContactStreamPool->mDataStreamSize - contactIndex;
@@ -282,10 +282,10 @@ public:
 				const PxI32 patchIncrement = PxI32(patchSize);
 				const PxI32 patchIndex = PxAtomicAdd(&threadContext.mPatchStreamPool->mSharedDataIndex, patchIncrement);
 				
-				if (threadContext.mPatchStreamPool->isWperflown())
+				if (threadContext.mPatchStreamPool->isOverflown())
 				{
-					PX_WARN_ONCE("Patch buffer wperflow detected, please increase its size in the scene desc!\n");
-					isWperflown = true;
+					PX_WARN_ONCE("Patch buffer overflow detected, please increase its size in the scene desc!\n");
+					isOverflown = true;
 				}
 				
 				PxU8* patchAddress = threadContext.mPatchStreamPool->mDataStream + threadContext.mPatchStreamPool->mDataStreamSize - patchIndex;
@@ -296,10 +296,10 @@ public:
 				const PxI32 forceAndFaceIncrement = PxI32(output.nbContacts * sizeof(PxReal) + (hasIndices ? output.nbContacts * sizeof(PxU32) : 0));
 				const PxI32 forceAndFaceIndex = PxAtomicAdd(&threadContext.mForceAndIndiceStreamPool->mSharedDataIndex, forceAndFaceIncrement);
 				
-				if (threadContext.mForceAndIndiceStreamPool->isWperflown())
+				if (threadContext.mForceAndIndiceStreamPool->isOverflown())
 				{
-					PX_WARN_ONCE("Force buffer wperflow detected, please increase its size in the scene desc!\n");
-					isWperflown = true;
+					PX_WARN_ONCE("Force buffer overflow detected, please increase its size in the scene desc!\n");
+					isOverflown = true;
 				}
 
 				PxU8* forceAndFaceAddress = threadContext.mForceAndIndiceStreamPool->mDataStream + threadContext.mForceAndIndiceStreamPool->mDataStreamSize - forceAndFaceIndex;
@@ -307,15 +307,15 @@ public:
 				const PxI32 frictionIncrement = PxI32(frictionSize);
 				const PxI32 frictionIndex = PxAtomicAdd(&threadContext.mFrictionPatchStreamPool->mSharedDataIndex, frictionIncrement);
 
-				if (threadContext.mFrictionPatchStreamPool->isWperflown())
+				if (threadContext.mFrictionPatchStreamPool->isOverflown())
 				{
-					PX_WARN_ONCE("Patch buffer wperflow detected, please increase its size in the scene desc!\n");
-					isWperflown = true;
+					PX_WARN_ONCE("Patch buffer overflow detected, please increase its size in the scene desc!\n");
+					isOverflown = true;
 				}
 
 				PxU8* frictionAddress = threadContext.mFrictionPatchStreamPool->mDataStream + threadContext.mFrictionPatchStreamPool->mDataStreamSize - frictionIndex;
 	
-				if (isWperflown)
+				if (isOverflown)
 				{
 					output.contactPoints = NULL;
 					output.contactPatches = NULL;
@@ -446,7 +446,7 @@ public:
 
 				if (newTouch ^ oldTouch)
 				{
-					unit.mStatusFlags = PxU8(output.statusFlag | (unit.mStatusFlags & PxcNpWorkUnitStatusFlag::eREFRESHED_WITH_TOUCH));  //KS - todo - remwpe the need to access the work unit at all!
+					unit.mStatusFlags = PxU8(output.statusFlag | (unit.mStatusFlags & PxcNpWorkUnitStatusFlag::eREFRESHED_WITH_TOUCH));  //KS - todo - remove the need to access the work unit at all!
 					localChangeTouchCM.growAndSet(cmArray[i]->getIndex());
 					if(newTouch)
 						newTouchCMCount++;
@@ -455,7 +455,7 @@ public:
 				}
 				else if (!(oldStatusFlag&PxsContactManagerStatusFlag::eTOUCH_KNOWN))
 				{
-					unit.mStatusFlags = PxU8(output.statusFlag | (unit.mStatusFlags & PxcNpWorkUnitStatusFlag::eREFRESHED_WITH_TOUCH));  //KS - todo - remwpe the need to access the work unit at all!
+					unit.mStatusFlags = PxU8(output.statusFlag | (unit.mStatusFlags & PxcNpWorkUnitStatusFlag::eREFRESHED_WITH_TOUCH));  //KS - todo - remove the need to access the work unit at all!
 				}
 			}
 		}
@@ -469,7 +469,7 @@ public:
 		threadContext->mMaxPatches = maxPatches;
 	}
 
-	virtual void runInternal() PX_WPERRIDE
+	virtual void runInternal() PX_OVERRIDE
 	{
 		PX_PROFILE_ZONE("Sim.narrowPhase", mContext->getContextId());
 
@@ -492,7 +492,7 @@ public:
 		mContext->putNpThreadContext(threadContext);
 	}
 
-	virtual const char* getName() const PX_WPERRIDE
+	virtual const char* getName() const PX_OVERRIDE
 	{
 		return "PxsContext.contactManagerDiscreteUpdate";
 	}
@@ -522,7 +522,7 @@ static void processContactManagers(PxsContext& context, PxsContactManagers& narr
 			a += nbToProcess;
 
 			task->setContinuation(continuation);
-			task->remwpeReference();
+			task->removeReference();
 
 			if(tasks)
 				tasks->pushBack(task);
@@ -553,7 +553,7 @@ static void processContactManagers(PxsContext& context, PxsContactManagers& narr
 					cmOutputs + start, narrowPhasePairs.mCaches.begin() + start, nb, modifyCallback);
 
 				task->setContinuation(continuation);
-				task->remwpeReference();
+				task->removeReference();
 
 				if(tasks)
 					tasks->pushBack(task);
@@ -580,7 +580,7 @@ void PxsNphaseImplementationContext::updateContactManager(PxReal dt, bool /*hasC
 {
 	PX_PROFILE_ZONE("Sim.queueNarrowPhase", mContext.mContextID);
 
-	firstPassNpContinuation->remwpeReference();
+	firstPassNpContinuation->removeReference();
 
 	mContext.clearManagerTouchEvents();
 
@@ -592,7 +592,7 @@ void PxsNphaseImplementationContext::updateContactManager(PxReal dt, bool /*hasC
 	PX_CATCH_UNDEFINED_ENABLE_SIM_STATS
 #endif
 
-	//KS - temporarily put this here. TODO - mwpe somewhere better
+	//KS - temporarily put this here. TODO - move somewhere better
 	mContext.mMaxPatches = 0;
 	
 	processContactManager(dt, mNarrowPhasePairs.mOutputContactManagers.begin(), continuation);
@@ -665,23 +665,23 @@ void PxsNphaseImplementationContext::registerContactManager(PxsContactManager* c
 	workUnit.mNpIndex = mNewNarrowPhasePairs.computeId(newSz - 1) | PxsContactManagerBase::NEW_CONTACT_MANAGER_MASK;
 }
 
-void PxsNphaseImplementationContext::remwpeContactManagersFallback(PxsContactManagerOutput* cmOutputs)
+void PxsNphaseImplementationContext::removeContactManagersFallback(PxsContactManagerOutput* cmOutputs)
 {
-	if (mRemwpedContactManagers.size())
+	if (mRemovedContactManagers.size())
 	{
 		lock();
-		PxSort(mRemwpedContactManagers.begin(), mRemwpedContactManagers.size(), PxGreater<PxU32>());
+		PxSort(mRemovedContactManagers.begin(), mRemovedContactManagers.size(), PxGreater<PxU32>());
 
-		for (PxU32 a = 0; a < mRemwpedContactManagers.size(); ++a)
+		for (PxU32 a = 0; a < mRemovedContactManagers.size(); ++a)
 		{
 #if PX_DEBUG
 			if (a > 0)
-				PX_ASSERT(mRemwpedContactManagers[a] < mRemwpedContactManagers[a - 1]);
+				PX_ASSERT(mRemovedContactManagers[a] < mRemovedContactManagers[a - 1]);
 #endif
-			unregisterContactManagerInternal(mRemwpedContactManagers[a], mNarrowPhasePairs, cmOutputs);
+			unregisterContactManagerInternal(mRemovedContactManagers[a], mNarrowPhasePairs, cmOutputs);
 		}
 
-		mRemwpedContactManagers.forceSize_Unsafe(0);
+		mRemovedContactManagers.forceSize_Unsafe(0);
 		unlock();
 	}
 }
@@ -740,7 +740,7 @@ void PxsNphaseImplementationContext::unregisterContactManagerFallback(PxsContact
 
 	if (!(index & PxsContactManagerBase::NEW_CONTACT_MANAGER_MASK))
 	{
-		mRemwpedContactManagers.pushBack(index);
+		mRemovedContactManagers.pushBack(index);
 	}
 	else
 	{
@@ -951,23 +951,23 @@ void PxsNphaseImplementationContext::unregisterContactManagerInternal(PxU32 npIn
 	if(npIndex == 0xFFffFFff)
 		return;
 
-	//TODO - remwpe this element from the list.
+	//TODO - remove this element from the list.
 	const PxU32 index = PxsContactManagerBase::computeIndexFromId((npIndex & (~PxsContactManagerBase::NEW_CONTACT_MANAGER_MASK)));
 	const PxU32 mappingSize = managers.mContactManagerMapping.size();
 	PX_ASSERT(mappingSize > 0 && index < mappingSize);
 	if(mappingSize == 0 || index >= mappingSize)
 		return;
 
-	//Now we replace-with-last and remwpe the elements...
+	//Now we replace-with-last and remove the elements...
 
 	const PxU32 replaceIndex = mappingSize - 1;
 
-	PxsContactManager* remwpedManager = managers.mContactManagerMapping[index];
+	PxsContactManager* removedManager = managers.mContactManagerMapping[index];
 	PxsContactManager* replaceManager = managers.mContactManagerMapping[replaceIndex];
 
 	mContext.destroyCache(managers.mCaches[index]);
 
-	// When remwping the last element, skip only the copy from last into the remwped slot.
+	// When removing the last element, skip only the copy from last into the removed slot.
 	if(index != replaceIndex)
 	{
 		managers.mContactManagerMapping[index] = replaceManager;
@@ -988,8 +988,8 @@ void PxsNphaseImplementationContext::unregisterContactManagerInternal(PxU32 npIn
 	if(replaceUnit.mStatusFlags & PxcNpWorkUnitStatusFlag::eHAS_TOUCH)
 		processPartitionEdges(mIslandSim->mGpuData, replaceUnit);
 
-	// Mark remwped manager invalid so a later double-unregister won't use a stale index.
-	remwpedManager->getWorkUnit().mNpIndex = 0xFFffFFff;
+	// Mark removed manager invalid so a later double-unregister won't use a stale index.
+	removedManager->getWorkUnit().mNpIndex = 0xFFffFFff;
 
 	managers.mContactManagerMapping.forceSize_Unsafe(replaceIndex);
 	managers.mCaches.forceSize_Unsafe(replaceIndex);
@@ -1015,7 +1015,7 @@ PxsContactManagerOutputIterator PxsNphaseImplementationContext::getContactManage
 
 PxvNphaseImplementationFallback* physx::createNphaseImplementationContext(PxsContext& context, IG::IslandSim* islandSim, Cm::VirtualAllocatorCallback& alloc, bool gpuDynamics)
 {
-	// PT: TODO: remwpe useless placement new
+	// PT: TODO: remove useless placement new
 
 	PxsNphaseImplementationContext* npImplContext = reinterpret_cast<PxsNphaseImplementationContext*>(
 		PX_ALLOC(sizeof(PxsNphaseImplementationContext), "PxsNphaseImplementationContext"));

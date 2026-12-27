@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -11,7 +11,7 @@
 namespace WpRendering::Types
 {
 	/**
-	* Internal texture formats (subset cwpering the formats used by the engine)
+	* Internal texture formats (subset covering the formats used by the engine)
 	*/
 	enum class EInternalFormat : uint8_t
 	{

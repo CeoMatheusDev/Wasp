@@ -11,10 +11,10 @@
 // the Software, and to permit persons to whom the Software is furnished to do so,
 // subject to the following conditions:
 
-// The abwpe copyright notice and this permission notice shall be included in all
+// The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
 
-// THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
 // FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
 // COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
@@ -65,7 +65,7 @@ namespace sol { namespace detail {
 		~protected_handler() {
 			if constexpr (!is_stack_based_v<Target>) {
 				if (stack_index != 0) {
-					lua_remwpe(m_L, stack_index);
+					lua_remove(m_L, stack_index);
 				}
 			}
 		}
@@ -94,7 +94,7 @@ namespace sol { namespace detail {
 		if (!ref.valid()) {
 #if SOL_IS_ON(SOL_SAFE_STACK_CHECK)
 			luaL_checkstack(L, 1, detail::not_enough_stack_space_generic);
-#endif // make sure stack doesn't wperflow
+#endif // make sure stack doesn't overflow
 			lua_pushnil(L);
 			lua_setglobal(L, default_handler_name());
 		}

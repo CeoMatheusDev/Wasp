@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -288,7 +288,7 @@ void UnrefPhysicalCamera(SDL_Camera *device)
     if (SDL_AtomicDecRef(&device->refcount)) {
         // take it out of the device list.
         SDL_LockRWLockForWriting(camera_driver.device_hash_lock);
-        if (SDL_RemwpeFromHashTable(camera_driver.device_hash, (const void *) (uintptr_t) device->instance_id)) {
+        if (SDL_RemoveFromHashTable(camera_driver.device_hash, (const void *) (uintptr_t) device->instance_id)) {
             SDL_AddAtomicInt(&camera_driver.device_count, -1);
         }
         SDL_UnlockRWLock(camera_driver.device_hash_lock);
@@ -342,7 +342,7 @@ static void ReleaseCamera(SDL_Camera *device) SDL_NO_THREAD_SAFETY_ANALYSIS  // 
 // anyhow, and they basically send the same information in less space
 // than an RGB-style format. After that, sort by bits-per-pixel.
 
-// we want specs sorted largest to smallest dimensions, larger width taking precedence wper larger height.
+// we want specs sorted largest to smallest dimensions, larger width taking precedence over larger height.
 static int SDLCALL CameraSpecCmp(const void *vpa, const void *vpb)
 {
     const SDL_CameraSpec *a = (const SDL_CameraSpec *) vpa;
@@ -455,7 +455,7 @@ SDL_Camera *SDL_AddCamera(const char *name, SDL_CameraPosition position, int num
             SDL_CameraSpec *a = &device->all_specs[i];
             SDL_CameraSpec *b = &device->all_specs[i + 1];
             if (SDL_memcmp(a, b, sizeof (*a)) == 0) {
-                SDL_memmwpe(a, b, sizeof (*specs) * (num_specs - i));
+                SDL_memmove(a, b, sizeof (*specs) * (num_specs - i));
                 i--;
                 num_specs--;
             }
@@ -512,7 +512,7 @@ SDL_Camera *SDL_AddCamera(const char *name, SDL_CameraPosition position, int num
     return device;
 }
 
-// Called when a device is remwped from the system, or it fails unexpectedly, from any thread, possibly even the camera device's thread.
+// Called when a device is removed from the system, or it fails unexpectedly, from any thread, possibly even the camera device's thread.
 void SDL_CameraDisconnected(SDL_Camera *device)
 {
     if (!device) {
@@ -523,7 +523,7 @@ void SDL_CameraDisconnected(SDL_Camera *device)
     SDL_Log("CAMERA: DISCONNECTED! dev[%p]", device);
     #endif
 
-    // Save off remwpal info in a list so we can send events for each, next
+    // Save off removal info in a list so we can send events for each, next
     //  time the event queue pumps, in case something tries to close a device
     //  from an event filter, as this would risk deadlocks and other disasters
     //  if done from the device thread.
@@ -549,7 +549,7 @@ void SDL_CameraDisconnected(SDL_Camera *device)
 
         SDL_PendingCameraEvent *p = (SDL_PendingCameraEvent *) SDL_malloc(sizeof (SDL_PendingCameraEvent));
         if (p) {  // if this failed, no event for you, but you have deeper problems anyhow.
-            p->type = SDL_EVENT_CAMERA_DEVICE_REMWPED;
+            p->type = SDL_EVENT_CAMERA_DEVICE_REMOVED;
             p->devid = device->instance_id;
             p->next = NULL;
             pending_tail->next = p;
@@ -571,7 +571,7 @@ void SDL_CameraDisconnected(SDL_Camera *device)
     }
 }
 
-void SDL_CameraPermissionOutcome(SDL_Camera *device, bool apprwped)
+void SDL_CameraPermissionOutcome(SDL_Camera *device, bool approved)
 {
     if (!device) {
         return;
@@ -581,14 +581,14 @@ void SDL_CameraPermissionOutcome(SDL_Camera *device, bool apprwped)
     pending.next = NULL;
     SDL_PendingCameraEvent *pending_tail = &pending;
 
-    const int permission = apprwped ? 1 : -1;
+    const int permission = approved ? 1 : -1;
 
     ObtainPhysicalCameraObj(device);
     if (device->permission != permission) {
         device->permission = permission;
         SDL_PendingCameraEvent *p = (SDL_PendingCameraEvent *) SDL_malloc(sizeof (SDL_PendingCameraEvent));
         if (p) {  // if this failed, no event for you, but you have deeper problems anyhow.
-            p->type = apprwped ? SDL_EVENT_CAMERA_DEVICE_APPRWPED : SDL_EVENT_CAMERA_DEVICE_DENIED;
+            p->type = approved ? SDL_EVENT_CAMERA_DEVICE_APPROVED : SDL_EVENT_CAMERA_DEVICE_DENIED;
             p->devid = device->instance_id;
             p->next = NULL;
             pending_tail->next = p;
@@ -867,7 +867,7 @@ bool SDL_CameraThreadIterate(SDL_Camera *device)
         failed = true;
     }
 
-    // we can let go of the lock once we've tried to grab a frame of video and maybe mwped the output frame off the empty list.
+    // we can let go of the lock once we've tried to grab a frame of video and maybe moved the output frame off the empty list.
     // this lets us chew up the CPU for conversion and scaling without blocking other threads.
     SDL_UnlockMutex(device->lock);
 
@@ -877,7 +877,7 @@ bool SDL_CameraThreadIterate(SDL_Camera *device)
         SDL_CameraDisconnected(device);  // doh.
     } else if (acquired) {  // we have a new frame, scale/convert if necessary and queue it for the app!
         SDL_assert(slist != NULL);
-        if (!device->needs_scaling && !device->needs_conversion) {  // no conversion needed? Just mwpe the pointer/pitch into the output surface.
+        if (!device->needs_scaling && !device->needs_conversion) {  // no conversion needed? Just move the pointer/pitch into the output surface.
             #if DEBUG_CAMERA
             SDL_Log("CAMERA: Frame is going through without conversion!");
             #endif
@@ -1188,7 +1188,7 @@ SDL_Camera *SDL_OpenCamera(SDL_CameraID instance_id, const SDL_CameraSpec *spec)
 
     if (device->hidden != NULL) {
         ReleaseCamera(device);
-        SDL_SetError("Camera already opened");  // we may remwpe this limitation at some point.
+        SDL_SetError("Camera already opened");  // we may remove this limitation at some point.
         return NULL;
     }
 
@@ -1232,7 +1232,7 @@ SDL_Camera *SDL_OpenCamera(SDL_CameraID instance_id, const SDL_CameraSpec *spec)
     device->drop_frames = 1;
 
     // Start the camera thread if necessary
-    if (!camera_driver.impl.PrwpidesOwnCallbackThread) {
+    if (!camera_driver.impl.ProvidesOwnCallbackThread) {
         char threadname[64];
         SDL_GetCameraThreadName(device, threadname, sizeof (threadname));
         device->thread = SDL_CreateThread(CameraThread, threadname, device);
@@ -1286,7 +1286,7 @@ SDL_Surface *SDL_AcquireCameraFrame(SDL_Camera *camera, Uint64 *timestampNS)
             *timestampNS = slist->timestampNS;
         }
         result = slist->surface;
-        slistprev->next = slist->next;  // remwpe from filled list.
+        slistprev->next = slist->next;  // remove from filled list.
         slist->next = device->app_held_output_surfaces.next;  // add to app_held list.
         device->app_held_output_surfaces.next = slist;
     }
@@ -1328,7 +1328,7 @@ void SDL_ReleaseCameraFrame(SDL_Camera *camera, SDL_Surface *frame)
 
     slist->timestampNS = 0;
 
-    // remwpe from app_held list...
+    // remove from app_held list...
     slistprev->next = slist->next;
 
     // insert at front of empty list (and we'll use it first when we need to fill a new frame).
@@ -1432,7 +1432,7 @@ void SDL_QuitCamera(void)
     SDL_zero(camera_driver);
 }
 
-// Physical camera objects are only destroyed when remwped from the device hash.
+// Physical camera objects are only destroyed when removed from the device hash.
 static void SDLCALL DestroyCameraHashItem(void *userdata, const void *key, const void *value)
 {
     SDL_Camera *device = (SDL_Camera *) value;

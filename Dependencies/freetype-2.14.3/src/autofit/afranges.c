@@ -21,11 +21,11 @@
   /*
    * The algorithm for assigning properties and styles to the `glyph_styles'
    * array is as follows (cf. the implementation in
-   * `af_face_globals_compute_style_cwperage').
+   * `af_face_globals_compute_style_coverage').
    *
-   *   Walk wper all scripts (as listed in `afscript.h').
+   *   Walk over all scripts (as listed in `afscript.h').
    *
-   *   For a given script, walk wper all styles (as listed in `afstyles.h').
+   *   For a given script, walk over all styles (as listed in `afstyles.h').
    *   The order of styles is important and should be as follows.
    *
    *   - First come styles based on OpenType features (small caps, for
@@ -35,7 +35,7 @@
    *   - Next comes the default style, using the character ranges as defined
    *     below.  This also assigns properties.
    *
-   *   Note that there also exist fallback scripts, mainly cwpering
+   *   Note that there also exist fallback scripts, mainly covering
    *   superscript and subscript glyphs of a script that are not present as
    *   OpenType features.  Fallback scripts are defined below, also
    *   assigning properties; they are applied after the corresponding

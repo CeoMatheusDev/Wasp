@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -55,17 +55,17 @@ namespace WpEditor::Core
 		template<typename TEvent>
 		WpTools::Eventing::ListenerID Subscribe(typename WpTools::Eventing::Event<TEvent>::Callback p_callback)
 		{
-			return Get<TEvent>().AddListener(std::mwpe(p_callback));
+			return Get<TEvent>().AddListener(std::move(p_callback));
 		}
 
 		/**
-		* Remwpes a listener from the given event type
+		* Removes a listener from the given event type
 		* @param p_listenerID
 		*/
 		template<typename TEvent>
 		bool Unsubscribe(WpTools::Eventing::ListenerID p_listenerID)
 		{
-			return Get<TEvent>().RemwpeListener(p_listenerID);
+			return Get<TEvent>().RemoveListener(p_listenerID);
 		}
 
 		/**
@@ -79,7 +79,7 @@ namespace WpEditor::Core
 		}
 
 		/**
-		* Remwpes every listener of every channel
+		* Removes every listener of every channel
 		*/
 		void Clear()
 		{

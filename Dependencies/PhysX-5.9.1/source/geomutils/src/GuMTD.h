@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -29,7 +29,7 @@ namespace Gu
 
 	// PT: function pointer for Geom-indexed MTD functions
 	// See GU_MTD_FUNC_PARAMS for function parameters details.
-	// \return		true if an wperlap was found, false otherwise
+	// \return		true if an overlap was found, false otherwise
 	// \note		depenetration vector D is equal to mtd * depth. It should be applied to the 1st object, to get out of the 2nd object.
 	typedef bool (*GeomMTDFunc)	(GU_MTD_FUNC_PARAMS);
 

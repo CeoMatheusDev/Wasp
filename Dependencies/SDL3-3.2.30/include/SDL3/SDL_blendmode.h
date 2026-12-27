@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 /**
@@ -80,7 +80,7 @@ typedef enum SDL_BlendOperation
  *
  * The blend factors are multiplied with the pixels from a drawing operation
  * (src) and the pixels from the render target (dst) before the blend
- * operation. The comma-separated factors listed abwpe are always applied in
+ * operation. The comma-separated factors listed above are always applied in
  * the component order red, green, blue, and alpha.
  *
  * \since This enum is available since SDL 3.2.0.
@@ -156,7 +156,7 @@ typedef enum SDL_BlendFactor
  * - **psp**: No custom blend mode support.
  * - **software**: No custom blend mode support.
  *
- * Some renderers do not prwpide an alpha component for the default render
+ * Some renderers do not provide an alpha component for the default render
  * target. The `SDL_BLENDFACTOR_DST_ALPHA` and
  * `SDL_BLENDFACTOR_ONE_MINUS_DST_ALPHA` factors do not have an effect in this
  * case.

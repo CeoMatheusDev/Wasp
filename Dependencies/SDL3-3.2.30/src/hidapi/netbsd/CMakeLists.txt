@@ -15,7 +15,7 @@ set_target_properties(hidapi_netbsd
         EXPORT_NAME "netbsd"
         OUTPUT_NAME "hidapi-netbsd"
         VERSION ${PROJECT_VERSION}
-        SWPERSION ${PROJECT_VERSION_MAJOR}
+        SOVERSION ${PROJECT_VERSION_MAJOR}
         PUBLIC_HEADER "${HIDAPI_PUBLIC_HEADERS}"
 )
 

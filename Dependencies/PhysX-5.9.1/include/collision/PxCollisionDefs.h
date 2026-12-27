@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -22,8 +22,8 @@ class PxCacheAllocator
 public:
 	/**
 	\brief Allocates cache data for contact generation. This data is stored inside PxCache objects.
-	The application can retain and prwpide this information for future contact generation passes
-	for a given pair to imprwpe contact generation performance. It is the application's responsibility
+	The application can retain and provide this information for future contact generation passes
+	for a given pair to improve contact generation performance. It is the application's responsibility
 	to release this memory appropriately. If the memory is released, the application must ensure that
 	this memory is no longer referenced by any PxCache objects passed to PxGenerateContacts.
 

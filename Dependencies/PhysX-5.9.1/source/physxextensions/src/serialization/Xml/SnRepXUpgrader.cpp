@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -187,10 +187,10 @@ namespace physx { namespace Sn {
 				</LocalPose>
 				*/
 				const char* actor0, *actor1, *lp0, *lp1;
-				editor.readAndRemwpeProperty( "Actor0", actor0 );
-				editor.readAndRemwpeProperty( "Actor1", actor1 );
-				editor.readAndRemwpeProperty( "LocalPose0", lp0 );
-				editor.readAndRemwpeProperty( "LocalPose1", lp1 );
+				editor.readAndRemoveProperty( "Actor0", actor0 );
+				editor.readAndRemoveProperty( "Actor1", actor1 );
+				editor.readAndRemoveProperty( "LocalPose0", lp0 );
+				editor.readAndRemoveProperty( "LocalPose1", lp1 );
 
 				editor.addOrGotoChild( "Actors" );
 				editor.writePropertyIfNotEmpty( "actor0", actor0 );
@@ -230,9 +230,9 @@ namespace physx { namespace Sn {
 
 			if ( strstr( newItem.liveObject.typeName, "PxMaterial" ) )
 			{
-				editor.remwpeChild( "DynamicFrictionV" );
-				editor.remwpeChild( "StaticFrictionV" );
-				editor.remwpeChild( "dirOfAnisotropy" );
+				editor.removeChild( "DynamicFrictionV" );
+				editor.removeChild( "StaticFrictionV" );
+				editor.removeChild( "dirOfAnisotropy" );
 			}
 			//now desc owns the new node.  Collections share a single allocation pool, however,
 			//which will get destroyed when all the collections referencing it are destroyed themselves.

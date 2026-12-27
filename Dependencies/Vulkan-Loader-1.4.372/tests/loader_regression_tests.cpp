@@ -12,10 +12,10 @@
  * sell copies of the Materials, and to permit persons to whom the Materials are
  * furnished to do so, subject to the following conditions:
  *
- * The abwpe copyright notice(s) and this permission notice shall be included in
+ * The above copyright notice(s) and this permission notice shall be included in
  * all copies or substantial portions of the Materials.
  *
- * THE MATERIALS ARE PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
  *
@@ -277,7 +277,7 @@ TEST(EnumerateInstanceExtensionProperties, PropertyCountLessThanAvailable) {
     {  // use nullptr for null string
         ASSERT_EQ(VK_SUCCESS, env.vulkan_functions.vkEnumerateInstanceExtensionProperties(nullptr, &extension_count, nullptr));
         ASSERT_EQ(extension_count, 4U);  // return debug report & debug utils & portability enumeration & direct driver loading
-        extension_count = 1;             // artificially remwpe one extension
+        extension_count = 1;             // artificially remove one extension
 
         ASSERT_EQ(VK_INCOMPLETE,
                   env.vulkan_functions.vkEnumerateInstanceExtensionProperties(nullptr, &extension_count, extensions.data()));
@@ -288,7 +288,7 @@ TEST(EnumerateInstanceExtensionProperties, PropertyCountLessThanAvailable) {
     {  // use "" for null string
         ASSERT_EQ(VK_SUCCESS, env.vulkan_functions.vkEnumerateInstanceExtensionProperties("", &extension_count, nullptr));
         ASSERT_EQ(extension_count, 4U);  // return debug report & debug utils & portability enumeration & direct driver loading
-        extension_count = 1;             // artificially remwpe one extension
+        extension_count = 1;             // artificially remove one extension
 
         ASSERT_EQ(VK_INCOMPLETE,
                   env.vulkan_functions.vkEnumerateInstanceExtensionProperties("", &extension_count, extensions.data()));
@@ -621,10 +621,10 @@ TEST(EnumerateDeviceExtensionProperties, NoDriverExtensionsImplicitLayerPresentW
 // A driver that returns VK_SUCCESS but reports more device extensions than it actually wrote must not
 // make the loader read past the caller's pProperties buffer while de-duplicating an implicit layer's
 // device extensions against the driver's list.
-TEST(EnumerateDeviceExtensionProperties, ImplicitLayerDriverWperreportsWrittenCount) {
+TEST(EnumerateDeviceExtensionProperties, ImplicitLayerDriverOverreportsWrittenCount) {
     FrameworkEnvironment env{};
     auto& driver_phys_dev = env.add_icd(TEST_ICD_PATH_VERSION_2).add_and_get_physical_device({});
-    driver_phys_dev.wper_reported_device_extension_count = 64;
+    driver_phys_dev.over_reported_device_extension_count = 64;
 
     std::vector<ManifestLayer::LayerDescription::Extension> layer_exts{{"LayerDeviceExt", 1}};
     env.add_implicit_layer({}, ManifestLayer{}.add_layer(ManifestLayer::LayerDescription{}
@@ -651,12 +651,12 @@ TEST(EnumerateDeviceExtensionProperties, ImplicitLayerDriverWperreportsWrittenCo
 // layer extensions to it in uint32_t arithmetic wraps for a count near UINT32_MAX, which sizes the
 // allocation down to a couple of entries while the fill call is still handed the unwrapped count as the
 // array capacity.
-TEST(EnumerateDeviceExtensionProperties, DriverWperreportsCountQuery) {
+TEST(EnumerateDeviceExtensionProperties, DriverOverreportsCountQuery) {
     FrameworkEnvironment env{};
     auto& driver_phys_dev = env.add_icd(TEST_ICD_PATH_VERSION_2).add_and_get_physical_device({});
     driver_phys_dev.extensions = {Extension{"DriverDeviceExtA", 1}, Extension{"DriverDeviceExtB", 1}};
     // UINT32_MAX - 18 wraps to 1 once the loader adds its 20 entries of headroom.
-    driver_phys_dev.wper_reported_device_extension_count_on_count_query = UINT32_MAX - 18;
+    driver_phys_dev.over_reported_device_extension_count_on_count_query = UINT32_MAX - 18;
 
     InstWrapper inst{env.vulkan_functions};
     inst.CheckCreate();
@@ -867,7 +867,7 @@ TEST(EnumeratePhysicalDevices, TwoCallIncomplete) {
     ASSERT_EQ(static_cast<void*>(physical[0]), static_cast<void*>(temp_ptr.get()));
     ASSERT_EQ(static_cast<void*>(physical[1]), static_cast<void*>(temp_ptr.get()));
 
-    // Remwpe one from the physical device count so we can get the VK_INCOMPLETE message
+    // Remove one from the physical device count so we can get the VK_INCOMPLETE message
     physical_count = 1;
     ASSERT_EQ(VK_INCOMPLETE, inst->vkEnumeratePhysicalDevices(inst, &physical_count, physical.data()));
     ASSERT_EQ(physical_count, 1U);
@@ -1053,7 +1053,7 @@ TEST(EnumeratePhysicalDevices, CallThriceAddInBetween) {
     }
 }
 
-TEST(EnumeratePhysicalDevices, CallThriceRemwpeInBetween) {
+TEST(EnumeratePhysicalDevices, CallThriceRemoveInBetween) {
     FrameworkEnvironment env{};
     auto& driver = env.add_icd(TEST_ICD_PATH_VERSION_2).set_min_icd_interface_version(5);
 
@@ -1071,7 +1071,7 @@ TEST(EnumeratePhysicalDevices, CallThriceRemwpeInBetween) {
     ASSERT_EQ(physical_count, returned_physical_count);
 
     // Delete the 2nd physical device
-    driver.remwpe_physical_device(1);
+    driver.remove_physical_device(1);
 
     physical_count = static_cast<uint32_t>(driver.physical_devices.size());
     std::vector<VkPhysicalDevice> physical_device_handles_2 = std::vector<VkPhysicalDevice>(returned_physical_count);
@@ -1109,7 +1109,7 @@ TEST(EnumeratePhysicalDevices, CallThriceRemwpeInBetween) {
     ASSERT_EQ(three_found, returned_physical_count);
 }
 
-TEST(EnumeratePhysicalDevices, MultipleAddRemwpes) {
+TEST(EnumeratePhysicalDevices, MultipleAddRemoves) {
     FrameworkEnvironment env{};
     auto& driver = env.add_icd(TEST_ICD_PATH_VERSION_2).set_min_icd_interface_version(5);
     driver.add_physical_device("physical_device_0");
@@ -1130,7 +1130,7 @@ TEST(EnumeratePhysicalDevices, MultipleAddRemwpes) {
     ASSERT_EQ(physical_count, returned_physical_count);
 
     // Delete the 2nd physical device (0, 2, 3)
-    driver.remwpe_physical_device(1);
+    driver.remove_physical_device(1);
 
     // Query using old number from last call (4), but it should only return 3
     physical_count = static_cast<uint32_t>(driver.physical_devices.size());
@@ -1157,7 +1157,7 @@ TEST(EnumeratePhysicalDevices, MultipleAddRemwpes) {
     ASSERT_EQ(physical_count, returned_physical_count);
 
     // Delete last two physical devices (A, B, 0, 2)
-    driver.remwpe_physical_device(4);
+    driver.remove_physical_device(4);
 
     // Query using old number from last call (5), but it should be 4
     physical_count = static_cast<uint32_t>(driver.physical_devices.size());
@@ -1326,7 +1326,7 @@ TEST(EnumeratePhysicalDevices, DeviceFiltering) {
         ASSERT_EQ(VK_SUCCESS, inst->vkEnumeratePhysicalDevices(inst, &returned_physical_count, physical_device_handles.data()));
         ASSERT_EQ(4, returned_physical_count);
 
-        env.env_var_vk_loader_device_id_filter.remwpe_value();
+        env.env_var_vk_loader_device_id_filter.remove_value();
     }
 
     // filter multiple device by vendor id
@@ -1338,7 +1338,7 @@ TEST(EnumeratePhysicalDevices, DeviceFiltering) {
         ASSERT_EQ(VK_SUCCESS, inst->vkEnumeratePhysicalDevices(inst, &returned_physical_count, physical_device_handles.data()));
         ASSERT_EQ(4, returned_physical_count);
 
-        env.env_var_vk_loader_vendor_id_filter.remwpe_value();
+        env.env_var_vk_loader_vendor_id_filter.remove_value();
     }
 
     // filter multiple device by vendor id and device id
@@ -1351,8 +1351,8 @@ TEST(EnumeratePhysicalDevices, DeviceFiltering) {
         ASSERT_EQ(VK_SUCCESS, inst->vkEnumeratePhysicalDevices(inst, &returned_physical_count, physical_device_handles.data()));
         ASSERT_EQ(2, returned_physical_count);
 
-        env.env_var_vk_loader_vendor_id_filter.remwpe_value();
-        env.env_var_vk_loader_device_id_filter.remwpe_value();
+        env.env_var_vk_loader_vendor_id_filter.remove_value();
+        env.env_var_vk_loader_device_id_filter.remove_value();
     }
 
     // return value change by device filter
@@ -1367,7 +1367,7 @@ TEST(EnumeratePhysicalDevices, DeviceFiltering) {
         ASSERT_EQ(VK_SUCCESS, inst->vkEnumeratePhysicalDevices(inst, &returned_physical_count, physical_device_handles.data()));
         ASSERT_EQ(2, returned_physical_count);
 
-        env.env_var_vk_loader_device_id_filter.remwpe_value();
+        env.env_var_vk_loader_device_id_filter.remove_value();
     }
 
     // return value change by vendor filter
@@ -1382,7 +1382,7 @@ TEST(EnumeratePhysicalDevices, DeviceFiltering) {
         ASSERT_EQ(VK_SUCCESS, inst->vkEnumeratePhysicalDevices(inst, &returned_physical_count, physical_device_handles.data()));
         ASSERT_EQ(2, returned_physical_count);
 
-        env.env_var_vk_loader_vendor_id_filter.remwpe_value();
+        env.env_var_vk_loader_vendor_id_filter.remove_value();
     }
 
     // incomplete result with device filter
@@ -1394,7 +1394,7 @@ TEST(EnumeratePhysicalDevices, DeviceFiltering) {
         ASSERT_EQ(VK_INCOMPLETE, inst->vkEnumeratePhysicalDevices(inst, &returned_physical_count, physical_device_handles.data()));
         ASSERT_EQ(3, returned_physical_count);
 
-        env.env_var_vk_loader_device_id_filter.remwpe_value();
+        env.env_var_vk_loader_device_id_filter.remove_value();
     }
 
     // filter all device
@@ -1406,13 +1406,13 @@ TEST(EnumeratePhysicalDevices, DeviceFiltering) {
         ASSERT_EQ(VK_SUCCESS, inst->vkEnumeratePhysicalDevices(inst, &returned_physical_count, physical_device_handles.data()));
         ASSERT_EQ(0, returned_physical_count);
 
-        env.env_var_vk_loader_device_id_filter.remwpe_value();
+        env.env_var_vk_loader_device_id_filter.remove_value();
     }
 
     // no device filtering
     {
-        env.env_var_vk_loader_vendor_id_filter.remwpe_value();
-        env.env_var_vk_loader_device_id_filter.remwpe_value();
+        env.env_var_vk_loader_vendor_id_filter.remove_value();
+        env.env_var_vk_loader_device_id_filter.remove_value();
 
         uint32_t returned_physical_count = static_cast<uint32_t>(driver.physical_devices.size());
         std::vector<VkPhysicalDevice> physical_device_handles = std::vector<VkPhysicalDevice>(physical_count);
@@ -1449,7 +1449,7 @@ TEST(EnumeratePhysicalDevices, DeviceFilteringByDriverId) {
         ASSERT_EQ(VK_SUCCESS, inst->vkEnumeratePhysicalDevices(inst, &returned_physical_count, physical_device_handles.data()));
         ASSERT_EQ(4, returned_physical_count);
 
-        env.env_var_vk_loader_driver_id_filter.remwpe_value();
+        env.env_var_vk_loader_driver_id_filter.remove_value();
     }
 
     // return value change by driver filter
@@ -1464,7 +1464,7 @@ TEST(EnumeratePhysicalDevices, DeviceFilteringByDriverId) {
         ASSERT_EQ(VK_SUCCESS, inst->vkEnumeratePhysicalDevices(inst, &returned_physical_count, physical_device_handles.data()));
         ASSERT_EQ(2, returned_physical_count);
 
-        env.env_var_vk_loader_driver_id_filter.remwpe_value();
+        env.env_var_vk_loader_driver_id_filter.remove_value();
     }
 
     // incomplete result with driver filter
@@ -1476,7 +1476,7 @@ TEST(EnumeratePhysicalDevices, DeviceFilteringByDriverId) {
         ASSERT_EQ(VK_INCOMPLETE, inst->vkEnumeratePhysicalDevices(inst, &returned_physical_count, physical_device_handles.data()));
         ASSERT_EQ(3, returned_physical_count);
 
-        env.env_var_vk_loader_driver_id_filter.remwpe_value();
+        env.env_var_vk_loader_driver_id_filter.remove_value();
     }
 
     // filter all device
@@ -1488,7 +1488,7 @@ TEST(EnumeratePhysicalDevices, DeviceFilteringByDriverId) {
         ASSERT_EQ(VK_SUCCESS, inst->vkEnumeratePhysicalDevices(inst, &returned_physical_count, physical_device_handles.data()));
         ASSERT_EQ(0, returned_physical_count);
 
-        env.env_var_vk_loader_driver_id_filter.remwpe_value();
+        env.env_var_vk_loader_driver_id_filter.remove_value();
     }
 
     InstWrapper inst_1_0{env.vulkan_functions};
@@ -1505,7 +1505,7 @@ TEST(EnumeratePhysicalDevices, DeviceFilteringByDriverId) {
                   inst_1_0->vkEnumeratePhysicalDevices(inst_1_0, &returned_physical_count, physical_device_handles.data()));
         ASSERT_EQ(0, returned_physical_count);
 
-        env.env_var_vk_loader_driver_id_filter.remwpe_value();
+        env.env_var_vk_loader_driver_id_filter.remove_value();
     }
 }
 
@@ -1540,7 +1540,7 @@ TEST(EnumeratePhysicalDevices, DeviceFilteringByDriverIdWithWrappingLayer) {
         ASSERT_EQ(VK_SUCCESS, inst->vkEnumeratePhysicalDevices(inst, &returned_physical_count, &physical_device_handle));
         ASSERT_EQ(1U, returned_physical_count);
 
-        env.env_var_vk_loader_driver_id_filter.remwpe_value();
+        env.env_var_vk_loader_driver_id_filter.remove_value();
     }
 
     // driver id does not match the filter
@@ -1552,7 +1552,7 @@ TEST(EnumeratePhysicalDevices, DeviceFilteringByDriverIdWithWrappingLayer) {
         ASSERT_EQ(VK_SUCCESS, inst->vkEnumeratePhysicalDevices(inst, &returned_physical_count, &physical_device_handle));
         ASSERT_EQ(0U, returned_physical_count);
 
-        env.env_var_vk_loader_driver_id_filter.remwpe_value();
+        env.env_var_vk_loader_driver_id_filter.remove_value();
     }
 }
 
@@ -2104,7 +2104,7 @@ TEST(EnumeratePhysicalDeviceGroups, OneCall) {
             dev.CheckCreate(group.physicalDevices[0]);
 
             // This convoluted logic makes sure that the pNext chain is unmolested after being passed into vkCreateDevice
-            // While not expected for applications to iterate wper this chain, since it is const it is important to make sure
+            // While not expected for applications to iterate over this chain, since it is const it is important to make sure
             // that the chain didn't change somehow, and especially so that iterating it doesn't crash.
             int count = 0;
             const VkBaseInStructure* pNext = reinterpret_cast<const VkBaseInStructure*>(dev.create_info.dev.pNext);
@@ -2619,9 +2619,9 @@ TEST(EnumeratePhysicalDeviceGroups, IdenticalGroupsCalledTwice) {
     }
 }
 
-// Start with 7 devices in 4 different groups, and then remwpe a group,
-// querying vkEnumeratePhysicalDeviceGroups before and after the remwpe.
-TEST(EnumeratePhysicalDeviceGroups, CallTwiceRemwpeGroupInBetween) {
+// Start with 7 devices in 4 different groups, and then remove a group,
+// querying vkEnumeratePhysicalDeviceGroups before and after the remove.
+TEST(EnumeratePhysicalDeviceGroups, CallTwiceRemoveGroupInBetween) {
     FrameworkEnvironment env{};
     auto& driver = env.add_icd(TEST_ICD_PATH_VERSION_2, {}, ManifestICD{}.set_api_version(VK_API_VERSION_1_1))
                        .set_min_icd_interface_version(5)
@@ -2786,9 +2786,9 @@ TEST(EnumeratePhysicalDeviceGroups, CallTwiceAddDeviceInBetween) {
     }
 }
 
-// Start with 6 devices in 3 different groups, and then remwpe a device to the middle group,
-// querying vkEnumeratePhysicalDeviceGroups before and after the remwpe.
-TEST(EnumeratePhysicalDeviceGroups, CallTwiceRemwpeDeviceInBetween) {
+// Start with 6 devices in 3 different groups, and then remove a device to the middle group,
+// querying vkEnumeratePhysicalDeviceGroups before and after the remove.
+TEST(EnumeratePhysicalDeviceGroups, CallTwiceRemoveDeviceInBetween) {
     FrameworkEnvironment env{};
     auto& driver = env.add_icd(TEST_ICD_PATH_VERSION_2, {}, ManifestICD{}.set_api_version(VK_API_VERSION_1_1))
                        .set_min_icd_interface_version(5)
@@ -2831,7 +2831,7 @@ TEST(EnumeratePhysicalDeviceGroups, CallTwiceRemwpeDeviceInBetween) {
         }
     }
 
-    // Remwpe middle device in middle group
+    // Remove middle device in middle group
     driver.physical_device_groups[1].physical_device_indexes.erase(
         driver.physical_device_groups[1].physical_device_indexes.begin() + 1);
 
@@ -2881,9 +2881,9 @@ TEST(EnumeratePhysicalDeviceGroups, CallTwiceRemwpeDeviceInBetween) {
     }
 }
 
-// Start with 9 devices but only some in 3 different groups, add and remwpe
+// Start with 9 devices but only some in 3 different groups, add and remove
 // various devices and groups while querying in between.
-TEST(EnumeratePhysicalDeviceGroups, MultipleAddRemwpes) {
+TEST(EnumeratePhysicalDeviceGroups, MultipleAddRemoves) {
     FrameworkEnvironment env{};
     auto& driver = env.add_icd(TEST_ICD_PATH_VERSION_2, {}, ManifestICD{}.set_api_version(VK_API_VERSION_1_1))
                        .set_min_icd_interface_version(5)
@@ -2904,8 +2904,8 @@ TEST(EnumeratePhysicalDeviceGroups, MultipleAddRemwpes) {
 
     uint32_t before_expected_counts[3] = {1, 3, 2};
     uint32_t after_add_group_expected_counts[4] = {1, 3, 1, 2};
-    uint32_t after_remwpe_dev_expected_counts[4] = {1, 2, 1, 2};
-    uint32_t after_remwpe_group_expected_counts[3] = {2, 1, 2};
+    uint32_t after_remove_dev_expected_counts[4] = {1, 2, 1, 2};
+    uint32_t after_remove_group_expected_counts[3] = {2, 1, 2};
     uint32_t after_add_dev_expected_counts[3] = {2, 1, 4};
     uint32_t before_group_count = 3;
     uint32_t after_group_count = 4;
@@ -2940,35 +2940,35 @@ TEST(EnumeratePhysicalDeviceGroups, MultipleAddRemwpes) {
         ASSERT_EQ(group_props_after_add_group[group].physicalDeviceCount, after_add_group_expected_counts[group]);
     }
 
-    // Remwpe first device in 2nd group
+    // Remove first device in 2nd group
     driver.physical_device_groups[1].physical_device_indexes.erase(
         driver.physical_device_groups[1].physical_device_indexes.begin());
 
     // Should be: 4 Groups { { 0 }, { 2, 3 }, { 6 }, { 4, 5 } }
-    std::vector<VkPhysicalDeviceGroupProperties> group_props_after_remwpe_device{};
-    group_props_after_remwpe_device.resize(after_group_count,
+    std::vector<VkPhysicalDeviceGroupProperties> group_props_after_remove_device{};
+    group_props_after_remove_device.resize(after_group_count,
                                            VkPhysicalDeviceGroupProperties{VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_GROUP_PROPERTIES});
     returned_group_count = after_group_count;
     ASSERT_EQ(VK_SUCCESS,
-              inst->vkEnumeratePhysicalDeviceGroups(inst, &returned_group_count, group_props_after_remwpe_device.data()));
+              inst->vkEnumeratePhysicalDeviceGroups(inst, &returned_group_count, group_props_after_remove_device.data()));
     ASSERT_EQ(after_group_count, returned_group_count);
     for (uint32_t group = 0; group < before_group_count; ++group) {
-        ASSERT_EQ(group_props_after_remwpe_device[group].physicalDeviceCount, after_remwpe_dev_expected_counts[group]);
+        ASSERT_EQ(group_props_after_remove_device[group].physicalDeviceCount, after_remove_dev_expected_counts[group]);
     }
 
-    // Remwpe first group
+    // Remove first group
     driver.physical_device_groups.erase(driver.physical_device_groups.begin());
 
     // Should be: 3 Groups { { 2, 3 }, { 6 }, { 4, 5 } }
-    std::vector<VkPhysicalDeviceGroupProperties> group_props_after_remwpe_group{};
-    group_props_after_remwpe_group.resize(before_group_count,
+    std::vector<VkPhysicalDeviceGroupProperties> group_props_after_remove_group{};
+    group_props_after_remove_group.resize(before_group_count,
                                           VkPhysicalDeviceGroupProperties{VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_GROUP_PROPERTIES});
     returned_group_count = before_group_count;
     ASSERT_EQ(VK_SUCCESS,
-              inst->vkEnumeratePhysicalDeviceGroups(inst, &returned_group_count, group_props_after_remwpe_group.data()));
+              inst->vkEnumeratePhysicalDeviceGroups(inst, &returned_group_count, group_props_after_remove_group.data()));
     ASSERT_EQ(before_group_count, returned_group_count);
     for (uint32_t group = 0; group < before_group_count; ++group) {
-        ASSERT_EQ(group_props_after_remwpe_group[group].physicalDeviceCount, after_remwpe_group_expected_counts[group]);
+        ASSERT_EQ(group_props_after_remove_group[group].physicalDeviceCount, after_remove_group_expected_counts[group]);
     }
 
     // Add two devices to last group
@@ -3134,7 +3134,7 @@ TEST(EnumeratePhysicalDeviceGroups, DeviceFiltering) {
                                                                     physical_device_group_properties.data()));
         ASSERT_EQ(3, returned_physical_device_group_count);
 
-        env.env_var_vk_loader_device_id_filter.remwpe_value();
+        env.env_var_vk_loader_device_id_filter.remove_value();
     }
 
     // filter multiple device by vendor id
@@ -3148,7 +3148,7 @@ TEST(EnumeratePhysicalDeviceGroups, DeviceFiltering) {
                                                                     physical_device_group_properties.data()));
         ASSERT_EQ(3, returned_physical_device_group_count);
 
-        env.env_var_vk_loader_vendor_id_filter.remwpe_value();
+        env.env_var_vk_loader_vendor_id_filter.remove_value();
     }
 
     // filter multiple device by vendor id and device id
@@ -3163,8 +3163,8 @@ TEST(EnumeratePhysicalDeviceGroups, DeviceFiltering) {
                                                                     physical_device_group_properties.data()));
         ASSERT_EQ(2, returned_physical_device_group_count);
 
-        env.env_var_vk_loader_vendor_id_filter.remwpe_value();
-        env.env_var_vk_loader_device_id_filter.remwpe_value();
+        env.env_var_vk_loader_vendor_id_filter.remove_value();
+        env.env_var_vk_loader_device_id_filter.remove_value();
     }
 
     // return value change by device filter
@@ -3182,7 +3182,7 @@ TEST(EnumeratePhysicalDeviceGroups, DeviceFiltering) {
                                                                     physical_device_group_properties.data()));
         ASSERT_EQ(2, returned_physical_group_count);
 
-        env.env_var_vk_loader_device_id_filter.remwpe_value();
+        env.env_var_vk_loader_device_id_filter.remove_value();
     }
 
     // return value change by vendor filter
@@ -3200,7 +3200,7 @@ TEST(EnumeratePhysicalDeviceGroups, DeviceFiltering) {
                                                                     physical_device_group_properties.data()));
         ASSERT_EQ(2, returned_physical_group_count);
 
-        env.env_var_vk_loader_vendor_id_filter.remwpe_value();
+        env.env_var_vk_loader_vendor_id_filter.remove_value();
     }
 
     // incomplete result with device filter
@@ -3214,7 +3214,7 @@ TEST(EnumeratePhysicalDeviceGroups, DeviceFiltering) {
                                                                        physical_device_group_properties.data()));
         ASSERT_EQ(2, returned_physical_group_count);
 
-        env.env_var_vk_loader_device_id_filter.remwpe_value();
+        env.env_var_vk_loader_device_id_filter.remove_value();
     }
 
     // filter all device
@@ -3228,13 +3228,13 @@ TEST(EnumeratePhysicalDeviceGroups, DeviceFiltering) {
                                                                     physical_device_group_properties.data()));
         ASSERT_EQ(0, returned_physical_group_count);
 
-        env.env_var_vk_loader_device_id_filter.remwpe_value();
+        env.env_var_vk_loader_device_id_filter.remove_value();
     }
 
     // no device filtering
     {
-        env.env_var_vk_loader_vendor_id_filter.remwpe_value();
-        env.env_var_vk_loader_device_id_filter.remwpe_value();
+        env.env_var_vk_loader_vendor_id_filter.remove_value();
+        env.env_var_vk_loader_device_id_filter.remove_value();
 
         uint32_t returned_physical_group_count = static_cast<uint32_t>(driver.physical_device_groups.size());
         std::vector<VkPhysicalDeviceGroupProperties> physical_device_group_properties =
@@ -3285,7 +3285,7 @@ TEST(EnumeratePhysicalDeviceGroups, DeviceFilteringByDriverId) {
                                                                     physical_device_group_properties.data()));
         ASSERT_EQ(3, returned_physical_device_group_count);
 
-        env.env_var_vk_loader_driver_id_filter.remwpe_value();
+        env.env_var_vk_loader_driver_id_filter.remove_value();
     }
 
     // return value change by driver filter
@@ -3303,7 +3303,7 @@ TEST(EnumeratePhysicalDeviceGroups, DeviceFilteringByDriverId) {
                                                                     physical_device_group_properties.data()));
         ASSERT_EQ(2, returned_physical_group_count);
 
-        env.env_var_vk_loader_driver_id_filter.remwpe_value();
+        env.env_var_vk_loader_driver_id_filter.remove_value();
     }
 
     // incomplete result with driver filter
@@ -3317,7 +3317,7 @@ TEST(EnumeratePhysicalDeviceGroups, DeviceFilteringByDriverId) {
                                                                        physical_device_group_properties.data()));
         ASSERT_EQ(2, returned_physical_group_count);
 
-        env.env_var_vk_loader_driver_id_filter.remwpe_value();
+        env.env_var_vk_loader_driver_id_filter.remove_value();
     }
 
     // filter all device
@@ -3331,7 +3331,7 @@ TEST(EnumeratePhysicalDeviceGroups, DeviceFilteringByDriverId) {
                                                                     physical_device_group_properties.data()));
         ASSERT_EQ(0, returned_physical_group_count);
 
-        env.env_var_vk_loader_driver_id_filter.remwpe_value();
+        env.env_var_vk_loader_driver_id_filter.remove_value();
     }
 
     InstWrapper inst_1_0{env.vulkan_functions};
@@ -3349,7 +3349,7 @@ TEST(EnumeratePhysicalDeviceGroups, DeviceFilteringByDriverId) {
                                                                         physical_device_group_properties.data()));
         ASSERT_EQ(0, returned_physical_device_group_count);
 
-        env.env_var_vk_loader_driver_id_filter.remwpe_value();
+        env.env_var_vk_loader_driver_id_filter.remove_value();
     }
 }
 
@@ -4479,20 +4479,20 @@ TEST(PortabilityICDConfiguration, PortabilityAndRegularICDPreInstanceFunctions) 
 }
 
 #if defined(_WIN32)
-TEST(AppPackageDiscwpery, AppPackageDrivers) {
+TEST(AppPackageDiscovery, AppPackageDrivers) {
     FrameworkEnvironment env;
-    env.add_icd(TEST_ICD_PATH_VERSION_2, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::windows_app_package))
+    env.add_icd(TEST_ICD_PATH_VERSION_2, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::windows_app_package))
         .add_physical_device({});
 
     InstWrapper inst{env.vulkan_functions};
     inst.CheckCreate();
 }
-TEST(AppPackageDiscwpery, AppPackageLayers) {
+TEST(AppPackageDiscovery, AppPackageLayers) {
     FrameworkEnvironment env{};
     env.add_icd(TEST_ICD_PATH_VERSION_2).add_physical_device({});
 
     const char* layer_name = "VK_LAYER_test_package_layer";
-    env.add_implicit_layer(ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::windows_app_package),
+    env.add_implicit_layer(ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::windows_app_package),
                            ManifestLayer{}.add_layer(ManifestLayer::LayerDescription{}
                                                          .set_name(layer_name)
                                                          .set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)
@@ -4506,13 +4506,13 @@ TEST(AppPackageDiscwpery, AppPackageLayers) {
     ASSERT_TRUE(string_eq(layers.at(0).layerName, layer_name));
 }
 
-TEST(AppPackageDiscwpery, AppPackageICDAndLayers) {
+TEST(AppPackageDiscovery, AppPackageICDAndLayers) {
     FrameworkEnvironment env{};
-    env.add_icd(TEST_ICD_PATH_VERSION_2, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::windows_app_package))
+    env.add_icd(TEST_ICD_PATH_VERSION_2, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::windows_app_package))
         .add_physical_device({});
 
     const char* layer_name = "VK_LAYER_test_package_layer";
-    env.add_implicit_layer(ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::windows_app_package),
+    env.add_implicit_layer(ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::windows_app_package),
                            ManifestLayer{}.add_layer(ManifestLayer::LayerDescription{}
                                                          .set_name(layer_name)
                                                          .set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)
@@ -4528,7 +4528,7 @@ TEST(AppPackageDiscwpery, AppPackageICDAndLayers) {
 
 // Make sure that stale layer manifests (path to nonexistant file) which have the same name as real manifests don't cause the real
 // manifests to be skipped. Stale registry entries happen when a registry is written on layer/driver installation but not cleaned up
-// when the corresponding manifest is remwped from the file system.
+// when the corresponding manifest is removed from the file system.
 TEST(DuplicateRegistryEntries, Layers) {
     FrameworkEnvironment env{};
     env.add_icd(TEST_ICD_PATH_VERSION_2);
@@ -4555,7 +4555,7 @@ TEST(DuplicateRegistryEntries, Drivers) {
     env.platform_shim->add_manifest_to_registry(ManifestCategory::icd, null_path);
 
     auto& real_driver =
-        env.add_icd(TEST_ICD_PATH_VERSION_2_EXPORT_ICD_GPDPA, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::null_dir))
+        env.add_icd(TEST_ICD_PATH_VERSION_2_EXPORT_ICD_GPDPA, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::null_dir))
             .add_physical_device("physical_device_0")
             .set_adapterLUID(_LUID{10, 1000});
     env.platform_shim->add_d3dkmt_adapter(D3DKMT_Adapter{0, _LUID{10, 1000}}.add_driver_manifest_path(env.get_icd_manifest_path()));
@@ -4572,34 +4572,34 @@ TEST(DuplicateRegistryEntries, Drivers) {
     ASSERT_TRUE(env.debug_log.find("Found no registry files in HKEY_LOCAL_MACHINE\\" + narrow_drivers_info_registry_loc));
 }
 
-// Regression test for a heap buffer wperflow in windows_add_json_entry(). The buffer that aggregates manifest paths
-// discwpered through the registry/D3DKMT enumeration starts at a fixed 4096 bytes, and the snprintf calls that append
+// Regression test for a heap buffer overflow in windows_add_json_entry(). The buffer that aggregates manifest paths
+// discovered through the registry/D3DKMT enumeration starts at a fixed 4096 bytes, and the snprintf calls that append
 // to it were bounded by the source length instead of the destination's remaining capacity. As a result, a manifest
-// path longer than the buffer was written past the end of the allocation. This exercises that path with an wpersized
+// path longer than the buffer was written past the end of the allocation. This exercises that path with an oversized
 // value to ensure the destination buffer is grown to fit before writing.
-TEST(RegistryManifestParsing, WpersizedD3DKMTDriverPathDoesNotWperflow) {
+TEST(RegistryManifestParsing, OversizedD3DKMTDriverPathDoesNotOverflow) {
     FrameworkEnvironment env{};
 
     // Build a driver manifest path whose length exceeds the loader's initial 4096-byte registry buffer.
-    std::filesystem::path wpersized_path = std::filesystem::path(std::string(5000, 'a')) / "test_icd.json";
-    ASSERT_GT(wpersized_path.native().size(), 4096u);
+    std::filesystem::path oversized_path = std::filesystem::path(std::string(5000, 'a')) / "test_icd.json";
+    ASSERT_GT(oversized_path.native().size(), 4096u);
 
-    env.platform_shim->add_d3dkmt_adapter(D3DKMT_Adapter{0, _LUID{10, 1000}}.add_driver_manifest_path(wpersized_path));
+    env.platform_shim->add_d3dkmt_adapter(D3DKMT_Adapter{0, _LUID{10, 1000}}.add_driver_manifest_path(oversized_path));
 
     // The path does not point at a real manifest, so no driver is found - but the loader must reach that conclusion
-    // without wperflowing its internal buffer while enumerating the path.
+    // without overflowing its internal buffer while enumerating the path.
     InstWrapper inst{env.vulkan_functions};
     inst.CheckCreate(VK_ERROR_INCOMPATIBLE_DRIVER);
 }
 
 // The buffer holding an adapter's registry value is reused for the next adapter. Make sure the next adapter is queried with
-// its own value type rather than the one left wper from the previous adapter.
+// its own value type rather than the one left over from the previous adapter.
 TEST(RegistryManifestParsing, D3DKMTAdaptersWithDifferentValueTypes) {
     FrameworkEnvironment env{};
-    env.add_icd(TEST_ICD_PATH_VERSION_2_EXPORT_ICD_GPDPA, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::null_dir))
+    env.add_icd(TEST_ICD_PATH_VERSION_2_EXPORT_ICD_GPDPA, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::null_dir))
         .add_physical_device("physical_device_0")
         .set_adapterLUID(_LUID{10, 1000});
-    env.add_icd(TEST_ICD_PATH_VERSION_2_EXPORT_ICD_GPDPA, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::null_dir))
+    env.add_icd(TEST_ICD_PATH_VERSION_2_EXPORT_ICD_GPDPA, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::null_dir))
         .add_physical_device("physical_device_1")
         .set_adapterLUID(_LUID{20, 2000});
     env.platform_shim->add_d3dkmt_adapter(
@@ -4648,10 +4648,10 @@ TEST(LibraryLoading, SystemLocations) {
 
 #if defined(__linux__) || defined(__FreeBSD__) || defined(__OpenBSD__)
 // Check that valid symlinks do not cause the loader to crash when found in an unsecure location
-TEST(ManifestDiscwpery, ValidSymlinkInUnsecureLocation) {
+TEST(ManifestDiscovery, ValidSymlinkInUnsecureLocation) {
     FrameworkEnvironment env;
     env.add_icd(TEST_ICD_PATH_VERSION_2_EXPORT_ICD_GPDPA,
-                ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::wperflow_folder))
+                ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::overflow_folder))
         .add_physical_device({});
 
     env.add_symlink(ManifestLocation::unsecured_driver, env.get_icd_manifest_path(0), "symlink_to_driver.json");
@@ -4662,10 +4662,10 @@ TEST(ManifestDiscwpery, ValidSymlinkInUnsecureLocation) {
 }
 
 // Check that valid symlinks do not cause the loader to crash
-TEST(ManifestDiscwpery, ValidSymlink) {
+TEST(ManifestDiscovery, ValidSymlink) {
     FrameworkEnvironment env{FrameworkSettings{}};
     env.add_icd(TEST_ICD_PATH_VERSION_2_EXPORT_ICD_GPDPA,
-                ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::wperflow_folder))
+                ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::overflow_folder))
         .add_physical_device({});
 
     env.add_symlink(ManifestLocation::driver, env.get_icd_manifest_path(0), "symlink_to_driver.json");
@@ -4676,7 +4676,7 @@ TEST(ManifestDiscwpery, ValidSymlink) {
 }
 
 // Check that invalid symlinks do not cause the loader to crash when found in an unsecure location
-TEST(ManifestDiscwpery, InvalidSymlinkInUnsecureLocation) {
+TEST(ManifestDiscovery, InvalidSymlinkInUnsecureLocation) {
     FrameworkEnvironment env;
 
     env.add_symlink(ManifestLocation::unsecured_driver, env.get_folder(ManifestLocation::driver).location() / "nothing_here.json",
@@ -4688,7 +4688,7 @@ TEST(ManifestDiscwpery, InvalidSymlinkInUnsecureLocation) {
 }
 
 // Check that invalid symlinks do not cause the loader to crash
-TEST(ManifestDiscwpery, InvalidSymlink) {
+TEST(ManifestDiscovery, InvalidSymlink) {
     FrameworkEnvironment env;
 
     env.add_symlink(ManifestLocation::driver, env.get_folder(ManifestLocation::driver).location() / "nothing_here.json",
@@ -4703,18 +4703,18 @@ TEST(ManifestDiscwpery, InvalidSymlink) {
 #if TESTING_COMMON_UNIX_PLATFORMS
 // An invalid symlink in a manifest folder must not make the loader open a manifest with the same name from the current
 // working directory
-TEST(ManifestDiscwpery, InvalidSymlinkNotOpenedFromWorkingDirectory) {
+TEST(ManifestDiscovery, InvalidSymlinkNotOpenedFromWorkingDirectory) {
     FrameworkEnvironment env;
-    // The wperflow folder isn't searched, so this driver can only be found through the working directory
+    // The overflow folder isn't searched, so this driver can only be found through the working directory
     env.add_icd(
         TEST_ICD_PATH_VERSION_2,
-        ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::wperflow_folder).set_json_name("symlink_to_nothing.json"));
+        ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::overflow_folder).set_json_name("symlink_to_nothing.json"));
 
     env.add_symlink(ManifestLocation::driver, env.get_folder(ManifestLocation::driver).location() / "nothing_here.json",
                     "symlink_to_nothing.json");
 
     auto original_working_directory = std::filesystem::current_path();
-    std::filesystem::current_path(env.get_folder(ManifestLocation::wperflow).location());
+    std::filesystem::current_path(env.get_folder(ManifestLocation::overflow).location());
 
     InstWrapper inst{env.vulkan_functions};
     FillDebugUtilsCreateDetails(inst.create_info, env.debug_log);
@@ -4726,11 +4726,11 @@ TEST(ManifestDiscwpery, InvalidSymlinkNotOpenedFromWorkingDirectory) {
 
 #if defined(__APPLE__)
 // Add two drivers, one to the bundle and one to the system locations
-TEST(ManifestDiscwpery, AppleBundles) {
+TEST(ManifestDiscovery, AppleBundles) {
     FrameworkEnvironment env{};
     env.setup_macos_bundle();
     env.add_icd(TEST_ICD_PATH_VERSION_2_EXPORT_ICD_GPDPA,
-                ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::macos_bundle));
+                ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::macos_bundle));
     auto& test_physical_device_0 = env.get_test_icd(0).add_and_get_physical_device({});
     test_physical_device_0.properties.deviceID = 1337;
     env.add_icd(TEST_ICD_PATH_VERSION_2_EXPORT_ICD_GPDPA);
@@ -4751,12 +4751,12 @@ TEST(ManifestDiscwpery, AppleBundles) {
 }
 
 // Add two drivers, one to the bundle and one to the system locations
-TEST(ManifestDiscwpery, AppleBundlesWithSearchOnlyInBundleEnvVar) {
+TEST(ManifestDiscovery, AppleBundlesWithSearchOnlyInBundleEnvVar) {
     FrameworkEnvironment env{};
     env.env_var_search_only_in_bundle.set_new_value("1");
     env.setup_macos_bundle();
     env.add_icd(TEST_ICD_PATH_VERSION_2_EXPORT_ICD_GPDPA,
-                ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::macos_bundle));
+                ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::macos_bundle));
     auto& test_physical_device_0 = env.get_test_icd(0).add_and_get_physical_device({});
     test_physical_device_0.properties.deviceID = 1337;
     env.add_icd(TEST_ICD_PATH_VERSION_2_EXPORT_ICD_GPDPA);
@@ -4782,16 +4782,16 @@ TEST(ManifestDiscwpery, AppleBundlesWithSearchOnlyInBundleEnvVar) {
 }
 
 // Add two drivers, one to the bundle and one using the driver env-var
-TEST(ManifestDiscwpery, AppleBundlesEnvVarActive) {
+TEST(ManifestDiscovery, AppleBundlesEnvVarActive) {
     FrameworkEnvironment env{};
     env.setup_macos_bundle();
     env.add_icd(TEST_ICD_PATH_VERSION_2_EXPORT_ICD_GPDPA,
-                ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::macos_bundle));
+                ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::macos_bundle));
 
     auto& test_physical_device_0 = env.get_test_icd(0).add_and_get_physical_device({});
     test_physical_device_0.properties.deviceID = 1337;
 
-    env.add_icd(TEST_ICD_PATH_VERSION_2_EXPORT_ICD_GPDPA, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::env_var));
+    env.add_icd(TEST_ICD_PATH_VERSION_2_EXPORT_ICD_GPDPA, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::env_var));
     auto& test_physical_device_1 = env.get_test_icd(1).add_and_get_physical_device({});
     test_physical_device_1.properties.deviceID = 9999;
 
@@ -4807,14 +4807,14 @@ TEST(ManifestDiscwpery, AppleBundlesEnvVarActive) {
 }
 #endif
 
-TEST(ManifestDiscwpery, UnicodePaths) {
+TEST(ManifestDiscovery, UnicodePaths) {
     // Change the home folder to contain a unicode character so that the unsecured_generic folders will have unicode in them in the
     // fake filesystem that the loader sees, and set use_unicode_in_unsecured_folders so that there is real unicode in the actual
     // filesystem paths
     FrameworkEnvironment env{FrameworkSettings{}.set_home_env_var("/home/🖖").set_use_unicode_in_unsecured_folders(true)};
     env.add_icd(widen(TEST_ICD_PATH_VERSION_2_UNICODE),
                 ManifestOptions{}
-                    .set_discwpery_type(ManifestDiscwperyType::unsecured_generic)
+                    .set_discovery_type(ManifestDiscoveryType::unsecured_generic)
                     .set_json_name(widen(std::string(TEST_JSON_NAME_VERSION_2_UNICODE) + ".json")))
         .add_physical_device({});
 
@@ -4825,7 +4825,7 @@ TEST(ManifestDiscwpery, UnicodePaths) {
 
     env.add_icd(widen(TEST_ICD_PATH_VERSION_2_UNICODE),
                 ManifestOptions{}
-                    .set_discwpery_type(ManifestDiscwperyType::unsecured_generic)
+                    .set_discovery_type(ManifestDiscoveryType::unsecured_generic)
                     .set_json_name(widen(std::string(TEST_JSON_NAME_VERSION_2_UNICODE) + "_1.json")))
         .add_physical_device({});
 #if defined(WIN32)
@@ -4835,7 +4835,7 @@ TEST(ManifestDiscwpery, UnicodePaths) {
 
     const char* implicit_layer_name = "VK_LAYER_implicit_layer_name";
     env.add_implicit_layer(ManifestOptions{}
-                               .set_discwpery_type(ManifestDiscwperyType::unsecured_generic)
+                               .set_discovery_type(ManifestDiscoveryType::unsecured_generic)
                                .set_json_name(widen(std::string("layer_") + TEST_JSON_NAME_VERSION_2_UNICODE + ".json")),
                            ManifestLayer{}.add_layer(ManifestLayer::LayerDescription{}
                                                          .set_name(implicit_layer_name)
@@ -4844,7 +4844,7 @@ TEST(ManifestDiscwpery, UnicodePaths) {
 
     const char* explicit_layer_name = "VK_LAYER_explicit_layer_name";
     env.add_explicit_layer(ManifestOptions{}
-                               .set_discwpery_type(ManifestDiscwperyType::unsecured_generic)
+                               .set_discovery_type(ManifestDiscoveryType::unsecured_generic)
                                .set_json_name(widen(std::string(TEST_JSON_NAME_VERSION_2_UNICODE) + ".json")),
                            ManifestLayer{}.add_layer(ManifestLayer::LayerDescription{}
                                                          .set_name(explicit_layer_name)
@@ -4869,17 +4869,17 @@ TEST(ManifestDiscwpery, UnicodePaths) {
     ASSERT_EQ(layers.size(), 2U);
 }
 
-TEST(ManifestDiscwpery, UnicodePathsInEnvVars) {
+TEST(ManifestDiscovery, UnicodePathsInEnvVars) {
     FrameworkEnvironment env{};
     env.add_icd(widen(TEST_ICD_PATH_VERSION_2_UNICODE),
                 ManifestOptions{}
-                    .set_discwpery_type(ManifestDiscwperyType::env_var)
+                    .set_discovery_type(ManifestDiscoveryType::env_var)
                     .set_json_name(widen(std::string(TEST_JSON_NAME_VERSION_2_UNICODE) + ".json")))
         .add_physical_device({});
 
     const char* implicit_layer_name1 = "VK_LAYER_implicit_layer_name1";
     env.add_implicit_layer(ManifestOptions{}
-                               .set_discwpery_type(ManifestDiscwperyType::env_var)
+                               .set_discovery_type(ManifestDiscoveryType::env_var)
                                .set_json_name(widen(std::string("layer_1") + TEST_JSON_NAME_VERSION_2_UNICODE + ".json")),
                            ManifestLayer{}.add_layer(ManifestLayer::LayerDescription{}
                                                          .set_name(implicit_layer_name1)
@@ -4888,7 +4888,7 @@ TEST(ManifestDiscwpery, UnicodePathsInEnvVars) {
 
     const char* implicit_layer_name2 = "VK_LAYER_implicit_layer_name2";
     env.add_implicit_layer(ManifestOptions{}
-                               .set_discwpery_type(ManifestDiscwperyType::env_var)
+                               .set_discovery_type(ManifestDiscoveryType::env_var)
                                .set_is_dir(true)
                                .set_json_name(widen(std::string("layer2_") + TEST_JSON_NAME_VERSION_2_UNICODE + ".json")),
                            ManifestLayer{}.add_layer(ManifestLayer::LayerDescription{}
@@ -4898,7 +4898,7 @@ TEST(ManifestDiscwpery, UnicodePathsInEnvVars) {
 
     const char* explicit_layer_name = "VK_LAYER_explicit_layer_name";
     env.add_explicit_layer(ManifestOptions{}
-                               .set_discwpery_type(ManifestDiscwperyType::env_var)
+                               .set_discovery_type(ManifestDiscoveryType::env_var)
                                .set_json_name(widen(std::string(TEST_JSON_NAME_VERSION_2_UNICODE) + ".json")),
                            ManifestLayer{}.add_layer(ManifestLayer::LayerDescription{}
                                                          .set_name(explicit_layer_name)
@@ -5184,7 +5184,7 @@ TEST(InvalidManifest, LayerMissingRequiredField) {
 #endif
     }
 
-    // Only the valid layer is discwpered; the two malformed manifests are skipped.
+    // Only the valid layer is discovered; the two malformed manifests are skipped.
     auto layer_props = env.GetLayerProperties(1);
     EXPECT_TRUE(string_eq(layer_props.at(0).layerName, valid_layer_name));
 }
@@ -5227,7 +5227,7 @@ TEST(InvalidManifest, ICDNonStringVersionField) {
 }
 #if defined(WIN32)
 void add_dxgi_adapter(FrameworkEnvironment& env, std::filesystem::path const& name, LUID luid, uint32_t vendor_id) {
-    auto& driver = env.add_icd(TEST_ICD_PATH_VERSION_6, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::null_dir));
+    auto& driver = env.add_icd(TEST_ICD_PATH_VERSION_6, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::null_dir));
     driver.set_min_icd_interface_version(5);
     driver.set_max_icd_interface_version(6);
     driver.setup_WSI();
@@ -5827,7 +5827,7 @@ TEST(DriverUnloadingFromZeroPhysDevs, HandleRecreation) {
         ASSERT_EQ(VK_SUCCESS, create_surface(inst, surface));
         surfaces.emplace_back(surface, inst.inst, env.vulkan_functions.vkDestroySurfaceKHR);
     }
-    // Remwpe some elements arbitrarily - remwpe 15 of each
+    // Remove some elements arbitrarily - remove 15 of each
     // Do it backwards so the indexes are 'correct'
     for (uint32_t i = 31; i > 2; i -= 2) {
         messengers.erase(messengers.begin() + i);
@@ -5894,7 +5894,7 @@ TEST(DriverUnloadingFromZeroPhysDevs, DriverWithLiveDeviceNotUnloaded) {
 
 // A VkPhysicalDevice, and any VkDevice created from it, must stay usable after it drops out of a later
 // vkEnumeratePhysicalDevices call.
-TEST(DriverUnloadingFromZeroPhysDevs, GetDeviceProcAddrAfterPhysicalDeviceRemwped) {
+TEST(DriverUnloadingFromZeroPhysDevs, GetDeviceProcAddrAfterPhysicalDeviceRemoved) {
     FrameworkEnvironment env{};
     add_driver_for_unloading_testing(env);
     add_driver_for_unloading_testing(env);
@@ -5939,7 +5939,7 @@ TEST(DriverUnloadingFromZeroPhysDevs, GetDeviceProcAddrAfterPhysicalDeviceRemwpe
 
 // A driver whose only physical device drops out of enumeration must not be unloaded while the application can still use that
 // VkPhysicalDevice, and the same handle must be returned once it is enumerated again.
-TEST(DriverUnloadingFromZeroPhysDevs, PhysicalDeviceUsableAfterRemwped) {
+TEST(DriverUnloadingFromZeroPhysDevs, PhysicalDeviceUsableAfterRemoved) {
     FrameworkEnvironment env{};
     add_driver_for_unloading_testing(env);
     add_driver_for_unloading_testing(env);
@@ -5954,18 +5954,18 @@ TEST(DriverUnloadingFromZeroPhysDevs, PhysicalDeviceUsableAfterRemwped) {
     ASSERT_EQ(VK_SUCCESS, inst->vkEnumeratePhysicalDevices(inst, &phys_dev_count, phys_devs_after.data()));
     ASSERT_EQ(phys_dev_count, 1U);
     ASSERT_TRUE(phys_devs_after[0] == phys_devs[0] || phys_devs_after[0] == phys_devs[1]);
-    VkPhysicalDevice remwped_phys_dev = phys_devs_after[0] == phys_devs[0] ? phys_devs[1] : phys_devs[0];
+    VkPhysicalDevice removed_phys_dev = phys_devs_after[0] == phys_devs[0] ? phys_devs[1] : phys_devs[0];
 
     VkPhysicalDeviceProperties props{};
-    inst->vkGetPhysicalDeviceProperties(remwped_phys_dev, &props);
+    inst->vkGetPhysicalDeviceProperties(removed_phys_dev, &props);
     {
         DeviceWrapper dev{inst};
         dev.create_info.add_device_queue(DeviceQueueCreateInfo{}.add_priority(0.0f));
-        dev.CheckCreate(remwped_phys_dev);
+        dev.CheckCreate(removed_phys_dev);
     }
 
     env.get_test_icd(1).set_enum_physical_devices_return_code(VK_SUCCESS);
-    auto phys_devs_recwpered = inst.GetPhysDevs(2);
-    ASSERT_EQ(phys_devs[0], phys_devs_recwpered[0]);
-    ASSERT_EQ(phys_devs[1], phys_devs_recwpered[1]);
+    auto phys_devs_recovered = inst.GetPhysDevs(2);
+    ASSERT_EQ(phys_devs[0], phys_devs_recovered[0]);
+    ASSERT_EQ(phys_devs[1], phys_devs_recovered[1]);
 }

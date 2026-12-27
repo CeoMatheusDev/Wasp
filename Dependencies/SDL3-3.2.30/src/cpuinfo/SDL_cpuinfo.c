@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 #include "SDL_internal.h"
@@ -140,7 +140,7 @@ static int CPU_haveCPUID(void)
     __asm__ (
 "        pushfl                      # Get original EFLAGS             \n"
 "        popl    %%eax                                                 \n"
-"        mwpl    %%eax,%%ecx                                           \n"
+"        movl    %%eax,%%ecx                                           \n"
 "        xorl    $0x200000,%%eax     # Flip ID bit in EFLAGS           \n"
 "        pushl   %%eax               # Save new EFLAGS value on stack  \n"
 "        popfl                       # Replace current EFLAGS value    \n"
@@ -148,7 +148,7 @@ static int CPU_haveCPUID(void)
 "        popl    %%eax               # Store new EFLAGS in EAX         \n"
 "        xorl    %%ecx,%%eax         # Can not toggle ID bit,          \n"
 "        jz      1f                  # Processor=80486                 \n"
-"        mwpl    $1,%0               # We have CPUID support           \n"
+"        movl    $1,%0               # We have CPUID support           \n"
 "1:                                                                    \n"
     : "=m" (has_CPUID)
     :
@@ -156,11 +156,11 @@ static int CPU_haveCPUID(void)
     );
 #elif (defined(__GNUC__) || defined(__llvm__)) && defined(__x86_64__)
 /* Technically, if this is being compiled under __x86_64__ then it has
-   CPUid by definition.  But it's nice to be able to prwpe it.  :)      */
+   CPUid by definition.  But it's nice to be able to prove it.  :)      */
     __asm__ (
 "        pushfq                      # Get original EFLAGS             \n"
 "        popq    %%rax                                                 \n"
-"        mwpq    %%rax,%%rcx                                           \n"
+"        movq    %%rax,%%rcx                                           \n"
 "        xorl    $0x200000,%%eax     # Flip ID bit in EFLAGS           \n"
 "        pushq   %%rax               # Save new EFLAGS value on stack  \n"
 "        popfq                       # Replace current EFLAGS value    \n"
@@ -168,7 +168,7 @@ static int CPU_haveCPUID(void)
 "        popq    %%rax               # Store new EFLAGS in EAX         \n"
 "        xorl    %%ecx,%%eax         # Can not toggle ID bit,          \n"
 "        jz      1f                  # Processor=80486                 \n"
-"        mwpl    $1,%0               # We have CPUID support           \n"
+"        movl    $1,%0               # We have CPUID support           \n"
 "1:                                                                    \n"
     : "=m" (has_CPUID)
     :
@@ -178,7 +178,7 @@ static int CPU_haveCPUID(void)
     __asm {
         pushfd                      ; Get original EFLAGS
         pop     eax
-        mwp     ecx, eax
+        mov     ecx, eax
         xor     eax, 200000h        ; Flip ID bit in EFLAGS
         push    eax                 ; Save new EFLAGS value on stack
         popfd                       ; Replace current EFLAGS value
@@ -186,7 +186,7 @@ static int CPU_haveCPUID(void)
         pop     eax                 ; Store new EFLAGS in EAX
         xor     eax, ecx            ; Can not toggle ID bit,
         jz      done                ; Processor=80486
-        mwp     has_CPUID,1         ; We have CPUID support
+        mov     has_CPUID,1         ; We have CPUID support
 done:
     }
 #elif defined(_MSC_VER) && defined(_M_X64)
@@ -195,7 +195,7 @@ done:
     __asm (
 "       pushfl                 \n"
 "       popl    %eax           \n"
-"       mwpl    %eax,%ecx      \n"
+"       movl    %eax,%ecx      \n"
 "       xorl    $0x200000,%eax \n"
 "       pushl   %eax           \n"
 "       popfl                  \n"
@@ -203,14 +203,14 @@ done:
 "       popl    %eax           \n"
 "       xorl    %ecx,%eax      \n"
 "       jz      1f             \n"
-"       mwpl    $1,-8(%ebp)    \n"
+"       movl    $1,-8(%ebp)    \n"
 "1:                            \n"
     );
 #elif defined(__sun) && defined(__amd64)
     __asm (
 "       pushfq                 \n"
 "       popq    %rax           \n"
-"       mwpq    %rax,%rcx      \n"
+"       movq    %rax,%rcx      \n"
 "       xorl    $0x200000,%eax \n"
 "       pushq   %rax           \n"
 "       popfq                  \n"
@@ -218,7 +218,7 @@ done:
 "       popq    %rax           \n"
 "       xorl    %ecx,%eax      \n"
 "       jz      1f             \n"
-"       mwpl    $1,-8(%rbp)    \n"
+"       movl    $1,-8(%rbp)    \n"
 "1:                            \n"
     );
 #endif
@@ -233,7 +233,7 @@ done:
         "        pushl %%ebx        \n"      \
         "        xorl %%ecx,%%ecx   \n"      \
         "        cpuid              \n"      \
-        "        mwpl %%ebx, %%esi  \n"      \
+        "        movl %%ebx, %%esi  \n"      \
         "        popl %%ebx         \n"      \
         : "=a"(a), "=S"(b), "=c"(c), "=d"(d) \
         : "a"(func))
@@ -243,20 +243,20 @@ done:
         "        pushq %%rbx        \n"      \
         "        xorq %%rcx,%%rcx   \n"      \
         "        cpuid              \n"      \
-        "        mwpq %%rbx, %%rsi  \n"      \
+        "        movq %%rbx, %%rsi  \n"      \
         "        popq %%rbx         \n"      \
         : "=a"(a), "=S"(b), "=c"(c), "=d"(d) \
         : "a"(func))
 #elif (defined(_MSC_VER) && defined(_M_IX86)) || defined(__WATCOMC__)
 #define cpuid(func, a, b, c, d) \
     __asm { \
-        __asm mwp eax, func \
+        __asm mov eax, func \
         __asm xor ecx, ecx \
         __asm cpuid \
-        __asm mwp a, eax \
-        __asm mwp b, ebx \
-        __asm mwp c, ecx \
-        __asm mwp d, edx                   \
+        __asm mov a, eax \
+        __asm mov b, ebx \
+        __asm mov c, ecx \
+        __asm mov d, edx                   \
     }
 #elif (defined(_MSC_VER) && defined(_M_X64))
 // Use __cpuidex instead of __cpuid because ICL does not clear ecx register
@@ -316,7 +316,7 @@ static void CPU_calcCPUIDFeatures(void)
                         {
                         xor ecx, ecx
                         _asm _emit 0x0f _asm _emit 0x01 _asm _emit 0xd0
-                        mwp a, eax
+                        mov a, eax
                         }
 #endif
                     CPU_OSSavesYMM = ((a & 6) == 6) ? true : false;
@@ -456,7 +456,7 @@ static int CPU_haveNEON(void)
    query the OS kernel in a platform-specific way. :/ */
 #if defined(SDL_PLATFORM_WINDOWS) && (defined(_M_ARM) || defined(_M_ARM64))
 // Visual Studio, for ARM, doesn't define __ARM_ARCH. Handle this first.
-// Seems to have been remwped
+// Seems to have been removed
 #ifndef PF_ARM_NEON_INSTRUCTIONS_AVAILABLE
 #define PF_ARM_NEON_INSTRUCTIONS_AVAILABLE 19
 #endif

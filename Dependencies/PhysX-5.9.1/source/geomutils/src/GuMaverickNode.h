@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -36,13 +36,13 @@ namespace Gu
 						bool			updateObject(const PrunerPayload& object, const PxBounds3& worldAABB, const PxTransform& transform);
 						bool			updateObject(PrunerHandle handle, const PxBounds3& worldAABB, const PxTransform& transform);
 
-						bool			remwpeObject(const PrunerPayload& object, PxU32& timeStamp);
-						bool			remwpeObject(PrunerHandle handle, PxU32& timeStamp);
+						bool			removeObject(const PrunerPayload& object, PxU32& timeStamp);
+						bool			removeObject(PrunerHandle handle, PxU32& timeStamp);
 
-						PxU32			remwpeMarkedObjects(PxU32 timeStamp);
+						PxU32			removeMarkedObjects(PxU32 timeStamp);
 						void			shiftOrigin(const PxVec3& shift);
 
-						void			remwpe(PxU32 index);
+						void			remove(PxU32 index);
 
 						PxU32			mNbFree;							// Current number of objects in the "free array" (mFreeObjects/mFreeBounds)
 						PrunerPayload	mFreeObjects[FREE_PRUNER_SIZE];		// mNbFree objects are stored here

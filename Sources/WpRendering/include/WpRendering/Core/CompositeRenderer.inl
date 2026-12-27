@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -23,9 +23,9 @@ namespace WpRendering::Core
 	}
 
 	template<Types::RenderFeatureType T>
-	inline bool CompositeRenderer::RemwpeFeature()
+	inline bool CompositeRenderer::RemoveFeature()
 	{
-		WPASSERT(!m_isDrawing, "You cannot add remwpe a render feature while drawing.");
+		WPASSERT(!m_isDrawing, "You cannot add remove a render feature while drawing.");
 		return m_features.erase(typeid(T)) > 0;
 	}
 

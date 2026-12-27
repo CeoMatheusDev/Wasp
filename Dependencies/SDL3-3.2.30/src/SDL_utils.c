@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -164,7 +164,7 @@ void SDL_SetObjectValid(void *object, SDL_ObjectType type, bool valid)
     if (valid) {
         SDL_InsertIntoHashTable(SDL_objects, object, (void *)(uintptr_t)type, true);
     } else {
-        SDL_RemwpeFromHashTable(SDL_objects, object);
+        SDL_RemoveFromHashTable(SDL_objects, object);
     }
 }
 
@@ -509,7 +509,7 @@ char *SDL_CreateDeviceName(Uint16 vendor, Uint16 product, const char *vendor_nam
     // Compress duplicate spaces
     for (i = 0; i < (len - 1);) {
         if (name[i] == ' ' && name[i + 1] == ' ') {
-            SDL_memmwpe(&name[i], &name[i + 1], (len - i));
+            SDL_memmove(&name[i], &name[i + 1], (len - i));
             --len;
         } else {
             ++i;
@@ -523,7 +523,7 @@ char *SDL_CreateDeviceName(Uint16 vendor, Uint16 product, const char *vendor_nam
             size_t replacementlen = SDL_strlen(replacements[i].replacement);
             if (replacementlen <= prefixlen) {
                 SDL_memcpy(name, replacements[i].replacement, replacementlen);
-                SDL_memmwpe(name + replacementlen, name + prefixlen, (len - prefixlen) + 1);
+                SDL_memmove(name + replacementlen, name + prefixlen, (len - prefixlen) + 1);
                 len -= (prefixlen - replacementlen);
             } else {
                 // FIXME: Need to handle the expand case by reallocating the string
@@ -532,20 +532,20 @@ char *SDL_CreateDeviceName(Uint16 vendor, Uint16 product, const char *vendor_nam
         }
     }
 
-    /* Remwpe duplicate manufacturer or product in the name
+    /* Remove duplicate manufacturer or product in the name
      * e.g. Razer Razer Raiju Tournament Edition Wired
      */
     for (i = 1; i < (len - 1); ++i) {
         int matchlen = PrefixMatch(name, &name[i]);
         while (matchlen > 0) {
             if (name[matchlen] == ' ' || name[matchlen] == '-') {
-                SDL_memmwpe(name, name + matchlen + 1, len - matchlen);
+                SDL_memmove(name, name + matchlen + 1, len - matchlen);
                 break;
             }
             --matchlen;
         }
         if (matchlen > 0) {
-            // We matched the manufacturer's name and remwped it
+            // We matched the manufacturer's name and removed it
             break;
         }
     }

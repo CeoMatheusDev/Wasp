@@ -164,12 +164,12 @@ PS_OUTPUT main()
    g_tTex2dmsu4a . GetDimensions(WidthU, HeightU, ElementsU, NumberOfSamplesU);
 
    // TODO: ***************************************************
-   // Change this to 1 to enable float wperloads when the HLSL
-   // function wperload resolution is fixed.
-#define WPERLOAD_FIX 0
+   // Change this to 1 to enable float overloads when the HLSL
+   // function overload resolution is fixed.
+#define OVERLOAD_FIX 0
 
-   // TODO: enable when function wperload resolution rules are fixed
-#if WPERLOAD_FIX
+   // TODO: enable when function overload resolution rules are fixed
+#if OVERLOAD_FIX
    // 1D, float tx, float params
    g_tTex1df4 . GetDimensions(WidthF);
    g_tTex1df4 . GetDimensions(6, WidthF, NumberOfLevelsF);
@@ -271,7 +271,7 @@ PS_OUTPUT main()
 
    // 2DMSArray, uint tx, uint params
    g_tTex2dmsu4a . GetDimensions(WidthF, HeightF, ElementsF, NumberOfSamplesF);
-#endif // WPERLOAD_FIX
+#endif // OVERLOAD_FIX
 
    psout.Color = 1.0;
    psout.Depth = 1.0;

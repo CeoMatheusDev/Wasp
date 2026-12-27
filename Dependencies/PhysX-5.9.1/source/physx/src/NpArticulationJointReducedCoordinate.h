@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -41,44 +41,44 @@ namespace physx
 		virtual										~NpArticulationJointReducedCoordinate();
 
 		// PxBase
-		virtual		void				release()	PX_WPERRIDE PX_FINAL;
+		virtual		void				release()	PX_OVERRIDE PX_FINAL;
 		//~PxBase
 
 		// PxArticulationJointReducedCoordinate
-		virtual     PxArticulationLink&	getParentArticulationLink() const PX_WPERRIDE PX_FINAL	{ return *mParent; }
-		virtual		void				setParentPose(const PxTransform& pose)	PX_WPERRIDE PX_FINAL;
-		virtual		PxTransform			getParentPose() const	PX_WPERRIDE PX_FINAL;
-		virtual     PxArticulationLink&	getChildArticulationLink() const	PX_WPERRIDE PX_FINAL	{ return *mChild; }
-		virtual		void				setChildPose(const PxTransform& pose)	PX_WPERRIDE PX_FINAL;
-		virtual		PxTransform			getChildPose() const	PX_WPERRIDE PX_FINAL;
-		virtual		void				setJointType(PxArticulationJointType::Enum jointType)	PX_WPERRIDE PX_FINAL;
-		virtual		PxArticulationJointType::Enum	getJointType() const	PX_WPERRIDE PX_FINAL;
-		virtual		void				setMotion(PxArticulationAxis::Enum axis, PxArticulationMotion::Enum motion)	PX_WPERRIDE PX_FINAL;
-		virtual		PxArticulationMotion::Enum	getMotion(PxArticulationAxis::Enum axis) const	PX_WPERRIDE PX_FINAL;
-		virtual		void				setLimitParams(PxArticulationAxis::Enum axis, const PxArticulationLimit& limit)	PX_WPERRIDE PX_FINAL;
-		virtual		PxArticulationLimit	getLimitParams(PxArticulationAxis::Enum axis) const	PX_WPERRIDE PX_FINAL;
-		virtual		void				setDriveParams(PxArticulationAxis::Enum axis, const PxArticulationDrive& drive)	PX_WPERRIDE PX_FINAL;
-		virtual		PxArticulationDrive	getDriveParams(PxArticulationAxis::Enum axis) const	PX_WPERRIDE PX_FINAL;
-		virtual		void				setDriveTarget(PxArticulationAxis::Enum axis, const PxReal target, bool autowake = true)	PX_WPERRIDE PX_FINAL;
-		virtual		PxReal				getDriveTarget(PxArticulationAxis::Enum axis) const	PX_WPERRIDE PX_FINAL;
-		virtual		void				setDriveVelocity(PxArticulationAxis::Enum axis, const PxReal targetVel, bool autowake = true)	PX_WPERRIDE PX_FINAL;
-		virtual		PxReal				getDriveVelocity(PxArticulationAxis::Enum axis) const	PX_WPERRIDE PX_FINAL;
-		virtual		void				setArmature(PxArticulationAxis::Enum axis, const PxReal armature)	PX_WPERRIDE PX_FINAL;
-		virtual		PxReal				getArmature(PxArticulationAxis::Enum axis) const	PX_WPERRIDE PX_FINAL;
-		virtual		void				setFrictionCoefficient(const PxReal coefficient)	PX_WPERRIDE PX_FINAL;
-		virtual		PxReal				getFrictionCoefficient() const	PX_WPERRIDE PX_FINAL;
-		virtual		void				setMaxJointVelocity(const PxReal maxJointV)	PX_WPERRIDE PX_FINAL;
-		virtual		PxReal				getMaxJointVelocity() const	PX_WPERRIDE PX_FINAL;
-		virtual		void				setMaxJointVelocity(PxArticulationAxis::Enum axis, const PxReal maxJointV)	PX_WPERRIDE PX_FINAL;
-		virtual		PxReal				getMaxJointVelocity(PxArticulationAxis::Enum axis) const	PX_WPERRIDE PX_FINAL;
-		virtual		void				setFrictionParams(PxArticulationAxis::Enum axis, const PxJointFrictionParams& jointFrictionParams) PX_WPERRIDE PX_FINAL;
-		virtual		PxJointFrictionParams	getFrictionParams(PxArticulationAxis::Enum axis) const PX_WPERRIDE PX_FINAL;
-		virtual		void				setJointPosition(PxArticulationAxis::Enum axis, const PxReal jointPos)	PX_WPERRIDE PX_FINAL;
-		virtual		PxReal				getJointPosition(PxArticulationAxis::Enum axis) const	PX_WPERRIDE PX_FINAL;
-		virtual		void				setJointVelocity(PxArticulationAxis::Enum axis, const PxReal jointVel)	PX_WPERRIDE PX_FINAL;
-		virtual		PxReal				getJointVelocity(PxArticulationAxis::Enum axis) const	PX_WPERRIDE PX_FINAL;
-		virtual		void				setName(const char* name)	PX_WPERRIDE	PX_FINAL;
-		virtual		const char*			getName() const	PX_WPERRIDE	PX_FINAL;
+		virtual     PxArticulationLink&	getParentArticulationLink() const PX_OVERRIDE PX_FINAL	{ return *mParent; }
+		virtual		void				setParentPose(const PxTransform& pose)	PX_OVERRIDE PX_FINAL;
+		virtual		PxTransform			getParentPose() const	PX_OVERRIDE PX_FINAL;
+		virtual     PxArticulationLink&	getChildArticulationLink() const	PX_OVERRIDE PX_FINAL	{ return *mChild; }
+		virtual		void				setChildPose(const PxTransform& pose)	PX_OVERRIDE PX_FINAL;
+		virtual		PxTransform			getChildPose() const	PX_OVERRIDE PX_FINAL;
+		virtual		void				setJointType(PxArticulationJointType::Enum jointType)	PX_OVERRIDE PX_FINAL;
+		virtual		PxArticulationJointType::Enum	getJointType() const	PX_OVERRIDE PX_FINAL;
+		virtual		void				setMotion(PxArticulationAxis::Enum axis, PxArticulationMotion::Enum motion)	PX_OVERRIDE PX_FINAL;
+		virtual		PxArticulationMotion::Enum	getMotion(PxArticulationAxis::Enum axis) const	PX_OVERRIDE PX_FINAL;
+		virtual		void				setLimitParams(PxArticulationAxis::Enum axis, const PxArticulationLimit& limit)	PX_OVERRIDE PX_FINAL;
+		virtual		PxArticulationLimit	getLimitParams(PxArticulationAxis::Enum axis) const	PX_OVERRIDE PX_FINAL;
+		virtual		void				setDriveParams(PxArticulationAxis::Enum axis, const PxArticulationDrive& drive)	PX_OVERRIDE PX_FINAL;
+		virtual		PxArticulationDrive	getDriveParams(PxArticulationAxis::Enum axis) const	PX_OVERRIDE PX_FINAL;
+		virtual		void				setDriveTarget(PxArticulationAxis::Enum axis, const PxReal target, bool autowake = true)	PX_OVERRIDE PX_FINAL;
+		virtual		PxReal				getDriveTarget(PxArticulationAxis::Enum axis) const	PX_OVERRIDE PX_FINAL;
+		virtual		void				setDriveVelocity(PxArticulationAxis::Enum axis, const PxReal targetVel, bool autowake = true)	PX_OVERRIDE PX_FINAL;
+		virtual		PxReal				getDriveVelocity(PxArticulationAxis::Enum axis) const	PX_OVERRIDE PX_FINAL;
+		virtual		void				setArmature(PxArticulationAxis::Enum axis, const PxReal armature)	PX_OVERRIDE PX_FINAL;
+		virtual		PxReal				getArmature(PxArticulationAxis::Enum axis) const	PX_OVERRIDE PX_FINAL;
+		virtual		void				setFrictionCoefficient(const PxReal coefficient)	PX_OVERRIDE PX_FINAL;
+		virtual		PxReal				getFrictionCoefficient() const	PX_OVERRIDE PX_FINAL;
+		virtual		void				setMaxJointVelocity(const PxReal maxJointV)	PX_OVERRIDE PX_FINAL;
+		virtual		PxReal				getMaxJointVelocity() const	PX_OVERRIDE PX_FINAL;
+		virtual		void				setMaxJointVelocity(PxArticulationAxis::Enum axis, const PxReal maxJointV)	PX_OVERRIDE PX_FINAL;
+		virtual		PxReal				getMaxJointVelocity(PxArticulationAxis::Enum axis) const	PX_OVERRIDE PX_FINAL;
+		virtual		void				setFrictionParams(PxArticulationAxis::Enum axis, const PxJointFrictionParams& jointFrictionParams) PX_OVERRIDE PX_FINAL;
+		virtual		PxJointFrictionParams	getFrictionParams(PxArticulationAxis::Enum axis) const PX_OVERRIDE PX_FINAL;
+		virtual		void				setJointPosition(PxArticulationAxis::Enum axis, const PxReal jointPos)	PX_OVERRIDE PX_FINAL;
+		virtual		PxReal				getJointPosition(PxArticulationAxis::Enum axis) const	PX_OVERRIDE PX_FINAL;
+		virtual		void				setJointVelocity(PxArticulationAxis::Enum axis, const PxReal jointVel)	PX_OVERRIDE PX_FINAL;
+		virtual		PxReal				getJointVelocity(PxArticulationAxis::Enum axis) const	PX_OVERRIDE PX_FINAL;
+		virtual		void				setName(const char* name)	PX_OVERRIDE	PX_FINAL;
+		virtual		const char*			getName() const	PX_OVERRIDE	PX_FINAL;
 		//~PxArticulationJointReducedCoordinate
 
 		PX_FORCE_INLINE	Sc::ArticulationJointCore&	getCore()		{ return mCore; }

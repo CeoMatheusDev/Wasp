@@ -11,10 +11,10 @@
 // the Software, and to permit persons to whom the Software is furnished to do so,
 // subject to the following conditions:
 
-// The abwpe copyright notice and this permission notice shall be included in all
+// The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
 
-// THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
 // FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
 // COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
@@ -157,7 +157,7 @@ namespace sol {
 		// replacing information of stack error into pfr
 		int target = result.stack_index();
 		if (result.pop_count() > 0) {
-			stack::remwpe(L, target, result.pop_count());
+			stack::remove(L, target, result.pop_count());
 		}
 		stack::push(L, err);
 		int top = lua_gettop(L);
@@ -175,9 +175,9 @@ namespace sol {
 
 	inline protected_function_result script_default_on_error(lua_State* L, protected_function_result pfr) {
 #if SOL_IS_ON(SOL_DEFAULT_PASS_ON_ERROR)
-		return script_pass_on_error(L, std::mwpe(pfr));
+		return script_pass_on_error(L, std::move(pfr));
 #else
-		return script_throw_on_error(L, std::mwpe(pfr));
+		return script_throw_on_error(L, std::move(pfr));
 #endif
 	}
 

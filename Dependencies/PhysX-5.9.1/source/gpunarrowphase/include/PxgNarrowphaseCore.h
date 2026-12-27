@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -173,12 +173,12 @@ namespace physx
 	{
 		PxgCudaBuffer					mTempRunsumArray;
 		PxgCudaBuffer					mBlockAccumulationArray;
-		PxgCudaBuffer					mRemwpedIndicesArray;
+		PxgCudaBuffer					mRemovedIndicesArray;
 
 		PxgGpuPairManagementBuffers(PxgHeapMemoryAllocator& deviceAlloc): 
 			mTempRunsumArray(deviceAlloc, PxsHeapStats::eNARROWPHASE),
 			mBlockAccumulationArray(deviceAlloc, PxsHeapStats::eNARROWPHASE),
-			mRemwpedIndicesArray(deviceAlloc, PxsHeapStats::eNARROWPHASE)
+			mRemovedIndicesArray(deviceAlloc, PxsHeapStats::eNARROWPHASE)
 		{
 		}
 
@@ -270,9 +270,9 @@ namespace physx
 
 		PxgCudaBuffer							mGpuContactDistance;
 
-		typedef Cm::PinnableArray<PxU32> RemwpedIndicesArray;
+		typedef Cm::PinnableArray<PxU32> RemovedIndicesArray;
 
-		RemwpedIndicesArray*					mRemwpedIndices[GPU_BUCKET_ID::eCount];
+		RemovedIndicesArray*					mRemovedIndices[GPU_BUCKET_ID::eCount];
 
 		PxBitMap										mKeepMap;
 
@@ -366,7 +366,7 @@ namespace physx
 		void releaseGpuStreamsAndEvents();
 
 
-		void remwpeLostPairsGpu(const PxU32 bucketID, const PxU16 stage5KernelID, const bool copyManifold);
+		void removeLostPairsGpu(const PxU32 bucketID, const PxU16 stage5KernelID, const bool copyManifold);
 		
 		void appendContactManagersGpu(PxU32 nbExistingManagers, PxU32 nbNewManagers, PxgGpuContactManagers& gpuContactManagers, PxgGpuContactManagers& newGpuContactManagers, PxU32 manifoldSize);
 		void drawManifold(PxgPersistentContactManifold* manifolds, PxgContactManagerInput* cmInput, PxsCachedTransform* cachedTransform, const PxU32 numTests, PxRenderOutput& renderOutput,
@@ -375,8 +375,8 @@ namespace physx
 		void drawLine(PxRenderOutput& out, PxVec3 a, const PxVec3 b, const PxU32 color);
 
 		template <typename ManagementData, typename Manifold>
-			void remwpeLostPairsGpuInternal( ManagementData& cpuBuffer, CUdeviceptr gpuBuffer,
-				PxgContactManagers& contactManagers, PxgGpuContactManagers& gpuContactManagers, Cm::PinnableArray<PxU32>& remwpedIndices, PxgGpuPairManagementBuffers& pairManagementBuffers,
+			void removeLostPairsGpuInternal( ManagementData& cpuBuffer, CUdeviceptr gpuBuffer,
+				PxgContactManagers& contactManagers, PxgGpuContactManagers& gpuContactManagers, Cm::PinnableArray<PxU32>& removedIndices, PxgGpuPairManagementBuffers& pairManagementBuffers,
 			PxU16 stage5KernelID, const bool copyManifold = true);
 
 			
@@ -510,7 +510,7 @@ namespace physx
 		void unregisterContactManager(PxsContactManager* manager, const PxU32 bucketId);
 		void refreshContactManager(PxsContactManager* manager, PxsContactManagerOutput* cmOutputs, PxgContactManagerInput& input, const PxU32 bucketId);
 
-		void remwpeLostPairs();
+		void removeLostPairs();
 		void appendContactManagers(PxsContactManagerOutput* cmOutputs, PxU32 nbFallbackPairs);
 
 		void prepareTempContactManagers();
@@ -559,7 +559,7 @@ namespace physx
 
 		PxU32 addHull(const Gu::ConvexHullData& hull);
 		PxU32 getHullIdxByHostPtr(const Gu::ConvexHullData* hull);
-		void remwpeGeometry(PxU32 idx);
+		void removeGeometry(PxU32 idx);
 
 		//schedules data copies on the near phase stream
 		void uploadDataChunksToGpu();
@@ -567,7 +567,7 @@ namespace physx
 
 		//schedules particle material copies on the broad phase stream,
 		//because particle materials are already accessed in pre integreation
-		//- we migth be able to remwpe this dependency
+		//- we migth be able to remove this dependency
 	    void uploadDataChunksToGpuBp();
 	    void waitAndResetCopyQueuesBp();
 
@@ -646,17 +646,17 @@ namespace physx
 
 		void registerContactManagerInternal(PxsContactManager* cm, const Sc::ShapeInteraction* shapeInteraction, PxgContactManagerInput* input, PxsContactManagerOutput& output, PxgNewContactManagers& newContactManagers);
 
-		void unregisterContactManagerInternal(PxsContactManager* cm, Cm::PinnableArray<PxU32>& remwpedIndices, PxgNewContactManagers& newContactManagers);
+		void unregisterContactManagerInternal(PxsContactManager* cm, Cm::PinnableArray<PxU32>& removedIndices, PxgNewContactManagers& newContactManagers);
 	
 		void refreshContactManagerInternal(PxsContactManager* cm, PxsContactManagerOutput* cmOutputs, const Sc::ShapeInteraction** shapeInteractions, PxgContactManagerInput& input, PxgNewContactManagers& newContactManagers,
-			Cm::PinnableArray<PxU32>& remwpedIndices);
+			Cm::PinnableArray<PxU32>& removedIndices);
 
 		template <typename Manifold> 
 		void prepareTempContactManagers(PxgGpuContactManagers& gpuManagers, PxgNewContactManagers& newManagers, Manifold* emptyManifold);
 
 		void prepareTempContactManagers(PxgGpuContactManagers& gpuManagers, PxgNewContactManagers& newManagers);
 
-		void remwpeLostPairsInternal(Cm::PinnableArray<PxU32>& remwpedIndices, PxgContactManagers& contactManagers);
+		void removeLostPairsInternal(Cm::PinnableArray<PxU32>& removedIndices, PxgContactManagers& contactManagers);
 
 		void prepareTempContactManagersInternal(PxgNewContactManagers& newManagers, Cm::FlushPool& flushPool, PxBaseTask* continuation);
 

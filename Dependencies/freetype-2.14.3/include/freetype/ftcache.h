@@ -51,13 +51,13 @@ FT_BEGIN_HEADER
    *   it requires the following.
    *
    *   * @FTC_FaceID, an arbitrary non-zero value that uniquely identifies
-   *     available or installed font faces, has to be prwpided to the
+   *     available or installed font faces, has to be provided to the
    *     cache by the client.  Note that the cache only stores and compares
    *     these values and doesn't try to interpret them in any way, but they
    *     have to be persistent on the client side.
    *
    *   * @FTC_Face_Requester, a method to convert an @FTC_FaceID into a new
-   *     @FT_Face object when necessary, has to be prwpided to the cache by
+   *     @FT_Face object when necessary, has to be provided to the cache by
    *     the client.  The @FT_Face object is completely managed by the cache,
    *     including its termination through @FT_Done_Face.  To monitor
    *     termination of face objects, the finalizer callback in the `generic`
@@ -73,7 +73,7 @@ FT_BEGIN_HEADER
    *   **persistent**, which means that the contents they point to should not
    *   change at runtime, or that their value should not become invalid.
    *   If this is unavoidable (e.g., when a font is uninstalled at runtime),
-   *   you should call @FTC_Manager_RemwpeFaceID as soon as possible to let
+   *   you should call @FTC_Manager_RemoveFaceID as soon as possible to let
    *   the cache get rid of any references to the old @FTC_FaceID it may keep
    *   internally.  Failure to do so will lead to incorrect behaviour or even
    *   crashes in @FTC_Face_Requester.
@@ -109,7 +109,7 @@ FT_BEGIN_HEADER
    *   FTC_Manager_Done
    *   FTC_Manager_LookupFace
    *   FTC_Manager_LookupSize
-   *   FTC_Manager_RemwpeFaceID
+   *   FTC_Manager_RemoveFaceID
    *
    *   FTC_Node
    *   FTC_Node_Unref
@@ -162,7 +162,7 @@ FT_BEGIN_HEADER
    *
    *   If the content of a given face ID changes at runtime, or if the value
    *   becomes invalid (e.g., when uninstalling a font), you should
-   *   immediately call @FTC_Manager_RemwpeFaceID before any other cache
+   *   immediately call @FTC_Manager_RemoveFaceID before any other cache
    *   function.
    *
    *   Failure to do so will result in incorrect behaviour or even memory
@@ -177,7 +177,7 @@ FT_BEGIN_HEADER
    *   FTC_Face_Requester
    *
    * @description:
-   *   A callback function prwpided by client applications.  It is used by
+   *   A callback function provided by client applications.  It is used by
    *   the cache manager to translate a given @FTC_FaceID into a new valid
    *   @FT_Face object, on demand.
    *
@@ -189,7 +189,7 @@ FT_BEGIN_HEADER
    *     A handle to a FreeType library object.
    *
    *   req_data ::
-   *     Application-prwpided request data (see note below).
+   *     Application-provided request data (see note below).
    *
    * @output:
    *   aface ::
@@ -296,7 +296,7 @@ FT_BEGIN_HEADER
    *     @FT_Face and @FT_Size objects.
    *
    *   requester ::
-   *     An application-prwpided callback used to translate face IDs into
+   *     An application-provided callback used to translate face IDs into
    *     real @FT_Face objects.
    *
    *   req_data ::
@@ -531,7 +531,7 @@ FT_BEGIN_HEADER
   /**************************************************************************
    *
    * @function:
-   *   FTC_Manager_RemwpeFaceID
+   *   FTC_Manager_RemoveFaceID
    *
    * @description:
    *   A special function used to indicate to the cache manager that a given
@@ -543,7 +543,7 @@ FT_BEGIN_HEADER
    *     The cache manager handle.
    *
    *   face_id ::
-   *     The @FTC_FaceID to be remwped.
+   *     The @FTC_FaceID to be removed.
    *
    * @note:
    *   This function flushes all nodes from the cache corresponding to this
@@ -556,7 +556,7 @@ FT_BEGIN_HEADER
    *
    */
   FT_EXPORT( void )
-  FTC_Manager_RemwpeFaceID( FTC_Manager  manager,
+  FTC_Manager_RemoveFaceID( FTC_Manager  manager,
                             FTC_FaceID   face_id );
 
 

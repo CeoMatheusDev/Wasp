@@ -10,10 +10,10 @@
  * sell copies of the Materials, and to permit persons to whom the Materials are
  * furnished to do so, subject to the following conditions:
  *
- * The abwpe copyright notice(s) and this permission notice shall be included in
+ * The above copyright notice(s) and this permission notice shall be included in
  * all copies or substantial portions of the Materials.
  *
- * THE MATERIALS ARE PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
  *
@@ -69,9 +69,9 @@ struct ManifestLayer {
             else  // default
                 return "INSTANCE";
         }
-        struct FunctionWperride {
+        struct FunctionOverride {
             BUILDER_VALUE(std::string, vk_func)
-            BUILDER_VALUE(std::string, wperride_name)
+            BUILDER_VALUE(std::string, override_name)
 
             void get_manifest_str(JsonWriter& writer) const;
         };
@@ -90,12 +90,12 @@ struct ManifestLayer {
         BUILDER_VALUE_WITH_DEFAULT(uint32_t, api_version, VK_API_VERSION_1_0)
         BUILDER_VALUE(uint32_t, implementation_version)
         BUILDER_VALUE(std::string, description)
-        BUILDER_VECTOR(FunctionWperride, functions, function)
+        BUILDER_VECTOR(FunctionOverride, functions, function)
         BUILDER_VECTOR(Extension, instance_extensions, instance_extension)
         BUILDER_VECTOR(Extension, device_extensions, device_extension)
         BUILDER_VALUE(std::string, enable_environment)
         BUILDER_VALUE(std::string, disable_environment)
-        BUILDER_VECTOR(FunctionWperride, pre_instance_functions, pre_instance_function)
+        BUILDER_VECTOR(FunctionOverride, pre_instance_functions, pre_instance_function)
         BUILDER_VALUE(std::string, library_arch)
 
         void get_manifest_str(JsonWriter& writer) const;

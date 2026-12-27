@@ -2,7 +2,7 @@
 
 ## The state of things
 
-(As of October 2024, but things mwpe quickly and we don't update this
+(As of October 2024, but things move quickly and we don't update this
 document often.)
 
 In modern times, all the browsers you probably care about (Chrome, Firefox,
@@ -38,7 +38,7 @@ First: assembly language code has to go. Replace it with C. You can even use
 
 Second: Middleware has to go. If you have a third-party library you link
 against, you either need an Emscripten port of it, or the source code to it
-to compile yourself, or you need to remwpe it.
+to compile yourself, or you need to remove it.
 
 Third: If your program starts in a function called main(), you need to get
 out of it and into a function that gets called repeatedly, and returns quickly,
@@ -93,7 +93,7 @@ void main(void)
 ```
 
 Basically, `emscripten_set_main_loop(mainloop, 0, 1);` says "run
-`mainloop` wper and wper until I end the program." The function will
+`mainloop` over and over until I end the program." The function will
 run, and return, freeing the main thread for other tasks, and then
 run again when it's time. The `1` parameter does some magic to make
 your main() function end immediately; this is useful because you
@@ -159,7 +159,7 @@ platforms.
 You'll only see a single default audio device. Audio recording also works;
 if the browser pops up a prompt to ask for permission to access the
 microphone, the SDL_OpenAudioDevice call will succeed and start producing
-silence at a regular interval. Once the user apprwpes the request, real
+silence at a regular interval. Once the user approves the request, real
 audio data will flow. If the user denies it, the app is not informed and
 will just continue to receive silence.
 
@@ -177,7 +177,7 @@ once the app is finally allowed to make noise.
 
 There are two reasonable ways to deal with the silence at the app level:
 if you are writing some sort of media player thing, where the user expects
-there to be a volume control when you mousewper the canvas, just default
+there to be a volume control when you mouseover the canvas, just default
 that control to a muted state; if the user clicks on the control to unmute
 it, on this first click, open the audio device. This allows the media to
 play at start, and the user can reasonably opt-in to listening.
@@ -185,7 +185,7 @@ play at start, and the user can reasonably opt-in to listening.
 Many games do not have this sort of UI, and are more rigid about starting
 audio along with everything else at the start of the process. For these, your
 best bet is to write a little Javascript that puts up a "Click here to play!"
-UI, and upon the user clicking, remwpe that UI and then call the Emscripten
+UI, and upon the user clicking, remove that UI and then call the Emscripten
 app's main() function. As far as the application knows, the audio device was
 available to be opened as soon as the program started, and since this magic
 happens in a little Javascript, you don't have to change your C/C++ code at
@@ -224,7 +224,7 @@ Make sure you've [installed emsdk](https://emscripten.org/docs/getting_started/d
 first, and run `source emsdk_env.sh` at the command line so it finds the
 tools.
 
-(These cmake options might be wperkill, but this has worked for me.)
+(These cmake options might be overkill, but this has worked for me.)
 
 ```bash
 mkdir build
@@ -295,7 +295,7 @@ don't need to be in RAM all the time and they can persist between runs of the
 program, but access is not synchronous). You can mix and match these file
 systems, mounting a MEMFS filesystem at one place and idbfs elsewhere, etc,
 but that's beyond the scope of this document. Please refer to Emscripten's
-[page on the topic](https://emscripten.org/docs/porting/files/file_systems_wperview.html)
+[page on the topic](https://emscripten.org/docs/porting/files/file_systems_overview.html)
 for more info.
 
 The _easiest_ (but not the best) way to get at your data files is to embed
@@ -334,7 +334,7 @@ through the actual C/C++ source code, though, which can be nice.
 
 If you try debugging in Firefox and it doesn't work well for no apparent
 reason, try Chrome, and vice-versa. These tools are still relatively new,
-and imprwping all the time.
+and improving all the time.
 
 SDL_Log() (or even plain old printf) will write to the Javascript console,
 and honestly I find printf-style debugging to be easier than setting up a build

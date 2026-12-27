@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -27,7 +27,7 @@ namespace WpUI::Widgets::Selection
 		ColorEdit(bool p_enableAlpha = false, const Types::Color& p_defaultColor = {});
 
 	protected:
-		void _Draw_Impl() wperride;
+		void _Draw_Impl() override;
 
 	public:
 		bool enableAlpha;

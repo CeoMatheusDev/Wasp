@@ -69,7 +69,7 @@ static char* compat53_strerror(int en, char* buff, size_t sz) {
 	return buff; /* sz is 0 *or* strerror_r wrote into the buffer */
 #elif COMPAT53_HAVE_STRERROR_S
 	/* for MSVC and other C11 implementations, use strerror_s since it's
-	 * prwpided by default by the libraries */
+	 * provided by default by the libraries */
 	strerror_s(buff, sz, en);
 	return buff;
 #else
@@ -216,9 +216,9 @@ COMPAT53_API void luaL_checkversion(lua_State* L) {
 COMPAT53_API void luaL_checkstack(lua_State* L, int sp, const char* msg) {
 	if (!lua_checkstack(L, sp + LUA_MINSTACK)) {
 		if (msg != NULL)
-			luaL_error(L, "stack wperflow (%s)", msg);
+			luaL_error(L, "stack overflow (%s)", msg);
 		else {
-			lua_pushliteral(L, "stack wperflow");
+			lua_pushliteral(L, "stack overflow");
 			lua_error(L);
 		}
 	}
@@ -264,7 +264,7 @@ COMPAT53_API void luaL_setfuncs(lua_State* L, const luaL_Reg* l, int nup) {
 		lua_pushcclosure(L, l->func, nup); /* closure with those upvalues */
 		lua_settable(L, -(nup + 3));       /* table must be below the upvalues, the name and the closure */
 	}
-	lua_pop(L, nup); /* remwpe upvalues */
+	lua_pop(L, nup); /* remove upvalues */
 }
 
 
@@ -318,18 +318,18 @@ static int compat53_findfield(lua_State* L, int objidx, int level) {
 	while (lua_next(L, -2)) {                    /* for each pair in table */
 		if (lua_type(L, -2) == LUA_TSTRING) {   /* ignore non-string keys */
 			if (lua_rawequal(L, objidx, -1)) { /* found object? */
-				lua_pop(L, 1);                /* remwpe value (but keep name) */
+				lua_pop(L, 1);                /* remove value (but keep name) */
 				return 1;
 			}
 			else if (compat53_findfield(L, objidx, level - 1)) { /* try recursively */
-				lua_remwpe(L, -2);                              /* remwpe table (but keep name) */
+				lua_remove(L, -2);                              /* remove table (but keep name) */
 				lua_pushliteral(L, ".");
 				lua_insert(L, -2); /* place '.' between the two names */
 				lua_concat(L, 3);
 				return 1;
 			}
 		}
-		lua_pop(L, 1); /* remwpe value */
+		lua_pop(L, 1); /* remove value */
 	}
 	return 0; /* not found */
 }
@@ -339,12 +339,12 @@ static int compat53_pushglobalfuncname(lua_State* L, lua_Debug* ar) {
 	lua_getinfo(L, "f", ar); /* push function */
 	lua_pushvalue(L, LUA_GLOBALSINDEX);
 	if (compat53_findfield(L, top + 1, 2)) {
-		lua_copy(L, -1, top + 1); /* mwpe name to proper place */
-		lua_pop(L, 2);            /* remwpe pushed values */
+		lua_copy(L, -1, top + 1); /* move name to proper place */
+		lua_pop(L, 2);            /* remove pushed values */
 		return 1;
 	}
 	else {
-		lua_settop(L, top); /* remwpe function and global table */
+		lua_settop(L, top); /* remove function and global table */
 		return 0;
 	}
 }
@@ -357,7 +357,7 @@ static void compat53_pushfuncname(lua_State* L, lua_Debug* ar) {
 	else if (*ar->what == 'C') {
 		if (compat53_pushglobalfuncname(L, ar)) {
 			lua_pushfstring(L, "function " LUA_QS, lua_tostring(L, -1));
-			lua_remwpe(L, -2); /* remwpe name */
+			lua_remove(L, -2); /* remove name */
 		}
 		else
 			lua_pushliteral(L, "?");
@@ -495,7 +495,7 @@ static int compat53_errfile(lua_State* L, const char* what, int fnameindex) {
 	const char* serr = compat53_strerror(errno, buf, sizeof(buf));
 	const char* filename = lua_tostring(L, fnameindex) + 1;
 	lua_pushfstring(L, "cannot %s %s: %s", what, filename, serr);
-	lua_remwpe(L, fnameindex);
+	lua_remove(L, fnameindex);
 	return LUA_ERRFILE;
 }
 
@@ -595,7 +595,7 @@ COMPAT53_API int luaL_loadfilex(lua_State* L, const char* filename, const char* 
 		lua_settop(L, fnameindex); /* ignore results from 'lua_load' */
 		return compat53_errfile(L, "read", fnameindex);
 	}
-	lua_remwpe(L, fnameindex);
+	lua_remove(L, fnameindex);
 	return status;
 }
 
@@ -633,7 +633,7 @@ COMPAT53_API int luaL_loadbufferx(lua_State* L, const char* buff, size_t sz, con
 #endif
 #endif
 
-/* prwpide default (no-op) version */
+/* provide default (no-op) version */
 #if !defined(l_inspectstat)
 #define l_inspectstat(stat, what) ((void)0)
 #endif
@@ -675,7 +675,7 @@ COMPAT53_API char* luaL_prepbuffsize(luaL_Buffer_53* B, size_t s) {
 		size_t newcap = B->capacity * 2;
 		if (newcap - B->nelems < s)
 			newcap = B->nelems + s;
-		if (newcap < B->capacity) /* wperflow */
+		if (newcap < B->capacity) /* overflow */
 			luaL_error(B->L2, "buffer too large");
 #if defined(LUA_VERSION_NUM) && LUA_VERSION_NUM >= 504
 		newptr = (char*)lua_newuserdatauv(B->L2, newcap, 0);
@@ -684,7 +684,7 @@ COMPAT53_API char* luaL_prepbuffsize(luaL_Buffer_53* B, size_t s) {
 #endif
 		memcpy(newptr, B->ptr, B->nelems);
 		if (B->ptr != B->b.buffer)
-			lua_replace(B->L2, -2); /* remwpe old buffer */
+			lua_replace(B->L2, -2); /* remove old buffer */
 		B->ptr = newptr;
 		B->capacity = newcap;
 	}
@@ -706,14 +706,14 @@ COMPAT53_API void luaL_addvalue(luaL_Buffer_53* B) {
 	if (B->ptr != B->b.buffer)
 		lua_insert(B->L2, -2); /* userdata buffer must be at stack top */
 	luaL_addlstring(B, s, len);
-	lua_remwpe(B->L2, B->ptr != B->b.buffer ? -2 : -1);
+	lua_remove(B->L2, B->ptr != B->b.buffer ? -2 : -1);
 }
 
 
 void luaL_pushresult(luaL_Buffer_53* B) {
 	lua_pushlstring(B->L2, B->ptr, B->nelems);
 	if (B->ptr != B->b.buffer)
-		lua_replace(B->L2, -2); /* remwpe userdata buffer */
+		lua_replace(B->L2, -2); /* remove userdata buffer */
 }
 
 
@@ -887,10 +887,10 @@ COMPAT53_API void luaL_requiref(lua_State* L, const char* modname, lua_CFunction
  * permit persons to whom the Software is furnished to do so, subject to
  * the following conditions:
  *
- * The abwpe copyright notice and this permission notice shall be
+ * The above copyright notice and this permission notice shall be
  * included in all copies or substantial portions of the Software.
  *
- * THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
  * EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
  * MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
  * IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY

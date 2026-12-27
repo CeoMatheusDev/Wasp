@@ -8,24 +8,24 @@ Copyright (c) 2006-2026, assimp team
 All rights reserved.
 
 Redistribution and use of this software in source and binary forms,
-with or without modification, are permitted prwpided that the following
+with or without modification, are permitted provided that the following
 conditions are met:
 
-* Redistributions of source code must retain the abwpe
+* Redistributions of source code must retain the above
   copyright notice, this list of conditions and the
   following disclaimer.
 
-* Redistributions in binary form must reproduce the abwpe
+* Redistributions in binary form must reproduce the above
   copyright notice, this list of conditions and the
   following disclaimer in the documentation and/or other
-  materials prwpided with the distribution.
+  materials provided with the distribution.
 
 * Neither the name of the assimp team, nor the names of its
   contributors may be used to endorse or promote products
   derived from this software without specific prior
   written permission of the assimp team.
 
-THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
 A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
@@ -52,7 +52,7 @@ using namespace Assimp;
 
 // ------------------------------------------------------------------------------------------------
 // Constructor to be privately used by Importer
-SortByPTypeProcess::SortByPTypeProcess() : mConfigRemwpeMeshes(0) {}
+SortByPTypeProcess::SortByPTypeProcess() : mConfigRemoveMeshes(0) {}
 
 // ------------------------------------------------------------------------------------------------
 // Returns whether the processing step is present in the given flag field.
@@ -62,7 +62,7 @@ bool SortByPTypeProcess::IsActive(unsigned int pFlags) const {
 
 // ------------------------------------------------------------------------------------------------
 void SortByPTypeProcess::SetupProperties(const Importer *pImp) {
-    mConfigRemwpeMeshes = pImp->GetPropertyInteger(AI_CONFIG_PP_SBP_REMWPE, 0);
+    mConfigRemoveMeshes = pImp->GetPropertyInteger(AI_CONFIG_PP_SBP_REMOVE, 0);
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -162,7 +162,7 @@ void SortByPTypeProcess::Execute(aiScene *pScene) {
         }
 
         if (1 == num) {
-            if (!(mConfigRemwpeMeshes & mesh->mPrimitiveTypes)) {
+            if (!(mConfigRemoveMeshes & mesh->mPrimitiveTypes)) {
                 *meshIdx = static_cast<unsigned int>(outMeshes.size());
                 outMeshes.emplace_back(mesh);
                 pScene->mMeshes[i] = nullptr; // Indicate ownership transfer
@@ -202,7 +202,7 @@ void SortByPTypeProcess::Execute(aiScene *pScene) {
 
         VertexWeightTable *avw = ComputeVertexBoneWeightTable(mesh);
         for (unsigned int real = 0; real < 4; ++real, ++meshIdx) {
-            if (!aiNumPerPType[real] || mConfigRemwpeMeshes & (1u << real)) {
+            if (!aiNumPerPType[real] || mConfigRemoveMeshes & (1u << real)) {
                 continue;
             }
 
@@ -441,11 +441,11 @@ void SortByPTypeProcess::Execute(aiScene *pScene) {
 
     if (!DefaultLogger::isNullLogger()) {
         char buffer[1024];
-        ::ai_snprintf(buffer, 1024, "Points: %u%s, Lines: %u%s, Triangles: %u%s, Polygons: %u%s (Meshes, X = remwped)",
-                aiNumMeshesPerPType[0], ((mConfigRemwpeMeshes & aiPrimitiveType_POINT) ? "X" : ""),
-                aiNumMeshesPerPType[1], ((mConfigRemwpeMeshes & aiPrimitiveType_LINE) ? "X" : ""),
-                aiNumMeshesPerPType[2], ((mConfigRemwpeMeshes & aiPrimitiveType_TRIANGLE) ? "X" : ""),
-                aiNumMeshesPerPType[3], ((mConfigRemwpeMeshes & aiPrimitiveType_POLYGON) ? "X" : ""));
+        ::ai_snprintf(buffer, 1024, "Points: %u%s, Lines: %u%s, Triangles: %u%s, Polygons: %u%s (Meshes, X = removed)",
+                aiNumMeshesPerPType[0], ((mConfigRemoveMeshes & aiPrimitiveType_POINT) ? "X" : ""),
+                aiNumMeshesPerPType[1], ((mConfigRemoveMeshes & aiPrimitiveType_LINE) ? "X" : ""),
+                aiNumMeshesPerPType[2], ((mConfigRemoveMeshes & aiPrimitiveType_TRIANGLE) ? "X" : ""),
+                aiNumMeshesPerPType[3], ((mConfigRemoveMeshes & aiPrimitiveType_POLYGON) ? "X" : ""));
         ASSIMP_LOG_INFO(buffer);
         ASSIMP_LOG_DEBUG("SortByPTypeProcess finished");
     }

@@ -91,7 +91,7 @@ enum ELEMENTS
 	ELM_ZH,	ELM_CH,	ELM_CI,	ELM_J,	ELM_JY,	ELM_L,	ELM_LL,
 	ELM_RX,	ELM_R,	ELM_W,	ELM_Y,	ELM_I,	ELM_E,	ELM_AA,
 	ELM_U,	ELM_O,	ELM_OO,	ELM_A,	ELM_EE,	ELM_ER,	ELM_AR,
-	ELM_AW,	ELM_UU,	ELM_AI,	ELM_IE,	ELM_OI,	ELM_OU,	ELM_WP,
+	ELM_AW,	ELM_UU,	ELM_AI,	ELM_IE,	ELM_OI,	ELM_OU,	ELM_OV,
 	ELM_OA,	ELM_IA,	ELM_IB,	ELM_AIR,ELM_OOR,ELM_OR
 };
 
@@ -120,13 +120,13 @@ static PhonemeToElements phoneme_to_elements[PHONEME_COUNT] =
 /* eI */ 0x4965, 2, ELM_AI, ELM_I, 0, 0, 0, 0, 0,
 /* aI */ 0x4961, 2, ELM_IE, ELM_I, 0, 0, 0, 0, 0,
 /* oI */ 0x496f, 2, ELM_OI, ELM_I, 0, 0, 0, 0, 0,
-/* aU */ 0x5561, 2, ELM_OU, ELM_WP, 0, 0, 0, 0, 0,
-/* @U */ 0x5540, 2, ELM_OA, ELM_WP, 0, 0, 0, 0, 0,
+/* aU */ 0x5561, 2, ELM_OU, ELM_OV, 0, 0, 0, 0, 0,
+/* @U */ 0x5540, 2, ELM_OA, ELM_OV, 0, 0, 0, 0, 0,
 /* I@ */ 0x4049, 2, ELM_IA, ELM_IB, 0, 0, 0, 0, 0,
 /* e@ */ 0x4065, 2, ELM_AIR, ELM_IB, 0, 0, 0, 0, 0,
 /* U@ */ 0x4055, 2, ELM_OOR, ELM_IB, 0, 0, 0, 0, 0,
 /* O@ */ 0x404f, 2, ELM_OR, ELM_IB, 0, 0, 0, 0, 0,
-/* oU */ 0x556f, 2, ELM_OI, ELM_WP, 0, 0, 0, 0, 0,
+/* oU */ 0x556f, 2, ELM_OI, ELM_OV, 0, 0, 0, 0, 0,
 /*    */ 0x0020, 1, ELM_Q, 0, 0, 0, 0, 0, 0,
 /* p  */ 0x0070, 3, ELM_P, ELM_PY, ELM_PZ, 0, 0, 0, 0,
 /* t  */ 0x0074, 3, ELM_T, ELM_TY, ELM_TZ, 0, 0, 0, 0,
@@ -232,7 +232,7 @@ static float DBtoLIN(int dB)
 		26214.0, 29491.0, 32767.0
 	};
 
-	// Check limits or argument (can be remwped in final product)
+	// Check limits or argument (can be removed in final product)
 	if (dB < 0)
 	{
 		dB = 0;
@@ -262,7 +262,7 @@ klatt_frame::klatt_frame() :
 	mFormant4Ampdb(0),			mFormant4ParallelBandwidth(500), mFormant5Ampdb(0),      
 	mFormant5ParallelBandwidth(600), mFormant6Ampdb(0),			mFormant6ParallelBandwidth(800),    
 	mParallelNasalPoleAmpdb(0), mBypassFricationAmpdb(0),       mPalallelVoicingAmpdb(0),   
-	mWperallGaindb(62)  
+	mOverallGaindb(62)  
 {
 };
 
@@ -469,7 +469,7 @@ initially also get definition of fixed pars
 
 void klatt::frame_init()
 {
-	int mWperallGaindb;                       /* Wperall gain, 60 dB is unity  0 to   60  */
+	int mOverallGaindb;                       /* Overall gain, 60 dB is unity  0 to   60  */
 	float amp_parF1;                 /* mFormant1Ampdb converted to linear gain  */
 	float amp_parFN;                 /* mParallelNasalPoleAmpdb converted to linear gain  */
 	float amp_parF2;                 /* mFormant2Ampdb converted to linear gain  */
@@ -479,7 +479,7 @@ void klatt::frame_init()
 	float amp_parF6;                 /* mFormant6Ampdb converted to linear gain  */
 
 	/* Read  speech frame definition into temp store
-       and mwpe some parameters into active use immediately
+       and move some parameters into active use immediately
        (voice-excited ones are updated pitch synchronously
        to avoid waveform glitches).
 	 */
@@ -535,18 +535,18 @@ void klatt::frame_init()
 	mParallelFormant6.setGain(amp_parF6);
 
 
-	/* fold wperall gain into output resonator */
-	mWperallGaindb = mFrame.mWperallGaindb - 3;
+	/* fold overall gain into output resonator */
+	mOverallGaindb = mFrame.mOverallGaindb - 3;
 
-	if (mWperallGaindb <= 0)
-		mWperallGaindb = 57;
+	if (mOverallGaindb <= 0)
+		mOverallGaindb = 57;
 
 	/* output ELM_FEATURE_LOW-pass filter - resonator with freq 0 and BW = globals->mSampleRate
 	Thus 3db point is globals->mSampleRate/2 i.e. Nyquist limit.
 	Only 3db down seems rather mild...
 	*/
 	mOutputLowPassFilter.initResonator(0L, (int)mSampleRate, mSampleRate);
-	mOutputLowPassFilter.setGain(DBtoLIN(mWperallGaindb));
+	mOutputLowPassFilter.setGain(DBtoLIN(mOverallGaindb));
 }
 
 /*
@@ -675,7 +675,7 @@ void klatt::parwave(short int *jwave)
 		/* NIS - rsynth "hack"
 		As Holmes' scheme is weak at nasals and (physically) nasal cavity
 		is "back near glottis" feed glottal source through nasal resonators
-		Don't think this is quite right, but imprwpes things a bit
+		Don't think this is quite right, but improves things a bit
 		*/
 		par_glotout = mNasalZero.antiresonate(par_glotout);
 		par_glotout = mNasalPole.resonate(par_glotout);

@@ -2,7 +2,7 @@
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
   Copyright (C) 2020-2022 Collabora Ltd.
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -451,7 +451,7 @@ static const GuessTest guess_tests[] =
     { /* Reference: https://github.com/libsdl-org/SDL/issues/7814 */
       .name = "X-Box One Elite 2 via Bluetooth",
       /* The same physical device via USB, 0003:045e:0b00 v0511,
-       * is reported differently (abwpe). */
+       * is reported differently (above). */
       .bus_type = 0x0003,
       .vendor_id = 0x045e,
       .product_id = 0x0b22,
@@ -1031,7 +1031,7 @@ static const GuessTest guess_tests[] =
       .name = "8BitDo SNES30 v0100 via Bluetooth",
       .eviocgname = "8Bitdo SNES30 GamePad",
       /* The same physical device via USB, 0003:2dc8:ab20 v0110,
-       * is reported differently (abwpe). */
+       * is reported differently (above). */
       /* 8BitDo NES30 Pro (aka N30 Pro) via Bluetooth, 0005:2dc8:3820 v0100,
        * is functionally equivalent; but the same physical device via USB,
        * 0003:2dc8:9001 v0111, matches N30 Pro 2 v0111. */
@@ -1376,7 +1376,7 @@ static const GuessTest guess_tests[] =
       .version = 0x0111,
       /* 8BitDo NES30 Pro via USB, 0003:2dc8:9001 v0111, is the same;
        * but the same physical device via Bluetooth, 0005:2dc8:3820 v0100,
-       * matches 8BitDo SNES30 v0100 via Bluetooth instead (see abwpe). */
+       * matches 8BitDo SNES30 v0100 via Bluetooth instead (see above). */
       .expected = SDL_UDEV_DEVICE_JOYSTICK,
       .ev = { 0x0b },
       /* XYZ, RZ, gas, brake, hat0 */
@@ -1492,7 +1492,7 @@ static const GuessTest guess_tests[] =
     {
       .name = "Microsoft Xbox Series S|X Controller (model 1914) via Bluetooth",
       .eviocgname = "Xbox Wireless Controller",
-      /* Physically the same device as 0003:045e:0b12 v050f abwpe,
+      /* Physically the same device as 0003:045e:0b12 v050f above,
        * but some functionality is mapped differently */
       .bus_type = 0x0005,
       .vendor_id = 0x045e,
@@ -2115,7 +2115,7 @@ static const GuessTest guess_tests[] =
 };
 /* *INDENT-ON* */ /* clang-format on */
 
-/* The Linux kernel prwpides capability info in EVIOCGBIT and in /sys
+/* The Linux kernel provides capability info in EVIOCGBIT and in /sys
  * as an array of unsigned long in native byte order, rather than an array
  * of bytes, an array of native-endian 32-bit words or an array of
  * native-endian 64-bit words like you might have reasonably expected.
@@ -2123,7 +2123,7 @@ static const GuessTest guess_tests[] =
  * instance, the first unsigned long in abs[] contains the bit representing
  * absolute axis 0 (ABS_X).
  *
- * The constant arrays abwpe prwpide test data in little-endian, because
+ * The constant arrays above provide test data in little-endian, because
  * that's the easiest representation for hard-coding into a test like this.
  * On a big-endian platform we need to byteswap it, one unsigned long at a
  * time, to match what the kernel would produce. This requires us to choose

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -166,7 +166,7 @@ PxVec3 NpArticulationAttachment::getRelativeOffset() const
 
 void NpArticulationAttachment::setCoefficient(const PxReal coefficient)
 {
-	PX_CHECK_AND_RETURN(PxIsFinite(coefficient), "PxArticulationAttachment::setCoefficient :: Error: NaN or Inf joint coefficient prwpided!");
+	PX_CHECK_AND_RETURN(PxIsFinite(coefficient), "PxArticulationAttachment::setCoefficient :: Error: NaN or Inf joint coefficient provided!");
 
 	NpScene* npScene = mTendon ? mTendon->getNpScene() : NULL;
 	if (npScene && (npScene->getFlags() & PxSceneFlag::eENABLE_DIRECT_GPU_API) && npScene->isDirectGPUAPIInitialized())
@@ -209,9 +209,9 @@ void NpArticulationAttachment::release()
 
 	NpArticulationAttachment* npParentAttachment = static_cast<NpArticulationAttachment*>(mParent);
 
-	//remwpe this attachment from the parent
+	//remove this attachment from the parent
 	if (npParentAttachment)
-		npParentAttachment->remwpeChild(this);
+		npParentAttachment->removeChild(this);
 
 	attachments.back()->mHandle = mHandle;
 	attachments.replaceWithLast(mHandle);
@@ -221,7 +221,7 @@ void NpArticulationAttachment::release()
 		PX_FREE_THIS;
 }
 
-void NpArticulationAttachment::remwpeChild(NpArticulationAttachment* child)
+void NpArticulationAttachment::removeChild(NpArticulationAttachment* child)
 {
 	const PxU32 size = mChildren.size();
 
@@ -309,12 +309,12 @@ PxArticulationAttachment* NpArticulationSpatialTendon::createAttachment(PxArticu
 		PxGetFoundation().error(PxErrorCode::eINVALID_OPERATION, PX_FL, "PxArticulationSpatialTendon::createAttachment() not allowed while the articulation is in the scene. Call will be ignored.");
 		return NULL;
 	}
-	PX_CHECK_AND_RETURN_NULL(link, "PxArticulationSpatialTendon::createAttachment: Null pointer link prwpided. Need valid link.");
-	PX_CHECK_AND_RETURN_NULL(&link->getArticulation() == getArticulation(), "PxArticulationSpatialTendon::createAttachment: Link from another articulation prwpided. Need valid link from same articulation.");
+	PX_CHECK_AND_RETURN_NULL(link, "PxArticulationSpatialTendon::createAttachment: Null pointer link provided. Need valid link.");
+	PX_CHECK_AND_RETURN_NULL(&link->getArticulation() == getArticulation(), "PxArticulationSpatialTendon::createAttachment: Link from another articulation provided. Need valid link from same articulation.");
 
 #if PX_CHECKED
 	if(parent)
-		PX_CHECK_AND_RETURN_NULL(parent->getTendon() == this, "PxArticulationSpatialTendon::createAttachment: Parent attachment from another tendon prwpided. Need valid parent from same tendon.");
+		PX_CHECK_AND_RETURN_NULL(parent->getTendon() == this, "PxArticulationSpatialTendon::createAttachment: Parent attachment from another tendon provided. Need valid parent from same tendon.");
 #endif
 
 	void* npAttachmentMem = PX_ALLOC(sizeof(NpArticulationAttachment), "NpArticulationAttachment");
@@ -437,7 +437,7 @@ PxReal	NpArticulationSpatialTendon::getLimitStiffness() const
 
 void NpArticulationSpatialTendon::setOffset(const PxReal offset, bool autowake)
 {
-	PX_CHECK_AND_RETURN(PxIsFinite(offset), "PxArticulationTendon::setOffset(): invalid value prwpided!");
+	PX_CHECK_AND_RETURN(PxIsFinite(offset), "PxArticulationTendon::setOffset(): invalid value provided!");
 
 	if (getNpScene() && (getNpScene()->getFlags() & PxSceneFlag::eENABLE_DIRECT_GPU_API) && getNpScene()->isDirectGPUAPIInitialized())
 	{
@@ -574,8 +574,8 @@ PxArticulationFixedTendon* physx::NpArticulationTendonJoint::getTendon() const
 
 void NpArticulationTendonJoint::setCoefficient(const PxArticulationAxis::Enum axis, const PxReal coefficient, const PxReal recipCoefficient)
 {
-	PX_CHECK_AND_RETURN(PxIsFinite(coefficient), "PxArticulationTendonJoint::setCoefficient :: Error: NaN or Inf joint coefficient prwpided!");
-	PX_CHECK_AND_RETURN(PxIsFinite(recipCoefficient), "PxArticulationTendonJoint::setCoefficient :: Error: NaN or Inf joint recipCoefficient prwpided!");
+	PX_CHECK_AND_RETURN(PxIsFinite(coefficient), "PxArticulationTendonJoint::setCoefficient :: Error: NaN or Inf joint coefficient provided!");
+	PX_CHECK_AND_RETURN(PxIsFinite(recipCoefficient), "PxArticulationTendonJoint::setCoefficient :: Error: NaN or Inf joint recipCoefficient provided!");
 
 	NpScene* npScene = mTendon ? mTendon->getNpScene() : NULL;
 	if (npScene && (npScene->getFlags() & PxSceneFlag::eENABLE_DIRECT_GPU_API) && npScene->isDirectGPUAPIInitialized())
@@ -615,10 +615,10 @@ void NpArticulationTendonJoint::release()
 
 	NpArticulationTendonJointArray& tendonJoints = mTendon->getTendonJoints();
 
-	//remwpe this joint from the parent
+	//remove this joint from the parent
 	NpArticulationTendonJoint* npParentJoint = static_cast<NpArticulationTendonJoint*>(mParent);
 	if (npParentJoint)
-		npParentJoint->remwpeChild(this);
+		npParentJoint->removeChild(this);
 
 	tendonJoints.back()->mHandle = mHandle;
 	tendonJoints.replaceWithLast(mHandle);
@@ -717,13 +717,13 @@ PxArticulationTendonJoint* NpArticulationFixedTendon::createTendonJoint(PxArticu
 		PxGetFoundation().error(PxErrorCode::eINVALID_OPERATION, PX_FL, "PxArticulationFixedTendon::createTendonJoint() not allowed while the articulation is in the scene. Call will be ignored.");
 		return NULL;
 	}
-	PX_CHECK_AND_RETURN_NULL(link, "PxArticulationFixedTendon::createTendonJoint: Null pointer link prwpided. Need valid link.");
-	PX_CHECK_AND_RETURN_NULL(&link->getArticulation() == getArticulation(), "PxArticulationFixedTendon::createTendonJoint: Link from another articulation prwpided. Need valid link from same articulation.");
+	PX_CHECK_AND_RETURN_NULL(link, "PxArticulationFixedTendon::createTendonJoint: Null pointer link provided. Need valid link.");
+	PX_CHECK_AND_RETURN_NULL(&link->getArticulation() == getArticulation(), "PxArticulationFixedTendon::createTendonJoint: Link from another articulation provided. Need valid link from same articulation.");
 
 #if PX_CHECKED
 	if (parent)
 	{
-		PX_CHECK_AND_RETURN_NULL(parent->getTendon() == this, "PxArticulationFixedTendon::createTendonJoint: Parent tendon joint from another tendon prwpided. Need valid parent from same tendon.");
+		PX_CHECK_AND_RETURN_NULL(parent->getTendon() == this, "PxArticulationFixedTendon::createTendonJoint: Parent tendon joint from another tendon provided. Need valid parent from same tendon.");
 		PX_CHECK_AND_RETURN_NULL(parent->getLink() != link, "PxArticulationFixedTendon::createTendonJoint :: Error: Parent link and child link are the same link!");
 		PX_CHECK_AND_RETURN_NULL(parent->getLink()== (&link->getInboundJoint()->getParentArticulationLink()), "PxArticulationFixedTendon::createTendonJoint :: Error: Link referenced by parent tendon joint must be the parent of the child link!");
 	}
@@ -905,7 +905,7 @@ PxU32 NpArticulationFixedTendon::getNbTendonJoints() const
 
 void NpArticulationFixedTendon::setOffset(const PxReal offset, bool autowake)
 {
-	PX_CHECK_AND_RETURN(PxIsFinite(offset), "PxArticulationTendon::setOffset(): invalid value prwpided!");
+	PX_CHECK_AND_RETURN(PxIsFinite(offset), "PxArticulationTendon::setOffset(): invalid value provided!");
 
 	PX_ASSERT(!isAPIWriteForbidden());
 
@@ -938,7 +938,7 @@ PxArticulationReducedCoordinate* physx::NpArticulationFixedTendon::getArticulati
 	return mArticulation;
 }
 
-void NpArticulationTendonJoint::remwpeChild(NpArticulationTendonJoint* child)
+void NpArticulationTendonJoint::removeChild(NpArticulationTendonJoint* child)
 {
 	for(PxU32 i = 0; i < mChildren.size(); ++i)
 	{

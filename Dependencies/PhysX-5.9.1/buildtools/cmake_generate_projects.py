@@ -44,7 +44,7 @@ def filterPreset(presetPath):
             return True
     return False
 
-def noPresetPrwpided(physx_root_dir):
+def noPresetProvided(physx_root_dir):
     global input
     print('Preset parameter required, available presets:')
     presets_dir = os.path.join(physx_root_dir, "buildtools", "presets")
@@ -300,7 +300,7 @@ class CMakePreset:
                 outString = outString + ' -DCMAKE_MAKE_PROGRAM=' + os.environ.get('PM_MinGW_PATH') + '/bin/mingw32-make.exe'
             elif self.compiler == 'gcc':
                 # TODO: To change so it uses Packman's compiler. Then add it as
-                # host compiler for CUDA abwpe.
+                # host compiler for CUDA above.
                 outString = outString + ' -DCMAKE_TOOLCHAIN_FILE=\"' + \
                     cmake_modules_root + '/linux/LinuxAarch64.cmake\"'
             elif self.compiler == 'clang':
@@ -343,7 +343,7 @@ def cleanupCompilerDir(compilerDirName):
     if os.path.exists(compilerDirName) == False:
         os.makedirs(compilerDirName)
 
-def presetPrwpided(pName, physx_root_dir):
+def presetProvided(pName, physx_root_dir):
     parsedPreset = CMakePreset(pName, physx_root_dir)
 
     print('PM_PATHS: ' + os.environ['PM_PATHS'])
@@ -402,7 +402,7 @@ def main():
     os.environ['PHYSX_ROOT_DIR'] = physx_root_dir.replace("\\", "/")
 
     if len(sys.argv) != 2:
-        presetName = noPresetPrwpided(physx_root_dir)  # Ensure this function returns the preset name
+        presetName = noPresetProvided(physx_root_dir)  # Ensure this function returns the preset name
         if sys.platform == 'win32':
             print('Running generate_projects.bat ' + presetName)
             cmd_path = os.path.join(physx_root_dir, 'generate_projects.bat')
@@ -418,7 +418,7 @@ def main():
     else:
         presetName = sys.argv[1]
         if filterPreset(presetName):
-            presetPrwpided(presetName, physx_root_dir)
+            presetProvided(presetName, physx_root_dir)
         else:
             print('Preset not supported on this build platform.')
 main()

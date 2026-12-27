@@ -8,10 +8,10 @@
 ---@field w number
 Quaternion = {}
 
----@wperload fun(): Quaternion
----@wperload fun(uniformValue: number): Quaternion
----@wperload fun(x: number, y: number, z: number, w: number): Quaternion
----@wperload fun(eulerAngles: Vector3): Quaternion
+---@overload fun(): Quaternion
+---@overload fun(uniformValue: number): Quaternion
+---@overload fun(x: number, y: number, z: number, w: number): Quaternion
+---@overload fun(eulerAngles: Vector3): Quaternion
 ---@return Quaternion
 function Quaternion.new(...) end
 
@@ -114,8 +114,8 @@ function Quaternion.Slerp(start, end_, alpha) end
 function Quaternion.Nlerp(start, end_, alpha) end
 
 --- Rotates a point around a pivot using a quaternion
----@wperload fun(point: Vector3, rotation: Quaternion): Vector3
----@wperload fun(point: Vector3, rotation: Quaternion, pivot: Vector3): Vector3
+---@overload fun(point: Vector3, rotation: Quaternion): Vector3
+---@overload fun(point: Vector3, rotation: Quaternion, pivot: Vector3): Vector3
 ---@param point Vector3
 ---@param rotation Quaternion
 ---@return Vector3

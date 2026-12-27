@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -34,13 +34,13 @@ public:
 //~PX_SERIALIZATION
 											NpActor(NpType::Enum type);
 
-					void					remwpeConstraints(PxRigidActor& owner);
-					void					remwpeFromAggregate(PxActor& owner);
+					void					removeConstraints(PxRigidActor& owner);
+					void					removeFromAggregate(PxActor& owner);
 #if PX_SUPPORT_GPU_PHYSX
-					void					remwpeAttachments(PxActor& owner, bool remwpeConnectors);
+					void					removeAttachments(PxActor& owner, bool removeConnectors);
 					void					addAttachments(PxActor& owner);
 
-					void					remwpeElementFilters(PxActor& owner, bool remwpeConnectors);
+					void					removeElementFilters(PxActor& owner, bool removeConnectors);
 					void					addElementFilters(PxActor& owner);
 #endif
 
@@ -49,7 +49,7 @@ public:
 					PxAggregate*			getAggregate()					const;
 					void					scSetDominanceGroup(PxDominanceGroup v);
 					void					scSetOwnerClient(PxClientID inId);
-					void					remwpeConstraintsFromScene();
+					void					removeConstraintsFromScene();
 	PX_FORCE_INLINE void					addConstraintsToScene()		// inline the fast path for addActors()
 											{
 												if(mConnectorArray)
@@ -58,7 +58,7 @@ public:
 
 					PxU32					findConnector(NpConnectorType::Enum type, PxBase* object)	const;
 					void					addConnector(NpConnectorType::Enum type, PxBase* object, const char* errMsg);
-					void					remwpeConnector(PxActor& owner, NpConnectorType::Enum type, PxBase* object, const char* errorMsg);
+					void					removeConnector(PxActor& owner, NpConnectorType::Enum type, PxBase* object, const char* errorMsg);
 					PxU32					getNbConnectors(NpConnectorType::Enum type)	const;
 
 	static			NpShapeManager*			getShapeManager_(PxRigidActor& actor);			// bit misplaced here, but we don't want a separate subclass just for this
@@ -108,7 +108,7 @@ public:
 											{
 												PX_ASSERT(!isAPIWriteForbidden());
 
-												// PT: TODO: mwpe this check out of here, they should be done in Np!
+												// PT: TODO: move this check out of here, they should be done in Np!
 #if PX_CHECKED
 												const PxActorFlags aFlags = getActorFlags();
 												const NpType::Enum npType = getNpType();
@@ -165,7 +165,7 @@ protected:
 					NpConnectorArray*		mConnectorArray;
 private:
 					void					addConstraintsToSceneInternal();
-					void					remwpeConnector(PxActor& owner, PxU32 index);
+					void					removeConnector(PxActor& owner, PxU32 index);
 	struct Offsets
 	{
 		size_t pxActorToNpActor[PxConcreteType::ePHYSX_CORE_COUNT];

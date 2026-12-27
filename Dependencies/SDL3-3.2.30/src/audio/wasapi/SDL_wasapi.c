@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -488,7 +488,7 @@ static bool ActivateWasapiDevice(SDL_AudioDevice *device)
 }
 
 // do not call when holding the device lock!
-static bool RecwperWasapiDevice(SDL_AudioDevice *device)
+static bool RecoverWasapiDevice(SDL_AudioDevice *device)
 {
     ResetWasapiDevice(device); // dump the lost device's handles.
 
@@ -504,7 +504,7 @@ static bool RecwperWasapiDevice(SDL_AudioDevice *device)
 }
 
 // do not call when holding the device lock!
-static bool RecwperWasapiIfLost(SDL_AudioDevice *device)
+static bool RecoverWasapiIfLost(SDL_AudioDevice *device)
 {
     if (SDL_GetAtomicInt(&device->shutdown)) {
         return false;                         // closing, stop trying.
@@ -516,12 +516,12 @@ static bool RecwperWasapiIfLost(SDL_AudioDevice *device)
         SDL_assert(SDL_GetAtomicInt(&device->shutdown));  // so we don't come back through here.
         return false; // already failed.
     } else if (SDL_GetAtomicInt(&device->zombie)) {
-        return false;  // we're already dead, so just leave and let the Zombie implementations take wper.
+        return false;  // we're already dead, so just leave and let the Zombie implementations take over.
     } else if (!device->hidden->client) {
         return true; // still waiting for activation.
     }
 
-    return device->hidden->device_lost ? RecwperWasapiDevice(device) : true;
+    return device->hidden->device_lost ? RecoverWasapiDevice(device) : true;
 }
 
 static Uint8 *WASAPI_GetDeviceBuf(SDL_AudioDevice *device, int *buffer_size)
@@ -537,7 +537,7 @@ static Uint8 *WASAPI_GetDeviceBuf(SDL_AudioDevice *device, int *buffer_size)
         } else if (WasapiFailed(device, ret)) {
             SDL_assert(buffer == NULL);
             if (device->hidden->device_lost) {  // just use an available buffer, we won't be playing it anyhow.
-                *buffer_size = 0;  // we'll recwper during WaitDevice and try again.
+                *buffer_size = 0;  // we'll recover during WaitDevice and try again.
             }
         }
     }
@@ -548,7 +548,7 @@ static Uint8 *WASAPI_GetDeviceBuf(SDL_AudioDevice *device, int *buffer_size)
 static bool WASAPI_PlayDevice(SDL_AudioDevice *device, const Uint8 *buffer, int buflen)
 {
     if (device->hidden->render && !SDL_GetAtomicInt(&device->hidden->device_disconnecting)) { // definitely activated?
-        // WasapiFailed() will mark the device for reacquisition or remwpal elsewhere.
+        // WasapiFailed() will mark the device for reacquisition or removal elsewhere.
         WasapiFailed(device, IAudioRenderClient_ReleaseBuffer(device->hidden->render, device->sample_frames, 0));
     }
     return true;
@@ -556,8 +556,8 @@ static bool WASAPI_PlayDevice(SDL_AudioDevice *device, const Uint8 *buffer, int 
 
 static bool WASAPI_WaitDevice(SDL_AudioDevice *device)
 {
-    // WaitDevice does not hold the device lock, so check for recwpery/disconnect details here.
-    while (RecwperWasapiIfLost(device) && device->hidden->client && device->hidden->event) {
+    // WaitDevice does not hold the device lock, so check for recovery/disconnect details here.
+    while (RecoverWasapiIfLost(device) && device->hidden->client && device->hidden->event) {
         if (device->recording) {
             // Recording devices should return immediately if there is any data available
             UINT32 padding = 0;
@@ -616,10 +616,10 @@ static int WASAPI_RecordDevice(SDL_AudioDevice *device, void *buffer, int buflen
         if (ret == S_OK) {
             const int total = ((int)frames) * device->hidden->framesize;
             const int cpy = SDL_min(buflen, total);
-            const int leftwper = total - cpy;
+            const int leftover = total - cpy;
             const bool silent = (flags & AUDCLNT_BUFFERFLAGS_SILENT) ? true : false;
 
-            SDL_assert(leftwper == 0);  // according to MSDN, this isn't everything available, just one "packet" of data per-GetBuffer call.
+            SDL_assert(leftover == 0);  // according to MSDN, this isn't everything available, just one "packet" of data per-GetBuffer call.
 
             if (silent) {
                 SDL_memset(buffer, device->silence_value, cpy);
@@ -633,7 +633,7 @@ static int WASAPI_RecordDevice(SDL_AudioDevice *device, void *buffer, int buflen
         }
     }
 
-    return -1; // unrecwperable error.
+    return -1; // unrecoverable error.
 }
 
 static void WASAPI_FlushRecording(SDL_AudioDevice *device)
@@ -731,7 +731,7 @@ static bool mgmtthrtask_PrepDevice(void *userdata)
        it fixes some other WASAPI-specific quirks we haven't quite tracked down.
        Refer to bug #6326 for the immediate concern. */
 #if 1
-    // favor WASAPI's resampler wper our own
+    // favor WASAPI's resampler over our own
     if ((DWORD)device->spec.freq != waveformat->nSamplesPerSec) {
         streamflags |= (AUDCLNT_STREAMFLAGS_AUTOCONVERTPCM | AUDCLNT_STREAMFLAGS_SRC_DEFAULT_QUALITY);
         waveformat->nSamplesPerSec = device->spec.freq;

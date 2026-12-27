@@ -32,31 +32,31 @@
   /*************************************************************************/
   /*************************************************************************/
   /*****                                                               *****/
-  /*****                       CWPERAGE TABLE                          *****/
+  /*****                       COVERAGE TABLE                          *****/
   /*****                                                               *****/
   /*************************************************************************/
   /*************************************************************************/
 
   FT_LOCAL_DEF( void )
-  otv_Cwperage_validate( FT_Bytes       table,
+  otv_Coverage_validate( FT_Bytes       table,
                          OTV_Validator  otvalid,
                          FT_Int         expected_count )
   {
     FT_Bytes  p = table;
-    FT_UInt   CwperageFormat;
+    FT_UInt   CoverageFormat;
     FT_UInt   total = 0;
 
 
-    OTV_NAME_ENTER( "Cwperage" );
+    OTV_NAME_ENTER( "Coverage" );
 
     OTV_LIMIT_CHECK( 4 );
-    CwperageFormat = FT_NEXT_USHORT( p );
+    CoverageFormat = FT_NEXT_USHORT( p );
 
-    OTV_TRACE(( " (format %u)\n", CwperageFormat ));
+    OTV_TRACE(( " (format %u)\n", CoverageFormat ));
 
-    switch ( CwperageFormat )
+    switch ( CoverageFormat )
     {
-    case 1:     /* CwperageFormat1 */
+    case 1:     /* CoverageFormat1 */
       {
         FT_UInt  GlyphCount;
         FT_UInt  i;
@@ -82,10 +82,10 @@
       }
       break;
 
-    case 2:     /* CwperageFormat2 */
+    case 2:     /* CoverageFormat2 */
       {
         FT_UInt  n, RangeCount;
-        FT_UInt  Start, End, StartCwperageIndex, last = 0;
+        FT_UInt  Start, End, StartCoverageIndex, last = 0;
 
 
         RangeCount = FT_NEXT_USHORT( p );
@@ -99,9 +99,9 @@
         {
           Start              = FT_NEXT_USHORT( p );
           End                = FT_NEXT_USHORT( p );
-          StartCwperageIndex = FT_NEXT_USHORT( p );
+          StartCoverageIndex = FT_NEXT_USHORT( p );
 
-          if ( Start > End || StartCwperageIndex != total )
+          if ( Start > End || StartCoverageIndex != total )
             FT_INVALID_DATA;
 
           if ( End >= otvalid->glyph_count )
@@ -120,7 +120,7 @@
       FT_INVALID_FORMAT;
     }
 
-    /* Generally, a cwperage table offset has an associated count field.  */
+    /* Generally, a coverage table offset has an associated count field.  */
     /* The number of glyphs in the table should match this field.  If     */
     /* there is no associated count, a value of -1 tells us not to check. */
     if ( expected_count != -1 && (FT_UInt)expected_count != total )
@@ -131,22 +131,22 @@
 
 
   FT_LOCAL_DEF( FT_UInt )
-  otv_Cwperage_get_first( FT_Bytes  table )
+  otv_Coverage_get_first( FT_Bytes  table )
   {
     FT_Bytes  p = table;
 
 
-    p += 4;     /* skip CwperageFormat and Glyph/RangeCount */
+    p += 4;     /* skip CoverageFormat and Glyph/RangeCount */
 
     return FT_NEXT_USHORT( p );
   }
 
 
   FT_LOCAL_DEF( FT_UInt )
-  otv_Cwperage_get_last( FT_Bytes  table )
+  otv_Coverage_get_last( FT_Bytes  table )
   {
     FT_Bytes  p = table;
-    FT_UInt   CwperageFormat = FT_NEXT_USHORT( p );
+    FT_UInt   CoverageFormat = FT_NEXT_USHORT( p );
     FT_UInt   count          = FT_NEXT_USHORT( p );     /* Glyph/RangeCount */
     FT_UInt   result = 0;
 
@@ -154,7 +154,7 @@
     if ( !count )
       return result;
 
-    switch ( CwperageFormat )
+    switch ( CoverageFormat )
     {
     case 1:
       p += ( count - 1 ) * 2;
@@ -175,15 +175,15 @@
 
 
   FT_LOCAL_DEF( FT_UInt )
-  otv_Cwperage_get_count( FT_Bytes  table )
+  otv_Coverage_get_count( FT_Bytes  table )
   {
     FT_Bytes  p              = table;
-    FT_UInt   CwperageFormat = FT_NEXT_USHORT( p );
+    FT_UInt   CoverageFormat = FT_NEXT_USHORT( p );
     FT_UInt   count          = FT_NEXT_USHORT( p );     /* Glyph/RangeCount */
     FT_UInt   result         = 0;
 
 
-    switch ( CwperageFormat )
+    switch ( CoverageFormat )
     {
     case 1:
       return count;
@@ -197,7 +197,7 @@
         {
           Start = FT_NEXT_USHORT( p );
           End   = FT_NEXT_USHORT( p );
-          p    += 2;                    /* skip StartCwperageIndex */
+          p    += 2;                    /* skip StartCoverageIndex */
 
           result += End - Start + 1;
         }
@@ -643,7 +643,7 @@
 
      x:   uint16 x
 
-     C:   Cwperage
+     C:   Coverage
 
      O:   Offset
      On:  Offset (NULL)
@@ -686,7 +686,7 @@
                 OTV_Validator  otvalid )
   {
     FT_Bytes           p = table;
-    FT_UInt            Count, Cwperage;
+    FT_UInt            Count, Coverage;
     OTV_Validate_Func  func;
 
 
@@ -695,12 +695,12 @@
     p += 2;     /* skip Format */
 
     OTV_LIMIT_CHECK( 4 );
-    Cwperage = FT_NEXT_USHORT( p );
+    Coverage = FT_NEXT_USHORT( p );
     Count    = FT_NEXT_USHORT( p );
 
     OTV_TRACE(( " (Count = %u)\n", Count ));
 
-    otv_Cwperage_validate( table + Cwperage, otvalid, (FT_Int)Count );
+    otv_Coverage_validate( table + Coverage, otvalid, (FT_Int)Count );
 
     OTV_LIMIT_CHECK( Count * 2 );
 
@@ -853,7 +853,7 @@
                    OTV_Validator  otvalid )
   {
     FT_Bytes           p = table;
-    FT_UInt            Cwperage, ClassDef, ClassSetCount;
+    FT_UInt            Coverage, ClassDef, ClassSetCount;
     OTV_Validate_Func  func;
 
 
@@ -862,13 +862,13 @@
     p += 2;     /* skip Format */
 
     OTV_LIMIT_CHECK( 6 );
-    Cwperage      = FT_NEXT_USHORT( p );
+    Coverage      = FT_NEXT_USHORT( p );
     ClassDef      = FT_NEXT_USHORT( p );
     ClassSetCount = FT_NEXT_USHORT( p );
 
     OTV_TRACE(( " (ClassSetCount = %u)\n", ClassSetCount ));
 
-    otv_Cwperage_validate( table + Cwperage, otvalid, -1 );
+    otv_Coverage_validate( table + Coverage, otvalid, -1 );
     otv_ClassDef_validate( table + ClassDef, otvalid );
 
     OTV_LIMIT_CHECK( ClassSetCount * 2 );
@@ -916,7 +916,7 @@
     OTV_LIMIT_CHECK( GlyphCount * 2 + Count * 4 );
 
     for ( count1 = GlyphCount; count1 > 0; count1-- )
-      otv_Cwperage_validate( table + FT_NEXT_USHORT( p ), otvalid, -1 );
+      otv_Coverage_validate( table + FT_NEXT_USHORT( p ), otvalid, -1 );
 
     for ( ; Count > 0; Count-- )
     {
@@ -938,7 +938,7 @@
                        OTV_Validator  otvalid )
   {
     FT_Bytes           p = table;
-    FT_UInt            Cwperage;
+    FT_UInt            Coverage;
     FT_UInt            BacktrackClassDef, InputClassDef, LookaheadClassDef;
     FT_UInt            ChainClassSetCount;
     OTV_Validate_Func  func;
@@ -949,7 +949,7 @@
     p += 2;     /* skip Format */
 
     OTV_LIMIT_CHECK( 10 );
-    Cwperage           = FT_NEXT_USHORT( p );
+    Coverage           = FT_NEXT_USHORT( p );
     BacktrackClassDef  = FT_NEXT_USHORT( p );
     InputClassDef      = FT_NEXT_USHORT( p );
     LookaheadClassDef  = FT_NEXT_USHORT( p );
@@ -957,7 +957,7 @@
 
     OTV_TRACE(( " (ChainClassSetCount = %u)\n", ChainClassSetCount ));
 
-    otv_Cwperage_validate( table + Cwperage, otvalid, -1 );
+    otv_Coverage_validate( table + Coverage, otvalid, -1 );
 
     otv_ClassDef_validate( table + BacktrackClassDef,  otvalid );
     otv_ClassDef_validate( table + InputClassDef, otvalid );
@@ -1007,7 +1007,7 @@
     OTV_LIMIT_CHECK( BacktrackGlyphCount * 2 + 2 );
 
     for ( ; BacktrackGlyphCount > 0; BacktrackGlyphCount-- )
-      otv_Cwperage_validate( table + FT_NEXT_USHORT( p ), otvalid, -1 );
+      otv_Coverage_validate( table + FT_NEXT_USHORT( p ), otvalid, -1 );
 
     InputGlyphCount = FT_NEXT_USHORT( p );
 
@@ -1016,7 +1016,7 @@
     OTV_LIMIT_CHECK( InputGlyphCount * 2 + 2 );
 
     for ( count1 = InputGlyphCount; count1 > 0; count1-- )
-      otv_Cwperage_validate( table + FT_NEXT_USHORT( p ), otvalid, -1 );
+      otv_Coverage_validate( table + FT_NEXT_USHORT( p ), otvalid, -1 );
 
     LookaheadGlyphCount = FT_NEXT_USHORT( p );
 
@@ -1025,7 +1025,7 @@
     OTV_LIMIT_CHECK( LookaheadGlyphCount * 2 + 2 );
 
     for ( ; LookaheadGlyphCount > 0; LookaheadGlyphCount-- )
-      otv_Cwperage_validate( table + FT_NEXT_USHORT( p ), otvalid, -1 );
+      otv_Coverage_validate( table + FT_NEXT_USHORT( p ), otvalid, -1 );
 
     count2 = FT_NEXT_USHORT( p );
 

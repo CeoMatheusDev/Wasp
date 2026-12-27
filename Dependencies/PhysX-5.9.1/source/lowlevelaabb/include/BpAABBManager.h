@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -87,11 +87,11 @@ namespace Bp
 		{
 		}
 
-		virtual const char* getName() const PX_WPERRIDE { return "PostBroadPhaseStage2Task"; }
+		virtual const char* getName() const PX_OVERRIDE { return "PostBroadPhaseStage2Task"; }
 
 		void setFlushPool(Cm::FlushPool* pool) { mFlushPool = pool; }
 
-		virtual void runInternal() PX_WPERRIDE;
+		virtual void runInternal() PX_OVERRIDE;
 	};
 
 	class ProcessAggPairsBase;
@@ -99,10 +99,10 @@ namespace Bp
 	/**
 	\brief A structure responsible for:
 	* storing an aabb representation for each active shape in the related scene
-	* managing the creation/remwpal of aabb representations when their related shapes are created/remwped
+	* managing the creation/removal of aabb representations when their related shapes are created/removed
 	* updating all aabbs that require an update due to modification of shape geometry or transform
 	* updating the aabb of all aggregates from the union of the aabbs of all shapes that make up each aggregate
-	* computing and reporting the incremental changes to the set of wperlapping aabb pairs 
+	* computing and reporting the incremental changes to the set of overlapping aabb pairs 
 	*/
 	class AABBManager : public AABBManagerBase
 	{
@@ -115,19 +115,19 @@ namespace Bp
 		virtual											~AABBManager() {}
 
 		// AABBManagerBase
-		virtual			void							destroy()	PX_WPERRIDE	PX_FINAL;
-		virtual			AggregateHandle					createAggregate(BoundsIndex index, Bp::FilterGroup::Enum group, void* userData, PxU32 maxNumShapes, PxAggregateFilterHint filterHint, PxU32 envID)	PX_WPERRIDE	PX_FINAL;
-		virtual			bool							destroyAggregate(BoundsIndex& index, Bp::FilterGroup::Enum& group, AggregateHandle aggregateHandle)	PX_WPERRIDE	PX_FINAL;
-		virtual			bool							addBounds(BoundsIndex index, PxReal contactDistance, Bp::FilterGroup::Enum group, void* userdata, AggregateHandle aggregateHandle, ElementType::Enum volumeType, PxU32 envID)	PX_WPERRIDE	PX_FINAL;
-		virtual			bool							remwpeBounds(BoundsIndex index)	PX_WPERRIDE	PX_FINAL;
-		virtual			void							updateBPFirstPass(PxU32 numCpuTasks, Cm::FlushPool& flushPool, bool hasContactDistanceUpdated, PxBaseTask* continuation)	PX_WPERRIDE	PX_FINAL;
-		virtual			void							updateBPSecondPass(PxcScratchAllocator* scratchAllocator, PxBaseTask* continuation)	PX_WPERRIDE	PX_FINAL;
-		virtual			void							postBroadPhase(PxBaseTask*, Cm::FlushPool& flushPool)	PX_WPERRIDE	PX_FINAL;
-		virtual			void							reallocateChangedAABBMgActorHandleMap(const PxU32 size)	PX_WPERRIDE	PX_FINAL;
-		virtual			bool							getOutOfBoundsObjects(OutOfBoundsData& data)			PX_WPERRIDE	PX_FINAL;
-		virtual			void							clearOutOfBoundsObjects()								PX_WPERRIDE	PX_FINAL;
-		virtual			void							visualize(PxRenderOutput& out)	PX_WPERRIDE	PX_FINAL;
-		virtual			void							releaseDeferredAggregateIds()	PX_WPERRIDE	PX_FINAL	{}
+		virtual			void							destroy()	PX_OVERRIDE	PX_FINAL;
+		virtual			AggregateHandle					createAggregate(BoundsIndex index, Bp::FilterGroup::Enum group, void* userData, PxU32 maxNumShapes, PxAggregateFilterHint filterHint, PxU32 envID)	PX_OVERRIDE	PX_FINAL;
+		virtual			bool							destroyAggregate(BoundsIndex& index, Bp::FilterGroup::Enum& group, AggregateHandle aggregateHandle)	PX_OVERRIDE	PX_FINAL;
+		virtual			bool							addBounds(BoundsIndex index, PxReal contactDistance, Bp::FilterGroup::Enum group, void* userdata, AggregateHandle aggregateHandle, ElementType::Enum volumeType, PxU32 envID)	PX_OVERRIDE	PX_FINAL;
+		virtual			bool							removeBounds(BoundsIndex index)	PX_OVERRIDE	PX_FINAL;
+		virtual			void							updateBPFirstPass(PxU32 numCpuTasks, Cm::FlushPool& flushPool, bool hasContactDistanceUpdated, PxBaseTask* continuation)	PX_OVERRIDE	PX_FINAL;
+		virtual			void							updateBPSecondPass(PxcScratchAllocator* scratchAllocator, PxBaseTask* continuation)	PX_OVERRIDE	PX_FINAL;
+		virtual			void							postBroadPhase(PxBaseTask*, Cm::FlushPool& flushPool)	PX_OVERRIDE	PX_FINAL;
+		virtual			void							reallocateChangedAABBMgActorHandleMap(const PxU32 size)	PX_OVERRIDE	PX_FINAL;
+		virtual			bool							getOutOfBoundsObjects(OutOfBoundsData& data)			PX_OVERRIDE	PX_FINAL;
+		virtual			void							clearOutOfBoundsObjects()								PX_OVERRIDE	PX_FINAL;
+		virtual			void							visualize(PxRenderOutput& out)	PX_OVERRIDE	PX_FINAL;
+		virtual			void							releaseDeferredAggregateIds()	PX_OVERRIDE	PX_FINAL	{}
 		//~AABBManagerBase
 
 						void							preBpUpdate_CPU(PxU32 numCpuTasks);

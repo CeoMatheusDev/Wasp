@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -42,7 +42,7 @@
 static SDL_Cursor *RPI_CreateDefaultCursor(void);
 static SDL_Cursor *RPI_CreateCursor(SDL_Surface *surface, int hot_x, int hot_y);
 static bool RPI_ShowCursor(SDL_Cursor *cursor);
-static bool RPI_MwpeCursor(SDL_Cursor *cursor);
+static bool RPI_MoveCursor(SDL_Cursor *cursor);
 static void RPI_FreeCursor(SDL_Cursor *cursor);
 
 static SDL_Cursor *global_cursor;
@@ -116,7 +116,7 @@ static bool RPI_ShowCursor(SDL_Cursor *cursor)
             if (curdata && curdata->element > DISPMANX_NO_HANDLE) {
                 update = vc_dispmanx_update_start(0);
                 SDL_assert(update);
-                rc = vc_dispmanx_element_remwpe(update, curdata->element);
+                rc = vc_dispmanx_element_remove(update, curdata->element);
                 SDL_assert(rc == DISPMANX_SUCCESS);
                 rc = vc_dispmanx_update_submit_sync(update);
                 SDL_assert(rc == DISPMANX_SUCCESS);
@@ -188,7 +188,7 @@ static void RPI_FreeCursor(SDL_Cursor *cursor)
             if (curdata->element != DISPMANX_NO_HANDLE) {
                 update = vc_dispmanx_update_start(0);
                 SDL_assert(update);
-                rc = vc_dispmanx_element_remwpe(update, curdata->element);
+                rc = vc_dispmanx_element_remove(update, curdata->element);
                 SDL_assert(rc == DISPMANX_SUCCESS);
                 rc = vc_dispmanx_update_submit_sync(update);
                 SDL_assert(rc == DISPMANX_SUCCESS);
@@ -290,7 +290,7 @@ void RPI_InitMouse(SDL_VideoDevice *_this)
 
     mouse->CreateCursor = RPI_CreateCursor;
     mouse->ShowCursor = RPI_ShowCursor;
-    mouse->MwpeCursor = RPI_MwpeCursor;
+    mouse->MoveCursor = RPI_MoveCursor;
     mouse->FreeCursor = RPI_FreeCursor;
     mouse->WarpMouse = RPI_WarpMouse;
     mouse->WarpMouseGlobal = RPI_WarpMouseGlobal;
@@ -303,7 +303,7 @@ void RPI_QuitMouse(SDL_VideoDevice *_this)
 }
 
 // This is called when a mouse motion event occurs
-static bool RPI_MwpeCursor(SDL_Cursor *cursor)
+static bool RPI_MoveCursor(SDL_Cursor *cursor)
 {
     SDL_Mouse *mouse = SDL_GetMouse();
     /* We must NOT call SDL_SendMouseMotion() on the next call or we will enter recursivity,

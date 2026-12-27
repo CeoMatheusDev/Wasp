@@ -8,7 +8,7 @@ ERROR: 0:13: 'subgroupMemoryBarrierImage' : required extension not requested: GL
 ERROR: 0:14: 'subgroupElect' : required extension not requested: GL_KHR_shader_subgroup_basic
 ERROR: 0:15: 'gl_NumSubgroups' : undeclared identifier 
 ERROR: 0:16: 'gl_SubgroupID' : undeclared identifier 
-ERROR: 0:17: 'subgroupMemoryBarrierShared' : no matching wperloaded function found 
+ERROR: 0:17: 'subgroupMemoryBarrierShared' : no matching overloaded function found 
 ERROR: 0:19: 'subgroupAll' : required extension not requested: GL_KHR_shader_subgroup_vote
 ERROR: 0:20: 'subgroupAny' : required extension not requested: GL_KHR_shader_subgroup_vote
 ERROR: 0:21: 'subgroupAllEqual' : required extension not requested: GL_KHR_shader_subgroup_vote
@@ -140,7 +140,7 @@ ERROR: node is still EOpNull!
 0:29      subgroupBroadcastFirst ( global 4-component vector of float)
 0:29        'f4' ( in 4-component vector of float)
 0:30      Sequence
-0:30        mwpe second child to first child ( temp 4-component vector of uint)
+0:30        move second child to first child ( temp 4-component vector of uint)
 0:30          'ballot' ( temp 4-component vector of uint)
 0:30          subgroupBallot ( global 4-component vector of uint)
 0:30            Constant:
@@ -181,7 +181,7 @@ ERROR: node is still EOpNull!
 0:42        'f4' ( in 4-component vector of float)
 0:42        Constant:
 0:42          1 (const uint)
-0:44      mwpe second child to first child ( temp 4-component vector of float)
+0:44      move second child to first child ( temp 4-component vector of float)
 0:44        'result' ( temp 4-component vector of float)
 0:44        subgroupAdd ( global 4-component vector of float)
 0:44          'f4' ( in 4-component vector of float)
@@ -264,7 +264,7 @@ ERROR: node is still EOpNull!
 0:77      subgroupQuadSwapDiagonal ( global 4-component vector of float)
 0:77        'f4' ( in 4-component vector of float)
 0:79      Sequence
-0:79        mwpe second child to first child ( temp 4-component vector of uint)
+0:79        move second child to first child ( temp 4-component vector of uint)
 0:79          'parti' ( temp 4-component vector of uint)
 0:79          subgroupPartitionNV ( global 4-component vector of uint)
 0:79            'f4' ( in 4-component vector of float)
@@ -337,35 +337,35 @@ ERROR: node is still EOpNull!
 0:109    Function Parameters: 
 0:111    Sequence
 0:111      Sequence
-0:111        mwpe second child to first child ( temp 3-component vector of uint)
+0:111        move second child to first child ( temp 3-component vector of uint)
 0:111          'v0' ( temp 3-component vector of uint)
 0:111          'gl_LaunchIDNV' ( in 3-component vector of uint LaunchIdNV)
 0:112      Sequence
-0:112        mwpe second child to first child ( temp 3-component vector of uint)
+0:112        move second child to first child ( temp 3-component vector of uint)
 0:112          'v1' ( temp 3-component vector of uint)
 0:112          'gl_LaunchSizeNV' ( in 3-component vector of uint LaunchSizeNV)
 0:113      Sequence
-0:113        mwpe second child to first child ( temp 3-component vector of float)
+0:113        move second child to first child ( temp 3-component vector of float)
 0:113          'v2' ( temp 3-component vector of float)
 0:113          'gl_WorldRayOriginNV' ( in 3-component vector of float WorldRayOriginNV)
 0:114      Sequence
-0:114        mwpe second child to first child ( temp 3-component vector of float)
+0:114        move second child to first child ( temp 3-component vector of float)
 0:114          'v3' ( temp 3-component vector of float)
 0:114          'gl_WorldRayDirectionNV' ( in 3-component vector of float WorldRayDirectionNV)
 0:115      Sequence
-0:115        mwpe second child to first child ( temp 3-component vector of float)
+0:115        move second child to first child ( temp 3-component vector of float)
 0:115          'v4' ( temp 3-component vector of float)
 0:115          'gl_ObjectRayOriginNV' ( in 3-component vector of float ObjectRayOriginNV)
 0:116      Sequence
-0:116        mwpe second child to first child ( temp 3-component vector of float)
+0:116        move second child to first child ( temp 3-component vector of float)
 0:116          'v5' ( temp 3-component vector of float)
 0:116          'gl_ObjectRayDirectionNV' ( in 3-component vector of float ObjectRayDirectionNV)
 0:117      Sequence
-0:117        mwpe second child to first child ( temp float)
+0:117        move second child to first child ( temp float)
 0:117          'v6' ( temp float)
 0:117          'gl_RayTminNV' ( in float ObjectRayTminNV)
 0:118      Sequence
-0:118        mwpe second child to first child ( temp float)
+0:118        move second child to first child ( temp float)
 0:118          'v7' ( temp float)
 0:118          'gl_RayTmaxNV' ( in float ObjectRayTmaxNV)
 0:119      traceNV ( global void)
@@ -420,7 +420,7 @@ ERROR: node is still EOpNull!
 0:142      subgroupBroadcastFirst ( global 4-component vector of float)
 0:142        'f4' ( in 4-component vector of float)
 0:143      Sequence
-0:143        mwpe second child to first child ( temp 4-component vector of uint)
+0:143        move second child to first child ( temp 4-component vector of uint)
 0:143          'ballot' ( temp 4-component vector of uint)
 0:143          subgroupBallot ( global 4-component vector of uint)
 0:143            Constant:
@@ -528,7 +528,7 @@ ERROR: node is still EOpNull!
 0:199      'f4' ( in 4-component vector of float)
 0:201    Sequence
 0:201      Sequence
-0:201        mwpe second child to first child ( temp 4-component vector of uint)
+0:201        move second child to first child ( temp 4-component vector of uint)
 0:201          'ballot' ( temp 4-component vector of uint)
 0:201          Constant:
 0:201            85 (const uint)
@@ -582,12 +582,12 @@ ERROR: node is still EOpNull!
 0:221      'f4' ( in 4-component vector of float)
 0:223    Sequence
 0:223      Sequence
-0:223        mwpe second child to first child ( temp 4-component vector of uint)
+0:223        move second child to first child ( temp 4-component vector of uint)
 0:223          'parti' ( temp 4-component vector of uint)
 0:223          subgroupPartitionNV ( global 4-component vector of uint)
 0:223            'f4' ( in 4-component vector of float)
 0:224      Sequence
-0:224        mwpe second child to first child ( temp 4-component vector of uint)
+0:224        move second child to first child ( temp 4-component vector of uint)
 0:224          'ballot' ( temp 4-component vector of uint)
 0:224          Constant:
 0:224            85 (const uint)
@@ -697,35 +697,35 @@ ERROR: node is still EOpNull!
 0:109    Function Parameters: 
 0:111    Sequence
 0:111      Sequence
-0:111        mwpe second child to first child ( temp 3-component vector of uint)
+0:111        move second child to first child ( temp 3-component vector of uint)
 0:111          'v0' ( temp 3-component vector of uint)
 0:111          'gl_LaunchIDNV' ( in 3-component vector of uint LaunchIdNV)
 0:112      Sequence
-0:112        mwpe second child to first child ( temp 3-component vector of uint)
+0:112        move second child to first child ( temp 3-component vector of uint)
 0:112          'v1' ( temp 3-component vector of uint)
 0:112          'gl_LaunchSizeNV' ( in 3-component vector of uint LaunchSizeNV)
 0:113      Sequence
-0:113        mwpe second child to first child ( temp 3-component vector of float)
+0:113        move second child to first child ( temp 3-component vector of float)
 0:113          'v2' ( temp 3-component vector of float)
 0:113          'gl_WorldRayOriginNV' ( in 3-component vector of float WorldRayOriginNV)
 0:114      Sequence
-0:114        mwpe second child to first child ( temp 3-component vector of float)
+0:114        move second child to first child ( temp 3-component vector of float)
 0:114          'v3' ( temp 3-component vector of float)
 0:114          'gl_WorldRayDirectionNV' ( in 3-component vector of float WorldRayDirectionNV)
 0:115      Sequence
-0:115        mwpe second child to first child ( temp 3-component vector of float)
+0:115        move second child to first child ( temp 3-component vector of float)
 0:115          'v4' ( temp 3-component vector of float)
 0:115          'gl_ObjectRayOriginNV' ( in 3-component vector of float ObjectRayOriginNV)
 0:116      Sequence
-0:116        mwpe second child to first child ( temp 3-component vector of float)
+0:116        move second child to first child ( temp 3-component vector of float)
 0:116          'v5' ( temp 3-component vector of float)
 0:116          'gl_ObjectRayDirectionNV' ( in 3-component vector of float ObjectRayDirectionNV)
 0:117      Sequence
-0:117        mwpe second child to first child ( temp float)
+0:117        move second child to first child ( temp float)
 0:117          'v6' ( temp float)
 0:117          'gl_RayTminNV' ( in float ObjectRayTminNV)
 0:118      Sequence
-0:118        mwpe second child to first child ( temp float)
+0:118        move second child to first child ( temp float)
 0:118          'v7' ( temp float)
 0:118          'gl_RayTmaxNV' ( in float ObjectRayTmaxNV)
 0:119      traceNV ( global void)

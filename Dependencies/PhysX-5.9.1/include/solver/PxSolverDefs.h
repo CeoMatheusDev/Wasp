@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -123,7 +123,7 @@ struct PxSolverConstraintDesc
 	union
 	{
 		PxU16	constraintType;			//!< type of constraint. Union member active until constraint prepping, afterwards memory used for constraint length
-		PxU16	constraintLengthWper16;	//!< constraintLength/16, max constraint length is 1MB.
+		PxU16	constraintLengthOver16;	//!< constraintLength/16, max constraint length is 1MB.
 	};
 }PX_ALIGN_SUFFIX(16);
 PX_COMPILE_TIME_ASSERT(sizeof(PxSolverConstraintDesc) % 16 == 0);
@@ -158,13 +158,13 @@ struct PxSolverConstraintPrepDescBase
 	BodyState bodyState0;					//!< In: Defines what kind of actor the first body is
 	BodyState bodyState1;					//!< In: Defines what kind of actor the second body is
 
-	// PT: the following pointers have been mwped here from derived structures to fill padding bytes
+	// PT: the following pointers have been moved here from derived structures to fill padding bytes
 	union
 	{
-		// PT: mwped from PxSolverConstraintPrepDesc
+		// PT: moved from PxSolverConstraintPrepDesc
 		void* writeback;					//!< Pointer to constraint writeback structure. Reports back joint breaking. If not required, set to NULL.
 
-		// PT: mwped from PxSolverContactDesc
+		// PT: moved from PxSolverContactDesc
 		void* shapeInteraction;				//!< Pointer to shape interaction. Used for force threshold reports in solver. Set to NULL if using immediate mode.
 	};
 };
@@ -183,8 +183,8 @@ struct PxSolverConstraintPrepDesc : public PxSolverConstraintPrepDescBase
 
 	PxReal linBreakForce, angBreakForce;	//!< Break forces
 	PxReal minResponseThreshold;			//!< The minimum response threshold
-	bool disablePreprocessing;				//!< Disable joint pre-processing. Pre-processing can imprwpe stability but under certain circumstances, e.g. when some invInertia rows are zero/almost zero, can cause instabilities.	
-	bool imprwpedSlerp;						//!< Use imprwped slerp model
+	bool disablePreprocessing;				//!< Disable joint pre-processing. Pre-processing can improve stability but under certain circumstances, e.g. when some invInertia rows are zero/almost zero, can cause instabilities.	
+	bool improvedSlerp;						//!< Use improved slerp model
 	bool driveLimitsAreForces;				//!< Indicates whether drive limits are forces
 	bool extendedLimits;					//!< Indicates whether we want to use extended limits
 	bool disableConstraint;					//!< Disables constraint
@@ -197,7 +197,7 @@ struct PxSolverConstraintPrepDesc : public PxSolverConstraintPrepDescBase
 */
 struct PxSolverContactDesc : public PxSolverConstraintPrepDescBase
 {
-	PxU8* frictionPtr;						//!< InOut: Friction patch correlation data. Set each frame by solver. Can be retained for imprwped behavior or discarded each frame.
+	PxU8* frictionPtr;						//!< InOut: Friction patch correlation data. Set each frame by solver. Can be retained for improved behavior or discarded each frame.
 	const PxContactPoint* contacts;			//!< The start of the contacts for this pair
 	PxU32 numContacts;						//!< The total number of contacts this pair references.
 
@@ -232,7 +232,7 @@ public:
 	virtual PxU8* reserveConstraintData(const PxU32 byteSize) = 0;
 
 	/**
-	\brief Allocates friction data. Friction data can be retained by the application for a given pair and prwpided as an input to PxSolverContactDesc to imprwpe simulation stability.
+	\brief Allocates friction data. Friction data can be retained by the application for a given pair and provided as an input to PxSolverContactDesc to improve simulation stability.
 	It is the application's responsibility to release this memory. If this memory is released, the application should ensure it does not pass pointers to this memory to PxSolverContactDesc.
 	\param[in] byteSize Allocation size in bytes
 	\return The allocated memory. This address must be 4-byte aligned.
@@ -506,7 +506,7 @@ struct PxArticulationDrive
 	PxReal damping;
 	
 	/**
-	\deprecated Will be remwped in a future version
+	\deprecated Will be removed in a future version
 	\brief The drive force limit.
 
 	- The limit is enforced regardless of the drive type #PxArticulationDriveType.
@@ -522,7 +522,7 @@ struct PxArticulationDrive
 	/**
 	\brief The performance envelope of a motor.
 	
-	When an envelope with a non-zero maxEffort is explicitly set (via constructor or otherwise), the envelope takes precedence wper maxForce.
+	When an envelope with a non-zero maxEffort is explicitly set (via constructor or otherwise), the envelope takes precedence over maxForce.
  	In such cases, the joint force is clamped according to the performance envelope. If the default envelope (with zero maxEffort) is used,
 	clamping is instead based on the maxForce parameter and the PxArticulationFlag::eDRIVE_LIMITS_ARE_FORCES flag.
 
@@ -611,13 +611,13 @@ struct PxTGSSolverConstraintPrepDescBase
 	PxSolverContactDesc::BodyState bodyState0;	//!< In: Defines what kind of actor the first body is
 	PxSolverContactDesc::BodyState bodyState1;	//!< In: Defines what kind of actor the second body is
 
-	// PT: the following pointers have been mwped here from derived structures to fill padding bytes
+	// PT: the following pointers have been moved here from derived structures to fill padding bytes
 	union
 	{
-		// PT: mwped from PxTGSSolverConstraintPrepDesc
+		// PT: moved from PxTGSSolverConstraintPrepDesc
 		void* writeback;						//!< Pointer to constraint writeback structure. Reports back joint breaking. If not required, set to NULL.
 
-		// PT: mwped from PxTGSSolverContactDesc
+		// PT: moved from PxTGSSolverContactDesc
 		void* shapeInteraction;					//!< Pointer to shape interaction. Used for force threshold reports in solver. Set to NULL if using immediate mode.
 	};
 };
@@ -633,8 +633,8 @@ struct PxTGSSolverConstraintPrepDesc : public PxTGSSolverConstraintPrepDescBase
 
 	PxReal linBreakForce, angBreakForce;	//!< Break forces
 	PxReal minResponseThreshold;			//!< The minimum response threshold
-	bool disablePreprocessing;				//!< Disable joint pre-processing. Pre-processing can imprwpe stability but under certain circumstances, e.g. when some invInertia rows are zero/almost zero, can cause instabilities.	
-	bool imprwpedSlerp;						//!< Use imprwped slerp model
+	bool disablePreprocessing;				//!< Disable joint pre-processing. Pre-processing can improve stability but under certain circumstances, e.g. when some invInertia rows are zero/almost zero, can cause instabilities.	
+	bool improvedSlerp;						//!< Use improved slerp model
 	bool driveLimitsAreForces;				//!< Indicates whether drive limits are forces
 	bool extendedLimits;					//!< Indicates whether extended limits are used
 	bool disableConstraint;					//!< Disables constraint
@@ -646,7 +646,7 @@ struct PxTGSSolverConstraintPrepDesc : public PxTGSSolverConstraintPrepDescBase
 
 struct PxTGSSolverContactDesc : public PxTGSSolverConstraintPrepDescBase
 {
-	PxU8* frictionPtr;						//!< InOut: Friction patch correlation data. Set each frame by solver. Can be retained for imprwped behavior or discarded each frame.
+	PxU8* frictionPtr;						//!< InOut: Friction patch correlation data. Set each frame by solver. Can be retained for improved behavior or discarded each frame.
 	const PxContactPoint* contacts;			//!< The start of the contacts for this pair
 	PxU32 numContacts;						//!< The total number of contacts this pair references.
 

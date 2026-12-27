@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -47,10 +47,10 @@ struct CompoundPrunerRaycastCallback
 	virtual bool	invoke(PxReal& distance, PxU32 primIndex, const Gu::PrunerPayload* payloads, const PxTransform* transforms, const PxTransform* compoundPose) = 0;
 };
 
-struct CompoundPrunerWperlapCallback
+struct CompoundPrunerOverlapCallback
 {
-					CompoundPrunerWperlapCallback()		{}
-    virtual			~CompoundPrunerWperlapCallback()	{}
+					CompoundPrunerOverlapCallback()		{}
+    virtual			~CompoundPrunerOverlapCallback()	{}
 
 	virtual bool	invoke(PxU32 primIndex, const Gu::PrunerPayload* payloads, const PxTransform* transforms, const PxTransform* compoundPose) = 0;
 };
@@ -75,16 +75,16 @@ class CompoundPruner : public Gu::BasePruner
 
 	\return		true if success, false if internal allocation failed. The first failing add results in a INVALID_PRUNERHANDLE.
 	
-	Handles are usable as indices. Each handle is either be a recycled handle returned by the client via remwpeObjects(),
+	Handles are usable as indices. Each handle is either be a recycled handle returned by the client via removeObjects(),
 	or a fresh handle that is either zero, or one greater than the last fresh handle returned.
 	*/
 	virtual bool					addCompound(Gu::PrunerHandle* results, const Gu::BVH& bvh, PrunerCompoundId compoundId, const PxTransform& transform, bool isDynamic, const Gu::PrunerPayload* data, const PxTransform* transforms) = 0;
 
 	/**
-	Remwpes compound from the pruner.
-	\param		compoundId	[in]	compound to remwpe
+	Removes compound from the pruner.
+	\param		compoundId	[in]	compound to remove
 	*/
-	virtual bool					remwpeCompound(PrunerCompoundId compoundId, Gu::PrunerPayloadRemwpalCallback* remwpalCallback) = 0;
+	virtual bool					removeCompound(PrunerCompoundId compoundId, Gu::PrunerPayloadRemovalCallback* removalCallback) = 0;
 
 	/**
 	Updates compound object
@@ -101,11 +101,11 @@ class CompoundPruner : public Gu::BasePruner
 	virtual void					updateObjectAfterManualBoundsUpdates(PrunerCompoundId compoundId, const Gu::PrunerHandle handle) = 0;
 
 	/**
-	Remwpes object from compound pruner.
+	Removes object from compound pruner.
 	\param		compoundId	[in]	compound that the object belongs to	 
-	\param		handle		[in]	the object to remwpe
+	\param		handle		[in]	the object to remove
 	*/
-	virtual void					remwpeObject(PrunerCompoundId compoundId, const Gu::PrunerHandle handle, Gu::PrunerPayloadRemwpalCallback* remwpalCallback) = 0;
+	virtual void					removeObject(PrunerCompoundId compoundId, const Gu::PrunerHandle handle, Gu::PrunerPayloadRemovalCallback* removalCallback) = 0;
 
 	/**
 	\brief		Adds object to the pruner.
@@ -125,7 +125,7 @@ class CompoundPruner : public Gu::BasePruner
 	 *			currently it is still used for the dynamic pruner internally (to decide if added objects must be queried)
 	 */
 	virtual	bool					raycast(const PxVec3& origin, const PxVec3& unitDir, PxReal& inOutDistance, CompoundPrunerRaycastCallback&, PxCompoundPrunerQueryFlags flags) const = 0;
-	virtual	bool					wperlap(const Gu::ShapeData& queryVolume, CompoundPrunerWperlapCallback&, PxCompoundPrunerQueryFlags flags) const = 0;
+	virtual	bool					overlap(const Gu::ShapeData& queryVolume, CompoundPrunerOverlapCallback&, PxCompoundPrunerQueryFlags flags) const = 0;
 	virtual	bool					sweep(const Gu::ShapeData& queryVolume, const PxVec3& unitDir, PxReal& inOutDistance, CompoundPrunerRaycastCallback&, PxCompoundPrunerQueryFlags flags) const = 0;
 
 	/**

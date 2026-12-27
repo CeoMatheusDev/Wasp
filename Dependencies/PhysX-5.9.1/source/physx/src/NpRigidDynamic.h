@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -20,7 +20,7 @@ public:
 									NpRigidDynamic(PxBaseFlags baseFlags) : NpRigidDynamicT(baseFlags) {}
 
 				void				preExportDataReset();
-	virtual		void				requiresObjects(PxProcessPxBaseCallback& c) PX_WPERRIDE;
+	virtual		void				requiresObjects(PxProcessPxBaseCallback& c) PX_OVERRIDE;
 
 	static		NpRigidDynamic*		createObject(PxU8*& address, PxDeserializationContext& context);
 //~PX_SERIALIZATION
@@ -28,11 +28,11 @@ public:
 	virtual							~NpRigidDynamic();
 
 	// PxBase
-	virtual		void				release()	PX_WPERRIDE PX_FINAL;
+	virtual		void				release()	PX_OVERRIDE PX_FINAL;
 	//~PxBase
 
 	// PxActor
-	virtual		PxActorType::Enum	getType() const PX_WPERRIDE PX_FINAL	{ return PxActorType::eRIGID_DYNAMIC; }
+	virtual		PxActorType::Enum	getType() const PX_OVERRIDE PX_FINAL	{ return PxActorType::eRIGID_DYNAMIC; }
 	//~PxActor
 
 	// PxRigidActor
@@ -43,62 +43,62 @@ public:
 		return body.getBody2World() * body.getBody2Actor().getInverse();
 	}
 
-	virtual		PxTransform			getGlobalPose() const	PX_WPERRIDE PX_FINAL
+	virtual		PxTransform			getGlobalPose() const	PX_OVERRIDE PX_FINAL
 	{
 		NP_READ_CHECK(getNpScene());
 		PX_CHECK_SCENE_API_READ_FORBIDDEN_EXCEPT_COLLIDE_AND_RETURN_VAL(getNpScene(), "PxRigidDynamic::getGlobalPose() not allowed while simulation is running (except during PxScene::collide()).", PxTransform(PxIdentity));
 		return getGlobalPoseFast();
 	}
 
-	virtual		void 				setGlobalPose(const PxTransform& pose, bool autowake)	PX_WPERRIDE PX_FINAL;
+	virtual		void 				setGlobalPose(const PxTransform& pose, bool autowake)	PX_OVERRIDE PX_FINAL;
 	//~PxRigidActor
 
 	// PxRigidBody
 	// Center of mass pose
-	virtual		void				setCMassLocalPose(const PxTransform&)	PX_WPERRIDE PX_FINAL;
+	virtual		void				setCMassLocalPose(const PxTransform&)	PX_OVERRIDE PX_FINAL;
 
 	// Acceleration
-	virtual		PxVec3				getLinearAcceleration()		const PX_WPERRIDE PX_FINAL;
-	virtual		PxVec3				getAngularAcceleration()	const PX_WPERRIDE PX_FINAL;
+	virtual		PxVec3				getLinearAcceleration()		const PX_OVERRIDE PX_FINAL;
+	virtual		PxVec3				getAngularAcceleration()	const PX_OVERRIDE PX_FINAL;
 
 	// Force/Torque modifiers
-	virtual		void				addForce(const PxVec3&, PxForceMode::Enum mode, bool autowake)	PX_WPERRIDE PX_FINAL;
-	virtual		void				addTorque(const PxVec3&, PxForceMode::Enum mode, bool autowake)	PX_WPERRIDE PX_FINAL;
-	virtual		void				clearForce(PxForceMode::Enum mode)	PX_WPERRIDE PX_FINAL;
-	virtual		void				clearTorque(PxForceMode::Enum mode)	PX_WPERRIDE PX_FINAL;
-	virtual		void				setForceAndTorque(const PxVec3& force, const PxVec3& torque, PxForceMode::Enum mode = PxForceMode::eFORCE)	PX_WPERRIDE PX_FINAL;
+	virtual		void				addForce(const PxVec3&, PxForceMode::Enum mode, bool autowake)	PX_OVERRIDE PX_FINAL;
+	virtual		void				addTorque(const PxVec3&, PxForceMode::Enum mode, bool autowake)	PX_OVERRIDE PX_FINAL;
+	virtual		void				clearForce(PxForceMode::Enum mode)	PX_OVERRIDE PX_FINAL;
+	virtual		void				clearTorque(PxForceMode::Enum mode)	PX_OVERRIDE PX_FINAL;
+	virtual		void				setForceAndTorque(const PxVec3& force, const PxVec3& torque, PxForceMode::Enum mode = PxForceMode::eFORCE)	PX_OVERRIDE PX_FINAL;
 	//~PxRigidBody
 
 	// PxRigidDynamic
-	virtual		void				setKinematicTarget(const PxTransform& destination)	PX_WPERRIDE PX_FINAL;
-	virtual		bool				getKinematicTarget(PxTransform& target)	const	PX_WPERRIDE PX_FINAL;
+	virtual		void				setKinematicTarget(const PxTransform& destination)	PX_OVERRIDE PX_FINAL;
+	virtual		bool				getKinematicTarget(PxTransform& target)	const	PX_OVERRIDE PX_FINAL;
 	// Sleeping
-	virtual		bool				isSleeping() const	PX_WPERRIDE PX_FINAL;
-	virtual		void				setSleepThreshold(PxReal threshold)	PX_WPERRIDE PX_FINAL;
-	virtual		PxReal				getSleepThreshold() const	PX_WPERRIDE PX_FINAL;
-	virtual		void				setStabilizationThreshold(PxReal threshold)	PX_WPERRIDE PX_FINAL;
-	virtual		PxReal				getStabilizationThreshold() const	PX_WPERRIDE PX_FINAL;
-	virtual		void				setWakeCounter(PxReal wakeCounterValue)	PX_WPERRIDE PX_FINAL;
-	virtual		PxReal				getWakeCounter() const	PX_WPERRIDE PX_FINAL;
-	virtual		void				wakeUp()	PX_WPERRIDE PX_FINAL;
-	virtual		void				putToSleep()	PX_WPERRIDE PX_FINAL;
+	virtual		bool				isSleeping() const	PX_OVERRIDE PX_FINAL;
+	virtual		void				setSleepThreshold(PxReal threshold)	PX_OVERRIDE PX_FINAL;
+	virtual		PxReal				getSleepThreshold() const	PX_OVERRIDE PX_FINAL;
+	virtual		void				setStabilizationThreshold(PxReal threshold)	PX_OVERRIDE PX_FINAL;
+	virtual		PxReal				getStabilizationThreshold() const	PX_OVERRIDE PX_FINAL;
+	virtual		void				setWakeCounter(PxReal wakeCounterValue)	PX_OVERRIDE PX_FINAL;
+	virtual		PxReal				getWakeCounter() const	PX_OVERRIDE PX_FINAL;
+	virtual		void				wakeUp()	PX_OVERRIDE PX_FINAL;
+	virtual		void				putToSleep()	PX_OVERRIDE PX_FINAL;
 	// Lock flags
-	virtual		PxRigidDynamicLockFlags getRigidDynamicLockFlags() const	PX_WPERRIDE PX_FINAL;
-	virtual		void				setRigidDynamicLockFlags(PxRigidDynamicLockFlags flags)	PX_WPERRIDE PX_FINAL;
-	virtual		void				setRigidDynamicLockFlag(PxRigidDynamicLockFlag::Enum flag, bool value)	PX_WPERRIDE PX_FINAL;
+	virtual		PxRigidDynamicLockFlags getRigidDynamicLockFlags() const	PX_OVERRIDE PX_FINAL;
+	virtual		void				setRigidDynamicLockFlags(PxRigidDynamicLockFlags flags)	PX_OVERRIDE PX_FINAL;
+	virtual		void				setRigidDynamicLockFlag(PxRigidDynamicLockFlag::Enum flag, bool value)	PX_OVERRIDE PX_FINAL;
 	// Velocity
-	virtual		void				setLinearVelocity(const PxVec3&, bool autowake)	PX_WPERRIDE PX_FINAL;
-	virtual		void				setAngularVelocity(const PxVec3&, bool autowake)	PX_WPERRIDE PX_FINAL;
-	virtual		void				setSolverIterationCounts(PxU32 positionIters, PxU32 velocityIters)	PX_WPERRIDE PX_FINAL;
-	virtual		void				getSolverIterationCounts(PxU32 & positionIters, PxU32 & velocityIters) const	PX_WPERRIDE PX_FINAL;
-	virtual		PxReal				getContactReportThreshold() const	PX_WPERRIDE PX_FINAL;
-	virtual		void				setContactReportThreshold(PxReal threshold)	PX_WPERRIDE PX_FINAL;
-	virtual		PxRigidDynamicGPUIndex getGPUIndex() const PX_WPERRIDE PX_FINAL;
+	virtual		void				setLinearVelocity(const PxVec3&, bool autowake)	PX_OVERRIDE PX_FINAL;
+	virtual		void				setAngularVelocity(const PxVec3&, bool autowake)	PX_OVERRIDE PX_FINAL;
+	virtual		void				setSolverIterationCounts(PxU32 positionIters, PxU32 velocityIters)	PX_OVERRIDE PX_FINAL;
+	virtual		void				getSolverIterationCounts(PxU32 & positionIters, PxU32 & velocityIters) const	PX_OVERRIDE PX_FINAL;
+	virtual		PxReal				getContactReportThreshold() const	PX_OVERRIDE PX_FINAL;
+	virtual		void				setContactReportThreshold(PxReal threshold)	PX_OVERRIDE PX_FINAL;
+	virtual		PxRigidDynamicGPUIndex getGPUIndex() const PX_OVERRIDE PX_FINAL;
 	//~PxRigidDynamic
 
 	// NpRigidActorTemplate
-	virtual		void				switchToNoSim()	PX_WPERRIDE PX_FINAL;
-	virtual		void				switchFromNoSim()	PX_WPERRIDE PX_FINAL;
+	virtual		void				switchToNoSim()	PX_OVERRIDE PX_FINAL;
+	virtual		void				switchFromNoSim()	PX_OVERRIDE PX_FINAL;
 	//~NpRigidActorTemplate
 
 	PX_FORCE_INLINE void			wakeUpInternal();

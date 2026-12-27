@@ -14,7 +14,7 @@ ERROR: node is still EOpNull!
 0:10    Function Parameters: 
 0:?     Sequence
 0:14      Sequence
-0:14        mwpe second child to first child ( temp int)
+0:14        move second child to first child ( temp int)
 0:14          'a3' ( const (read only) int)
 0:14          'uniformInt' ( uniform int)
 0:?   Linker Objects
@@ -38,7 +38,7 @@ ERROR: node is still EOpNull!
 0:10    Function Parameters: 
 0:?     Sequence
 0:14      Sequence
-0:14        mwpe second child to first child ( temp int)
+0:14        move second child to first child ( temp int)
 0:14          'a3' ( const (read only) int)
 0:14          'uniformInt' ( uniform int)
 0:?   Linker Objects

@@ -28,7 +28,7 @@ public:
 protected:
 
   virtual int underflow();
-  virtual int wperflow( int = EOF );
+  virtual int overflow( int = EOF );
 
 private:
 

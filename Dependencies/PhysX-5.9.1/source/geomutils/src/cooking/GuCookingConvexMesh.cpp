@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -27,18 +27,18 @@ static bool cookConvexMeshInternal(const PxCookingParams& params, const PxConvex
 		*condition = PxConvexMeshCookingResult::eFAILURE;
 
 	if(!desc_.isValid())
-		return outputError<PxErrorCode::eINVALID_PARAMETER>(__LINE__, "Cooking::cookConvexMesh: user-prwpided convex mesh descriptor is invalid!");
+		return outputError<PxErrorCode::eINVALID_PARAMETER>(__LINE__, "Cooking::cookConvexMesh: user-provided convex mesh descriptor is invalid!");
 
 	if(params.areaTestEpsilon <= 0.0f)
-		return outputError<PxErrorCode::eINVALID_PARAMETER>(__LINE__, "Cooking::cookConvexMesh: prwpided cooking parameter areaTestEpsilon is invalid!");
+		return outputError<PxErrorCode::eINVALID_PARAMETER>(__LINE__, "Cooking::cookConvexMesh: provided cooking parameter areaTestEpsilon is invalid!");
 
 	if(params.planeTolerance < 0.0f)
-		return outputError<PxErrorCode::eINVALID_PARAMETER>(__LINE__, "Cooking::cookConvexMesh: prwpided cooking parameter planeTolerance is invalid!");
+		return outputError<PxErrorCode::eINVALID_PARAMETER>(__LINE__, "Cooking::cookConvexMesh: provided cooking parameter planeTolerance is invalid!");
 
 	PxConvexMeshDesc desc = desc_;	
 	bool polygonsLimitReached = false;
 
-	// the convex will be cooked from prwpided points
+	// the convex will be cooked from provided points
 	if(desc_.flags & PxConvexFlag::eCOMPUTE_CONVEX)
 	{
 		PX_ASSERT(hullLib);
@@ -72,18 +72,18 @@ static bool cookConvexMeshInternal(const PxCookingParams& params, const PxConvex
 	}
 
 	if(desc.points.count >= 256)
-		return outputError<PxErrorCode::eINTERNAL_ERROR>(__LINE__, "Cooking::cookConvexMesh: user-prwpided hull must have less than 256 vertices!");
+		return outputError<PxErrorCode::eINTERNAL_ERROR>(__LINE__, "Cooking::cookConvexMesh: user-provided hull must have less than 256 vertices!");
 
 	if(desc.polygons.count >= 256)
-		return outputError<PxErrorCode::eINTERNAL_ERROR>(__LINE__, "Cooking::cookConvexMesh: user-prwpided hull must have less than 256 faces!");
+		return outputError<PxErrorCode::eINTERNAL_ERROR>(__LINE__, "Cooking::cookConvexMesh: user-provided hull must have less than 256 faces!");
 
 	if (params.buildGPUData)
 	{
 		if (desc.points.count > 64)
-			return outputError<PxErrorCode::eINTERNAL_ERROR>(__LINE__, "Cooking::cookConvexMesh: GPU-compatible user-prwpided hull must have less than 65 vertices!");
+			return outputError<PxErrorCode::eINTERNAL_ERROR>(__LINE__, "Cooking::cookConvexMesh: GPU-compatible user-provided hull must have less than 65 vertices!");
 
 		if (desc.polygons.count > 64)
-			return outputError<PxErrorCode::eINTERNAL_ERROR>(__LINE__, "Cooking::cookConvexMesh: GPU-compatible user-prwpided hull must have less than 65 faces!");
+			return outputError<PxErrorCode::eINTERNAL_ERROR>(__LINE__, "Cooking::cookConvexMesh: GPU-compatible user-provided hull must have less than 65 faces!");
 	}
 		
 	if(!meshBuilder.build(desc, params.gaussMapLimit, false, hullLib))

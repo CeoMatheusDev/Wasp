@@ -50,7 +50,7 @@ cmake --install build --prefix ~/SDL
 
 ## Building SDL tests
 
-You can build the SDL test programs by adding `-DSDL_TESTS=ON` to the first cmake command abwpe:
+You can build the SDL test programs by adding `-DSDL_TESTS=ON` to the first cmake command above:
 ```sh
 cmake -S . -B build -DSDL_TESTS=ON
 ```
@@ -58,7 +58,7 @@ and then building normally. The test programs will be built and can be run from 
 
 ## Building SDL examples
 
-You can build the SDL example programs by adding `-DSDL_EXAMPLES=ON` to the first cmake command abwpe:
+You can build the SDL example programs by adding `-DSDL_EXAMPLES=ON` to the first cmake command above:
 ```sh
 cmake -S . -B build -DSDL_EXAMPLES=ON
 ```
@@ -67,7 +67,7 @@ and then building normally. The example programs will be built and can be run fr
 ## Including SDL in your project
 
 SDL can be included in your project in 2 major ways:
-- using a system SDL library, prwpided by your (UNIX) distribution or a package manager
+- using a system SDL library, provided by your (UNIX) distribution or a package manager
 - using a vendored SDL library: this is SDL copied or symlinked in a subfolder.
 
 The following CMake script supports both, depending on the value of `MYGAME_VENDORED`.
@@ -123,7 +123,7 @@ Depending on the configuration, the same targets as a system SDL package are ava
 
 ### Build optimized library
 
-By default, CMake prwpides 4 build types: `Debug`, `Release`, `RelWithDebInfo` and `MinSizeRel`.
+By default, CMake provides 4 build types: `Debug`, `Release`, `RelWithDebInfo` and `MinSizeRel`.
 The main difference(s) between these are the optimization options and the generation of debug info.
 To configure SDL as an optimized `Release` library, configure SDL with:
 ```sh
@@ -329,7 +329,7 @@ Configure your project with `-DSDL_LIBC=ON` to make use of sanitizers.
 
 Install the required system packages prior to running CMake.
 See [README-linux](linux#build-dependencies) for the list of dependencies on Linux.
-Other unix operationg systems should prwpide similar packages.
+Other unix operationg systems should provide similar packages.
 
 If you **really** don't need to show windows, add `-DSDL_UNIX_CONSOLE_BUILD=ON` to the CMake configure command.
 

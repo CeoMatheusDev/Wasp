@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -51,7 +51,7 @@ public:
 	{
 	}
 
-	virtual void runInternal() PX_WPERRIDE
+	virtual void runInternal() PX_OVERRIDE
 	{
 		const bool sleepingDisabled = mIsSleepingDisabled;
 		const PxU32 nb = mNbArticulations;
@@ -66,7 +66,7 @@ public:
 		}
 	}
 
-	virtual const char* getName() const PX_WPERRIDE { return "UpdateArticulationAfterIntegrationTask"; }
+	virtual const char* getName() const PX_OVERRIDE { return "UpdateArticulationAfterIntegrationTask"; }
 };
 }
 

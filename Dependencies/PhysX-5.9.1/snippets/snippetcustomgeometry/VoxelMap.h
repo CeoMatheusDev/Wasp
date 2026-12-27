@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -9,13 +9,13 @@
 #include "PxPhysicsAPI.h"
 
 /*
-VoxelMap inherits physx::PxCustomGeometry::Callbacks interface and prwpides
+VoxelMap inherits physx::PxCustomGeometry::Callbacks interface and provides
 implementations for 5 callback functions:
 
 - getLocalBounds
 - generateContacts
 - raycast
-- wperlap
+- overlap
 - sweep
 
 It should be passed to PxCustomGeometry constructor.
@@ -54,7 +54,7 @@ struct VoxelMap : physx::PxCustomGeometry::Callbacks, physx::PxUserAllocated
 
 	void getVoxelRegion(const physx::PxBounds3& b, int& sx, int& sy, int& sz, int& ex, int& ey, int& ez) const;
 
-	// physx::PxCustomGeometry::Callbacks wperrides
+	// physx::PxCustomGeometry::Callbacks overrides
 
 	DECLARE_CUSTOM_GEOMETRY_TYPE
 	virtual physx::PxBounds3 getLocalBounds(const physx::PxGeometry&) const;
@@ -63,7 +63,7 @@ struct VoxelMap : physx::PxCustomGeometry::Callbacks, physx::PxUserAllocated
 		physx::PxContactBuffer& contactBuffer) const;
 	virtual physx::PxU32 raycast(const physx::PxVec3& origin, const physx::PxVec3& unitDir, const physx::PxGeometry& geom, const physx::PxTransform& pose,
 		physx::PxReal maxDist, physx::PxHitFlags hitFlags, physx::PxU32 maxHits, physx::PxGeomRaycastHit* rayHits, physx::PxU32 stride, physx::PxRaycastThreadContext*) const;
-	virtual bool wperlap(const physx::PxGeometry& geom0, const physx::PxTransform& pose0, const physx::PxGeometry& geom1, const physx::PxTransform& pose1, physx::PxWperlapThreadContext*) const;
+	virtual bool overlap(const physx::PxGeometry& geom0, const physx::PxTransform& pose0, const physx::PxGeometry& geom1, const physx::PxTransform& pose1, physx::PxOverlapThreadContext*) const;
 	virtual bool sweep(const physx::PxVec3& unitDir, const physx::PxReal maxDist,
 		const physx::PxGeometry& geom0, const physx::PxTransform& pose0, const physx::PxGeometry& geom1, const physx::PxTransform& pose1,
 		physx::PxGeomSweepHit& sweepHit, physx::PxHitFlags hitFlags, const physx::PxReal inflation, physx::PxSweepThreadContext*) const;

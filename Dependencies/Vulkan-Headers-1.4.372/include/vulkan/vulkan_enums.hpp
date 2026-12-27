@@ -1047,7 +1047,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     ePhysicalDeviceBlendOperationAdvancedFeaturesEXT       = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_BLEND_OPERATION_ADVANCED_FEATURES_EXT,
     ePhysicalDeviceBlendOperationAdvancedPropertiesEXT     = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_BLEND_OPERATION_ADVANCED_PROPERTIES_EXT,
     ePipelineColorBlendAdvancedStateCreateInfoEXT          = VK_STRUCTURE_TYPE_PIPELINE_COLOR_BLEND_ADVANCED_STATE_CREATE_INFO_EXT,
-    ePipelineCwperageToColorStateCreateInfoNV              = VK_STRUCTURE_TYPE_PIPELINE_CWPERAGE_TO_COLOR_STATE_CREATE_INFO_NV,
+    ePipelineCoverageToColorStateCreateInfoNV              = VK_STRUCTURE_TYPE_PIPELINE_COVERAGE_TO_COLOR_STATE_CREATE_INFO_NV,
     eWriteDescriptorSetAccelerationStructureKHR            = VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET_ACCELERATION_STRUCTURE_KHR,
     eAccelerationStructureBuildGeometryInfoKHR             = VK_STRUCTURE_TYPE_ACCELERATION_STRUCTURE_BUILD_GEOMETRY_INFO_KHR,
     eAccelerationStructureDeviceAddressInfoKHR             = VK_STRUCTURE_TYPE_ACCELERATION_STRUCTURE_DEVICE_ADDRESS_INFO_KHR,
@@ -1069,7 +1069,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     eRayTracingShaderGroupCreateInfoKHR                    = VK_STRUCTURE_TYPE_RAY_TRACING_SHADER_GROUP_CREATE_INFO_KHR,
     eRayTracingPipelineInterfaceCreateInfoKHR              = VK_STRUCTURE_TYPE_RAY_TRACING_PIPELINE_INTERFACE_CREATE_INFO_KHR,
     ePhysicalDeviceRayQueryFeaturesKHR                     = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_RAY_QUERY_FEATURES_KHR,
-    ePipelineCwperageModulationStateCreateInfoNV           = VK_STRUCTURE_TYPE_PIPELINE_CWPERAGE_MODULATION_STATE_CREATE_INFO_NV,
+    ePipelineCoverageModulationStateCreateInfoNV           = VK_STRUCTURE_TYPE_PIPELINE_COVERAGE_MODULATION_STATE_CREATE_INFO_NV,
     ePhysicalDeviceShaderSmBuiltinsFeaturesNV              = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_SM_BUILTINS_FEATURES_NV,
     ePhysicalDeviceShaderSmBuiltinsPropertiesNV            = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_SM_BUILTINS_PROPERTIES_NV,
     eDrmFormatModifierPropertiesListEXT                    = VK_STRUCTURE_TYPE_DRM_FORMAT_MODIFIER_PROPERTIES_LIST_EXT,
@@ -1113,7 +1113,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     eVideoDecodeH265ProfileInfoKHR                         = VK_STRUCTURE_TYPE_VIDEO_DECODE_H265_PROFILE_INFO_KHR,
     eVideoDecodeH265PictureInfoKHR                         = VK_STRUCTURE_TYPE_VIDEO_DECODE_H265_PICTURE_INFO_KHR,
     eVideoDecodeH265DpbSlotInfoKHR                         = VK_STRUCTURE_TYPE_VIDEO_DECODE_H265_DPB_SLOT_INFO_KHR,
-    eDeviceMemoryWperallocationCreateInfoAMD               = VK_STRUCTURE_TYPE_DEVICE_MEMORY_WPERALLOCATION_CREATE_INFO_AMD,
+    eDeviceMemoryOverallocationCreateInfoAMD               = VK_STRUCTURE_TYPE_DEVICE_MEMORY_OVERALLOCATION_CREATE_INFO_AMD,
     ePhysicalDeviceVertexAttributeDivisorPropertiesEXT     = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_PROPERTIES_EXT,
 #if defined( VK_USE_PLATFORM_GGP )
     ePresentFrameTokenGGP = VK_STRUCTURE_TYPE_PRESENT_FRAME_TOKEN_GGP,
@@ -1143,7 +1143,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     eInitializePerformanceApiInfoINTEL                  = VK_STRUCTURE_TYPE_INITIALIZE_PERFORMANCE_API_INFO_INTEL,
     ePerformanceMarkerInfoINTEL                         = VK_STRUCTURE_TYPE_PERFORMANCE_MARKER_INFO_INTEL,
     ePerformanceStreamMarkerInfoINTEL                   = VK_STRUCTURE_TYPE_PERFORMANCE_STREAM_MARKER_INFO_INTEL,
-    ePerformanceWperrideInfoINTEL                       = VK_STRUCTURE_TYPE_PERFORMANCE_WPERRIDE_INFO_INTEL,
+    ePerformanceOverrideInfoINTEL                       = VK_STRUCTURE_TYPE_PERFORMANCE_OVERRIDE_INFO_INTEL,
     ePerformanceConfigurationAcquireInfoINTEL           = VK_STRUCTURE_TYPE_PERFORMANCE_CONFIGURATION_ACQUIRE_INFO_INTEL,
     ePhysicalDevicePciBusInfoPropertiesEXT              = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PCI_BUS_INFO_PROPERTIES_EXT,
     eDisplayNativeHdrSurfaceCapabilitiesAMD             = VK_STRUCTURE_TYPE_DISPLAY_NATIVE_HDR_SURFACE_CAPABILITIES_AMD,
@@ -1185,14 +1185,14 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     ePhysicalDeviceCooperativeMatrixFeaturesNV                = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_FEATURES_NV,
     eCooperativeMatrixPropertiesNV                            = VK_STRUCTURE_TYPE_COOPERATIVE_MATRIX_PROPERTIES_NV,
     ePhysicalDeviceCooperativeMatrixPropertiesNV              = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_PROPERTIES_NV,
-    ePhysicalDeviceCwperageReductionModeFeaturesNV            = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_CWPERAGE_REDUCTION_MODE_FEATURES_NV,
-    ePipelineCwperageReductionStateCreateInfoNV               = VK_STRUCTURE_TYPE_PIPELINE_CWPERAGE_REDUCTION_STATE_CREATE_INFO_NV,
+    ePhysicalDeviceCoverageReductionModeFeaturesNV            = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COVERAGE_REDUCTION_MODE_FEATURES_NV,
+    ePipelineCoverageReductionStateCreateInfoNV               = VK_STRUCTURE_TYPE_PIPELINE_COVERAGE_REDUCTION_STATE_CREATE_INFO_NV,
     eFramebufferMixedSamplesCombinationNV                     = VK_STRUCTURE_TYPE_FRAMEBUFFER_MIXED_SAMPLES_COMBINATION_NV,
     ePhysicalDeviceFragmentShaderInterlockFeaturesEXT         = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FRAGMENT_SHADER_INTERLOCK_FEATURES_EXT,
     ePhysicalDeviceYcbcrImageArraysFeaturesEXT                = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_YCBCR_IMAGE_ARRAYS_FEATURES_EXT,
-    ePhysicalDevicePrwpokingVertexFeaturesEXT                 = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRWPOKING_VERTEX_FEATURES_EXT,
-    ePipelineRasterizationPrwpokingVertexStateCreateInfoEXT   = VK_STRUCTURE_TYPE_PIPELINE_RASTERIZATION_PRWPOKING_VERTEX_STATE_CREATE_INFO_EXT,
-    ePhysicalDevicePrwpokingVertexPropertiesEXT               = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRWPOKING_VERTEX_PROPERTIES_EXT,
+    ePhysicalDeviceProvokingVertexFeaturesEXT                 = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PROVOKING_VERTEX_FEATURES_EXT,
+    ePipelineRasterizationProvokingVertexStateCreateInfoEXT   = VK_STRUCTURE_TYPE_PIPELINE_RASTERIZATION_PROVOKING_VERTEX_STATE_CREATE_INFO_EXT,
+    ePhysicalDeviceProvokingVertexPropertiesEXT               = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PROVOKING_VERTEX_PROPERTIES_EXT,
 #if defined( VK_USE_PLATFORM_WIN32_KHR )
     eSurfaceFullScreenExclusiveInfoEXT         = VK_STRUCTURE_TYPE_SURFACE_FULL_SCREEN_EXCLUSIVE_INFO_EXT,
     eSurfaceCapabilitiesFullScreenExclusiveEXT = VK_STRUCTURE_TYPE_SURFACE_CAPABILITIES_FULL_SCREEN_EXCLUSIVE_EXT,
@@ -1678,7 +1678,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     eCalibratedTimestampInfoEXT                                 = VK_STRUCTURE_TYPE_CALIBRATED_TIMESTAMP_INFO_EXT,
     eSetDescriptorBufferOffsetsInfoEXT                          = VK_STRUCTURE_TYPE_SET_DESCRIPTOR_BUFFER_OFFSETS_INFO_EXT,
     eBindDescriptorBufferEmbeddedSamplersInfoEXT                = VK_STRUCTURE_TYPE_BIND_DESCRIPTOR_BUFFER_EMBEDDED_SAMPLERS_INFO_EXT,
-    ePhysicalDeviceDescriptorPoolWperallocationFeaturesNV       = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DESCRIPTOR_POOL_WPERALLOCATION_FEATURES_NV,
+    ePhysicalDeviceDescriptorPoolOverallocationFeaturesNV       = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DESCRIPTOR_POOL_OVERALLOCATION_FEATURES_NV,
     ePhysicalDeviceTileMemoryHeapFeaturesQCOM                   = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_TILE_MEMORY_HEAP_FEATURES_QCOM,
     ePhysicalDeviceTileMemoryHeapPropertiesQCOM                 = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_TILE_MEMORY_HEAP_PROPERTIES_QCOM,
     eTileMemoryRequirementsQCOM                                 = VK_STRUCTURE_TYPE_TILE_MEMORY_REQUIREMENTS_QCOM,
@@ -1733,7 +1733,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     ePhysicalDeviceClusterAccelerationStructurePropertiesNV     = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_CLUSTER_ACCELERATION_STRUCTURE_PROPERTIES_NV,
     eClusterAccelerationStructureClustersBottomLevelInputNV     = VK_STRUCTURE_TYPE_CLUSTER_ACCELERATION_STRUCTURE_CLUSTERS_BOTTOM_LEVEL_INPUT_NV,
     eClusterAccelerationStructureTriangleClusterInputNV         = VK_STRUCTURE_TYPE_CLUSTER_ACCELERATION_STRUCTURE_TRIANGLE_CLUSTER_INPUT_NV,
-    eClusterAccelerationStructureMwpeObjectsInputNV             = VK_STRUCTURE_TYPE_CLUSTER_ACCELERATION_STRUCTURE_MWPE_OBJECTS_INPUT_NV,
+    eClusterAccelerationStructureMoveObjectsInputNV             = VK_STRUCTURE_TYPE_CLUSTER_ACCELERATION_STRUCTURE_MOVE_OBJECTS_INPUT_NV,
     eClusterAccelerationStructureInputInfoNV                    = VK_STRUCTURE_TYPE_CLUSTER_ACCELERATION_STRUCTURE_INPUT_INFO_NV,
     eClusterAccelerationStructureCommandsInfoNV                 = VK_STRUCTURE_TYPE_CLUSTER_ACCELERATION_STRUCTURE_COMMANDS_INFO_NV,
     eRayTracingPipelineClusterAccelerationStructureCreateInfoNV = VK_STRUCTURE_TYPE_RAY_TRACING_PIPELINE_CLUSTER_ACCELERATION_STRUCTURE_CREATE_INFO_NV,
@@ -3775,8 +3775,8 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     eUpdateAfterBindEXT         = VK_DESCRIPTOR_POOL_CREATE_UPDATE_AFTER_BIND_BIT_EXT,
     eHostOnlyEXT                = VK_DESCRIPTOR_POOL_CREATE_HOST_ONLY_BIT_EXT,
     eHostOnlyVALVE              = VK_DESCRIPTOR_POOL_CREATE_HOST_ONLY_BIT_VALVE,
-    eAllowWperallocationSetsNV  = VK_DESCRIPTOR_POOL_CREATE_ALLOW_WPERALLOCATION_SETS_BIT_NV,
-    eAllowWperallocationPoolsNV = VK_DESCRIPTOR_POOL_CREATE_ALLOW_WPERALLOCATION_POOLS_BIT_NV
+    eAllowOverallocationSetsNV  = VK_DESCRIPTOR_POOL_CREATE_ALLOW_OVERALLOCATION_SETS_BIT_NV,
+    eAllowOverallocationPoolsNV = VK_DESCRIPTOR_POOL_CREATE_ALLOW_OVERALLOCATION_POOLS_BIT_NV
   };
 
   // wrapper using for bitmask VkDescriptorPoolCreateFlags, see https://registry.khronos.org/vulkan/specs/latest/man/html/VkDescriptorPoolCreateFlags.html
@@ -3789,7 +3789,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     static VULKAN_HPP_CONST_OR_CONSTEXPR bool                      isBitmask = true;
     static VULKAN_HPP_CONST_OR_CONSTEXPR DescriptorPoolCreateFlags allFlags =
       DescriptorPoolCreateFlagBits::eFreeDescriptorSet | DescriptorPoolCreateFlagBits::eUpdateAfterBind | DescriptorPoolCreateFlagBits::eHostOnlyEXT |
-      DescriptorPoolCreateFlagBits::eAllowWperallocationSetsNV | DescriptorPoolCreateFlagBits::eAllowWperallocationPoolsNV;
+      DescriptorPoolCreateFlagBits::eAllowOverallocationSetsNV | DescriptorPoolCreateFlagBits::eAllowOverallocationPoolsNV;
   };
 
   // wrapper class for enum VkDescriptorSetLayoutCreateFlagBits, see
@@ -3913,8 +3913,8 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     eZeroEXT             = VK_BLEND_OP_ZERO_EXT,
     eSrcEXT              = VK_BLEND_OP_SRC_EXT,
     eDstEXT              = VK_BLEND_OP_DST_EXT,
-    eSrcWperEXT          = VK_BLEND_OP_SRC_WPER_EXT,
-    eDstWperEXT          = VK_BLEND_OP_DST_WPER_EXT,
+    eSrcOverEXT          = VK_BLEND_OP_SRC_OVER_EXT,
+    eDstOverEXT          = VK_BLEND_OP_DST_OVER_EXT,
     eSrcInEXT            = VK_BLEND_OP_SRC_IN_EXT,
     eDstInEXT            = VK_BLEND_OP_DST_IN_EXT,
     eSrcOutEXT           = VK_BLEND_OP_SRC_OUT_EXT,
@@ -3924,7 +3924,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     eXorEXT              = VK_BLEND_OP_XOR_EXT,
     eMultiplyEXT         = VK_BLEND_OP_MULTIPLY_EXT,
     eScreenEXT           = VK_BLEND_OP_SCREEN_EXT,
-    eWperlayEXT          = VK_BLEND_OP_WPERLAY_EXT,
+    eOverlayEXT          = VK_BLEND_OP_OVERLAY_EXT,
     eDarkenEXT           = VK_BLEND_OP_DARKEN_EXT,
     eLightenEXT          = VK_BLEND_OP_LIGHTEN_EXT,
     eColordodgeEXT       = VK_BLEND_OP_COLORDODGE_EXT,
@@ -3952,7 +3952,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     eMinusEXT            = VK_BLEND_OP_MINUS_EXT,
     eMinusClampedEXT     = VK_BLEND_OP_MINUS_CLAMPED_EXT,
     eContrastEXT         = VK_BLEND_OP_CONTRAST_EXT,
-    eInvertWpgEXT        = VK_BLEND_OP_INVERT_WPG_EXT,
+    eInvertOvgEXT        = VK_BLEND_OP_INVERT_OVG_EXT,
     eRedEXT              = VK_BLEND_OP_RED_EXT,
     eGreenEXT            = VK_BLEND_OP_GREEN_EXT,
     eBlueEXT             = VK_BLEND_OP_BLUE_EXT
@@ -4064,7 +4064,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     ePolygonModeEXT                      = VK_DYNAMIC_STATE_POLYGON_MODE_EXT,
     eRasterizationSamplesEXT             = VK_DYNAMIC_STATE_RASTERIZATION_SAMPLES_EXT,
     eSampleMaskEXT                       = VK_DYNAMIC_STATE_SAMPLE_MASK_EXT,
-    eAlphaToCwperageEnableEXT            = VK_DYNAMIC_STATE_ALPHA_TO_CWPERAGE_ENABLE_EXT,
+    eAlphaToCoverageEnableEXT            = VK_DYNAMIC_STATE_ALPHA_TO_COVERAGE_ENABLE_EXT,
     eAlphaToOneEnableEXT                 = VK_DYNAMIC_STATE_ALPHA_TO_ONE_ENABLE_EXT,
     eLogicOpEnableEXT                    = VK_DYNAMIC_STATE_LOGIC_OP_ENABLE_EXT,
     eColorBlendEnableEXT                 = VK_DYNAMIC_STATE_COLOR_BLEND_ENABLE_EXT,
@@ -4073,24 +4073,24 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     eTessellationDomainOriginEXT         = VK_DYNAMIC_STATE_TESSELLATION_DOMAIN_ORIGIN_EXT,
     eRasterizationStreamEXT              = VK_DYNAMIC_STATE_RASTERIZATION_STREAM_EXT,
     eConservativeRasterizationModeEXT    = VK_DYNAMIC_STATE_CONSERVATIVE_RASTERIZATION_MODE_EXT,
-    eExtraPrimitiveWperestimationSizeEXT = VK_DYNAMIC_STATE_EXTRA_PRIMITIVE_WPERESTIMATION_SIZE_EXT,
+    eExtraPrimitiveOverestimationSizeEXT = VK_DYNAMIC_STATE_EXTRA_PRIMITIVE_OVERESTIMATION_SIZE_EXT,
     eDepthClipEnableEXT                  = VK_DYNAMIC_STATE_DEPTH_CLIP_ENABLE_EXT,
     eSampleLocationsEnableEXT            = VK_DYNAMIC_STATE_SAMPLE_LOCATIONS_ENABLE_EXT,
     eColorBlendAdvancedEXT               = VK_DYNAMIC_STATE_COLOR_BLEND_ADVANCED_EXT,
-    ePrwpokingVertexModeEXT              = VK_DYNAMIC_STATE_PRWPOKING_VERTEX_MODE_EXT,
+    eProvokingVertexModeEXT              = VK_DYNAMIC_STATE_PROVOKING_VERTEX_MODE_EXT,
     eLineRasterizationModeEXT            = VK_DYNAMIC_STATE_LINE_RASTERIZATION_MODE_EXT,
     eLineStippleEnableEXT                = VK_DYNAMIC_STATE_LINE_STIPPLE_ENABLE_EXT,
     eDepthClipNegativeOneToOneEXT        = VK_DYNAMIC_STATE_DEPTH_CLIP_NEGATIVE_ONE_TO_ONE_EXT,
     eViewportWScalingEnableNV            = VK_DYNAMIC_STATE_VIEWPORT_W_SCALING_ENABLE_NV,
     eViewportSwizzleNV                   = VK_DYNAMIC_STATE_VIEWPORT_SWIZZLE_NV,
-    eCwperageToColorEnableNV             = VK_DYNAMIC_STATE_CWPERAGE_TO_COLOR_ENABLE_NV,
-    eCwperageToColorLocationNV           = VK_DYNAMIC_STATE_CWPERAGE_TO_COLOR_LOCATION_NV,
-    eCwperageModulationModeNV            = VK_DYNAMIC_STATE_CWPERAGE_MODULATION_MODE_NV,
-    eCwperageModulationTableEnableNV     = VK_DYNAMIC_STATE_CWPERAGE_MODULATION_TABLE_ENABLE_NV,
-    eCwperageModulationTableNV           = VK_DYNAMIC_STATE_CWPERAGE_MODULATION_TABLE_NV,
+    eCoverageToColorEnableNV             = VK_DYNAMIC_STATE_COVERAGE_TO_COLOR_ENABLE_NV,
+    eCoverageToColorLocationNV           = VK_DYNAMIC_STATE_COVERAGE_TO_COLOR_LOCATION_NV,
+    eCoverageModulationModeNV            = VK_DYNAMIC_STATE_COVERAGE_MODULATION_MODE_NV,
+    eCoverageModulationTableEnableNV     = VK_DYNAMIC_STATE_COVERAGE_MODULATION_TABLE_ENABLE_NV,
+    eCoverageModulationTableNV           = VK_DYNAMIC_STATE_COVERAGE_MODULATION_TABLE_NV,
     eShadingRateImageEnableNV            = VK_DYNAMIC_STATE_SHADING_RATE_IMAGE_ENABLE_NV,
     eRepresentativeFragmentTestEnableNV  = VK_DYNAMIC_STATE_REPRESENTATIVE_FRAGMENT_TEST_ENABLE_NV,
-    eCwperageReductionModeNV             = VK_DYNAMIC_STATE_CWPERAGE_REDUCTION_MODE_NV,
+    eCoverageReductionModeNV             = VK_DYNAMIC_STATE_COVERAGE_REDUCTION_MODE_NV,
     eAttachmentFeedbackLoopEnableEXT     = VK_DYNAMIC_STATE_ATTACHMENT_FEEDBACK_LOOP_ENABLE_EXT,
     eDepthClampRangeEXT                  = VK_DYNAMIC_STATE_DEPTH_CLAMP_RANGE_EXT
   };
@@ -6725,7 +6725,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     eTransquantBypassEnabledFlagSet         = VK_VIDEO_ENCODE_H265_STD_TRANSQUANT_BYPASS_ENABLED_FLAG_SET_BIT_KHR,
     eConstrainedIntraPredFlagSet            = VK_VIDEO_ENCODE_H265_STD_CONSTRAINED_INTRA_PRED_FLAG_SET_BIT_KHR,
     eEntropyCodingSyncEnabledFlagSet        = VK_VIDEO_ENCODE_H265_STD_ENTROPY_CODING_SYNC_ENABLED_FLAG_SET_BIT_KHR,
-    eDeblockingFilterWperrideEnabledFlagSet = VK_VIDEO_ENCODE_H265_STD_DEBLOCKING_FILTER_WPERRIDE_ENABLED_FLAG_SET_BIT_KHR,
+    eDeblockingFilterOverrideEnabledFlagSet = VK_VIDEO_ENCODE_H265_STD_DEBLOCKING_FILTER_OVERRIDE_ENABLED_FLAG_SET_BIT_KHR,
     eDependentSliceSegmentsEnabledFlagSet   = VK_VIDEO_ENCODE_H265_STD_DEPENDENT_SLICE_SEGMENTS_ENABLED_FLAG_SET_BIT_KHR,
     eDependentSliceSegmentFlagSet           = VK_VIDEO_ENCODE_H265_STD_DEPENDENT_SLICE_SEGMENT_FLAG_SET_BIT_KHR,
     eSliceQpDelta                           = VK_VIDEO_ENCODE_H265_STD_SLICE_QP_DELTA_BIT_KHR,
@@ -6749,7 +6749,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       VideoEncodeH265StdFlagBitsKHR::eTransformSkipEnabledFlagSet | VideoEncodeH265StdFlagBitsKHR::eTransformSkipEnabledFlagUnset |
       VideoEncodeH265StdFlagBitsKHR::ePpsSliceChromaQpOffsetsPresentFlagSet | VideoEncodeH265StdFlagBitsKHR::eTransquantBypassEnabledFlagSet |
       VideoEncodeH265StdFlagBitsKHR::eConstrainedIntraPredFlagSet | VideoEncodeH265StdFlagBitsKHR::eEntropyCodingSyncEnabledFlagSet |
-      VideoEncodeH265StdFlagBitsKHR::eDeblockingFilterWperrideEnabledFlagSet | VideoEncodeH265StdFlagBitsKHR::eDependentSliceSegmentsEnabledFlagSet |
+      VideoEncodeH265StdFlagBitsKHR::eDeblockingFilterOverrideEnabledFlagSet | VideoEncodeH265StdFlagBitsKHR::eDependentSliceSegmentsEnabledFlagSet |
       VideoEncodeH265StdFlagBitsKHR::eDependentSliceSegmentFlagSet | VideoEncodeH265StdFlagBitsKHR::eSliceQpDelta |
       VideoEncodeH265StdFlagBitsKHR::eDifferentSliceQpDelta;
   };
@@ -7076,7 +7076,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
   enum class ConservativeRasterizationModeEXT
   {
     eDisabled      = VK_CONSERVATIVE_RASTERIZATION_MODE_DISABLED_EXT,
-    eWperestimate  = VK_CONSERVATIVE_RASTERIZATION_MODE_WPERESTIMATE_EXT,
+    eOverestimate  = VK_CONSERVATIVE_RASTERIZATION_MODE_OVERESTIMATE_EXT,
     eUnderestimate = VK_CONSERVATIVE_RASTERIZATION_MODE_UNDERESTIMATE_EXT
   };
 
@@ -7508,29 +7508,29 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
 
   //=== VK_EXT_blend_operation_advanced ===
 
-  // wrapper class for enum VkBlendWperlapEXT, see https://registry.khronos.org/vulkan/specs/latest/man/html/VkBlendWperlapEXT.html
-  enum class BlendWperlapEXT
+  // wrapper class for enum VkBlendOverlapEXT, see https://registry.khronos.org/vulkan/specs/latest/man/html/VkBlendOverlapEXT.html
+  enum class BlendOverlapEXT
   {
-    eUncorrelated = VK_BLEND_WPERLAP_UNCORRELATED_EXT,
-    eDisjoint     = VK_BLEND_WPERLAP_DISJOINT_EXT,
-    eConjoint     = VK_BLEND_WPERLAP_CONJOINT_EXT
+    eUncorrelated = VK_BLEND_OVERLAP_UNCORRELATED_EXT,
+    eDisjoint     = VK_BLEND_OVERLAP_DISJOINT_EXT,
+    eConjoint     = VK_BLEND_OVERLAP_CONJOINT_EXT
   };
 
-  //=== VK_NV_fragment_cwperage_to_color ===
+  //=== VK_NV_fragment_coverage_to_color ===
 
-  enum class PipelineCwperageToColorStateCreateFlagBitsNV : VkPipelineCwperageToColorStateCreateFlagsNV
+  enum class PipelineCoverageToColorStateCreateFlagBitsNV : VkPipelineCoverageToColorStateCreateFlagsNV
   {
   };
 
-  // wrapper using for bitmask VkPipelineCwperageToColorStateCreateFlagsNV, see
-  // https://registry.khronos.org/vulkan/specs/latest/man/html/VkPipelineCwperageToColorStateCreateFlagsNV.html
-  using PipelineCwperageToColorStateCreateFlagsNV = Flags<PipelineCwperageToColorStateCreateFlagBitsNV>;
+  // wrapper using for bitmask VkPipelineCoverageToColorStateCreateFlagsNV, see
+  // https://registry.khronos.org/vulkan/specs/latest/man/html/VkPipelineCoverageToColorStateCreateFlagsNV.html
+  using PipelineCoverageToColorStateCreateFlagsNV = Flags<PipelineCoverageToColorStateCreateFlagBitsNV>;
 
   template <>
-  struct FlagTraits<PipelineCwperageToColorStateCreateFlagBitsNV>
+  struct FlagTraits<PipelineCoverageToColorStateCreateFlagBitsNV>
   {
     static VULKAN_HPP_CONST_OR_CONSTEXPR bool                                      isBitmask = true;
-    static VULKAN_HPP_CONST_OR_CONSTEXPR PipelineCwperageToColorStateCreateFlagsNV allFlags  = {};
+    static VULKAN_HPP_CONST_OR_CONSTEXPR PipelineCoverageToColorStateCreateFlagsNV allFlags  = {};
   };
 
   //=== VK_KHR_acceleration_structure ===
@@ -7770,28 +7770,28 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
 
   //=== VK_NV_framebuffer_mixed_samples ===
 
-  // wrapper class for enum VkCwperageModulationModeNV, see https://registry.khronos.org/vulkan/specs/latest/man/html/VkCwperageModulationModeNV.html
-  enum class CwperageModulationModeNV
+  // wrapper class for enum VkCoverageModulationModeNV, see https://registry.khronos.org/vulkan/specs/latest/man/html/VkCoverageModulationModeNV.html
+  enum class CoverageModulationModeNV
   {
-    eNone  = VK_CWPERAGE_MODULATION_MODE_NONE_NV,
-    eRgb   = VK_CWPERAGE_MODULATION_MODE_RGB_NV,
-    eAlpha = VK_CWPERAGE_MODULATION_MODE_ALPHA_NV,
-    eRgba  = VK_CWPERAGE_MODULATION_MODE_RGBA_NV
+    eNone  = VK_COVERAGE_MODULATION_MODE_NONE_NV,
+    eRgb   = VK_COVERAGE_MODULATION_MODE_RGB_NV,
+    eAlpha = VK_COVERAGE_MODULATION_MODE_ALPHA_NV,
+    eRgba  = VK_COVERAGE_MODULATION_MODE_RGBA_NV
   };
 
-  enum class PipelineCwperageModulationStateCreateFlagBitsNV : VkPipelineCwperageModulationStateCreateFlagsNV
+  enum class PipelineCoverageModulationStateCreateFlagBitsNV : VkPipelineCoverageModulationStateCreateFlagsNV
   {
   };
 
-  // wrapper using for bitmask VkPipelineCwperageModulationStateCreateFlagsNV, see
-  // https://registry.khronos.org/vulkan/specs/latest/man/html/VkPipelineCwperageModulationStateCreateFlagsNV.html
-  using PipelineCwperageModulationStateCreateFlagsNV = Flags<PipelineCwperageModulationStateCreateFlagBitsNV>;
+  // wrapper using for bitmask VkPipelineCoverageModulationStateCreateFlagsNV, see
+  // https://registry.khronos.org/vulkan/specs/latest/man/html/VkPipelineCoverageModulationStateCreateFlagsNV.html
+  using PipelineCoverageModulationStateCreateFlagsNV = Flags<PipelineCoverageModulationStateCreateFlagBitsNV>;
 
   template <>
-  struct FlagTraits<PipelineCwperageModulationStateCreateFlagBitsNV>
+  struct FlagTraits<PipelineCoverageModulationStateCreateFlagBitsNV>
   {
     static VULKAN_HPP_CONST_OR_CONSTEXPR bool                                         isBitmask = true;
-    static VULKAN_HPP_CONST_OR_CONSTEXPR PipelineCwperageModulationStateCreateFlagsNV allFlags  = {};
+    static VULKAN_HPP_CONST_OR_CONSTEXPR PipelineCoverageModulationStateCreateFlagsNV allFlags  = {};
   };
 
   //=== VK_EXT_validation_cache ===
@@ -7874,15 +7874,15 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     static VULKAN_HPP_CONST_OR_CONSTEXPR PipelineCompilerControlFlagsAMD allFlags  = {};
   };
 
-  //=== VK_AMD_memory_wperallocation_behavior ===
+  //=== VK_AMD_memory_overallocation_behavior ===
 
-  // wrapper class for enum VkMemoryWperallocationBehaviorAMD, see
-  // https://registry.khronos.org/vulkan/specs/latest/man/html/VkMemoryWperallocationBehaviorAMD.html
-  enum class MemoryWperallocationBehaviorAMD
+  // wrapper class for enum VkMemoryOverallocationBehaviorAMD, see
+  // https://registry.khronos.org/vulkan/specs/latest/man/html/VkMemoryOverallocationBehaviorAMD.html
+  enum class MemoryOverallocationBehaviorAMD
   {
-    eDefault    = VK_MEMORY_WPERALLOCATION_BEHAVIOR_DEFAULT_AMD,
-    eAllowed    = VK_MEMORY_WPERALLOCATION_BEHAVIOR_ALLOWED_AMD,
-    eDisallowed = VK_MEMORY_WPERALLOCATION_BEHAVIOR_DISALLOWED_AMD
+    eDefault    = VK_MEMORY_OVERALLOCATION_BEHAVIOR_DEFAULT_AMD,
+    eAllowed    = VK_MEMORY_OVERALLOCATION_BEHAVIOR_ALLOWED_AMD,
+    eDisallowed = VK_MEMORY_OVERALLOCATION_BEHAVIOR_DISALLOWED_AMD
   };
 
   //=== VK_EXT_present_timing ===
@@ -7955,7 +7955,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
   // https://registry.khronos.org/vulkan/specs/latest/man/html/VkPerformanceConfigurationTypeINTEL.html
   enum class PerformanceConfigurationTypeINTEL
   {
-    eCommandQueueMetricsDiscwperyActivated = VK_PERFORMANCE_CONFIGURATION_TYPE_COMMAND_QUEUE_METRICS_DISCWPERY_ACTIVATED_INTEL
+    eCommandQueueMetricsDiscoveryActivated = VK_PERFORMANCE_CONFIGURATION_TYPE_COMMAND_QUEUE_METRICS_DISCOVERY_ACTIVATED_INTEL
   };
 
   // wrapper class for enum VkQueryPoolSamplingModeINTEL, see https://registry.khronos.org/vulkan/specs/latest/man/html/VkQueryPoolSamplingModeINTEL.html
@@ -7964,11 +7964,11 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     eManual = VK_QUERY_POOL_SAMPLING_MODE_MANUAL_INTEL
   };
 
-  // wrapper class for enum VkPerformanceWperrideTypeINTEL, see https://registry.khronos.org/vulkan/specs/latest/man/html/VkPerformanceWperrideTypeINTEL.html
-  enum class PerformanceWperrideTypeINTEL
+  // wrapper class for enum VkPerformanceOverrideTypeINTEL, see https://registry.khronos.org/vulkan/specs/latest/man/html/VkPerformanceOverrideTypeINTEL.html
+  enum class PerformanceOverrideTypeINTEL
   {
-    eNullHardware   = VK_PERFORMANCE_WPERRIDE_TYPE_NULL_HARDWARE_INTEL,
-    eFlushGpuCaches = VK_PERFORMANCE_WPERRIDE_TYPE_FLUSH_GPU_CACHES_INTEL
+    eNullHardware   = VK_PERFORMANCE_OVERRIDE_TYPE_NULL_HARDWARE_INTEL,
+    eFlushGpuCaches = VK_PERFORMANCE_OVERRIDE_TYPE_FLUSH_GPU_CACHES_INTEL
   };
 
   // wrapper class for enum VkPerformanceParameterTypeINTEL, see https://registry.khronos.org/vulkan/specs/latest/man/html/VkPerformanceParameterTypeINTEL.html
@@ -8079,37 +8079,37 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     eShaderValidationCache = VK_VALIDATION_FEATURE_DISABLE_SHADER_VALIDATION_CACHE_EXT
   };
 
-  //=== VK_NV_cwperage_reduction_mode ===
+  //=== VK_NV_coverage_reduction_mode ===
 
-  // wrapper class for enum VkCwperageReductionModeNV, see https://registry.khronos.org/vulkan/specs/latest/man/html/VkCwperageReductionModeNV.html
-  enum class CwperageReductionModeNV
+  // wrapper class for enum VkCoverageReductionModeNV, see https://registry.khronos.org/vulkan/specs/latest/man/html/VkCoverageReductionModeNV.html
+  enum class CoverageReductionModeNV
   {
-    eMerge    = VK_CWPERAGE_REDUCTION_MODE_MERGE_NV,
-    eTruncate = VK_CWPERAGE_REDUCTION_MODE_TRUNCATE_NV
+    eMerge    = VK_COVERAGE_REDUCTION_MODE_MERGE_NV,
+    eTruncate = VK_COVERAGE_REDUCTION_MODE_TRUNCATE_NV
   };
 
-  enum class PipelineCwperageReductionStateCreateFlagBitsNV : VkPipelineCwperageReductionStateCreateFlagsNV
+  enum class PipelineCoverageReductionStateCreateFlagBitsNV : VkPipelineCoverageReductionStateCreateFlagsNV
   {
   };
 
-  // wrapper using for bitmask VkPipelineCwperageReductionStateCreateFlagsNV, see
-  // https://registry.khronos.org/vulkan/specs/latest/man/html/VkPipelineCwperageReductionStateCreateFlagsNV.html
-  using PipelineCwperageReductionStateCreateFlagsNV = Flags<PipelineCwperageReductionStateCreateFlagBitsNV>;
+  // wrapper using for bitmask VkPipelineCoverageReductionStateCreateFlagsNV, see
+  // https://registry.khronos.org/vulkan/specs/latest/man/html/VkPipelineCoverageReductionStateCreateFlagsNV.html
+  using PipelineCoverageReductionStateCreateFlagsNV = Flags<PipelineCoverageReductionStateCreateFlagBitsNV>;
 
   template <>
-  struct FlagTraits<PipelineCwperageReductionStateCreateFlagBitsNV>
+  struct FlagTraits<PipelineCoverageReductionStateCreateFlagBitsNV>
   {
     static VULKAN_HPP_CONST_OR_CONSTEXPR bool                                        isBitmask = true;
-    static VULKAN_HPP_CONST_OR_CONSTEXPR PipelineCwperageReductionStateCreateFlagsNV allFlags  = {};
+    static VULKAN_HPP_CONST_OR_CONSTEXPR PipelineCoverageReductionStateCreateFlagsNV allFlags  = {};
   };
 
-  //=== VK_EXT_prwpoking_vertex ===
+  //=== VK_EXT_provoking_vertex ===
 
-  // wrapper class for enum VkPrwpokingVertexModeEXT, see https://registry.khronos.org/vulkan/specs/latest/man/html/VkPrwpokingVertexModeEXT.html
-  enum class PrwpokingVertexModeEXT
+  // wrapper class for enum VkProvokingVertexModeEXT, see https://registry.khronos.org/vulkan/specs/latest/man/html/VkProvokingVertexModeEXT.html
+  enum class ProvokingVertexModeEXT
   {
-    eFirstVertex = VK_PRWPOKING_VERTEX_MODE_FIRST_VERTEX_EXT,
-    eLastVertex  = VK_PRWPOKING_VERTEX_MODE_LAST_VERTEX_EXT
+    eFirstVertex = VK_PROVOKING_VERTEX_MODE_FIRST_VERTEX_EXT,
+    eLastVertex  = VK_PROVOKING_VERTEX_MODE_LAST_VERTEX_EXT
   };
 
 #if defined( VK_USE_PLATFORM_WIN32_KHR )
@@ -8283,7 +8283,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
   {
     eBitstreamBufferOffset = VK_VIDEO_ENCODE_FEEDBACK_BITSTREAM_BUFFER_OFFSET_BIT_KHR,
     eBitstreamBytesWritten = VK_VIDEO_ENCODE_FEEDBACK_BITSTREAM_BYTES_WRITTEN_BIT_KHR,
-    eBitstreamHasWperrides = VK_VIDEO_ENCODE_FEEDBACK_BITSTREAM_HAS_WPERRIDES_BIT_KHR,
+    eBitstreamHasOverrides = VK_VIDEO_ENCODE_FEEDBACK_BITSTREAM_HAS_OVERRIDES_BIT_KHR,
     eAverageQuantization   = VK_VIDEO_ENCODE_FEEDBACK_AVERAGE_QUANTIZATION_BIT_KHR,
     eMinQuantization       = VK_VIDEO_ENCODE_FEEDBACK_MIN_QUANTIZATION_BIT_KHR,
     eMaxQuantization       = VK_VIDEO_ENCODE_FEEDBACK_MAX_QUANTIZATION_BIT_KHR,
@@ -8303,7 +8303,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     static VULKAN_HPP_CONST_OR_CONSTEXPR bool                        isBitmask = true;
     static VULKAN_HPP_CONST_OR_CONSTEXPR VideoEncodeFeedbackFlagsKHR allFlags =
       VideoEncodeFeedbackFlagBitsKHR::eBitstreamBufferOffset | VideoEncodeFeedbackFlagBitsKHR::eBitstreamBytesWritten |
-      VideoEncodeFeedbackFlagBitsKHR::eBitstreamHasWperrides | VideoEncodeFeedbackFlagBitsKHR::eAverageQuantization |
+      VideoEncodeFeedbackFlagBitsKHR::eBitstreamHasOverrides | VideoEncodeFeedbackFlagBitsKHR::eAverageQuantization |
       VideoEncodeFeedbackFlagBitsKHR::eMinQuantization | VideoEncodeFeedbackFlagBitsKHR::eMaxQuantization | VideoEncodeFeedbackFlagBitsKHR::eIntraPixels |
       VideoEncodeFeedbackFlagBitsKHR::eInterPixels | VideoEncodeFeedbackFlagBitsKHR::eSkippedPixels | VideoEncodeFeedbackFlagBitsKHR::ePicturePartitionCount;
   };
@@ -9686,7 +9686,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     ePerRateControlGroupMinMaxQIndex = VK_VIDEO_ENCODE_AV1_CAPABILITY_PER_RATE_CONTROL_GROUP_MIN_MAX_Q_INDEX_BIT_KHR,
     eGenerateObuExtensionHeader      = VK_VIDEO_ENCODE_AV1_CAPABILITY_GENERATE_OBU_EXTENSION_HEADER_BIT_KHR,
     ePrimaryReferenceCdfOnly         = VK_VIDEO_ENCODE_AV1_CAPABILITY_PRIMARY_REFERENCE_CDF_ONLY_BIT_KHR,
-    eFrameSizeWperride               = VK_VIDEO_ENCODE_AV1_CAPABILITY_FRAME_SIZE_WPERRIDE_BIT_KHR,
+    eFrameSizeOverride               = VK_VIDEO_ENCODE_AV1_CAPABILITY_FRAME_SIZE_OVERRIDE_BIT_KHR,
     eMotionVectorScaling             = VK_VIDEO_ENCODE_AV1_CAPABILITY_MOTION_VECTOR_SCALING_BIT_KHR,
     eCompoundPredictionIntraRefresh  = VK_VIDEO_ENCODE_AV1_CAPABILITY_COMPOUND_PREDICTION_INTRA_REFRESH_BIT_KHR
   };
@@ -9702,7 +9702,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     static VULKAN_HPP_CONST_OR_CONSTEXPR bool                             isBitmask = true;
     static VULKAN_HPP_CONST_OR_CONSTEXPR VideoEncodeAV1CapabilityFlagsKHR allFlags =
       VideoEncodeAV1CapabilityFlagBitsKHR::ePerRateControlGroupMinMaxQIndex | VideoEncodeAV1CapabilityFlagBitsKHR::eGenerateObuExtensionHeader |
-      VideoEncodeAV1CapabilityFlagBitsKHR::ePrimaryReferenceCdfOnly | VideoEncodeAV1CapabilityFlagBitsKHR::eFrameSizeWperride |
+      VideoEncodeAV1CapabilityFlagBitsKHR::ePrimaryReferenceCdfOnly | VideoEncodeAV1CapabilityFlagBitsKHR::eFrameSizeOverride |
       VideoEncodeAV1CapabilityFlagBitsKHR::eMotionVectorScaling | VideoEncodeAV1CapabilityFlagBitsKHR::eCompoundPredictionIntraRefresh;
   };
 
@@ -10033,7 +10033,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
   // https://registry.khronos.org/vulkan/specs/latest/man/html/VkClusterAccelerationStructureOpTypeNV.html
   enum class ClusterAccelerationStructureOpTypeNV
   {
-    eMwpeObjects                  = VK_CLUSTER_ACCELERATION_STRUCTURE_OP_TYPE_MWPE_OBJECTS_NV,
+    eMoveObjects                  = VK_CLUSTER_ACCELERATION_STRUCTURE_OP_TYPE_MOVE_OBJECTS_NV,
     eBuildClustersBottomLevel     = VK_CLUSTER_ACCELERATION_STRUCTURE_OP_TYPE_BUILD_CLUSTERS_BOTTOM_LEVEL_NV,
     eBuildTriangleCluster         = VK_CLUSTER_ACCELERATION_STRUCTURE_OP_TYPE_BUILD_TRIANGLE_CLUSTER_NV,
     eBuildTriangleClusterTemplate = VK_CLUSTER_ACCELERATION_STRUCTURE_OP_TYPE_BUILD_TRIANGLE_CLUSTER_TEMPLATE_NV,
@@ -10203,7 +10203,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     eFlagInstructionAddress = VK_DEVICE_FAULT_FLAG_INSTRUCTION_ADDRESS_KHR,
     eFlagVendor             = VK_DEVICE_FAULT_FLAG_VENDOR_KHR,
     eFlagWatchdogTimeout    = VK_DEVICE_FAULT_FLAG_WATCHDOG_TIMEOUT_KHR,
-    eFlagWperflow           = VK_DEVICE_FAULT_FLAG_WPERFLOW_KHR
+    eFlagOverflow           = VK_DEVICE_FAULT_FLAG_OVERFLOW_KHR
   };
 
   // wrapper using for bitmask VkDeviceFaultFlagsKHR, see https://registry.khronos.org/vulkan/specs/latest/man/html/VkDeviceFaultFlagsKHR.html
@@ -10216,7 +10216,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     static VULKAN_HPP_CONST_OR_CONSTEXPR bool                isBitmask = true;
     static VULKAN_HPP_CONST_OR_CONSTEXPR DeviceFaultFlagsKHR allFlags  = DeviceFaultFlagBitsKHR::eFlagDeviceLost | DeviceFaultFlagBitsKHR::eFlagMemoryAddress |
                                                                         DeviceFaultFlagBitsKHR::eFlagInstructionAddress | DeviceFaultFlagBitsKHR::eFlagVendor |
-                                                                        DeviceFaultFlagBitsKHR::eFlagWatchdogTimeout | DeviceFaultFlagBitsKHR::eFlagWperflow;
+                                                                        DeviceFaultFlagBitsKHR::eFlagWatchdogTimeout | DeviceFaultFlagBitsKHR::eFlagOverflow;
   };
 
   //=== VK_KHR_maintenance8 ===

@@ -49,14 +49,14 @@ The package zlib-1.2.13-win32-x86.zip will contain the following files:
 
   zlib.lib         Install these files into the compilers' LIB path to link zlib
   zlib.pdb         into compiled programs, without zlib1.dll runtime dependency
-                   (zlib.pdb prwpides debugging info to the compile time linker)
+                   (zlib.pdb provides debugging info to the compile time linker)
 
   zlib1.dll        Install this binary shared library into the system PATH, or
                    the program's runtime directory (where the .exe resides)
   zlib1.pdb        Install in the same directory as zlib1.dll, in order to debug
                    an application crash using WinDbg or similar tools.
 
-All .pdb files abwpe are entirely optional, but are very useful to a developer
+All .pdb files above are entirely optional, but are very useful to a developer
 attempting to diagnose program misbehavior or a crash.  Many additional
 important files for developers can be found in the zlib127.zip source package
 available from http://zlib.net/ - review that package's README file for details.
@@ -66,7 +66,7 @@ Acknowledgments:
 
 The deflate format used by zlib was defined by Phil Katz.  The deflate and
 zlib specifications were written by L.  Peter Deutsch.  Thanks to all the
-people who reported problems and suggested various imprwpements in zlib; they
+people who reported problems and suggested various improvements in zlib; they
 are too numerous to cite here.
 
 
@@ -74,7 +74,7 @@ Copyright notice:
 
   (C) 1995-2017 Jean-loup Gailly and Mark Adler
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -88,13 +88,13 @@ Copyright notice:
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 
   Jean-loup Gailly        Mark Adler
   jloup@gzip.org          madler@alumni.caltech.edu
 
 If you use the zlib library in a product, we would appreciate *not* receiving
-lengthy legal documents to sign.  The sources are prwpided for free but without
+lengthy legal documents to sign.  The sources are provided for free but without
 warranty of any kind.  The library has been entirely written by Jean-loup
 Gailly and Mark Adler; it does not include third-party code.
 

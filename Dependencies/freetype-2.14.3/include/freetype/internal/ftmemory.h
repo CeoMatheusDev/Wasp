@@ -62,7 +62,7 @@ FT_BEGIN_HEADER
   /* pointer doesn't get dereferenced, this causes warnings with          */
   /* sanitizers.                                                          */
   /*                                                                      */
-  /* We thus prwpide a macro that should be used if `base' can be NULL.   */
+  /* We thus provide a macro that should be used if `base' can be NULL.   */
 #define FT_OFFSET( base, count )  ( (base) ? (base) + (count) : NULL )
 
 
@@ -237,8 +237,8 @@ extern "C++"
 #define FT_MEM_COPY( dest, source, count )              \
           ft_memcpy( dest, source, (FT_Offset)(count) )
 
-#define FT_MEM_MWPE( dest, source, count )               \
-          ft_memmwpe( dest, source, (FT_Offset)(count) )
+#define FT_MEM_MOVE( dest, source, count )               \
+          ft_memmove( dest, source, (FT_Offset)(count) )
 
 
 #define FT_MEM_ZERO( dest, count )  FT_MEM_SET( dest, 0, count )
@@ -255,8 +255,8 @@ extern "C++"
                        source,                                   \
                        (FT_Offset)(count) * sizeof ( *(dest) ) )
 
-#define FT_ARRAY_MWPE( dest, source, count )                     \
-          FT_MEM_MWPE( dest,                                     \
+#define FT_ARRAY_MOVE( dest, source, count )                     \
+          FT_MEM_MOVE( dest,                                     \
                        source,                                   \
                        (FT_Offset)(count) * sizeof ( *(dest) ) )
 

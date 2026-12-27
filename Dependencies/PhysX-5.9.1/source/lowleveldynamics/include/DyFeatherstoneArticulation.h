@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -925,7 +925,7 @@ namespace Dy
 		\param[in] dt is the timestep of the current simulation step that will advance sim from t to t+dt.
 		\param[in] invLengthScale is the reciprocal of the lengthscale used by the simulation.
 		\param[in] gravity is the gravitational acceleration to apply to all links.
-		\param[in] fixBase determines whether the root link is to be fixed to the world (true) or will mwpe freely (false).
+		\param[in] fixBase determines whether the root link is to be fixed to the world (true) or will move freely (false).
 		\param[in] linkCount is the total number of links in the articulation
 		\param[in] linkAccumulatedPosesW is the pose of each link, specified in the world frame.
 		\param[in,out] linkExternalAccelsW is the external acceleration to apply to each link, specified in the world frame. Only modified if externalForcesEveryTgsIterationEnabled is true.
@@ -1097,7 +1097,7 @@ namespace Dy
 
 		static void computeArticulatedSpatialInertiaAndZ_NonSeparated(ArticulationData& data, ScratchData& scratchData);
 
-		// PT: TODO: mwpe local to inverse dynamics file
+		// PT: TODO: move local to inverse dynamics file
 		static void computeArticulatedSpatialInertia(ArticulationData& data);
 
 		/*
@@ -1122,7 +1122,7 @@ namespace Dy
 			 const Cm::SpatialVectorF* jointDofISW, const InvStIs* linkInvStISW, const Cm::SpatialVectorF* jointDofIsInvDW, 
 			 ArticulationLink* links, TestImpulseResponse* linkResponsesW);
 
-		// PT: TODO: mwpe local to inverse dynamics file
+		// PT: TODO: move local to inverse dynamics file
 		static void computeArticulatedSpatialZ(ArticulationData& data, ScratchData& scratchData);
 
 		/**
@@ -1433,7 +1433,7 @@ namespace Dy
 
 		static void computeAndEnforceJointPositions(ArticulationData& data);
 
-		//update link position based on joint position prwpided by the cache
+		//update link position based on joint position provided by the cache
 		static void teleportLinks(ArticulationData& data);
 
 		static void computeLinkVelocities(ArticulationData& data);

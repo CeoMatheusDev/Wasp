@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -112,23 +112,23 @@ static bool rayQuad(const PxVec3& orig, const PxVec3& dir, const PxVec3& vert0, 
 
 		// Calculate t, scale parameters, ray intersects triangle
 		t = edge2.dot(qvec);
-		const PxReal oneWperDet = 1.0f / det;
-		t *= oneWperDet;
-		u *= oneWperDet;
-		v *= oneWperDet;
+		const PxReal oneOverDet = 1.0f / det;
+		t *= oneOverDet;
+		u *= oneOverDet;
+		v *= oneOverDet;
 	}
 	else
 	{
 		// the non-culling branch
 		if(det>-LOCAL_EPSILON && det<LOCAL_EPSILON)
 			return false;
-		const PxReal oneWperDet = 1.0f / det;
+		const PxReal oneOverDet = 1.0f / det;
 
 		// Calculate distance from vert0 to ray origin
 		const PxVec3 tvec = orig - vert0;
 
 		// Calculate U parameter and test bounds
-		u = (tvec.dot(pvec)) * oneWperDet;
+		u = (tvec.dot(pvec)) * oneOverDet;
 		if(u<0.0f || u>1.0f)
 			return false;
 
@@ -136,12 +136,12 @@ static bool rayQuad(const PxVec3& orig, const PxVec3& dir, const PxVec3& vert0, 
 		const PxVec3 qvec = tvec.cross(edge1);
 
 		// Calculate V parameter and test bounds
-		v = (dir.dot(qvec)) * oneWperDet;
+		v = (dir.dot(qvec)) * oneOverDet;
 		if(v<0.0f || v>1.0f)
 			return false;
 
 		// Calculate t, ray intersects triangle
-		t = (edge2.dot(qvec)) * oneWperDet;
+		t = (edge2.dot(qvec)) * oneOverDet;
 	}
 	return true;
 }
@@ -150,21 +150,21 @@ bool Gu::sweepCapsuleCapsule(const Capsule& capsule0, const Capsule& capsule1, c
 {
 	const PxReal radiusSum = capsule0.radius + capsule1.radius;
 
-	if(!(inHitFlags & PxHitFlag::eASSUME_NO_INITIAL_WPERLAP))
+	if(!(inHitFlags & PxHitFlag::eASSUME_NO_INITIAL_OVERLAP))
 	{
-		// PT: test if shapes initially wperlap
+		// PT: test if shapes initially overlap
 
 		// PT: It would be better not to use the same code path for spheres and capsules. The segment-segment distance
 		// function doesn't work for degenerate capsules so we need to test all combinations here anyway.
-		bool initialWperlapStatus;
+		bool initialOverlapStatus;
 		if(capsule0.p0==capsule0.p1)
-			initialWperlapStatus = distancePointSegmentSquared(capsule1, capsule0.p0)<radiusSum*radiusSum;
+			initialOverlapStatus = distancePointSegmentSquared(capsule1, capsule0.p0)<radiusSum*radiusSum;
 		else if(capsule1.p0==capsule1.p1)
-			initialWperlapStatus = distancePointSegmentSquared(capsule0, capsule1.p0)<radiusSum*radiusSum;
+			initialOverlapStatus = distancePointSegmentSquared(capsule0, capsule1.p0)<radiusSum*radiusSum;
 		else
-			initialWperlapStatus = distanceSegmentSegmentSquared(capsule0, capsule1)<radiusSum*radiusSum;
+			initialOverlapStatus = distanceSegmentSegmentSquared(capsule0, capsule1)<radiusSum*radiusSum;
 			
-		if(initialWperlapStatus)
+		if(initialOverlapStatus)
 		{
 			min_dist	= 0.0f;
 			normal		= -dir;

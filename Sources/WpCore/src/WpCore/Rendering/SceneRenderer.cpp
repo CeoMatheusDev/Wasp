@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -69,7 +69,7 @@ namespace
 		}
 
 	protected:
-		virtual void Draw(WpRendering::Data::PipelineState p_pso) wperride
+		virtual void Draw(WpRendering::Data::PipelineState p_pso) override
 		{
 			ZoneScoped;
 			TracyGpuZone("OpaqueRenderPass");
@@ -93,7 +93,7 @@ namespace
 		}
 
 	protected:
-		virtual void Draw(WpRendering::Data::PipelineState p_pso) wperride
+		virtual void Draw(WpRendering::Data::PipelineState p_pso) override
 		{
 			ZoneScoped;
 			TracyGpuZone("TransparentRenderPass");
@@ -117,7 +117,7 @@ namespace
 		}
 
 	protected:
-		virtual void Draw(WpRendering::Data::PipelineState p_pso) wperride
+		virtual void Draw(WpRendering::Data::PipelineState p_pso) override
 		{
 			ZoneScoped;
 			TracyGpuZone("UIRenderPass");
@@ -205,7 +205,7 @@ void WpCore::Rendering::SceneRenderer::BeginFrame(const WpRendering::Data::Frame
 
 	AddDescriptor<WpRendering::Features::LightingRenderFeature::LightingDescriptor>({
 		FindActiveLights(sceneDescriptor.scene),
-		frustumLightCulling ? sceneDescriptor.frustumWperride : std::nullopt
+		frustumLightCulling ? sceneDescriptor.frustumOverride : std::nullopt
 	});
 
 	AddDescriptor<WpCore::Rendering::ReflectionRenderFeature::ReflectionDescriptor>({
@@ -228,8 +228,8 @@ void WpCore::Rendering::SceneRenderer::BeginFrame(const WpRendering::Data::Frame
 			GetDescriptor<SceneDrawablesDescriptor>(),
 			SceneDrawablesFilteringInput{
 				.camera = p_frameDescriptor.camera.value(),
-				.frustumWperride = sceneDescriptor.frustumWperride,
-				.wperrideMaterial = sceneDescriptor.wperrideMaterial,
+				.frustumOverride = sceneDescriptor.frustumOverride,
+				.overrideMaterial = sceneDescriptor.overrideMaterial,
 				.fallbackMaterial = sceneDescriptor.fallbackMaterial,
 				.requiredVisibilityFlags = EVisibilityFlags::GEOMETRY
 			}
@@ -346,13 +346,13 @@ SceneRenderer::SceneFilteredDrawablesDescriptor WpCore::Rendering::SceneRenderer
 	SceneFilteredDrawablesDescriptor output;
 
 	const auto& camera = p_filteringInput.camera;
-	const auto& frustumWperride = p_filteringInput.frustumWperride;
+	const auto& frustumOverride = p_filteringInput.frustumOverride;
 
 	// Determine if we should use frustum culling
 	WpTools::Utils::OptRef<const WpRendering::Data::Frustum> frustum;
 	if (camera.HasFrustumGeometryCulling())
 	{
-		frustum = frustumWperride ? frustumWperride : camera.GetFrustum();
+		frustum = frustumOverride ? frustumOverride : camera.GetFrustum();
 	}
 
 	// Process each drawable
@@ -369,8 +369,8 @@ SceneRenderer::SceneFilteredDrawablesDescriptor WpCore::Rendering::SceneRenderer
 		}
 
 		const auto targetMaterial = 
-			p_filteringInput.wperrideMaterial.has_value() ?
-			p_filteringInput.wperrideMaterial.value() :
+			p_filteringInput.overrideMaterial.has_value() ?
+			p_filteringInput.overrideMaterial.value() :
 			(drawable.material.has_value() ? drawable.material.value() : p_filteringInput.fallbackMaterial);
 
 		// Skip if material is invalid
@@ -422,11 +422,11 @@ SceneRenderer::SceneFilteredDrawablesDescriptor WpCore::Rendering::SceneRenderer
 			targetMaterial->SupportsFeature(kSkinningFeatureName)
 		)
 		{
-			drawableCopy.featureSetWperride = SkinningUtils::BuildFeatureSet(&targetMaterial->GetFeatures());
+			drawableCopy.featureSetOverride = SkinningUtils::BuildFeatureSet(&targetMaterial->GetFeatures());
 		}
 		else
 		{
-			drawableCopy.featureSetWperride = std::nullopt;
+			drawableCopy.featureSetOverride = std::nullopt;
 		}
 
 		// Categorize drawable based on their type.

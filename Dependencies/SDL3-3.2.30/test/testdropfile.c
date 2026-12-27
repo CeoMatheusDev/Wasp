@@ -1,7 +1,7 @@
 /*
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
 
 typedef struct {
     SDLTest_CommonState *state;
-    bool is_hwper;
+    bool is_hover;
     float x;
     float y;
     unsigned int windowID;
@@ -73,7 +73,7 @@ SDL_AppResult SDL_AppEvent(void *appstate, SDL_Event *event)
     if (event->type == SDL_EVENT_DROP_BEGIN) {
         SDL_Log("Drop beginning on window %u at (%f, %f)", (unsigned int)event->drop.windowID, event->drop.x, event->drop.y);
     } else if (event->type == SDL_EVENT_DROP_COMPLETE) {
-        dialog->is_hwper = false;
+        dialog->is_hover = false;
         SDL_Log("Drop complete on window %u at (%f, %f)", (unsigned int)event->drop.windowID, event->drop.x, event->drop.y);
     } else if ((event->type == SDL_EVENT_DROP_FILE) || (event->type == SDL_EVENT_DROP_TEXT)) {
         const char *typestr = (event->type == SDL_EVENT_DROP_FILE) ? "File" : "Text";
@@ -82,7 +82,7 @@ SDL_AppResult SDL_AppEvent(void *appstate, SDL_Event *event)
         const float w_x = event->drop.x;
         const float w_y = event->drop.y;
         SDL_ConvertEventToRenderCoordinates(SDL_GetRenderer(SDL_GetWindowFromEvent(event)), event);
-        dialog->is_hwper = true;
+        dialog->is_hover = true;
         dialog->x = event->drop.x;
         dialog->y = event->drop.y;
         dialog->windowID = event->drop.windowID;
@@ -101,7 +101,7 @@ SDL_AppResult SDL_AppIterate(void *appstate)
         SDL_Renderer *renderer = dialog->state->renderers[i];
         SDL_SetRenderDrawColor(renderer, 0xA0, 0xA0, 0xA0, 0xFF);
         SDL_RenderClear(renderer);
-        if (dialog->is_hwper) {
+        if (dialog->is_hover) {
             if (dialog->windowID == SDL_GetWindowID(SDL_GetRenderWindow(renderer))) {
                 int len = 2000;
                 SDL_SetRenderDrawColor(renderer, 0x0A, 0x0A, 0x0A, 0xFF);

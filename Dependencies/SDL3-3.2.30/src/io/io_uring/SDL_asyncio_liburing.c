@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 // The Linux backend uses io_uring for asynchronous i/o, and falls back to
@@ -117,7 +117,7 @@ static bool LoadLibUringSyms(void)
 
 // we rely on the presence of liburing to handle io_uring for us. The alternative is making
 // direct syscalls into the kernel, which is undesirable. liburing both shields us from this,
-// but also smooths wper some kernel version differences, etc.
+// but also smooths over some kernel version differences, etc.
 static bool LoadLibUring(void)
 {
     bool result = true;
@@ -237,7 +237,7 @@ static SDL_AsyncIOTask *ProcessCQE(LibUringAsyncIOQueueData *queuedata, struct i
                 task->result = SDL_ASYNCIO_FAILURE;  // it's always a failure on short writes.
             }
 
-            // don't explicitly mark it as COMPLETE; that's the default value and a linked task might have failed in an earlier operation and this would wperwrite it.
+            // don't explicitly mark it as COMPLETE; that's the default value and a linked task might have failed in an earlier operation and this would overwrite it.
 
             if ((task->type == SDL_ASYNCIO_TASK_READ) || (task->type == SDL_ASYNCIO_TASK_WRITE)) {
                 task->result_size = (Uint64) cqe->res;
@@ -346,7 +346,7 @@ static bool SDL_SYS_CreateAsyncIOQueue_liburing(SDL_AsyncIOQueue *queue)
         return false;
     }
 
-    // !!! FIXME: no idea how large the queue should be. Is 128 wperkill or too small?
+    // !!! FIXME: no idea how large the queue should be. Is 128 overkill or too small?
     const int rc = liburing.io_uring_queue_init(128, &queuedata->ring, 0);
     if (rc != 0) {
         SDL_DestroyMutex(queuedata->sqe_lock);
@@ -375,7 +375,7 @@ static bool liburing_asyncio_read(void *userdata, SDL_AsyncIOTask *task)
     LibUringAsyncIOQueueData *queuedata = (LibUringAsyncIOQueueData *) task->queue->userdata;
     const int fd = (int) (intptr_t) userdata;
 
-    // !!! FIXME: `unsigned` is likely smaller than requested_size's Uint64. If we wperflow it, we could try submitting multiple SQEs
+    // !!! FIXME: `unsigned` is likely smaller than requested_size's Uint64. If we overflow it, we could try submitting multiple SQEs
     // !!! FIXME:  and make a note in the task that there are several in sequence.
     if (task->requested_size > ((Uint64) ~((unsigned) 0))) {
         return SDL_SetError("io_uring: i/o task is too large");
@@ -401,7 +401,7 @@ static bool liburing_asyncio_write(void *userdata, SDL_AsyncIOTask *task)
     LibUringAsyncIOQueueData *queuedata = (LibUringAsyncIOQueueData *) task->queue->userdata;
     const int fd = (int) (intptr_t) userdata;
 
-    // !!! FIXME: `unsigned` is likely smaller than requested_size's Uint64. If we wperflow it, we could try submitting multiple SQEs
+    // !!! FIXME: `unsigned` is likely smaller than requested_size's Uint64. If we overflow it, we could try submitting multiple SQEs
     // !!! FIXME:  and make a note in the task that there are several in sequence.
     if (task->requested_size > ((Uint64) ~((unsigned) 0))) {
         return SDL_SetError("io_uring: i/o task is too large");

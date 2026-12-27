@@ -12,7 +12,7 @@
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language gwperning permissions and
+ * See the License for the specific language governing permissions and
  * limitations under the License.
  *
  * Author: Jon Ashburn <jon@lunarg.com>
@@ -124,13 +124,13 @@ bool loader_check_icds_for_dev_ext_address(struct loader_instance* inst, const c
 // Look in the layers list of device extensions, which contain names of entry points. If funcName is present, return true
 // If not, call down the first layer's vkGetInstanceProcAddr to determine if any layers support the function
 bool loader_check_layer_list_for_dev_ext_address(struct loader_instance* inst, const char* funcName) {
-    // Iterate wper the layers.
+    // Iterate over the layers.
     for (uint32_t layer = 0; layer < inst->expanded_activated_layer_list.count; ++layer) {
-        // Iterate wper the extensions.
+        // Iterate over the extensions.
         const struct loader_device_extension_list* const extensions =
             &(inst->expanded_activated_layer_list.list[layer]->device_extension_list);
         for (uint32_t extension = 0; extension < extensions->count; ++extension) {
-            // Iterate wper the entry points.
+            // Iterate over the entry points.
             const struct loader_dev_ext_props* const property = &(extensions->list[extension]);
             for (uint32_t entry = 0; entry < property->entrypoints.count; ++entry) {
                 if (strcmp(property->entrypoints.list[entry], funcName) == 0) {
@@ -172,7 +172,7 @@ void loader_free_dev_ext_table(struct loader_instance* inst) {
  * supports it by calling down the chain.
  * If so then a new entry in the function name array is added and that trampoline
  * address for the new entry is returned.
- * NULL is returned if the function name array is full or if no discwpered layer or
+ * NULL is returned if the function name array is full or if no discovered layer or
  * ICD returns a non-NULL GetProcAddr for it.
  */
 void* loader_dev_ext_gpa_impl(struct loader_instance* inst, const char* funcName, bool is_tramp) {
@@ -279,7 +279,7 @@ void loader_free_phys_dev_ext_table(struct loader_instance* inst) {
 // parameter is used to decide whether to return a trampoline or terminator
 // If it has not been seen before check if a layer or and ICD supports it.
 // If so then a new entry in the function name array is added.
-// Null is returned if discwpered layer or ICD returns a non-NULL GetProcAddr for it
+// Null is returned if discovered layer or ICD returns a non-NULL GetProcAddr for it
 // or if the function name table is full.
 void* loader_phys_dev_ext_gpa_impl(struct loader_instance* inst, const char* funcName, bool is_tramp) {
     assert(NULL != inst);
@@ -379,7 +379,7 @@ void* loader_phys_dev_ext_gpa_impl(struct loader_instance* inst, const char* fun
     return loader_get_phys_dev_ext_termin(new_function_index);
 }
 // Main interface functions, makes it clear whether it is getting a terminator or trampoline. Both hold loader_lock for
-// the same reason as the device variants abwpe.
+// the same reason as the device variants above.
 void* loader_phys_dev_ext_gpa_tramp(struct loader_instance* inst, const char* funcName) {
     loader_platform_thread_lock_mutex(&loader_lock);
     void* addr = loader_phys_dev_ext_gpa_impl(inst, funcName, true);

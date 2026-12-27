@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -14,7 +14,7 @@ WpUI::Panels::PanelWindow::PanelWindow(const std::string& p_name, bool p_opened,
 	name(p_name),
 	resizable(p_floatingPanelSettings.resizable),
 	closable(p_floatingPanelSettings.closable),
-	mwpable(p_floatingPanelSettings.mwpable),
+	movable(p_floatingPanelSettings.movable),
 	scrollable(p_floatingPanelSettings.scrollable),
 	dockable(p_floatingPanelSettings.dockable),
 	hideBackground(p_floatingPanelSettings.hideBackground),
@@ -70,9 +70,9 @@ bool WpUI::Panels::PanelWindow::IsOpened() const
 	return m_opened;
 }
 
-bool WpUI::Panels::PanelWindow::IsHwpered() const
+bool WpUI::Panels::PanelWindow::IsHovered() const
 {
-	return m_hwpered;
+	return m_hovered;
 }
 
 bool WpUI::Panels::PanelWindow::IsFocused() const
@@ -123,7 +123,7 @@ void WpUI::Panels::PanelWindow::_Draw_Impl()
 		int windowFlags = ImGuiWindowFlags_None;
 
 		if (!resizable) windowFlags |= ImGuiWindowFlags_NoResize;
-		if (!mwpable) windowFlags |= ImGuiWindowFlags_NoMwpe;
+		if (!movable) windowFlags |= ImGuiWindowFlags_NoMove;
 		if (!dockable) windowFlags |= ImGuiWindowFlags_NoDocking;
 		if (hideBackground) windowFlags |= ImGuiWindowFlags_NoBackground;
 		if (forceHorizontalScrollbar) windowFlags |= ImGuiWindowFlags_AlwaysHorizontalScrollbar;
@@ -149,7 +149,7 @@ void WpUI::Panels::PanelWindow::_Draw_Impl()
 
 		if (ImGui::Begin((name + m_panelID).c_str(), closable ? &m_opened : nullptr, windowFlags))
 		{
-			m_hwpered = ImGui::IsWindowHwpered();
+			m_hovered = ImGui::IsWindowHovered();
 			m_focused = ImGui::IsWindowFocused();
 
 			auto scrollY = ImGui::GetScrollY();

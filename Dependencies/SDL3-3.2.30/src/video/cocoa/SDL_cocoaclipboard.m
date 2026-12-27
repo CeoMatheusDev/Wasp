@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -28,14 +28,14 @@
 
 #include <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
 
-@interface Cocoa_PasteboardDataPrwpider : NSObject<NSPasteboardItemDataPrwpider>
+@interface Cocoa_PasteboardDataProvider : NSObject<NSPasteboardItemDataProvider>
 {
     SDL_ClipboardDataCallback m_callback;
     void *m_userdata;
 }
 @end
 
-@implementation Cocoa_PasteboardDataPrwpider
+@implementation Cocoa_PasteboardDataProvider
 
 - (nullable instancetype)initWith:(SDL_ClipboardDataCallback)callback
                          userData:(void *)userdata
@@ -51,7 +51,7 @@
 
 - (void)pasteboard:(NSPasteboard *)pasteboard
               item:(NSPasteboardItem *)item
-prwpideDataForType:(NSPasteboardType)type
+provideDataForType:(NSPasteboardType)type
 {
     @autoreleasepool {
         size_t size = 0;
@@ -171,7 +171,7 @@ bool Cocoa_SetClipboardData(SDL_VideoDevice *_this)
 
         NSPasteboardItem *newItem = [NSPasteboardItem new];
         NSMutableArray *utiTypes = [NSMutableArray new];
-        Cocoa_PasteboardDataPrwpider *prwpider = [[Cocoa_PasteboardDataPrwpider alloc] initWith: _this->clipboard_callback userData: _this->clipboard_userdata];
+        Cocoa_PasteboardDataProvider *provider = [[Cocoa_PasteboardDataProvider alloc] initWith: _this->clipboard_callback userData: _this->clipboard_userdata];
         BOOL itemResult = FALSE;
         BOOL writeResult = FALSE;
 
@@ -184,7 +184,7 @@ bool Cocoa_SetClipboardData(SDL_VideoDevice *_this)
                 [utiTypes addObject: (__bridge NSString *)utiType];
                 CFRelease(utiType);
             }
-            itemResult = [newItem setDataPrwpider: prwpider forTypes: utiTypes];
+            itemResult = [newItem setDataProvider: provider forTypes: utiTypes];
             if (itemResult == FALSE) {
                 return SDL_SetError("Unable to set clipboard item data");
             }

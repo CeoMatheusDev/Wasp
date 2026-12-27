@@ -140,7 +140,7 @@ ERROR: node is still EOpNull!
 0:27      subgroupBroadcastFirst ( global 4-component vector of float)
 0:27        'f4' ( in 4-component vector of float)
 0:28      Sequence
-0:28        mwpe second child to first child ( temp 4-component vector of uint)
+0:28        move second child to first child ( temp 4-component vector of uint)
 0:28          'ballot' ( temp 4-component vector of uint)
 0:28          subgroupBallot ( global 4-component vector of uint)
 0:28            Constant:
@@ -181,7 +181,7 @@ ERROR: node is still EOpNull!
 0:40        'f4' ( in 4-component vector of float)
 0:40        Constant:
 0:40          1 (const uint)
-0:42      mwpe second child to first child ( temp 4-component vector of float)
+0:42      move second child to first child ( temp 4-component vector of float)
 0:42        'result' ( temp 4-component vector of float)
 0:42        subgroupAdd ( global 4-component vector of float)
 0:42          'f4' ( in 4-component vector of float)
@@ -264,7 +264,7 @@ ERROR: node is still EOpNull!
 0:75      subgroupQuadSwapDiagonal ( global 4-component vector of float)
 0:75        'f4' ( in 4-component vector of float)
 0:77      Sequence
-0:77        mwpe second child to first child ( temp 4-component vector of uint)
+0:77        move second child to first child ( temp 4-component vector of uint)
 0:77          'parti' ( temp 4-component vector of uint)
 0:77          subgroupPartitionNV ( global 4-component vector of uint)
 0:77            'f4' ( in 4-component vector of float)
@@ -337,21 +337,21 @@ ERROR: node is still EOpNull!
 0:127    Function Parameters: 
 0:129    Sequence
 0:129      Sequence
-0:129        mwpe second child to first child ( temp uint)
+0:129        move second child to first child ( temp uint)
 0:129          'iid' ( temp uint)
 0:129          direct index ( temp uint)
 0:129            'gl_LocalInvocationID' ( in 3-component vector of uint LocalInvocationID)
 0:129            Constant:
 0:129              0 (const int)
 0:130      Sequence
-0:130        mwpe second child to first child ( temp uint)
+0:130        move second child to first child ( temp uint)
 0:130          'gid' ( temp uint)
 0:130          direct index ( temp uint)
 0:130            'gl_WorkGroupID' ( in 3-component vector of uint WorkGroupID)
 0:130            Constant:
 0:130              0 (const int)
 0:131      Sequence
-0:131        mwpe second child to first child ( temp uint)
+0:131        move second child to first child ( temp uint)
 0:131          'viewID' ( temp uint)
 0:131          indirect index ( temp uint MeshViewIndicesNV)
 0:131            'gl_MeshViewIndicesNV' ( in 4-element array of uint MeshViewIndicesNV)
@@ -361,7 +361,7 @@ ERROR: node is still EOpNull!
 0:131                4 (const uint)
 0:134      Sequence
 0:134        Sequence
-0:134          mwpe second child to first child ( temp uint)
+0:134          move second child to first child ( temp uint)
 0:134            'i' ( temp uint)
 0:134            Constant:
 0:134              0 (const uint)
@@ -373,7 +373,7 @@ ERROR: node is still EOpNull!
 0:134              10 (const uint)
 0:134          Loop Body
 0:135          Sequence
-0:135            mwpe second child to first child ( temp 4-component vector of float)
+0:135            move second child to first child ( temp 4-component vector of float)
 0:135              indirect index ( temp 4-component vector of float)
 0:135                'mem' ( shared 10-element array of 4-component vector of float)
 0:135                'i' ( temp uint)
@@ -409,7 +409,7 @@ ERROR: node is still EOpNull!
 0:138              1 (const uint)
 0:140      MemoryBarrierShared ( global void)
 0:140      Barrier ( global void)
-0:144      mwpe second child to first child ( temp 2-component vector of float)
+0:144      move second child to first child ( temp 2-component vector of float)
 0:144        dummy: direct index for structure (layout( std430 offset=0) taskNV out 2-component vector of float)
 0:144          'mytask' (layout( std430) taskNV out block{layout( std430 offset=0) taskNV out 2-component vector of float dummy, layout( std430 offset=8) taskNV out 3-element array of 2-component vector of float submesh, layout( std430 offset=32) taskNV out uint viewID})
 0:144          Constant:
@@ -417,7 +417,7 @@ ERROR: node is still EOpNull!
 0:144        Constant:
 0:144          30.000000
 0:144          31.000000
-0:145      mwpe second child to first child ( temp 2-component vector of float)
+0:145      move second child to first child ( temp 2-component vector of float)
 0:145        direct index (layout( std430 offset=8) taskNV temp 2-component vector of float)
 0:145          submesh: direct index for structure (layout( std430 offset=8) taskNV out 3-element array of 2-component vector of float)
 0:145            'mytask' (layout( std430) taskNV out block{layout( std430 offset=0) taskNV out 2-component vector of float dummy, layout( std430 offset=8) taskNV out 3-element array of 2-component vector of float submesh, layout( std430 offset=32) taskNV out uint viewID})
@@ -428,7 +428,7 @@ ERROR: node is still EOpNull!
 0:145        Constant:
 0:145          32.000000
 0:145          33.000000
-0:146      mwpe second child to first child ( temp 2-component vector of float)
+0:146      move second child to first child ( temp 2-component vector of float)
 0:146        direct index (layout( std430 offset=8) taskNV temp 2-component vector of float)
 0:146          submesh: direct index for structure (layout( std430 offset=8) taskNV out 3-element array of 2-component vector of float)
 0:146            'mytask' (layout( std430) taskNV out block{layout( std430 offset=0) taskNV out 2-component vector of float dummy, layout( std430 offset=8) taskNV out 3-element array of 2-component vector of float submesh, layout( std430 offset=32) taskNV out uint viewID})
@@ -439,7 +439,7 @@ ERROR: node is still EOpNull!
 0:146        Constant:
 0:146          34.000000
 0:146          35.000000
-0:147      mwpe second child to first child ( temp 2-component vector of float)
+0:147      move second child to first child ( temp 2-component vector of float)
 0:147        direct index (layout( std430 offset=8) taskNV temp 2-component vector of float)
 0:147          submesh: direct index for structure (layout( std430 offset=8) taskNV out 3-element array of 2-component vector of float)
 0:147            'mytask' (layout( std430) taskNV out block{layout( std430 offset=0) taskNV out 2-component vector of float dummy, layout( std430 offset=8) taskNV out 3-element array of 2-component vector of float submesh, layout( std430 offset=32) taskNV out uint viewID})
@@ -456,7 +456,7 @@ ERROR: node is still EOpNull!
 0:147            'gid' ( temp uint)
 0:147            Constant:
 0:147              2 (const uint)
-0:148      mwpe second child to first child ( temp uint)
+0:148      move second child to first child ( temp uint)
 0:148        viewID: direct index for structure (layout( std430 offset=32) taskNV out uint)
 0:148          'mytask' (layout( std430) taskNV out block{layout( std430 offset=0) taskNV out 2-component vector of float dummy, layout( std430 offset=8) taskNV out 3-element array of 2-component vector of float submesh, layout( std430 offset=32) taskNV out uint viewID})
 0:148          Constant:
@@ -464,7 +464,7 @@ ERROR: node is still EOpNull!
 0:148        'viewID' ( temp uint)
 0:150      MemoryBarrierShared ( global void)
 0:150      Barrier ( global void)
-0:153      mwpe second child to first child ( temp uint)
+0:153      move second child to first child ( temp uint)
 0:153        'gl_TaskCountNV' ( out uint TaskCountNV)
 0:153        Constant:
 0:153          3 (const uint)
@@ -497,7 +497,7 @@ ERROR: node is still EOpNull!
 0:179      subgroupBroadcastFirst ( global 4-component vector of float)
 0:179        'f4' ( in 4-component vector of float)
 0:180      Sequence
-0:180        mwpe second child to first child ( temp 4-component vector of uint)
+0:180        move second child to first child ( temp 4-component vector of uint)
 0:180          'ballot' ( temp 4-component vector of uint)
 0:180          subgroupBallot ( global 4-component vector of uint)
 0:180            Constant:
@@ -605,7 +605,7 @@ ERROR: node is still EOpNull!
 0:236      'f4' ( in 4-component vector of float)
 0:238    Sequence
 0:238      Sequence
-0:238        mwpe second child to first child ( temp 4-component vector of uint)
+0:238        move second child to first child ( temp 4-component vector of uint)
 0:238          'ballot' ( temp 4-component vector of uint)
 0:238          Constant:
 0:238            85 (const uint)
@@ -659,12 +659,12 @@ ERROR: node is still EOpNull!
 0:258      'f4' ( in 4-component vector of float)
 0:260    Sequence
 0:260      Sequence
-0:260        mwpe second child to first child ( temp 4-component vector of uint)
+0:260        move second child to first child ( temp 4-component vector of uint)
 0:260          'parti' ( temp 4-component vector of uint)
 0:260          subgroupPartitionNV ( global 4-component vector of uint)
 0:260            'f4' ( in 4-component vector of float)
 0:261      Sequence
-0:261        mwpe second child to first child ( temp 4-component vector of uint)
+0:261        move second child to first child ( temp 4-component vector of uint)
 0:261          'ballot' ( temp 4-component vector of uint)
 0:261          Constant:
 0:261            85 (const uint)
@@ -780,21 +780,21 @@ ERROR: node is still EOpNull!
 0:127    Function Parameters: 
 0:129    Sequence
 0:129      Sequence
-0:129        mwpe second child to first child ( temp uint)
+0:129        move second child to first child ( temp uint)
 0:129          'iid' ( temp uint)
 0:129          direct index ( temp uint)
 0:129            'gl_LocalInvocationID' ( in 3-component vector of uint LocalInvocationID)
 0:129            Constant:
 0:129              0 (const int)
 0:130      Sequence
-0:130        mwpe second child to first child ( temp uint)
+0:130        move second child to first child ( temp uint)
 0:130          'gid' ( temp uint)
 0:130          direct index ( temp uint)
 0:130            'gl_WorkGroupID' ( in 3-component vector of uint WorkGroupID)
 0:130            Constant:
 0:130              0 (const int)
 0:131      Sequence
-0:131        mwpe second child to first child ( temp uint)
+0:131        move second child to first child ( temp uint)
 0:131          'viewID' ( temp uint)
 0:131          indirect index ( temp uint MeshViewIndicesNV)
 0:131            'gl_MeshViewIndicesNV' ( in 4-element array of uint MeshViewIndicesNV)
@@ -804,7 +804,7 @@ ERROR: node is still EOpNull!
 0:131                4 (const uint)
 0:134      Sequence
 0:134        Sequence
-0:134          mwpe second child to first child ( temp uint)
+0:134          move second child to first child ( temp uint)
 0:134            'i' ( temp uint)
 0:134            Constant:
 0:134              0 (const uint)
@@ -816,7 +816,7 @@ ERROR: node is still EOpNull!
 0:134              10 (const uint)
 0:134          Loop Body
 0:135          Sequence
-0:135            mwpe second child to first child ( temp 4-component vector of float)
+0:135            move second child to first child ( temp 4-component vector of float)
 0:135              indirect index ( temp 4-component vector of float)
 0:135                'mem' ( shared 10-element array of 4-component vector of float)
 0:135                'i' ( temp uint)
@@ -852,7 +852,7 @@ ERROR: node is still EOpNull!
 0:138              1 (const uint)
 0:140      MemoryBarrierShared ( global void)
 0:140      Barrier ( global void)
-0:144      mwpe second child to first child ( temp 2-component vector of float)
+0:144      move second child to first child ( temp 2-component vector of float)
 0:144        dummy: direct index for structure (layout( std430 offset=0) taskNV out 2-component vector of float)
 0:144          'mytask' (layout( std430) taskNV out block{layout( std430 offset=0) taskNV out 2-component vector of float dummy, layout( std430 offset=8) taskNV out 3-element array of 2-component vector of float submesh, layout( std430 offset=32) taskNV out uint viewID})
 0:144          Constant:
@@ -860,7 +860,7 @@ ERROR: node is still EOpNull!
 0:144        Constant:
 0:144          30.000000
 0:144          31.000000
-0:145      mwpe second child to first child ( temp 2-component vector of float)
+0:145      move second child to first child ( temp 2-component vector of float)
 0:145        direct index (layout( std430 offset=8) taskNV temp 2-component vector of float)
 0:145          submesh: direct index for structure (layout( std430 offset=8) taskNV out 3-element array of 2-component vector of float)
 0:145            'mytask' (layout( std430) taskNV out block{layout( std430 offset=0) taskNV out 2-component vector of float dummy, layout( std430 offset=8) taskNV out 3-element array of 2-component vector of float submesh, layout( std430 offset=32) taskNV out uint viewID})
@@ -871,7 +871,7 @@ ERROR: node is still EOpNull!
 0:145        Constant:
 0:145          32.000000
 0:145          33.000000
-0:146      mwpe second child to first child ( temp 2-component vector of float)
+0:146      move second child to first child ( temp 2-component vector of float)
 0:146        direct index (layout( std430 offset=8) taskNV temp 2-component vector of float)
 0:146          submesh: direct index for structure (layout( std430 offset=8) taskNV out 3-element array of 2-component vector of float)
 0:146            'mytask' (layout( std430) taskNV out block{layout( std430 offset=0) taskNV out 2-component vector of float dummy, layout( std430 offset=8) taskNV out 3-element array of 2-component vector of float submesh, layout( std430 offset=32) taskNV out uint viewID})
@@ -882,7 +882,7 @@ ERROR: node is still EOpNull!
 0:146        Constant:
 0:146          34.000000
 0:146          35.000000
-0:147      mwpe second child to first child ( temp 2-component vector of float)
+0:147      move second child to first child ( temp 2-component vector of float)
 0:147        direct index (layout( std430 offset=8) taskNV temp 2-component vector of float)
 0:147          submesh: direct index for structure (layout( std430 offset=8) taskNV out 3-element array of 2-component vector of float)
 0:147            'mytask' (layout( std430) taskNV out block{layout( std430 offset=0) taskNV out 2-component vector of float dummy, layout( std430 offset=8) taskNV out 3-element array of 2-component vector of float submesh, layout( std430 offset=32) taskNV out uint viewID})
@@ -899,7 +899,7 @@ ERROR: node is still EOpNull!
 0:147            'gid' ( temp uint)
 0:147            Constant:
 0:147              2 (const uint)
-0:148      mwpe second child to first child ( temp uint)
+0:148      move second child to first child ( temp uint)
 0:148        viewID: direct index for structure (layout( std430 offset=32) taskNV out uint)
 0:148          'mytask' (layout( std430) taskNV out block{layout( std430 offset=0) taskNV out 2-component vector of float dummy, layout( std430 offset=8) taskNV out 3-element array of 2-component vector of float submesh, layout( std430 offset=32) taskNV out uint viewID})
 0:148          Constant:
@@ -907,7 +907,7 @@ ERROR: node is still EOpNull!
 0:148        'viewID' ( temp uint)
 0:150      MemoryBarrierShared ( global void)
 0:150      Barrier ( global void)
-0:153      mwpe second child to first child ( temp uint)
+0:153      move second child to first child ( temp uint)
 0:153        'gl_TaskCountNV' ( out uint TaskCountNV)
 0:153        Constant:
 0:153          3 (const uint)

@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -39,7 +39,7 @@ WpWindowing::Window::Window(Context::Device& p_device, const Settings::WindowSet
 	SetCursorShape(p_windowSettings.cursorShape);
 
 	ResizeEvent.AddListener(std::bind(&Window::OnResize, this, std::placeholders::_1, std::placeholders::_2));
-	MwpeEvent.AddListener(std::bind(&Window::OnMwpe, this, std::placeholders::_1, std::placeholders::_2));
+	MoveEvent.AddListener(std::bind(&Window::OnMove, this, std::placeholders::_1, std::placeholders::_2));
 
 	m_device.RegisterWindow(*this);
 }
@@ -48,7 +48,11 @@ WpWindowing::Window::~Window()
 {
 	m_device.UnregisterWindow(*this);
 	__WINDOWS_MAP.erase(m_sdlWindow);
-	SDL_DestroyWindow(m_sdlWindow);
+	if (m_sdlWindow)
+	{
+		SDL_DestroyWindow(m_sdlWindow);
+		m_sdlWindow = nullptr;
+	}
 }
 
 bool WpWindowing::Window::SetIcon(const std::string& p_filePath)
@@ -405,7 +409,7 @@ void WpWindowing::Window::CreateSdlWindow(const Settings::WindowSettings& p_wind
 	if (!m_sdlWindow)
 	{
 		Context::Device::ErrorEvent.Invoke(Context::EDeviceError::PLATFORM_ERROR, SDL_GetError());
-		throw std::runtime_error("Failed to create SDL window");
+		throw std::runtime_error(std::string{ "Failed to create SDL window: " } + SDL_GetError());
 	}
 
 	if (m_fullscreen)
@@ -452,7 +456,7 @@ void WpWindowing::Window::HandleSdlEvent(const SDL_Event& p_event)
 	}
 
 	case SDL_EVENT_MOUSE_MOTION:
-		CursorMwpeEvent.Invoke(
+		CursorMoveEvent.Invoke(
 			static_cast<int16_t>(p_event.motion.x),
 			static_cast<int16_t>(p_event.motion.y)
 		);
@@ -472,8 +476,8 @@ void WpWindowing::Window::HandleSdlEvent(const SDL_Event& p_event)
 		);
 		break;
 
-	case SDL_EVENT_WINDOW_MWPED:
-		MwpeEvent.Invoke(
+	case SDL_EVENT_WINDOW_MOVED:
+		MoveEvent.Invoke(
 			static_cast<int16_t>(p_event.window.data1),
 			static_cast<int16_t>(p_event.window.data2)
 		);
@@ -484,8 +488,18 @@ void WpWindowing::Window::HandleSdlEvent(const SDL_Event& p_event)
 		break;
 
 	case SDL_EVENT_WINDOW_MAXIMIZED:
-	case SDL_EVENT_WINDOW_RESTORED:
 		MaximizeEvent.Invoke();
+		break;
+
+	case SDL_EVENT_WINDOW_RESTORED:
+		RestoreEvent.Invoke();
+		break;
+
+	case SDL_EVENT_DROP_FILE:
+		/* event.drop.data is owned by SDL and only valid until the event
+		 * leaves the queue: copy the path before dispatching */
+		if (p_event.drop.data)
+			FileDropEvent.Invoke(std::string{ p_event.drop.data });
 		break;
 
 	case SDL_EVENT_WINDOW_FOCUS_GAINED:
@@ -497,6 +511,7 @@ void WpWindowing::Window::HandleSdlEvent(const SDL_Event& p_event)
 		break;
 
 	case SDL_EVENT_WINDOW_DISPLAY_CHANGED:
+	case SDL_EVENT_WINDOW_DISPLAY_SCALE_CHANGED:
 	{
 		const auto [scaleX, scaleY] = GetContentScale();
 		ContentScaleChangedEvent.Invoke(scaleX, scaleY);
@@ -519,7 +534,7 @@ void WpWindowing::Window::OnResize(uint16_t p_width, uint16_t p_height)
 	m_size.second = p_height;
 }
 
-void WpWindowing::Window::OnMwpe(int16_t p_x, int16_t p_y)
+void WpWindowing::Window::OnMove(int16_t p_x, int16_t p_y)
 {
 	if (!m_fullscreen)
 	{

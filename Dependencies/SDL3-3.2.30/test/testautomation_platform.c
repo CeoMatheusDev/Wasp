@@ -327,9 +327,9 @@ static int SDLCALL platform_testSetErrorEmptyInput(void *arg)
     return TEST_COMPLETED;
 }
 
-#ifdef HAVE_WFORMAT_WPERFLOW
+#ifdef HAVE_WFORMAT_OVERFLOW
 #pragma GCC diagnostic push
-#pragma GCC diagnostic ignored "-Wformat-wperflow"
+#pragma GCC diagnostic ignored "-Wformat-overflow"
 #endif
 
 /**
@@ -411,7 +411,7 @@ static int SDLCALL platform_testSetErrorInvalidInput(void *arg)
     return TEST_COMPLETED;
 }
 
-#ifdef HAVE_WFORMAT_WPERFLOW
+#ifdef HAVE_WFORMAT_OVERFLOW
 #pragma GCC diagnostic pop
 #endif
 

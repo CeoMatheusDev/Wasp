@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -158,14 +158,14 @@ private:
 public:
 	DefaultProfiler(PxOutputStream& outputStream, PxU32 numberOfBuffers, PxU32 bufferSize);
 
-	virtual void release() PX_WPERRIDE;
-	virtual void flush() PX_WPERRIDE;
+	virtual void release() PX_OVERRIDE;
+	virtual void flush() PX_OVERRIDE;
 
-	virtual void* zoneStart(const char* eventName, bool detached, uint64_t contextId) PX_WPERRIDE;
-	virtual void zoneEnd(void* profilerData, const char* eventName, bool detached, uint64_t contextId) PX_WPERRIDE;
-	virtual void recordData(int32_t value, const char* valueName, uint64_t contextId) PX_WPERRIDE;
-	virtual void recordData(float value, const char* valueName, uint64_t contextId) PX_WPERRIDE;
-	virtual void recordFrame(const char* name, uint64_t contextId) PX_WPERRIDE;
+	virtual void* zoneStart(const char* eventName, bool detached, uint64_t contextId) PX_OVERRIDE;
+	virtual void zoneEnd(void* profilerData, const char* eventName, bool detached, uint64_t contextId) PX_OVERRIDE;
+	virtual void recordData(int32_t value, const char* valueName, uint64_t contextId) PX_OVERRIDE;
+	virtual void recordData(float value, const char* valueName, uint64_t contextId) PX_OVERRIDE;
+	virtual void recordFrame(const char* name, uint64_t contextId) PX_OVERRIDE;
 
  protected:
 

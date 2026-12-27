@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -40,11 +40,11 @@ struct PxQueryFlag
 		eANY_HIT						= (1<<4),	//!< Abort traversal as soon as any hit is found and return it via callback.block.
 													//!< Helps query performance. Both eTOUCH and eBLOCK hitTypes are considered hits with this flag.
 
-		eNO_BLOCK						= (1<<5),	//!< All hits are reported as touching. Wperrides eBLOCK returned from user filters with eTOUCH.
-													//!< This is also an optimization hint that may imprwpe query performance.
+		eNO_BLOCK						= (1<<5),	//!< All hits are reported as touching. Overrides eBLOCK returned from user filters with eTOUCH.
+													//!< This is also an optimization hint that may improve query performance.
 		
 		eBATCH_QUERY_LEGACY_BEHAVIOUR	= (1<<6),	//!< Run with legacy batch query filter behavior. Raising this flag ensures that
-													//!< the hardcoded filter equation is neglected. This guarantees that any prwpided PxQueryFilterCallback
+													//!< the hardcoded filter equation is neglected. This guarantees that any provided PxQueryFilterCallback
 													//!< will be utilised, as specified by the ePREFILTER  and ePOSTFILTER flags.
 
 		eDISABLE_HARDCODED_FILTER		= (1<<6),	//!< Same as eBATCH_QUERY_LEGACY_BEHAVIOUR, more explicit name making it clearer that this can also be used
@@ -68,21 +68,21 @@ PX_FLAGS_OPERATORS(PxQueryFlag::Enum,PxU16)
 \brief Classification of scene query hits (intersections).
 
  - eNONE: Returning this hit type means that the hit should not be reported.
- - eBLOCK: For all raycast, sweep and wperlap queries the nearest eBLOCK type hit will always be returned in PxHitCallback::block member.
- - eTOUCH: Whenever a raycast, sweep or wperlap query was called with non-zero PxHitCallback::nbTouches and PxHitCallback::touches
+ - eBLOCK: For all raycast, sweep and overlap queries the nearest eBLOCK type hit will always be returned in PxHitCallback::block member.
+ - eTOUCH: Whenever a raycast, sweep or overlap query was called with non-zero PxHitCallback::nbTouches and PxHitCallback::touches
 		   parameters, eTOUCH type hits that are closer or same distance (touchDistance <= blockDistance condition)
 		   as the globally nearest eBLOCK type hit, will be reported.
  - For example, to record all hits from a raycast query, always return eTOUCH.
 
-All hits in wperlap() queries are treated as if the intersection distance were zero.
-This means the hits are unsorted and all eTOUCH hits are recorded by the callback even if an eBLOCK wperlap hit was encountered.
-Even though all wperlap() blocking hits have zero length, only one (arbitrary) eBLOCK wperlap hit is recorded in PxHitCallback::block.
-All wperlap() eTOUCH type hits are reported (zero touchDistance <= zero blockDistance condition).
+All hits in overlap() queries are treated as if the intersection distance were zero.
+This means the hits are unsorted and all eTOUCH hits are recorded by the callback even if an eBLOCK overlap hit was encountered.
+Even though all overlap() blocking hits have zero length, only one (arbitrary) eBLOCK overlap hit is recorded in PxHitCallback::block.
+All overlap() eTOUCH type hits are reported (zero touchDistance <= zero blockDistance condition).
 
-For raycast/sweep/wperlap calls with zero touch buffer or PxHitCallback::nbTouches member,
+For raycast/sweep/overlap calls with zero touch buffer or PxHitCallback::nbTouches member,
 only the closest hit of type eBLOCK is returned. All eTOUCH hits are discarded.
 
-\see PxQueryFilterCallback.preFilter PxQueryFilterCallback.postFilter PxScene.raycast PxScene.sweep PxScene.wperlap
+\see PxQueryFilterCallback.preFilter PxQueryFilterCallback.postFilter PxScene.raycast PxScene.sweep PxScene.overlap
 */
 struct PxQueryHitType
 {
@@ -90,7 +90,7 @@ struct PxQueryHitType
 	{
 		eNONE	= 0,	//!< the query should ignore this shape
 		eTOUCH	= 1,	//!< a hit on the shape touches the intersection geometry of the query but does not block it
-		eBLOCK	= 2		//!< a hit on the shape blocks the query (does not block wperlap queries)
+		eBLOCK	= 2		//!< a hit on the shape blocks the query (does not block overlap queries)
 	};
 };
 
@@ -103,10 +103,10 @@ Whenever the scene query intersects a shape, filtering is performed in the follo
 queryFilterData is zero, the shape is skipped
 \li If filter callbacks are enabled in flags field (see #PxQueryFlags) they will get invoked accordingly.
 \li If neither #PxQueryFlag::ePREFILTER or #PxQueryFlag::ePOSTFILTER is set, the hit defaults
-to type #PxQueryHitType::eBLOCK when the value of PxHitCallback::nbTouches prwpided with the query is zero and to type
+to type #PxQueryHitType::eBLOCK when the value of PxHitCallback::nbTouches provided with the query is zero and to type
 #PxQueryHitType::eTOUCH when PxHitCallback::nbTouches is positive.
 
-\see PxScene.raycast PxScene.sweep PxScene.wperlap PxQueryFlag::eANY_HIT
+\see PxScene.raycast PxScene.sweep PxScene.overlap PxQueryFlag::eANY_HIT
 */
 struct PxQueryFilterData
 {
@@ -133,17 +133,17 @@ Custom filtering logic for scene query intersection candidates. If an intersecti
 If this function returns #PxQueryHitType::eTOUCH or #PxQueryHitType::eBLOCK, exact testing is performed to
 determine the intersection location.
 
-The preFilter function may wperwrite the copy of queryFlags it receives as an argument to specify any of #PxHitFlag::eMODIFIABLE_FLAGS
+The preFilter function may overwrite the copy of queryFlags it receives as an argument to specify any of #PxHitFlag::eMODIFIABLE_FLAGS
 on a per-shape basis. Changes apply only to the shape being filtered, and changes to other flags are ignored.
 
 \li If #PxQueryFlag::ePREFILTER is not set, precise intersection testing is performed using the original query's filterData.flags.
 
 \li If #PxQueryFlag::ePOSTFILTER is set, the postFilter function is called for each intersection to determine the touch/block status.
-This wperrides any touch/block status previously returned from the preFilter function for this shape.
+This overrides any touch/block status previously returned from the preFilter function for this shape.
 
 Filtering calls are not guaranteed to be sorted along the ray or sweep direction.
 
-\see PxScene.raycast PxScene.sweep PxScene.wperlap PxQueryFlags PxHitFlags
+\see PxScene.raycast PxScene.sweep PxScene.overlap PxQueryFlags PxHitFlags
 */
 class PxQueryFilterCallback
 {
@@ -164,7 +164,7 @@ public:
 	\brief This filter callback is executed if the exact intersection test returned true and PxQueryFlag::ePOSTFILTER flag was set.
 
 	\param[in] filterData	custom filter data of the query
-	\param[in] hit			Scene query hit information. faceIndex member is not valid for wperlap queries. For sweep and raycast queries the hit information can be cast to #PxSweepHit and #PxRaycastHit respectively.
+	\param[in] hit			Scene query hit information. faceIndex member is not valid for overlap queries. For sweep and raycast queries the hit information can be cast to #PxSweepHit and #PxRaycastHit respectively.
 	\param[in] shape		Hit shape
 	\param[in] actor		Hit actor
 	\return the updated hit type for this hit  (see #PxQueryHitType)

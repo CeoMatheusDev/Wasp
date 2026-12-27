@@ -503,7 +503,7 @@
   {
     FT_Bytes   p = table;
     FT_UShort  length;
-    FT_UShort  cwperage;
+    FT_UShort  coverage;
     FT_ULong   subFeatureFlags;
 
 
@@ -511,11 +511,11 @@
 
     GXV_LIMIT_CHECK( 2 + 2 + 4 );
     length          = FT_NEXT_USHORT( p );
-    cwperage        = FT_NEXT_USHORT( p );
+    coverage        = FT_NEXT_USHORT( p );
     subFeatureFlags = FT_NEXT_ULONG( p );
 
-    GXV_TRACE(( "  justClassTable: cwperage = 0x%04x ", cwperage ));
-    if ( ( cwperage & 0x4000 ) == 0  )
+    GXV_TRACE(( "  justClassTable: coverage = 0x%04x ", coverage ));
+    if ( ( coverage & 0x4000 ) == 0  )
       GXV_TRACE(( "ascending\n" ));
     else
       GXV_TRACE(( "descending\n" ));

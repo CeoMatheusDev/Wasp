@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -58,7 +58,7 @@ bool Gu::sweepCapsuleTriangles_Precise(	PxU32 nbTris, const PxTriangle* PX_RESTR
 	const bool meshBothSides = hitFlags & PxHitFlag::eMESH_BOTH_SIDES;
 	const bool doBackfaceCulling = !isDoubleSided && !meshBothSides;
 	const bool anyHit = hitFlags & PxHitFlag::eANY_HIT;
-	const bool testInitialWperlap = !(hitFlags & PxHitFlag::eASSUME_NO_INITIAL_WPERLAP);
+	const bool testInitialOverlap = !(hitFlags & PxHitFlag::eASSUME_NO_INITIAL_OVERLAP);
 
 	// PT: we can fallback to sphere sweep:
 	// - if the capsule is degenerate (i.e. it's a sphere)
@@ -70,7 +70,7 @@ bool Gu::sweepCapsuleTriangles_Precise(	PxU32 nbTris, const PxTriangle* PX_RESTR
 	if(!mustExtrude)
 	{
 		// PT: capsule is a sphere. Switch to sphere path (intersectCapsuleTriangle doesn't work for degenerate capsules)
-		return sweepSphereTriangles(nbTris, triangles, capsule.p0, capsule.radius, unitDir, distance, cachedIndex, hit, triNormalOut, isDoubleSided, meshBothSides, anyHit, testInitialWperlap);
+		return sweepSphereTriangles(nbTris, triangles, capsule.p0, capsule.radius, unitDir, distance, cachedIndex, hit, triNormalOut, isDoubleSided, meshBothSides, anyHit, testInitialOverlap);
 	}
 	else
 	{
@@ -83,7 +83,7 @@ bool Gu::sweepCapsuleTriangles_Precise(	PxU32 nbTris, const PxTriangle* PX_RESTR
 
 	if(!mustExtrude)
 	{
-		CapsuleTriangleWperlapData params;
+		CapsuleTriangleOverlapData params;
 		params.init(capsule);
 		// PT: unfortunately we need to do IO test with the *capsule*, even though we're in the sphere codepath. So we
 		// can't directly reuse the sphere function.
@@ -116,10 +116,10 @@ bool Gu::sweepCapsuleTriangles_Precise(	PxU32 nbTris, const PxTriangle* PX_RESTR
 				if(doBackfaceCulling && (triNormal.dot(unitDir) > 0.0f))
 					continue;
 
-				if(testInitialWperlap && intersectCapsuleTriangle(triNormal, currentTri.verts[0], currentTri.verts[1], currentTri.verts[2], capsule, params))
+				if(testInitialOverlap && intersectCapsuleTriangle(triNormal, currentTri.verts[0], currentTri.verts[1], currentTri.verts[2], capsule, params))
 				{
 					triNormalOut = -unitDir;
-					return setInitialWperlapResults(hit, unitDir, i);
+					return setInitialOverlapResults(hit, unitDir, i);
 				}
 
 				const PxReal magnitude = triNormal.magnitude();
@@ -172,7 +172,7 @@ bool Gu::sweepCapsuleTriangles_Precise(	PxU32 nbTris, const PxTriangle* PX_RESTR
 	PxVec3 bestTriNormal(0.0f);
 	PxReal mostOpposingHitDot = 2.0f;
 
-	CapsuleTriangleWperlapData params;
+	CapsuleTriangleOverlapData params;
 	params.init(capsule);
 
 	for(PxU32 ii=0; ii<nbTris; ii++)	// We need i for returned triangle index
@@ -196,10 +196,10 @@ bool Gu::sweepCapsuleTriangles_Precise(	PxU32 nbTris, const PxTriangle* PX_RESTR
 				continue;
 		}
 
-		if(testInitialWperlap && intersectCapsuleTriangle(denormalizedNormal, currentSrcTri.verts[0], currentSrcTri.verts[1], currentSrcTri.verts[2], capsule, params))
+		if(testInitialOverlap && intersectCapsuleTriangle(denormalizedNormal, currentSrcTri.verts[0], currentSrcTri.verts[1], currentSrcTri.verts[2], capsule, params))
 		{
 			triNormalOut = -unitDir;
-			return setInitialWperlapResults(hit, unitDir, i);
+			return setInitialOverlapResults(hit, unitDir, i);
 		}
 
 		// Extrude mesh on the fly

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -165,11 +165,11 @@ namespace physx
 		\brief Releases the attachment.
 
 		\note Releasing the attachment is not allowed while the articulation is in a scene. In order to
-		release the attachment, remwpe and then re-add the articulation to the scene.
+		release the attachment, remove and then re-add the articulation to the scene.
 
 		\see PxArticulationSpatialTendon::createAttachment()
 		*/
-		virtual		void							release() PX_WPERRIDE = 0;
+		virtual		void							release() PX_OVERRIDE = 0;
 
 					void*							userData;	//!< user can assign this to whatever, usually to create a 1:1 relationship with a user object.	
 
@@ -178,7 +178,7 @@ namespace physx
 
 		\return The string name.
 		*/
-		virtual	const char*						getConcreteTypeName() const	PX_WPERRIDE	PX_FINAL	{ return "PxArticulationAttachment"; }
+		virtual	const char*						getConcreteTypeName() const	PX_OVERRIDE	PX_FINAL	{ return "PxArticulationAttachment"; }
 
 	protected:
 
@@ -253,11 +253,11 @@ namespace physx
 		\brief Releases a tendon joint.
 
 		\note Releasing a tendon joint is not allowed while the articulation is in a scene. In order to
-		release the joint, remwpe and then re-add the articulation to the scene.
+		release the joint, remove and then re-add the articulation to the scene.
 
 		\see PxArticulationFixedTendon::createTendonJoint()
 		*/
-		virtual		void							release() PX_WPERRIDE = 0;
+		virtual		void							release() PX_OVERRIDE = 0;
 
 					void*							userData;	//!< user can assign this to whatever, usually to create a 1:1 relationship with a user object.
 
@@ -266,7 +266,7 @@ namespace physx
 
 		\return The string name.
 		*/
-		virtual	const char*							getConcreteTypeName() const	PX_WPERRIDE	PX_FINAL	{ return "PxArticulationTendonJoint"; }
+		virtual	const char*							getConcreteTypeName() const	PX_OVERRIDE	PX_FINAL	{ return "PxArticulationTendonJoint"; }
 
 	protected:
 
@@ -391,15 +391,15 @@ namespace physx
 		virtual		PxArticulationReducedCoordinate* getArticulation() const = 0;
 
 		/**
-		\brief Releases a tendon to remwpe it from the articulation and free its associated memory.
+		\brief Releases a tendon to remove it from the articulation and free its associated memory.
 
 		When an articulation is released, its attached tendons are automatically released.
 
 		\note Releasing a tendon is not allowed while the articulation is in a scene. In order to
-		release the tendon, remwpe and then re-add the articulation to the scene.
+		release the tendon, remove and then re-add the articulation to the scene.
 		*/
 
-		virtual		void							release() PX_WPERRIDE = 0;
+		virtual		void							release() PX_OVERRIDE = 0;
 
 		virtual										~PxArticulationTendon() {}
 
@@ -427,7 +427,7 @@ namespace physx
 		\brief Creates an articulation attachment and adds it to the list of children in the parent attachment.
 
 		Creating an attachment is not allowed while the articulation is in a scene. In order to
-		add the attachment, remwpe and then re-add the articulation to the scene.
+		add the attachment, remove and then re-add the articulation to the scene.
 
 		\param[in] parent The parent attachment. Can be NULL for the root attachment of a tendon.
 		\param[in] coefficient A user-defined scale that the accumulated length is scaled by.
@@ -441,9 +441,9 @@ namespace physx
 		virtual		PxArticulationAttachment*		createAttachment(PxArticulationAttachment* parent, const PxReal coefficient, const PxVec3 relativeOffset, PxArticulationLink* link) = 0;
 
 		/**
-		\brief Fills a user-prwpided buffer of attachment pointers with the set of attachments.
+		\brief Fills a user-provided buffer of attachment pointers with the set of attachments.
 
-		\param[in] userBuffer The user-prwpided buffer.
+		\param[in] userBuffer The user-provided buffer.
 		\param[in] bufferSize The size of the buffer. If this is not large enough to contain all the pointers to attachments,
 		only as many as can fit are written. Use getNbAttachments to size for all attachments.
 		\param[in] startIndex Index of first attachment pointer to be retrieved.
@@ -466,7 +466,7 @@ namespace physx
 
 		\return The string name.
 		*/
-		virtual	const char*						getConcreteTypeName() const	PX_WPERRIDE	PX_FINAL	{ return "PxArticulationSpatialTendon"; }
+		virtual	const char*						getConcreteTypeName() const	PX_OVERRIDE	PX_FINAL	{ return "PxArticulationSpatialTendon"; }
 
 		virtual									~PxArticulationSpatialTendon() {}
 
@@ -492,7 +492,7 @@ namespace physx
 		\brief Creates an articulation tendon joint and adds it to the list of children in the parent tendon joint.
 
 		Creating a tendon joint is not allowed while the articulation is in a scene. In order to
-		add the joint, remwpe and then re-add the articulation to the scene.
+		add the joint, remove and then re-add the articulation to the scene.
 
 		\param[in] parent The parent tendon joint. Can be NULL for the root tendon joint of a tendon.
 		\param[in] axis The degree of freedom that this tendon joint is associated with.
@@ -511,9 +511,9 @@ namespace physx
 		virtual		PxArticulationTendonJoint*		createTendonJoint(PxArticulationTendonJoint* parent, PxArticulationAxis::Enum axis, const PxReal coefficient, const PxReal recipCoefficient, PxArticulationLink* link) = 0;
 
 		/**
-		\brief Fills a user-prwpided buffer of tendon-joint pointers with the set of tendon joints.
+		\brief Fills a user-provided buffer of tendon-joint pointers with the set of tendon joints.
 
-		\param[in] userBuffer The user-prwpided buffer.
+		\param[in] userBuffer The user-provided buffer.
 		\param[in] bufferSize The size of the buffer. If this is not large enough to contain all the pointers to tendon joints,
 		only as many as can fit are written. Use getNbTendonJoints to size for all tendon joints.
 		\param[in] startIndex Index of first tendon joint pointer to be retrieved.
@@ -590,7 +590,7 @@ namespace physx
 
 		\return The string name.
 		*/
-		virtual	const char*						getConcreteTypeName() const	PX_WPERRIDE	PX_FINAL	{ return "PxArticulationFixedTendon"; }
+		virtual	const char*						getConcreteTypeName() const	PX_OVERRIDE	PX_FINAL	{ return "PxArticulationFixedTendon"; }
 
 		virtual									~PxArticulationFixedTendon() {}
 

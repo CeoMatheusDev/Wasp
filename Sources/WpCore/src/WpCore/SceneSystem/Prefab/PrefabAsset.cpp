@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -252,14 +252,14 @@ std::unique_ptr<WpCore::SceneSystem::PrefabAsset> WpCore::SceneSystem::PrefabAss
 			}
 		}
 
-		parsedActors.push_back(std::mwpe(parsed));
+		parsedActors.push_back(std::move(parsed));
 	}
 
 	asset->m_nodes.reserve(parsedActors.size());
 
 	for (auto& parsed : parsedActors)
 	{
-		asset->m_nodes.push_back(std::mwpe(parsed.node));
+		asset->m_nodes.push_back(std::move(parsed.node));
 	}
 
 	/* Rebuild the hierarchy from the source ids stored in the file */
@@ -441,7 +441,7 @@ void WpCore::SceneSystem::PrefabAsset::AddNode(PrefabNode p_node)
 		m_rootGUID = p_node.guid;
 	}
 
-	m_nodes.push_back(std::mwpe(p_node));
+	m_nodes.push_back(std::move(p_node));
 	RebuildIndex();
 	RebuildHierarchy();
 }

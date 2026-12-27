@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -22,16 +22,16 @@ namespace WpUI::Widgets::Visual
 		* Constructor
 		* @param p_fraction
 		* @param p_size
-		* @param p_wperlay
+		* @param p_overlay
 		*/
-		ProgressBar(float p_fraction = 0.0f, const WpMaths::FVector2& p_size = { 0.0f, 0.0f }, const std::string& p_wperlay = "");
+		ProgressBar(float p_fraction = 0.0f, const WpMaths::FVector2& p_size = { 0.0f, 0.0f }, const std::string& p_overlay = "");
 
 	protected:
-		void _Draw_Impl() wperride;
+		void _Draw_Impl() override;
 
 	public:
 		float fraction;
 		WpMaths::FVector2 size;
-		std::string wperlay;
+		std::string overlay;
 	};
 }

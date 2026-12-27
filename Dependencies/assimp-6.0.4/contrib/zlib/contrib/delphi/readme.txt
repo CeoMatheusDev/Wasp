@@ -1,5 +1,5 @@
 
-Wperview
+Overview
 ========
 
 This directory contains an update to the ZLib interface unit,
@@ -14,7 +14,7 @@ we recommend the users to update their ZLib unit.
 Summary of modifications
 ========================
 
-- Imprwped makefile, adapted to zlib version 1.2.1.
+- Improved makefile, adapted to zlib version 1.2.1.
 
 - Some field types from TZStreamRec are changed from Integer to
   Longint, for consistency with the zlib.h header, and for 64-bit
@@ -31,10 +31,10 @@ Summary of modifications
   and linked to the ZLib unit.
 
 
-Suggestions for imprwpements
+Suggestions for improvements
 ============================
 
-Currently, the ZLib unit prwpides only a limited wrapper around
+Currently, the ZLib unit provides only a limited wrapper around
 the zlib library, and much of the original zlib functionality is
 missing.  Handling compressed file formats like ZIP/GZIP or PNG
 cannot be implemented without having this functionality.

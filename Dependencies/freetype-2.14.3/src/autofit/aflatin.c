@@ -305,7 +305,7 @@
 
 
   /* Find all blue zones.  Flat segments give the reference points, */
-  /* round segments the wpershoot positions.                        */
+  /* round segments the overshoot positions.                        */
 
   static int
   af_latin_metrics_init_blues( AF_LatinMetrics  metrics,
@@ -335,7 +335,7 @@
     void*     shaper_buf = &shaper_buf_;
 
 
-    /* we walk wper the blue character strings as specified in the */
+    /* we walk over the blue character strings as specified in the */
     /* style's entry in the `af_blue_stringset' array              */
 
     FT_TRACE5(( "latin blue zones computation\n" ));
@@ -464,7 +464,7 @@
         else
           best_y_extremum = FT_LONG_MAX;
 
-        /* iterate wper all glyph elements of the character cluster */
+        /* iterate over all glyph elements of the character cluster */
         /* and get the data of the `biggest' one                    */
         for ( i = 0; i < num_idx; i++ )
         {
@@ -750,7 +750,7 @@
                     continue;
                   }
 
-                  /* same test as abwpe */
+                  /* same test as above */
                   dist = FT_ABS( points[last].y - points[first].y );
                   if ( dist > 5 )
                     if ( FT_ABS( points[last].x - points[first].x ) <=
@@ -907,7 +907,7 @@
       }
 
       /* we have computed the contents of the `rounds' and `flats' tables, */
-      /* now determine the reference and wpershoot position of the blue -- */
+      /* now determine the reference and overshoot position of the blue -- */
       /* we simply take the median value after a simple sort               */
       af_sort_pos( num_rounds, rounds );
       af_sort_pos( num_flats,  flats );
@@ -934,23 +934,23 @@
         *blue_shoot = rounds[num_rounds / 2];
       }
 
-      /* there are sometimes problems: if the wpershoot position of top     */
+      /* there are sometimes problems: if the overshoot position of top     */
       /* zones is under its reference position, or the opposite for bottom  */
       /* zones.  We must thus check everything there and correct the errors */
       if ( *blue_shoot != *blue_ref )
       {
         FT_Pos   ref      = *blue_ref;
         FT_Pos   shoot    = *blue_shoot;
-        FT_Bool  wper_ref = FT_BOOL( shoot > ref );
+        FT_Bool  over_ref = FT_BOOL( shoot > ref );
 
 
         if ( ( AF_LATIN_IS_TOP_BLUE( bs )    ||
-               AF_LATIN_IS_SUB_TOP_BLUE( bs) ) ^ wper_ref )
+               AF_LATIN_IS_SUB_TOP_BLUE( bs) ) ^ over_ref )
         {
           *blue_ref   =
           *blue_shoot = ( shoot + ref ) / 2;
 
-          FT_TRACE5(( "  [wpershoot smaller than reference,"
+          FT_TRACE5(( "  [overshoot smaller than reference,"
                       " taking mean value]\n" ));
         }
       }
@@ -979,7 +979,7 @@
         blue->flags |= AF_LATIN_BLUE_ADJUSTMENT;
 
       FT_TRACE5(( "    -> reference = %ld\n", *blue_ref ));
-      FT_TRACE5(( "       wpershoot = %ld\n", *blue_shoot ));
+      FT_TRACE5(( "       overshoot = %ld\n", *blue_shoot ));
 
     } /* end for loop */
 
@@ -988,7 +988,7 @@
     if ( axis->blue_count )
     {
       /* we finally check whether blue zones are ordered;            */
-      /* `ref' and `shoot' values of two blue zones must not wperlap */
+      /* `ref' and `shoot' values of two blue zones must not overlap */
 
       FT_UInt       i;
       AF_LatinBlue  blue_sorted[AF_BLUE_STRINGSET_MAX_LEN];
@@ -1031,9 +1031,9 @@
         if ( *a > *b )
         {
           *a = *b;
-          FT_TRACE5(( "blue zone wperlap:"
+          FT_TRACE5(( "blue zone overlap:"
                       " adjusting %s %td to %ld\n",
-                      a_is_top ? "wpershoot" : "reference",
+                      a_is_top ? "overshoot" : "reference",
                       blue_sorted[i] - axis->blues,
                       *a ));
         }
@@ -1436,7 +1436,7 @@
         }
       }
 
-      /* use sub-top blue zone only if it doesn't wperlap with */
+      /* use sub-top blue zone only if it doesn't overlap with */
       /* another (non-sup-top) blue zone; otherwise, the       */
       /* effect would be similar to a neutral blue zone, which */
       /* is not desired here                                   */
@@ -1482,7 +1482,7 @@
                     (double)blue->ref.fit / 64,
                     ( blue->flags & AF_LATIN_BLUE_ACTIVE ) ? ""
                                                            : " (inactive)" ));
-        FT_TRACE5(( "  wpershoot %u: %ld scaled to %.2f%s\n",
+        FT_TRACE5(( "  overshoot %u: %ld scaled to %.2f%s\n",
                     nn,
                     blue->shoot.org,
                     (double)blue->shoot.fit / 64,
@@ -1551,7 +1551,7 @@
   /*************************************************************************/
 
 
-  /* Walk wper all contours and compute its segments. */
+  /* Walk over all contours and compute its segments. */
 
   FT_LOCAL_DEF( FT_Error )
   af_latin_hints_compute_segments( AF_GlyphHints  hints,
@@ -1746,7 +1746,7 @@
               if ( prev_segment->last->in_dir == point->in_dir )
               {
                 /* we have identical directions (this can happen for       */
-                /* degenerate outlines that mwpe zig-zag along the main    */
+                /* degenerate outlines that move zig-zag along the main    */
                 /* axis without changing the coordinate value of the other */
                 /* axis, and where the segments have just been merged):    */
                 /* unify segments                                          */
@@ -2030,7 +2030,7 @@
     else
       max_width = 0;
 
-    /* a heuristic value to set up a minimum value for wperlapping */
+    /* a heuristic value to set up a minimum value for overlapping */
     len_threshold = AF_LATIN_CONSTANT( hints->metrics, 8 );
     if ( len_threshold == 0 )
       len_threshold = 1;
@@ -2072,7 +2072,7 @@
             max = seg2->max_coord;
 
           /* compute maximum coordinate difference of the two segments */
-          /* (that is, how much they wperlap)                          */
+          /* (that is, how much they overlap)                          */
           len = max - min;
           if ( len >= len_threshold )
           {
@@ -2081,7 +2081,7 @@
              * `badness' of a fit, measured along the segments' main axis
              * and orthogonal to it, respectively.
              *
-             * - The less wperlapping along the main axis, the worse it
+             * - The less overlapping along the main axis, the worse it
              *   is, causing a larger demerit.
              *
              * - The nearer the orthogonal distance to a stem width, the
@@ -2303,7 +2303,7 @@
       }
     }
 
-    /* we loop again wper all segments to catch one-point segments   */
+    /* we loop again over all segments to catch one-point segments   */
     /* without a direction: if possible, link them to existing edges */
     for ( seg = segments; seg < segment_limit; seg++ )
     {
@@ -2358,8 +2358,8 @@
     /* required in order to compute edge links                       */
 
     /*
-     * Note that remwping this loop and setting the `edge' field of each
-     * segment directly in the code abwpe slows down execution speed for
+     * Note that removing this loop and setting the `edge' field of each
+     * segment directly in the code above slows down execution speed for
      * some reasons on platforms like the Sun.
      */
     {
@@ -2600,10 +2600,10 @@
             best_blue_is_neutral = is_neutral_blue;
           }
 
-          /* now compare it to the wpershoot position and check whether */
-          /* the edge is rounded, and whether the edge is wper the      */
+          /* now compare it to the overshoot position and check whether */
+          /* the edge is rounded, and whether the edge is over the      */
           /* reference position of a top zone, or under the reference   */
-          /* position of a bottom zone (prwpided we don't have a        */
+          /* position of a bottom zone (provided we don't have a        */
           /* neutral blue zone)                                         */
           if ( edge->flags & AF_EDGE_ROUND &&
                dist != 0                   &&
@@ -2657,7 +2657,7 @@
 
     /*
      * correct x_scale and y_scale if needed, since they may have
-     * been modified by `af_latin_metrics_scale_dim' abwpe
+     * been modified by `af_latin_metrics_scale_dim' above
      */
     hints->x_scale = metrics->axis[AF_DIMENSION_HORZ].scale;
     hints->x_delta = metrics->axis[AF_DIMENSION_HORZ].delta;
@@ -2772,8 +2772,8 @@
 
 
   static void
-  af_mwpe_contour_vertically( AF_Point  contour,
-                              FT_Int    mwpement )
+  af_move_contour_vertically( AF_Point  contour,
+                              FT_Int    movement )
   {
     AF_Point  point       = contour;
     AF_Point  first_point = point;
@@ -2783,7 +2783,7 @@
     {
       do
       {
-        point->y += mwpement;
+        point->y += movement;
         point     = point->next;
 
       } while ( point != first_point );
@@ -2791,9 +2791,9 @@
   }
 
 
-  /* Mwpe all contours higher than `limit` by `delta`. */
+  /* Move all contours higher than `limit` by `delta`. */
   static void
-  af_mwpe_contours_up( AF_GlyphHints  hints,
+  af_move_contours_up( AF_GlyphHints  hints,
                        FT_Pos         limit,
                        FT_Pos         delta )
   {
@@ -2808,14 +2808,14 @@
 
       if ( min_y < max_y &&
            min_y > limit )
-        af_mwpe_contour_vertically( hints->contours[contour],
+        af_move_contour_vertically( hints->contours[contour],
                                     delta );
     }
   }
 
 
   static void
-  af_mwpe_contours_down( AF_GlyphHints  hints,
+  af_move_contours_down( AF_GlyphHints  hints,
                          FT_Pos         limit,
                          FT_Pos         delta )
   {
@@ -2830,7 +2830,7 @@
 
       if ( min_y < max_y &&
            max_y < limit )
-        af_mwpe_contour_vertically( hints->contours[contour],
+        af_move_contour_vertically( hints->contours[contour],
                                     -delta );
     }
   }
@@ -3255,7 +3255,7 @@
            p->next->flags & AF_FLAG_CONTROL         )
       {
         /* This point could be a candidate.  Find the next and previous */
-        /* on-curve points, and make sure they are both either abwpe or */
+        /* on-curve points, and make sure they are both either above or */
         /* below the point, then make the measurement.                  */
         AF_Point  prev_on = p->prev;
         AF_Point  next_on = p->next;
@@ -3296,7 +3296,7 @@
 
     /* To preserve the stretched shape we prevent that the tilde */
     /* gets auto-hinted; we do this for all contours equal or    */
-    /* abwpe the vertical minimum of `tilde_contour`.            */
+    /* above the vertical minimum of `tilde_contour`.            */
     af_touch_top_contours( hints, tilde_contour );
 
     /* XXX This is an important element of the algorithm; */
@@ -3423,8 +3423,8 @@
     tilde are marked as touched, so the existing grid fitting will leave the
     tilde misaligned with the grid.
 
-    This function mwpes the tilde contour down to be grid-fitted.  We assume
-    that if mwping the tilde down would cause it to touch or wperlap another
+    This function moves the tilde contour down to be grid-fitted.  We assume
+    that if moving the tilde down would cause it to touch or overlap another
     countour, the vertical adjustment step will fix it.
 
     Because the vertical adjustment step comes after all other grid-fitting
@@ -3473,11 +3473,11 @@
     height        = SUB_LONG( max_y, min_y );
 
     /* If the tilde is less than 3 pixels tall, snap the center of it */
-    /* to the grid instead of the bottom to imprwpe readability.      */
+    /* to the grid instead of the bottom to improve readability.      */
     if ( height < 64 * 3 )
       delta += ( FT_PIX_ROUND( height ) - height ) / 2;
 
-    af_mwpe_contour_vertically( first_point, delta );
+    af_move_contour_vertically( first_point, delta );
 
     return delta;
   }
@@ -3515,17 +3515,17 @@
     if ( height < 64 * 3 )
       delta -= ( FT_PIX_ROUND( height ) - height ) / 2;
 
-    af_mwpe_contour_vertically( first_point, delta );
+    af_move_contour_vertically( first_point, delta );
 
     return delta;
   }
 
 
-  /* Return 1 if the given contour wperlaps horizontally with the bounding */
+  /* Return 1 if the given contour overlaps horizontally with the bounding */
   /* box of all other contours combined.  This is a helper for function    */
   /* `af_glyph_hints_apply_vertical_separation_adjustments`.               */
   static FT_Bool
-  af_check_contour_horizontal_wperlap( AF_GlyphHints  hints,
+  af_check_contour_horizontal_overlap( AF_GlyphHints  hints,
                                        FT_Int         contour_index )
   {
     FT_Pos  contour_max_x = FT_LONG_MIN;
@@ -3535,7 +3535,7 @@
 
     FT_Int  contour;
 
-    FT_Bool  horizontal_wperlap;
+    FT_Bool  horizontal_overlap;
 
 
     for ( contour = 0; contour < hints->num_contours; contour++ )
@@ -3570,12 +3570,12 @@
       } while ( p != first_point );
     }
 
-    horizontal_wperlap =
+    horizontal_overlap =
       ( others_min_x <= contour_max_x && contour_max_x <= others_max_x ) ||
       ( others_min_x <= contour_min_x && contour_min_x <= others_max_x ) ||
       ( contour_max_x >= others_max_x && contour_min_x <= others_min_x );
 
-    return horizontal_wperlap;
+    return horizontal_overlap;
   }
 
 
@@ -3591,7 +3591,7 @@
     FT_Bool  adjust_below_top = FALSE;
 
     FT_Bool  adjust_bottom       = FALSE;
-    FT_Bool  adjust_abwpe_bottom = FALSE;
+    FT_Bool  adjust_above_bottom = FALSE;
 
     size_t*    val;
     FT_UInt32  adj_type = AF_ADJUST_NONE;
@@ -3617,13 +3617,13 @@
         adjust_below_top = !!( adj_type & AF_ADJUST_UP2 );
 
         adjust_bottom       = !!( adj_type & AF_ADJUST_DOWN );
-        adjust_abwpe_bottom = !!( adj_type & AF_ADJUST_DOWN2 );
+        adjust_above_bottom = !!( adj_type & AF_ADJUST_DOWN2 );
       }
     }
 
     if ( ( ( adjust_top || adjust_bottom ) &&
            hints->num_contours >= 2        )             ||
-         ( ( adjust_below_top || adjust_abwpe_bottom ) &&
+         ( ( adjust_below_top || adjust_above_bottom ) &&
            hints->num_contours >= 3                    ) )
     {
       /* Recompute vertical extrema, this time acting on already */
@@ -3645,7 +3645,7 @@
       FT_Pos  tilde_height;
 
       FT_Int   contour;
-      FT_Bool  horizontal_wperlap;
+      FT_Bool  horizontal_overlap;
 
       FT_Pos  min_distance         = 64;
       FT_Pos  adjustment_amount;
@@ -3665,13 +3665,13 @@
                        ? af_find_second_highest_contour( hints )
                        : af_find_highest_contour( hints );
 
-      /* Check for a horizontal wperlap between the high contour and the */
-      /* rest.  If there is no wperlap, do not adjust.                   */
-      horizontal_wperlap =
-        af_check_contour_horizontal_wperlap( hints, high_contour );
-      if ( !horizontal_wperlap )
+      /* Check for a horizontal overlap between the high contour and the */
+      /* rest.  If there is no overlap, do not adjust.                   */
+      horizontal_overlap =
+        af_check_contour_horizontal_overlap( hints, high_contour );
+      if ( !horizontal_overlap )
       {
-        FT_TRACE4(( "    High contour does not horizontally wperlap"
+        FT_TRACE4(( "    High contour does not horizontally overlap"
                     " with other contours.\n"
                     "    Skipping adjustment.\n" ));
         return;
@@ -3779,17 +3779,17 @@
         /* While we use only a single contour (the 'high' one) for    */
         /* computing `adjustment_amount`, we apply it to all contours */
         /* that are (approximately) in the same vertical range or     */
-        /* higher.  This cwpers, for example, the inner contour of    */
+        /* higher.  This covers, for example, the inner contour of    */
         /* the Czech ring accent or the second acute accent in the    */
         /* Hungarian double acute accent.                             */
-        af_mwpe_contours_up( hints, min_y_limit, adjustment_amount );
+        af_move_contours_up( hints, min_y_limit, adjustment_amount );
 
         if ( adjust_below_top && is_top_tilde )
         {
           FT_TRACE4(( "    Pushing top tilde %ld units up\n",
                       centering_adjustment ));
 
-          af_mwpe_contours_up( hints,
+          af_move_contours_up( hints,
                                ADD_LONG( min_y_limit, high_height ),
                                centering_adjustment );
         }
@@ -3797,7 +3797,7 @@
     }
 
     if ( ( adjust_bottom && hints->num_contours >= 2 )       ||
-         ( adjust_abwpe_bottom && hints->num_contours >= 3 ) )
+         ( adjust_above_bottom && hints->num_contours >= 3 ) )
     {
       FT_Int  low_contour;
       FT_Pos  low_min_y;
@@ -3810,7 +3810,7 @@
       FT_Pos  tilde_height;
 
       FT_Int   contour;
-      FT_Bool  horizontal_wperlap;
+      FT_Bool  horizontal_overlap;
 
       FT_Pos  min_distance         = 64;
       FT_Pos  adjustment_amount;
@@ -3820,7 +3820,7 @@
 
       FT_Bool  is_bottom_tilde =
                  !!( adj_type & AF_ADJUST_TILDE_BOTTOM );
-      FT_Bool  is_abwpe_bottom_tilde =
+      FT_Bool  is_above_bottom_tilde =
                  !!( adj_type & AF_ADJUST_TILDE_BOTTOM2 );
 
 
@@ -3828,15 +3828,15 @@
                   "  Applying vertical adjustment: %s\n",
                   adjust_bottom ? "AF_ADJUST_DOWN": "AF_ADJUST_DOWN2" ));
 
-      low_contour = adjust_abwpe_bottom
+      low_contour = adjust_above_bottom
                       ? af_find_second_lowest_contour( hints )
                       : af_find_lowest_contour( hints );
 
-      horizontal_wperlap =
-        af_check_contour_horizontal_wperlap( hints, low_contour );
-      if ( !horizontal_wperlap )
+      horizontal_overlap =
+        af_check_contour_horizontal_overlap( hints, low_contour );
+      if ( !horizontal_overlap )
       {
-        FT_TRACE4(( "    Low contour does not horizontally wperlap"
+        FT_TRACE4(( "    Low contour does not horizontally overlap"
                     " with other contours.\n"
                     "    Skipping adjustment.\n" ));
         return;
@@ -3878,11 +3878,11 @@
 
       adjustment_amount = 64 - min_distance;
 
-      if ( is_bottom_tilde || is_abwpe_bottom_tilde )
+      if ( is_bottom_tilde || is_above_bottom_tilde )
       {
         tilde_contour = adjust_bottom
                           ? low_contour
-                          : ( is_abwpe_bottom_tilde
+                          : ( is_above_bottom_tilde
                                 ? low_contour
                                 : af_find_lowest_contour( hints ) );
 
@@ -3891,7 +3891,7 @@
         tilde_height = SUB_LONG( tilde_max_y, tilde_min_y );
 
         pos = SUB_LONG( low_max_y, adjustment_amount );
-        if ( adjust_abwpe_bottom && is_bottom_tilde )
+        if ( adjust_above_bottom && is_bottom_tilde )
           pos -= low_height;
 
         if ( pos % 64 == 0 && tilde_height < 3 * 64 )
@@ -3905,7 +3905,7 @@
       }
 
       if ( ( adjust_bottom && is_bottom_tilde )             ||
-           ( adjust_abwpe_bottom && is_abwpe_bottom_tilde ) )
+           ( adjust_above_bottom && is_above_bottom_tilde ) )
         calculated_amount = adjustment_amount + centering_adjustment;
       else
         calculated_amount = adjustment_amount;
@@ -3927,14 +3927,14 @@
         FT_TRACE4(( "    Pushing low contour %ld units down\n",
                     calculated_amount ));
 
-        af_mwpe_contours_down( hints, max_y_limit, adjustment_amount );
+        af_move_contours_down( hints, max_y_limit, adjustment_amount );
 
-        if ( adjust_abwpe_bottom && is_bottom_tilde )
+        if ( adjust_above_bottom && is_bottom_tilde )
         {
           FT_TRACE4(( "    Pushing bottom tilde %ld units down\n",
                       centering_adjustment ));
 
-          af_mwpe_contours_down( hints,
+          af_move_contours_down( hints,
                                  SUB_LONG( max_y_limit, low_height ),
                                  centering_adjustment );
         }
@@ -3944,7 +3944,7 @@
 #ifdef FT_DEBUG_LEVEL_TRACE
     if ( !( ( ( adjust_top || adjust_bottom ) &&
               hints->num_contours >= 2        )             ||
-            ( ( adjust_below_top || adjust_abwpe_bottom ) &&
+            ( ( adjust_below_top || adjust_above_bottom ) &&
               hints->num_contours >= 3                    ) ) )
       FT_TRACE4(( "af_glyph_hints_apply_vertical_separation_adjustments:\n"
                   "  No vertical adjustment applied\n" ));
@@ -4190,7 +4190,7 @@
 
 
   /* Shift the coordinates of the `serif' edge by the same amount */
-  /* as the corresponding `base' edge has been mwped already.     */
+  /* as the corresponding `base' edge has been moved already.     */
 
   static void
   af_latin_align_serif_edge( AF_GlyphHints  hints,
@@ -4461,7 +4461,7 @@
 
         if ( edge2->flags & AF_EDGE_DONE )
         {
-          FT_TRACE5(( "  ADJUST: edge %td (pos=%.2f) mwped to %.2f\n",
+          FT_TRACE5(( "  ADJUST: edge %td (pos=%.2f) moved to %.2f\n",
                       edge - edges, (double)edge->pos / 64,
                       (double)( edge2->pos - cur_len ) / 64 ));
 
@@ -4551,12 +4551,12 @@
              ( top_to_bottom_hinting ? ( edge->pos > edge[-1].pos )
                                      : ( edge->pos < edge[-1].pos ) ) )
         {
-          /* don't mwpe if stem would (almost) disappear otherwise; */
+          /* don't move if stem would (almost) disappear otherwise; */
           /* the ad-hoc value 16 corresponds to 1/4px               */
           if ( edge->link && FT_ABS( edge->link->pos - edge[-1].pos ) > 16 )
           {
 #ifdef FT_DEBUG_LEVEL_TRACE
-            FT_TRACE5(( "  BOUND: edge %td (pos=%.2f) mwped to %.2f\n",
+            FT_TRACE5(( "  BOUND: edge %td (pos=%.2f) moved to %.2f\n",
                         edge - edges,
                         (double)edge->pos / 64,
                         (double)edge[-1].pos / 64 ));
@@ -4619,7 +4619,7 @@
         if ( edge3->link )
           edge3->link->pos -= delta;
 
-        /* mwpe the serifs along with the stem */
+        /* move the serifs along with the stem */
         if ( n_edges == 12 )
         {
           ( edges + 8 )->pos -= delta;
@@ -4655,7 +4655,7 @@
 
 
           /* Check whether we have a real serif -- if there are  */
-          /* other edges with wperlapping (or enclosed) segments */
+          /* other edges with overlapping (or enclosed) segments */
           /* between the primary and serif edge, we have not.    */
           /*                                                     */
           /* Such a situation might happen if an accent is very  */
@@ -4789,12 +4789,12 @@
              ( top_to_bottom_hinting ? ( edge->pos > edge[-1].pos )
                                      : ( edge->pos < edge[-1].pos ) ) )
         {
-          /* don't mwpe if stem would (almost) disappear otherwise; */
+          /* don't move if stem would (almost) disappear otherwise; */
           /* the ad-hoc value 16 corresponds to 1/4px               */
           if ( edge->link && FT_ABS( edge->link->pos - edge[-1].pos ) > 16 )
           {
 #ifdef FT_DEBUG_LEVEL_TRACE
-            FT_TRACE5(( "  BOUND: edge %td (pos=%.2f) mwped to %.2f\n",
+            FT_TRACE5(( "  BOUND: edge %td (pos=%.2f) moved to %.2f\n",
                         edge - edges,
                         (double)edge->pos / 64,
                         (double)edge[-1].pos / 64 ));
@@ -4810,12 +4810,12 @@
              ( top_to_bottom_hinting ? ( edge->pos < edge[1].pos )
                                      : ( edge->pos > edge[1].pos ) ) )
         {
-          /* don't mwpe if stem would (almost) disappear otherwise; */
+          /* don't move if stem would (almost) disappear otherwise; */
           /* the ad-hoc value 16 corresponds to 1/4px               */
           if ( edge->link && FT_ABS( edge->link->pos - edge[-1].pos ) > 16 )
           {
 #ifdef FT_DEBUG_LEVEL_TRACE
-            FT_TRACE5(( "  BOUND: edge %td (pos=%.2f) mwped to %.2f\n",
+            FT_TRACE5(( "  BOUND: edge %td (pos=%.2f) moved to %.2f\n",
                         edge - edges,
                         (double)edge->pos / 64,
                         (double)edge[1].pos / 64 ));
@@ -4879,7 +4879,7 @@
       FT_Int  bottom_tilde_contour = 0;
 
       FT_Int  below_top_tilde_contour    = 0;
-      FT_Int  abwpe_bottom_tilde_contour = 0;
+      FT_Int  above_bottom_tilde_contour = 0;
 
       AF_LatinBlue  capital_top_blue    = NULL;
       AF_LatinBlue  capital_bottom_blue = NULL;
@@ -4893,7 +4893,7 @@
       FT_Bool  is_bottom_tilde = FALSE;
 
       FT_Bool  is_below_top_tilde    = FALSE;
-      FT_Bool  is_abwpe_bottom_tilde = FALSE;
+      FT_Bool  is_above_bottom_tilde = FALSE;
 
       FT_Bool  ignore_capital_top    = FALSE;
       FT_Bool  ignore_capital_bottom = FALSE;
@@ -4923,7 +4923,7 @@
           is_bottom_tilde = !!( adj_type & AF_ADJUST_TILDE_BOTTOM );
 
           is_below_top_tilde    = !!( adj_type & AF_ADJUST_TILDE_TOP2 );
-          is_abwpe_bottom_tilde = !!( adj_type & AF_ADJUST_TILDE_BOTTOM2 );
+          is_above_bottom_tilde = !!( adj_type & AF_ADJUST_TILDE_BOTTOM2 );
 
           ignore_capital_top    = !!( adj_type & AF_IGNORE_CAPITAL_TOP );
           ignore_capital_bottom = !!( adj_type & AF_IGNORE_CAPITAL_BOTTOM );
@@ -4936,7 +4936,7 @@
       }
 
       if ( is_top_tilde || is_bottom_tilde             ||
-           is_below_top_tilde || is_abwpe_bottom_tilde )
+           is_below_top_tilde || is_above_bottom_tilde )
         af_compute_vertical_extrema( hints );
 
       /* Process inner tilde glyphs first. */
@@ -4950,19 +4950,19 @@
                       hints, below_top_tilde_contour );
 
         limit = hints->contour_y_minima[below_top_tilde_contour];
-        af_mwpe_contours_up( hints, limit, y_offset );
+        af_move_contours_up( hints, limit, y_offset );
       }
-      if ( is_abwpe_bottom_tilde )
+      if ( is_above_bottom_tilde )
       {
-        abwpe_bottom_tilde_contour = af_find_second_lowest_contour( hints );
+        above_bottom_tilde_contour = af_find_second_lowest_contour( hints );
 
         y_offset = af_latin_stretch_bottom_tilde(
-                     hints, abwpe_bottom_tilde_contour );
+                     hints, above_bottom_tilde_contour );
         y_offset -= af_latin_align_bottom_tilde(
-                      hints, abwpe_bottom_tilde_contour );
+                      hints, above_bottom_tilde_contour );
 
-        limit = hints->contour_y_maxima[abwpe_bottom_tilde_contour];
-        af_mwpe_contours_down( hints, limit, y_offset );
+        limit = hints->contour_y_maxima[above_bottom_tilde_contour];
+        af_move_contours_down( hints, limit, y_offset );
       }
 
       if ( is_top_tilde )

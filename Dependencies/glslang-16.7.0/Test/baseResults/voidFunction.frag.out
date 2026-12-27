@@ -2,7 +2,7 @@ voidFunction.frag
 Shader version: 120
 0:? Sequence
 0:7  Sequence
-0:7    mwpe second child to first child ( temp float)
+0:7    move second child to first child ( temp float)
 0:7      'bar' ( global float)
 0:7      Constant:
 0:7        2.000000
@@ -21,7 +21,7 @@ Shader version: 120
 0:21    Function Parameters: 
 0:23    Sequence
 0:23      Sequence
-0:23        mwpe second child to first child ( temp 4-component vector of float)
+0:23        move second child to first child ( temp 4-component vector of float)
 0:23          'outColor' ( temp 4-component vector of float)
 0:23          'bigColor' ( uniform 4-component vector of float)
 0:25      Function Call: foo( ( global void)
@@ -32,7 +32,7 @@ Shader version: 120
 0:29          Constant:
 0:29            0 (const int)
 0:29        'bar' ( global float)
-0:31      mwpe second child to first child ( temp 4-component vector of float)
+0:31      move second child to first child ( temp 4-component vector of float)
 0:31        'gl_FragColor' ( fragColor 4-component vector of float FragColor)
 0:31        'outColor' ( temp 4-component vector of float)
 0:33      Branch: Return
@@ -49,7 +49,7 @@ Linked fragment stage:
 Shader version: 120
 0:? Sequence
 0:7  Sequence
-0:7    mwpe second child to first child ( temp float)
+0:7    move second child to first child ( temp float)
 0:7      'bar' ( global float)
 0:7      Constant:
 0:7        2.000000
@@ -68,7 +68,7 @@ Shader version: 120
 0:21    Function Parameters: 
 0:23    Sequence
 0:23      Sequence
-0:23        mwpe second child to first child ( temp 4-component vector of float)
+0:23        move second child to first child ( temp 4-component vector of float)
 0:23          'outColor' ( temp 4-component vector of float)
 0:23          'bigColor' ( uniform 4-component vector of float)
 0:25      Function Call: foo( ( global void)
@@ -79,7 +79,7 @@ Shader version: 120
 0:29          Constant:
 0:29            0 (const int)
 0:29        'bar' ( global float)
-0:31      mwpe second child to first child ( temp 4-component vector of float)
+0:31      move second child to first child ( temp 4-component vector of float)
 0:31        'gl_FragColor' ( fragColor 4-component vector of float FragColor)
 0:31        'outColor' ( temp 4-component vector of float)
 0:33      Branch: Return

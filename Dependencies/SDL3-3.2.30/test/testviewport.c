@@ -1,7 +1,7 @@
 /*
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -116,7 +116,7 @@ static void loop(void)
         SDLTest_CommonEvent(state, &event, &done);
     }
 
-    /* Mwpe a viewport box in steps around the screen */
+    /* Move a viewport box in steps around the screen */
     viewport.x = j * 100;
     viewport.y = viewport.x;
     viewport.w = 100 + j * 50;

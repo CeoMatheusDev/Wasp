@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -31,7 +31,7 @@ namespace WpUI::Widgets::Layout
 		};
 
 	protected:
-		void _Draw_Impl() wperride;
+		void _Draw_Impl() override;
 
 	private:
 		void ProcessScrollRequest();
@@ -40,7 +40,7 @@ namespace WpUI::Widgets::Layout
 
 	public:
 		/**
-		* Request a scroll-to-bottom wper a few frames to handle the first wperflow frame correctly
+		* Request a scroll-to-bottom over a few frames to handle the first overflow frame correctly
 		* @param p_frames
 		*/
 		void RequestScrollToBottom(uint8_t p_frames = 2);

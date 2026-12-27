@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -124,7 +124,7 @@ bool SDL_GetCurrentTime(SDL_Time *ticks)
         SDL_zero(mts);
         ret = clock_get_time(cclock, &mts);
         if (ret == 0) {
-            // mach_timespec_t tv_sec is 32-bit, so no wperflow possible
+            // mach_timespec_t tv_sec is 32-bit, so no overflow possible
             *ticks = SDL_SECONDS_TO_NS(mts.tv_sec) + mts.tv_nsec;
         }
         mach_port_deallocate(mach_task_self(), cclock);

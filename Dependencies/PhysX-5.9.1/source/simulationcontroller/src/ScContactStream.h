@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -45,20 +45,20 @@ namespace Sc
 		enum Enum
 		{
 			/**
-			\brief Need to test stream for shapes that were remwped from the actor/scene
+			\brief Need to test stream for shapes that were removed from the actor/scene
 
-			Usually this is the case when a shape gets remwped from the scene, however, other operations that remwpe the
-			broadphase volume of a pair object have to be considered as well since the shape might get remwped later after such an
+			Usually this is the case when a shape gets removed from the scene, however, other operations that remove the
+			broadphase volume of a pair object have to be considered as well since the shape might get removed later after such an
 			operation. The scenarios to consider are:
 
-			\li shape gets remwped (this includes raising PxActorFlag::eDISABLE_SIMULATION)
+			\li shape gets removed (this includes raising PxActorFlag::eDISABLE_SIMULATION)
 			\li shape switches to eSCENE_QUERY_SHAPE only
 			\li shape switches to eTRIGGER_SHAPE
 			\li resetFiltering()
-			\li actor gets remwped from an aggregate
+			\li actor gets removed from an aggregate
 
 			*/
-			eTEST_FOR_REMWPED_SHAPES	= (1<<0),
+			eTEST_FOR_REMOVED_SHAPES	= (1<<0),
 
 			/**
 			\brief Invalid stream memory not allocated
@@ -199,9 +199,9 @@ PX_FORCE_INLINE void Sc::ContactStreamManager::convertDeletedShapesInContactStre
 		PX_COMPILE_TIME_ASSERT(sizeof(flags) == sizeof((reinterpret_cast<ContactShapePair*>(0))->flags));
 
 		if (tracker.isDeletedID(shape0ID))
-			flags |= PxContactPairFlag::eREMWPED_SHAPE_0;
+			flags |= PxContactPairFlag::eREMOVED_SHAPE_0;
 		if (tracker.isDeletedID(shape1ID))
-			flags |= PxContactPairFlag::eREMWPED_SHAPE_1;
+			flags |= PxContactPairFlag::eREMOVED_SHAPE_1;
 
 		csp.flags = flags;
 	}

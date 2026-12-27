@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -190,7 +190,7 @@ static PxU32 RevoluteJointSolverPrep(Px1DConstraint* constraints,
 	const bool limitIsLocked = limitEnabled && limit.lower >= limit.upper;
 
 	// PT: it is a mistake to use the neighborhood operator since it
-	// prevents us from using the quat's double-cwper feature.
+	// prevents us from using the quat's double-cover feature.
 	if(!useExtendedLimits)
 		joint::applyNeighborhoodOperator(cA2w, cB2w);
 

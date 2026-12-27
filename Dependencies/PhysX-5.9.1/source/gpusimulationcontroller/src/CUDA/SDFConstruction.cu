@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -420,7 +420,7 @@ PX_FORCE_INLINE PX_CUDA_CALLABLE PxU32 pow3(PxU32 i)
 	return i * i * i;
 }
 
-PX_FORCE_INLINE PX_CUDA_CALLABLE bool rangesWperlaps(PxReal minA, PxReal maxA, PxReal minB, PxReal maxB)
+PX_FORCE_INLINE PX_CUDA_CALLABLE bool rangesOverlaps(PxReal minA, PxReal maxA, PxReal minB, PxReal maxB)
 {
 	return  !(minA > maxB || minB > maxA);
 }
@@ -488,7 +488,7 @@ sdfMarkRequiredSdfSubgrids(PxReal* PX_RESTRICT backgroundSDF, const PxReal* PX_R
 
 	if (threadIdx.x == 0)
 	{
-		bool subgridRequired = rangesWperlaps(sdfMin, sdfMax, -narrowBandThickness, narrowBandThickness);
+		bool subgridRequired = rangesOverlaps(sdfMin, sdfMax, -narrowBandThickness, narrowBandThickness);
 		if (maxAbsError < errorThreshold)
 			subgridRequired = false; //No need for a subgrid if the coarse SDF is already almost exact
 

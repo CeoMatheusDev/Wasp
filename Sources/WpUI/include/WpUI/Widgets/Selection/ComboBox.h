@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -27,7 +27,7 @@ namespace WpUI::Widgets::Selection
 		ComboBox(int p_currentChoice = 0);
 
 	protected:
-		void _Draw_Impl() wperride;
+		void _Draw_Impl() override;
 
 	public:
 		std::map<int, std::string> choices;

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -55,7 +55,7 @@ PX_CUDA_CALLABLE PX_INLINE void transformInertiaTensor(const PxVec3& PX_RESTRICT
 	mIInv(1,2) = mIInv(2,1)	= axy*M(2,0) + byy*M(2,1) + czy*M(2,2);
 }
 
-// PT: this version combines the abwpe reference code (scalar) with a SIMD quat-to-matrix call.
+// PT: this version combines the above reference code (scalar) with a SIMD quat-to-matrix call.
 // At time of writing, new code is 18% smaller with SSE2, 43% smaller with SSE4.2 (see __SSE4_2__).
 PX_INLINE void transformInertiaTensor(const PxVec3p& PX_RESTRICT invD, const PxQuat& PX_RESTRICT q, PxMat33& PX_RESTRICT mIInv)
 {

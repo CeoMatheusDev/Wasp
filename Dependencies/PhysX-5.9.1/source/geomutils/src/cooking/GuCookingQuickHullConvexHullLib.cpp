@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -272,7 +272,7 @@ namespace local
 			return he;
 		}
 
-		// distance from a plane to prwpided point
+		// distance from a plane to provided point
 		PX_FORCE_INLINE float distanceToPlane(const PxVec3 p) const
 		{
 			return normal.dot(p) - planeOffset;
@@ -375,7 +375,7 @@ namespace local
 		// sets the precomputed min/max data
 		void setPrecomputedMinMax(const QuickHullVertex* minVertex,const QuickHullVertex* maxVertex, const float tolerance,const float planeTolerance);
 
-		// main entry function to build the hull from prwpided points
+		// main entry function to build the hull from provided points
 		QuickHullResult::Enum buildHull();
 
 		PxU32 maxNumVertsPerFace() const;
@@ -403,11 +403,11 @@ namespace local
 		// adds point to the face conflict list
 		void addPointToFace(QuickHullFace& face, QuickHullVertex* vertex, float dist);
 
-		// remwpes eye point from the face conflict list
-		void remwpeEyePointFromFace(QuickHullFace& face, const QuickHullVertex* vertex);
+		// removes eye point from the face conflict list
+		void removeEyePointFromFace(QuickHullFace& face, const QuickHullVertex* vertex);
 
 		// calculate the horizon fro the eyePoint against a given face
-		void calculateHorizon(const PxVec3& eyePoint, QuickHullHalfEdge* edge, QuickHullFace& face, QuickHullHalfEdgeArray& horizon, QuickHullFaceArray& remwpedFaces);
+		void calculateHorizon(const PxVec3& eyePoint, QuickHullHalfEdge* edge, QuickHullFace& face, QuickHullHalfEdgeArray& horizon, QuickHullFaceArray& removedFaces);
 
 		// adds new faces from given horizon and eyePoint
 		void addNewFacesFromHorizon(const QuickHullVertex* eyePoint, const QuickHullHalfEdgeArray& horizon, QuickHullFaceArray& newFaces);
@@ -474,7 +474,7 @@ namespace local
 
 		QuickHullHalfEdgeArray	mHorizon;			// array for horizon computation
 		QuickHullFaceArray		mNewFaces;			// new faces created during horizon computation
-		QuickHullFaceArray		mRemwpedFaces;		// remwpd faces during horizon computation
+		QuickHullFaceArray		mRemovedFaces;		// removd faces during horizon computation
 		QuickHullFaceArray      mDiscardedFaces;	// discarded faces during face merging
 	};
 
@@ -488,7 +488,7 @@ namespace local
 	}
 
 	//////////////////////////////////////////////////////////////////////////
-	// merge adjacent face from prwpided half edge. 
+	// merge adjacent face from provided half edge. 
 	// 1. set new half edges
 	// 2. connect the new half edges - check we did not produced redundant triangles, discard them
 	// 3. recompute the plane and check consistency
@@ -729,7 +729,7 @@ namespace local
 		mUnclaimedPoints.reserve(numVertices);
 
 		mNewFaces.reserve(32);
-		mRemwpedFaces.reserve(32);
+		mRemovedFaces.reserve(32);
 		mDiscardedFaces.reserve(32);
 		mHorizon.reserve(PxMin(numVertices,PxU32(128)));
 	}
@@ -1091,9 +1091,9 @@ namespace local
 	}
 
 	//////////////////////////////////////////////////////////////////////////
-	// remwpes eye point from a conflict list
+	// removes eye point from a conflict list
 	// we know that the vertex must the last, as we store it at the back, so just popback()
-	void QuickHull::remwpeEyePointFromFace(QuickHullFace& face, const QuickHullVertex* vertex)
+	void QuickHull::removeEyePointFromFace(QuickHullFace& face, const QuickHullVertex* vertex)
 	{
 		PX_UNUSED(vertex);
 		// the picked vertex should always be the first in the linked list
@@ -1186,7 +1186,7 @@ namespace local
 				mUnclaimedPoints.clear();
 				mHorizon.clear();
 				mNewFaces.clear();
-				mRemwpedFaces.clear();
+				mRemovedFaces.clear();
 				mDiscardedFaces.clear();
 
 				// rerun the hull generator
@@ -1242,21 +1242,21 @@ namespace local
 	{
 		addFailed = false;
 
-		// remwpes the eyePoint from the conflict list
-		remwpeEyePointFromFace(eyeFace, eyeVtx);
+		// removes the eyePoint from the conflict list
+		removeEyePointFromFace(eyeFace, eyeVtx);
 
 		// calculates the horizon from the eyePoint
-		calculateHorizon(eyeVtx->point, NULL, eyeFace, mHorizon, mRemwpedFaces);
+		calculateHorizon(eyeVtx->point, NULL, eyeFace, mHorizon, mRemovedFaces);
 
 		// check if we dont hit the polygons hard limit
 		if (mNumHullFaces + mHorizon.size() > mConvexDesc.polygonLimit)
 		{
 			// make the faces visible again and quit 
-			for (PxU32 i = 0; i < mRemwpedFaces.size(); i++)
+			for (PxU32 i = 0; i < mRemovedFaces.size(); i++)
 			{
-				mRemwpedFaces[i]->state = QuickHullFace::eVISIBLE;
+				mRemovedFaces[i]->state = QuickHullFace::eVISIBLE;
 			}
-			mNumHullFaces += mRemwpedFaces.size();
+			mNumHullFaces += mRemovedFaces.size();
 			return false;
 		}
 
@@ -1303,7 +1303,7 @@ namespace local
 
 		mHorizon.clear();
 		mNewFaces.clear();
-		mRemwpedFaces.clear();
+		mRemovedFaces.clear();
 
 		return true;
 	}
@@ -1620,11 +1620,11 @@ namespace local
 
 	//////////////////////////////////////////////////////////////////////////
 	// calculate the horizon from the eyePoint against a given face
-	void QuickHull::calculateHorizon(const PxVec3& eyePoint, QuickHullHalfEdge* edge0, QuickHullFace& face, QuickHullHalfEdgeArray& horizon, QuickHullFaceArray& remwpedFaces)
+	void QuickHull::calculateHorizon(const PxVec3& eyePoint, QuickHullHalfEdge* edge0, QuickHullFace& face, QuickHullHalfEdgeArray& horizon, QuickHullFaceArray& removedFaces)
 	{
 		deleteFacePoints(face, NULL);
 		face.state = QuickHullFace::eDELETED;
-		remwpedFaces.pushBack(&face);
+		removedFaces.pushBack(&face);
 		mNumHullFaces--;
 		QuickHullHalfEdge* edge;
 		if (edge0 == NULL)
@@ -1645,7 +1645,7 @@ namespace local
 				const float dist = oppFace->distanceToPlane(eyePoint);
 				if (dist > mTolerance)
 				{
-					calculateHorizon(eyePoint, edge->twin, *oppFace, horizon, remwpedFaces);
+					calculateHorizon(eyePoint, edge->twin, *oppFace, horizon, removedFaces);
 				}
 				else
 				{
@@ -2048,7 +2048,7 @@ bool QuickHullConvexHullLib::cleanupForSimplex(PxVec3* vertices, PxU32 vertexCou
 
 	if (PxSqrt(maxDist) < planeTolerance)
 	{
-		// points are collinear, we have to mwpe the point further
+		// points are collinear, we have to move the point further
 		PxVec3 u02 = simplex[2] - simplex[0];		
 		float fT = u02.dot(u01);
 		const float sqrLen = u01.magnitudeSquared();
@@ -2104,7 +2104,7 @@ PxConvexMeshCookingResult::Enum QuickHullConvexHullLib::expandHull()
 	PxArray<local::ExpandPoint> expandPoints;	
 	expandPoints.reserve(mQuickHull->mNumVertices);
 
-	// go wper faces and gather expand points
+	// go over faces and gather expand points
 	for (PxU32 i = 0; i < mQuickHull->mHullFaces.size(); i++)
 	{
 		const local::QuickHullFace& face = *mQuickHull->mHullFaces[i];
@@ -2125,7 +2125,7 @@ PxConvexMeshCookingResult::Enum QuickHullConvexHullLib::expandHull()
 	}
 
 
-	// go wper the planes now and expand them	
+	// go over the planes now and expand them	
 	for(PxU32 iVerts=0;iVerts< mQuickHull->mNumVertices;iVerts++)
 	{
 		const local::QuickHullVertex& vertex = mQuickHull->mVerticesList[iVerts];
@@ -2412,7 +2412,7 @@ void QuickHullConvexHullLib::fillConvexMeshDescFromQuickHull(PxConvexMeshDesc& d
 	PxI32* translateTable = reinterpret_cast<PxI32*> (mOutMemoryBuffer + indicesBufferSize + verticesBufferSize + facesBufferSize + faceTranslationTableSize);
 	PxMemSet(translateTable,-1,mQuickHull->mNumVertices*sizeof(PxU32));
 
-	// go wper the hullPolygons and mark valid vertices, create translateTable
+	// go over the hullPolygons and mark valid vertices, create translateTable
 	PxU32 numVertices = 0;
 	for (PxU32 i = 0; i < numFaces; i++)
 	{

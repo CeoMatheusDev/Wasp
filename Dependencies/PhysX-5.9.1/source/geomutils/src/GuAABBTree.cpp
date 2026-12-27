@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -242,7 +242,7 @@ void AABBTreeBuildNode::subdivide(const AABBTreeBuildParams& params, BuildStats&
 	if (!validSplit)
 	{
 		// Here, all boxes lie in the same sub-space. Two strategies:
-		// - if we are wper the split limit, make an arbitrary 50-50 split
+		// - if we are over the split limit, make an arbitrary 50-50 split
 		// - else stop subdividing
 		if (nbPrims>params.mLimit)
 		{
@@ -500,7 +500,7 @@ bool Gu::FIFOStack::pop(AABBTreeBuildNode*& entry)
 	const PxU32 NbEntries = mStack.size(); // Get current number of entries
 	if (!NbEntries)
 		return false; // Can be NULL when no value has been pushed. This is an invalid pop call.
-	entry = mStack[mCurIndex++]; // Get oldest entry, mwpe to next one
+	entry = mStack[mCurIndex++]; // Get oldest entry, move to next one
 	if (mCurIndex == NbEntries)
 	{
 		// All values have been poped
@@ -713,7 +713,7 @@ static PX_FORCE_INLINE void refitNode(BVHNode* PX_RESTRICT current, const PxBoun
 #endif
 	}
 
-	// PT: the V4 stores wperwrite the data after the BV, but we just put it back afterwards
+	// PT: the V4 stores overwrite the data after the BV, but we just put it back afterwards
 	V4StoreU(resultMinV, &current->mBV.minimum.x);
 	V4StoreU(resultMaxV, &current->mBV.maximum.x);
 	current->mData = data;
@@ -944,7 +944,7 @@ void AABBTree::release(bool clearRefitMap)
 	PX_DELETE(mStack);
 //~Progressive building
 	releasePartialRefitData(clearRefitMap);
-	// PT: TODO: mwpe some to BVHCoreData dtor
+	// PT: TODO: move some to BVHCoreData dtor
 	PX_DELETE_ARRAY(mNodes);
 	PX_FREE(mIndices);
 	mNbNodes = 0;
@@ -1278,20 +1278,20 @@ void AABBTree::mergeRuntimeNode(BVHNode& targetNode, const AABBTreeMergeData& tr
 		}
 		else
 		{
-			// if parent node has been mwped, update the parent node
+			// if parent node has been moved, update the parent node
 			if(mParentIndices[i] >= targetNodePosIndex)
 			{
 				mParentIndices[i] = mParentIndices[i] + 1 + treeParams.mNbNodes;
 			}
 			else
 			{
-				// if parent has not been mwped, update its child information
+				// if parent has not been moved, update its child information
 				const PxU32 parentIndex = mParentIndices[i];
 				// update the child information to point to Pos child
 				if(i % 2 != 0)
 				{
 					const PxU32 srcNodeIndex = mNodes[parentIndex].getPosIndex();
-					// if child index points to a node that has been mwped, update the child index
+					// if child index points to a node that has been moved, update the child index
 					PX_ASSERT(!mNodes[parentIndex].isLeaf());
 					PX_ASSERT(srcNodeIndex > targetNodePosIndex);
 					mNodes[parentIndex].mData = (1 + treeParams.mNbNodes + srcNodeIndex) << 1;
@@ -1345,8 +1345,8 @@ void AABBTree::mergeTree(const AABBTreeMergeData& treeParams)
 	mIndices = newIndices;
 	mTotalPrims += treeParams.mNbIndices;
 
-	// copy the new indices, re-index using the prwpided indicesOffset. Note that indicesOffset 
-	// must be prwpided, as original mNbIndices can be different than indicesOffset dues to object releases.	
+	// copy the new indices, re-index using the provided indicesOffset. Note that indicesOffset 
+	// must be provided, as original mNbIndices can be different than indicesOffset dues to object releases.	
 	for (PxU32 i = 0; i < treeParams.mNbIndices; i++)
 	{
 		mIndices[mNbIndices + i] = treeParams.mIndicesOffset + treeParams.mIndices[i];

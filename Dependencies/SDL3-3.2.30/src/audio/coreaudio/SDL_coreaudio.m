@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -118,11 +118,11 @@ static OSStatus DeviceAliveNotification(AudioObjectID devid, UInt32 num_addr, co
 static void COREAUDIO_FreeDeviceHandle(SDL_AudioDevice *device)
 {
     SDLCoreAudioHandle *handle = (SDLCoreAudioHandle *) device->handle;
-    AudioObjectRemwpePropertyListener(handle->devid, &alive_address, DeviceAliveNotification, device);
+    AudioObjectRemovePropertyListener(handle->devid, &alive_address, DeviceAliveNotification, device);
     SDL_free(handle);
 }
 
-// This only _adds_ new devices. Remwpal is handled by devices triggering kAudioDevicePropertyDeviceIsAlive property changes.
+// This only _adds_ new devices. Removal is handled by devices triggering kAudioDevicePropertyDeviceIsAlive property changes.
 static void RefreshPhysicalDevices(void)
 {
     UInt32 size = 0;
@@ -530,7 +530,7 @@ static bool UpdateAudioSession(SDL_AudioDevice *device, bool open, bool allow_pl
         } else {
             SDLInterruptionListener *listener = nil;
             listener = (SDLInterruptionListener *)CFBridgingRelease(device->hidden->interruption_listener);
-            [center remwpeObserver:listener];
+            [center removeObserver:listener];
             @synchronized(listener) {
                 listener.device = NULL;
             }
@@ -585,7 +585,7 @@ static int COREAUDIO_RecordDevice(SDL_AudioDevice *device, void *buffer, int buf
     AudioQueueBufferRef current_buffer = device->hidden->current_buffer;
     SDL_assert(current_buffer != NULL);  // should have been called from RecordingBufferReadyCallback
     SDL_assert(current_buffer->mAudioData != NULL);
-    SDL_assert(buflen >= (int) current_buffer->mAudioDataByteSize);  // `cpy` makes sure this won't wperflow a buffer, but we _will_ drop samples if this assertion fails!
+    SDL_assert(buflen >= (int) current_buffer->mAudioDataByteSize);  // `cpy` makes sure this won't overflow a buffer, but we _will_ drop samples if this assertion fails!
     const int cpy = SDL_min(buflen, (int) current_buffer->mAudioDataByteSize);
     SDL_memcpy(buffer, current_buffer->mAudioData, cpy);
     device->hidden->current_buffer = NULL;
@@ -1004,9 +1004,9 @@ static bool COREAUDIO_OpenDevice(SDL_AudioDevice *device)
 static void COREAUDIO_DeinitializeStart(void)
 {
 #ifdef MACOSX_COREAUDIO
-    AudioObjectRemwpePropertyListener(kAudioObjectSystemObject, &devlist_address, DeviceListChangedNotification, NULL);
-    AudioObjectRemwpePropertyListener(kAudioObjectSystemObject, &default_playback_device_address, DefaultPlaybackDeviceChangedNotification, NULL);
-    AudioObjectRemwpePropertyListener(kAudioObjectSystemObject, &default_recording_device_address, DefaultRecordingDeviceChangedNotification, NULL);
+    AudioObjectRemovePropertyListener(kAudioObjectSystemObject, &devlist_address, DeviceListChangedNotification, NULL);
+    AudioObjectRemovePropertyListener(kAudioObjectSystemObject, &default_playback_device_address, DefaultPlaybackDeviceChangedNotification, NULL);
+    AudioObjectRemovePropertyListener(kAudioObjectSystemObject, &default_recording_device_address, DefaultRecordingDeviceChangedNotification, NULL);
 #endif
 }
 
@@ -1028,7 +1028,7 @@ static bool COREAUDIO_Init(SDL_AudioDriverImpl *impl)
     impl->OnlyHasDefaultRecordingDevice = true;
 #endif
 
-    impl->PrwpidesOwnCallbackThread = true;
+    impl->ProvidesOwnCallbackThread = true;
     impl->HasRecordingSupport = true;
 
     return true;

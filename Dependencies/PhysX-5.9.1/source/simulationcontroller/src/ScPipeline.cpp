@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -94,8 +94,8 @@ void Sc::Scene::simulate(PxReal timeStep, PxBaseTask* continuation)
 		
 		mCollideStep.setContinuation(&mAdvanceStep);
 
-		mAdvanceStep.remwpeReference();
-		mCollideStep.remwpeReference();
+		mAdvanceStep.removeReference();
+		mCollideStep.removeReference();
 	}
 }
 
@@ -116,10 +116,10 @@ void Sc::Scene::collideStep(PxBaseTask* continuation)
 	if(useGpu)
 		mUpdateShapes.setContinuation(&mPreRigidBodyNarrowPhase);
 
-	mRigidBodyNarrowPhase.remwpeReference();
-	mPreRigidBodyNarrowPhase.remwpeReference();
+	mRigidBodyNarrowPhase.removeReference();
+	mPreRigidBodyNarrowPhase.removeReference();
 	if(useGpu)
-		mUpdateShapes.remwpeReference();
+		mUpdateShapes.removeReference();
 }
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -152,14 +152,14 @@ public:
 	{
 	}
 
-	virtual void runInternal() PX_WPERRIDE
+	virtual void runInternal() PX_OVERRIDE
 	{
 		// PT: TODO: this one does not reach the GPU code. This is only an issue when Direct GPU is enabled.
 		for (PxU32 a = 0; a < mNbShapes; ++a)
 			mShapes[a]->updateCached_ThreadSafe(mParams);
 	}
 
-	virtual const char* getName() const PX_WPERRIDE { return "DirtyShapeUpdatesTask";  }
+	virtual const char* getName() const PX_OVERRIDE { return "DirtyShapeUpdatesTask";  }
 
 private:
 	PX_NOCOPY(DirtyShapeUpdatesTask)
@@ -227,7 +227,7 @@ void Sc::Scene::updateDirtyShapes(PxBaseTask* continuation)
 		startTask(task, continuation);
 	}
 
-	// PT: we clear the map but we don't shrink it, bad because we always parse it abwpe
+	// PT: we clear the map but we don't shrink it, bad because we always parse it above
 	mDirtyShapeSimMap.clear();
 }
 
@@ -263,13 +263,13 @@ void Sc::Scene::rigidBodyNarrowPhase(PxBaseTask* continuation)
 	mLLContext->updateContactManager(mDt, mHasContactDistanceChanged, continuation, 
 		&mRigidBodyNPhaseUnlock, &mUpdateBoundAndShapeTask); // Starts update of contact managers
 
-	mPostBroadPhase3.remwpeReference();
-	mPostBroadPhase2.remwpeReference();
-	mPostBroadPhaseCont.remwpeReference();
-	mPostBroadPhase.remwpeReference();
-	mBroadPhase.remwpeReference();
+	mPostBroadPhase3.removeReference();
+	mPostBroadPhase2.removeReference();
+	mPostBroadPhaseCont.removeReference();
+	mPostBroadPhase.removeReference();
+	mBroadPhase.removeReference();
 
-	mUpdateBoundAndShapeTask.remwpeReference();
+	mUpdateBoundAndShapeTask.removeReference();
 }
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -291,16 +291,16 @@ void Sc::Scene::setupBroadPhaseFirstAndSecondPassTasks(PxBaseTask* continuation)
 		mBpSecondPass.setContinuation(continuation);
 		mBpFirstPass.setContinuation(&mBpSecondPass);
 
-		mBpSecondPass.remwpeReference();
-		mBpFirstPass.remwpeReference();
+		mBpSecondPass.removeReference();
+		mBpFirstPass.removeReference();
 	}
 	else
 	{
 		mBpUpdate.setContinuation(continuation);
 		mBpFirstPass.setContinuation(&mBpUpdate);
 
-		mBpUpdate.remwpeReference();
-		mBpFirstPass.remwpeReference();
+		mBpUpdate.removeReference();
+		mBpFirstPass.removeReference();
 	}
 }
 
@@ -344,8 +344,8 @@ void Sc::Scene::broadPhaseSecondPass(PxBaseTask* continuation)
 	mBpUpdate.setContinuation(continuation);
 	mPreIntegrate.setContinuation(&mBpUpdate);
 
-	mPreIntegrate.remwpeReference();
-	mBpUpdate.remwpeReference();
+	mPreIntegrate.removeReference();
+	mBpUpdate.removeReference();
 }
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -370,10 +370,10 @@ void Sc::Scene::updateBroadPhase(PxBaseTask* continuation)
 
 	mAABBManager->updateBPSecondPass(&mLLContext->getScratchAllocator(), continuation);
 
-	// PT: decoupling: I mwped this back from updateBPSecondPass
+	// PT: decoupling: I moved this back from updateBPSecondPass
 	//if this is mCCDPass, narrowPhaseUnlockTask will be NULL
 	if(rigidBodyNPhaseUnlock)
-		rigidBodyNPhaseUnlock->remwpeReference();
+		rigidBodyNPhaseUnlock->removeReference();
 
 	if(!mCCDBp && isUsingGpuDynamicsOrBp())
 		mSimulationController->updateParticleSystemsAndSoftBodies();
@@ -406,8 +406,8 @@ void Sc::Scene::postBroadPhase(PxBaseTask* continuation)
 namespace
 {
 	// PT: design that doesn't use a bitmap and does not require a MaxPairs limit per task. In this version the surviving pairs
-	// are mwped to the front of the input buffers.
-	class WperlapFilterTask : public Cm::Task
+	// are moved to the front of the input buffers.
+	class OverlapFilterTask : public Cm::Task
 	{
 	public:
 		// PT: TODO: we already have an old JIRA ticket about this but this design here is one reason why PhysX doesn't
@@ -419,14 +419,14 @@ namespace
 		static const PxU32 MaxPairs = 64;		// PT: lower number to scale to more threads
 		//static const PxU32 MaxPairs = 32;
 		const NPhaseCore*		mNPhaseCore;
-		AABBWperlap*			mPairs;		// PT: pointers to sections of AABBManagerBase::mCreatedWperlaps
+		AABBOverlap*			mPairs;		// PT: pointers to sections of AABBManagerBase::mCreatedOverlaps
 		const PxU32				mNbToProcess;
 		FilterInfo*				mFinfo;		// PT: pointers to sections of Sc::Scene::mFilterInfo.begin()
 		PxU32					mNbToKeep;
 		PxU32					mNbToSuppress;
-		WperlapFilterTask*		mNext;
+		OverlapFilterTask*		mNext;
 
-		WperlapFilterTask(PxU64 contextID, NPhaseCore* nPhaseCore, FilterInfo* fInfo, AABBWperlap* pairs, PxU32 nbToProcess) :
+		OverlapFilterTask(PxU64 contextID, NPhaseCore* nPhaseCore, FilterInfo* fInfo, AABBOverlap* pairs, PxU32 nbToProcess) :
 			Cm::Task		(contextID),
 			mNPhaseCore		(nPhaseCore),
 			mPairs			(pairs),
@@ -438,14 +438,14 @@ namespace
 		{
 		}
 
-		virtual void runInternal() PX_WPERRIDE
+		virtual void runInternal() PX_OVERRIDE
 		{
-			// PT: after this call we have mNbToKeep + mNbToSuppress surviving pairs mwped to the start of mPairs,
+			// PT: after this call we have mNbToKeep + mNbToSuppress surviving pairs moved to the start of mPairs,
 			// with corresponding filtering data at the start of mFinfo.
-			mNPhaseCore->runWperlapFilters(mNbToProcess, mPairs, mFinfo, mNbToKeep, mNbToSuppress);
+			mNPhaseCore->runOverlapFilters(mNbToProcess, mPairs, mFinfo, mNbToKeep, mNbToSuppress);
 		}
 
-		virtual const char* getName() const PX_WPERRIDE { return "WperlapFilterTask"; }
+		virtual const char* getName() const PX_OVERRIDE { return "OverlapFilterTask"; }
 	};
 }
 
@@ -454,45 +454,45 @@ void Sc::Scene::finishBroadPhase(PxBaseTask* continuation)
 	PX_PROFILE_ZONE("Sc::Scene::finishBroadPhase", mContextId);
 
 	{
-		PX_PROFILE_ZONE("Sim.processNewWperlaps", mContextId);
+		PX_PROFILE_ZONE("Sim.processNewOverlaps", mContextId);
 
 		// PT: we process "trigger pairs" immediately, sequentially. Both the filtering and the creation of trigger
-		// interactions happen at the same time in onTriggerWperlapCreated.
+		// interactions happen at the same time in onTriggerOverlapCreated.
 		// PT: could we drop trigger interactions or parallelize this? I am not sure why Kier decided to treat trigger
 		// interactions differently here, in my eyes it is pretty much the same as regular interactions, and they
 		// could have been kept in the same multithreaded pipeline. Regular shape interactions also call "registerInActors"
 		// by default, so the below comment is not very convincing - we worked around this for ShapeInteraction, we
 		// could have worked around this as well for TriggerInteraction.
 		{
-			//KS - these functions call "registerInActors", while WperlapFilterTask reads the list of interactions
+			//KS - these functions call "registerInActors", while OverlapFilterTask reads the list of interactions
 			//in an actor. This could lead to a race condition and a crash if they occur at the same time, so we 
 			//serialize these operations
-			PX_PROFILE_ZONE("Sim.processNewWperlaps.createWperlapsNoShapeInteractions", mContextId);
+			PX_PROFILE_ZONE("Sim.processNewOverlaps.createOverlapsNoShapeInteractions", mContextId);
 			{
-				PxU32 createdWperlapCount;
-				const AABBWperlap* PX_RESTRICT p = mAABBManager->getCreatedWperlaps(ElementType::eTRIGGER, createdWperlapCount);
-				if(createdWperlapCount)
+				PxU32 createdOverlapCount;
+				const AABBOverlap* PX_RESTRICT p = mAABBManager->getCreatedOverlaps(ElementType::eTRIGGER, createdOverlapCount);
+				if(createdOverlapCount)
 				{
-					mLLContext->getSimStats().mNbNewPairs += createdWperlapCount;
-					mNPhaseCore->onTriggerWperlapCreated(p, createdWperlapCount);
+					mLLContext->getSimStats().mNbNewPairs += createdOverlapCount;
+					mNPhaseCore->onTriggerOverlapCreated(p, createdOverlapCount);
 				}
 			}
 		}
 
 		// PT: for regular shapes the code has been multithreaded and split into different parts, making it harder to follow.
-		// Basically this is the same code as the abwpe for triggers, but scattered wper multiple Sc::Scene functions and
+		// Basically this is the same code as the above for triggers, but scattered over multiple Sc::Scene functions and
 		// tasks. As far as I can tell the steps are:
 		// - "first stage" filtering (right here below)
 		// - "second stage" filtering and creation of ShapeInteractions in preallocateContactManagers
 		// - some cleanup in postBroadPhaseStage2
 		{
-			PxU32 createdWperlapCount;
-			AABBWperlap* PX_RESTRICT p = mAABBManager->getCreatedWperlaps(ElementType::eSHAPE, createdWperlapCount);
+			PxU32 createdOverlapCount;
+			AABBOverlap* PX_RESTRICT p = mAABBManager->getCreatedOverlaps(ElementType::eSHAPE, createdOverlapCount);
 
-			// PT: remwped this because it's pointless at this stage?
+			// PT: removed this because it's pointless at this stage?
 			if(0)
 			{
-				//We allocate at least 1 element in this array to ensure that the onWperlapCreated functions don't go bang!
+				//We allocate at least 1 element in this array to ensure that the onOverlapCreated functions don't go bang!
 				mPreallocatedContactManagers.reserve(1);
 				mPreallocatedShapeInteractions.reserve(1);
 				mPreallocatedInteractionMarkers.reserve(1);
@@ -504,53 +504,53 @@ void Sc::Scene::finishBroadPhase(PxBaseTask* continuation)
 
 			mPreallocateContactManagers.setContinuation(continuation);
 
-			// PT: this is a temporary member value used to pass the WperlapFilterTasks to the next stage of the pipeline (preallocateContactManagers).
+			// PT: this is a temporary member value used to pass the OverlapFilterTasks to the next stage of the pipeline (preallocateContactManagers).
 			// It ideally shouldn't be a class member but just a user-data passed from one task to the next. The task manager doesn't support that though (AFAIK),
 			// so instead it just lies there in Sc::Scene as a class member. It's only used in finishBroadPhase & preallocateContactManagers though.
-			mWperlapFilterTaskHead = NULL;
+			mOverlapFilterTaskHead = NULL;
 			// PT: the same design is now used for these other tasks
-			mWperlapCreatedTaskHead = NULL;
+			mOverlapCreatedTaskHead = NULL;
 			mIslandInsertionTaskHead = NULL;
 
-			if(createdWperlapCount)
+			if(createdOverlapCount)
 			{
 #if PX_SUPPORT_GPU_PHYSX
 				const bool useGpu = isUsingGpuDynamicsOrBp();
 				PxCudaContextManager* ccm = useGpu ? getCudaContextManager() : NULL;
 				const bool abortMode = ccm && ccm->getCudaContext()->isInAbortMode();
-				// skip WperlapFilterTask in abort mode, since created wperlaps might not be valid
+				// skip OverlapFilterTask in abort mode, since created overlaps might not be valid
 				if(!abortMode)
 #endif
 				{
-					mLLContext->getSimStats().mNbNewPairs += createdWperlapCount;
+					mLLContext->getSimStats().mNbNewPairs += createdOverlapCount;
 
 					Cm::FlushPool& flushPool = mLLContext->getTaskPool();
 
-					// PT: temporary data, similar to mWperlapFilterTaskHead. Will be filled with filter info for each pair by the WperlapFilterTask.
+					// PT: temporary data, similar to mOverlapFilterTaskHead. Will be filled with filter info for each pair by the OverlapFilterTask.
 					// PT: TODO: revisit this pattern forceSize_Unsafe / reserve / forceSize_Unsafe - why??
 					mFilterInfo.forceSize_Unsafe(0);
-					mFilterInfo.reserve(createdWperlapCount);
-					mFilterInfo.forceSize_Unsafe(createdWperlapCount);
+					mFilterInfo.reserve(createdOverlapCount);
+					mFilterInfo.forceSize_Unsafe(createdOverlapCount);
 
 					// PT: TASK-CREATION TAG
 					// PT: TODO: revisit task creation here
-					const PxU32 nbPairsPerTask = WperlapFilterTask::MaxPairs;
-					WperlapFilterTask* previousTask = NULL;
-					for(PxU32 a=0; a<createdWperlapCount; a+=nbPairsPerTask)
+					const PxU32 nbPairsPerTask = OverlapFilterTask::MaxPairs;
+					OverlapFilterTask* previousTask = NULL;
+					for(PxU32 a=0; a<createdOverlapCount; a+=nbPairsPerTask)
 					{
-						const PxU32 nbToProcess = PxMin(createdWperlapCount - a, nbPairsPerTask);
-						WperlapFilterTask* task = PX_PLACEMENT_NEW(flushPool.allocate(sizeof(WperlapFilterTask)), WperlapFilterTask)(mContextId, mNPhaseCore, mFilterInfo.begin() + a, p + a, nbToProcess);
+						const PxU32 nbToProcess = PxMin(createdOverlapCount - a, nbPairsPerTask);
+						OverlapFilterTask* task = PX_PLACEMENT_NEW(flushPool.allocate(sizeof(OverlapFilterTask)), OverlapFilterTask)(mContextId, mNPhaseCore, mFilterInfo.begin() + a, p + a, nbToProcess);
 
 						startTask(task, &mPreallocateContactManagers);
 
-						// PT: setup a linked-list of WperlapFilterTasks, will be parsed in preallocateContactManagers
-						updateTaskLinkedList(previousTask, task, mWperlapFilterTaskHead);
+						// PT: setup a linked-list of OverlapFilterTasks, will be parsed in preallocateContactManagers
+						updateTaskLinkedList(previousTask, task, mOverlapFilterTaskHead);
 					}
 				}
 			}
 		}
 
-		mPreallocateContactManagers.remwpeReference();
+		mPreallocateContactManagers.removeReference();
 
 #if PX_ENABLE_SIM_STATS
 		mLLContext->getSimStats().mGpuDynamicsFoundLostPairs = mAABBManager->getGpuDynamicsLostFoundPairsStats();
@@ -587,11 +587,11 @@ static PX_FORCE_INLINE	T*	getUsedPointer(T* ptr)
 
 namespace
 {
-	class OnWperlapCreatedTask : public Cm::Task
+	class OnOverlapCreatedTask : public Cm::Task
 	{
 	public:
 		NPhaseCore*					mNPhaseCore;
-		const AABBWperlap*			mPairs;
+		const AABBOverlap*			mPairs;
 		const FilterInfo*			mFinfo;
 		PxsContactManager**			mContactManagers;
 		ShapeInteraction**			mShapeInteractions;
@@ -599,9 +599,9 @@ namespace
 		const PxU32					mNbToProcess;
 		// PT: we maintain these to quickly compute afterwards how many shape interactions we're dealing with (to preallocate, etc)
 		PxU32						mNbShapeInteractions;
-		OnWperlapCreatedTask*		mNext;
+		OnOverlapCreatedTask*		mNext;
 
-		OnWperlapCreatedTask(PxU64 contextID, NPhaseCore* nPhaseCore, const AABBWperlap* pairs, const FilterInfo* fInfo, PxsContactManager** contactManagers,
+		OnOverlapCreatedTask(PxU64 contextID, NPhaseCore* nPhaseCore, const AABBOverlap* pairs, const FilterInfo* fInfo, PxsContactManager** contactManagers,
 							ShapeInteraction** shapeInteractions, ElementInteractionMarker** interactionMarkers, PxU32 nbToProcess) :
 			Cm::Task			(contextID),
 			mNPhaseCore			(nPhaseCore),
@@ -616,7 +616,7 @@ namespace
 		{
 		}
 
-		virtual void runInternal() PX_WPERRIDE
+		virtual void runInternal() PX_OVERRIDE
 		{
 			PxsContactManager** currentCm = mContactManagers;
 			ShapeInteraction** currentSI = mShapeInteractions;
@@ -625,7 +625,7 @@ namespace
 			const PxU32 nbToProcess = mNbToProcess;
 			for(PxU32 i=0; i<nbToProcess; i++)
 			{
-				const AABBWperlap& pair = mPairs[i];
+				const AABBOverlap& pair = mPairs[i];
 				// PT: TODO: why did we switch 0/1 here? => undoing this makes FilteringTestsIllegalFlags.eKILL_and_eSUPPRESS fail
 				ShapeSimBase* s0 = reinterpret_cast<ShapeSimBase*>(pair.mUserData1);
 				ShapeSimBase* s1 = reinterpret_cast<ShapeSimBase*>(pair.mUserData0);
@@ -638,7 +638,7 @@ namespace
 				if(interaction)
 				{
 					const InteractionType::Enum type = interaction->getType();
-					if(type == InteractionType::eWPERLAP)
+					if(type == InteractionType::eOVERLAP)
 					{
 						PX_ASSERT(interaction==*currentSI);
 
@@ -665,17 +665,17 @@ namespace
 			mNbShapeInteractions = PxU32(currentSI - mShapeInteractions);
 		}
 
-		virtual const char* getName() const PX_WPERRIDE { return "OnWperlapCreatedTask"; }
+		virtual const char* getName() const PX_OVERRIDE { return "OnOverlapCreatedTask"; }
 	};
 }
 
 void Sc::Scene::preallocateContactManagers(PxBaseTask* continuation)
 {
-	//Iterate wper all filter tasks and work out how many pairs we need...
+	//Iterate over all filter tasks and work out how many pairs we need...
 	PxU32 totalCreatedPairs = 0;
 	PxU32 totalSuppressPairs = 0;
 	{
-		WperlapFilterTask* task = mWperlapFilterTaskHead;
+		OverlapFilterTask* task = mOverlapFilterTaskHead;
 		while(task)
 		{
 			totalCreatedPairs += task->mNbToKeep;
@@ -685,8 +685,8 @@ void Sc::Scene::preallocateContactManagers(PxBaseTask* continuation)
 	}
 
 	{
-		//We allocate at least 1 element in this array to ensure that the onWperlapCreated functions don't go bang!
-		// PT: this has to do with the way we dereference currentCm, currentSI and currentEI in OnWperlapCreatedTask
+		//We allocate at least 1 element in this array to ensure that the onOverlapCreated functions don't go bang!
+		// PT: this has to do with the way we dereference currentCm, currentSI and currentEI in OnOverlapCreatedTask
 		// before we know which type of interaction will be created. That is, we need room for at least one of each type
 		// even if no interaction of that type will be created.
 		// PT: TODO: don't we preallocate 2 to 3 times as much memory as needed here then?
@@ -705,28 +705,28 @@ void Sc::Scene::preallocateContactManagers(PxBaseTask* continuation)
 		// PT: TODO: revisit this pattern forceSize_Unsafe / reserve / forceSize_Unsafe - why??
 	}
 
-	// PT: beware, we compacted this array during filtering so the wperlap count is misleading now. Only reliable as zero / non-zero.
-	PxU32 wperlapCount_unused;
-	AABBWperlap* const PX_RESTRICT pairs = mAABBManager->getCreatedWperlaps(ElementType::eSHAPE, wperlapCount_unused);
-	if(!wperlapCount_unused)
+	// PT: beware, we compacted this array during filtering so the overlap count is misleading now. Only reliable as zero / non-zero.
+	PxU32 overlapCount_unused;
+	AABBOverlap* const PX_RESTRICT pairs = mAABBManager->getCreatedOverlaps(ElementType::eSHAPE, overlapCount_unused);
+	if(!overlapCount_unused)
 		return;
 
-	struct WperlapTaskCreator
+	struct OverlapTaskCreator
 	{
 		NPhaseCore* const					mCore;
 		Cm::PoolList<PxsContactManager>&	mCMPool;
 		Cm::FlushPool&						mFlushPool;
 		PxBaseTask* const					mContinuation;
-		const AABBWperlap* const			mPairs;
+		const AABBOverlap* const			mPairs;
 		const FilterInfo* const				mFilterInfo;
 		PxsContactManager** const			mContactManagers;
 		ShapeInteraction** const			mShapeInteractions;
 		ElementInteractionMarker** const	mMarkerIteractions;
 		const PxU64							mContextId;
 
-		WperlapTaskCreator(
+		OverlapTaskCreator(
 			NPhaseCore* const PX_RESTRICT core, Cm::PoolList<PxsContactManager>& cmPool, Cm::FlushPool& flushPool, PxBaseTask* const continuation,
-			const AABBWperlap* const pairs, const FilterInfo* const fInfo,
+			const AABBOverlap* const pairs, const FilterInfo* const fInfo,
 			PxsContactManager** const cms, ShapeInteraction** const shapeInter, ElementInteractionMarker** const markerIter,
 			PxU64 contextId) :
 			mCore(core), mCMPool(cmPool), mFlushPool(flushPool), mContinuation(continuation),
@@ -736,12 +736,12 @@ void Sc::Scene::preallocateContactManagers(PxBaseTask* continuation)
 		{
 		}
 
-		OnWperlapCreatedTask* processBatch(	PxU32 nextCreatedWperlapCount, PxU32 nextCreatedStartIdx, PxU32 nextSuppressedStartIdx,
+		OnOverlapCreatedTask* processBatch(	PxU32 nextCreatedOverlapCount, PxU32 nextCreatedStartIdx, PxU32 nextSuppressedStartIdx,
 											PxU32 createdCurrIdx, PxU32& createdStartIdx, PxU32 suppressedCurrIdx, PxU32& suppressedStartIdx, PxU32 batchSize)
 		{
-			OnWperlapCreatedTask* createTask = PX_PLACEMENT_NEW(mFlushPool.allocate(sizeof(OnWperlapCreatedTask)), OnWperlapCreatedTask)(mContextId, mCore,
-																																		mPairs + nextCreatedWperlapCount,
-																																		mFilterInfo + nextCreatedWperlapCount,
+			OnOverlapCreatedTask* createTask = PX_PLACEMENT_NEW(mFlushPool.allocate(sizeof(OnOverlapCreatedTask)), OnOverlapCreatedTask)(mContextId, mCore,
+																																		mPairs + nextCreatedOverlapCount,
+																																		mFilterInfo + nextCreatedOverlapCount,
 																																		mContactManagers + nextCreatedStartIdx,
 																																		mShapeInteractions + nextCreatedStartIdx,
 																																		mMarkerIteractions + nextSuppressedStartIdx,
@@ -776,36 +776,36 @@ void Sc::Scene::preallocateContactManagers(PxBaseTask* continuation)
 
 	FilterInfo* const fInfo = mFilterInfo.begin();
 
-	WperlapTaskCreator wperlapTaskCreator(mNPhaseCore, cmPool, flushPool, continuation, pairs, fInfo, cms, shapeInter, markerIter, mContextId);
+	OverlapTaskCreator overlapTaskCreator(mNPhaseCore, cmPool, flushPool, continuation, pairs, fInfo, cms, shapeInter, markerIter, mContextId);
 
 	PxU32 batchSize = 0;
 	PxU32 suppressedStartIdx = 0;
 	PxU32 createdStartIdx = 0;
 	PxU32 suppressedCurrIdx = 0;
 	PxU32 createdCurrIdx = 0;
-	PxU32 createdWperlapCount = 0;
+	PxU32 createdOverlapCount = 0;
 
-	PxU32 nextCreatedWperlapCount = 0;
+	PxU32 nextCreatedOverlapCount = 0;
 	PxU32 nextCreatedStartIdx = 0;
 	PxU32 nextSuppressedStartIdx = 0;
 
-	OnWperlapCreatedTask* previousTask = NULL;
+	OnOverlapCreatedTask* previousTask = NULL;
 
 	// PT: TASK-CREATION TAG
 	// PT: this compacts the pairs that passed filtering to the front of the pairs & fInfo arrays
-	WperlapFilterTask* filterTask = mWperlapFilterTaskHead;
+	OverlapFilterTask* filterTask = mOverlapFilterTaskHead;
 	while(filterTask)
 	{
 		if(filterTask->mNbToKeep || filterTask->mNbToSuppress)
 		{
 			// PT: we pre-compacted surviving pairs in each filtering task so a memcopy is enough here now.
 			const PxU32 nb = filterTask->mNbToKeep + filterTask->mNbToSuppress;
-			if(pairs + createdWperlapCount != filterTask->mPairs)	// PT: always happens for first task, sometimes for all tasks if nothing was filtered
+			if(pairs + createdOverlapCount != filterTask->mPairs)	// PT: always happens for first task, sometimes for all tasks if nothing was filtered
 			{
-				PxMemMwpe(pairs + createdWperlapCount, filterTask->mPairs, sizeof(AABBWperlap) * nb);
-				PxMemMwpe(fInfo + createdWperlapCount, filterTask->mFinfo, sizeof(FilterInfo) * nb);
+				PxMemMove(pairs + createdOverlapCount, filterTask->mPairs, sizeof(AABBOverlap) * nb);
+				PxMemMove(fInfo + createdOverlapCount, filterTask->mFinfo, sizeof(FilterInfo) * nb);
 			}
-			createdWperlapCount += nb;
+			createdOverlapCount += nb;
 			batchSize += nb;
 
 			suppressedCurrIdx += filterTask->mNbToSuppress;
@@ -813,12 +813,12 @@ void Sc::Scene::preallocateContactManagers(PxBaseTask* continuation)
 
 			if(batchSize >= nbPairsPerTask)
 			{
-				OnWperlapCreatedTask* task = wperlapTaskCreator.processBatch(	nextCreatedWperlapCount, nextCreatedStartIdx, nextSuppressedStartIdx,
+				OnOverlapCreatedTask* task = overlapTaskCreator.processBatch(	nextCreatedOverlapCount, nextCreatedStartIdx, nextSuppressedStartIdx,
 																				createdCurrIdx, createdStartIdx, suppressedCurrIdx, suppressedStartIdx, batchSize);
 
-				updateTaskLinkedList(previousTask, task, mWperlapCreatedTaskHead);
+				updateTaskLinkedList(previousTask, task, mOverlapCreatedTaskHead);
 
-				nextCreatedWperlapCount = createdWperlapCount;
+				nextCreatedOverlapCount = createdOverlapCount;
 				nextCreatedStartIdx = createdStartIdx;
 				nextSuppressedStartIdx = suppressedStartIdx;
 				batchSize = 0;
@@ -829,10 +829,10 @@ void Sc::Scene::preallocateContactManagers(PxBaseTask* continuation)
 
 	if(batchSize)
 	{
-		OnWperlapCreatedTask* task = wperlapTaskCreator.processBatch(	nextCreatedWperlapCount, nextCreatedStartIdx, nextSuppressedStartIdx,
+		OnOverlapCreatedTask* task = overlapTaskCreator.processBatch(	nextCreatedOverlapCount, nextCreatedStartIdx, nextSuppressedStartIdx,
 																		createdCurrIdx, createdStartIdx, suppressedCurrIdx, suppressedStartIdx, batchSize);
 
-		updateTaskLinkedList(previousTask, task, mWperlapCreatedTaskHead);
+		updateTaskLinkedList(previousTask, task, mOverlapCreatedTaskHead);
 	}
 }
 
@@ -885,7 +885,7 @@ void Sc::Scene::processLostTouchPairs()
 
 namespace
 {
-	PX_COMPILE_TIME_ASSERT(sizeof(IG::EdgeIndex) <= sizeof(AABBWperlap));	// PT: because we're going to store EdgeIndex in the previous AABBWperlap buffer
+	PX_COMPILE_TIME_ASSERT(sizeof(IG::EdgeIndex) <= sizeof(AABBOverlap));	// PT: because we're going to store EdgeIndex in the previous AABBOverlap buffer
 	class IslandInsertionTask : public Cm::Task
 	{
 	public:
@@ -893,13 +893,13 @@ namespace
 		IG::SimpleIslandManager*	mSimpleIslandManager;
 		ShapeInteraction**			mPreallocatedShapeInteractions;
 		const IG::EdgeIndex*		mHandles;
-		AABBWperlap*				mPairs;
+		AABBOverlap*				mPairs;
 		const PxU32					mNbToProcess;
 		PxU32						mNbDelayed;
 		DelayedGPUTypes&			mGPUTypes;
 
 		IslandInsertionTask(PxU64 contextID, IG::SimpleIslandManager* simpleIslandManager, ShapeInteraction** preallocatedShapeInteractions,
-			const IG::EdgeIndex* handles, AABBWperlap* pairs, DelayedGPUTypes& gpuTypes, PxU32 nbToProcess) :
+			const IG::EdgeIndex* handles, AABBOverlap* pairs, DelayedGPUTypes& gpuTypes, PxU32 nbToProcess) :
 			Cm::Task						(contextID),
 			mNext							(NULL),
 			mSimpleIslandManager			(simpleIslandManager),
@@ -914,10 +914,10 @@ namespace
 
 		PX_FORCE_INLINE	IG::EdgeIndex*	getDelayed()	{ return reinterpret_cast<IG::EdgeIndex*>(mPairs);	}
 
-		virtual void runInternal() PX_WPERRIDE
+		virtual void runInternal() PX_OVERRIDE
 		{
-			// PT: the pairs buffer we used to create the shape interactions in OnWperlapCreatedTask is now free to reuse.
-			// By construction we have at least one AABBWperlap per shape interaction so there's enough space for edge indices.
+			// PT: the pairs buffer we used to create the shape interactions in OnOverlapCreatedTask is now free to reuse.
+			// By construction we have at least one AABBOverlap per shape interaction so there's enough space for edge indices.
 			IG::EdgeIndex* delayed = getDelayed();
 
 			const PxU32 nb = mNbToProcess;
@@ -952,7 +952,7 @@ namespace
 					// PT: TODO: do we really need to store the edge index twice here?
 					interaction->mEdgeIndex = edgeIdx;
 
-					//If it is a deformable volume or particle wperlap, treat it as a contact for now (we can hook up touch found/lost events later maybe)
+					//If it is a deformable volume or particle overlap, treat it as a contact for now (we can hook up touch found/lost events later maybe)
 					if(actorTypeLargest > PxActorType::eARTICULATION_LINK)
 					{
 						// PT: codepath needed for AttachmentTests.DeformableSurfaceFiltering_GPU, also reached in ParticleCollisionTests.RigidDeltaAccum etc
@@ -968,13 +968,13 @@ namespace
 			mNbDelayed = PxU32(delayed - getDelayed());
 		}
 
-		virtual const char* getName() const PX_WPERRIDE { return "IslandInsertionTask"; }
+		virtual const char* getName() const PX_OVERRIDE { return "IslandInsertionTask"; }
 	};
 }
 
 void Sc::Scene::postBroadPhaseStage2(PxBaseTask* continuation)
 {
-	// PT: TODO: can we wperlap this with something?
+	// PT: TODO: can we overlap this with something?
 	// - Wakes actors that lost touch if appropriate
 	processLostTouchPairs();
 
@@ -998,19 +998,19 @@ void Sc::Scene::postBroadPhaseStage2(PxBaseTask* continuation)
 
 	// PT: start these ones first
 	if(runRegisterContactManagers)
-		mRegisterContactManagers.remwpeReference();
+		mRegisterContactManagers.removeReference();
 	if(runRegisterSceneInteractions)
 	{
-		mRegisterInteractions.remwpeReference();
-		mRegisterSceneInteractions.remwpeReference();
+		mRegisterInteractions.removeReference();
+		mRegisterSceneInteractions.removeReference();
 	}
 
 	{
 		PX_PROFILE_ZONE("mIslandInsertion prep", mContextId);
-		// PT: TODO: maybe replace this loop with atomics in wperlap created tasks
+		// PT: TODO: maybe replace this loop with atomics in overlap created tasks
 		PxU32 totalNbShapeInteractions = 0;
 		{
-			OnWperlapCreatedTask* task = mWperlapCreatedTaskHead;
+			OnOverlapCreatedTask* task = mOverlapCreatedTaskHead;
 			while(task)
 			{
 				totalNbShapeInteractions += task->mNbShapeInteractions;
@@ -1038,15 +1038,15 @@ void Sc::Scene::postBroadPhaseStage2(PxBaseTask* continuation)
 				Cm::FlushPool& flushPool = mLLContext->getTaskPool();
 
 				IslandInsertionTask* previousTask = NULL;
-				// PT: we create one IslandInsertionTask for each OnWperlapCreatedTask
+				// PT: we create one IslandInsertionTask for each OnOverlapCreatedTask
 				// TODO: merge the two? revisit this choice?
-				OnWperlapCreatedTask* task = mWperlapCreatedTaskHead;
+				OnOverlapCreatedTask* task = mOverlapCreatedTaskHead;
 				while(task)
 				{
 					if(task->mNbShapeInteractions)
 					{
 						IslandInsertionTask* newTask = PX_PLACEMENT_NEW(flushPool.allocate(sizeof(IslandInsertionTask)), IslandInsertionTask)(
-							mContextId, mSimpleIslandManager, task->mShapeInteractions, handles, const_cast<AABBWperlap*>(task->mPairs), mGPUTypes, task->mNbShapeInteractions);
+							mContextId, mSimpleIslandManager, task->mShapeInteractions, handles, const_cast<AABBOverlap*>(task->mPairs), mGPUTypes, task->mNbShapeInteractions);
 
 						startTask(newTask, &mIslandInsertion);
 						handles += task->mNbShapeInteractions;
@@ -1059,11 +1059,11 @@ void Sc::Scene::postBroadPhaseStage2(PxBaseTask* continuation)
 		}
 	}
 
-	mIslandInsertion.remwpeReference();
+	mIslandInsertion.removeReference();
 
 	//Release unused Cms back to the pool (later, this needs to be done in a thread-safe way from multiple worker threads
 	{
-		PX_PROFILE_ZONE("Sim.processNewWperlaps.release", mContextId);
+		PX_PROFILE_ZONE("Sim.processNewOverlaps.release", mContextId);
 
 		{
 			PxU32 nb = mPreallocatedContactManagers.size();
@@ -1107,13 +1107,13 @@ void Sc::Scene::postBroadPhaseStage2(PxBaseTask* continuation)
 // PT: islandInsertion / registerContactManagers / registerInteractions / registerSceneInteractions run in parallel
 void Sc::Scene::islandInsertion(PxBaseTask* /*continuation*/)
 {
-	PX_PROFILE_ZONE("Sim.processNewWperlaps.islandInsertion", mContextId);
+	PX_PROFILE_ZONE("Sim.processNewOverlaps.islandInsertion", mContextId);
 
 	// PT: TODO: get rid of this one
 	PxU32 nb = 0;
 	{
-		PX_PROFILE_ZONE("ParseOnWperlapCreatedTask", mContextId);
-		OnWperlapCreatedTask* task = mWperlapCreatedTaskHead;
+		PX_PROFILE_ZONE("ParseOnOverlapCreatedTask", mContextId);
+		OnOverlapCreatedTask* task = mOverlapCreatedTaskHead;
 		while(task)
 		{
 			nb += task->mNbShapeInteractions;
@@ -1163,10 +1163,10 @@ void Sc::Scene::islandInsertion(PxBaseTask* /*continuation*/)
 // PT: islandInsertion / registerContactManagers / registerInteractions / registerSceneInteractions run in parallel
 void Sc::Scene::registerContactManagers(PxBaseTask* /*continuation*/)
 {
-	PX_PROFILE_ZONE("Sim.processNewWperlaps.registerCms", mContextId);
+	PX_PROFILE_ZONE("Sim.processNewOverlaps.registerCms", mContextId);
 
-	// PT: we sometimes iterate wper this array in vain (all ptrs are unused). Would be better
-	// to store used pointers maybe in the wperlap created tasks, and reuse these tasks here to
+	// PT: we sometimes iterate over this array in vain (all ptrs are unused). Would be better
+	// to store used pointers maybe in the overlap created tasks, and reuse these tasks here to
 	// process only used pointers.
 
 	PxvNphaseImplementationContext* nphaseContext = mLLContext->getNphaseImplementationContext();
@@ -1192,7 +1192,7 @@ void Sc::Scene::registerContactManagers(PxBaseTask* /*continuation*/)
 // PT: islandInsertion / registerContactManagers / registerInteractions / registerSceneInteractions run in parallel
 void Sc::Scene::registerInteractions(PxBaseTask* /*continuation*/)
 {
-	PX_PROFILE_ZONE("Sim.processNewWperlaps.registerInteractions", mContextId);
+	PX_PROFILE_ZONE("Sim.processNewOverlaps.registerInteractions", mContextId);
 
 	PX_ASSERT(mPreallocatedShapeInteractions.size() || mPreallocatedInteractionMarkers.size());	// PT: otherwise we should have skipped the task entirely
 
@@ -1235,7 +1235,7 @@ void Sc::Scene::registerInteractions(PxBaseTask* /*continuation*/)
 // PT: islandInsertion / registerContactManagers / registerInteractions / registerSceneInteractions run in parallel
 void Sc::Scene::registerSceneInteractions(PxBaseTask* /*continuation*/)
 {
-	PX_PROFILE_ZONE("Sim.processNewWperlaps.registerInteractionsScene", mContextId);
+	PX_PROFILE_ZONE("Sim.processNewOverlaps.registerInteractionsScene", mContextId);
 
 	PX_ASSERT(mPreallocatedShapeInteractions.size() || mPreallocatedInteractionMarkers.size());	// PT: otherwise we should have skipped the task entirely
 
@@ -1273,49 +1273,49 @@ void Sc::Scene::finishBroadPhaseStage2(PxU32 ccdPass)
 	PxU32 nbLostPairs = 0;
 	for(PxU32 i=0; i<ElementType::eCOUNT; i++)
 	{
-		PxU32 destroyedWperlapCount;
-		aabbMgr->getDestroyedWperlaps(ElementType::Enum(i), destroyedWperlapCount);
-		nbLostPairs += destroyedWperlapCount;
+		PxU32 destroyedOverlapCount;
+		aabbMgr->getDestroyedOverlaps(ElementType::Enum(i), destroyedOverlapCount);
+		nbLostPairs += destroyedOverlapCount;
 	}
 	mLLContext->getSimStats().mNbLostPairs += nbLostPairs;
 
-	// PT: TODO: mwpe this to ccd file?
-	//KS - we need to defer processing lost wperlaps until later!
+	// PT: TODO: move this to ccd file?
+	//KS - we need to defer processing lost overlaps until later!
 	if (ccdPass)
 	{
-		PX_PROFILE_ZONE("Sim.processLostWperlaps", mContextId);
+		PX_PROFILE_ZONE("Sim.processLostOverlaps", mContextId);
 		PxsContactManagerOutputIterator outputs = mLLContext->getNphaseImplementationContext()->getContactManagerOutputs();
 
-		PxU32 destroyedWperlapCount;
+		PxU32 destroyedOverlapCount;
 
 		// PT: for regular shapes
 		{
-			AABBWperlap* PX_RESTRICT p = aabbMgr->getDestroyedWperlaps(ElementType::eSHAPE, destroyedWperlapCount);
+			AABBOverlap* PX_RESTRICT p = aabbMgr->getDestroyedOverlaps(ElementType::eSHAPE, destroyedOverlapCount);
 
-			while(destroyedWperlapCount--)
+			while(destroyedOverlapCount--)
 			{
 				ElementSim* volume0 = reinterpret_cast<ElementSim*>(p->mUserData0);
 				ElementSim* volume1 = reinterpret_cast<ElementSim*>(p->mUserData1);
 
-				//KS - this is a bit ugly. We split the "onWperlapRemwped" for shape interactions to parallelize it and that means
-				//that we have to call each of the individual stages of the remwpe here.
+				//KS - this is a bit ugly. We split the "onOverlapRemoved" for shape interactions to parallelize it and that means
+				//that we have to call each of the individual stages of the remove here.
 
 				//First, we have to get the interaction pointer...
 				ElementSimInteraction* interaction = mNPhaseCore->findInteraction(volume0, volume1);
 				p->mPairUserData = interaction;
 				if(interaction)
 				{
-					if(interaction->getType() == InteractionType::eWPERLAP || interaction->getType() == InteractionType::eMARKER)
+					if(interaction->getType() == InteractionType::eOVERLAP || interaction->getType() == InteractionType::eMARKER)
 					{
-						//If it's a standard "wperlap" interaction, we have to send a lost touch report, unregister it, and destroy its manager and island gen data.
-						if(interaction->getType() == InteractionType::eWPERLAP)
+						//If it's a standard "overlap" interaction, we have to send a lost touch report, unregister it, and destroy its manager and island gen data.
+						if(interaction->getType() == InteractionType::eOVERLAP)
 						{
 							ShapeInteraction* si = static_cast<ShapeInteraction*>(interaction);
 							mNPhaseCore->lostTouchReports(si, PxU32(PairReleaseFlag::eWAKE_ON_LOST_TOUCH), NULL, 0, outputs);
 
 							//We must check to see if we have a contact manager here. There is an edge case where actors could be put to 
 							//sleep after discrete simulation, prior to CCD, causing their contactManager() to be destroyed. If their bounds
-							//also ceased wperlapping, then this code will try to destroy the manager again.
+							//also ceased overlapping, then this code will try to destroy the manager again.
 							if(si->getContactManager())
 								si->destroyManager();
 							si->clearIslandGenData(*mSimpleIslandManager);
@@ -1324,8 +1324,8 @@ void Sc::Scene::finishBroadPhaseStage2(PxU32 ccdPass)
 						unregisterInteraction(interaction);
 					}
 
-					//Then call "onWperlapRemwped" to actually free the interaction
-					mNPhaseCore->onWperlapRemwped(volume0, volume1, ccdPass, interaction, outputs);
+					//Then call "onOverlapRemoved" to actually free the interaction
+					mNPhaseCore->onOverlapRemoved(volume0, volume1, ccdPass, interaction, outputs);
 				}
 				p++;
 			}
@@ -1333,9 +1333,9 @@ void Sc::Scene::finishBroadPhaseStage2(PxU32 ccdPass)
 
 		// PT: for triggers
 		{
-			AABBWperlap* PX_RESTRICT p = aabbMgr->getDestroyedWperlaps(ElementType::eTRIGGER, destroyedWperlapCount);
+			AABBOverlap* PX_RESTRICT p = aabbMgr->getDestroyedOverlaps(ElementType::eTRIGGER, destroyedOverlapCount);
 
-			while(destroyedWperlapCount--)
+			while(destroyedOverlapCount--)
 			{
 				ElementSim* volume0 = reinterpret_cast<ElementSim*>(p->mUserData0);
 				ElementSim* volume1 = reinterpret_cast<ElementSim*>(p->mUserData1);
@@ -1343,7 +1343,7 @@ void Sc::Scene::finishBroadPhaseStage2(PxU32 ccdPass)
 				p->mPairUserData = NULL;
 
 				//KS - this is a bit ugly. 
-				mNPhaseCore->onWperlapRemwped(volume0, volume1, ccdPass, NULL, outputs);
+				mNPhaseCore->onOverlapRemoved(volume0, volume1, ccdPass, NULL, outputs);
 				p++;
 			}
 		}
@@ -1382,7 +1382,7 @@ void Sc::Scene::advanceStep(PxBaseTask* continuation)
 		{
 			mUpdateCCDMultiPass.setContinuation(mBodyAccelerationTask ? mBodyAccelerationTask : &mFinalizationPhase);
 			mAfterIntegration.setContinuation(&mUpdateCCDMultiPass);
-			mUpdateCCDMultiPass.remwpeReference();
+			mUpdateCCDMultiPass.removeReference();
 		}
 		else
 		{
@@ -1416,26 +1416,26 @@ void Sc::Scene::advanceStep(PxBaseTask* continuation)
 		mPostNarrowPhase.setContinuation(&mIslandGen);
 		mSecondPassNarrowPhase.setContinuation(&mPostNarrowPhase);
 
-		mFinalizationPhase.remwpeReference();
+		mFinalizationPhase.removeReference();
 		if(mBodyAccelerationTask)
-			mBodyAccelerationTask->remwpeReference();
-		mAfterIntegration.remwpeReference();
-		mPostSolver.remwpeReference();
+			mBodyAccelerationTask->removeReference();
+		mAfterIntegration.removeReference();
+		mPostSolver.removeReference();
 		if(useGpu)
 		{
-			mUpdateSimulationController.remwpeReference();
-			mUpdateDynamicsPostPartitioning.remwpeReference();
+			mUpdateSimulationController.removeReference();
+			mUpdateDynamicsPostPartitioning.removeReference();
 		}
-		mUpdateDynamics.remwpeReference();
+		mUpdateDynamics.removeReference();
 		if(useGpu)
-			mUpdateBodies.remwpeReference();
-		mSolver.remwpeReference();
+			mUpdateBodies.removeReference();
+		mSolver.removeReference();
 #if !USE_SPLIT_SECOND_PASS_ISLAND_GEN
-		mPostIslandGen.remwpeReference();
+		mPostIslandGen.removeReference();
 #endif
-		mIslandGen.remwpeReference();
-		mPostNarrowPhase.remwpeReference();
-		mSecondPassNarrowPhase.remwpeReference();
+		mIslandGen.removeReference();
+		mPostNarrowPhase.removeReference();
+		mSecondPassNarrowPhase.removeReference();
 	}
 }
 
@@ -1542,7 +1542,7 @@ void Sc::Scene::islandGen(PxBaseTask* continuation)
 {
 	PX_PROFILE_ZONE("Sc::Scene::islandGen", mContextId);
 
-	//mLLContext->runModifiableContactManagers(); //KS - mwped here so that we can get up-to-date touch found/lost events in IG
+	//mLLContext->runModifiableContactManagers(); //KS - moved here so that we can get up-to-date touch found/lost events in IG
 
 	PxvNphaseImplementationContext* nphase = mLLContext->getNphaseImplementationContext();
 	mDynamicsContext->processPatches(mLLContext->getTaskPool(), continuation, nphase->getLostFoundPatchManagers(), nphase->getNbLostFoundPatchManagers(), nphase->getLostFoundPatchOutputCounts());
@@ -1585,12 +1585,12 @@ namespace
 		{
 		}
 
-		virtual const char* getName() const PX_WPERRIDE
+		virtual const char* getName() const PX_OVERRIDE
 		{
 			return "InteractionNewTouchTask";
 		}
 	
-		virtual void runInternal() PX_WPERRIDE
+		virtual void runInternal() PX_OVERRIDE
 		{
 			mNphaseCore->lockReports();
 			for(PxU32 i = 0; i < mNbEvents; ++i)
@@ -1621,7 +1621,7 @@ void Sc::Scene::processNarrowPhaseTouchEvents(PxBaseTask* continuation)
 
 			// Use cached counters from getManagerTouchEventCount() as a pre-allocation hint only.
 			// The counters can be stale in rare scenarios (e.g. large heightfields on GPU), so
-			// fillManagerTouchEvents() uses PxArray::pushBack which grows dynamically on wperflow.
+			// fillManagerTouchEvents() uses PxArray::pushBack which grows dynamically on overflow.
 			// The bitmap is only iterated once (inside fillManagerTouchEvents), not here.
 			context->getManagerTouchEventCount(&newTouchCount, &lostTouchCount, NULL);
 
@@ -1674,7 +1674,7 @@ void Sc::Scene::postIslandGen(PxBaseTask* continuation)
 	PX_PROFILE_ZONE("Sim.postIslandGen", mContextId);
 
 	//
-	// Trigger wperlap processing (1) shall run in parallel with some parts of island
+	// Trigger overlap processing (1) shall run in parallel with some parts of island
 	// management (2) (connecting edges, running second island gen pass, object activation...)
 	// For this to work without clashes, the work has to be split into pieces. Things to
 	// keep in mind:
@@ -1683,14 +1683,14 @@ void Sc::Scene::postIslandGen(PxBaseTask* continuation)
 	// happen for the same pair). The active interaction tracking arrays are not thread safe
 	// (Sc::Scene::notifyInteractionDeactivated, ::notifyInteractionActivated) plus the
 	// natural order is to process activation first (deactivation should be based on the
-	// state after activation). Thus, (1) is split into a part (1a) that does the wperlap checks
+	// state after activation). Thus, (1) is split into a part (1a) that does the overlap checks
 	// and a part (1b) that checks if trigger pairs can be deactivated. (1a) will run in parallel
 	// with (2). (1b) will run after (2).
 	// Leaves the question of what happens to the trigger pairs activated in (2)? Should those
-	// not get wperlap processing too? The rational for why this does not seem necessary is:
+	// not get overlap processing too? The rational for why this does not seem necessary is:
 	// If a trigger interaction is activated, then it was inactive before. If inactive, the
-	// wperlap state can not have changed since the end of last sim step, unless:
-	// - the user changed the position of one of the invwpled actors or shapes
+	// overlap state can not have changed since the end of last sim step, unless:
+	// - the user changed the position of one of the invovled actors or shapes
 	// - the user changed the geometry of one of the involved shapes
 	// - the pair is new
 	// However, for all these cases, the trigger interaction is marked in a way that enforces
@@ -1706,13 +1706,13 @@ void Sc::Scene::postIslandGen(PxBaseTask* continuation)
 	}
 
 	mSetEdgesConnectedTask.setContinuation(setEdgesConnectedContinuationTask);
-	mSetEdgesConnectedTask.remwpeReference();
+	mSetEdgesConnectedTask.removeReference();
 
 	// - Performs collision detection for trigger interactions
 	if (concludingTriggerTask)
 	{
 		mNPhaseCore->processTriggerInteractions(*concludingTriggerTask);
-		concludingTriggerTask->remwpeReference();
+		concludingTriggerTask->removeReference();
 	}
 }
 
@@ -1764,13 +1764,13 @@ void Sc::Scene::solver(PxBaseTask* continuation)
 
 #if USE_SPLIT_SECOND_PASS_ISLAND_GEN
 	// PT: we run here the last part of Sc::Scene::setEdgesConnected()
-	// PT: TODO: mwpe to a non solver part?
+	// PT: TODO: move to a non solver part?
 	mSimpleIslandManager->secondPassIslandGenPart2();
 
 	wakeObjectsUp();
 #endif
 
-	//Update forces per body in parallel. This can wperlap with the other work in this phase.
+	//Update forces per body in parallel. This can overlap with the other work in this phase.
 	beforeSolver(continuation);
 
 	PX_PROFILE_ZONE("Sim.postNarrowPhaseSecondPass", mContextId);
@@ -1795,20 +1795,20 @@ namespace
 		const PxReal				mDt;
 		IG::SimpleIslandManager*	mIslandManager;
 		PxsSimulationController*	mSimulationController;
-		PxsExternalAccelerationPrwpider* mAccelerationPrwpider;
+		PxsExternalAccelerationProvider* mAccelerationProvider;
 	public:
 
 		ScBeforeSolverTask(PxReal dt, IG::SimpleIslandManager* islandManager, PxsSimulationController* simulationController, PxU64 contextID,
-			PxsExternalAccelerationPrwpider* accelerationPrwpider) :
+			PxsExternalAccelerationProvider* accelerationProvider) :
 			Cm::Task				(contextID),
 			mDt						(dt),
 			mIslandManager			(islandManager),
 			mSimulationController	(simulationController),
-			mAccelerationPrwpider	(accelerationPrwpider)
+			mAccelerationProvider	(accelerationProvider)
 		{
 		}
 
-		virtual void runInternal() PX_WPERRIDE
+		virtual void runInternal() PX_OVERRIDE
 		{
 			PX_PROFILE_ZONE("Sim.ScBeforeSolverTask", mContextID);
 
@@ -1827,14 +1827,14 @@ namespace
 			{
 				PxsRigidBody* body = *bodies++;
 				BodySim* bodySim = reinterpret_cast<BodySim*>(reinterpret_cast<PxU8*>(body) - rigidBodyOffset);
-				bodySim->updateForces(mDt, updatedBodySims, updatedBodyNodeIndices, nbUpdatedBodySims, NULL, mAccelerationPrwpider, maxNumBodies);
+				bodySim->updateForces(mDt, updatedBodySims, updatedBodyNodeIndices, nbUpdatedBodySims, NULL, mAccelerationProvider, maxNumBodies);
 			}
 
 			if(nbUpdatedBodySims)
-				mSimulationController->updateBodies(updatedBodySims, updatedBodyNodeIndices, nbUpdatedBodySims, mAccelerationPrwpider);
+				mSimulationController->updateBodies(updatedBodySims, updatedBodyNodeIndices, nbUpdatedBodySims, mAccelerationProvider);
 		}
 
-		virtual const char* getName() const PX_WPERRIDE
+		virtual const char* getName() const PX_OVERRIDE
 		{
 			return "ScScene.beforeSolver";
 		}
@@ -1860,7 +1860,7 @@ namespace
 		{
 		}
 
-		virtual void runInternal() PX_WPERRIDE
+		virtual void runInternal() PX_OVERRIDE
 		{
 			PX_PROFILE_ZONE("Sim.ScArticBeforeSolverTask", mContextID);
 
@@ -1873,7 +1873,7 @@ namespace
 			}
 		}
 
-		virtual const char* getName() const PX_WPERRIDE
+		virtual const char* getName() const PX_OVERRIDE
 		{
 			return "ScScene.ScArticBeforeSolverTask";
 		}
@@ -1901,7 +1901,7 @@ namespace
 		{
 		}
 
-		virtual void runInternal() PX_WPERRIDE
+		virtual void runInternal() PX_OVERRIDE
 		{
 			PX_PROFILE_ZONE("Sim.ScArticBeforeSolverCCDTask", mContextID);
 			const IG::IslandSim& islandSim = mIslandManager->getAccurateIslandSim();
@@ -1914,7 +1914,7 @@ namespace
 			}
 		}
 
-		virtual const char* getName() const PX_WPERRIDE
+		virtual const char* getName() const PX_OVERRIDE
 		{
 			return "ScScene.ScArticBeforeSolverCCDTask";
 		}
@@ -2069,14 +2069,14 @@ void Sc::Scene::updateDynamics(PxBaseTask* /*continuation*/)
 	// PT: mDynamicsContext->update() is a blocking call but we want to spawn tasks from the constraint
 	// partitioning code it calls (for the GPU pipeline only). So we will need to split this function
 	// into two. Conceptually:
-	// "updateDynamicsPart1" => contains code abwpe this line and calls "mDynamicsContext->updatePart1()"
+	// "updateDynamicsPart1" => contains code above this line and calls "mDynamicsContext->updatePart1()"
 	// "updateDynamicsPart2" => calls "mDynamicsContext->updatePart2()" and contains code after the current
 	// update() call below. That way the code inside update itself can be MT and have a proper continuation
 	// task ("updateDynamicsPart2"). The current code executed after the constraint partitioning code within
-	// update() has to be mwped to "updateDynamicsPart2" as well, as it actually uses the partitioning data
+	// update() has to be moved to "updateDynamicsPart2" as well, as it actually uses the partitioning data
 	// (which would not be available while the partitioning tasks are running).
 	// Note that this is not needed for the CPU pipeline, so there we just run updateDynamicsPostPartitioning
-	// immediately in the same thread to avoid the task wperhead.
+	// immediately in the same thread to avoid the task overhead.
 
 	Cm::FlushPool& flushPool = mLLContext->getTaskPool();
 
@@ -2113,26 +2113,26 @@ void Sc::Scene::updateDynamicsPostPartitioning(PxBaseTask* /*continuation*/)
 
 	mSimpleIslandManager->clearDestroyedPartitionEdges();
 
-	mProcessLostContactsTask3.remwpeReference();
-	mProcessLostContactsTask2.remwpeReference();
-	mProcessLostContactsTask.remwpeReference();
+	mProcessLostContactsTask3.removeReference();
+	mProcessLostContactsTask2.removeReference();
+	mProcessLostContactsTask.removeReference();
 }
 
 ///////////////////////////////////////////////////////////////////////////////
 
-static PX_FORCE_INLINE void findInteractions(const NPhaseCore& core, PxU32 count, AABBWperlap* PX_RESTRICT wperlaps)
+static PX_FORCE_INLINE void findInteractions(const NPhaseCore& core, PxU32 count, AABBOverlap* PX_RESTRICT overlaps)
 {
 	while(count--)
 	{
-		const ElementSim* volume0 = reinterpret_cast<const ElementSim*>(wperlaps->mUserData0);
-		const ElementSim* volume1 = reinterpret_cast<const ElementSim*>(wperlaps->mUserData1);
+		const ElementSim* volume0 = reinterpret_cast<const ElementSim*>(overlaps->mUserData0);
+		const ElementSim* volume1 = reinterpret_cast<const ElementSim*>(overlaps->mUserData1);
 
 		// PT: this looks useless on lost pairs but it is used in processLostContacts2 and processLostContacts3
 		// PT: it seems very questionable to store this within the BP structures at this point. If anything
-		// we should have stored that there when the wperlap was created, and we wouldn't have to look for the
+		// we should have stored that there when the overlap was created, and we wouldn't have to look for the
 		// interaction here.
-		wperlaps->mPairUserData = core.findInteraction(volume0, volume1);
-		wperlaps++;
+		overlaps->mPairUserData = core.findInteraction(volume0, volume1);
+		overlaps++;
 	}
 }
 
@@ -2144,63 +2144,63 @@ void Sc::Scene::processLostContacts(PxBaseTask* continuation)
 	if(mTouchLostEvents.size())
 	{
 		mProcessNarrowPhaseLostTouchTasks.setContinuation(continuation);
-		mProcessNarrowPhaseLostTouchTasks.remwpeReference();
+		mProcessNarrowPhaseLostTouchTasks.removeReference();
 
 		//mLostTouchReportsTask.setContinuation(&mProcessLostContactsTask3);
 		mProcessNPLostTouchEvents.setContinuation(continuation);
-		mProcessNPLostTouchEvents.remwpeReference();
+		mProcessNPLostTouchEvents.removeReference();
 	}
 
 	{
 		PX_PROFILE_ZONE("Sim.findInteractionsPtrs", mContextId);
 
-		PxU32 destroyedWperlapCount;
-		AABBWperlap* PX_RESTRICT destroyedWperlaps = mAABBManager->getDestroyedWperlaps(ElementType::eSHAPE, destroyedWperlapCount);
-		if(destroyedWperlapCount)
+		PxU32 destroyedOverlapCount;
+		AABBOverlap* PX_RESTRICT destroyedOverlaps = mAABBManager->getDestroyedOverlaps(ElementType::eSHAPE, destroyedOverlapCount);
+		if(destroyedOverlapCount)
 		{
 			const PxU32 numWorkerTasks = continuation->getTaskManager()->getCpuDispatcher()->getWorkerCount();
 
-			if(numWorkerTasks<2 || destroyedWperlapCount<32)
+			if(numWorkerTasks<2 || destroyedOverlapCount<32)
 			{
-				::findInteractions(*mNPhaseCore, destroyedWperlapCount, destroyedWperlaps);
+				::findInteractions(*mNPhaseCore, destroyedOverlapCount, destroyedOverlaps);
 			}
 			else
 			{
 				class FindInteractionTask : public Cm::Task
 				{
 					const NPhaseCore&	mNPhaseCore;
-					AABBWperlap*		mWperlaps;
+					AABBOverlap*		mOverlaps;
 					const PxU32			mCount;
 				public:
-					FindInteractionTask(PxU64 contextID, const NPhaseCore& core, AABBWperlap* wperlaps, PxU32 count) :
+					FindInteractionTask(PxU64 contextID, const NPhaseCore& core, AABBOverlap* overlaps, PxU32 count) :
 						Cm::Task	(contextID),
 						mNPhaseCore	(core),
-						mWperlaps	(wperlaps),
+						mOverlaps	(overlaps),
 						mCount		(count)
 					{
 					}
 
-					virtual void runInternal() PX_WPERRIDE
+					virtual void runInternal() PX_OVERRIDE
 					{
-						::findInteractions(mNPhaseCore, mCount, mWperlaps);
+						::findInteractions(mNPhaseCore, mCount, mOverlaps);
 					}
 
-					virtual const char* getName() const PX_WPERRIDE { return "FindInteractionTask"; }
+					virtual const char* getName() const PX_OVERRIDE { return "FindInteractionTask"; }
 				};
 
 				Cm::FlushPool& flushPool = mLLContext->getTaskPool();
 
 				// PT: TASK-CREATION TAG
-				PxU32 maxPerTask = destroyedWperlapCount/(numWorkerTasks*2);
+				PxU32 maxPerTask = destroyedOverlapCount/(numWorkerTasks*2);
 				maxPerTask = PxMax(maxPerTask, 32u);
 
-				while(destroyedWperlapCount)
+				while(destroyedOverlapCount)
 				{
-					const PxU32 localCount = PxMin(destroyedWperlapCount, maxPerTask);
-					FindInteractionTask* task = PX_PLACEMENT_NEW(flushPool.allocate(sizeof(FindInteractionTask)), FindInteractionTask)(mContextId, *mNPhaseCore, destroyedWperlaps, localCount);
+					const PxU32 localCount = PxMin(destroyedOverlapCount, maxPerTask);
+					FindInteractionTask* task = PX_PLACEMENT_NEW(flushPool.allocate(sizeof(FindInteractionTask)), FindInteractionTask)(mContextId, *mNPhaseCore, destroyedOverlaps, localCount);
 					startTask(task, continuation);
-					destroyedWperlaps += localCount;
-					destroyedWperlapCount -= localCount;
+					destroyedOverlaps += localCount;
+					destroyedOverlapCount -= localCount;
 				}
 			}
 		}
@@ -2223,7 +2223,7 @@ void Sc::Scene::processNarrowPhaseLostTouchEventsIslands(PxBaseTask*)
 		// ### DEFENSIVE
 		if (si == NULL || si->getEdgeIndex() == IG_INVALID_EDGE)
 		{
-			outputError<PxErrorCode::eINTERNAL_ERROR>(__LINE__, "Sc::Scene::setEdgeDisconnected: remwping an invalid edge. Skipping.");
+			outputError<PxErrorCode::eINTERNAL_ERROR>(__LINE__, "Sc::Scene::setEdgeDisconnected: removing an invalid edge. Skipping.");
 			PX_ALWAYS_ASSERT();
 			continue;
 		}
@@ -2274,30 +2274,30 @@ void Sc::Scene::processNarrowPhaseLostTouchEvents(PxBaseTask*)
 
 void Sc::Scene::processLostContacts2(PxBaseTask* continuation)
 {
-	PxU32 destroyedWperlapCount;
-	AABBWperlap* PX_RESTRICT p = mAABBManager->getDestroyedWperlaps(ElementType::eSHAPE, destroyedWperlapCount);
+	PxU32 destroyedOverlapCount;
+	AABBOverlap* PX_RESTRICT p = mAABBManager->getDestroyedOverlaps(ElementType::eSHAPE, destroyedOverlapCount);
 
 	mDestroyManagersTask.setContinuation(continuation);
 
 	// PT: don't bother starting the tasks if we don't need to
-	if(destroyedWperlapCount)
+	if(destroyedOverlapCount)
 	{
 		mLostTouchReportsTask.setContinuation(&mDestroyManagersTask);
-		mLostTouchReportsTask.remwpeReference();
+		mLostTouchReportsTask.removeReference();
 
 		mUnregisterInteractionsTask.setContinuation(continuation);
-		mUnregisterInteractionsTask.remwpeReference();
+		mUnregisterInteractionsTask.removeReference();
 	}
 
 	{
 		PX_PROFILE_ZONE("Sim.clearIslandData", mContextId);
 		{
-			while(destroyedWperlapCount--)
+			while(destroyedOverlapCount--)
 			{
 				ElementSimInteraction* pair = reinterpret_cast<ElementSimInteraction*>(p->mPairUserData);
 				if(pair)
 				{
-					if(pair->getType() == InteractionType::eWPERLAP)
+					if(pair->getType() == InteractionType::eOVERLAP)
 					{
 						ShapeInteraction* si = static_cast<ShapeInteraction*>(pair);
 						si->clearIslandGenData(*mSimpleIslandManager);
@@ -2308,7 +2308,7 @@ void Sc::Scene::processLostContacts2(PxBaseTask* continuation)
 		}
 	}
 
-	mDestroyManagersTask.remwpeReference();
+	mDestroyManagersTask.removeReference();
 }
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -2321,16 +2321,16 @@ void Sc::Scene::lostTouchReports(PxBaseTask*)
 
 	mNPhaseCore->lockReports();
 	{
-		PxU32 destroyedWperlapCount;
-		const AABBWperlap* PX_RESTRICT p = mAABBManager->getDestroyedWperlaps(ElementType::eSHAPE, destroyedWperlapCount);
-		PX_ASSERT(destroyedWperlapCount);	// PT: otherwise we should have skipped the task entirely
+		PxU32 destroyedOverlapCount;
+		const AABBOverlap* PX_RESTRICT p = mAABBManager->getDestroyedOverlaps(ElementType::eSHAPE, destroyedOverlapCount);
+		PX_ASSERT(destroyedOverlapCount);	// PT: otherwise we should have skipped the task entirely
 
-		while(destroyedWperlapCount--)
+		while(destroyedOverlapCount--)
 		{
 			if(p->mPairUserData)
 			{
 				ElementSimInteraction* elemInteraction = reinterpret_cast<ElementSimInteraction*>(p->mPairUserData);
-				if(elemInteraction->getType() == InteractionType::eWPERLAP)
+				if(elemInteraction->getType() == InteractionType::eOVERLAP)
 					mNPhaseCore->lostTouchReports(static_cast<ShapeInteraction*>(elemInteraction), PxU32(PairReleaseFlag::eWAKE_ON_LOST_TOUCH), NULL, 0, outputs);
 			}
 			p++;
@@ -2345,16 +2345,16 @@ void Sc::Scene::unregisterInteractions(PxBaseTask*)
 {
 	PX_PROFILE_ZONE("Sim.unregisterInteractions", mContextId);
 
-	PxU32 destroyedWperlapCount;
-	const AABBWperlap* PX_RESTRICT p = mAABBManager->getDestroyedWperlaps(ElementType::eSHAPE, destroyedWperlapCount);
-	PX_ASSERT(destroyedWperlapCount);	// PT: otherwise we should have skipped the task entirely
+	PxU32 destroyedOverlapCount;
+	const AABBOverlap* PX_RESTRICT p = mAABBManager->getDestroyedOverlaps(ElementType::eSHAPE, destroyedOverlapCount);
+	PX_ASSERT(destroyedOverlapCount);	// PT: otherwise we should have skipped the task entirely
 
-	while(destroyedWperlapCount--)
+	while(destroyedOverlapCount--)
 	{
 		if(p->mPairUserData)
 		{
 			ElementSimInteraction* elemInteraction = reinterpret_cast<ElementSimInteraction*>(p->mPairUserData);
-			if(elemInteraction->getType() == InteractionType::eWPERLAP || elemInteraction->getType() == InteractionType::eMARKER)
+			if(elemInteraction->getType() == InteractionType::eOVERLAP || elemInteraction->getType() == InteractionType::eMARKER)
 				unregisterInteraction(elemInteraction);
 		}
 		p++;
@@ -2371,15 +2371,15 @@ void Sc::Scene::destroyManagers(PxBaseTask*)
 
 	mSimpleIslandManager->thirdPassIslandGen(&mPostThirdPassIslandGenTask);
 
-	PxU32 destroyedWperlapCount;
-	const AABBWperlap* PX_RESTRICT p = mAABBManager->getDestroyedWperlaps(ElementType::eSHAPE, destroyedWperlapCount);
+	PxU32 destroyedOverlapCount;
+	const AABBOverlap* PX_RESTRICT p = mAABBManager->getDestroyedOverlaps(ElementType::eSHAPE, destroyedOverlapCount);
 
-	while(destroyedWperlapCount--)
+	while(destroyedOverlapCount--)
 	{
 		if(p->mPairUserData)
 		{
 			ElementSimInteraction* elemInteraction = reinterpret_cast<ElementSimInteraction*>(p->mPairUserData);
-			if(elemInteraction->getType() == InteractionType::eWPERLAP)
+			if(elemInteraction->getType() == InteractionType::eOVERLAP)
 			{
 				ShapeInteraction* si = static_cast<ShapeInteraction*>(elemInteraction);
 				if(si->getContactManager())
@@ -2395,35 +2395,35 @@ void Sc::Scene::destroyManagers(PxBaseTask*)
 void Sc::Scene::processLostContacts3(PxBaseTask* /*continuation*/)
 {
 	{
-		PX_PROFILE_ZONE("Sim.processLostWperlapsStage2", mContextId);
+		PX_PROFILE_ZONE("Sim.processLostOverlapsStage2", mContextId);
 
 		PxsContactManagerOutputIterator outputs = mLLContext->getNphaseImplementationContext()->getContactManagerOutputs();
 
 		AABBManagerBase* aabbMgr = mAABBManager;
-		PxU32 destroyedWperlapCount;
+		PxU32 destroyedOverlapCount;
 
 		// PT: for regular shapes
 		{
-			const AABBWperlap* PX_RESTRICT p = aabbMgr->getDestroyedWperlaps(ElementType::eSHAPE, destroyedWperlapCount);
-			while(destroyedWperlapCount--)
+			const AABBOverlap* PX_RESTRICT p = aabbMgr->getDestroyedOverlaps(ElementType::eSHAPE, destroyedOverlapCount);
+			while(destroyedOverlapCount--)
 			{
 				ElementSim* volume0 = reinterpret_cast<ElementSim*>(p->mUserData0);
 				ElementSim* volume1 = reinterpret_cast<ElementSim*>(p->mUserData1);
 
-				mNPhaseCore->onWperlapRemwped(volume0, volume1, false, p->mPairUserData, outputs);
+				mNPhaseCore->onOverlapRemoved(volume0, volume1, false, p->mPairUserData, outputs);
 				p++;
 			}
 		}
 
 		// PT: for triggers
 		{
-			const AABBWperlap* PX_RESTRICT p = aabbMgr->getDestroyedWperlaps(ElementType::eTRIGGER, destroyedWperlapCount);
-			while(destroyedWperlapCount--)
+			const AABBOverlap* PX_RESTRICT p = aabbMgr->getDestroyedOverlaps(ElementType::eTRIGGER, destroyedOverlapCount);
+			while(destroyedOverlapCount--)
 			{
 				ElementSim* volume0 = reinterpret_cast<ElementSim*>(p->mUserData0);
 				ElementSim* volume1 = reinterpret_cast<ElementSim*>(p->mUserData1);
 
-				mNPhaseCore->onWperlapRemwped(volume0, volume1, false, NULL, outputs);
+				mNPhaseCore->onOverlapRemoved(volume0, volume1, false, NULL, outputs);
 				p++;
 			}
 		}
@@ -2431,7 +2431,7 @@ void Sc::Scene::processLostContacts3(PxBaseTask* /*continuation*/)
 		aabbMgr->freeBuffers();
 	}
 
-	mPostThirdPassIslandGenTask.remwpeReference();
+	mPostThirdPassIslandGenTask.removeReference();
 }
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -2658,7 +2658,7 @@ void Sc::Scene::afterIntegration(PxBaseTask* continuation)
 
 				gpu_updateBodySim(*bodySim);
 
-				//solver is running in parallel with IG(so solver might solving the body which IG identify as deactivatedNodes). After we mwped sleepCheck into the solver after integration, sleepChecks
+				//solver is running in parallel with IG(so solver might solving the body which IG identify as deactivatedNodes). After we moved sleepCheck into the solver after integration, sleepChecks
 				//might have processed bodies that are now considered deactivated. This could have resulted in either freezing or unfreezing one of these bodies this frame, so we need to process those
 				//events to ensure that the SqManager's bounds arrays are consistently maintained. Also, we need to clear the frame flags for these bodies.
 
@@ -2668,7 +2668,7 @@ void Sc::Scene::afterIntegration(PxBaseTask* continuation)
 				//KS - the IG deactivates bodies in parallel with the solver. It appears that under certain circumstances, the solver's integration (which performs
 				//sleep checks) could decide that the body is no longer a candidate for sleeping on the same frame that the island gen decides to deactivate the island
 				//that the body is contained in. This is a rare occurrence but the behavior we want to emulate is that of IG running before solver so we should therefore
-				//permit the IG to make the authoritative decision wper whether the body should be active or inactive.
+				//permit the IG to make the authoritative decision over whether the body should be active or inactive.
 				PxsBodyCore& bodyCore = bodySim->getBodyCore().getCore();
 				bodyCore.wakeCounter = 0.0f;
 				bodyCore.linearVelocity = PxVec3(0.0f);
@@ -2806,7 +2806,7 @@ void Sc::Scene::finalizationPhase(PxBaseTask* /*continuation*/)
 	mReportShapePairTimeStamp++;	// important to do this before fetchResults() is called to make sure that delayed deleted actors/shapes get
 									// separate pair entries in contact reports
 
-	// AD: WIP, will be gone once we remwped the warm-start with sim step.
+	// AD: WIP, will be gone once we removed the warm-start with sim step.
 	if (mPublicFlags & PxSceneFlag::eENABLE_DIRECT_GPU_API)
 		setDirectGPUAPIInitialized();
 

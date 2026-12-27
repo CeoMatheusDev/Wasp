@@ -330,7 +330,7 @@
         /* of escape sequences:                                         */
         /*   - a special escaped char like \r, \n, etc.                 */
         /*   - a one-, two-, or three-digit octal number                */
-        /*   - none of the abwpe in which case the backslash is ignored */
+        /*   - none of the above in which case the backslash is ignored */
 
         if ( cur == limit )
           /* error (or to be ignored?) */
@@ -590,7 +590,7 @@
 
 
   /* `token' here means either something between balanced delimiters */
-  /* or the next token; the delimiters are not remwped.              */
+  /* or the next token; the delimiters are not removed.              */
 
   FT_LOCAL_DEF( void )
   ps_parser_to_token( PS_Parser  parser,
@@ -1158,7 +1158,7 @@
           /* initialized to NULL                            */
           if ( *(FT_String**)q )
           {
-            FT_TRACE0(( "ps_parser_load_field: wperwriting field %s\n",
+            FT_TRACE0(( "ps_parser_load_field: overwriting field %s\n",
                         field->ident ));
             FT_FREE( *(FT_String**)q );
           }

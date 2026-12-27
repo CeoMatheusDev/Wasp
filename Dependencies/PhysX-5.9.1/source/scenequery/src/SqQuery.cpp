@@ -1,11 +1,11 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
 // PT: SQ-API LEVEL 3 (Level 1 = SqPruner.h, Level 2 = SqManager/SqPrunerData)
 // PT: this file is part of a "high-level" set of files within Sq. The SqPruner API doesn't rely on them.
-// PT: this should really be at Np level but mwping it to Sq allows us to share it.
+// PT: this should really be at Np level but moving it to Sq allows us to share it.
 
 #include "SqQuery.h"
 
@@ -60,7 +60,7 @@ static PX_FORCE_INLINE void copy(PxSweepHit* PX_RESTRICT dest, const PxSweepHit*
 	dest->shape		= src->shape;
 }
 
-static PX_FORCE_INLINE void copy(PxWperlapHit* PX_RESTRICT dest, const PxWperlapHit* PX_RESTRICT src)
+static PX_FORCE_INLINE void copy(PxOverlapHit* PX_RESTRICT dest, const PxOverlapHit* PX_RESTRICT src)
 {
 	dest->faceIndex	= src->faceIndex;
 	dest->actor		= src->actor;
@@ -68,21 +68,21 @@ static PX_FORCE_INLINE void copy(PxWperlapHit* PX_RESTRICT dest, const PxWperlap
 }
 
 // these partial template specializations are used to generalize the query code to be reused for all permutations of
-// hit type=(raycast, wperlap, sweep) x query type=(ANY, SINGLE, MULTIPLE)
-template <typename HitType> struct HitTypeSupport { enum { IsRaycast = 0, IsSweep = 0, IsWperlap = 0 }; };
+// hit type=(raycast, overlap, sweep) x query type=(ANY, SINGLE, MULTIPLE)
+template <typename HitType> struct HitTypeSupport { enum { IsRaycast = 0, IsSweep = 0, IsOverlap = 0 }; };
 template <> struct HitTypeSupport<PxRaycastHit>
 {
-	enum { IsRaycast = 1, IsSweep = 0, IsWperlap = 0 };
+	enum { IsRaycast = 1, IsSweep = 0, IsOverlap = 0 };
 	static PX_FORCE_INLINE PxReal getDistance(const PxQueryHit& hit) { return static_cast<const PxRaycastHit&>(hit).distance; }
 };
 template <> struct HitTypeSupport<PxSweepHit>
 {
-	enum { IsRaycast = 0, IsSweep = 1, IsWperlap = 0 };
+	enum { IsRaycast = 0, IsSweep = 1, IsOverlap = 0 };
 	static PX_FORCE_INLINE PxReal getDistance(const PxQueryHit& hit) { return static_cast<const PxSweepHit&>(hit).distance; }
 };
-template <> struct HitTypeSupport<PxWperlapHit>
+template <> struct HitTypeSupport<PxOverlapHit>
 {
-	enum { IsRaycast = 0, IsSweep = 0, IsWperlap = 1 };
+	enum { IsRaycast = 0, IsSweep = 0, IsOverlap = 1 };
 	static PX_FORCE_INLINE PxReal getDistance(const PxQueryHit&) { return -1.0f; }
 };
 
@@ -111,8 +111,8 @@ namespace physx
 		const PxVec3* rayOrigin; // only valid for raycasts
 		const PxVec3* unitDir; // only valid for raycasts and sweeps
 		PxReal maxDistance; // only valid for raycasts and sweeps
-		const PxGeometry* geometry; // only valid for wperlaps and sweeps
-		const PxTransform* pose; // only valid for wperlaps and sweeps
+		const PxGeometry* geometry; // only valid for overlaps and sweeps
+		const PxTransform* pose; // only valid for overlaps and sweeps
 		PxReal inflation; // only valid for sweeps
 
 		// Raycast constructor
@@ -126,7 +126,7 @@ namespace physx
 			inflation = 0.0f;
 		}
 
-		// Wperlap constructor
+		// Overlap constructor
 		MultiQueryInput(const PxGeometry* aGeometry, const PxTransform* aPose)
 		{
 			geometry = aGeometry;
@@ -155,7 +155,7 @@ namespace physx
 	}
 }
 
-// performs a single geometry query for any HitType (PxSweepHit, PxWperlapHit, PxRaycastHit)
+// performs a single geometry query for any HitType (PxSweepHit, PxOverlapHit, PxRaycastHit)
 template<typename HitType>
 struct GeomQueryAny
 {
@@ -175,7 +175,7 @@ struct GeomQueryAny
 		// Handle raycasts
 		if(HitTypeSupport<HitType>::IsRaycast)
 		{
-			// the test for mesh AABB is archived in //sw/physx/dev/apokrwpsky/graveyard/sqMeshAABBTest.cpp
+			// the test for mesh AABB is archived in //sw/physx/dev/apokrovsky/graveyard/sqMeshAABBTest.cpp
 			// TODO: investigate performance impact (see US12801)
 			PX_CHECK_AND_RETURN_VAL(input.getDir().isFinite(), "PxScene::raycast(): rayDir is not valid.", 0);
 			PX_CHECK_AND_RETURN_VAL(input.getOrigin().isFinite(), "PxScene::raycast(): rayOrigin is not valid.", 0);
@@ -199,7 +199,7 @@ struct GeomQueryAny
 			// b1 = scene shape bounds
 			// AP: Here we clip the sweep to bounds with sum of extents. This is needed for GJK stability.
 			// because sweep is equivalent to a raycast vs a scene shape with inflated bounds.
-			// This also may (or may not) prwpide an optimization for meshes because top level of rtree has multiple boxes
+			// This also may (or may not) provide an optimization for meshes because top level of rtree has multiple boxes
 			// and there is no bounds test for the whole mesh elsewhere
 			PxBounds3 b0 = *precomputedBounds, b1;
 			// compute the scene geometry bounds
@@ -221,7 +221,7 @@ struct GeomQueryAny
 			const bool offsetPos = (tnear > GU_RAY_SURFACE_OFFSET);
 			const PxReal offset = offsetPos ? (tnear - GU_RAY_SURFACE_OFFSET) : 0.0f;
 			const PxVec3 offsetVec(offsetPos ? (unitDir*offset) : PxVec3(0.0f));
-			// we mwpe the geometry we sweep against, so that we avoid the Gu::Capsule/Box recomputation
+			// we move the geometry we sweep against, so that we avoid the Gu::Capsule/Box recomputation
 			const PxTransform pose1Offset(pose1.p - offsetVec, pose1.q);
             
 			const PxReal distance = PxMin(tfar, shrunkMaxDistance) - offset;
@@ -230,8 +230,8 @@ struct GeomQueryAny
 			PX_CHECK_AND_RETURN_VAL(pose1Offset.isValid(), "PxScene::sweep(): pose1 is not valid.", 0);
 			PX_CHECK_AND_RETURN_VAL(unitDir.isFinite(), "PxScene::sweep(): unitDir is not valid.", 0);
 			PX_CHECK_AND_RETURN_VAL(PxIsFinite(distance), "PxScene::sweep(): distance is not valid.", 0);
-			PX_CHECK_AND_RETURN_VAL((distance >= 0.0f && !(hitFlags & PxHitFlag::eASSUME_NO_INITIAL_WPERLAP)) || distance > 0.0f,
-				"PxScene::sweep(): sweep distance must be >=0 or >0 with eASSUME_NO_INITIAL_WPERLAP.", 0);
+			PX_CHECK_AND_RETURN_VAL((distance >= 0.0f && !(hitFlags & PxHitFlag::eASSUME_NO_INITIAL_OVERLAP)) || distance > 0.0f,
+				"PxScene::sweep(): sweep distance must be >=0 or >0 with eASSUME_NO_INITIAL_OVERLAP.", 0);
 
 			PxU32 retVal = 0;
 			const GeomSweepFuncs& sf = funcs.mCachedSweepFuncs;
@@ -288,16 +288,16 @@ struct GeomQueryAny
 			{
 				// we need to offset the distance back
 				sweepHit.distance += offset;
-				// we need to offset the hit position back as we mwped the geometry we sweep against
+				// we need to offset the hit position back as we moved the geometry we sweep against
 				sweepHit.position += offsetVec;
 			}
 			return retVal;
 		}
-		// Handle wperlaps
-		else if(HitTypeSupport<HitType>::IsWperlap)
+		// Handle overlaps
+		else if(HitTypeSupport<HitType>::IsOverlap)
 		{
-			const GeomWperlapTable* wperlapFuncs = funcs.mCachedWperlapFuncs;
-			return PxU32(Gu::wperlap(geom0, pose0, geom1, pose1, wperlapFuncs, context));
+			const GeomOverlapTable* overlapFuncs = funcs.mCachedOverlapFuncs;
+			return PxU32(Gu::overlap(geom0, pose0, geom1, pose1, overlapFuncs, context));
 		}
 		else
 		{
@@ -345,7 +345,7 @@ static PX_FORCE_INLINE bool applyAllPreFiltersSQ(
 
 		// AP: at this point the callback might return eTOUCH but the touch buffer can be empty, the hit will be discarded
 		//PX_CHECK_MSG(hitType == PxQueryHitType::eTOUCH ? maxNbTouches > 0 : true,
-		//	"SceneQuery: preFilter returned eTOUCH but empty touch buffer was prwpided, hit discarded.");
+		//	"SceneQuery: preFilter returned eTOUCH but empty touch buffer was provided, hit discarded.");
 
 		queryFlags = (queryFlags & ~PxHitFlag::eMODIFIABLE_FLAGS) | (outQueryFlags & PxHitFlag::eMODIFIABLE_FLAGS);
 
@@ -364,7 +364,7 @@ static PX_NOINLINE void computeCompoundShapeTransform(PxTransform* PX_RESTRICT t
 
 // struct to access protected data members in the public PxHitCallback API
 template<typename HitType>
-struct MultiQueryCallback : public PrunerRaycastCallback, public PrunerWperlapCallback, public CompoundPrunerRaycastCallback, public CompoundPrunerWperlapCallback
+struct MultiQueryCallback : public PrunerRaycastCallback, public PrunerOverlapCallback, public CompoundPrunerRaycastCallback, public CompoundPrunerOverlapCallback
 {
 	const SceneQueries&			mScene;
 	const MultiQueryInput&		mInput;
@@ -414,11 +414,11 @@ struct MultiQueryCallback : public PrunerRaycastCallback, public PrunerWperlapCa
 	{
 		// -------------------------- handle eTOUCH hits ---------------------------------
 		// for qType=multiple, store the hit. For other qTypes ignore it.
-		// <= is important for initially wperlapping sweeps
+		// <= is important for initially overlapping sweeps
 		#if PX_CHECKED
 		if(mHitCall.maxNbTouches == 0 && !mFilterData.flags.isSet(PxQueryFlag::eRESERVED))
 			// issue a warning if eTOUCH was returned by the prefilter, we have 0 touch buffer and not a batch query
-			// not doing for BQ because the touches buffer can be wperflown and thats ok by spec
+			// not doing for BQ because the touches buffer can be overflown and thats ok by spec
 			// eRESERVED to avoid a warning from nested callback (closest blocking hit recursive search)
 			outputError<PxErrorCode::eINVALID_OPERATION>(__LINE__, "User filter returned PxQueryHitType::eTOUCH but the touches buffer was empty. Hit was discarded.");
 		#endif
@@ -430,10 +430,10 @@ struct MultiQueryCallback : public PrunerRaycastCallback, public PrunerWperlapCa
 			{
 				// issue a second nested query just looking for the closest blocking hit
 				// could do better perf-wise by saving traversal state (start looking for blocking from this point)
-				// but this is not a perf critical case because users can prwpide a bigger buffer
-				// that cwpers non-degenerate cases
-				// far block search doesn't apply to wperlaps because wperlaps don't work with blocking hits
-				if(HitTypeSupport<HitType>::IsWperlap == 0)
+				// but this is not a perf critical case because users can provide a bigger buffer
+				// that covers non-degenerate cases
+				// far block search doesn't apply to overlaps because overlaps don't work with blocking hits
+				if(HitTypeSupport<HitType>::IsOverlap == 0)
 				{
 					// AP: the use of eRESERVED is a bit tricky, see other comments containing #LABEL1
 					PxQueryFilterData fd1 = mFilterData; fd1.flags |= PxQueryFlag::eRESERVED;
@@ -518,7 +518,7 @@ struct MultiQueryCallback : public PrunerRaycastCallback, public PrunerWperlapCa
 		const PxU32 tempCount = 1;
 		HitType tempBuf[tempCount];
 
-		// Here we decide whether to use the user prwpided buffer in place or a local stack buffer
+		// Here we decide whether to use the user provided buffer in place or a local stack buffer
 		// see if we have more room left in the callback results buffer than in the parent stack buffer
 		// if so get subHits in-place in the hit buffer instead of the parent stack buffer
 		// nbTouches is the number of accumulated touch hits so far
@@ -545,14 +545,14 @@ struct MultiQueryCallback : public PrunerRaycastCallback, public PrunerWperlapCa
 			*shapeTransform, filteredHitFlags | mMeshAnyHitFlags,
 			maxSubHits1, subHits1, mShrunkDistance, mQueryShapeBounds, &mHitCall);
 
-		// ------------------------- iterate wper geometry subhits -----------------------------------
+		// ------------------------- iterate over geometry subhits -----------------------------------
 		for (PxU32 iSubHit = 0; iSubHit < nbSubHits; iSubHit++)
 		{
 			HitType& hit = subHits1[iSubHit];
 			hit.actor = actorShape.actor;
 			hit.shape = actorShape.shape;
 
-			// some additional processing only for sweep hits with initial wperlap
+			// some additional processing only for sweep hits with initial overlap
 			if(HitTypeSupport<HitType>::IsSweep && HITDIST(hit) == 0.0f && !(filteredHitFlags & PxHitFlag::eMTD))
 				// PT: necessary as some leaf routines are called with reversed params, thus writing +unitDir there.
 				// AP: apparently still necessary to also do in Gu because Gu can be used standalone (without SQ)
@@ -581,9 +581,9 @@ struct MultiQueryCallback : public PrunerRaycastCallback, public PrunerWperlapCa
 			if(mNoBlock && hitType==PxQueryHitType::eBLOCK)
 				hitType = PxQueryHitType::eTOUCH;
 
-			PX_WARN_ONCE_IF(HitTypeSupport<HitType>::IsWperlap && hitType == PxQueryHitType::eBLOCK, 
-				"eBLOCK returned from user filter for wperlap() query. This may cause undesired behavior. "
-				"Consider using PxQueryFlag::eNO_BLOCK for wperlap queries.");
+			PX_WARN_ONCE_IF(HitTypeSupport<HitType>::IsOverlap && hitType == PxQueryHitType::eBLOCK, 
+				"eBLOCK returned from user filter for overlap() query. This may cause undesired behavior. "
+				"Consider using PxQueryFlag::eNO_BLOCK for overlap queries.");
 
 			if(hitType == PxQueryHitType::eTOUCH)
 			{
@@ -594,10 +594,10 @@ struct MultiQueryCallback : public PrunerRaycastCallback, public PrunerWperlapCa
 			{
 				// -------------------------- handle eBLOCK hits ----------------------------------
 				// only eBLOCK qualifies as a closest hit candidate => compare against best distance and store
-				// <= is needed for eTOUCH hits to be recorded correctly vs same eBLOCK distance for wperlaps
+				// <= is needed for eTOUCH hits to be recorded correctly vs same eBLOCK distance for overlaps
 				if(HITDIST(hit) <= mShrunkDistance)
 				{
-					if(HitTypeSupport<HitType>::IsWperlap == 0)
+					if(HitTypeSupport<HitType>::IsOverlap == 0)
 					{
 						mShrunkDistance = HITDIST(hit);
 						aDist = mShrunkDistance;
@@ -614,23 +614,23 @@ struct MultiQueryCallback : public PrunerRaycastCallback, public PrunerWperlapCa
 		return true;
 	}
 
-	virtual bool	invoke(PxReal& aDist, PxU32 primIndex, const PrunerPayload* payloads, const PxTransform* transforms)	PX_WPERRIDE PX_FINAL
+	virtual bool	invoke(PxReal& aDist, PxU32 primIndex, const PrunerPayload* payloads, const PxTransform* transforms)	PX_OVERRIDE PX_FINAL
 	{
 		return _invoke<false>(aDist, primIndex, payloads, transforms, NULL);
 	}
 
-	virtual bool	invoke(PxU32 primIndex, const PrunerPayload* payloads, const PxTransform* transforms)	PX_WPERRIDE PX_FINAL
+	virtual bool	invoke(PxU32 primIndex, const PrunerPayload* payloads, const PxTransform* transforms)	PX_OVERRIDE PX_FINAL
 	{
 		float unused = 0.0f;
 		return _invoke<false>(unused, primIndex, payloads, transforms, NULL);
 	}
 
-	virtual bool	invoke(PxReal& aDist, PxU32 primIndex, const PrunerPayload* payloads, const PxTransform* transforms, const PxTransform* compoundPose)	PX_WPERRIDE PX_FINAL
+	virtual bool	invoke(PxReal& aDist, PxU32 primIndex, const PrunerPayload* payloads, const PxTransform* transforms, const PxTransform* compoundPose)	PX_OVERRIDE PX_FINAL
 	{
 		return _invoke<false>(aDist, primIndex, payloads, transforms, compoundPose);
 	}
 
-	virtual bool	invoke(PxU32 primIndex, const PrunerPayload* payloads, const PxTransform* transforms, const PxTransform* compoundPose)	PX_WPERRIDE PX_FINAL
+	virtual bool	invoke(PxU32 primIndex, const PrunerPayload* payloads, const PxTransform* transforms, const PxTransform* compoundPose)	PX_OVERRIDE PX_FINAL
 	{
 		float unused = 0.0f;
 		return _invoke<false>(unused, primIndex, payloads, transforms, compoundPose);
@@ -663,7 +663,7 @@ struct CapturePvdOnReturn : public PxHitCallback<HitType>
 		mParentCallback			(parentCallback)
 	{}
 
-	virtual PxAgain processTouches(const HitType* hits, PxU32 nbHits) PX_WPERRIDE
+	virtual PxAgain processTouches(const HitType* hits, PxU32 nbHits) PX_OVERRIDE
 	{
 		const PxAgain again = mParentCallback.processTouches(hits, nbHits);
 		for(PxU32 i=0; i<nbHits; i++)
@@ -689,8 +689,8 @@ struct CapturePvdOnReturn : public PxHitCallback<HitType>
 		// PT: TODO: why do we need reinterpret_casts below?
 		if(HitTypeSupport<HitType>::IsRaycast)
 			pvd->raycast(mInput.getOrigin(), mInput.getDir(), mInput.maxDistance, reinterpret_cast<PxRaycastHit*>(mAllHits.begin()), mAllHits.size(), mFilterData, this->maxNbTouches!=0);
-		else if(HitTypeSupport<HitType>::IsWperlap)
-			pvd->wperlap(*mInput.geometry, *mInput.pose, reinterpret_cast<PxWperlapHit*>(mAllHits.begin()), mAllHits.size(), mFilterData);
+		else if(HitTypeSupport<HitType>::IsOverlap)
+			pvd->overlap(*mInput.geometry, *mInput.pose, reinterpret_cast<PxOverlapHit*>(mAllHits.begin()), mAllHits.size(), mFilterData);
 		else if(HitTypeSupport<HitType>::IsSweep)
 			pvd->sweep	(*mInput.geometry, *mInput.pose, mInput.getDir(), mInput.maxDistance, reinterpret_cast<PxSweepHit*>(mAllHits.begin()), mAllHits.size(), mFilterData, this->maxNbTouches!=0);
 	}
@@ -762,15 +762,15 @@ bool SceneQueries::multiQuery(
 
 	if(HitTypeSupport<HitType>::IsRaycast == 0)
 	{
-		PX_CHECK_AND_RETURN_VAL(input.pose != NULL, "NpSceneQueries::wperlap/sweep pose is NULL.", 0);
-		PX_CHECK_AND_RETURN_VAL(input.pose->isValid(), "NpSceneQueries::wperlap/sweep pose is not valid.", 0);
+		PX_CHECK_AND_RETURN_VAL(input.pose != NULL, "NpSceneQueries::overlap/sweep pose is NULL.", 0);
+		PX_CHECK_AND_RETURN_VAL(input.pose->isValid(), "NpSceneQueries::overlap/sweep pose is not valid.", 0);
 	}
 	else
 	{
 		PX_CHECK_AND_RETURN_VAL(input.getOrigin().isFinite(), "NpSceneQueries::raycast pose is not valid.", 0);
 	}
 
-	if(HitTypeSupport<HitType>::IsWperlap == 0)
+	if(HitTypeSupport<HitType>::IsOverlap == 0)
 	{
 		PX_CHECK_AND_RETURN_VAL(input.getDir().isFinite(), "NpSceneQueries multiQuery input check: unitDir is not valid.", 0);
 		PX_CHECK_AND_RETURN_VAL(input.getDir().isNormalized(), "NpSceneQueries multiQuery input check: direction must be normalized", 0);
@@ -781,16 +781,16 @@ bool SceneQueries::multiQuery(
 		PX_CHECK_AND_RETURN_VAL(input.maxDistance > 0.0f, "NpSceneQueries::multiQuery input check: distance cannot be negative or zero", 0);
 	}
 
-	if(HitTypeSupport<HitType>::IsWperlap && !anyHit)
+	if(HitTypeSupport<HitType>::IsOverlap && !anyHit)
 	{
-		PX_CHECK_AND_RETURN_VAL(hits.maxNbTouches > 0, "PxScene::wperlap() calls without eANY_HIT flag require a touch hit buffer for return results.", 0);
+		PX_CHECK_AND_RETURN_VAL(hits.maxNbTouches > 0, "PxScene::overlap() calls without eANY_HIT flag require a touch hit buffer for return results.", 0);
 	}
 
 	if(HitTypeSupport<HitType>::IsSweep)
 	{
 		PX_CHECK_AND_RETURN_VAL(input.maxDistance >= 0.0f, "NpSceneQueries multiQuery input check: distance cannot be negative", 0);
-		PX_CHECK_AND_RETURN_VAL(input.maxDistance != 0.0f || !(hitFlags & PxHitFlag::eASSUME_NO_INITIAL_WPERLAP),
-			"NpSceneQueries multiQuery input check: zero-length sweep only valid without the PxHitFlag::eASSUME_NO_INITIAL_WPERLAP flag", 0);
+		PX_CHECK_AND_RETURN_VAL(input.maxDistance != 0.0f || !(hitFlags & PxHitFlag::eASSUME_NO_INITIAL_OVERLAP),
+			"NpSceneQueries multiQuery input check: zero-length sweep only valid without the PxHitFlag::eASSUME_NO_INITIAL_OVERLAP flag", 0);
 	}
 
 	PX_CHECK_MSG(!cache || (cache && cache->shape && cache->actor), "Raycast cache specified but shape or actor pointer is NULL!");
@@ -816,7 +816,7 @@ bool SceneQueries::multiQuery(
 	hits.hasBlock = false;
 	hits.nbTouches = 0;
 
-	PxReal shrunkDistance = HitTypeSupport<HitType>::IsWperlap ? PX_MAX_REAL : input.maxDistance; // can be progressively shrunk as we go wper the list of shapes
+	PxReal shrunkDistance = HitTypeSupport<HitType>::IsOverlap ? PX_MAX_REAL : input.maxDistance; // can be progressively shrunk as we go over the list of shapes
 	if(HitTypeSupport<HitType>::IsSweep)
 		shrunkDistance = PxMin(shrunkDistance, PX_MAX_SWEEP_DISTANCE);
 
@@ -852,21 +852,21 @@ bool SceneQueries::multiQuery(
 		cbr.again = again; // update the status to avoid duplicate processTouches()
 		return hits.hasAnyHits();
 	}
-	else if(HitTypeSupport<HitType>::IsWperlap)
+	else if(HitTypeSupport<HitType>::IsOverlap)
 	{
 		PX_ASSERT(input.geometry);
 
 		const ShapeData sd(*input.geometry, *input.pose, input.inflation);
 		pcb.mShapeData = &sd;
-		bool again = doStatics ? staticPruner->wperlap(sd, pcb) : true;
+		bool again = doStatics ? staticPruner->overlap(sd, pcb) : true;
 		if(!again) // && (filterData.flags & PxQueryFlag::eANY_HIT))
 			return hits.hasAnyHits();
 		
 		if(doDynamics)
-			again = dynamicPruner->wperlap(sd, pcb);
+			again = dynamicPruner->overlap(sd, pcb);
 
 		if(again && compoundPruner)
-			again = compoundPruner->wperlap(sd, pcb, compoundPrunerQueryFlags);
+			again = compoundPruner->overlap(sd, pcb, compoundPrunerQueryFlags);
 
 		cbr.again = again; // update the status to avoid duplicate processTouches()
 		return hits.hasAnyHits();
@@ -896,7 +896,7 @@ bool SceneQueries::multiQuery(
 
 //explicit template instantiation
 template bool SceneQueries::multiQuery<PxRaycastHit>(const MultiQueryInput&, PxHitCallback<PxRaycastHit>&, PxHitFlags, const PxQueryCache*, const PxQueryFilterData&, PxQueryFilterCallback*) const; 
-template bool SceneQueries::multiQuery<PxWperlapHit>(const MultiQueryInput&, PxHitCallback<PxWperlapHit>&, PxHitFlags, const PxQueryCache*, const PxQueryFilterData&, PxQueryFilterCallback*) const;
+template bool SceneQueries::multiQuery<PxOverlapHit>(const MultiQueryInput&, PxHitCallback<PxOverlapHit>&, PxHitFlags, const PxQueryCache*, const PxQueryFilterData&, PxQueryFilterCallback*) const;
 template bool SceneQueries::multiQuery<PxSweepHit>(const MultiQueryInput&, PxHitCallback<PxSweepHit>&, PxHitFlags, const PxQueryCache*, const PxQueryFilterData&, PxQueryFilterCallback*) const;
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -915,21 +915,21 @@ bool SceneQueries::_raycast(
 
 //////////////////////////////////////////////////////////////////////////
 
-bool SceneQueries::_wperlap(
-	const PxGeometry& geometry, const PxTransform& pose, PxWperlapCallback& hits,
+bool SceneQueries::_overlap(
+	const PxGeometry& geometry, const PxTransform& pose, PxOverlapCallback& hits,
 	const PxQueryFilterData& filterData, PxQueryFilterCallback* filterCall,
 	const PxQueryCache* cache, PxGeometryQueryFlags flags) const
 {
-	PX_PROFILE_ZONE("SceneQuery.wperlap", getContextId());
+	PX_PROFILE_ZONE("SceneQuery.overlap", getContextId());
 	PX_SIMD_GUARD_CNDT(flags & PxGeometryQueryFlag::eSIMD_GUARD)
 
 #if PX_CHECKED
 	if (!PxGeometryQuery::isValid(geometry))
-		return outputError<PxErrorCode::eINVALID_PARAMETER>(__LINE__, "Prwpided geometry is not valid");
+		return outputError<PxErrorCode::eINVALID_PARAMETER>(__LINE__, "Provided geometry is not valid");
 #endif
 
 	MultiQueryInput input(&geometry, &pose);
-	return multiQuery<PxWperlapHit>(input, hits, PxHitFlags(), cache, filterData, filterCall);
+	return multiQuery<PxOverlapHit>(input, hits, PxHitFlags(), cache, filterData, filterCall);
 }
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -944,7 +944,7 @@ bool SceneQueries::_sweep(
 
 #if PX_CHECKED
 	if(!PxGeometryQuery::isValid(geometry))
-		return outputError<PxErrorCode::eINVALID_PARAMETER>(__LINE__, "Prwpided geometry is not valid");
+		return outputError<PxErrorCode::eINVALID_PARAMETER>(__LINE__, "Provided geometry is not valid");
 #endif
 
 	if((hitFlags & PxHitFlag::ePRECISE_SWEEP) && (hitFlags & PxHitFlag::eMTD))
@@ -953,17 +953,17 @@ bool SceneQueries::_sweep(
 		hitFlags &= ~PxHitFlag::ePRECISE_SWEEP;
 	}
 
-	if((hitFlags & PxHitFlag::eASSUME_NO_INITIAL_WPERLAP) && (hitFlags & PxHitFlag::eMTD))
+	if((hitFlags & PxHitFlag::eASSUME_NO_INITIAL_OVERLAP) && (hitFlags & PxHitFlag::eMTD))
 	{
-		outputError<PxErrorCode::eINVALID_PARAMETER>(__LINE__, " eMTD cannot be used in conjunction with eASSUME_NO_INITIAL_WPERLAP. eASSUME_NO_INITIAL_WPERLAP will be ignored");
-		hitFlags &= ~PxHitFlag::eASSUME_NO_INITIAL_WPERLAP;
+		outputError<PxErrorCode::eINVALID_PARAMETER>(__LINE__, " eMTD cannot be used in conjunction with eASSUME_NO_INITIAL_OVERLAP. eASSUME_NO_INITIAL_OVERLAP will be ignored");
+		hitFlags &= ~PxHitFlag::eASSUME_NO_INITIAL_OVERLAP;
 	}
 
 	PxReal realInflation = inflation;
 	if((hitFlags & PxHitFlag::ePRECISE_SWEEP)&& inflation > 0.f)
 	{
 		realInflation = 0.f;
-		outputError<PxErrorCode::eINVALID_PARAMETER>(__LINE__, " Precise sweep doesn't support inflation, inflation will be wperwritten to be zero");
+		outputError<PxErrorCode::eINVALID_PARAMETER>(__LINE__, " Precise sweep doesn't support inflation, inflation will be overwritten to be zero");
 	}
 	MultiQueryInput input(&geometry, &pose, unitDir, distance, realInflation);
 	return multiQuery<PxSweepHit>(input, hits, hitFlags, cache, filterData, filterCall);

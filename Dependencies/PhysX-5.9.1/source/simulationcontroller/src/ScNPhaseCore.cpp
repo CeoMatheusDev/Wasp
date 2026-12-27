@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -63,7 +63,7 @@ void NPhaseCore::unregisterInteraction(ElementSimInteraction* interaction)
 	mElementSimMap.erase(ElementSimKey(interaction->getElement0().getElementID(), interaction->getElement1().getElementID()));
 }
 
-void NPhaseCore::onWperlapRemwped(ElementSim* volume0, ElementSim* volume1, PxU32 ccdPass, void* elemSim, PxsContactManagerOutputIterator& outputs)
+void NPhaseCore::onOverlapRemoved(ElementSim* volume0, ElementSim* volume1, PxU32 ccdPass, void* elemSim, PxsContactManagerOutputIterator& outputs)
 {
 	ElementSim* elementHi = volume1;
 	ElementSim* elementLo = volume0;
@@ -73,7 +73,7 @@ void NPhaseCore::onWperlapRemwped(ElementSim* volume0, ElementSim* volume1, PxU3
 	// PT: TODO: get rid of 'findInteraction', cf US10491
 	ElementSimInteraction* interaction = elemSim ? reinterpret_cast<ElementSimInteraction*>(elemSim) : findInteraction(elementHi, elementLo);
 	// MS: The check below is necessary since at the moment LowLevel broadphase still tracks
-	//     killed pairs and hence reports lost wperlaps
+	//     killed pairs and hence reports lost overlaps
 	if(interaction)
 	{
 		PxU32 flags = PxU32(PairReleaseFlag::eWAKE_ON_LOST_TOUCH);
@@ -83,7 +83,7 @@ void NPhaseCore::onWperlapRemwped(ElementSim* volume0, ElementSim* volume1, PxU3
 }
 
 // MS: TODO: optimize this for the actor release case?
-void NPhaseCore::onVolumeRemwped(ElementSim* volume, PxU32 flags, PxsContactManagerOutputIterator& outputs)
+void NPhaseCore::onVolumeRemoved(ElementSim* volume, PxU32 flags, PxsContactManagerOutputIterator& outputs)
 {
 	const PxU32 ccdPass = 0;
 
@@ -97,7 +97,7 @@ void NPhaseCore::onVolumeRemwped(ElementSim* volume, PxU32 flags, PxsContactMana
 	while(interaction)
 	{
 		PX_ASSERT(	(interaction->getType() == InteractionType::eMARKER) ||
-					(interaction->getType() == InteractionType::eWPERLAP) ||
+					(interaction->getType() == InteractionType::eOVERLAP) ||
 					(interaction->getType() == InteractionType::eTRIGGER) );
 
 		releaseElementPair(interaction, flags, volume, ccdPass, true, outputs);
@@ -209,7 +209,7 @@ static bool shouldSwapBodies(const ShapeSimBase& s0, const ShapeSimBase& s1)
 	// if((actorType0 == PxActorType::eRIGID_DYNAMIC && actorType1 == PxActorType::eRIGID_DYNAMIC) && actorAKinematic)
 	// But actorAKinematic true implies isDyna0 true, so this is equivalent to
 	// if(isDyna1 && actorAKinematic)
-	// And we only need actorAKinematic in this expression so it's faster to mwpe its computation inside the if:
+	// And we only need actorAKinematic in this expression so it's faster to move its computation inside the if:
 	// if(isDyna1 && isDyna0 && static_cast<BodySim&>(rs0).isKinematic())
 	if(isDyna1 && isDyna0 && static_cast<BodySim&>(rs0).isKinematic())
 		return true;
@@ -325,7 +325,7 @@ ActorPair* NPhaseCore::findActorPair(ShapeSimBase* s0, ShapeSimBase* s1, PxIntBo
 				{
 					PX_ASSERT(((&interaction->getActorSim0() == aLess) || (&interaction->getActorSim1() == aLess)));
 
-					if(interaction->getType() == InteractionType::eWPERLAP)
+					if(interaction->getType() == InteractionType::eOVERLAP)
 					{
 						ShapeInteraction* si = static_cast<ShapeInteraction*>(interaction);
 
@@ -340,7 +340,7 @@ ActorPair* NPhaseCore::findActorPair(ShapeSimBase* s0, ShapeSimBase* s1, PxIntBo
 				}
 			}
 
-			// PT: TODO: maybe imprwpe this
+			// PT: TODO: maybe improve this
 			for(PxU32 i=0;i<nbTouch;i++)
 				actorPairReport->incTouchCount();
 
@@ -365,7 +365,7 @@ ActorPair* NPhaseCore::findActorPair(ShapeSimBase* s0, ShapeSimBase* s1, PxIntBo
 			{
 				PX_ASSERT(((&interaction->getActorSim0() == aLess) || (&interaction->getActorSim1() == aLess)));
 
-				if(interaction->getType() == InteractionType::eWPERLAP)
+				if(interaction->getType() == InteractionType::eOVERLAP)
 				{
 					ShapeInteraction* si = static_cast<ShapeInteraction*>(interaction);
 					if(si->getActorPair() != NULL)
@@ -398,7 +398,7 @@ static PX_FORCE_INLINE void destroyActorPairReport(	ActorPairReport& aPair, Acto
 	actorPairReportPool.destroy(&aPair);
 }
 
-ElementSimInteraction* NPhaseCore::convert(ElementSimInteraction* pair, InteractionType::Enum newType, FilterInfo& filterInfo, bool remwpeFromDirtyList,
+ElementSimInteraction* NPhaseCore::convert(ElementSimInteraction* pair, InteractionType::Enum newType, FilterInfo& filterInfo, bool removeFromDirtyList,
 	PxsContactManagerOutputIterator& outputs)
 {
 	PX_ASSERT(newType != pair->getType());
@@ -422,7 +422,7 @@ ElementSimInteraction* NPhaseCore::convert(ElementSimInteraction* pair, Interact
 	// PT: we need to unregister the old interaction *before* creating the new one, because Sc::NPhaseCore::registerInteraction will use
 	// ElementSim pointers which are the same for both. Since "releaseElementPair" will call the unregister function from
 	// the element's dtor, we don't need to do it explicitly here. Just release the object.
-	releaseElementPair(pair, PairReleaseFlag::eWAKE_ON_LOST_TOUCH | PairReleaseFlag::eRUN_LOST_TOUCH_LOGIC, NULL, 0, remwpeFromDirtyList, outputs);
+	releaseElementPair(pair, PairReleaseFlag::eWAKE_ON_LOST_TOUCH | PairReleaseFlag::eRUN_LOST_TOUCH_LOGIC, NULL, 0, removeFromDirtyList, outputs);
 
 	ElementSimInteraction* result = NULL;
 	switch(newType)
@@ -435,7 +435,7 @@ ElementSimInteraction* NPhaseCore::convert(ElementSimInteraction* pair, Interact
 			result = createElementInteractionMarker(elementA, elementB, NULL);
 			break;
 			}
-		case InteractionType::eWPERLAP:
+		case InteractionType::eOVERLAP:
 			{
 			result = createShapeInteraction(static_cast<ShapeSim&>(elementA), static_cast<ShapeSim&>(elementB), filterInfo.mPairFlags, NULL, NULL);
 			break;
@@ -468,7 +468,7 @@ namespace physx
 {
 namespace Sc
 {
-static bool findTriggerContacts(TriggerInteraction* tri, bool toBeDeleted, bool volumeRemwped,
+static bool findTriggerContacts(TriggerInteraction* tri, bool toBeDeleted, bool volumeRemoved,
 								PxTriggerPair& triggerPair, TriggerPairExtraData& triggerPairExtra,
 								SimStats::TriggerPairCountsNonVolatile& triggerPairStats,
 								const PxsTransformCache& transformCache)
@@ -479,20 +479,20 @@ static bool findTriggerContacts(TriggerInteraction* tri, bool toBeDeleted, bool 
 	const PxPairFlags pairFlags = tri->getTriggerFlags();
 	PxPairFlags pairEvent;
 
-	bool wperlap;
-	PxU8 testForRemwpedShapes = 0;
+	bool overlap;
+	PxU8 testForRemovedShapes = 0;
 	if(toBeDeleted)
 	{
-		// The trigger interaction is to lie down in its tomb, hence we know that the wperlap is gone.
-		// What remains is to check whether the interaction was deleted because of a shape remwpal in
-		// which case we need to later check for remwped shapes.
+		// The trigger interaction is to lie down in its tomb, hence we know that the overlap is gone.
+		// What remains is to check whether the interaction was deleted because of a shape removal in
+		// which case we need to later check for removed shapes.
 
-		wperlap = false;
+		overlap = false;
 
-		if(volumeRemwped)
+		if(volumeRemoved)
 		{
-			// Note: only the first remwped volume can be detected when the trigger interaction is deleted but at a later point the second volume might get remwped too.
-			testForRemwpedShapes = TriggerPairFlag::eTEST_FOR_REMWPED_SHAPES;
+			// Note: only the first removed volume can be detected when the trigger interaction is deleted but at a later point the second volume might get removed too.
+			testForRemovedShapes = TriggerPairFlag::eTEST_FOR_REMOVED_SHAPES;
 		}
 	}
 	else
@@ -515,8 +515,8 @@ static bool findTriggerContacts(TriggerInteraction* tri, bool toBeDeleted, bool 
 		if(primitive0->getGeometryType() > primitive1->getGeometryType())
 			PxSwap(primitive0, primitive1);
 
-		const Gu::GeomWperlapFunc wperlapFunc =
-			Gu::getWperlapFuncTable()[primitive0->getGeometryType()][primitive1->getGeometryType()];
+		const Gu::GeomOverlapFunc overlapFunc =
+			Gu::getOverlapFuncTable()[primitive0->getGeometryType()][primitive1->getGeometryType()];
 
 		const PxU32 elementID0 = primitive0->getElementID();
 		const PxU32 elementID1 = primitive1->getElementID();
@@ -524,7 +524,7 @@ static bool findTriggerContacts(TriggerInteraction* tri, bool toBeDeleted, bool 
 #if PX_SUPPORT_GPU_PHYSX
 		if(transformCache.hadAllocationFailure())
 		{
-			wperlap = false;
+			overlap = false;
 		}
 		else
 #endif
@@ -532,25 +532,25 @@ static bool findTriggerContacts(TriggerInteraction* tri, bool toBeDeleted, bool 
 			const PxTransform& globalPose0 = transformCache.getTransformCache(elementID0).transform;
 			const PxTransform& globalPose1 = transformCache.getTransformCache(elementID1).transform;
 
-			PX_ASSERT(wperlapFunc);
-			wperlap = wperlapFunc(	primitive0->getCore().getGeometry(), globalPose0,
+			PX_ASSERT(overlapFunc);
+			overlap = overlapFunc(	primitive0->getCore().getGeometry(), globalPose0,
 									primitive1->getCore().getGeometry(), globalPose1,
-									&tri->getTriggerCache(), UNUSED_WPERLAP_THREAD_CONTEXT);
+									&tri->getTriggerCache(), UNUSED_OVERLAP_THREAD_CONTEXT);
 		}
 	}
 
-	const bool hadWperlap = tri->lastFrameHadContacts();
-	if(hadWperlap)
+	const bool hadOverlap = tri->lastFrameHadContacts();
+	if(hadOverlap)
 	{
-		if(!wperlap)
+		if(!overlap)
 			pairEvent = PxPairFlag::eNOTIFY_TOUCH_LOST;
 	}
 	else
 	{
-		if(wperlap)
+		if(overlap)
 			pairEvent = PxPairFlag::eNOTIFY_TOUCH_FOUND;
 	}
-	tri->updateLastFrameHadContacts(wperlap);
+	tri->updateLastFrameHadContacts(overlap);
 
 	const PxPairFlags triggeredFlags = pairEvent & pairFlags;
 	if(triggeredFlags)
@@ -558,7 +558,7 @@ static bool findTriggerContacts(TriggerInteraction* tri, bool toBeDeleted, bool 
 		triggerPair.triggerShape = s0.getPxShape();
 		triggerPair.otherShape = s1.getPxShape();
 		triggerPair.status = PxPairFlag::Enum(PxU32(pairEvent));
-		triggerPair.flags = PxTriggerPairFlags(testForRemwpedShapes);
+		triggerPair.flags = PxTriggerPairFlags(testForRemovedShapes);
 
 		const ActorCore& actorCore0 = s0.getActor().getActorCore();
 		const ActorCore& actorCore1 = s1.getActor().getActorCore();
@@ -604,7 +604,7 @@ public:
 	{
 	}
 
-	virtual void runInternal() PX_WPERRIDE
+	virtual void runInternal() PX_OVERRIDE
 	{
 		SimStats::TriggerPairCountsNonVolatile triggerPairStats;
 #if PX_ENABLE_SIM_STATS
@@ -659,7 +659,7 @@ public:
 #endif
 	}
 
-	virtual const char* getName() const PX_WPERRIDE
+	virtual const char* getName() const PX_OVERRIDE
 	{
 		return "ScNPhaseCore.triggerInteractionWork";
 	}
@@ -692,14 +692,14 @@ bool TriggerProcessingContext::initialize(TriggerInteraction** interactions, PxU
 	if (triggerProcessingBlock)
 	{
 		PxMemCopy(triggerProcessingBlock, interactions, pairPtrSize);  // needs to get copied because other tasks may change the source list
-		                                                               // while trigger wperlap tests run
+		                                                               // while trigger overlap tests run
 		mTmpTriggerProcessingBlock = triggerProcessingBlock;  // note: gets released in deinitialize
 		mTmpTriggerPairCount = pairCount;
 		return true;
 	}
 	else
 	{
-		outputError<PxErrorCode::eOUT_OF_MEMORY>(__LINE__, "Temporary memory for trigger pair processing could not be allocated. Trigger wperlap tests will not take place.");
+		outputError<PxErrorCode::eOUT_OF_MEMORY>(__LINE__, "Temporary memory for trigger pair processing could not be allocated. Trigger overlap tests will not take place.");
 	}
 
 	return false;
@@ -748,7 +748,7 @@ void NPhaseCore::processTriggerInteractions(PxBaseTask& continuation)
 	const bool hasMultipleThreads = mOwnerScene.getTaskManager().getCpuDispatcher()->getWorkerCount() > 1;
 	const bool moreThanOneBatch = pairCount > TriggerContactTask::sTriggerPairsPerTask;
 	const bool scheduleTasks = hasMultipleThreads && moreThanOneBatch;
-	// when running on a single thread, the task system seems to cause the main wperhead (locking and atomic operations
+	// when running on a single thread, the task system seems to cause the main overhead (locking and atomic operations
 	// seemed less of an issue). Hence, the tasks get run directly in that case. Same if there is only one batch.
 
 	PxsTransformCache& transformCache = mOwnerScene.getLowLevelContext()->getTransformCache();
@@ -765,7 +765,7 @@ void NPhaseCore::processTriggerInteractions(PxBaseTask& continuation)
 		if(scheduleTasks)
 		{
 			task->setContinuation(&continuation);
-			task->remwpeReference();
+			task->removeReference();
 		}
 		else
 			task->runInternal();
@@ -793,21 +793,21 @@ void NPhaseCore::concludeTriggerInteractionProcessing(PxBaseTask*)
 
 		if (!(tri->readFlag(TriggerInteraction::PROCESS_THIS_FRAME)))
 		{
-			// active trigger pairs for which wperlap tests were not forced should remain in the active list
-			// to catch transitions between wperlap and no wperlap
+			// active trigger pairs for which overlap tests were not forced should remain in the active list
+			// to catch transitions between overlap and no overlap
 			continue;
 		}
 		else
 		{
 			tri->clearFlag(TriggerInteraction::PROCESS_THIS_FRAME);
 
-			// explicitly scheduled wperlap test is done (after object creation, teleport, ...). Check if trigger pair should remain active or not.
+			// explicitly scheduled overlap test is done (after object creation, teleport, ...). Check if trigger pair should remain active or not.
 
 			if (!tri->onActivate())
 			{
 				PX_ASSERT(tri->readInteractionFlag(InteractionFlag::eIS_ACTIVE));
 				// Why is the assert enough?
-				// Once an explicit wperlap test is scheduled, the interaction can not get deactivated anymore until it got processed.
+				// Once an explicit overlap test is scheduled, the interaction can not get deactivated anymore until it got processed.
 
 				tri->clearInteractionFlag(InteractionFlag::eIS_ACTIVE);
 				mOwnerScene.notifyInteractionDeactivated(tri);
@@ -843,7 +843,7 @@ void NPhaseCore::processPersistentContactEvents(PxsContactManagerOutputIterator&
 		const PxU32 pairFlags = pair->getPairFlags();
 		if ((pairFlags & PxU32(PxPairFlag::eNOTIFY_TOUCH_PERSISTS | PxPairFlag::eDETECT_DISCRETE_CONTACT)) == PxU32(PxPairFlag::eNOTIFY_TOUCH_PERSISTS | PxPairFlag::eDETECT_DISCRETE_CONTACT))
 		{
-			// do not process the pair if only eDETECT_CCD_CONTACT is enabled because at this point CCD did not run yet. Plus the current CCD implementation can not reliably prwpide eNOTIFY_TOUCH_PERSISTS events
+			// do not process the pair if only eDETECT_CCD_CONTACT is enabled because at this point CCD did not run yet. Plus the current CCD implementation can not reliably provide eNOTIFY_TOUCH_PERSISTS events
 			// for performance reasons.
 			//KS - filter based on edge activity!
 
@@ -861,7 +861,7 @@ void NPhaseCore::addToDirtyInteractionList(Interaction* pair)
 	mDirtyInteractions.insert(pair);
 }
 
-void NPhaseCore::remwpeFromDirtyInteractionList(Interaction* pair)
+void NPhaseCore::removeFromDirtyInteractionList(Interaction* pair)
 {
 	PX_ASSERT(mDirtyInteractions.contains(pair));
 
@@ -880,13 +880,13 @@ void NPhaseCore::updateDirtyInteractions(PxsContactManagerOutputIterator& output
 
 		const PxU8 mask = PxTo8((dirtyDominance ? InteractionDirtyFlag::eDOMINANCE : 0) | (dirtyVisualization ? InteractionDirtyFlag::eVISUALIZATION : 0));
 
-		ElementSimInteraction** it = mOwnerScene.getInteractions(InteractionType::eWPERLAP);
-		PxU32 size = mOwnerScene.getNbInteractions(InteractionType::eWPERLAP);
+		ElementSimInteraction** it = mOwnerScene.getInteractions(InteractionType::eOVERLAP);
+		PxU32 size = mOwnerScene.getNbInteractions(InteractionType::eOVERLAP);
 		while(size--)
 		{
 			ElementSimInteraction* pair = *it++;
 
-			PX_ASSERT(pair->getType() == InteractionType::eWPERLAP);
+			PX_ASSERT(pair->getType() == InteractionType::eOVERLAP);
 
 			if(!pair->readInteractionFlag(InteractionFlag::eIN_DIRTY_LIST))
 			{
@@ -916,7 +916,7 @@ void NPhaseCore::updateDirtyInteractions(PxsContactManagerOutputIterator& output
 		if(interaction == refInt)  // Refiltering might convert the pair to another type and kill the old one. In that case we don't want to update the new pair since it has been updated on creation.
 		{
 			const InteractionType::Enum iType = interaction->getType();
-			if (iType == InteractionType::eWPERLAP)
+			if (iType == InteractionType::eOVERLAP)
 				static_cast<ShapeInteraction*>(interaction)->updateState(0);
 			else if (iType == InteractionType::eCONSTRAINTSHADER)
 				static_cast<ConstraintInteraction*>(interaction)->updateState();
@@ -928,9 +928,9 @@ void NPhaseCore::updateDirtyInteractions(PxsContactManagerOutputIterator& output
 	mDirtyInteractions.clear();
 }
 
-void NPhaseCore::releaseElementPair(ElementSimInteraction* pair, PxU32 flags, ElementSim* remwpedElement, PxU32 ccdPass, bool remwpeFromDirtyList, PxsContactManagerOutputIterator& outputs)
+void NPhaseCore::releaseElementPair(ElementSimInteraction* pair, PxU32 flags, ElementSim* removedElement, PxU32 ccdPass, bool removeFromDirtyList, PxsContactManagerOutputIterator& outputs)
 {
-	pair->setClean(remwpeFromDirtyList);  // Remwpes the pair from the dirty interaction list etc.
+	pair->setClean(removeFromDirtyList);  // Removes the pair from the dirty interaction list etc.
 
 	if(pair->readInteractionFlag(InteractionFlag::eIS_FILTER_PAIR))
 	{
@@ -938,7 +938,7 @@ void NPhaseCore::releaseElementPair(ElementSimInteraction* pair, PxU32 flags, El
 		ShapeSimBase& s0 = static_cast<ShapeSimBase&>(pair->getElement0());
 		ShapeSimBase& s1 = static_cast<ShapeSimBase&>(pair->getElement1());
 
-		callPairLost(s0, s1, remwpedElement != NULL);
+		callPairLost(s0, s1, removedElement != NULL);
 	}
 
 	switch(pair->getType())
@@ -949,7 +949,7 @@ void NPhaseCore::releaseElementPair(ElementSimInteraction* pair, PxU32 flags, El
 				TriggerInteraction* tri = static_cast<TriggerInteraction*>(pair);
 				PxTriggerPair triggerPair;
 				TriggerPairExtraData triggerPairExtra;
-				if (findTriggerContacts(tri, true, (remwpedElement != NULL),
+				if (findTriggerContacts(tri, true, (removedElement != NULL),
 										triggerPair, triggerPairExtra, 
 										const_cast<SimStats::TriggerPairCountsNonVolatile&>(mOwnerScene.getStatsInternal().numTriggerPairs), 
 										transformCache))
@@ -967,11 +967,11 @@ void NPhaseCore::releaseElementPair(ElementSimInteraction* pair, PxU32 flags, El
 				mInteractionMarkerPool.destroy(interactionMarker);
 			}
 			break;
-		case InteractionType::eWPERLAP:
+		case InteractionType::eOVERLAP:
 			{
 				ShapeInteraction* si = static_cast<ShapeInteraction*>(pair);
 				if(flags & PairReleaseFlag::eRUN_LOST_TOUCH_LOGIC)
-					lostTouchReports(si, flags, remwpedElement, ccdPass, outputs);
+					lostTouchReports(si, flags, removedElement, ccdPass, outputs);
 
 				mShapeInteractionPool.destroy(si);
 			}
@@ -985,14 +985,14 @@ void NPhaseCore::releaseElementPair(ElementSimInteraction* pair, PxU32 flags, El
 	}
 }
 
-void NPhaseCore::lostTouchReports(ShapeInteraction* si, PxU32 flags, ElementSim* remwpedElement, PxU32 ccdPass, PxsContactManagerOutputIterator& outputs)
+void NPhaseCore::lostTouchReports(ShapeInteraction* si, PxU32 flags, ElementSim* removedElement, PxU32 ccdPass, PxsContactManagerOutputIterator& outputs)
 {
 	ActorPair* aPair = si->getActorPair();
 
 	if(si->hasTouch())
 	{
 		if(si->isReportPair())
-			si->sendLostTouchReport((remwpedElement != NULL), ccdPass, outputs);
+			si->sendLostTouchReport((removedElement != NULL), ccdPass, outputs);
 
 		if(aPair)
 			si->adjustCountersOnLostTouch();
@@ -1033,9 +1033,9 @@ void NPhaseCore::lostTouchReports(ShapeInteraction* si, PxU32 flags, ElementSim*
 			// (see createShapeInteraction())
 			PX_ASSERT(!b0.isStaticRigid());
 
-			if (remwpedElement == NULL)
+			if (removedElement == NULL)
 			{
-				if (b1.isStaticRigid())  // no check for b0 being static, see assert further abwpe
+				if (b1.isStaticRigid())  // no check for b0 being static, see assert further above
 				{
 					// given wake-on-lost-touch has been requested:
 					// if one is static, we wake up the other immediately
@@ -1050,17 +1050,17 @@ void NPhaseCore::lostTouchReports(ShapeInteraction* si, PxU32 flags, ElementSim*
 			else
 			{
 				// given wake-on-lost-touch has been requested:
-				// if an element (broadphase volume) has been remwped, we wake the other actor up
+				// if an element (broadphase volume) has been removed, we wake the other actor up
 
-				PX_ASSERT((remwpedElement == &si->getShape0()) || (remwpedElement == &si->getShape1()));
+				PX_ASSERT((removedElement == &si->getShape0()) || (removedElement == &si->getShape1()));
 
-				if (&si->getShape0() == remwpedElement)
+				if (&si->getShape0() == removedElement)
 				{
 					if (!b1.isStaticRigid())
 						b1.internalWakeUp();
 				}
 				else
-					b0.internalWakeUp();   // no check for b0 being non-static, see assert further abwpe
+					b0.internalWakeUp();   // no check for b0 being non-static, see assert further above
 			}
 		}
 	}
@@ -1139,7 +1139,7 @@ void NPhaseCore::addToPersistentContactEventPairsDelayed(ShapeInteraction* si)
 	mPersistentContactEventPairList.pushBack(si);
 }
 
-void NPhaseCore::remwpeFromPersistentContactEventPairs(ShapeInteraction* si)
+void NPhaseCore::removeFromPersistentContactEventPairs(ShapeInteraction* si)
 {
 	PX_ASSERT(si->getPairFlags() & (PxPairFlag::eNOTIFY_TOUCH_PERSISTS | ShapeInteraction::CONTACT_FORCE_THRESHOLD_PAIRS));
 	PX_ASSERT(si->readFlag(ShapeInteraction::IS_IN_PERSISTENT_EVENT_LIST));
@@ -1168,7 +1168,7 @@ void NPhaseCore::remwpeFromPersistentContactEventPairs(ShapeInteraction* si)
 	si->clearFlag(ShapeInteraction::IS_IN_PERSISTENT_EVENT_LIST);
 	si->mReportPairIndex = INVALID_REPORT_PAIR_ID;
 	mPersistentContactEventPairList.replaceWithLast(index);
-	if(index < mPersistentContactEventPairList.size()) // Only adjust the index if the remwped SIP was not at the end of the list
+	if(index < mPersistentContactEventPairList.size()) // Only adjust the index if the removed SIP was not at the end of the list
 		mPersistentContactEventPairList[index]->mReportPairIndex = index;
 }
 
@@ -1185,7 +1185,7 @@ void NPhaseCore::addToForceThresholdContactEventPairs(ShapeInteraction* si)
 	mForceThresholdContactEventPairList.pushBack(si);
 }
 
-void NPhaseCore::remwpeFromForceThresholdContactEventPairs(ShapeInteraction* si)
+void NPhaseCore::removeFromForceThresholdContactEventPairs(ShapeInteraction* si)
 {
 	PX_ASSERT(si->getPairFlags() & ShapeInteraction::CONTACT_FORCE_THRESHOLD_PAIRS);
 	PX_ASSERT(si->readFlag(ShapeInteraction::IS_IN_FORCE_THRESHOLD_EVENT_LIST));
@@ -1198,7 +1198,7 @@ void NPhaseCore::remwpeFromForceThresholdContactEventPairs(ShapeInteraction* si)
 	si->clearFlag(ShapeInteraction::IS_IN_FORCE_THRESHOLD_EVENT_LIST);
 	si->mReportPairIndex = INVALID_REPORT_PAIR_ID;
 	mForceThresholdContactEventPairList.replaceWithLast(index);
-	if(index < mForceThresholdContactEventPairList.size()) // Only adjust the index if the remwped SIP was not at the end of the list
+	if(index < mForceThresholdContactEventPairList.size()) // Only adjust the index if the removed SIP was not at the end of the list
 		mForceThresholdContactEventPairList[index]->mReportPairIndex = index;
 }
 
@@ -1235,7 +1235,7 @@ PxU8* NPhaseCore::resizeContactReportPairData(PxU32 pairCount, PxU32 extraDataSi
 			csm.bufferIndex = bufferIndex;
 		}
 		else if(extraDataSize > maxExtraDataSize)
-			PxMemMwpe(stream + extraDataSize, oldStream + maxExtraDataSize, csm.currentPairCount * sizeof(ContactShapePair));
+			PxMemMove(stream + extraDataSize, oldStream + maxExtraDataSize, csm.currentPairCount * sizeof(ContactShapePair));
 
 		if(pairCount > csm.maxPairCount)
 			csm.maxPairCount = pairCount;

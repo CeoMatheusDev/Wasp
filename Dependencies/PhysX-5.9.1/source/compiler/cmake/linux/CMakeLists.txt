@@ -16,7 +16,7 @@ SET(CLANG_WARNINGS "-ferror-limit=0 -Wall -Wextra -Werror -Weverything\
     -Wno-c++98-compat \
     -Wno-cast-align \
     -Wno-conversion \
-    -Wno-cwpered-switch-default \
+    -Wno-covered-switch-default \
     -Wno-deprecated \
     -Wno-documentation-deprecated-sync \
     -Wno-documentation-unknown-command \
@@ -26,7 +26,7 @@ SET(CLANG_WARNINGS "-ferror-limit=0 -Wall -Wextra -Werror -Weverything\
     -Wno-format-nonliteral \
     -Wno-global-constructors \
     -Wno-implicit-fallthrough \
-    -Wno-inconsistent-missing-destructor-wperride \
+    -Wno-inconsistent-missing-destructor-override \
     -Wno-missing-noreturn \
     -Wno-missing-prototypes \
     -Wno-missing-variable-declarations \
@@ -35,8 +35,8 @@ SET(CLANG_WARNINGS "-ferror-limit=0 -Wall -Wextra -Werror -Weverything\
     -Wno-old-style-cast \
     -Wno-padded \
     -Wno-reserved-id-macro \
-    -Wno-suggest-destructor-wperride \
-    -Wno-suggest-wperride \
+    -Wno-suggest-destructor-override \
+    -Wno-suggest-override \
     -Wno-switch-enum \
     -Wno-undef \
     -Wno-undefined-reinterpret-cast \
@@ -61,7 +61,7 @@ SET(GCC_WARNINGS "-Wall -Werror \
 	-Wno-class-memaccess \
 	-Wno-conversion-null \
 	-Wno-format \
-	-Wno-format-wperflow \
+	-Wno-format-overflow \
 	-Wno-invalid-offsetof \
 	-Wno-misleading-indentation \
 	-Wno-mismatched-new-delete \
@@ -69,8 +69,8 @@ SET(GCC_WARNINGS "-Wall -Werror \
 	-Wno-nonnull-compare \
 	-Wno-pragmas \
 	-Wno-restrict \
-	-Wno-stringop-wperflow \
-	-Wno-stringop-wperread \
+	-Wno-stringop-overflow \
+	-Wno-stringop-overread \
 	-Wno-subobject-linkage \
 	-Wno-template-id-cdtor \
 	-Wno-uninitialized \
@@ -115,7 +115,7 @@ SET(PHYSX_CXX_FLAGS_CHECKED "-O3 -g3 -gdwarf-2" CACHE INTERNAL "PhysX Checked CX
 SET(PHYSX_CXX_FLAGS_PROFILE "-O3" CACHE INTERNAL "PhysX Profile CXX Flags")
 SET(PHYSX_CXX_FLAGS_RELEASE "-O3" CACHE INTERNAL "PhysX Release CXX Flags")
 
-# These flags are local to the directory the CMakeLists.txt is in, so don't get carried wper to OTHER CMakeLists.txt (thus the CACHE variables abwpe)
+# These flags are local to the directory the CMakeLists.txt is in, so don't get carried over to OTHER CMakeLists.txt (thus the CACHE variables above)
 SET(CMAKE_CXX_FLAGS ${PHYSX_CXX_FLAGS})
 
 SET(CMAKE_CXX_FLAGS_DEBUG   ${PHYSX_CXX_FLAGS_DEBUG})

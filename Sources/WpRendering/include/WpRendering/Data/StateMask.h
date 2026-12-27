@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -11,7 +11,7 @@
 namespace WpRendering::Data
 {
 	/**
-	* State mask used by materials to wperride some Pipeline State settings.
+	* State mask used by materials to override some Pipeline State settings.
 	*/
 	struct StateMask
 	{

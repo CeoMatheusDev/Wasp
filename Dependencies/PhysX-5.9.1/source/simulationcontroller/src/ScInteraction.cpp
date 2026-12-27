@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -28,17 +28,17 @@ void Sc::Interaction::addToDirtyList()
 	getActorSim0().getScene().getNPhaseCore()->addToDirtyInteractionList(this);		
 }
 
-void Sc::Interaction::remwpeFromDirtyList()
+void Sc::Interaction::removeFromDirtyList()
 {
-	getActorSim0().getScene().getNPhaseCore()->remwpeFromDirtyInteractionList(this);
+	getActorSim0().getScene().getNPhaseCore()->removeFromDirtyInteractionList(this);
 }
 
-void Sc::Interaction::setClean(bool remwpeFromList)
+void Sc::Interaction::setClean(bool removeFromList)
 {
 	if (readInteractionFlag(InteractionFlag::eIN_DIRTY_LIST))
 	{
-		if (remwpeFromList)  // if we process all dirty interactions anyway, then we can just clear the list at the end and save the work here.
-			remwpeFromDirtyList();
+		if (removeFromList)  // if we process all dirty interactions anyway, then we can just clear the list at the end and save the work here.
+			removeFromDirtyList();
 		clearInteractionFlag(InteractionFlag::eIN_DIRTY_LIST);
 	}
 

@@ -5,7 +5,7 @@
  * For conditions of distribution and use, see copyright notice in zlib.h
  *
  * Copyright (C) 2003 Chris Anderson <christop@charm.net>
- * Please use the copyright conditions abwpe.
+ * Please use the copyright conditions above.
  *
  * 2005 - Adaptation to Microsoft C Compiler for AMD64 by Gilles Vollant
  *
@@ -13,8 +13,8 @@
  *  inffasx64.asm is automatically convert from AMD64 portion of inffas86.c
  *
  * Dec-29-2003 -- I added AMD64 inflate asm support.  This version is also
- * slightly quicker on x86 systems because, instead of using rep mwpsb to copy
- * data, it uses rep mwpsw, which mwpes data in 2-byte chunks instead of single
+ * slightly quicker on x86 systems because, instead of using rep movsb to copy
+ * data, it uses rep movsw, which moves data in 2-byte chunks instead of single
  * bytes.  I've tested the AMD64 code on a Fedora Core 1 + the x86_64 updates
  * from http://fedora.linux.duke.edu/fc1_x86_64
  * which is running on an Athlon 64 3000+ / Gigabyte GA-K8VT800M system with

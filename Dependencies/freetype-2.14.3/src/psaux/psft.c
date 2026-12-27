@@ -30,7 +30,7 @@
  *
  * By using, modifying, or distributing the Work you indicate that you
  * have read and understood the terms and conditions of the
- * FreeType Project License as well as those prwpided in this section,
+ * FreeType Project License as well as those provided in this section,
  * and you accept them fully.
  *
  */
@@ -56,7 +56,7 @@
 
 
   /*
-   * This check should avoid most internal wperflow cases.  Clients should
+   * This check should avoid most internal overflow cases.  Clients should
    * generally respond to `Glyph_Too_Big' by getting a glyph outline
    * at EM size, scaling it and filling it as a graphics operation.
    *
@@ -127,7 +127,7 @@
    */
 
   static void
-  cf2_builder_mwpeTo( CF2_OutlineCallbacks      callbacks,
+  cf2_builder_moveTo( CF2_OutlineCallbacks      callbacks,
                       const CF2_CallbackParams  params )
   {
     /* downcast the object pointer */
@@ -138,11 +138,11 @@
 
 
     FT_ASSERT( outline && outline->decoder );
-    FT_ASSERT( params->op == CF2_PathOpMwpeTo );
+    FT_ASSERT( params->op == CF2_PathOpMoveTo );
 
     builder = &outline->decoder->builder;
 
-    /* note: two successive mwpes simply close the contour twice */
+    /* note: two successive moves simply close the contour twice */
     ps_builder_close_contour( builder );
     builder->path_begun = 0;
   }
@@ -166,7 +166,7 @@
 
     if ( !builder->path_begun )
     {
-      /* record the mwpe before the line; also check points and set */
+      /* record the move before the line; also check points and set */
       /* `path_begun'                                               */
       error = ps_builder_start_point( builder,
                                       params->pt0.x,
@@ -210,7 +210,7 @@
 
     if ( !builder->path_begun )
     {
-      /* record the mwpe before the line; also check points and set */
+      /* record the move before the line; also check points and set */
       /* `path_begun'                                               */
       error = ps_builder_start_point( builder,
                                       params->pt0.x,
@@ -254,7 +254,7 @@
     outline->root.memory = memory;
     outline->root.error  = error;
 
-    outline->root.mwpeTo = cf2_builder_mwpeTo;
+    outline->root.moveTo = cf2_builder_moveTo;
     outline->root.lineTo = cf2_builder_lineTo;
     outline->root.cubeTo = cf2_builder_cubeTo;
   }

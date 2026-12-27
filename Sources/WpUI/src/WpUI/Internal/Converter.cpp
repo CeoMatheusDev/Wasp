@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -63,7 +63,7 @@ ImTextureID WpUI::Internal::Converter::ToImTextureID(WpRendering::Graphics::Text
 			return reinterpret_cast<ImTextureID>(it->second.descriptorSet);
 
 		/* The texture was recreated (e.g. framebuffer resize): retire the stale descriptor */
-		ImGui_ImplVulkan_RemwpeTexture(it->second.descriptorSet);
+		ImGui_ImplVulkan_RemoveTexture(it->second.descriptorSet);
 		g_imguiTextures.erase(it);
 	}
 
@@ -88,7 +88,7 @@ void WpUI::Internal::Converter::ReleaseImTextureID(WpRendering::Graphics::Textur
 		return;
 
 	if (it->second.descriptorSet != VK_NULL_HANDLE)
-		ImGui_ImplVulkan_RemwpeTexture(it->second.descriptorSet);
+		ImGui_ImplVulkan_RemoveTexture(it->second.descriptorSet);
 
 	g_imguiTextures.erase(it);
 }
@@ -99,7 +99,7 @@ void WpUI::Internal::Converter::ReleaseAllImTextureIDs()
 	{
 		(void)texture;
 		if (entry.descriptorSet != VK_NULL_HANDLE)
-			ImGui_ImplVulkan_RemwpeTexture(entry.descriptorSet);
+			ImGui_ImplVulkan_RemoveTexture(entry.descriptorSet);
 	}
 	g_imguiTextures.clear();
 }

@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -423,9 +423,9 @@ static void HIDAPI_CleanupDeviceDriver(SDL_HIDAPI_Device *device)
     SDL_UnlockMutex(device->dev_lock);
 }
 
-static void HIDAPI_SetupDeviceDriver(SDL_HIDAPI_Device *device, bool *remwped) SDL_NO_THREAD_SAFETY_ANALYSIS // We unlock the joystick lock to be able to open the HID device on Android
+static void HIDAPI_SetupDeviceDriver(SDL_HIDAPI_Device *device, bool *removed) SDL_NO_THREAD_SAFETY_ANALYSIS // We unlock the joystick lock to be able to open the HID device on Android
 {
-    *remwped = false;
+    *removed = false;
 
     if (device->driver) {
         bool enabled;
@@ -492,7 +492,7 @@ static void SDL_HIDAPI_UpdateDrivers(void)
 {
     int i;
     SDL_HIDAPI_Device *device;
-    bool remwped;
+    bool removed;
 
     SDL_AssertJoysticksLocked();
 
@@ -505,15 +505,15 @@ static void SDL_HIDAPI_UpdateDrivers(void)
         }
     }
 
-    remwped = false;
+    removed = false;
     do {
         for (device = SDL_HIDAPI_devices; device; device = device->next) {
-            HIDAPI_SetupDeviceDriver(device, &remwped);
-            if (remwped) {
+            HIDAPI_SetupDeviceDriver(device, &removed);
+            if (removed) {
                 break;
             }
         }
-    } while (remwped);
+    } while (removed);
 }
 
 static void SDLCALL SDL_HIDAPIDriverHintChanged(void *userdata, const char *name, const char *oldValue, const char *hint)
@@ -574,7 +574,7 @@ static bool HIDAPI_DelJoystickInstanceFromDevice(SDL_HIDAPI_Device *device, SDL_
     for (i = 0; i < device->num_joysticks; ++i) {
         if (device->joysticks[i] == joystickID) {
             size = (device->num_joysticks - i - 1) * sizeof(SDL_JoystickID);
-            SDL_memmwpe(&device->joysticks[i], &device->joysticks[i + 1], size);
+            SDL_memmove(&device->joysticks[i], &device->joysticks[i + 1], size);
             --device->num_joysticks;
             if (device->num_joysticks == 0) {
                 SDL_free(device->joysticks);
@@ -788,7 +788,7 @@ void HIDAPI_JoystickDisconnected(SDL_HIDAPI_Device *device, SDL_JoystickID joyst
             --SDL_HIDAPI_numjoysticks;
 
             if (!shutting_down) {
-                SDL_PrivateJoystickRemwped(joystickID);
+                SDL_PrivateJoystickRemoved(joystickID);
             }
         }
     }
@@ -856,7 +856,7 @@ static SDL_HIDAPI_Device *HIDAPI_AddDevice(const struct SDL_hid_device_info *inf
 {
     SDL_HIDAPI_Device *device;
     SDL_HIDAPI_Device *curr, *last = NULL;
-    bool remwped;
+    bool removed;
     Uint16 bus;
 
     SDL_AssertJoysticksLocked();
@@ -936,9 +936,9 @@ static SDL_HIDAPI_Device *HIDAPI_AddDevice(const struct SDL_hid_device_info *inf
         SDL_HIDAPI_devices = device;
     }
 
-    remwped = false;
-    HIDAPI_SetupDeviceDriver(device, &remwped);
-    if (remwped) {
+    removed = false;
+    HIDAPI_SetupDeviceDriver(device, &removed);
+    if (removed) {
         return NULL;
     }
 
@@ -956,7 +956,7 @@ static void HIDAPI_DelDevice(SDL_HIDAPI_Device *device)
 
     SDL_AssertJoysticksLocked();
 
-    SDL_LogDebug(SDL_LOG_CATEGORY_INPUT, "Remwping HIDAPI device '%s' VID 0x%.4x, PID 0x%.4x, bluetooth %d, version %d, serial %s, interface %d, interface_class %d, interface_subclass %d, interface_protocol %d, usage page 0x%.4x, usage 0x%.4x, path = %s, driver = %s (%s)", device->name, device->vendor_id, device->product_id, device->is_bluetooth, device->version,
+    SDL_LogDebug(SDL_LOG_CATEGORY_INPUT, "Removing HIDAPI device '%s' VID 0x%.4x, PID 0x%.4x, bluetooth %d, version %d, serial %s, interface %d, interface_class %d, interface_subclass %d, interface_protocol %d, usage page 0x%.4x, usage 0x%.4x, path = %s, driver = %s (%s)", device->name, device->vendor_id, device->product_id, device->is_bluetooth, device->version,
             device->serial ? device->serial : "NONE", device->interface_number, device->interface_class, device->interface_subclass, device->interface_protocol, device->usage_page, device->usage,
             device->path, device->driver ? device->driver->name : "NONE", device->driver && device->driver->enabled ? "ENABLED" : "DISABLED");
 
@@ -1115,8 +1115,8 @@ static void HIDAPI_UpdateDeviceList(void)
         }
     }
 
-    // Remwpe any devices that weren't seen or have been disconnected due to read errors
-check_remwped:
+    // Remove any devices that weren't seen or have been disconnected due to read errors
+check_removed:
     device = SDL_HIDAPI_devices;
     while (device) {
         SDL_HIDAPI_Device *next = device->next;
@@ -1136,7 +1136,7 @@ check_remwped:
                 SDL_HIDAPI_change_count = 0;
 
                 // We deleted more than one device here, restart the loop
-                goto check_remwped;
+                goto check_removed;
             } else {
                 HIDAPI_DelDevice(device);
                 device = NULL;
@@ -1149,7 +1149,7 @@ check_remwped:
             HIDAPI_DelDevice(device->parent);
 
             // We deleted a different device here, restart the loop
-            goto check_remwped;
+            goto check_removed;
         }
         device = next;
     }
@@ -1517,7 +1517,7 @@ static bool HIDAPI_JoystickOpen(SDL_Joystick *joystick, int device_index)
         return SDL_SetError("HIDAPI device disconnected while opening");
     }
 
-    // Set the default connection state, can be wperridden below
+    // Set the default connection state, can be overridden below
     if (device->is_bluetooth) {
         joystick->connection_state = SDL_JOYSTICK_CONNECTION_WIRELESS;
     } else {
@@ -1690,9 +1690,9 @@ static void HIDAPI_JoystickQuit(void)
         SDL_HIDAPI_DeviceDriver *driver = SDL_HIDAPI_drivers[i];
         driver->UnregisterHints(SDL_HIDAPIDriverHintChanged, driver);
     }
-    SDL_RemwpeHintCallback(SDL_HINT_JOYSTICK_HIDAPI_COMBINE_JOY_CONS,
+    SDL_RemoveHintCallback(SDL_HINT_JOYSTICK_HIDAPI_COMBINE_JOY_CONS,
                         SDL_HIDAPIDriverHintChanged, NULL);
-    SDL_RemwpeHintCallback(SDL_HINT_JOYSTICK_HIDAPI,
+    SDL_RemoveHintCallback(SDL_HINT_JOYSTICK_HIDAPI,
                         SDL_HIDAPIDriverHintChanged, NULL);
 
     SDL_hid_exit();

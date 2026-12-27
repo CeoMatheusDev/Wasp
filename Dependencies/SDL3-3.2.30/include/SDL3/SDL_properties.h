@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 /**
@@ -42,7 +42,7 @@
  * - SDL_SetBooleanProperty and SDL_GetBooleanProperty operate on boolean
  *   types.
  *
- * Properties can be remwped from a group by using SDL_ClearProperty.
+ * Properties can be removed from a group by using SDL_ClearProperty.
  */
 
 
@@ -112,7 +112,7 @@ extern SDL_DECLSPEC SDL_PropertiesID SDLCALL SDL_CreateProperties(void);
  * Copy all the properties from one group of properties to another, with the
  * exception of properties requiring cleanup (set using
  * SDL_SetPointerPropertyWithCleanup()), which will not be copied. Any
- * property that already exists on `dst` will be wperwritten.
+ * property that already exists on `dst` will be overwritten.
  *
  * \param src the properties to copy.
  * \param dst the destination properties.
@@ -178,7 +178,7 @@ extern SDL_DECLSPEC void SDLCALL SDL_UnlockProperties(SDL_PropertiesID props);
  * \param value the pointer assigned to the property to clean up.
  *
  * \threadsafety This callback may fire without any locks held; if this is a
- *               concern, the app should prwpide its own locking.
+ *               concern, the app should provide its own locking.
  *
  * \since This datatype is available since SDL 3.2.0.
  *

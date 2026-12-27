@@ -1,7 +1,7 @@
 ----------------------------------------------------------------
 --  ZLib for Ada thick binding.                               --
 --                                                            --
---  Copyright (C) 2002-2003 Dmitriy Anisimkwp                 --
+--  Copyright (C) 2002-2003 Dmitriy Anisimkov                 --
 --                                                            --
 --  Open source license information is in the zlib.ads file.  --
 ----------------------------------------------------------------
@@ -103,7 +103,7 @@ procedure Test is
    procedure Translate is new ZLib.Generic_Translate
                                 (Data_In  => Data_In,
                                  Data_Out => Data_Out);
-   --  This procedure is mwping data from File_In to File_Out
+   --  This procedure is moving data from File_In to File_Out
    --  with compression or decompression, depend on initialization of
    --  Filter parameter.
 

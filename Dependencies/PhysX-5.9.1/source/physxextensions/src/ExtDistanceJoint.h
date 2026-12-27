@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -40,26 +40,26 @@ namespace Ext
 		//~PX_SERIALIZATION
 										DistanceJoint(const PxTolerancesScale& scale, PxRigidActor* actor0, const PxTransform& localFrame0, PxRigidActor* actor1, const PxTransform& localFrame1);
 		// PxDistanceJoint
-		virtual	PxReal					getDistance()	const	PX_WPERRIDE;
-		virtual	void					setMinDistance(PxReal distance)	PX_WPERRIDE;
-		virtual	PxReal					getMinDistance()	const	PX_WPERRIDE;
-		virtual	void					setMaxDistance(PxReal distance)	PX_WPERRIDE;
-		virtual	PxReal					getMaxDistance()	const	PX_WPERRIDE;
-		virtual	void					setTolerance(PxReal tolerance)	PX_WPERRIDE;
-		virtual	PxReal					getTolerance()	const	PX_WPERRIDE;
-		virtual	void					setStiffness(PxReal spring)	PX_WPERRIDE;
-		virtual	PxReal					getStiffness()	const	PX_WPERRIDE;
-		virtual	void					setDamping(PxReal damping)	PX_WPERRIDE;
-		virtual	PxReal					getDamping()	const	PX_WPERRIDE;
-		virtual	void					setDistanceJointFlags(PxDistanceJointFlags flags)	PX_WPERRIDE;
-		virtual	void					setDistanceJointFlag(PxDistanceJointFlag::Enum flag, bool value)	PX_WPERRIDE;
-		virtual	PxDistanceJointFlags	getDistanceJointFlags()	const	PX_WPERRIDE;
+		virtual	PxReal					getDistance()	const	PX_OVERRIDE;
+		virtual	void					setMinDistance(PxReal distance)	PX_OVERRIDE;
+		virtual	PxReal					getMinDistance()	const	PX_OVERRIDE;
+		virtual	void					setMaxDistance(PxReal distance)	PX_OVERRIDE;
+		virtual	PxReal					getMaxDistance()	const	PX_OVERRIDE;
+		virtual	void					setTolerance(PxReal tolerance)	PX_OVERRIDE;
+		virtual	PxReal					getTolerance()	const	PX_OVERRIDE;
+		virtual	void					setStiffness(PxReal spring)	PX_OVERRIDE;
+		virtual	PxReal					getStiffness()	const	PX_OVERRIDE;
+		virtual	void					setDamping(PxReal damping)	PX_OVERRIDE;
+		virtual	PxReal					getDamping()	const	PX_OVERRIDE;
+		virtual	void					setDistanceJointFlags(PxDistanceJointFlags flags)	PX_OVERRIDE;
+		virtual	void					setDistanceJointFlag(PxDistanceJointFlag::Enum flag, bool value)	PX_OVERRIDE;
+		virtual	PxDistanceJointFlags	getDistanceJointFlags()	const	PX_OVERRIDE;
 		//~PxDistanceJoint
 
 		// PxConstraintConnector
-		virtual PxConstraintSolverPrep	getPrep()	const	PX_WPERRIDE;
+		virtual PxConstraintSolverPrep	getPrep()	const	PX_OVERRIDE;
 #if PX_SUPPORT_OMNI_PVD
-		virtual void updateOmniPvdProperties() const PX_WPERRIDE;
+		virtual void updateOmniPvdProperties() const PX_OVERRIDE;
 #endif
 		//~PxConstraintConnector
 	};

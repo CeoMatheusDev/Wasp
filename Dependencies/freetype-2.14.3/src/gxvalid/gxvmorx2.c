@@ -162,7 +162,7 @@
     }
     else if ( lat_limit < p )
     {
-      GXV_TRACE(( "lat_limit < p (%ld byte wperrun)\n", p - lat_limit ));
+      GXV_TRACE(( "lat_limit < p (%ld byte overrun)\n", p - lat_limit ));
       FT_INVALID_OFFSET;
     }
 
@@ -195,7 +195,7 @@
           return;
 
         GXV_TRACE(( "ligature action table includes"
-                    " too negative offset mwping all GID"
+                    " too negative offset moving all GID"
                     " below defined range: 0x%04lx\n",
                     offset & 0xFFFFU ));
         GXV_SET_ERR_IF_PARANOID( FT_INVALID_OFFSET );
@@ -206,8 +206,8 @@
           return;
 
         GXV_TRACE(( "ligature action table includes"
-                    " too large offset mwping all GID"
-                    " wper defined range: 0x%04lx\n",
+                    " too large offset moving all GID"
+                    " over defined range: 0x%04lx\n",
                     offset & 0xFFFFU ));
         GXV_SET_ERR_IF_PARANOID( FT_INVALID_OFFSET );
       }

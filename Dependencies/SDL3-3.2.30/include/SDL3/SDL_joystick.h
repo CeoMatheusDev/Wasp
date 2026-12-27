@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 /**
@@ -29,7 +29,7 @@
  * instead.
  *
  * The term "instance_id" is the current instantiation of a joystick device in
- * the system, if the joystick is remwped and then re-inserted then it will
+ * the system, if the joystick is removed and then re-inserted then it will
  * get a new instance_id, instance_id's are monotonically increasing
  * identifiers of a joystick plugged in.
  *
@@ -38,7 +38,7 @@
  * joysticks will not be able to supply this information.
  *
  * SDL_GUID is used as a stable 128-bit identifier for a joystick device that
- * does not change wper time. It identifies class of the device (a X360 wired
+ * does not change over time. It identifies class of the device (a X360 wired
  * controller for example). This identifier is platform dependent.
  *
  * In order to use these functions, SDL_Init() must have been called with the
@@ -631,7 +631,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_SendJoystickVirtualSensorData(SDL_Joystick 
 /**
  * Get the properties associated with a joystick.
  *
- * The following read-only properties are prwpided by SDL:
+ * The following read-only properties are provided by SDL:
  *
  * - `SDL_PROP_JOYSTICK_CAP_MONO_LED_BOOLEAN`: true if this joystick has an
  *   LED that has adjustable brightness
@@ -856,7 +856,7 @@ extern SDL_DECLSPEC SDL_JoystickID SDLCALL SDL_GetJoystickID(SDL_Joystick *joyst
  * Get the number of general axis controls on a joystick.
  *
  * Often, the directional pad on a game controller will either look like 4
- * separate buttons or a PWP hat, and not axes, but all of this is up to the
+ * separate buttons or a POV hat, and not axes, but all of this is up to the
  * device and platform.
  *
  * \param joystick an SDL_Joystick structure containing joystick information.
@@ -894,10 +894,10 @@ extern SDL_DECLSPEC int SDLCALL SDL_GetNumJoystickAxes(SDL_Joystick *joystick);
 extern SDL_DECLSPEC int SDLCALL SDL_GetNumJoystickBalls(SDL_Joystick *joystick);
 
 /**
- * Get the number of PWP hats on a joystick.
+ * Get the number of POV hats on a joystick.
  *
  * \param joystick an SDL_Joystick structure containing joystick information.
- * \returns the number of PWP hats on success or -1 on failure; call
+ * \returns the number of POV hats on success or -1 on failure; call
  *          SDL_GetError() for more information.
  *
  * \since This function is available since SDL 3.2.0.
@@ -1028,7 +1028,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_GetJoystickAxisInitialState(SDL_Joystick *j
 extern SDL_DECLSPEC bool SDLCALL SDL_GetJoystickBall(SDL_Joystick *joystick, int ball, int *dx, int *dy);
 
 /**
- * Get the current state of a PWP hat on a joystick.
+ * Get the current state of a POV hat on a joystick.
  *
  * The returned value will be one of the `SDL_HAT_*` values.
  *

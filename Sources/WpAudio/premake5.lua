@@ -16,7 +16,7 @@ project "WpAudio"
 
 	includedirs {
 		-- Dependencies
-		dependdir .. "soloud/include",
+		dependdir .. "soloud-2020.02/include",
 
 		-- WaspEngine SDK
 		"%{wks.location}/Sources/WpDebug/include",

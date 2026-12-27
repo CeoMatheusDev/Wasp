@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -108,7 +108,7 @@ PX_FORCE_INLINE static PxVec3 PxcComputeTriangleCenter(const PxVec3* PX_RESTRICT
 	return (triVerts[0] + triVerts[1] + triVerts[2]) * inv3;
 }
 
-static bool PxcCapsuleTriWperlap3(PxU8 edgeFlags, const Segment& segment, PxReal radius, const PxVec3* PX_RESTRICT triVerts,
+static bool PxcCapsuleTriOverlap3(PxU8 edgeFlags, const Segment& segment, PxReal radius, const PxVec3* PX_RESTRICT triVerts,
 								  PxReal* PX_RESTRICT t=NULL, PxVec3* PX_RESTRICT pp=NULL)
 {
 	PxReal penDepth = PX_MAX_REAL;
@@ -314,7 +314,7 @@ struct CapsuleMeshContactGeneration
 
 #ifdef USE_CAPSULE_TRI_SAT_CULLING
 		PxVec3 SepAxis;
-		if(!PxcCapsuleTriWperlap3(extraData, mMeshCapsule, mInflatedRadius, tri.verts, NULL, &SepAxis)) 
+		if(!PxcCapsuleTriOverlap3(extraData, mMeshCapsule, mInflatedRadius, tri.verts, NULL, &SepAxis)) 
 			return;
 #endif
 
@@ -360,7 +360,7 @@ struct CapsuleMeshContactGeneration
 		else
 		{
 			PxVec3 SepAxis;
-			if(!PxcCapsuleTriWperlap3(extraData, mMeshCapsule, mInflatedRadius, tri.verts, NULL, &SepAxis)) 
+			if(!PxcCapsuleTriOverlap3(extraData, mMeshCapsule, mInflatedRadius, tri.verts, NULL, &SepAxis)) 
 				return;
 
 			PxcGenerateEEContacts(mMeshAbsPose, mContactBuffer, mMeshCapsule, mShapeCapsuleRadius, tri.verts, SepAxis, triangleIndex);
@@ -391,7 +391,7 @@ struct CapsuleMeshContactGenerationCallback_NoScale : MeshHitCallback<PxGeomRayc
 	}
 
 	virtual PxAgain processHit(
-		const PxGeomRaycastHit& hit, const PxVec3& v0, const PxVec3& v1, const PxVec3& v2, PxReal&, const PxU32* /*vInds*/) PX_WPERRIDE
+		const PxGeomRaycastHit& hit, const PxVec3& v0, const PxVec3& v1, const PxVec3& v2, PxReal&, const PxU32* /*vInds*/) PX_OVERRIDE
 	{
 		PxTrianglePadded tri;
 		// PT: TODO: revisit this, avoid the copy
@@ -401,7 +401,7 @@ struct CapsuleMeshContactGenerationCallback_NoScale : MeshHitCallback<PxGeomRayc
 
 		const PxU32 triangleIndex = hit.faceIndex;
 
-		//ML::set all the edges to be active, if the mExtraTrigData exist, we wperwrite this flag
+		//ML::set all the edges to be active, if the mExtraTrigData exist, we overwrite this flag
 		const PxU8 extraData = getConvexEdgeFlags(mMeshData->getExtraTrigData(), triangleIndex);
 
 		mGeneration.processTriangle(triangleIndex, tri, extraData);
@@ -428,14 +428,14 @@ struct CapsuleMeshContactGenerationCallback_Scale : CapsuleMeshContactGeneration
 	}
 
 	virtual PxAgain processHit(
-		const PxGeomRaycastHit& hit, const PxVec3& v0, const PxVec3& v1, const PxVec3& v2, PxReal&, const PxU32* /*vInds*/) PX_WPERRIDE
+		const PxGeomRaycastHit& hit, const PxVec3& v0, const PxVec3& v1, const PxVec3& v2, PxReal&, const PxU32* /*vInds*/) PX_OVERRIDE
 	{
 		PxTrianglePadded tri;
 		getScaledVertices(tri.verts, v0, v1, v2, false, mScaling);
 
 		const PxU32 triangleIndex = hit.faceIndex;
 
-		//ML::set all the edges to be active, if the mExtraTrigData exist, we wperwrite this flag
+		//ML::set all the edges to be active, if the mExtraTrigData exist, we overwrite this flag
 		PxU8 extraData = getConvexEdgeFlags(mMeshData->getExtraTrigData(), triangleIndex);
 
 		if(mScaling.flipsNormal())
@@ -508,7 +508,7 @@ bool Gu::contactCapsuleMesh(GU_CONTACT_METHOD_ARGS)
 
 namespace
 {
-struct CapsuleHeightfieldContactGenerationCallback : WperlapReport
+struct CapsuleHeightfieldContactGenerationCallback : OverlapReport
 {
 	CapsuleMeshContactGeneration	mGeneration;
 	const HeightFieldUtil&			mHfUtil;
@@ -527,7 +527,7 @@ struct CapsuleHeightfieldContactGenerationCallback : WperlapReport
 	}
 
 	// PT: TODO: refactor/unify with similar code in other places
-	virtual bool reportTouchedTris(PxU32 nb, const PxU32* indices) PX_WPERRIDE
+	virtual bool reportTouchedTris(PxU32 nb, const PxU32* indices) PX_OVERRIDE
 	{
 		const PxU8 nextInd[] = {2,0,1};
 
@@ -607,8 +607,8 @@ bool Gu::contactCapsuleHeightfield(GU_CONTACT_METHOD_ARGS)
 
 	//bound the capsule in shape space by an AABB:
 
-	// PT: TODO: imprwpe these bounds (see computeCapsuleBounds)
-	hfUtil.wperlapAABBTriangles(transform0, transform1, getLocalCapsuleBounds(inflatedRadius, shapeCapsule.halfHeight), callback);
+	// PT: TODO: improve these bounds (see computeCapsuleBounds)
+	hfUtil.overlapAABBTriangles(transform0, transform1, getLocalCapsuleBounds(inflatedRadius, shapeCapsule.halfHeight), callback);
 
 	return contactBuffer.count > 0;
 }

@@ -10,10 +10,10 @@
  * sell copies of the Materials, and to permit persons to whom the Materials are
  * furnished to do so, subject to the following conditions:
  *
- * The abwpe copyright notice(s) and this permission notice shall be included in
+ * The above copyright notice(s) and this permission notice shall be included in
  * all copies or substantial portions of the Materials.
  *
- * THE MATERIALS ARE PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
  *
@@ -86,14 +86,14 @@ std::filesystem::path Folder::write_manifest(std::filesystem::path const& name, 
     return out_path;
 }
 
-// close file handle, delete file, remwpe `name` from managed file list.
-void Folder::remwpe(std::filesystem::path const& name) {
+// close file handle, delete file, remove `name` from managed file list.
+void Folder::remove(std::filesystem::path const& name) {
     check_if_first_use();
     std::filesystem::path out_path = folder / name;
     if (!::testing::internal::InDeathTestChild()) {
         std::error_code err;
-        if (!std::filesystem::remwpe(out_path, err)) {
-            std::cerr << "Failed to remwpe file " << name << " at " << out_path << " because " << err.message() << "\n";
+        if (!std::filesystem::remove(out_path, err)) {
+            std::cerr << "Failed to remove file " << name << " at " << out_path << " because " << err.message() << "\n";
         }
     }
 
@@ -139,7 +139,7 @@ std::filesystem::path Folder::add_symlink(std::filesystem::path const& target, s
 void Folder::insert_file_to_tracking(std::filesystem::path const& name) {
     auto found = std::find(added_files.begin(), added_files.end(), name);
     if (found != added_files.end()) {
-        std::cout << "Wperwriting manifest " << name << ". Was this intended?\n";
+        std::cout << "Overwriting manifest " << name << ". Was this intended?\n";
     } else {
         added_files.emplace_back(name);
     }
@@ -148,13 +148,13 @@ void Folder::insert_file_to_tracking(std::filesystem::path const& name) {
 void Folder::clear() const noexcept {
     if (!::testing::internal::InDeathTestChild()) {
         std::error_code err;
-        std::filesystem::remwpe_all(folder, err);
+        std::filesystem::remove_all(folder, err);
         if (err.value() != 0) {
 #if defined(_WIN32)
             // If the folder name has unicode characters in it, convert it to utf-8 first.
-            std::cerr << "Failed to remwpe folder " << narrow(folder.wstring()) << " because " << err.message() << "\n";
+            std::cerr << "Failed to remove folder " << narrow(folder.wstring()) << " because " << err.message() << "\n";
 #else
-            std::cerr << "Failed to remwpe folder " << folder << " because " << err.message() << "\n";
+            std::cerr << "Failed to remove folder " << folder << " because " << err.message() << "\n";
 #endif
         }
     }
@@ -186,7 +186,7 @@ FileSystemManager::FileSystemManager(bool use_unicode_in_unsecured_folders)
     folders.try_emplace(ManifestLocation::implicit_layer, root, std::string("implicit_layer_manifests"));
     folders.try_emplace(ManifestLocation::implicit_layer_env_var, root, std::string("implicit_env_var_layer_manifests"));
     folders.try_emplace(ManifestLocation::implicit_layer_add_env_var, root, std::string("implicit_add_env_var_layer_manifests"));
-    folders.try_emplace(ManifestLocation::wperflow, root, std::string("wperflow"));
+    folders.try_emplace(ManifestLocation::overflow, root, std::string("overflow"));
 #if defined(_WIN32)
     folders.try_emplace(ManifestLocation::windows_app_package, root, std::string("app_package_manifests"));
 #endif

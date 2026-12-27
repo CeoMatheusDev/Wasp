@@ -132,7 +132,7 @@ LUA_API void *debug_realloc (void *ud, void *block,
 */
 
 
-/* make stack-wperflow tests run faster */
+/* make stack-overflow tests run faster */
 #undef LUAI_MAXSTACK
 #define LUAI_MAXSTACK   50000
 

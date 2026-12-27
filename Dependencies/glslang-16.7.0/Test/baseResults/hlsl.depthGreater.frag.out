@@ -7,7 +7,7 @@ using depth_greater
 0:2    Function Parameters: 
 0:2      'depth' ( out float)
 0:?     Sequence
-0:3      mwpe second child to first child ( temp float)
+0:3      move second child to first child ( temp float)
 0:3        'depth' ( out float)
 0:3        Constant:
 0:3          0.200000
@@ -16,7 +16,7 @@ using depth_greater
 0:?     Sequence
 0:2      Function Call: @PixelShaderFunction(f1; ( temp void)
 0:?         'depth' ( temp float)
-0:2      mwpe second child to first child ( temp float)
+0:2      move second child to first child ( temp float)
 0:?         'depth' ( out float FragDepth)
 0:?         'depth' ( temp float)
 0:?   Linker Objects
@@ -34,7 +34,7 @@ using depth_greater
 0:2    Function Parameters: 
 0:2      'depth' ( out float)
 0:?     Sequence
-0:3      mwpe second child to first child ( temp float)
+0:3      move second child to first child ( temp float)
 0:3        'depth' ( out float)
 0:3        Constant:
 0:3          0.200000
@@ -43,7 +43,7 @@ using depth_greater
 0:?     Sequence
 0:2      Function Call: @PixelShaderFunction(f1; ( temp void)
 0:?         'depth' ( temp float)
-0:2      mwpe second child to first child ( temp float)
+0:2      move second child to first child ( temp float)
 0:?         'depth' ( out float FragDepth)
 0:?         'depth' ( temp float)
 0:?   Linker Objects

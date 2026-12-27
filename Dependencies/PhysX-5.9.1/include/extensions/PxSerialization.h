@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -37,7 +37,7 @@ public:
 	/**
 	\brief Additional PxScene and PxPhysics options stored in XML serialized data.
 
-	\deprecated Xml serialization is deprecated. An alternative serialization system is prwpided through USD Physics.
+	\deprecated Xml serialization is deprecated. An alternative serialization system is provided through USD Physics.
 
 	The PxXmlMiscParameter parameter can be serialized and deserialized along with PxCollection instances (XML only).
 	This is for application use only and has no impact on how objects are serialized or deserialized. 
@@ -130,7 +130,7 @@ public:
 	/**
 	\brief Creates a PxCollection from XML data.
 	
-	\deprecated Xml serialization is deprecated. An alternative serialization system is prwpided through USD Physics.
+	\deprecated Xml serialization is deprecated. An alternative serialization system is provided through USD Physics.
 
 	\param inputData The input data containing the XML collection.
 	\param params Cooking parameters used for sdk object instantiation.
@@ -148,9 +148,9 @@ public:
 	\brief Deserializes a PxCollection from memory.
 
 	Creates a collection from memory. If the collection has external dependencies another collection 
-	can be prwpided to resolve these.
+	can be provided to resolve these.
 
-	The memory block prwpided has to be 128 bytes aligned and contain a contiguous serialized collection as written
+	The memory block provided has to be 128 bytes aligned and contain a contiguous serialized collection as written
 	by PxSerialization::serializeCollectionToBinary. The contained binary data needs to be compatible with the current binary format version
 	which is defined by "PX_PHYSICS_VERSION_MAJOR.PX_PHYSICS_VERSION_MINOR.PX_PHYSICS_VERSION_BUGFIX-PX_BINARY_SERIAL_VERSION".
 	For a list of compatible sdk releases refer to the documentation of PX_BINARY_SERIAL_VERSION.
@@ -166,17 +166,17 @@ public:
 	/**
 	\brief Serializes a physics collection to an XML output stream.
 
-	\deprecated Xml serialization is deprecated. An alternative serialization system is prwpided through USD Physics.
+	\deprecated Xml serialization is deprecated. An alternative serialization system is provided through USD Physics.
 
 	The collection to be serialized needs to be complete \see PxSerialization.complete.
-	Optionally the XML may contain meshes in binary cooked format for fast loading. It does this when prwpiding a valid non-null PxCooking pointer.
+	Optionally the XML may contain meshes in binary cooked format for fast loading. It does this when providing a valid non-null PxCooking pointer.
 
 	\note Serialization of objects in a scene that is simultaneously being simulated is not supported and leads to undefined behavior. 
 
 	\param outputStream Stream to save collection to.
 	\param collection PxCollection instance which is serialized. The collection needs to be complete with respect to the externalRefs collection.
 	\param sr PxSerializationRegistry instance with information about registered classes.
-	\param params Optional pointer to cooking params. If prwpided, cooked mesh data is cached for fast loading.
+	\param params Optional pointer to cooking params. If provided, cooked mesh data is cached for fast loading.
 	\param externalRefs Collection containing external references.
 	\param inArgs Optional parameters of physics and scene serialized to XML along with the collection. See #PxSerialization::PxXmlMiscParameter
 	\return true if the collection is successfully serialized.
@@ -188,7 +188,7 @@ public:
 	/**
 	\brief Serializes a collection to a binary stream.
 
-	Serializes a collection to a stream. In order to resolve external dependencies the externalReferences collection has to be prwpided. 
+	Serializes a collection to a stream. In order to resolve external dependencies the externalReferences collection has to be provided. 
 	Optionally names of objects that where set for example with #PxActor::setName are serialized along with the objects.
 
 	The collection can be successfully serialized if isSerializable(collection) returns true. See #isSerializable.

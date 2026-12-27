@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -125,9 +125,9 @@ namespace physx
 				PX_CUDA_CALLABLE
 				// adds a new point (the difference of the shapes support points in a given direction)
 				// to the simplex. returns the projection of the difference of the support points on
-				// the direction. positive values mean a gap, negative - an wperlap. FLT_MAX signals
+				// the direction. positive values mean a gap, negative - an overlap. FLT_MAX signals
 				// to finalize the algorithm. mIteration > MAX_ITERATIONS indicate that the algorithm
-				// got stuck. most likely adding several same points wper and wper, but unable to
+				// got stuck. most likely adding several same points over and over, but unable to
 				// finish because of the floating point precision problems
 				PxReal addPoint(const PxVec3& dir)
 				{
@@ -450,8 +450,8 @@ namespace physx
 
 				PX_CUDA_CALLABLE
 				// adds a new point (the difference of the shapes support points in a given direction)
-				// to the polytope. remwpes all faces below the new point, keeps the track of open edges
-				// created by the face remwpal, and then creates a fan of new faces each containing the
+				// to the polytope. removes all faces below the new point, keeps the track of open edges
+				// created by the face removal, and then creates a fan of new faces each containing the
 				// new point and one of the open edges. returns the projection of the difference of the
 				// support points on the direction. FLT_MAX signals to finalize the algorithm.
 				PxReal addPoint(const PxVec3& dir)

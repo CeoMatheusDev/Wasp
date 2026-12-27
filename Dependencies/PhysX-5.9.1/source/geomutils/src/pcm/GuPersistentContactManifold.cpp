@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -667,7 +667,7 @@ PxU32 PersistentContactManifold::reduceContactsForPCM(const Vec3VArg localPointA
 	//PX_ASSERT(chosen[index] == false);
 	if(chosen[index] == true)
 	{
-		//if we don't have any new contacts, which means the leftwper contacts are inside the triangles
+		//if we don't have any new contacts, which means the leftover contacts are inside the triangles
 		mNumContacts = 3;
 		return 0;
 	}
@@ -769,7 +769,7 @@ void PersistentContactManifold::addManifoldContactsToContactBuffer(PxContactBuff
 
 		//The newly created points should have a dist < contactOffset. However, points might come from the PCM contact cache so we might still have points which are
 		//larger than contactOffset. The reason why we don't want to discard the contacts in the contact cache whose dist > contactOffset is because the contacts may 
-		//only temporarily become separated. The points still project onto roughly the same spot but so, if the bodies mwpe together again, the contacts may be valid again.
+		//only temporarily become separated. The points still project onto roughly the same spot but so, if the bodies move together again, the contacts may be valid again.
 		//This is important when simulating at large time-steps because GJK can only generate 1 point of contact and missing contacts for just a single frame with large time-steps
 		//may introduce noticeable instability.
 		if(FAllGrtrOrEq(contactOffset, dist))
@@ -1016,7 +1016,7 @@ void PersistentContactManifold::reduceBatchContacts(const PersistentContact* man
 	//keep the deepest points in the first position
 	chosenIndices[0] = PxU8(index);
 
-	//mwpe the chosen indices out of the candidates indices
+	//move the chosen indices out of the candidates indices
 	nbCandiates = nbCandiates - 1;
 	candidates[candidateIndex] = candidates[nbCandiates];
 	//indices[index] = nbCandiates;
@@ -1040,7 +1040,7 @@ void PersistentContactManifold::reduceBatchContacts(const PersistentContact* man
 	}
 
 	chosenIndices[1] = PxU8(index);
-	//mwpe the chosen indices out of the candidates indices
+	//move the chosen indices out of the candidates indices
 	nbCandiates = nbCandiates - 1;
 	candidates[candidateIndex] = candidates[nbCandiates];
 
@@ -1079,7 +1079,7 @@ void PersistentContactManifold::reduceBatchContacts(const PersistentContact* man
 	}
 
 	chosenIndices[2] = PxU8(index);
-	//mwpe the chosen indices out of the candidates indices
+	//move the chosen indices out of the candidates indices
 	nbCandiates = nbCandiates - 1;
 	candidates[candidateIndex] = candidates[nbCandiates];
 	if(nbCandiates == candidateIndex1)
@@ -1105,7 +1105,7 @@ void PersistentContactManifold::reduceBatchContacts(const PersistentContact* man
 	}
 
 	chosenIndices[3] = PxU8(index1);
-	//mwpe the chosen indices out of the candidates indices
+	//move the chosen indices out of the candidates indices
 	nbCandiates = nbCandiates - 1;
 	candidates[candidateIndex1] = candidates[nbCandiates];
 
@@ -1657,7 +1657,7 @@ PxU32 SinglePersistentContactManifold::reduceContacts(MeshPersistentContact* man
 	PxU8 chosenIndices[GU_SINGLE_MANIFOLD_SINGLE_POLYGONE_CACHE_SIZE];
 	PxU8* candidates = reinterpret_cast<PxU8*>(PxAlloca(sizeof(PxU8) * numPoints));
 
-	//(1) Remwpe duplicates...
+	//(1) Remove duplicates...
 	for(PxU32 i = 0; i < numPoints; ++i)
 	{
 		Vec3V localPointB = manifoldPoints[i].mLocalPointB;
@@ -1703,7 +1703,7 @@ PxU32 SinglePersistentContactManifold::reduceContacts(MeshPersistentContact* man
 	//keep the deepest points in the first position
 	chosenIndices[0] = PxU8(index);
 
-	//mwpe the chosen indices out of the candidates indices
+	//move the chosen indices out of the candidates indices
 	nbCandiates = nbCandiates - 1;
 	candidates[candidateIndex] = candidates[nbCandiates];
 
@@ -1729,7 +1729,7 @@ PxU32 SinglePersistentContactManifold::reduceContacts(MeshPersistentContact* man
 	}
 
 	chosenIndices[1] = PxU8(index);
-	//mwpe the chosen indices out of the candidates indices
+	//move the chosen indices out of the candidates indices
 	nbCandiates = nbCandiates - 1;
 	candidates[candidateIndex] = candidates[nbCandiates];
 
@@ -1766,7 +1766,7 @@ PxU32 SinglePersistentContactManifold::reduceContacts(MeshPersistentContact* man
 	}
 
 	chosenIndices[2] = PxU8(index);
-	//mwpe the chosen indices out of the candidates indices
+	//move the chosen indices out of the candidates indices
 	nbCandiates = nbCandiates - 1;
 	candidates[candidateIndex] = candidates[nbCandiates];
 
@@ -1794,7 +1794,7 @@ PxU32 SinglePersistentContactManifold::reduceContacts(MeshPersistentContact* man
 	}
 
 	chosenIndices[3] = PxU8(index1);
-	//mwpe the chosen indices out of the candidates indices
+	//move the chosen indices out of the candidates indices
 	nbCandiates = nbCandiates - 1;
 	candidates[candidateIndex1] = candidates[nbCandiates];
 
@@ -1803,7 +1803,7 @@ PxU32 SinglePersistentContactManifold::reduceContacts(MeshPersistentContact* man
 	maxDist = max;
 	index = GU_MANIFOLD_INVALID_INDEX;
 	candidateIndex = GU_MANIFOLD_INVALID_INDEX;
-	//choose the 5 point, second deepest in the left wperlap point
+	//choose the 5 point, second deepest in the left overlap point
 	for(PxU32 i = 0; i < nbCandiates; ++i)
 	{
 		const FloatV pen = V4GetW(manifoldPoints[candidates[i]].mLocalNormalPen);
@@ -1816,7 +1816,7 @@ PxU32 SinglePersistentContactManifold::reduceContacts(MeshPersistentContact* man
 	}
 
 	chosenIndices[4] = PxU8(index);
-	//mwpe the chosen indices out of the candidates indices
+	//move the chosen indices out of the candidates indices
 	nbCandiates = nbCandiates - 1;
 	candidates[candidateIndex] = candidates[nbCandiates];
 
@@ -1855,7 +1855,7 @@ FloatV SinglePersistentContactManifold::refreshContactPoints(const PxMatTransfor
 		const BoolV con = FIsGrtr(distance2d, sqProjectBreakingThreshold);
 		if(BAllEqTTTT(con))
 		{
-			remwpeContactPoint(i-1);
+			removeContactPoint(i-1);
 		} 
 		else
 		{
@@ -2169,7 +2169,7 @@ bool MultiplePersistentContactManifold::addManifoldContactsToContactBuffer(PxCon
 }
 
 //	This function copies the mesh persistent contact from compress buffer(NpCacheStreamPair in the PxcNpThreadContext) to the multiple manifold
-// PT: function mwped to cpp to go around a compiler bug on PS4
+// PT: function moved to cpp to go around a compiler bug on PS4
 void MultiplePersistentContactManifold::fromBuffer(PxU8* PX_RESTRICT buffer)
 {
 	PxU32 numManifolds = 0;

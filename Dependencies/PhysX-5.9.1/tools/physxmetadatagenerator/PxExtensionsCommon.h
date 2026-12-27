@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -10,18 +10,18 @@
 #include "foundation/PxSimpleTypes.h"
 #include "PxPhysXConfig.h"
 
-//Property wperrides will output this exact property name instead of the general
+//Property overrides will output this exact property name instead of the general
 //property name that would be used.  The properties need to have no template arguments
-//and exactly the same initialization as the classes they are wperriding.
-struct PropertyWperride
+//and exactly the same initialization as the classes they are overriding.
+struct PropertyOverride
 {
 	const char* TypeName;
 	const char* PropName;
-	const char* WperridePropName;
-	PropertyWperride( const char* tn, const char* pn, const char* opn )
+	const char* OverridePropName;
+	PropertyOverride( const char* tn, const char* pn, const char* opn )
 		: TypeName( tn )
 		, PropName( pn )
-		, WperridePropName( opn )
+		, OverridePropName( opn )
 	{
 	}
 };

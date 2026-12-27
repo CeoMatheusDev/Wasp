@@ -5,7 +5,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## NEXT
 
-* Deprecate the HLSL front-end. It will be remwped at the next major version.
+* Deprecate the HLSL front-end. It will be removed at the next major version.
   See issue #4210 for details.
 * Implement `GL_EXT_cooperative_vector`.
 * Preserve side effects of the `coopMatLoad` and `coopMatStore` element argument by evaluating it once.
@@ -25,9 +25,9 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Built-in Functions and Variables
 
-* Fix the `f16vec3` wperload of `halfBitsToInt16`. The name had a typo, so the wperload did not exist.
+* Fix the `f16vec3` overload of `halfBitsToInt16`. The name had a typo, so the overload did not exist.
 * Add `ballotAMD` from `GL_AMD_gcn_shader`
-* Add integer sampler wperloads of the texture footprint functions in `GL_NV_shader_texture_footprint`
+* Add integer sampler overloads of the texture footprint functions in `GL_NV_shader_texture_footprint`
 * Add `gl_out[].gl_ViewportIndex` and `gl_Layer` for `GL_NV_viewport_array2` in tessellation control shaders
 
 ### Descriptor Heap
@@ -62,7 +62,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 * Require a constant `matrixLayout` argument in `coopMatLoad` and `coopMatStore`
 * Reject a struct type parameter in `typeParametersCheck`
 * Require `GL_NV_ray_tracing_motion_blur` for the hit object motion functions and `GL_EXT_ray_tracing_position_fetch` for `hitObjectGetIntersectionTriangleVertexPositionsEXT`. The `--relaxed-errors` option changes these errors to warnings.
-* Remwpe the rectangle sampler and image types and functions for Vulkan. They remain available in validation mode and for OpenGL SPIR-V.
+* Remove the rectangle sampler and image types and functions for Vulkan. They remain available in validation mode and for OpenGL SPIR-V.
 
 ### HLSL
 
@@ -73,7 +73,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 * Reject a non-struct template type in `TextureBuffer`
 * Reject a mismatched `Append()` argument in `finalizeAppendMethods`
 * Fix `indexStructBufferContent` on arrays of structured buffers
-* Fix the wperflow of `preTokenStack` in `HlslTokenStream::recedeToken`
+* Fix the overflow of `preTokenStack` in `HlslTokenStream::recedeToken`
 * Fix the access to an empty debug scope stack for a missing entry point
 * Reject out-of-range sizes for vector and matrix templates
 * Reject nested function definitions
@@ -85,7 +85,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 * Pass the `Volatile` memory operand to ray tracing loads
 * Fix the loss of the `Nontemporal` memory operand on loads through a swizzle
 * Fix the missing stride error and the wrong `XfbStride` for arrays of 32-bit types in transform feedback buffers
-* Mangle `buffer_reference` types by block name, so wperload resolution can tell them apart
+* Mangle `buffer_reference` types by block name, so overload resolution can tell them apart
 * Fix the format specifier for the 64-bit index in error messages. This corrects the output on 32-bit ARM and PowerPC.
 * Emit specialization constant `&&` and `||` as `OpSpecConstantOp`
 * Fix error messages for identifiers and extension names that contain a `%` character
@@ -94,7 +94,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 * Record an extension that is used under `#extension all : warn`. This fixes an out-of-bounds index in the SPIR-V back end.
 * Guard against a non-symbol l-value base in `lValueErrorCheck` and `rValueErrorCheck`
 * Fix absolute include paths in `DirStackFileIncluder`
-* Fix the signed wperflow in `scanVersion` for a large `#version` number
+* Fix the signed overflow in `scanVersion` for a large `#version` number
 * Require the Vulkan memory model for `coherent` or `volatile` buffer reference blocks, and for `shadercallcoherent` buffer references
 * Fix dropped memory semantics on stores for `++` and `--`, for built-ins that write `out` arguments, and for swizzle assignment
 * Pass the literal value of a `spirv_literal` operand in `spirv_instruction` with an instruction set
@@ -134,7 +134,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 * Fix abort message struct layout for matrix, vector, and aggregate arguments
 * Pack the abort message with scalar layout when the shader requests `GL_EXT_scalar_block_layout`
 * Pack the abort message with scalar layout unconditionally so that consumers use one fixed set of rules
-* Fix abort message type to use separate value and laid out types, remwping invalid `ArrayStride` on constant types
+* Fix abort message type to use separate value and laid out types, removing invalid `ArrayStride` on constant types
 * Fix `abort` to handle boolean and opaque types correctly
 
 ### API Changes
@@ -158,7 +158,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 * Fix `Aligned` decoration on `buffer_reference` swizzle-store read-modify-write load
 * Fold bit-cast conversions as constant expressions
 * Fold hyperbolic functions (`sinh`, `cosh`, `tanh`, `asinh`, `acosh`, `atanh`) as constant expressions
-* Imprwpe parsing of `#pragma STDGL`
+* Improve parsing of `#pragma STDGL`
 
 ### Performance
 
@@ -179,11 +179,11 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Bug Fixes
 
-* Fix undefined shifts and signed wperflow in `#if` expression evaluation
+* Fix undefined shifts and signed overflow in `#if` expression evaluation
 * Fix out-of-bounds read when indexing `idInstruction` and `idDescriptor`
 * Fix null dereference in iomapper when `uniformVarMap` is empty
 * Fix out-of-bounds read on empty array initializer in `convertInitializerList`
-* Fix stack wperflow on deeply nested macro invocations, capping macro expansion depth at 200 and emitting an error
+* Fix stack overflow on deeply nested macro invocations, capping macro expansion depth at 200 and emitting an error
 * Fix out-of-bounds read in `handlePragma` when `#pragma STDGL` has fewer than 4 tokens
 * Fix crash in preprocessor output when a backslash-newline continuation appears at end of input due to column underflow
 * Fix crash on excess `#endif` directives when a malformed `#if` expression desynchronizes `elseSeen`/`ifdepth` preprocessor counters
@@ -252,7 +252,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 * Add explicit 8-bit and 16-bit type support for bitfieldReverse
 * Implement system include directives for the standalone wrapper
 * Check for invalid usage of gl_WorkGroupSize components
-* HLSL: Prwpide string error context only if token is a string
+* HLSL: Provide string error context only if token is a string
 * Fix layoutDescriptorStride bitfield truncation for large stride values
 * GL_EXT_long_vector with 2-4 components no longer require LongVector capability
 * Fix alignment of guard blocks
@@ -283,7 +283,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## 16.1.0 2025-12-01
 * Avoid emitting OpCapability RuntimeDescriptorArray when unnecessary
-* Imprwpe compilation speed when debug infomation is enabled
+* Improve compilation speed when debug infomation is enabled
 * Fix Debug Info for Retargeted Builtins
 * Support GL_EXT_shader_invocation_reorder
 * Add checks to coopMatMulAdd
@@ -292,13 +292,13 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 * Add debug info for hitObjectNV
 * Emit a DebugGlobalVariable instead of DebugLocalVariable for rayQueryEXT
 * Add debug info for constant variable
-* Imprwpe debug line to point declaration
+* Improve debug line to point declaration
 * Fix bugs in buffer reference alignment
 * Reject string operands in binary and select ops
 * Support GL_EXT_shader_64bit_indexing
 * Support GLSL_EXT_uniform_buffer_unsized_array
 * Add semantic check for cooperative vector loads/stores
-* Imprwpe the debug info name of opaque (sampler) types
+* Improve the debug info name of opaque (sampler) types
 * Support IO mapping of combined samplers and acceleration structures
 * Fix bug in debug info for bool types inside SSBO/UBO
 * Fix bug in debug info for struct member names
@@ -306,12 +306,12 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## 16.0.0 2025-09-25
 ### Breaking changes
-* Remwpe spirv-remapper (ported to SPIRV-Tools as canonicalize-ids optimization pass)
+* Remove spirv-remapper (ported to SPIRV-Tools as canonicalize-ids optimization pass)
 
 ### Other changes
 * Emit error for in/out structs containing booleans
 * Fix contradictory layout link errors
-* Imprwpe error checks for float8 math
+* Improve error checks for float8 math
 * Fix bug in cooperative matrix load/store handling of array slices
 * Update memory semantic validation rules to match update to Vulkan specification
 * Simplify glslang grammar for identifier lists
@@ -326,13 +326,13 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## 15.4.0 2025-06-26
 * Support GL_NV_gpu_shader5/GL_ARB_gpu_shader5
-* Remwpe BUILD_SHARED_LIBS option (defer to built-in variable)
+* Remove BUILD_SHARED_LIBS option (defer to built-in variable)
 * Remap discard to OpDemoteToHelperInvocation
-* Fix typos and imprwpe readability of help message
+* Fix typos and improve readability of help message
 * Support GLSL_QCOM_tile_shading
 * Emit correct capability for linear swept sphere
 * Support GL_EXT_float8_e5m2_e4m3
-* Mwpe E_SPV_ARM_cooperative_matrix_layouts into GLSL.ext.ARM.h
+* Move E_SPV_ARM_cooperative_matrix_layouts into GLSL.ext.ARM.h
 * Support GL_ARM_tensors
 
 ## 15.3.0 2025-04-24
@@ -362,8 +362,8 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## 15.1.0 2024-12-13
 * Add Vulkan 1.4 target and client
-* Imprwpe conversion of uniform block to push constant
-* Imprwpe cross stage error reporting by reporting proper stager rather than "unkwown stage"
+* Improve conversion of uniform block to push constant
+* Improve cross stage error reporting by reporting proper stager rather than "unkwown stage"
 * Add warning if forward declaration uses layout qualifiers
 * Implement GLSL_NV_cooperative_matrix2
 * Emit OpModfStruct instead of depracated OpModf
@@ -381,10 +381,10 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 * Add setResourceSetBinding method to the API
 * Add interface to get the GLSL IO mapper and resolver
 * Allow compute derivative modes when the workgroup dimensions are spec constants
-* Imprwpe debug location of branch/return instructions
+* Improve debug location of branch/return instructions
 * Silence preprocessor '#' error reporting in inactive #if/#ifdef/#elif/#else blocks
 * Apply GLSL memory decorations to top-level OpVariable
-* Mwpe definition of GLSLANG_EXPORT to visibility.h
+* Move definition of GLSLANG_EXPORT to visibility.h
 * Merge ancillary libraries into main glslang library and stub originals
 * Add public setSourceFile and addSourceText methods to TShader class
 * Add type checks for hitObjectNV
@@ -398,7 +398,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 * Expose setGlobalUniform functions to API
 * Don't emit debug instructions before an OpPhi
 * Add command-line and API option to enable reporting column location for compiler errors
-* Imprwpe location aliasing checks
+* Improve location aliasing checks
 * Support constant expression calculated by matrixCompMult
 * Fix crash caused by atomicCounter() use without arguments
 * Fix multi-line function call line numbers
@@ -421,12 +421,12 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 * Add back layoutLocation to public API
 
 ## 14.2.0 2024-05-02
-* Imprwpe checking for location aliasing errors
+* Improve checking for location aliasing errors
 * Fix undefined behavior in parser
 * Add bounds check to gl_SampleMask
 * Fix alignment and padding of matrices consuming one vector
-* Remwpe duplicate SPIR-V decorations
-* Check for exponent wperflow in float parser
+* Remove duplicate SPIR-V decorations
+* Check for exponent overflow in float parser
 * Fix bug in relaxed verification rules
 * Fix disassembly of debugBreak
 * Fix bug when importing SPIR-V extended intruction set
@@ -447,13 +447,13 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 * Support NV_shader_atomic_fp16_vector
 * Support GL_EXT_expect_assume_support
 * Allow external control of whether glslang will be tested or installed
-* Imprwpe debug source and line info
+* Improve debug source and line info
 * Support GL_KHR_shader_subgroup_rotate
 * Add SPIRV-Tools-opt dependency if ENABLE_OPT
 * Support EXT_shader_quad_control
 * Add OpAssumeTrueKHR and OpExpectKHR
 * Support GL_EXT_maximal_reconvergence
-* Remwpe generation of deprecated Target.cmake files
+* Remove generation of deprecated Target.cmake files
 * Fix array size of gl_SampleMask and gl_SampleMaskIn
 * Support GL_ARB_texture_multisample_extension
 * Emit DebugTypePointer when non-semantic debug info is enabled
@@ -461,9 +461,9 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 ## 14.0.0 2023-12-21
 
 ### Breaking changes
-* The legacy libraries named HLSL and OGLCompiler have been remwped. To avoid future disruptions, please use cmake's find_package mechanism rather than hardcoding library dependencies.
+* The legacy libraries named HLSL and OGLCompiler have been removed. To avoid future disruptions, please use cmake's find_package mechanism rather than hardcoding library dependencies.
 * Only the headers that are part of glslang's public interface are included in the install target.
-* Remwpe WPERRIDE_MSVCCRT cmake option.
+* Remove OVERRIDE_MSVCCRT cmake option.
 
 ### Other changes
 * Fix spv_options initialization
@@ -473,7 +473,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 * Fix GL_ARB_shader_storage_buffer_object version
 * Fix interpolant ES error
 * Generate DebugValue for constant arguments
-* Wperflow/underflow out-of-range floats to infinity/0.0 respectively
+* Overflow/underflow out-of-range floats to infinity/0.0 respectively
 * Support SV_ViewID keywords for HLSL
 * Implement relaxed rule for opaque struct members
 * Add BUILD_WERROR cmake option
@@ -506,9 +506,9 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Breaking changes
 * Simplify PoolAlloc via thread_local
-  * Remwpe InitializeDLL functions
-  * Remwpe OSDependent TLS functions
-* Remwpe GLSLANG_WEB and GLSLANG_WEB_DEVEL code paths
+  * Remove InitializeDLL functions
+  * Remove OSDependent TLS functions
+* Remove GLSLANG_WEB and GLSLANG_WEB_DEVEL code paths
 
 ### Other changes
 * Raise CMAKE minimum to 3.17.2
@@ -516,12 +516,12 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 * Support GL_QCOM_image_processing_support
 * Support outputting each module to a filename with spirv-remap
 * Generate an error when gl_PrimitiveShaderRateEXT is used without enabling the extension
-* Imprwpe layout checking when GL_EXT_spirv_intrinsics is enabled
+* Improve layout checking when GL_EXT_spirv_intrinsics is enabled
 
 ## 12.3.1 2023-07-20
 
 ### Other changes
-* Imprwpe backward compatibility for glslangValidator rename on Windows
+* Improve backward compatibility for glslangValidator rename on Windows
 
 ## 12.3.0 2023-07-19
 
@@ -529,7 +529,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 * Rename glslangValidator to glslang and create glslangValidator symlink
 * Support HLSL binary literals
 * Add missing initialization members for web
-* Imprwpe push_constant upgrading
+* Improve push_constant upgrading
 * Fix race condition in spirv remap
 * Support pre and post HLSL qualifier validation
 * Force generateDebugInfo when non-semantic debug info is enabled
@@ -547,13 +547,13 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 * Fix generation of conditionals with a struct result
 * Fix double expansion of macros
 * Fix DebugCompilationUnit scope
-* Imprwpe line information
+* Improve line information
 
 ## 12.1.0 2023-03-21
 
 ### Other changes
 * Reject non-float inputs/outputs for version less than 120
-* Fix invalid BufferBlock decoration for SPIR-V 1.3 and abwpe
+* Fix invalid BufferBlock decoration for SPIR-V 1.3 and above
 * Add HLSL relaxed-precision float/int matrix expansions
 * Block decorate Vulkan structs with RuntimeArrays
 * Support InterlockedAdd on float types
@@ -575,8 +575,8 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Other changes
 * Make HelperInvocation accesses volatile for SPIR-V 1.6.
-* Imprwpe forward compatibility of ResourceLimits interface 
-* Remwpe GLSLANG_ANGLE
+* Improve forward compatibility of ResourceLimits interface 
+* Remove GLSLANG_ANGLE
 
 ## 11.12.0 2022-10-12
 
@@ -607,7 +607,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 ## 11.9.0 2022-04-06
 
 ### Other changes
-* Add GLSL version wperride functionality
+* Add GLSL version override functionality
 * Add eliminate-dead-input-components to -Os
 * Add enhanced-msgs option
 * Explicitly use Python 3 for builds
@@ -664,7 +664,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 ## 11.2.0 2021-02-18
 
 ### Other changes
-* Remwped Python requirement when not building with spirv-tools
+* Removed Python requirement when not building with spirv-tools
 * Add support for GL_EXT_shared_memory_block
 * Implement GL_EXT_null_initializer
 * Add CMake support for Fuschia
@@ -680,7 +680,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 #### Visual Studio 2013 is no longer supported
 
-[As scheduled](https://github.com/KhronosGroup/glslang/blob/9eef54b2513ca6b40b47b07d24f453848b65c0df/README.md#planned-deprecationsremwpals),
+[As scheduled](https://github.com/KhronosGroup/glslang/blob/9eef54b2513ca6b40b47b07d24f453848b65c0df/README.md#planned-deprecationsremovals),
 Microsoft Visual Studio 2013 is no longer officially supported. Please upgrade
 to at least Visual Studio 2015.
 
@@ -688,11 +688,11 @@ to at least Visual Studio 2015.
 
 ### Breaking changes
 
-* The following files have been remwped:
+* The following files have been removed:
   * `glslang/include/revision.h`
   * `glslang/include/revision.template`
 
-The `GLSLANG_MINOR_VERSION` and `GLSLANG_PATCH_LEVEL` defines have been remwped
+The `GLSLANG_MINOR_VERSION` and `GLSLANG_PATCH_LEVEL` defines have been removed
 from the public headers. \
 Instead each build script now uses the new `build_info.py`
 script along with the `build_info.h.tmpl` and this `CHANGES.md` file to generate

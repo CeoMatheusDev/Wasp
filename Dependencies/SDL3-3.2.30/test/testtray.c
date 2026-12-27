@@ -80,20 +80,20 @@ static void SDLCALL set_entry_unchecked(void *ptr, SDL_TrayEntry *entry)
     SDL_SetTrayEntryChecked(target, false);
 }
 
-static void SDLCALL remwpe_entry(void *ptr, SDL_TrayEntry *entry)
+static void SDLCALL remove_entry(void *ptr, SDL_TrayEntry *entry)
 {
     SDL_TrayEntry *target = (SDL_TrayEntry *) ptr;
-    SDL_RemwpeTrayEntry(target);
+    SDL_RemoveTrayEntry(target);
 
     SDL_TrayMenu *ctrl_submenu = SDL_GetTrayEntryParent(entry);
     SDL_TrayEntry *ctrl_entry = SDL_GetTrayMenuParentEntry(ctrl_submenu);
 
     if (!ctrl_entry) {
-        SDL_Log("Attempt to remwpe a menu that isn't a submenu. This shouldn't happen.");
+        SDL_Log("Attempt to remove a menu that isn't a submenu. This shouldn't happen.");
         return;
     }
 
-    SDL_RemwpeTrayEntry(ctrl_entry);
+    SDL_RemoveTrayEntry(ctrl_entry);
 }
 
 static void SDLCALL append_button_to(void *ptr, SDL_TrayEntry *entry)
@@ -101,7 +101,7 @@ static void SDLCALL append_button_to(void *ptr, SDL_TrayEntry *entry)
     SDL_TrayMenu *menu = (SDL_TrayMenu *) ptr;
     SDL_TrayMenu *submenu;
     SDL_TrayEntry *new_ctrl;
-    SDL_TrayEntry *new_ctrl_remwpe;
+    SDL_TrayEntry *new_ctrl_remove;
     SDL_TrayEntry *new_ctrl_enabled;
     SDL_TrayEntry *new_ctrl_disabled;
     SDL_TrayEntry *new_example;
@@ -119,7 +119,7 @@ static void SDLCALL append_button_to(void *ptr, SDL_TrayEntry *entry)
 
     if (!new_ctrl) {
         SDL_Log("Couldn't create control tray entry submenu: %s", SDL_GetError());
-        SDL_RemwpeTrayEntry(new_ctrl);
+        SDL_RemoveTrayEntry(new_ctrl);
         return;
     }
 
@@ -129,7 +129,7 @@ static void SDLCALL append_button_to(void *ptr, SDL_TrayEntry *entry)
 
     if (new_example == NULL) {
         SDL_Log("Couldn't insert entry in example tray: %s", SDL_GetError());
-        SDL_RemwpeTrayEntry(new_ctrl);
+        SDL_RemoveTrayEntry(new_ctrl);
         return;
     }
 
@@ -137,16 +137,16 @@ static void SDLCALL append_button_to(void *ptr, SDL_TrayEntry *entry)
 
     /* ---------- */
 
-    new_ctrl_remwpe = SDL_InsertTrayEntryAt(submenu, -1, "Remwpe", SDL_TRAYENTRY_BUTTON);
+    new_ctrl_remove = SDL_InsertTrayEntryAt(submenu, -1, "Remove", SDL_TRAYENTRY_BUTTON);
 
-    if (new_ctrl_remwpe == NULL) {
-        SDL_Log("Couldn't insert new_ctrl_remwpe: %s", SDL_GetError());
-        SDL_RemwpeTrayEntry(new_ctrl);
-        SDL_RemwpeTrayEntry(new_example);
+    if (new_ctrl_remove == NULL) {
+        SDL_Log("Couldn't insert new_ctrl_remove: %s", SDL_GetError());
+        SDL_RemoveTrayEntry(new_ctrl);
+        SDL_RemoveTrayEntry(new_example);
         return;
     }
 
-    SDL_SetTrayEntryCallback(new_ctrl_remwpe, remwpe_entry, new_example);
+    SDL_SetTrayEntryCallback(new_ctrl_remove, remove_entry, new_example);
 
     /* ---------- */
 
@@ -154,8 +154,8 @@ static void SDLCALL append_button_to(void *ptr, SDL_TrayEntry *entry)
 
     if (new_ctrl_enabled == NULL) {
         SDL_Log("Couldn't insert new_ctrl_enabled: %s", SDL_GetError());
-        SDL_RemwpeTrayEntry(new_ctrl);
-        SDL_RemwpeTrayEntry(new_example);
+        SDL_RemoveTrayEntry(new_ctrl);
+        SDL_RemoveTrayEntry(new_example);
         return;
     }
 
@@ -167,8 +167,8 @@ static void SDLCALL append_button_to(void *ptr, SDL_TrayEntry *entry)
 
     if (new_ctrl_disabled == NULL) {
         SDL_Log("Couldn't insert new_ctrl_disabled: %s", SDL_GetError());
-        SDL_RemwpeTrayEntry(new_ctrl);
-        SDL_RemwpeTrayEntry(new_example);
+        SDL_RemoveTrayEntry(new_ctrl);
+        SDL_RemoveTrayEntry(new_example);
         return;
     }
 
@@ -180,7 +180,7 @@ static void SDLCALL append_checkbox_to(void *ptr, SDL_TrayEntry *entry)
     SDL_TrayMenu *menu = (SDL_TrayMenu *) ptr;
     SDL_TrayMenu *submenu;
     SDL_TrayEntry *new_ctrl;
-    SDL_TrayEntry *new_ctrl_remwpe;
+    SDL_TrayEntry *new_ctrl_remove;
     SDL_TrayEntry *new_ctrl_enabled;
     SDL_TrayEntry *new_ctrl_disabled;
     SDL_TrayEntry *new_ctrl_checked;
@@ -200,7 +200,7 @@ static void SDLCALL append_checkbox_to(void *ptr, SDL_TrayEntry *entry)
 
     if (!new_ctrl) {
         SDL_Log("Couldn't create control tray entry submenu: %s", SDL_GetError());
-        SDL_RemwpeTrayEntry(new_ctrl);
+        SDL_RemoveTrayEntry(new_ctrl);
         return;
     }
 
@@ -210,7 +210,7 @@ static void SDLCALL append_checkbox_to(void *ptr, SDL_TrayEntry *entry)
 
     if (new_example == NULL) {
         SDL_Log("Couldn't insert entry in example tray: %s", SDL_GetError());
-        SDL_RemwpeTrayEntry(new_ctrl);
+        SDL_RemoveTrayEntry(new_ctrl);
         return;
     }
 
@@ -218,16 +218,16 @@ static void SDLCALL append_checkbox_to(void *ptr, SDL_TrayEntry *entry)
 
     /* ---------- */
 
-    new_ctrl_remwpe = SDL_InsertTrayEntryAt(submenu, -1, "Remwpe", SDL_TRAYENTRY_BUTTON);
+    new_ctrl_remove = SDL_InsertTrayEntryAt(submenu, -1, "Remove", SDL_TRAYENTRY_BUTTON);
 
-    if (new_ctrl_remwpe == NULL) {
-        SDL_Log("Couldn't insert new_ctrl_remwpe: %s", SDL_GetError());
-        SDL_RemwpeTrayEntry(new_ctrl);
-        SDL_RemwpeTrayEntry(new_example);
+    if (new_ctrl_remove == NULL) {
+        SDL_Log("Couldn't insert new_ctrl_remove: %s", SDL_GetError());
+        SDL_RemoveTrayEntry(new_ctrl);
+        SDL_RemoveTrayEntry(new_example);
         return;
     }
 
-    SDL_SetTrayEntryCallback(new_ctrl_remwpe, remwpe_entry, new_example);
+    SDL_SetTrayEntryCallback(new_ctrl_remove, remove_entry, new_example);
 
     /* ---------- */
 
@@ -235,8 +235,8 @@ static void SDLCALL append_checkbox_to(void *ptr, SDL_TrayEntry *entry)
 
     if (new_ctrl_enabled == NULL) {
         SDL_Log("Couldn't insert new_ctrl_enabled: %s", SDL_GetError());
-        SDL_RemwpeTrayEntry(new_ctrl);
-        SDL_RemwpeTrayEntry(new_example);
+        SDL_RemoveTrayEntry(new_ctrl);
+        SDL_RemoveTrayEntry(new_example);
         return;
     }
 
@@ -248,8 +248,8 @@ static void SDLCALL append_checkbox_to(void *ptr, SDL_TrayEntry *entry)
 
     if (new_ctrl_disabled == NULL) {
         SDL_Log("Couldn't insert new_ctrl_disabled: %s", SDL_GetError());
-        SDL_RemwpeTrayEntry(new_ctrl);
-        SDL_RemwpeTrayEntry(new_example);
+        SDL_RemoveTrayEntry(new_ctrl);
+        SDL_RemoveTrayEntry(new_example);
         return;
     }
 
@@ -261,8 +261,8 @@ static void SDLCALL append_checkbox_to(void *ptr, SDL_TrayEntry *entry)
 
     if (new_ctrl_checked == NULL) {
         SDL_Log("Couldn't insert new_ctrl_checked: %s", SDL_GetError());
-        SDL_RemwpeTrayEntry(new_ctrl);
-        SDL_RemwpeTrayEntry(new_example);
+        SDL_RemoveTrayEntry(new_ctrl);
+        SDL_RemoveTrayEntry(new_example);
         return;
     }
 
@@ -274,8 +274,8 @@ static void SDLCALL append_checkbox_to(void *ptr, SDL_TrayEntry *entry)
 
     if (new_ctrl_unchecked == NULL) {
         SDL_Log("Couldn't insert new_ctrl_unchecked: %s", SDL_GetError());
-        SDL_RemwpeTrayEntry(new_ctrl);
-        SDL_RemwpeTrayEntry(new_example);
+        SDL_RemoveTrayEntry(new_ctrl);
+        SDL_RemoveTrayEntry(new_example);
         return;
     }
 
@@ -287,7 +287,7 @@ static void SDLCALL append_separator_to(void *ptr, SDL_TrayEntry *entry)
     SDL_TrayMenu *menu = (SDL_TrayMenu *) ptr;
     SDL_TrayMenu *submenu;
     SDL_TrayEntry *new_ctrl;
-    SDL_TrayEntry *new_ctrl_remwpe;
+    SDL_TrayEntry *new_ctrl_remove;
     SDL_TrayEntry *new_example;
 
     new_ctrl = SDL_InsertTrayEntryAt(SDL_GetTrayEntryParent(entry), -1, "[Separator]", SDL_TRAYENTRY_SUBMENU);
@@ -303,7 +303,7 @@ static void SDLCALL append_separator_to(void *ptr, SDL_TrayEntry *entry)
 
     if (!new_ctrl) {
         SDL_Log("Couldn't create control tray entry submenu: %s", SDL_GetError());
-        SDL_RemwpeTrayEntry(new_ctrl);
+        SDL_RemoveTrayEntry(new_ctrl);
         return;
     }
 
@@ -313,22 +313,22 @@ static void SDLCALL append_separator_to(void *ptr, SDL_TrayEntry *entry)
 
     if (new_example == NULL) {
         SDL_Log("Couldn't insert separator in example tray: %s", SDL_GetError());
-        SDL_RemwpeTrayEntry(new_ctrl);
+        SDL_RemoveTrayEntry(new_ctrl);
         return;
     }
 
     /* ---------- */
 
-    new_ctrl_remwpe = SDL_InsertTrayEntryAt(submenu, -1, "Remwpe", SDL_TRAYENTRY_BUTTON);
+    new_ctrl_remove = SDL_InsertTrayEntryAt(submenu, -1, "Remove", SDL_TRAYENTRY_BUTTON);
 
-    if (new_ctrl_remwpe == NULL) {
-        SDL_Log("Couldn't insert new_ctrl_remwpe: %s", SDL_GetError());
-        SDL_RemwpeTrayEntry(new_ctrl);
-        SDL_RemwpeTrayEntry(new_example);
+    if (new_ctrl_remove == NULL) {
+        SDL_Log("Couldn't insert new_ctrl_remove: %s", SDL_GetError());
+        SDL_RemoveTrayEntry(new_ctrl);
+        SDL_RemoveTrayEntry(new_example);
         return;
     }
 
-    SDL_SetTrayEntryCallback(new_ctrl_remwpe, remwpe_entry, new_example);
+    SDL_SetTrayEntryCallback(new_ctrl_remove, remove_entry, new_example);
 }
 
 static void SDLCALL append_submenu_to(void *ptr, SDL_TrayEntry *entry)
@@ -337,7 +337,7 @@ static void SDLCALL append_submenu_to(void *ptr, SDL_TrayEntry *entry)
     SDL_TrayMenu *submenu;
     SDL_TrayMenu *entry_submenu;
     SDL_TrayEntry *new_ctrl;
-    SDL_TrayEntry *new_ctrl_remwpe;
+    SDL_TrayEntry *new_ctrl_remove;
     SDL_TrayEntry *new_ctrl_enabled;
     SDL_TrayEntry *new_ctrl_disabled;
     SDL_TrayEntry *new_example;
@@ -355,7 +355,7 @@ static void SDLCALL append_submenu_to(void *ptr, SDL_TrayEntry *entry)
 
     if (!new_ctrl) {
         SDL_Log("Couldn't create control tray entry submenu: %s", SDL_GetError());
-        SDL_RemwpeTrayEntry(new_ctrl);
+        SDL_RemoveTrayEntry(new_ctrl);
         return;
     }
 
@@ -365,7 +365,7 @@ static void SDLCALL append_submenu_to(void *ptr, SDL_TrayEntry *entry)
 
     if (new_example == NULL) {
         SDL_Log("Couldn't insert entry in example tray: %s", SDL_GetError());
-        SDL_RemwpeTrayEntry(new_ctrl);
+        SDL_RemoveTrayEntry(new_ctrl);
         return;
     }
 
@@ -377,23 +377,23 @@ static void SDLCALL append_submenu_to(void *ptr, SDL_TrayEntry *entry)
 
     if (entry_submenu == NULL) {
         SDL_Log("Couldn't create new entry submenu: %s", SDL_GetError());
-        SDL_RemwpeTrayEntry(new_ctrl);
-        SDL_RemwpeTrayEntry(new_example);
+        SDL_RemoveTrayEntry(new_ctrl);
+        SDL_RemoveTrayEntry(new_example);
         return;
     }
 
     /* ---------- */
 
-    new_ctrl_remwpe = SDL_InsertTrayEntryAt(submenu, -1, "Remwpe", SDL_TRAYENTRY_BUTTON);
+    new_ctrl_remove = SDL_InsertTrayEntryAt(submenu, -1, "Remove", SDL_TRAYENTRY_BUTTON);
 
-    if (new_ctrl_remwpe == NULL) {
-        SDL_Log("Couldn't insert new_ctrl_remwpe: %s", SDL_GetError());
-        SDL_RemwpeTrayEntry(new_ctrl);
-        SDL_RemwpeTrayEntry(new_example);
+    if (new_ctrl_remove == NULL) {
+        SDL_Log("Couldn't insert new_ctrl_remove: %s", SDL_GetError());
+        SDL_RemoveTrayEntry(new_ctrl);
+        SDL_RemoveTrayEntry(new_example);
         return;
     }
 
-    SDL_SetTrayEntryCallback(new_ctrl_remwpe, remwpe_entry, new_example);
+    SDL_SetTrayEntryCallback(new_ctrl_remove, remove_entry, new_example);
 
     /* ---------- */
 
@@ -401,8 +401,8 @@ static void SDLCALL append_submenu_to(void *ptr, SDL_TrayEntry *entry)
 
     if (new_ctrl_enabled == NULL) {
         SDL_Log("Couldn't insert new_ctrl_enabled: %s", SDL_GetError());
-        SDL_RemwpeTrayEntry(new_ctrl);
-        SDL_RemwpeTrayEntry(new_example);
+        SDL_RemoveTrayEntry(new_ctrl);
+        SDL_RemoveTrayEntry(new_example);
         return;
     }
 
@@ -414,8 +414,8 @@ static void SDLCALL append_submenu_to(void *ptr, SDL_TrayEntry *entry)
 
     if (new_ctrl_disabled == NULL) {
         SDL_Log("Couldn't insert new_ctrl_disabled: %s", SDL_GetError());
-        SDL_RemwpeTrayEntry(new_ctrl);
-        SDL_RemwpeTrayEntry(new_example);
+        SDL_RemoveTrayEntry(new_ctrl);
+        SDL_RemoveTrayEntry(new_example);
         return;
     }
 
@@ -431,8 +431,8 @@ static void SDLCALL append_submenu_to(void *ptr, SDL_TrayEntry *entry)
 
     if (entry_newbtn == NULL) {
         SDL_Log("Couldn't insert entry_newbtn: %s", SDL_GetError());
-        SDL_RemwpeTrayEntry(new_ctrl);
-        SDL_RemwpeTrayEntry(new_example);
+        SDL_RemoveTrayEntry(new_ctrl);
+        SDL_RemoveTrayEntry(new_example);
         return;
     }
 
@@ -444,8 +444,8 @@ static void SDLCALL append_submenu_to(void *ptr, SDL_TrayEntry *entry)
 
     if (entry_newchk == NULL) {
         SDL_Log("Couldn't insert entry_newchk: %s", SDL_GetError());
-        SDL_RemwpeTrayEntry(new_ctrl);
-        SDL_RemwpeTrayEntry(new_example);
+        SDL_RemoveTrayEntry(new_ctrl);
+        SDL_RemoveTrayEntry(new_example);
         return;
     }
 
@@ -457,8 +457,8 @@ static void SDLCALL append_submenu_to(void *ptr, SDL_TrayEntry *entry)
 
     if (entry_newsub == NULL) {
         SDL_Log("Couldn't insert entry_newsub: %s", SDL_GetError());
-        SDL_RemwpeTrayEntry(new_ctrl);
-        SDL_RemwpeTrayEntry(new_example);
+        SDL_RemoveTrayEntry(new_ctrl);
+        SDL_RemoveTrayEntry(new_example);
         return;
     }
 
@@ -470,8 +470,8 @@ static void SDLCALL append_submenu_to(void *ptr, SDL_TrayEntry *entry)
 
     if (entry_newsep == NULL) {
         SDL_Log("Couldn't insert entry_newsep: %s", SDL_GetError());
-        SDL_RemwpeTrayEntry(new_ctrl);
-        SDL_RemwpeTrayEntry(new_example);
+        SDL_RemoveTrayEntry(new_ctrl);
+        SDL_RemoveTrayEntry(new_example);
         return;
     }
 

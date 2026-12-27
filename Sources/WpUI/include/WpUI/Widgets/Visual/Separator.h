@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -16,6 +16,6 @@ namespace WpUI::Widgets::Visual
 	class Separator : public AWidget
 	{
 	protected:
-		void _Draw_Impl() wperride;
+		void _Draw_Impl() override;
 	};
 }

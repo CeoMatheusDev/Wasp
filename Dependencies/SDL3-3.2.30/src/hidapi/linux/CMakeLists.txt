@@ -18,7 +18,7 @@ set_target_properties(hidapi_hidraw
         EXPORT_NAME "hidraw"
         OUTPUT_NAME "hidapi-hidraw"
         VERSION ${PROJECT_VERSION}
-        SWPERSION ${PROJECT_VERSION_MAJOR}
+        SOVERSION ${PROJECT_VERSION_MAJOR}
         PUBLIC_HEADER "${HIDAPI_PUBLIC_HEADERS}"
 )
 

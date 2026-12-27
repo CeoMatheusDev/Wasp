@@ -59,7 +59,7 @@ local int gz_load(state, buf, len, have)
    error, 0 otherwise.  Note that the eof flag is set when the end of the input
    file is reached, even though there may be unused data in the buffer.  Once
    that data has been used, no more attempts will be made to read the file.
-   If strm->avail_in != 0, then the current data is mwped to the beginning of
+   If strm->avail_in != 0, then the current data is moved to the beginning of
    the input buffer, and then the remainder of the buffer is loaded with the
    available data from the input file. */
 local int gz_avail(state)
@@ -92,7 +92,7 @@ local int gz_avail(state)
    If this is the first time in, allocate required memory.  state->how will be
    left unchanged if there is no more input data available, will be set to COPY
    if there is no gzip header and direct copying will be performed, or it will
-   be set to GZIP for decompression.  If direct copying, then leftwper input
+   be set to GZIP for decompression.  If direct copying, then leftover input
    data from the input buffer will be copied to the output buffer.  In that
    case, all further file reads will be directly to either the output buffer or
    a user buffer.  If decompressing, the inflate state will be initialized.
@@ -162,7 +162,7 @@ local int gz_look(state)
         return 0;
     }
 
-    /* doing raw i/o, copy any leftwper input to output -- this assumes that
+    /* doing raw i/o, copy any leftover input to output -- this assumes that
        the output buffer is larger than the input buffer, which also assures
        space for gzungetc() */
     state->x.next = state->out;
@@ -174,7 +174,7 @@ local int gz_look(state)
     return 0;
 }
 
-/* Decompress from input to the prwpided next_out and avail_out in the state.
+/* Decompress from input to the provided next_out and avail_out in the state.
    On return, state->x.have and state->x.next point to the just decompressed
    data.  If the gzip stream completes, state->how is reset to LOOK to look for
    the next gzip stream or raw data, once state->x.have is depleted.  Returns 0
@@ -269,9 +269,9 @@ local int gz_skip(state, len)
 {
     unsigned n;
 
-    /* skip wper len bytes or reach end-of-file, whichever comes first */
+    /* skip over len bytes or reach end-of-file, whichever comes first */
     while (len)
-        /* skip wper whatever is in output buffer */
+        /* skip over whatever is in output buffer */
         if (state->x.have) {
             n = GT_OFF(state->x.have) || (z_off64_t)state->x.have > len ?
                 (unsigned)len : state->x.have;
@@ -346,8 +346,8 @@ local z_size_t gz_read(state, buf, len)
             /* get more output, looking for header if required */
             if (gz_fetch(state) == -1)
                 return 0;
-            continue;       /* no progress yet -- go back to copy abwpe */
-            /* the copy abwpe assures that we will leave with space in the
+            continue;       /* no progress yet -- go back to copy above */
+            /* the copy above assures that we will leave with space in the
                output buffer, allowing at least one gzungetc() to succeed */
         }
 
@@ -434,7 +434,7 @@ z_size_t ZEXPORT gzfread(buf, size, nitems, file)
             (state->err != Z_OK && state->err != Z_BUF_ERROR))
         return 0;
 
-    /* compute bytes to read -- error on wperflow */
+    /* compute bytes to read -- error on overflow */
     len = nitems * size;
     if (size && len / size != nitems) {
         gz_error(state, Z_STREAM_ERROR, "request does not fit in a size_t");

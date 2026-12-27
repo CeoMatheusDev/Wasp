@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -28,7 +28,7 @@ WpEditor::Core::CameraController::CameraController(
 	m_view(p_view),
 	m_camera(p_camera)
 {
-	m_camera.SetFwp(60.0f);
+	m_camera.SetFov(60.0f);
 }
 
 float GetActorFocusDist(WpCore::ECS::Actor& p_actor)
@@ -105,12 +105,12 @@ float GetActorFocusDist(WpCore::ECS::Actor& p_actor)
 
 void WpEditor::Core::CameraController::HandleInputs(float p_deltaTime)
 {
-	// Even if the mouse is not hwpering the view, we need to handle the mouse released event.
+	// Even if the mouse is not hovering the view, we need to handle the mouse released event.
 	// This is to prevent the camera to be stuck in orbitting or panning mode when a mouse button
 	// is released outside the view.
 	HandleMouseReleased();
 
-	if (m_view.IsHwpered())
+	if (m_view.IsHovered())
 	{
 		HandleMousePressed();
 
@@ -124,7 +124,7 @@ void WpEditor::Core::CameraController::HandleInputs(float p_deltaTime)
 
 				if (m_inputManager.IsKeyPressed(WpWindowing::Inputs::EKey::KEY_F))
 				{
-					MwpeToTarget(target.value().get());
+					MoveToTarget(target.value().get());
 				}
 
 				auto focusObjectFromAngle = [this, &targetPos, &dist]( const WpMaths::FVector3& offset)
@@ -147,7 +147,7 @@ void WpEditor::Core::CameraController::HandleInputs(float p_deltaTime)
 
 	if (!m_cameraDestinations.empty())
 	{
-		m_currentMwpementSpeed = 0.0f;
+		m_currentMovementSpeed = 0.0f;
 
 		while (m_cameraDestinations.size() != 1)
 			m_cameraDestinations.pop();
@@ -216,7 +216,7 @@ void WpEditor::Core::CameraController::HandleInputs(float p_deltaTime)
 			}
 		}
 
-		if (m_view.IsHwpered())
+		if (m_view.IsHovered())
 		{
 			HandleCameraZoom();
 		}
@@ -225,7 +225,7 @@ void WpEditor::Core::CameraController::HandleInputs(float p_deltaTime)
 	}
 }
 
-void WpEditor::Core::CameraController::MwpeToTarget(WpCore::ECS::Actor& p_target)
+void WpEditor::Core::CameraController::MoveToTarget(WpCore::ECS::Actor& p_target)
 {
 	m_cameraDestinations.push({
 		p_target.transform.GetWorldPosition() -
@@ -238,12 +238,12 @@ void WpEditor::Core::CameraController::MwpeToTarget(WpCore::ECS::Actor& p_target
 
 void WpEditor::Core::CameraController::SetSpeed(float p_speed)
 {
-	m_cameraMwpeSpeed = p_speed;
+	m_cameraMoveSpeed = p_speed;
 }
 
 float WpEditor::Core::CameraController::GetSpeed() const
 {
-	return m_cameraMwpeSpeed;
+	return m_cameraMoveSpeed;
 }
 
 void WpEditor::Core::CameraController::SetPosition(const WpMaths::FVector3 & p_position)
@@ -308,7 +308,7 @@ void WpEditor::Core::CameraController::HandleCameraPanning(const WpMaths::FVecto
 	m_camera.SetPosition(m_camera.GetPosition() - m_camera.transform->GetWorldUp() * mouseOffset.y);
 }
 
-WpMaths::FVector3 RemwpeRoll(const WpMaths::FVector3& p_ypr)
+WpMaths::FVector3 RemoveRoll(const WpMaths::FVector3& p_ypr)
 {
 	WpMaths::FVector3 result = p_ypr;
 
@@ -336,7 +336,7 @@ void WpEditor::Core::CameraController::HandleCameraOrbit(
 	if (p_firstMouse)
 	{
 		m_ypr = WpMaths::FQuaternion::EulerAngles(m_camera.GetRotation());
-		m_ypr = RemwpeRoll(m_ypr);
+		m_ypr = RemoveRoll(m_ypr);
 		m_orbitTarget = &p_target.transform.GetFTransform();
 		m_orbitStartOffset = -WpMaths::FVector3::Forward * WpMaths::FVector3::Distance(m_orbitTarget->GetWorldPosition(), m_camera.GetPosition());
 	}
@@ -375,7 +375,7 @@ void WpEditor::Core::CameraController::HandleCameraFPSMouse(const WpMaths::FVect
 	if (p_firstMouse)
 	{
 		m_ypr = WpMaths::FQuaternion::EulerAngles(m_camera.GetRotation());
-		m_ypr = RemwpeRoll(m_ypr);
+		m_ypr = RemoveRoll(m_ypr);
 	}
 
 	m_ypr.y -= mouseOffset.x;
@@ -392,7 +392,7 @@ void WpEditor::Core::CameraController::HandleCameraFPSKeyboard(float p_deltaTime
 	if (m_rightMousePressed)
 	{
 		bool run = m_inputManager.GetKeyState(WpWindowing::Inputs::EKey::KEY_LEFT_SHIFT) == WpWindowing::Inputs::EKeyState::KEY_DOWN;
-		float velocity = m_cameraMwpeSpeed * p_deltaTime * (run ? 2.0f : 1.0f);
+		float velocity = m_cameraMoveSpeed * p_deltaTime * (run ? 2.0f : 1.0f);
 
 		if (m_inputManager.GetKeyState(WpWindowing::Inputs::EKey::KEY_W) == WpWindowing::Inputs::EKeyState::KEY_DOWN)
 			m_targetSpeed += m_camera.transform->GetWorldForward() * velocity;
@@ -408,8 +408,8 @@ void WpEditor::Core::CameraController::HandleCameraFPSKeyboard(float p_deltaTime
 			m_targetSpeed += {0.0f, -velocity, 0.0f};
 	}
 
-	m_currentMwpementSpeed = WpMaths::FVector3::Lerp(m_currentMwpementSpeed, m_targetSpeed, 10.0f * p_deltaTime);
-	m_camera.SetPosition(m_camera.GetPosition() + m_currentMwpementSpeed);
+	m_currentMovementSpeed = WpMaths::FVector3::Lerp(m_currentMovementSpeed, m_targetSpeed, 10.0f * p_deltaTime);
+	m_camera.SetPosition(m_camera.GetPosition() + m_currentMovementSpeed);
 }
 
 void WpEditor::Core::CameraController::HandleMousePressed()

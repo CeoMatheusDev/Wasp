@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -21,7 +21,7 @@ namespace WpCore::ECS::Components
 {
 	/**
 	* ABehaviour is the base class for any behaviour.
-	* A Behaviour is a script that is used to manipulate an actor wper time
+	* A Behaviour is a script that is used to manipulate an actor over time
 	*/
 	class Behaviour : public AComponent
 	{
@@ -40,12 +40,12 @@ namespace WpCore::ECS::Components
 		/**
 		* Returns the name of the component
 		*/
-		virtual std::string GetName() wperride;
+		virtual std::string GetName() override;
 		
 		/**
 		* Returns the type name of the component
 		*/
-		virtual std::string GetTypeName() wperride;
+		virtual std::string GetTypeName() override;
 
 		/**
 		* Sets the script associated with this behaviour
@@ -59,60 +59,60 @@ namespace WpCore::ECS::Components
 		WpTools::Utils::OptRef<Scripting::Script> GetScript();
 
 		/**
-		* Remwpes the script associated with this behaviour
+		* Removes the script associated with this behaviour
 		*/
-		void RemwpeScript();
+		void RemoveScript();
 
 		/**
 		* Called when the scene start right before OnStart
 		* It allows you to apply prioritized game logic on scene start
 		*/
-		virtual void OnAwake() wperride;
+		virtual void OnAwake() override;
 
 		/**
 		* Called when the scene start right after OnAwake
 		* It allows you to apply prioritized game logic on scene start
 		*/
-		virtual void OnStart() wperride;
+		virtual void OnStart() override;
 
 		/**
 		* Called when the behaviour gets enabled (owner SetActive set to true)
 		*/
-		virtual void OnEnable() wperride;
+		virtual void OnEnable() override;
 
 		/**
 		* Called when the behaviour gets disabled (owner SetActive set to false)
 		*/
-		virtual void OnDisable() wperride;
+		virtual void OnDisable() override;
 
 		/**
 		* Called when the behaviour gets destroyed
 		*/
-		virtual void OnDestroy() wperride;
+		virtual void OnDestroy() override;
 
 		/**
 		* Called every frame
 		* @param p_deltaTime
 		*/
-		virtual void OnUpdate(float p_deltaTime) wperride;
+		virtual void OnUpdate(float p_deltaTime) override;
 
 		/**
 		* Called every physics frame
 		* @param p_deltaTime
 		*/
-		virtual void OnFixedUpdate(float p_deltaTime) wperride;
+		virtual void OnFixedUpdate(float p_deltaTime) override;
 
 		/**
 		* Called every frame after OnUpdate
 		* @param p_deltaTime
 		*/
-		virtual void OnLateUpdate(float p_deltaTime) wperride;
+		virtual void OnLateUpdate(float p_deltaTime) override;
 
 		/**
 		* Called when the owner of this component enter in collision with another physical object
 		* @param p_otherObject
 		*/
-		virtual void OnCollisionEnter(Components::CPhysicalObject& p_otherObject) wperride;
+		virtual void OnCollisionEnter(Components::CPhysicalObject& p_otherObject) override;
 
 		/**
 		* Called when the owner of this behaviour enter in collision with another physical object
@@ -120,7 +120,7 @@ namespace WpCore::ECS::Components
 		* @param p_otherObject
 		* @param p_contact
 		*/
-		virtual void OnContactEnter(Components::CPhysicalObject& p_otherObject, const WpPhysics::Entities::ContactInfo& p_contact) wperride;
+		virtual void OnContactEnter(Components::CPhysicalObject& p_otherObject, const WpPhysics::Entities::ContactInfo& p_contact) override;
 
 		/**
 		* Called when the owner of this behaviour is in collision with another physical object
@@ -128,7 +128,7 @@ namespace WpCore::ECS::Components
 		* @param p_otherObject
 		* @param p_contact
 		*/
-		virtual void OnContactStay(Components::CPhysicalObject& p_otherObject, const WpPhysics::Entities::ContactInfo& p_contact) wperride;
+		virtual void OnContactStay(Components::CPhysicalObject& p_otherObject, const WpPhysics::Entities::ContactInfo& p_contact) override;
 
 		/**
 		* Called when the owner of this behaviour exit from collision with another physical object
@@ -136,57 +136,57 @@ namespace WpCore::ECS::Components
 		* @param p_otherObject
 		* @param p_contact
 		*/
-		virtual void OnContactExit(Components::CPhysicalObject& p_otherObject, const WpPhysics::Entities::ContactInfo& p_contact) wperride;
+		virtual void OnContactExit(Components::CPhysicalObject& p_otherObject, const WpPhysics::Entities::ContactInfo& p_contact) override;
 
 		/**
 		* Called when the owner of this component is in collision with another physical object
 		* @param p_otherObject
 		*/
-		virtual void OnCollisionStay(Components::CPhysicalObject& p_otherObject) wperride;
+		virtual void OnCollisionStay(Components::CPhysicalObject& p_otherObject) override;
 
 		/**
 		* Called when the owner of this component exit from collision with another physical object
 		* @param p_otherObject
 		*/
-		virtual void OnCollisionExit(Components::CPhysicalObject& p_otherObject) wperride;
+		virtual void OnCollisionExit(Components::CPhysicalObject& p_otherObject) override;
 
 		/**
 		* Called when the owner of this component enter in trigger with another physical object
 		* @param p_otherObject
 		*/
-		virtual void OnTriggerEnter(Components::CPhysicalObject& p_otherObject) wperride;
+		virtual void OnTriggerEnter(Components::CPhysicalObject& p_otherObject) override;
 
 		/**
 		* Called when the owner of this component is in trigger with another physical object
 		* @param p_otherObject
 		*/
-		virtual void OnTriggerStay(Components::CPhysicalObject& p_otherObject) wperride;
+		virtual void OnTriggerStay(Components::CPhysicalObject& p_otherObject) override;
 
 		/**
 		* Called when the owner of this component exit from trigger with another physical object
 		* @param p_otherObject
 		*/
-		virtual void OnTriggerExit(Components::CPhysicalObject& p_otherObject) wperride;
+		virtual void OnTriggerExit(Components::CPhysicalObject& p_otherObject) override;
 
 		/**
 		* Serialize the behaviour
 		* @param p_doc
 		* @param p_node
 		*/
-		virtual void OnSerialize(tinyxml2::XMLDocument & p_doc, tinyxml2::XMLNode * p_node) wperride;
+		virtual void OnSerialize(tinyxml2::XMLDocument & p_doc, tinyxml2::XMLNode * p_node) override;
 
 		/**
 		* Deserialize the behaviour
 		* @param p_doc
 		* @param p_node
 		*/
-		virtual void OnDeserialize(tinyxml2::XMLDocument & p_doc, tinyxml2::XMLNode * p_node) wperride;
+		virtual void OnDeserialize(tinyxml2::XMLDocument & p_doc, tinyxml2::XMLNode * p_node) override;
 
 		/**
 		* Defines how the behaviour should be drawn in the inspector
 		* @param p_root
 		*/
-		virtual void OnInspector(WpUI::Internal::WidgetContainer & p_root) wperride;
+		virtual void OnInspector(WpUI::Internal::WidgetContainer & p_root) override;
 
 	public:
 		const std::string name;

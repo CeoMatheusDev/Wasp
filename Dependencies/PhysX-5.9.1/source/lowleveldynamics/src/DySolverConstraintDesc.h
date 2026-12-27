@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -23,7 +23,7 @@ namespace Dy
 {
 class FeatherstoneArticulation;
 
-// dsequeira: mwped this articulation stuff here to sever a build dep on Articulation.h through DyThreadContext.h and onward
+// dsequeira: moved this articulation stuff here to sever a build dep on Articulation.h through DyThreadContext.h and onward
 
 #if PGS_SUPPORT_COMPOUND_CONSTRAINTS
 //This class rolls together multiple contact managers into a single contact manager.
@@ -68,12 +68,12 @@ PX_FORCE_INLINE void setConstraintLength(PxSolverConstraintDesc& desc, const PxU
 {
 	PX_ASSERT(0==(constraintLength & 0x0f));
 	PX_ASSERT(constraintLength <= PX_MAX_U16 * 16);
-	desc.constraintLengthWper16 = PxTo16(constraintLength >> 4);
+	desc.constraintLengthOver16 = PxTo16(constraintLength >> 4);
 }
 
 PX_FORCE_INLINE PxU32 getConstraintLength(const PxSolverConstraintDesc& desc)
 {
-	return PxU32(desc.constraintLengthWper16 << 4);
+	return PxU32(desc.constraintLengthOver16 << 4);
 }
 
 PX_FORCE_INLINE Dy::FeatherstoneArticulation* getArticulationA(const PxSolverConstraintDesc& desc)

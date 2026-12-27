@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -90,7 +90,7 @@ void NpAggregate::scAddActor(NpActor& actor)
 	PvdUpdateProperties( this );
 }
 
-void NpAggregate::scRemwpeActor(NpActor& actor, bool reinsert)
+void NpAggregate::scRemoveActor(NpActor& actor, bool reinsert)
 {
 	PX_ASSERT(!isAPIWriteForbidden());
 
@@ -105,13 +105,13 @@ void NpAggregate::scRemwpeActor(NpActor& actor, bool reinsert)
 	PvdUpdateProperties( this );
 }
 
-void NpAggregate::remwpeAndReinsert(PxActor& actor, bool reinsert)
+void NpAggregate::removeAndReinsert(PxActor& actor, bool reinsert)
 {
 	NpActor& np = NpActor::getFromPxActor(actor);
 
 	np.setAggregate(NULL, actor);
 	
-	scRemwpeActor(np, reinsert);
+	scRemoveActor(np, reinsert);
 }
 
 void NpAggregate::release()
@@ -127,8 +127,8 @@ void NpAggregate::release()
 
 	NpPhysics::getInstance().notifyDeletionListenersUserRelease(this, NULL);
 
-	// "An aggregate should be empty when it gets released. If it isn't, the behavior should be: remwpe the actors from
-	// the aggregate, then remwpe the aggregate from the scene (if any) then delete it. I guess that implies the actors
+	// "An aggregate should be empty when it gets released. If it isn't, the behavior should be: remove the actors from
+	// the aggregate, then remove the aggregate from the scene (if any) then delete it. I guess that implies the actors
 	// get individually reinserted into the broad phase if the aggregate is in a scene."
 	for(PxU32 i=0;i<mNbActors;i++)
 	{
@@ -139,13 +139,13 @@ void NpAggregate::release()
 			articulation.setAggregate(NULL);
 		}
 
-		remwpeAndReinsert(*mActors[i], true);
+		removeAndReinsert(*mActors[i], true);
 	}
 
 	if(s)
 	{
-		s->scRemwpeAggregate(*this);
-		s->remwpeFromAggregateList(*this);
+		s->scRemoveAggregate(*this);
+		s->removeFromAggregateList(*this);
 	}
 
 	NpDestroyAggregate(this);
@@ -187,11 +187,11 @@ void NpAggregate::addToScene(NpScene& scene)
 		PX_ASSERT(mActors[i]);
 		PxActor& actor = *mActors[i];
 
-		//A.B. check if a bvh was connected to that actor, we will use it for the insert and remwpe it
+		//A.B. check if a bvh was connected to that actor, we will use it for the insert and remove it
 		NpActor& npActor = NpActor::getFromPxActor(actor);
 		BVH* bvh = NULL;			
 		if(npActor.getConnectors<BVH>(NpConnectorType::eBvh, &bvh, 1))
-			npActor.remwpeConnector(actor, NpConnectorType::eBvh, bvh, "PxBVH connector could not have been remwped!");				
+			npActor.removeConnector(actor, NpConnectorType::eBvh, bvh, "PxBVH connector could not have been removed!");				
 
 		addActorInternal(actor, scene, bvh);
 
@@ -284,7 +284,7 @@ bool NpAggregate::addActor(PxActor& actor, const PxBVH* bvh)
 	}
 	else
 	{
-		// A.B. if BVH is prwpided we need to keep it stored till the aggregate is inserted into a scene
+		// A.B. if BVH is provided we need to keep it stored till the aggregate is inserted into a scene
 		if(bvh)
 		{
 			PxBVH* bvhMutable = const_cast<PxBVH*>(bvh);
@@ -295,7 +295,7 @@ bool NpAggregate::addActor(PxActor& actor, const PxBVH* bvh)
 	return true;
 }
 
-bool NpAggregate::remwpeActorAndReinsert(PxActor& actor, bool reinsert)
+bool NpAggregate::removeActorAndReinsert(PxActor& actor, bool reinsert)
 {
 	for(PxU32 i=0;i<mNbActors;i++)
 	{
@@ -306,50 +306,50 @@ bool NpAggregate::remwpeActorAndReinsert(PxActor& actor, bool reinsert)
 				mNbShapes -= rigidActor->getNbShapes();
 			
 			mActors[i] = mActors[--mNbActors];
-			remwpeAndReinsert(actor, reinsert);
+			removeAndReinsert(actor, reinsert);
 
 			return true;
 		}
 	}
-	return outputError<PxErrorCode::eDEBUG_WARNING>(__LINE__, "PxAggregate: can't remwpe actor, actor doesn't belong to aggregate");
+	return outputError<PxErrorCode::eDEBUG_WARNING>(__LINE__, "PxAggregate: can't remove actor, actor doesn't belong to aggregate");
 }
 
-bool NpAggregate::remwpeActor(PxActor& actor)
+bool NpAggregate::removeActor(PxActor& actor)
 {
 	NpScene* npScene = getNpScene();
 	NP_WRITE_CHECK(npScene);
 
-	PX_CHECK_SCENE_API_WRITE_FORBIDDEN_AND_RETURN_VAL(npScene, "PxAggregate::remwpeActor() not allowed while simulation is running. Call will be ignored.", false);
+	PX_CHECK_SCENE_API_WRITE_FORBIDDEN_AND_RETURN_VAL(npScene, "PxAggregate::removeActor() not allowed while simulation is running. Call will be ignored.", false);
 
 	NP_CHECK_SCENE_CORRUPTION_AND_RETURN_VAL(npScene, false)
 
 	PX_SIMD_GUARD
 
 	if(actor.getType() == PxActorType::eARTICULATION_LINK)
-		return outputError<PxErrorCode::eDEBUG_WARNING>(__LINE__, "PxAggregate: can't remwpe articulation link, only whole articulations can be remwped");
+		return outputError<PxErrorCode::eDEBUG_WARNING>(__LINE__, "PxAggregate: can't remove articulation link, only whole articulations can be removed");
 
-	// A.B. remwpe the BVH reference if there is and the aggregate was not added to a scene
+	// A.B. remove the BVH reference if there is and the aggregate was not added to a scene
 	if(!npScene)
 	{
 		NpActor& np = NpActor::getFromPxActor(actor);
 		BVH* bvh = NULL;
 		if(np.getConnectors<BVH>(NpConnectorType::eBvh, &bvh, 1))
 		{
-			np.remwpeConnector(actor, NpConnectorType::eBvh, bvh, "PxBVH connector could not have been remwped!");
+			np.removeConnector(actor, NpConnectorType::eBvh, bvh, "PxBVH connector could not have been removed!");
 			bvh->decRefCount();
 		}
 	}
 
-	OMNI_PVD_REMWPE(OMNI_PVD_CONTEXT_HANDLE, PxAggregate, actors, static_cast<PxAggregate&>(*this), actor);
+	OMNI_PVD_REMOVE(OMNI_PVD_CONTEXT_HANDLE, PxAggregate, actors, static_cast<PxAggregate&>(*this), actor);
 
 	// PT: there are really 2 cases here:
-	// a) the user just wants to remwpe the actor from the aggregate, but the actor is still alive so if the aggregate has been added to a scene,
-	//    we must reinsert the remwped actor to that same scene
+	// a) the user just wants to remove the actor from the aggregate, but the actor is still alive so if the aggregate has been added to a scene,
+	//    we must reinsert the removed actor to that same scene
 	// b) this is called by the framework when releasing an actor, in which case we don't want to reinsert it anywhere.
 	//
 	// We assume that when called by the user, we always want to reinsert. The framework however will call the internal function
 	// without reinsertion.
-	bool ret = remwpeActorAndReinsert(actor, true);
+	bool ret = removeActorAndReinsert(actor, true);
 	NP_CHECK_SCENE_CUDA_ABORT_AND_SET_CORRUPTION(npScene)
 	return ret;
 }
@@ -417,7 +417,7 @@ bool NpAggregate::addArticulation(PxArticulationReducedCoordinate& art)
 	return true;
 }
 
-bool NpAggregate::remwpeArticulationAndReinsert(PxArticulationReducedCoordinate& art, bool reinsert)
+bool NpAggregate::removeArticulationAndReinsert(PxArticulationReducedCoordinate& art, bool reinsert)
 {
 	bool found = false;
 	PxU32 idx = 0;
@@ -428,7 +428,7 @@ bool NpAggregate::remwpeArticulationAndReinsert(PxArticulationReducedCoordinate&
 			PxActor* a = mActors[idx];
 			mNbShapes -= static_cast<NpArticulationLink*>(mActors[idx])->getNbShapes();
 			mActors[idx] = mActors[--mNbActors];
-			remwpeAndReinsert(*a, reinsert);
+			removeAndReinsert(*a, reinsert);
 			found = true;
 		}
 		else
@@ -438,23 +438,23 @@ bool NpAggregate::remwpeArticulationAndReinsert(PxArticulationReducedCoordinate&
 	static_cast<NpArticulationReducedCoordinate&>(art).setAggregate(NULL);
 
 	if(!found)
-		outputError<PxErrorCode::eDEBUG_WARNING>(__LINE__, "PxAggregate: can't remwpe articulation, articulation doesn't belong to aggregate");
+		outputError<PxErrorCode::eDEBUG_WARNING>(__LINE__, "PxAggregate: can't remove articulation, articulation doesn't belong to aggregate");
 	return found;
 }
 
-bool NpAggregate::remwpeArticulation(PxArticulationReducedCoordinate& art)
+bool NpAggregate::removeArticulation(PxArticulationReducedCoordinate& art)
 {
 	NpScene* npScene = getNpScene();
 	NP_WRITE_CHECK(npScene);
 
-	PX_CHECK_SCENE_API_WRITE_FORBIDDEN_AND_RETURN_VAL(npScene, "PxAggregate::remwpeArticulation() not allowed while simulation is running. Call will be ignored.", false);
+	PX_CHECK_SCENE_API_WRITE_FORBIDDEN_AND_RETURN_VAL(npScene, "PxAggregate::removeArticulation() not allowed while simulation is running. Call will be ignored.", false);
 
 	NP_CHECK_SCENE_CORRUPTION_AND_RETURN_VAL(npScene, false)
 
 	PX_SIMD_GUARD
 
-	// see comments in remwpeActor()
-	bool ret = remwpeArticulationAndReinsert(art, true);
+	// see comments in removeActor()
+	bool ret = removeArticulationAndReinsert(art, true);
 	NP_CHECK_SCENE_CUDA_ABORT_AND_SET_CORRUPTION(npScene)
 	return ret;
 }

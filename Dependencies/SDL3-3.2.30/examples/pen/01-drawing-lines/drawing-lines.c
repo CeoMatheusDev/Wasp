@@ -72,7 +72,7 @@ SDL_AppResult SDL_AppEvent(void *appstate, SDL_Event *event)
     if (event->type == SDL_EVENT_PEN_MOTION) {
         /* you can check for when the pen is touching, but if pressure > 0.0f, it's definitely touching! */
         if (pressure > 0.0f) {
-            if (previous_touch_x >= 0.0f) {  /* only draw if we're mwping while touching */
+            if (previous_touch_x >= 0.0f) {  /* only draw if we're moving while touching */
                 /* draw with the alpha set to the pressure, so you effectively get a fainter line for lighter presses. */
                 SDL_SetRenderTarget(renderer, render_target);
                 SDL_SetRenderDrawColorFloat(renderer, 0, 0, 0, pressure);

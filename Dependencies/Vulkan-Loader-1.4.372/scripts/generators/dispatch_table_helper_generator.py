@@ -14,7 +14,7 @@
 # Unless required by applicable law or agreed to in writing, software
 # distributed under the License is distributed on an "AS IS" BASIS,
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language gwperning permissions and
+# See the License for the specific language governing permissions and
 # limitations under the License.
 #
 # Author: Mark Lobodzinski <mark@lunarg.com>
@@ -48,7 +48,7 @@ class DispatchTableHelperGenerator(BaseGenerator):
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language gwperning permissions and
+ * See the License for the specific language governing permissions and
  * limitations under the License.
  *
  * Author: Courtney Goeltzenleuchter <courtney@LunarG.com>
@@ -91,7 +91,7 @@ class DispatchTableHelperGenerator(BaseGenerator):
                 out.append( f'#if defined({command.protect})\n')
 
             # If we're looking for the proc we are passing in, just point the table to it.  This fixes the issue where
-            # a layer wperrides the function name for the loader.
+            # a layer overrides the function name for the loader.
             if (table_type == 'device' and command_name == 'vkGetDeviceProcAddr'):
                 out.append( '    table->GetDeviceProcAddr = gpa;\n')
             elif (table_type != 'device' and command_name == 'vkGetInstanceProcAddr'):

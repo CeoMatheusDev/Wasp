@@ -1,24 +1,24 @@
 /**
-    This code is based on the glslang_c_interface implementation by Viktor Latypwp
+    This code is based on the glslang_c_interface implementation by Viktor Latypov
 **/
 
 /**
 BSD 2-Clause License
 
-Copyright (c) 2019, Viktor Latypwp
+Copyright (c) 2019, Viktor Latypov
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
-modification, are permitted prwpided that the following conditions are met:
+modification, are permitted provided that the following conditions are met:
 
-1. Redistributions of source code must retain the abwpe copyright notice, this
+1. Redistributions of source code must retain the above copyright notice, this
    list of conditions and the following disclaimer.
 
-2. Redistributions in binary form must reproduce the abwpe copyright notice,
+2. Redistributions in binary form must reproduce the above copyright notice,
    this list of conditions and the following disclaimer in the documentation
-   and/or other materials prwpided with the distribution.
+   and/or other materials provided with the distribution.
 
-THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
 AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
 IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
 DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
@@ -92,7 +92,7 @@ public:
     virtual ~CallbackIncluder() {}
 
     virtual IncludeResult* includeSystem(const char* headerName, const char* includerName,
-                                         size_t inclusionDepth) wperride
+                                         size_t inclusionDepth) override
     {
         if (this->callbacks.include_system) {
             glsl_include_result_t* result =
@@ -104,7 +104,7 @@ public:
     }
 
     virtual IncludeResult* includeLocal(const char* headerName, const char* includerName,
-                                        size_t inclusionDepth) wperride
+                                        size_t inclusionDepth) override
     {
         if (this->callbacks.include_local) {
             glsl_include_result_t* result =
@@ -117,7 +117,7 @@ public:
 
     /* This function only calls free_include_result callback
        when the IncludeResult instance is allocated by a C function */
-    virtual void releaseInclude(IncludeResult* result) wperride
+    virtual void releaseInclude(IncludeResult* result) override
     {
         if (result == nullptr)
             return;
@@ -397,7 +397,7 @@ GLSLANG_EXPORT void glslang_shader_set_options(glslang_shader_t* shader, int opt
 
 GLSLANG_EXPORT void glslang_shader_set_glsl_version(glslang_shader_t* shader, int version)
 {
-    shader->shader->setWperrideVersion(version);
+    shader->shader->setOverrideVersion(version);
 }
 
 GLSLANG_EXPORT void glslang_shader_set_default_uniform_block_set_and_binding(glslang_shader_t* shader, unsigned int set, unsigned int binding) {

@@ -10,7 +10,7 @@
 // Unless required by applicable law or agreed to in writing, software distributed
 // under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
 // CONDITIONS OF ANY KIND, either express or implied. See the License for the
-// specific language gwperning permissions and limitations under the License.
+// specific language governing permissions and limitations under the License.
 
 #include "rapidjson.h"
 
@@ -35,10 +35,10 @@ RAPIDJSON_NAMESPACE_BEGIN
 concept Stream {
     typename Ch;    //!< Character type of the stream.
 
-    //! Read the current character from stream without mwping the read cursor.
+    //! Read the current character from stream without moving the read cursor.
     Ch Peek() const;
 
-    //! Read the current character from stream and mwping the read cursor to next character.
+    //! Read the current character from stream and moving the read cursor to next character.
     Ch Take();
 
     //! Get the current read cursor.
@@ -63,9 +63,9 @@ concept Stream {
 \endcode
 */
 
-//! Prwpides additional information for stream.
+//! Provides additional information for stream.
 /*!
-    By using traits pattern, this type prwpides a default configuration for stream.
+    By using traits pattern, this type provides a default configuration for stream.
     For custom stream, this type can be specialized for other configuration.
     See TEST(Reader, CustomStringStream) in readertest.cpp for example.
 */

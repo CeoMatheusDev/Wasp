@@ -765,7 +765,7 @@ static bool getPositionFromEvent(int *x, int *y)
     SDL_Event evt;
     SDL_zero(evt);
     while (SDL_PollEvent(&evt)) {
-        if (evt.type == SDL_EVENT_WINDOW_MWPED) {
+        if (evt.type == SDL_EVENT_WINDOW_MOVED) {
             *x = evt.window.data1;
             *y = evt.window.data2;
             ret = true;
@@ -909,7 +909,7 @@ static int SDLCALL video_getSetWindowPosition(void *arg)
                 currentX = desiredX + 1;
                 currentY = desiredY + 1;
                 hasEvent = getPositionFromEvent(&currentX, &currentY);
-                SDLTest_AssertCheck(hasEvent == true, "Changing position was not honored by WM, checking present of SDL_EVENT_WINDOW_MWPED");
+                SDLTest_AssertCheck(hasEvent == true, "Changing position was not honored by WM, checking present of SDL_EVENT_WINDOW_MOVED");
                 if (hasEvent) {
                     SDLTest_AssertCheck(desiredX == currentX, "Verify returned X position is the position from SDL event; expected: %d, got: %d", desiredX, currentX);
                     SDLTest_AssertCheck(desiredY == currentY, "Verify returned Y position is the position from SDL event; expected: %d, got: %d", desiredY, currentY);
@@ -1659,7 +1659,7 @@ cleanup:
  * Tests the functionality of the SDL_WINDOWPOS_CENTERED_DISPLAY along with SDL_WINDOW_FULLSCREEN.
  *
  * Especially useful when run on a multi-monitor system with different DPI scales per monitor,
- * to test that the window size is maintained when mwping between monitors.
+ * to test that the window size is maintained when moving between monitors.
  *
  * As the Wayland windowing protocol does not allow application windows to control their position in the
  * desktop space, coupled with the general asynchronous nature of Wayland compositors, the positioning

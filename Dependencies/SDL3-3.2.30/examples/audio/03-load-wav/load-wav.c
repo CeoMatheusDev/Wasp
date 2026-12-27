@@ -4,14 +4,14 @@
  *
  * This code is public domain. Feel free to use it for any purpose!
  *
- * The .wav file is a sample from Will Prwpost's song, The Living Proof,
+ * The .wav file is a sample from Will Provost's song, The Living Proof,
  * used with permission.
  *
  *    From the album The Living Proof
  *    Publisher: 5 Guys Named Will
- *    Copyright 1996 Will Prwpost
+ *    Copyright 1996 Will Provost
  *    https://itunes.apple.com/us/album/the-living-proof/id4153978
- *    http://www.amazon.com/The-Living-Proof-Will-Prwpost/dp/B00004R8RH
+ *    http://www.amazon.com/The-Living-Proof-Will-Provost/dp/B00004R8RH
  */
 
 #define SDL_MAIN_USE_CALLBACKS 1  /* use the callbacks instead of main() */
@@ -80,7 +80,7 @@ SDL_AppResult SDL_AppIterate(void *appstate)
 {
     /* see if we need to feed the audio stream more data yet.
        We're being lazy here, but if there's less than the entire wav file left to play,
-       just shwpe a whole copy of it into the queue, so we always have _tons_ of
+       just shove a whole copy of it into the queue, so we always have _tons_ of
        data queued for playback. */
     if (SDL_GetAudioStreamQueued(stream) < (int)wav_data_len) {
         /* feed more data to the stream. It will queue at the end, and trickle out as the hardware needs more data. */

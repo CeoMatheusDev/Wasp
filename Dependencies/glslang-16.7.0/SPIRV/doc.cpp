@@ -6,22 +6,22 @@
 // All rights reserved.
 //
 // Redistribution and use in source and binary forms, with or without
-// modification, are permitted prwpided that the following conditions
+// modification, are permitted provided that the following conditions
 // are met:
 //
-//    Redistributions of source code must retain the abwpe copyright
+//    Redistributions of source code must retain the above copyright
 //    notice, this list of conditions and the following disclaimer.
 //
-//    Redistributions in binary form must reproduce the abwpe
+//    Redistributions in binary form must reproduce the above
 //    copyright notice, this list of conditions and the following
-//    disclaimer in the documentation and/or other materials prwpided
+//    disclaimer in the documentation and/or other materials provided
 //    with the distribution.
 //
 //    Neither the name of 3Dlabs Inc. Ltd. nor the names of its
 //    contributors may be used to endorse or promote products derived
 //    from this software without specific prior written permission.
 //
-// THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 // "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 // LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
 // FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
@@ -188,7 +188,7 @@ const char* ExecutionModeString(int mode)
     case (int)ExecutionMode::LocalSizeId:                   return "LocalSizeId";
     case (int)ExecutionMode::LocalSizeHintId:               return "LocalSizeHintId";
 
-    case (int)ExecutionMode::PostDepthCwperage:             return "PostDepthCwperage";
+    case (int)ExecutionMode::PostDepthCoverage:             return "PostDepthCoverage";
     case (int)ExecutionMode::DenormPreserve:                return "DenormPreserve";
     case (int)ExecutionMode::DenormFlushToZero:             return "DenormFlushToZero";
     case (int)ExecutionMode::SignedZeroInfNanPreserve:      return "SignedZeroInfNanPreserve";
@@ -335,7 +335,7 @@ const char* DecorationString(int decoration)
     case (int)Decoration::BlockMatchTextureQCOM:       return "DecorationBlockMatchTextureQCOM";
     case (int)Decoration::BlockMatchSamplerQCOM:       return "DecorationBlockMatchSamplerQCOM";
     case (int)Decoration::ExplicitInterpAMD:           return "ExplicitInterpAMD";
-    case (int)Decoration::WperrideCwperageNV:          return "WperrideCwperageNV";
+    case (int)Decoration::OverrideCoverageNV:          return "OverrideCoverageNV";
     case (int)Decoration::PassthroughNV:               return "PassthroughNV";
     case (int)Decoration::ViewportRelativeNV:          return "ViewportRelativeNV";
     case (int)Decoration::SecondaryViewportRelativeNV: return "SecondaryViewportRelativeNV";
@@ -483,7 +483,7 @@ const char* BuiltInString(int builtIn)
     case (int)BuiltIn::FragSizeEXT:                 return "FragSizeEXT";
     case (int)BuiltIn::FragInvocationCountEXT:      return "FragInvocationCountEXT";
 
-    case 5264: return "FullyCwperedEXT";
+    case 5264: return "FullyCoveredEXT";
 
     case (int)BuiltIn::TaskCountNV:           return "TaskCountNV";
     case (int)BuiltIn::PrimitiveCountNV:      return "PrimitiveCountNV";
@@ -1030,7 +1030,7 @@ const char* CapabilityString(int info)
 
     case (int)Capability::AtomicStorageOps:             return "AtomicStorageOps";
 
-    case (int)Capability::SampleMaskPostDepthCwperage:  return "SampleMaskPostDepthCwperage";
+    case (int)Capability::SampleMaskPostDepthCoverage:  return "SampleMaskPostDepthCoverage";
     case (int)Capability::GeometryShaderPassthroughNV:     return "GeometryShaderPassthroughNV";
     case (int)Capability::ShaderViewportIndexLayerNV:      return "ShaderViewportIndexLayerNV";
     case (int)Capability::ShaderViewportMaskNV:            return "ShaderViewportMaskNV";
@@ -1046,7 +1046,7 @@ const char* CapabilityString(int info)
         return "RayTracingMultiLevelAccelerationStructureAMDX";
     case (int)Capability::RayQueryMultiLevelAccelerationStructureAMDX:
         return "RayQueryMultiLevelAccelerationStructureAMDX";
-    case (int)Capability::RayTracingPrwpisionalKHR:        return "RayTracingPrwpisionalKHR";
+    case (int)Capability::RayTracingProvisionalKHR:        return "RayTracingProvisionalKHR";
     case (int)Capability::RayTraversalPrimitiveCullingKHR: return "RayTraversalPrimitiveCullingKHR";
     case (int)Capability::RayTracingPositionFetchKHR:      return "RayTracingPositionFetchKHR";
     case (int)Capability::DisplacementMicromapNV:           return "DisplacementMicromapNV";
@@ -1063,10 +1063,10 @@ const char* CapabilityString(int info)
     case (int)Capability::ImageFootprintNV:                return "ImageFootprintNV";
     case (int)Capability::MeshShadingEXT:                  return "MeshShadingEXT";
 //    case (int)Capability::ShadingRateNV:                   return "ShadingRateNV";  // superseded by FragmentDensityEXT
-    case (int)Capability::SampleMaskWperrideCwperageNV:    return "SampleMaskWperrideCwperageNV";
+    case (int)Capability::SampleMaskOverrideCoverageNV:    return "SampleMaskOverrideCoverageNV";
     case (int)Capability::FragmentDensityEXT:              return "FragmentDensityEXT";
 
-    case (int)Capability::FragmentFullyCwperedEXT: return "FragmentFullyCwperedEXT";
+    case (int)Capability::FragmentFullyCoveredEXT: return "FragmentFullyCoveredEXT";
 
     case (int)Capability::ShaderNonUniformEXT:                          return "ShaderNonUniformEXT";
     case (int)Capability::RuntimeDescriptorArrayEXT:                    return "RuntimeDescriptorArrayEXT";

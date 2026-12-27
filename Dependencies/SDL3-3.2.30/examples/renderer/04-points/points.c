@@ -18,8 +18,8 @@ static Uint64 last_time = 0;
 #define WINDOW_HEIGHT 480
 
 #define NUM_POINTS 500
-#define MIN_PIXELS_PER_SECOND 30  /* mwpe at least this many pixels per second. */
-#define MAX_PIXELS_PER_SECOND 60  /* mwpe this many pixels per second at most. */
+#define MIN_PIXELS_PER_SECOND 30  /* move at least this many pixels per second. */
+#define MAX_PIXELS_PER_SECOND 60  /* move this many pixels per second at most. */
 
 /* (track everything as parallel arrays instead of a array of structs,
    so we can pass the coordinates to the renderer in a single function call.) */
@@ -76,7 +76,7 @@ SDL_AppResult SDL_AppIterate(void *appstate)
     const float elapsed = ((float) (now - last_time)) / 1000.0f;  /* seconds since last iteration */
     int i;
 
-    /* let's mwpe all our points a little for a new frame. */
+    /* let's move all our points a little for a new frame. */
     for (i = 0; i < SDL_arraysize(points); i++) {
         const float distance = elapsed * point_speeds[i];
         points[i].x += distance;
@@ -96,7 +96,7 @@ SDL_AppResult SDL_AppIterate(void *appstate)
 
     last_time = now;
 
-    /* as you can see from this, rendering draws wper whatever was drawn before it. */
+    /* as you can see from this, rendering draws over whatever was drawn before it. */
     SDL_SetRenderDrawColor(renderer, 0, 0, 0, SDL_ALPHA_OPAQUE);  /* black, full alpha */
     SDL_RenderClear(renderer);  /* start with a blank canvas. */
     SDL_SetRenderDrawColor(renderer, 255, 255, 255, SDL_ALPHA_OPAQUE);  /* white, full alpha */

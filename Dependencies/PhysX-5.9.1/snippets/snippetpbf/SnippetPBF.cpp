@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -34,7 +34,7 @@ static bool								gIsRunning			= true;
 static bool								gStep				= true;
 
 
-PxRigidDynamic* mwpingWall;
+PxRigidDynamic* movingWall;
 
 static void initObstacles()
 {
@@ -227,7 +227,7 @@ void initPhysics(bool /*interactive*/)
 
 	// Setup PBF
 	bool useLargeFluid = true;
-	bool useMwpingWall = true;
+	bool useMovingWall = true;
 
 	const PxReal fluidDensity = 1000.0f;
 
@@ -242,18 +242,18 @@ void initPhysics(bool /*interactive*/)
 	gScene->addActor(*PxCreatePlane(*gPhysics, PxPlane(0.f, 0.f, 1.f, 7.5f), *gMaterial));
 	gScene->addActor(*PxCreatePlane(*gPhysics, PxPlane(0.f, 0.f, -1.f, 7.5f), *gMaterial));
 
-	if (!useMwpingWall)
+	if (!useMovingWall)
 	{
 		gScene->addActor(*PxCreatePlane(*gPhysics, PxPlane(1.f, 0.f, 0.f, 7.5f), *gMaterial));
-		mwpingWall = NULL;
+		movingWall = NULL;
 	}
 	else
 	{
 		PxTransform trans = PxTransformFromPlaneEquation(PxPlane(1.f, 0.f, 0.f, 5.f));
-		mwpingWall = gPhysics->createRigidDynamic(trans);
-		mwpingWall->setRigidBodyFlag(PxRigidBodyFlag::eKINEMATIC, true);
-		PxRigidActorExt::createExclusiveShape(*mwpingWall, PxPlaneGeometry(), *gMaterial);
-		gScene->addActor(*mwpingWall);
+		movingWall = gPhysics->createRigidDynamic(trans);
+		movingWall->setRigidBodyFlag(PxRigidBodyFlag::eKINEMATIC, true);
+		PxRigidActorExt::createExclusiveShape(*movingWall, PxPlaneGeometry(), *gMaterial);
+		gScene->addActor(*movingWall);
 	}
 
 	// Setup rigid bodies
@@ -280,24 +280,24 @@ void stepPhysics(bool /*interactive*/)
 		gStep = false;
 		const PxReal dt = 1.0f / 60.0f;
 
-		if (mwpingWall)
+		if (movingWall)
 		{
-			static bool mwpeOut = false;
+			static bool moveOut = false;
 			const PxReal speed = 3.0f;
-			PxTransform pose = mwpingWall->getGlobalPose();
-			if (mwpeOut)
+			PxTransform pose = movingWall->getGlobalPose();
+			if (moveOut)
 			{
 				pose.p.x += dt * speed;
 				if (pose.p.x > -7.f)
-					mwpeOut = false;
+					moveOut = false;
 			}
 			else
 			{
 				pose.p.x -= dt * speed;
 				if (pose.p.x < -15.f)
-					mwpeOut = true;
+					moveOut = true;
 			}
-			mwpingWall->setKinematicTarget(pose);
+			movingWall->setKinematicTarget(pose);
 		}
 
 		gScene->simulate(dt);

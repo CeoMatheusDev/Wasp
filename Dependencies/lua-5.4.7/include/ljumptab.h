@@ -25,7 +25,7 @@ static const void *const disptab[NUM_OPCODES] = {
 **
 #endif
 
-&&L_OP_MWPE,
+&&L_OP_MOVE,
 &&L_OP_LOADI,
 &&L_OP_LOADF,
 &&L_OP_LOADK,

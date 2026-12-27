@@ -763,7 +763,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     SurfaceKHR( SurfaceKHR const & rhs )             = default;
     SurfaceKHR & operator=( SurfaceKHR const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     SurfaceKHR( SurfaceKHR && rhs )             = default;
     SurfaceKHR & operator=( SurfaceKHR && rhs ) = default;
 #else
@@ -855,7 +855,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     DebugReportCallbackEXT( DebugReportCallbackEXT const & rhs )             = default;
     DebugReportCallbackEXT & operator=( DebugReportCallbackEXT const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     DebugReportCallbackEXT( DebugReportCallbackEXT && rhs )             = default;
     DebugReportCallbackEXT & operator=( DebugReportCallbackEXT && rhs ) = default;
 #else
@@ -950,7 +950,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     DebugUtilsMessengerEXT( DebugUtilsMessengerEXT const & rhs )             = default;
     DebugUtilsMessengerEXT & operator=( DebugUtilsMessengerEXT const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     DebugUtilsMessengerEXT( DebugUtilsMessengerEXT && rhs )             = default;
     DebugUtilsMessengerEXT & operator=( DebugUtilsMessengerEXT && rhs ) = default;
 #else
@@ -1039,7 +1039,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     Instance( Instance const & rhs )             = default;
     Instance & operator=( Instance const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     Instance( Instance && rhs )             = default;
     Instance & operator=( Instance && rhs ) = default;
 #else
@@ -2339,7 +2339,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     DisplayKHR( DisplayKHR const & rhs )             = default;
     DisplayKHR & operator=( DisplayKHR const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     DisplayKHR( DisplayKHR && rhs )             = default;
     DisplayKHR & operator=( DisplayKHR && rhs ) = default;
 #else
@@ -2431,7 +2431,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     DisplayModeKHR( DisplayModeKHR const & rhs )             = default;
     DisplayModeKHR & operator=( DisplayModeKHR const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     DisplayModeKHR( DisplayModeKHR && rhs )             = default;
     DisplayModeKHR & operator=( DisplayModeKHR && rhs ) = default;
 #else
@@ -2523,7 +2523,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     PhysicalDevice( PhysicalDevice const & rhs )             = default;
     PhysicalDevice & operator=( PhysicalDevice const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     PhysicalDevice( PhysicalDevice && rhs )             = default;
     PhysicalDevice & operator=( PhysicalDevice && rhs ) = default;
 #else
@@ -5236,7 +5236,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                         Dispatch const & d                             VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT ) const;
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
-    //=== VK_NV_cwperage_reduction_mode ===
+    //=== VK_NV_coverage_reduction_mode ===
 
     // wrapper function for command vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV, see
     // https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV.html
@@ -6412,7 +6412,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     DeviceMemory( DeviceMemory const & rhs )             = default;
     DeviceMemory & operator=( DeviceMemory const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     DeviceMemory( DeviceMemory && rhs )             = default;
     DeviceMemory & operator=( DeviceMemory && rhs ) = default;
 #else
@@ -6504,7 +6504,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     Buffer( Buffer const & rhs )             = default;
     Buffer & operator=( Buffer const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     Buffer( Buffer && rhs )             = default;
     Buffer & operator=( Buffer && rhs ) = default;
 #else
@@ -6596,7 +6596,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     Image( Image const & rhs )             = default;
     Image & operator=( Image const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     Image( Image && rhs )             = default;
     Image & operator=( Image && rhs ) = default;
 #else
@@ -6688,7 +6688,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     Fence( Fence const & rhs )             = default;
     Fence & operator=( Fence const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     Fence( Fence && rhs )             = default;
     Fence & operator=( Fence && rhs ) = default;
 #else
@@ -6780,7 +6780,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     Semaphore( Semaphore const & rhs )             = default;
     Semaphore & operator=( Semaphore const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     Semaphore( Semaphore && rhs )             = default;
     Semaphore & operator=( Semaphore && rhs ) = default;
 #else
@@ -6872,7 +6872,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     QueryPool( QueryPool const & rhs )             = default;
     QueryPool & operator=( QueryPool const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     QueryPool( QueryPool && rhs )             = default;
     QueryPool & operator=( QueryPool && rhs ) = default;
 #else
@@ -6964,7 +6964,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     ImageView( ImageView const & rhs )             = default;
     ImageView & operator=( ImageView const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     ImageView( ImageView && rhs )             = default;
     ImageView & operator=( ImageView && rhs ) = default;
 #else
@@ -7056,7 +7056,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     CommandPool( CommandPool const & rhs )             = default;
     CommandPool & operator=( CommandPool const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     CommandPool( CommandPool && rhs )             = default;
     CommandPool & operator=( CommandPool && rhs ) = default;
 #else
@@ -7148,7 +7148,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     Event( Event const & rhs )             = default;
     Event & operator=( Event const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     Event( Event && rhs )             = default;
     Event & operator=( Event && rhs ) = default;
 #else
@@ -7240,7 +7240,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     BufferView( BufferView const & rhs )             = default;
     BufferView & operator=( BufferView const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     BufferView( BufferView && rhs )             = default;
     BufferView & operator=( BufferView && rhs ) = default;
 #else
@@ -7332,7 +7332,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     ShaderModule( ShaderModule const & rhs )             = default;
     ShaderModule & operator=( ShaderModule const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     ShaderModule( ShaderModule && rhs )             = default;
     ShaderModule & operator=( ShaderModule && rhs ) = default;
 #else
@@ -7424,7 +7424,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     PipelineCache( PipelineCache const & rhs )             = default;
     PipelineCache & operator=( PipelineCache const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     PipelineCache( PipelineCache && rhs )             = default;
     PipelineCache & operator=( PipelineCache && rhs ) = default;
 #else
@@ -7516,7 +7516,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     Pipeline( Pipeline const & rhs )             = default;
     Pipeline & operator=( Pipeline const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     Pipeline( Pipeline && rhs )             = default;
     Pipeline & operator=( Pipeline && rhs ) = default;
 #else
@@ -7608,7 +7608,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     PipelineLayout( PipelineLayout const & rhs )             = default;
     PipelineLayout & operator=( PipelineLayout const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     PipelineLayout( PipelineLayout && rhs )             = default;
     PipelineLayout & operator=( PipelineLayout && rhs ) = default;
 #else
@@ -7700,7 +7700,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     Sampler( Sampler const & rhs )             = default;
     Sampler & operator=( Sampler const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     Sampler( Sampler && rhs )             = default;
     Sampler & operator=( Sampler && rhs ) = default;
 #else
@@ -7792,7 +7792,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     DescriptorSetLayout( DescriptorSetLayout const & rhs )             = default;
     DescriptorSetLayout & operator=( DescriptorSetLayout const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     DescriptorSetLayout( DescriptorSetLayout && rhs )             = default;
     DescriptorSetLayout & operator=( DescriptorSetLayout && rhs ) = default;
 #else
@@ -7887,7 +7887,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     DescriptorPool( DescriptorPool const & rhs )             = default;
     DescriptorPool & operator=( DescriptorPool const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     DescriptorPool( DescriptorPool && rhs )             = default;
     DescriptorPool & operator=( DescriptorPool && rhs ) = default;
 #else
@@ -7979,7 +7979,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     Framebuffer( Framebuffer const & rhs )             = default;
     Framebuffer & operator=( Framebuffer const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     Framebuffer( Framebuffer && rhs )             = default;
     Framebuffer & operator=( Framebuffer && rhs ) = default;
 #else
@@ -8071,7 +8071,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     RenderPass( RenderPass const & rhs )             = default;
     RenderPass & operator=( RenderPass const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     RenderPass( RenderPass && rhs )             = default;
     RenderPass & operator=( RenderPass && rhs ) = default;
 #else
@@ -8163,7 +8163,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     DescriptorUpdateTemplate( DescriptorUpdateTemplate const & rhs )             = default;
     DescriptorUpdateTemplate & operator=( DescriptorUpdateTemplate const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     DescriptorUpdateTemplate( DescriptorUpdateTemplate && rhs )             = default;
     DescriptorUpdateTemplate & operator=( DescriptorUpdateTemplate && rhs ) = default;
 #else
@@ -8263,7 +8263,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     DescriptorSet( DescriptorSet const & rhs )             = default;
     DescriptorSet & operator=( DescriptorSet const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     DescriptorSet( DescriptorSet && rhs )             = default;
     DescriptorSet & operator=( DescriptorSet && rhs ) = default;
 #else
@@ -8355,7 +8355,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     SamplerYcbcrConversion( SamplerYcbcrConversion const & rhs )             = default;
     SamplerYcbcrConversion & operator=( SamplerYcbcrConversion const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     SamplerYcbcrConversion( SamplerYcbcrConversion && rhs )             = default;
     SamplerYcbcrConversion & operator=( SamplerYcbcrConversion && rhs ) = default;
 #else
@@ -8452,7 +8452,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     PrivateDataSlot( PrivateDataSlot const & rhs )             = default;
     PrivateDataSlot & operator=( PrivateDataSlot const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     PrivateDataSlot( PrivateDataSlot && rhs )             = default;
     PrivateDataSlot & operator=( PrivateDataSlot && rhs ) = default;
 #else
@@ -8540,7 +8540,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     SwapchainKHR( SwapchainKHR const & rhs )             = default;
     SwapchainKHR & operator=( SwapchainKHR const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     SwapchainKHR( SwapchainKHR && rhs )             = default;
     SwapchainKHR & operator=( SwapchainKHR && rhs ) = default;
 #else
@@ -8632,7 +8632,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     VideoSessionKHR( VideoSessionKHR const & rhs )             = default;
     VideoSessionKHR & operator=( VideoSessionKHR const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     VideoSessionKHR( VideoSessionKHR && rhs )             = default;
     VideoSessionKHR & operator=( VideoSessionKHR && rhs ) = default;
 #else
@@ -8718,7 +8718,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     VideoSessionParametersKHR( VideoSessionParametersKHR const & rhs )             = default;
     VideoSessionParametersKHR & operator=( VideoSessionParametersKHR const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     VideoSessionParametersKHR( VideoSessionParametersKHR && rhs )             = default;
     VideoSessionParametersKHR & operator=( VideoSessionParametersKHR && rhs ) = default;
 #else
@@ -8810,7 +8810,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     CuModuleNVX( CuModuleNVX const & rhs )             = default;
     CuModuleNVX & operator=( CuModuleNVX const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     CuModuleNVX( CuModuleNVX && rhs )             = default;
     CuModuleNVX & operator=( CuModuleNVX && rhs ) = default;
 #else
@@ -8902,7 +8902,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     CuFunctionNVX( CuFunctionNVX const & rhs )             = default;
     CuFunctionNVX & operator=( CuFunctionNVX const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     CuFunctionNVX( CuFunctionNVX && rhs )             = default;
     CuFunctionNVX & operator=( CuFunctionNVX && rhs ) = default;
 #else
@@ -8994,7 +8994,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     GpaSessionAMD( GpaSessionAMD const & rhs )             = default;
     GpaSessionAMD & operator=( GpaSessionAMD const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     GpaSessionAMD( GpaSessionAMD && rhs )             = default;
     GpaSessionAMD & operator=( GpaSessionAMD && rhs ) = default;
 #else
@@ -9080,7 +9080,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     AccelerationStructureKHR( AccelerationStructureKHR const & rhs )             = default;
     AccelerationStructureKHR & operator=( AccelerationStructureKHR const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     AccelerationStructureKHR( AccelerationStructureKHR && rhs )             = default;
     AccelerationStructureKHR & operator=( AccelerationStructureKHR && rhs ) = default;
 #else
@@ -9178,7 +9178,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     DeferredOperationKHR( DeferredOperationKHR const & rhs )             = default;
     DeferredOperationKHR & operator=( DeferredOperationKHR const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     DeferredOperationKHR( DeferredOperationKHR && rhs )             = default;
     DeferredOperationKHR & operator=( DeferredOperationKHR && rhs ) = default;
 #else
@@ -9267,7 +9267,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     ValidationCacheEXT( ValidationCacheEXT const & rhs )             = default;
     ValidationCacheEXT & operator=( ValidationCacheEXT const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     ValidationCacheEXT( ValidationCacheEXT && rhs )             = default;
     ValidationCacheEXT & operator=( ValidationCacheEXT && rhs ) = default;
 #else
@@ -9361,7 +9361,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     AccelerationStructureNV( AccelerationStructureNV const & rhs )             = default;
     AccelerationStructureNV & operator=( AccelerationStructureNV const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     AccelerationStructureNV( AccelerationStructureNV && rhs )             = default;
     AccelerationStructureNV & operator=( AccelerationStructureNV && rhs ) = default;
 #else
@@ -9459,7 +9459,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     PerformanceConfigurationINTEL( PerformanceConfigurationINTEL const & rhs )             = default;
     PerformanceConfigurationINTEL & operator=( PerformanceConfigurationINTEL const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     PerformanceConfigurationINTEL( PerformanceConfigurationINTEL && rhs )             = default;
     PerformanceConfigurationINTEL & operator=( PerformanceConfigurationINTEL && rhs ) = default;
 #else
@@ -9551,7 +9551,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     IndirectCommandsLayoutNV( IndirectCommandsLayoutNV const & rhs )             = default;
     IndirectCommandsLayoutNV & operator=( IndirectCommandsLayoutNV const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     IndirectCommandsLayoutNV( IndirectCommandsLayoutNV && rhs )             = default;
     IndirectCommandsLayoutNV & operator=( IndirectCommandsLayoutNV && rhs ) = default;
 #else
@@ -9644,7 +9644,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     CudaModuleNV( CudaModuleNV const & rhs )             = default;
     CudaModuleNV & operator=( CudaModuleNV const & rhs ) = default;
 
-#  if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#  if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     CudaModuleNV( CudaModuleNV && rhs )             = default;
     CudaModuleNV & operator=( CudaModuleNV && rhs ) = default;
 #  else
@@ -9738,7 +9738,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     CudaFunctionNV( CudaFunctionNV const & rhs )             = default;
     CudaFunctionNV & operator=( CudaFunctionNV const & rhs ) = default;
 
-#  if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#  if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     CudaFunctionNV( CudaFunctionNV && rhs )             = default;
     CudaFunctionNV & operator=( CudaFunctionNV && rhs ) = default;
 #  else
@@ -9832,7 +9832,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     BufferCollectionFUCHSIA( BufferCollectionFUCHSIA const & rhs )             = default;
     BufferCollectionFUCHSIA & operator=( BufferCollectionFUCHSIA const & rhs ) = default;
 
-#  if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#  if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     BufferCollectionFUCHSIA( BufferCollectionFUCHSIA && rhs )             = default;
     BufferCollectionFUCHSIA & operator=( BufferCollectionFUCHSIA && rhs ) = default;
 #  else
@@ -9930,7 +9930,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     MicromapEXT( MicromapEXT const & rhs )             = default;
     MicromapEXT & operator=( MicromapEXT const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     MicromapEXT( MicromapEXT && rhs )             = default;
     MicromapEXT & operator=( MicromapEXT && rhs ) = default;
 #else
@@ -10016,7 +10016,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     TensorARM( TensorARM const & rhs )             = default;
     TensorARM & operator=( TensorARM const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     TensorARM( TensorARM && rhs )             = default;
     TensorARM & operator=( TensorARM && rhs ) = default;
 #else
@@ -10102,7 +10102,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     TensorViewARM( TensorViewARM const & rhs )             = default;
     TensorViewARM & operator=( TensorViewARM const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     TensorViewARM( TensorViewARM && rhs )             = default;
     TensorViewARM & operator=( TensorViewARM && rhs ) = default;
 #else
@@ -10188,7 +10188,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     OpticalFlowSessionNV( OpticalFlowSessionNV const & rhs )             = default;
     OpticalFlowSessionNV & operator=( OpticalFlowSessionNV const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     OpticalFlowSessionNV( OpticalFlowSessionNV && rhs )             = default;
     OpticalFlowSessionNV & operator=( OpticalFlowSessionNV && rhs ) = default;
 #else
@@ -10277,7 +10277,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     ShaderEXT( ShaderEXT const & rhs )             = default;
     ShaderEXT & operator=( ShaderEXT const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     ShaderEXT( ShaderEXT && rhs )             = default;
     ShaderEXT & operator=( ShaderEXT && rhs ) = default;
 #else
@@ -10363,7 +10363,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     PipelineBinaryKHR( PipelineBinaryKHR const & rhs )             = default;
     PipelineBinaryKHR & operator=( PipelineBinaryKHR const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     PipelineBinaryKHR( PipelineBinaryKHR && rhs )             = default;
     PipelineBinaryKHR & operator=( PipelineBinaryKHR && rhs ) = default;
 #else
@@ -10449,7 +10449,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     DataGraphPipelineSessionARM( DataGraphPipelineSessionARM const & rhs )             = default;
     DataGraphPipelineSessionARM & operator=( DataGraphPipelineSessionARM const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     DataGraphPipelineSessionARM( DataGraphPipelineSessionARM && rhs )             = default;
     DataGraphPipelineSessionARM & operator=( DataGraphPipelineSessionARM && rhs ) = default;
 #else
@@ -10541,7 +10541,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     ExternalComputeQueueNV( ExternalComputeQueueNV const & rhs )             = default;
     ExternalComputeQueueNV & operator=( ExternalComputeQueueNV const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     ExternalComputeQueueNV( ExternalComputeQueueNV && rhs )             = default;
     ExternalComputeQueueNV & operator=( ExternalComputeQueueNV && rhs ) = default;
 #else
@@ -10653,7 +10653,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     IndirectCommandsLayoutEXT( IndirectCommandsLayoutEXT const & rhs )             = default;
     IndirectCommandsLayoutEXT & operator=( IndirectCommandsLayoutEXT const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     IndirectCommandsLayoutEXT( IndirectCommandsLayoutEXT && rhs )             = default;
     IndirectCommandsLayoutEXT & operator=( IndirectCommandsLayoutEXT && rhs ) = default;
 #else
@@ -10745,7 +10745,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     IndirectExecutionSetEXT( IndirectExecutionSetEXT const & rhs )             = default;
     IndirectExecutionSetEXT & operator=( IndirectExecutionSetEXT const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     IndirectExecutionSetEXT( IndirectExecutionSetEXT && rhs )             = default;
     IndirectExecutionSetEXT & operator=( IndirectExecutionSetEXT && rhs ) = default;
 #else
@@ -10836,7 +10836,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     ShaderInstrumentationARM( ShaderInstrumentationARM const & rhs )             = default;
     ShaderInstrumentationARM & operator=( ShaderInstrumentationARM const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     ShaderInstrumentationARM( ShaderInstrumentationARM && rhs )             = default;
     ShaderInstrumentationARM & operator=( ShaderInstrumentationARM && rhs ) = default;
 #else
@@ -10928,7 +10928,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     Device( Device const & rhs )             = default;
     Device & operator=( Device const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     Device( Device && rhs )             = default;
     Device & operator=( Device && rhs ) = default;
 #else
@@ -24342,7 +24342,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     Queue( Queue const & rhs )             = default;
     Queue & operator=( Queue const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     Queue( Queue && rhs )             = default;
     Queue & operator=( Queue && rhs ) = default;
 #else
@@ -24827,7 +24827,7 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     CommandBuffer( CommandBuffer const & rhs )             = default;
     CommandBuffer & operator=( CommandBuffer const & rhs ) = default;
 
-#if !defined( VULKAN_HPP_HANDLES_MWPE_EXCHANGE )
+#if !defined( VULKAN_HPP_HANDLES_MOVE_EXCHANGE )
     CommandBuffer( CommandBuffer && rhs )             = default;
     CommandBuffer & operator=( CommandBuffer && rhs ) = default;
 #else
@@ -28100,29 +28100,29 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
       setPerformanceStreamMarkerINTEL( PerformanceStreamMarkerInfoINTEL const & markerInfo, Dispatch const & d VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT ) const;
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
-    // wrapper function for command vkCmdSetPerformanceWperrideINTEL, see
-    // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetPerformanceWperrideINTEL.html
+    // wrapper function for command vkCmdSetPerformanceOverrideINTEL, see
+    // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetPerformanceOverrideINTEL.html
 #if VULKAN_HPP_CPP_VERSION < 20
     template <typename Dispatch                                                                      = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE,
-              typename std::enable_if<IS_DISPATCHED( vkCmdSetPerformanceWperrideINTEL ), bool>::type = true>
+              typename std::enable_if<IS_DISPATCHED( vkCmdSetPerformanceOverrideINTEL ), bool>::type = true>
 #else
     template <typename Dispatch = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE>
-    requires( IS_DISPATCHED( vkCmdSetPerformanceWperrideINTEL ) )
+    requires( IS_DISPATCHED( vkCmdSetPerformanceOverrideINTEL ) )
 #endif
-    VULKAN_HPP_NODISCARD Result setPerformanceWperrideINTEL( PerformanceWperrideInfoINTEL const * pWperrideInfo,
+    VULKAN_HPP_NODISCARD Result setPerformanceOverrideINTEL( PerformanceOverrideInfoINTEL const * pOverrideInfo,
                                                              Dispatch const & d VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT ) const VULKAN_HPP_NOEXCEPT;
 #ifndef VULKAN_HPP_DISABLE_ENHANCED_MODE
-    // wrapper function for command vkCmdSetPerformanceWperrideINTEL, see
-    // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetPerformanceWperrideINTEL.html
+    // wrapper function for command vkCmdSetPerformanceOverrideINTEL, see
+    // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetPerformanceOverrideINTEL.html
 #  if VULKAN_HPP_CPP_VERSION < 20
     template <typename Dispatch                                                                      = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE,
-              typename std::enable_if<IS_DISPATCHED( vkCmdSetPerformanceWperrideINTEL ), bool>::type = true>
+              typename std::enable_if<IS_DISPATCHED( vkCmdSetPerformanceOverrideINTEL ), bool>::type = true>
 #  else
     template <typename Dispatch = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE>
-    requires( IS_DISPATCHED( vkCmdSetPerformanceWperrideINTEL ) )
+    requires( IS_DISPATCHED( vkCmdSetPerformanceOverrideINTEL ) )
 #  endif
     VULKAN_HPP_NODISCARD_WHEN_NO_EXCEPTIONS typename ResultValueType<void>::type
-      setPerformanceWperrideINTEL( PerformanceWperrideInfoINTEL const & wperrideInfo, Dispatch const & d VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT ) const;
+      setPerformanceOverrideINTEL( PerformanceOverrideInfoINTEL const & overrideInfo, Dispatch const & d VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT ) const;
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
     //=== VK_KHR_fragment_shading_rate ===
@@ -29987,16 +29987,16 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                            Dispatch const & d VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT ) const VULKAN_HPP_NOEXCEPT_WHEN_NO_EXCEPTIONS;
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
-    // wrapper function for command vkCmdSetAlphaToCwperageEnableEXT, see
-    // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetAlphaToCwperageEnableEXT.html
+    // wrapper function for command vkCmdSetAlphaToCoverageEnableEXT, see
+    // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetAlphaToCoverageEnableEXT.html
 #if VULKAN_HPP_CPP_VERSION < 20
     template <typename Dispatch                                                                      = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE,
-              typename std::enable_if<IS_DISPATCHED( vkCmdSetAlphaToCwperageEnableEXT ), bool>::type = true>
+              typename std::enable_if<IS_DISPATCHED( vkCmdSetAlphaToCoverageEnableEXT ), bool>::type = true>
 #else
     template <typename Dispatch = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE>
-    requires( IS_DISPATCHED( vkCmdSetAlphaToCwperageEnableEXT ) )
+    requires( IS_DISPATCHED( vkCmdSetAlphaToCoverageEnableEXT ) )
 #endif
-    void setAlphaToCwperageEnableEXT( Bool32 alphaToCwperageEnable, Dispatch const & d VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT ) const VULKAN_HPP_NOEXCEPT;
+    void setAlphaToCoverageEnableEXT( Bool32 alphaToCoverageEnable, Dispatch const & d VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT ) const VULKAN_HPP_NOEXCEPT;
 
     // wrapper function for command vkCmdSetAlphaToOneEnableEXT, see https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetAlphaToOneEnableEXT.html
 #if VULKAN_HPP_CPP_VERSION < 20
@@ -30127,16 +30127,16 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     void setConservativeRasterizationModeEXT( ConservativeRasterizationModeEXT conservativeRasterizationMode,
                                               Dispatch const & d               VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT ) const VULKAN_HPP_NOEXCEPT;
 
-    // wrapper function for command vkCmdSetExtraPrimitiveWperestimationSizeEXT, see
-    // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetExtraPrimitiveWperestimationSizeEXT.html
+    // wrapper function for command vkCmdSetExtraPrimitiveOverestimationSizeEXT, see
+    // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetExtraPrimitiveOverestimationSizeEXT.html
 #if VULKAN_HPP_CPP_VERSION < 20
     template <typename Dispatch                                                                                 = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE,
-              typename std::enable_if<IS_DISPATCHED( vkCmdSetExtraPrimitiveWperestimationSizeEXT ), bool>::type = true>
+              typename std::enable_if<IS_DISPATCHED( vkCmdSetExtraPrimitiveOverestimationSizeEXT ), bool>::type = true>
 #else
     template <typename Dispatch = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE>
-    requires( IS_DISPATCHED( vkCmdSetExtraPrimitiveWperestimationSizeEXT ) )
+    requires( IS_DISPATCHED( vkCmdSetExtraPrimitiveOverestimationSizeEXT ) )
 #endif
-    void setExtraPrimitiveWperestimationSizeEXT( float              extraPrimitiveWperestimationSize,
+    void setExtraPrimitiveOverestimationSizeEXT( float              extraPrimitiveOverestimationSize,
                                                  Dispatch const & d VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT ) const VULKAN_HPP_NOEXCEPT;
 
     // wrapper function for command vkCmdSetDepthClipEnableEXT, see https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetDepthClipEnableEXT.html
@@ -30187,16 +30187,16 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                    Dispatch const & d                              VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT ) const VULKAN_HPP_NOEXCEPT;
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
-    // wrapper function for command vkCmdSetPrwpokingVertexModeEXT, see
-    // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetPrwpokingVertexModeEXT.html
+    // wrapper function for command vkCmdSetProvokingVertexModeEXT, see
+    // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetProvokingVertexModeEXT.html
 #if VULKAN_HPP_CPP_VERSION < 20
     template <typename Dispatch                                                                    = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE,
-              typename std::enable_if<IS_DISPATCHED( vkCmdSetPrwpokingVertexModeEXT ), bool>::type = true>
+              typename std::enable_if<IS_DISPATCHED( vkCmdSetProvokingVertexModeEXT ), bool>::type = true>
 #else
     template <typename Dispatch = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE>
-    requires( IS_DISPATCHED( vkCmdSetPrwpokingVertexModeEXT ) )
+    requires( IS_DISPATCHED( vkCmdSetProvokingVertexModeEXT ) )
 #endif
-    void setPrwpokingVertexModeEXT( PrwpokingVertexModeEXT prwpokingVertexMode,
+    void setProvokingVertexModeEXT( ProvokingVertexModeEXT provokingVertexMode,
                                     Dispatch const & d     VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT ) const VULKAN_HPP_NOEXCEPT;
 
     // wrapper function for command vkCmdSetLineRasterizationModeEXT, see
@@ -30267,76 +30267,76 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
                                Dispatch const & d                          VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT ) const VULKAN_HPP_NOEXCEPT;
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
-    // wrapper function for command vkCmdSetCwperageToColorEnableNV, see
-    // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetCwperageToColorEnableNV.html
+    // wrapper function for command vkCmdSetCoverageToColorEnableNV, see
+    // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetCoverageToColorEnableNV.html
 #if VULKAN_HPP_CPP_VERSION < 20
     template <typename Dispatch                                                                     = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE,
-              typename std::enable_if<IS_DISPATCHED( vkCmdSetCwperageToColorEnableNV ), bool>::type = true>
+              typename std::enable_if<IS_DISPATCHED( vkCmdSetCoverageToColorEnableNV ), bool>::type = true>
 #else
     template <typename Dispatch = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE>
-    requires( IS_DISPATCHED( vkCmdSetCwperageToColorEnableNV ) )
+    requires( IS_DISPATCHED( vkCmdSetCoverageToColorEnableNV ) )
 #endif
-    void setCwperageToColorEnableNV( Bool32 cwperageToColorEnable, Dispatch const & d VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT ) const VULKAN_HPP_NOEXCEPT;
+    void setCoverageToColorEnableNV( Bool32 coverageToColorEnable, Dispatch const & d VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT ) const VULKAN_HPP_NOEXCEPT;
 
-    // wrapper function for command vkCmdSetCwperageToColorLocationNV, see
-    // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetCwperageToColorLocationNV.html
+    // wrapper function for command vkCmdSetCoverageToColorLocationNV, see
+    // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetCoverageToColorLocationNV.html
 #if VULKAN_HPP_CPP_VERSION < 20
     template <typename Dispatch                                                                       = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE,
-              typename std::enable_if<IS_DISPATCHED( vkCmdSetCwperageToColorLocationNV ), bool>::type = true>
+              typename std::enable_if<IS_DISPATCHED( vkCmdSetCoverageToColorLocationNV ), bool>::type = true>
 #else
     template <typename Dispatch = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE>
-    requires( IS_DISPATCHED( vkCmdSetCwperageToColorLocationNV ) )
+    requires( IS_DISPATCHED( vkCmdSetCoverageToColorLocationNV ) )
 #endif
-    void setCwperageToColorLocationNV( uint32_t           cwperageToColorLocation,
+    void setCoverageToColorLocationNV( uint32_t           coverageToColorLocation,
                                        Dispatch const & d VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT ) const VULKAN_HPP_NOEXCEPT;
 
-    // wrapper function for command vkCmdSetCwperageModulationModeNV, see
-    // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetCwperageModulationModeNV.html
+    // wrapper function for command vkCmdSetCoverageModulationModeNV, see
+    // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetCoverageModulationModeNV.html
 #if VULKAN_HPP_CPP_VERSION < 20
     template <typename Dispatch                                                                      = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE,
-              typename std::enable_if<IS_DISPATCHED( vkCmdSetCwperageModulationModeNV ), bool>::type = true>
+              typename std::enable_if<IS_DISPATCHED( vkCmdSetCoverageModulationModeNV ), bool>::type = true>
 #else
     template <typename Dispatch = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE>
-    requires( IS_DISPATCHED( vkCmdSetCwperageModulationModeNV ) )
+    requires( IS_DISPATCHED( vkCmdSetCoverageModulationModeNV ) )
 #endif
-    void setCwperageModulationModeNV( CwperageModulationModeNV cwperageModulationMode,
+    void setCoverageModulationModeNV( CoverageModulationModeNV coverageModulationMode,
                                       Dispatch const & d       VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT ) const VULKAN_HPP_NOEXCEPT;
 
-    // wrapper function for command vkCmdSetCwperageModulationTableEnableNV, see
-    // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetCwperageModulationTableEnableNV.html
+    // wrapper function for command vkCmdSetCoverageModulationTableEnableNV, see
+    // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetCoverageModulationTableEnableNV.html
 #if VULKAN_HPP_CPP_VERSION < 20
     template <typename Dispatch                                                                             = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE,
-              typename std::enable_if<IS_DISPATCHED( vkCmdSetCwperageModulationTableEnableNV ), bool>::type = true>
+              typename std::enable_if<IS_DISPATCHED( vkCmdSetCoverageModulationTableEnableNV ), bool>::type = true>
 #else
     template <typename Dispatch = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE>
-    requires( IS_DISPATCHED( vkCmdSetCwperageModulationTableEnableNV ) )
+    requires( IS_DISPATCHED( vkCmdSetCoverageModulationTableEnableNV ) )
 #endif
-    void setCwperageModulationTableEnableNV( Bool32             cwperageModulationTableEnable,
+    void setCoverageModulationTableEnableNV( Bool32             coverageModulationTableEnable,
                                              Dispatch const & d VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT ) const VULKAN_HPP_NOEXCEPT;
 
-    // wrapper function for command vkCmdSetCwperageModulationTableNV, see
-    // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetCwperageModulationTableNV.html
+    // wrapper function for command vkCmdSetCoverageModulationTableNV, see
+    // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetCoverageModulationTableNV.html
 #if VULKAN_HPP_CPP_VERSION < 20
     template <typename Dispatch                                                                       = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE,
-              typename std::enable_if<IS_DISPATCHED( vkCmdSetCwperageModulationTableNV ), bool>::type = true>
+              typename std::enable_if<IS_DISPATCHED( vkCmdSetCoverageModulationTableNV ), bool>::type = true>
 #else
     template <typename Dispatch = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE>
-    requires( IS_DISPATCHED( vkCmdSetCwperageModulationTableNV ) )
+    requires( IS_DISPATCHED( vkCmdSetCoverageModulationTableNV ) )
 #endif
-    void setCwperageModulationTableNV( uint32_t           cwperageModulationTableCount,
-                                       float const *      pCwperageModulationTable,
+    void setCoverageModulationTableNV( uint32_t           coverageModulationTableCount,
+                                       float const *      pCoverageModulationTable,
                                        Dispatch const & d VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT ) const VULKAN_HPP_NOEXCEPT;
 #ifndef VULKAN_HPP_DISABLE_ENHANCED_MODE
-    // wrapper function for command vkCmdSetCwperageModulationTableNV, see
-    // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetCwperageModulationTableNV.html
+    // wrapper function for command vkCmdSetCoverageModulationTableNV, see
+    // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetCoverageModulationTableNV.html
 #  if VULKAN_HPP_CPP_VERSION < 20
     template <typename Dispatch                                                                       = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE,
-              typename std::enable_if<IS_DISPATCHED( vkCmdSetCwperageModulationTableNV ), bool>::type = true>
+              typename std::enable_if<IS_DISPATCHED( vkCmdSetCoverageModulationTableNV ), bool>::type = true>
 #  else
     template <typename Dispatch = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE>
-    requires( IS_DISPATCHED( vkCmdSetCwperageModulationTableNV ) )
+    requires( IS_DISPATCHED( vkCmdSetCoverageModulationTableNV ) )
 #  endif
-    void setCwperageModulationTableNV( ArrayProxy<float const> const & cwperageModulationTable,
+    void setCoverageModulationTableNV( ArrayProxy<float const> const & coverageModulationTable,
                                        Dispatch const & d              VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT ) const VULKAN_HPP_NOEXCEPT;
 #endif /* VULKAN_HPP_DISABLE_ENHANCED_MODE */
 
@@ -30363,16 +30363,16 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     void setRepresentativeFragmentTestEnableNV( Bool32             representativeFragmentTestEnable,
                                                 Dispatch const & d VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT ) const VULKAN_HPP_NOEXCEPT;
 
-    // wrapper function for command vkCmdSetCwperageReductionModeNV, see
-    // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetCwperageReductionModeNV.html
+    // wrapper function for command vkCmdSetCoverageReductionModeNV, see
+    // https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdSetCoverageReductionModeNV.html
 #if VULKAN_HPP_CPP_VERSION < 20
     template <typename Dispatch                                                                     = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE,
-              typename std::enable_if<IS_DISPATCHED( vkCmdSetCwperageReductionModeNV ), bool>::type = true>
+              typename std::enable_if<IS_DISPATCHED( vkCmdSetCoverageReductionModeNV ), bool>::type = true>
 #else
     template <typename Dispatch = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE>
-    requires( IS_DISPATCHED( vkCmdSetCwperageReductionModeNV ) )
+    requires( IS_DISPATCHED( vkCmdSetCoverageReductionModeNV ) )
 #endif
-    void setCwperageReductionModeNV( CwperageReductionModeNV cwperageReductionMode,
+    void setCoverageReductionModeNV( CoverageReductionModeNV coverageReductionMode,
                                      Dispatch const & d      VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT ) const VULKAN_HPP_NOEXCEPT;
 
     //=== VK_ARM_tensors ===

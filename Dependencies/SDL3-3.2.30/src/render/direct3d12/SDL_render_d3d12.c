@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -641,7 +641,7 @@ static void D3D12_CreateBlendState(SDL_Renderer *renderer, SDL_BlendMode blendMo
     SDL_BlendOperation alphaOperation = SDL_GetBlendModeAlphaOperation(blendMode);
 
     SDL_zerop(outBlendDesc);
-    outBlendDesc->AlphaToCwperageEnable = FALSE;
+    outBlendDesc->AlphaToCoverageEnable = FALSE;
     outBlendDesc->IndependentBlendEnable = FALSE;
     outBlendDesc->RenderTarget[0].BlendEnable = TRUE;
     outBlendDesc->RenderTarget[0].SrcBlend = GetBlendFunc(srcColorFactor);
@@ -1457,26 +1457,26 @@ done:
 
 static bool D3D12_HandleDeviceLost(SDL_Renderer *renderer)
 {
-    bool recwpered = false;
+    bool recovered = false;
 
     D3D12_ReleaseAll(renderer);
 
     if (SUCCEEDED(D3D12_CreateDeviceResources(renderer)) &&
         SUCCEEDED(D3D12_CreateWindowSizeDependentResources(renderer))) {
-        recwpered = true;
+        recovered = true;
     } else {
-        SDL_LogError(SDL_LOG_CATEGORY_RENDER, "Renderer couldn't recwper from device lost: %s", SDL_GetError());
+        SDL_LogError(SDL_LOG_CATEGORY_RENDER, "Renderer couldn't recover from device lost: %s", SDL_GetError());
         D3D12_ReleaseAll(renderer);
     }
 
     // Let the application know that the device has been reset or lost
     SDL_Event event;
     SDL_zero(event);
-    event.type = recwpered ? SDL_EVENT_RENDER_DEVICE_RESET : SDL_EVENT_RENDER_DEVICE_LOST;
+    event.type = recovered ? SDL_EVENT_RENDER_DEVICE_RESET : SDL_EVENT_RENDER_DEVICE_LOST;
     event.render.windowID = SDL_GetWindowID(SDL_GetRenderWindow(renderer));
     SDL_PushEvent(&event);
 
-    return recwpered;
+    return recovered;
 }
 
 // This method is called when the window's size changes.
@@ -1562,7 +1562,7 @@ static bool D3D12_CreateTexture(SDL_Renderer *renderer, SDL_Texture *texture, SD
     D3D12_SHADER_RESOURCE_VIEW_DESC resourceViewDesc;
 
     if (!rendererData->d3dDevice) {
-        return SDL_SetError("Device lost and couldn't be recwpered");
+        return SDL_SetError("Device lost and couldn't be recovered");
     }
 
     if (textureFormat == DXGI_FORMAT_UNKNOWN) {
@@ -2829,7 +2829,7 @@ static bool D3D12_RunCommandQueue(SDL_Renderer *renderer, SDL_RenderCommand *cmd
     const int viewportRotation = D3D12_GetRotationForCurrentRenderTarget(renderer);
 
     if (!rendererData->d3dDevice) {
-        return SDL_SetError("Device lost and couldn't be recwpered");
+        return SDL_SetError("Device lost and couldn't be recovered");
     }
 
     if (rendererData->pixelSizeChanged) {
@@ -3116,7 +3116,7 @@ static bool D3D12_RenderPresent(SDL_Renderer *renderer)
     HRESULT result;
 
     if (!data->d3dDevice) {
-        return SDL_SetError("Device lost and couldn't be recwpered");
+        return SDL_SetError("Device lost and couldn't be recovered");
     }
 
     // Transition the render target to present state
@@ -3133,20 +3133,20 @@ static bool D3D12_RenderPresent(SDL_Renderer *renderer)
     result = D3D12_XBOX_PresentFrame(data->commandQueue, data->frameToken, data->renderTargets[data->currentBackBufferIndex]);
 #else
     /* The application may optionally specify "dirty" or "scroll"
-     * rects to imprwpe efficiency in certain scenarios.
+     * rects to improve efficiency in certain scenarios.
      */
     result = IDXGISwapChain_Present(data->swapChain, data->syncInterval, data->presentFlags);
 #endif
 
     if (FAILED(result) && result != DXGI_ERROR_WAS_STILL_DRAWING) {
-        /* If the device was remwped either by a disconnect or a driver upgrade, we
+        /* If the device was removed either by a disconnect or a driver upgrade, we
          * must recreate all device resources.
          */
-        if (result == DXGI_ERROR_DEVICE_REMWPED) {
+        if (result == DXGI_ERROR_DEVICE_REMOVED) {
             if (D3D12_HandleDeviceLost(renderer)) {
                 SDL_SetError("Present failed, device lost");
             } else {
-                // Recwpering from device lost failed, error is already set
+                // Recovering from device lost failed, error is already set
             }
         } else if (result == DXGI_ERROR_INVALID_CALL) {
             // We probably went through a fullscreen <-> windowed transition
@@ -3157,7 +3157,7 @@ static bool D3D12_RenderPresent(SDL_Renderer *renderer)
         }
         return false;
     } else {
-        // Wait for the GPU and mwpe to the next frame
+        // Wait for the GPU and move to the next frame
         result = ID3D12CommandQueue_Signal(data->commandQueue, data->fence, data->fenceValue);
 
         if (ID3D12Fence_GetCompletedValue(data->fence) < data->fenceValue) {
@@ -3217,7 +3217,7 @@ bool D3D12_CreateRenderer(SDL_Renderer *renderer, SDL_Window *window, SDL_Proper
     }
 
     if (SDL_GetWindowFlags(window) & SDL_WINDOW_TRANSPARENT) {
-		// D3D12 remwped the swap effect needed to support transparent windows, use D3D11 instead
+		// D3D12 removed the swap effect needed to support transparent windows, use D3D11 instead
 		return SDL_SetError("The direct3d12 renderer doesn't work with transparent windows");
 	}
 

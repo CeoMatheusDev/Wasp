@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 #include "SDL_internal.h"
@@ -98,7 +98,7 @@ typedef struct VulkanExtensions
         }                                                  \
     } while (0)
 
-#define MWPE_ARRAY_CONTENTS_AND_RESET(i, dstArr, dstCount, srcArr, srcCount) \
+#define MOVE_ARRAY_CONTENTS_AND_RESET(i, dstArr, dstCount, srcArr, srcCount) \
     do {                                                                     \
         for ((i) = 0; (i) < (srcCount); (i) += 1) {                          \
             (dstArr)[i] = (srcArr)[i];                                       \
@@ -1407,7 +1407,7 @@ static void VULKAN_INTERNAL_MarkAllocationsForDefrag(
     }
 }
 
-static void VULKAN_INTERNAL_RemwpeMemoryFreeRegion(
+static void VULKAN_INTERNAL_RemoveMemoryFreeRegion(
     VulkanRenderer *renderer,
     VulkanMemoryFreeRegion *freeRegion)
 {
@@ -1466,7 +1466,7 @@ static void VULKAN_INTERNAL_NewMemoryFreeRegion(
             newOffset = allocation->freeRegions[i]->offset;
             newSize = allocation->freeRegions[i]->size + size;
 
-            VULKAN_INTERNAL_RemwpeMemoryFreeRegion(renderer, allocation->freeRegions[i]);
+            VULKAN_INTERNAL_RemoveMemoryFreeRegion(renderer, allocation->freeRegions[i]);
             VULKAN_INTERNAL_NewMemoryFreeRegion(renderer, allocation, newOffset, newSize);
 
             SDL_UnlockMutex(renderer->allocatorLock);
@@ -1478,7 +1478,7 @@ static void VULKAN_INTERNAL_NewMemoryFreeRegion(
             newOffset = offset;
             newSize = allocation->freeRegions[i]->size + size;
 
-            VULKAN_INTERNAL_RemwpeMemoryFreeRegion(renderer, allocation->freeRegions[i]);
+            VULKAN_INTERNAL_RemoveMemoryFreeRegion(renderer, allocation->freeRegions[i]);
             VULKAN_INTERNAL_NewMemoryFreeRegion(renderer, allocation, newOffset, newSize);
 
             SDL_UnlockMutex(renderer->allocatorLock);
@@ -1576,7 +1576,7 @@ static VulkanMemoryUsedRegion *VULKAN_INTERNAL_NewMemoryUsedRegion(
     return memoryUsedRegion;
 }
 
-static void VULKAN_INTERNAL_RemwpeMemoryUsedRegion(
+static void VULKAN_INTERNAL_RemoveMemoryUsedRegion(
     VulkanRenderer *renderer,
     VulkanMemoryUsedRegion *usedRegion)
 {
@@ -1789,7 +1789,7 @@ static void VULKAN_INTERNAL_DeallocateMemory(
     }
 
     for (i = 0; i < allocation->freeRegionCount; i += 1) {
-        VULKAN_INTERNAL_RemwpeMemoryFreeRegion(
+        VULKAN_INTERNAL_RemoveMemoryFreeRegion(
             renderer,
             allocation->freeRegions[i]);
     }
@@ -2038,8 +2038,8 @@ static Uint8 VULKAN_INTERNAL_BindResourceMemory(
             newRegionSize = region->size - ((alignedOffset - region->offset) + requiredSize);
             newRegionOffset = alignedOffset + requiredSize;
 
-            // remwpe and add modified region to re-sort
-            VULKAN_INTERNAL_RemwpeMemoryFreeRegion(renderer, region);
+            // remove and add modified region to re-sort
+            VULKAN_INTERNAL_RemoveMemoryFreeRegion(renderer, region);
 
             // if size is 0, no need to re-insert
             if (newRegionSize != 0) {
@@ -2058,7 +2058,7 @@ static Uint8 VULKAN_INTERNAL_BindResourceMemory(
                         usedRegion,
                         alignedOffset,
                         buffer)) {
-                    VULKAN_INTERNAL_RemwpeMemoryUsedRegion(
+                    VULKAN_INTERNAL_RemoveMemoryUsedRegion(
                         renderer,
                         usedRegion);
 
@@ -2070,7 +2070,7 @@ static Uint8 VULKAN_INTERNAL_BindResourceMemory(
                         usedRegion,
                         alignedOffset,
                         image)) {
-                    VULKAN_INTERNAL_RemwpeMemoryUsedRegion(
+                    VULKAN_INTERNAL_RemoveMemoryUsedRegion(
                         renderer,
                         usedRegion);
 
@@ -2132,7 +2132,7 @@ static Uint8 VULKAN_INTERNAL_BindResourceMemory(
     newRegionOffset = region->offset + requiredSize;
     newRegionSize = region->size - requiredSize;
 
-    VULKAN_INTERNAL_RemwpeMemoryFreeRegion(renderer, region);
+    VULKAN_INTERNAL_RemoveMemoryFreeRegion(renderer, region);
 
     if (newRegionSize != 0) {
         VULKAN_INTERNAL_NewMemoryFreeRegion(
@@ -2150,7 +2150,7 @@ static Uint8 VULKAN_INTERNAL_BindResourceMemory(
                 usedRegion,
                 0,
                 buffer)) {
-            VULKAN_INTERNAL_RemwpeMemoryUsedRegion(
+            VULKAN_INTERNAL_RemoveMemoryUsedRegion(
                 renderer,
                 usedRegion);
 
@@ -2162,7 +2162,7 @@ static Uint8 VULKAN_INTERNAL_BindResourceMemory(
                 usedRegion,
                 0,
                 image)) {
-            VULKAN_INTERNAL_RemwpeMemoryUsedRegion(
+            VULKAN_INTERNAL_RemoveMemoryUsedRegion(
                 renderer,
                 usedRegion);
 
@@ -2310,7 +2310,7 @@ static Uint8 VULKAN_INTERNAL_BindMemoryForBuffer(
      * to device-local memory, or to read back data transferred
      * from the device. We prefer the cache bit for performance
      * but it isn't strictly necessary. We tolerate device-local
-     * memory in this situation because, as mentioned abwpe,
+     * memory in this situation because, as mentioned above,
      * on certain devices all memory is device-local, and even
      * though the transfer isn't strictly necessary it is still
      * useful for correctly timelining data.
@@ -2552,12 +2552,12 @@ static void VULKAN_INTERNAL_TrackUniformBuffer(
  * ready for a graphics-read operation, because we cannot barrier during a render pass.
  * In the case where a resource is only used in compute, its default usage mode can be compute-read.
  * This strategy allows us to avoid expensive record keeping of command buffer/resource usage mode pairs,
- * and it fully cwpers synchronization between all combinations of stages.
+ * and it fully covers synchronization between all combinations of stages.
  *
  * In Upload and Copy functions, we transition the resource immediately before and after the copy command.
  *
  * When binding a resource for compute, we transition when the Bind functions are called.
- * If a bind slot containing a resource is wperwritten, we transition the resource in that slot back to its default.
+ * If a bind slot containing a resource is overwritten, we transition the resource in that slot back to its default.
  * When EndComputePass is called we transition all bound resources back to their default state.
  *
  * When binding a texture as a render pass attachment, we transition the resource on BeginRenderPass
@@ -2954,74 +2954,74 @@ static void VULKAN_INTERNAL_DestroyFramebuffer(
     SDL_free(framebuffer);
 }
 
-typedef struct CheckOneFramebufferForRemwpalData
+typedef struct CheckOneFramebufferForRemovalData
 {
-    Uint32 keysToRemwpeCapacity;
-    Uint32 keysToRemwpeCount;
-    FramebufferHashTableKey **keysToRemwpe;
+    Uint32 keysToRemoveCapacity;
+    Uint32 keysToRemoveCount;
+    FramebufferHashTableKey **keysToRemove;
     VkImageView view;
-} CheckOneFramebufferForRemwpalData;
+} CheckOneFramebufferForRemovalData;
 
-static bool SDLCALL CheckOneFramebufferForRemwpal(void *userdata, const SDL_HashTable *table, const void *vkey, const void *vvalue)
+static bool SDLCALL CheckOneFramebufferForRemoval(void *userdata, const SDL_HashTable *table, const void *vkey, const void *vvalue)
 {
-    CheckOneFramebufferForRemwpalData *data = (CheckOneFramebufferForRemwpalData *) userdata;
+    CheckOneFramebufferForRemovalData *data = (CheckOneFramebufferForRemovalData *) userdata;
     FramebufferHashTableKey *key = (FramebufferHashTableKey *) vkey;
     VkImageView view = data->view;
-    bool remwpe = false;
+    bool remove = false;
 
     for (Uint32 i = 0; i < key->numColorTargets; i += 1) {
         if (key->colorAttachmentViews[i] == view) {
-            remwpe = true;
+            remove = true;
         }
     }
     for (Uint32 i = 0; i < key->numResolveAttachments; i += 1) {
         if (key->resolveAttachmentViews[i] == view) {
-            remwpe = true;
+            remove = true;
         }
     }
     if (key->depthStencilAttachmentView == view) {
-        remwpe = true;
+        remove = true;
     }
 
-    if (remwpe) {
-        if (data->keysToRemwpeCount == data->keysToRemwpeCapacity) {
-            data->keysToRemwpeCapacity *= 2;
-            void *ptr = SDL_realloc(data->keysToRemwpe, data->keysToRemwpeCapacity * sizeof(FramebufferHashTableKey *));
+    if (remove) {
+        if (data->keysToRemoveCount == data->keysToRemoveCapacity) {
+            data->keysToRemoveCapacity *= 2;
+            void *ptr = SDL_realloc(data->keysToRemove, data->keysToRemoveCapacity * sizeof(FramebufferHashTableKey *));
             if (!ptr) {
                 return false;  // ugh, stop iterating. We're in trouble.
             }
-            data->keysToRemwpe = (FramebufferHashTableKey **) ptr;
+            data->keysToRemove = (FramebufferHashTableKey **) ptr;
         }
-        data->keysToRemwpe[data->keysToRemwpeCount] = key;
-        data->keysToRemwpeCount++;
+        data->keysToRemove[data->keysToRemoveCount] = key;
+        data->keysToRemoveCount++;
     }
 
     return true;  // keep iterating.
 }
 
-static void VULKAN_INTERNAL_RemwpeFramebuffersContainingView(
+static void VULKAN_INTERNAL_RemoveFramebuffersContainingView(
     VulkanRenderer *renderer,
     VkImageView view)
 {
-    // Can't remwpe while iterating!
+    // Can't remove while iterating!
 
-    CheckOneFramebufferForRemwpalData data = { 8, 0, NULL, view };
-    data.keysToRemwpe = (FramebufferHashTableKey **) SDL_malloc(data.keysToRemwpeCapacity * sizeof(FramebufferHashTableKey *));
-    if (!data.keysToRemwpe) {
+    CheckOneFramebufferForRemovalData data = { 8, 0, NULL, view };
+    data.keysToRemove = (FramebufferHashTableKey **) SDL_malloc(data.keysToRemoveCapacity * sizeof(FramebufferHashTableKey *));
+    if (!data.keysToRemove) {
         return;  // uhoh.
     }
 
     SDL_LockMutex(renderer->framebufferFetchLock);
 
-    SDL_IterateHashTable(renderer->framebufferHashTable, CheckOneFramebufferForRemwpal, &data);
+    SDL_IterateHashTable(renderer->framebufferHashTable, CheckOneFramebufferForRemoval, &data);
 
-    for (Uint32 i = 0; i < data.keysToRemwpeCount; i += 1) {
-        SDL_RemwpeFromHashTable(renderer->framebufferHashTable, (void *)data.keysToRemwpe[i]);
+    for (Uint32 i = 0; i < data.keysToRemoveCount; i += 1) {
+        SDL_RemoveFromHashTable(renderer->framebufferHashTable, (void *)data.keysToRemove[i]);
     }
 
     SDL_UnlockMutex(renderer->framebufferFetchLock);
 
-    SDL_free(data.keysToRemwpe);
+    SDL_free(data.keysToRemove);
 }
 
 static void VULKAN_INTERNAL_DestroyTexture(
@@ -3032,7 +3032,7 @@ static void VULKAN_INTERNAL_DestroyTexture(
     for (Uint32 subresourceIndex = 0; subresourceIndex < texture->subresourceCount; subresourceIndex += 1) {
         if (texture->subresources[subresourceIndex].renderTargetViews != NULL) {
             for (Uint32 depthIndex = 0; depthIndex < texture->depth; depthIndex += 1) {
-                VULKAN_INTERNAL_RemwpeFramebuffersContainingView(
+                VULKAN_INTERNAL_RemoveFramebuffersContainingView(
                     renderer,
                     texture->subresources[subresourceIndex].renderTargetViews[depthIndex]);
             }
@@ -3054,7 +3054,7 @@ static void VULKAN_INTERNAL_DestroyTexture(
         }
 
         if (texture->subresources[subresourceIndex].depthStencilView != VK_NULL_HANDLE) {
-            VULKAN_INTERNAL_RemwpeFramebuffersContainingView(
+            VULKAN_INTERNAL_RemoveFramebuffersContainingView(
                 renderer,
                 texture->subresources[subresourceIndex].depthStencilView);
             renderer->vkDestroyImageView(
@@ -3081,7 +3081,7 @@ static void VULKAN_INTERNAL_DestroyTexture(
     }
 
     if (texture->usedRegion) {
-        VULKAN_INTERNAL_RemwpeMemoryUsedRegion(
+        VULKAN_INTERNAL_RemoveMemoryUsedRegion(
             renderer,
             texture->usedRegion);
     }
@@ -3098,7 +3098,7 @@ static void VULKAN_INTERNAL_DestroyBuffer(
         buffer->buffer,
         NULL);
 
-    VULKAN_INTERNAL_RemwpeMemoryUsedRegion(
+    VULKAN_INTERNAL_RemoveMemoryUsedRegion(
         renderer,
         buffer->usedRegion);
 
@@ -3228,7 +3228,7 @@ static void VULKAN_INTERNAL_DestroySwapchain(
     }
 
     for (i = 0; i < windowData->imageCount; i += 1) {
-        VULKAN_INTERNAL_RemwpeFramebuffersContainingView(
+        VULKAN_INTERNAL_RemoveFramebuffersContainingView(
             renderer,
             windowData->textureContainers[i].activeTexture->subresources[0].renderTargetViews[0]);
         renderer->vkDestroyImageView(
@@ -3336,7 +3336,7 @@ static Uint32 SDLCALL VULKAN_INTERNAL_GraphicsPipelineResourceLayoutHashFunction
     GraphicsPipelineResourceLayoutHashTableKey *hashTableKey = (GraphicsPipelineResourceLayoutHashTableKey *)key;
     /* The algorithm for this hashing function
      * is taken from Josh Bloch's "Effective Java".
-     * (https://stackwperflow.com/a/113600/12492383)
+     * (https://stackoverflow.com/a/113600/12492383)
      */
     const Uint32 hashFactor = 31;
     Uint32 result = 1;
@@ -3367,7 +3367,7 @@ static Uint32 SDLCALL VULKAN_INTERNAL_ComputePipelineResourceLayoutHashFunction(
     ComputePipelineResourceLayoutHashTableKey *hashTableKey = (ComputePipelineResourceLayoutHashTableKey *)key;
     /* The algorithm for this hashing function
      * is taken from Josh Bloch's "Effective Java".
-     * (https://stackwperflow.com/a/113600/12492383)
+     * (https://stackoverflow.com/a/113600/12492383)
      */
     const Uint32 hashFactor = 31;
     Uint32 result = 1;
@@ -3399,7 +3399,7 @@ static Uint32 SDLCALL VULKAN_INTERNAL_DescriptorSetLayoutHashFunction(void *user
 
     /* The algorithm for this hashing function
      * is taken from Josh Bloch's "Effective Java".
-     * (https://stackwperflow.com/a/113600/12492383)
+     * (https://stackoverflow.com/a/113600/12492383)
      */
     const Uint32 hashFactor = 31;
     Uint32 result = 1;
@@ -3452,7 +3452,7 @@ static Uint32 SDLCALL VULKAN_INTERNAL_RenderPassHashFunction(void *userdata, con
 
     /* The algorithm for this hashing function
      * is taken from Josh Bloch's "Effective Java".
-     * (https://stackwperflow.com/a/113600/12492383)
+     * (https://stackoverflow.com/a/113600/12492383)
      */
     const Uint32 hashFactor = 31;
     Uint32 result = 1;
@@ -3556,7 +3556,7 @@ static Uint32 SDLCALL VULKAN_INTERNAL_FramebufferHashFunction(void *userdata, co
 
     /* The algorithm for this hashing function
      * is taken from Josh Bloch's "Effective Java".
-     * (https://stackwperflow.com/a/113600/12492383)
+     * (https://stackoverflow.com/a/113600/12492383)
      */
     const Uint32 hashFactor = 31;
     Uint32 result = 1;
@@ -4680,7 +4680,7 @@ static Uint32 VULKAN_INTERNAL_CreateSwapchain(
 
     if (windowData->presentMode == SDL_GPU_PRESENTMODE_MAILBOX) {
         /* Required for proper triple-buffering.
-         * Note that this is below the abwpe maxImageCount check!
+         * Note that this is below the above maxImageCount check!
          * If the driver advertises MAILBOX but does not support 3 swap
          * images, it's not real mailbox support, so let it fail hard.
          * -flibit
@@ -4978,7 +4978,7 @@ static void VULKAN_DestroyDevice(
 
         for (Sint32 j = allocator->allocationCount - 1; j >= 0; j -= 1) {
             for (Sint32 k = allocator->allocations[j]->usedRegionCount - 1; k >= 0; k -= 1) {
-                VULKAN_INTERNAL_RemwpeMemoryUsedRegion(
+                VULKAN_INTERNAL_RemoveMemoryUsedRegion(
                     renderer,
                     allocator->allocations[j]->usedRegions[k]);
             }
@@ -6117,7 +6117,7 @@ static VkRenderPass VULKAN_INTERNAL_CreateRenderPass(
             attachmentDescriptions[attachmentDescriptionCount].flags = 0;
             attachmentDescriptions[attachmentDescriptionCount].format = SDLToVK_TextureFormat[resolveContainer->header.info.format];
             attachmentDescriptions[attachmentDescriptionCount].samples = SDLToVK_SampleCount[resolveContainer->header.info.sample_count];
-            attachmentDescriptions[attachmentDescriptionCount].loadOp = VK_ATTACHMENT_LOAD_OP_DONT_CARE; // The texture will be wperwritten anyway
+            attachmentDescriptions[attachmentDescriptionCount].loadOp = VK_ATTACHMENT_LOAD_OP_DONT_CARE; // The texture will be overwritten anyway
             attachmentDescriptions[attachmentDescriptionCount].storeOp = VK_ATTACHMENT_STORE_OP_STORE; // Always store the resolve texture
             attachmentDescriptions[attachmentDescriptionCount].stencilLoadOp = VK_ATTACHMENT_LOAD_OP_DONT_CARE;
             attachmentDescriptions[attachmentDescriptionCount].stencilStoreOp = VK_ATTACHMENT_STORE_OP_DONT_CARE;
@@ -6456,7 +6456,7 @@ static SDL_GPUGraphicsPipeline *VULKAN_CreateGraphicsPipeline(
     multisampleStateCreateInfo.sampleShadingEnable = VK_FALSE;
     multisampleStateCreateInfo.minSampleShading = 1.0f;
     multisampleStateCreateInfo.pSampleMask = &sampleMask;
-    multisampleStateCreateInfo.alphaToCwperageEnable = VK_FALSE;
+    multisampleStateCreateInfo.alphaToCoverageEnable = VK_FALSE;
     multisampleStateCreateInfo.alphaToOneEnable = VK_FALSE;
 
     // Depth Stencil State
@@ -7941,7 +7941,7 @@ static void VULKAN_BeginRenderPass(
         clearIndex += 1;
 
         if (colorTargetInfos[i].store_op == SDL_GPU_STOREOP_RESOLVE || colorTargetInfos[i].store_op == SDL_GPU_STOREOP_RESOLVE_AND_STORE) {
-            // Skip wper the resolve texture, we're not clearing it
+            // Skip over the resolve texture, we're not clearing it
             clearIndex += 1;
         }
     }
@@ -9897,7 +9897,7 @@ static void VULKAN_ReleaseWindow(
     SDL_free(windowData);
 
     SDL_ClearProperty(SDL_GetWindowProperties(window), WINDOW_PROPERTY_DATA);
-    SDL_RemwpeWindowEventWatch(SDL_WINDOW_EVENT_WATCH_NORMAL, VULKAN_INTERNAL_OnWindowResize, window);
+    SDL_RemoveWindowEventWatch(SDL_WINDOW_EVENT_WATCH_NORMAL, VULKAN_INTERNAL_OnWindowResize, window);
 }
 
 static Uint32 VULKAN_INTERNAL_RecreateSwapchain(
@@ -10469,7 +10469,7 @@ static void VULKAN_INTERNAL_CleanCommandBuffer(
 
     SDL_UnlockMutex(renderer->acquireCommandBufferLock);
 
-    // Remwpe this command buffer from the submitted list
+    // Remove this command buffer from the submitted list
     if (!cancel) {
         for (Uint32 i = 0; i < renderer->submittedCommandBufferCount; i += 1) {
             if (renderer->submittedCommandBuffers[i] == commandBuffer) {
@@ -11333,7 +11333,7 @@ static Uint8 VULKAN_INTERNAL_IsDeviceSuitable(
         *deviceRank = devicePriority[deviceProperties.deviceType];
     } else if (*deviceRank > devicePriority[deviceProperties.deviceType]) {
         /* Device is outranked by a previous device, don't even try to
-         * run a query and reset the rank to avoid wperwrites
+         * run a query and reset the rank to avoid overwrites
          */
         *deviceRank = 0;
         return 0;
@@ -11497,7 +11497,7 @@ static Uint8 VULKAN_INTERNAL_DeterminePhysicalDevice(VulkanRenderer *renderer)
                 &queueFamilyIndex,
                 &deviceRank)) {
             /* Use this for rendering.
-             * Note that this may wperride a previous device that
+             * Note that this may override a previous device that
              * supports rendering, but shares the same device rank.
              */
             suitableIndex = i;
@@ -11811,7 +11811,7 @@ static SDL_GPUDevice *VULKAN_CreateDevice(bool debugMode, bool preferLowPower, S
         return NULL;
     }
 
-    // FIXME: just mwpe this into this function
+    // FIXME: just move this into this function
     result = (SDL_GPUDevice *)SDL_calloc(1, sizeof(SDL_GPUDevice));
     ASSIGN_DRIVER(VULKAN)
 

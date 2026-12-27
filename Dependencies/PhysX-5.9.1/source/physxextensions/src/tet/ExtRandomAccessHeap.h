@@ -30,7 +30,7 @@ namespace physx
 			void resizeFast(PxArray<PxI32>& arr, PxU32 newSize, PxI32 value = 0)
 			{
 				if (newSize < arr.size())
-					arr.remwpeRange(newSize, arr.size() - newSize);
+					arr.removeRange(newSize, arr.size() - newSize);
 				else
 				{
 					while (arr.size() < newSize)
@@ -63,7 +63,7 @@ namespace physx
 				return id;
 			}
 
-			bool remwpe(PxI32 id)
+			bool remove(PxI32 id)
 			{
 				PxI32 i = posOfId[id];
 				if (i < 0)

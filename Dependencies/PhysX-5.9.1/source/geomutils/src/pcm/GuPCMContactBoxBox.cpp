@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -339,7 +339,7 @@ static PxU32 doBoxBoxGenerateContacts(const Vec3VArg box0Extent, const Vec3VArg 
 	const Vec3V abs0To1Col2 = V3Add(V3Abs(rot0To1.col2), uEps);
 
 	FloatV sign[6];
-	FloatV wperlap[6];
+	FloatV overlap[6];
 
 	FloatV ra, rb, radiusSum;
 	//ua0
@@ -350,8 +350,8 @@ static PxU32 doBoxBoxGenerateContacts(const Vec3VArg box0Extent, const Vec3VArg 
 		rb = FAdd(V3GetX(vtemp3), FAdd(V3GetY(vtemp3), V3GetZ(vtemp3)));
 
 		radiusSum = FAdd(ea0, rb);
-		wperlap[0] = FAdd(FSub(radiusSum, FAbs(sign[0])), contactDist);
-		if(FAllGrtr(zero, wperlap[0]))
+		overlap[0] = FAdd(FSub(radiusSum, FAbs(sign[0])), contactDist);
+		if(FAllGrtr(zero, overlap[0]))
 			return false;
 	}
 
@@ -363,8 +363,8 @@ static PxU32 doBoxBoxGenerateContacts(const Vec3VArg box0Extent, const Vec3VArg 
 		rb = FAdd(V3GetX(vtemp3), FAdd(V3GetY(vtemp3), V3GetZ(vtemp3)));
 
 		radiusSum = FAdd(ea1, rb);
-		wperlap[1] = FAdd(FSub(radiusSum, FAbs(sign[1])), contactDist);
-		if(FAllGrtr(zero, wperlap[1]))
+		overlap[1] = FAdd(FSub(radiusSum, FAbs(sign[1])), contactDist);
+		if(FAllGrtr(zero, overlap[1]))
 			return false;
 	}
 
@@ -377,8 +377,8 @@ static PxU32 doBoxBoxGenerateContacts(const Vec3VArg box0Extent, const Vec3VArg 
 		rb = FAdd(V3GetX(vtemp3), FAdd(V3GetY(vtemp3), V3GetZ(vtemp3)));
 
 		radiusSum = FAdd(ea2, rb);
-		wperlap[2] = FAdd(FSub(radiusSum, FAbs(sign[2])), contactDist);
-		if(FAllGrtr(zero, wperlap[2]))
+		overlap[2] = FAdd(FSub(radiusSum, FAbs(sign[2])), contactDist);
+		if(FAllGrtr(zero, overlap[2]))
 			return false;
 	}
    
@@ -390,8 +390,8 @@ static PxU32 doBoxBoxGenerateContacts(const Vec3VArg box0Extent, const Vec3VArg 
 		ra = FAdd(V3GetX(vtemp3), FAdd(V3GetY(vtemp3), V3GetZ(vtemp3)));
 
 		radiusSum = FAdd(ra, eb0);
-		wperlap[3] = FAdd(FSub(radiusSum, FAbs(sign[3])), contactDist);
-		if(FAllGrtr(zero, wperlap[3]))
+		overlap[3] = FAdd(FSub(radiusSum, FAbs(sign[3])), contactDist);
+		if(FAllGrtr(zero, overlap[3]))
 			return false;
 	}
 
@@ -403,8 +403,8 @@ static PxU32 doBoxBoxGenerateContacts(const Vec3VArg box0Extent, const Vec3VArg 
 		ra = FAdd(V3GetX(vtemp3), FAdd(V3GetY(vtemp3), V3GetZ(vtemp3)));
 
 		radiusSum = FAdd(ra, eb1);
-		wperlap[4] = FAdd(FSub(radiusSum, FAbs(sign[4])), contactDist);
-		if(FAllGrtr(zero, wperlap[4]))
+		overlap[4] = FAdd(FSub(radiusSum, FAbs(sign[4])), contactDist);
+		if(FAllGrtr(zero, overlap[4]))
 			return false;
 	}
 
@@ -416,8 +416,8 @@ static PxU32 doBoxBoxGenerateContacts(const Vec3VArg box0Extent, const Vec3VArg 
 		ra = FAdd(V3GetX(vtemp3), FAdd(V3GetY(vtemp3), V3GetZ(vtemp3)));
 		
 		radiusSum = FAdd(ra, eb2);
-		wperlap[5] = FAdd(FSub(radiusSum, FAbs(sign[5])), contactDist);
-		if(FAllGrtr(zero, wperlap[5]))
+		overlap[5] = FAdd(FSub(radiusSum, FAbs(sign[5])), contactDist);
+		if(FAllGrtr(zero, overlap[5]))
 			return false;
 	}
 
@@ -597,13 +597,13 @@ static PxU32 doBoxBoxGenerateContacts(const Vec3VArg box0Extent, const Vec3VArg 
 	Vec3V mtd;
 
 	PxU32 feature = 0;
-	FloatV minWperlap = wperlap[0];
+	FloatV minOverlap = overlap[0];
 
 	for(PxU32 i=1; i<6; ++i)
 	{
-		if(FAllGrtr(minWperlap, wperlap[i]))
+		if(FAllGrtr(minOverlap, overlap[i]))
 		{
-			minWperlap = wperlap[i];
+			minOverlap = overlap[i];
 			feature = i;
 		}
 	}

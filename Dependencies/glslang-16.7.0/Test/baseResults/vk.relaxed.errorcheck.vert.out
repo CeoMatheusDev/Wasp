@@ -22,7 +22,7 @@ Shader version: 460
 0:13  Function Definition: main( ( global void)
 0:13    Function Parameters: 
 0:14    Sequence
-0:14      mwpe second child to first child ( temp highp 4-component vector of float)
+0:14      move second child to first child ( temp highp 4-component vector of float)
 0:14        'io' (layout( location=0) smooth out highp 4-component vector of float)
 0:14        Function Call: foo( ( global highp 4-component vector of float)
 0:?   Linker Objects
@@ -56,7 +56,7 @@ ERROR: node is still EOpNull!
 0:17  Function Definition: main( ( global void)
 0:17    Function Parameters: 
 0:18    Sequence
-0:18      mwpe second child to first child ( temp highp 4-component vector of float)
+0:18      move second child to first child ( temp highp 4-component vector of float)
 0:18        'o' ( out highp 4-component vector of float)
 0:18        add ( temp highp 4-component vector of float)
 0:18          'io' (layout( location=0) smooth in highp 4-component vector of float)
@@ -98,7 +98,7 @@ Shader version: 460
 0:13  Function Definition: main( ( global void)
 0:13    Function Parameters: 
 0:14    Sequence
-0:14      mwpe second child to first child ( temp highp 4-component vector of float)
+0:14      move second child to first child ( temp highp 4-component vector of float)
 0:14        'io' (layout( location=0) smooth out highp 4-component vector of float)
 0:14        Function Call: foo( ( global highp 4-component vector of float)
 0:?   Linker Objects
@@ -126,7 +126,7 @@ ERROR: node is still EOpNull!
 0:17  Function Definition: main( ( global void)
 0:17    Function Parameters: 
 0:18    Sequence
-0:18      mwpe second child to first child ( temp highp 4-component vector of float)
+0:18      move second child to first child ( temp highp 4-component vector of float)
 0:18        'o' ( out highp 4-component vector of float)
 0:18        add ( temp highp 4-component vector of float)
 0:18          'io' (layout( location=0) smooth in highp 4-component vector of float)

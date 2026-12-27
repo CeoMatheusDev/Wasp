@@ -8,7 +8,7 @@ ERROR: 0:12: 'subgroupMemoryBarrierImage' : required extension not requested: GL
 ERROR: 0:13: 'subgroupElect' : required extension not requested: GL_KHR_shader_subgroup_basic
 ERROR: 0:14: 'gl_NumSubgroups' : undeclared identifier 
 ERROR: 0:15: 'gl_SubgroupID' : undeclared identifier 
-ERROR: 0:16: 'subgroupMemoryBarrierShared' : no matching wperloaded function found 
+ERROR: 0:16: 'subgroupMemoryBarrierShared' : no matching overloaded function found 
 ERROR: 0:18: 'subgroupAll' : required extension not requested: GL_KHR_shader_subgroup_vote
 ERROR: 0:19: 'subgroupAny' : required extension not requested: GL_KHR_shader_subgroup_vote
 ERROR: 0:20: 'subgroupAllEqual' : required extension not requested: GL_KHR_shader_subgroup_vote
@@ -140,7 +140,7 @@ ERROR: node is still EOpNull!
 0:28      subgroupBroadcastFirst ( global 4-component vector of float)
 0:28        'f4' ( in 4-component vector of float)
 0:29      Sequence
-0:29        mwpe second child to first child ( temp 4-component vector of uint)
+0:29        move second child to first child ( temp 4-component vector of uint)
 0:29          'ballot' ( temp 4-component vector of uint)
 0:29          subgroupBallot ( global 4-component vector of uint)
 0:29            Constant:
@@ -181,7 +181,7 @@ ERROR: node is still EOpNull!
 0:41        'f4' ( in 4-component vector of float)
 0:41        Constant:
 0:41          1 (const uint)
-0:43      mwpe second child to first child ( temp 4-component vector of float)
+0:43      move second child to first child ( temp 4-component vector of float)
 0:43        'result' ( temp 4-component vector of float)
 0:43        subgroupAdd ( global 4-component vector of float)
 0:43          'f4' ( in 4-component vector of float)
@@ -264,7 +264,7 @@ ERROR: node is still EOpNull!
 0:76      subgroupQuadSwapDiagonal ( global 4-component vector of float)
 0:76        'f4' ( in 4-component vector of float)
 0:78      Sequence
-0:78        mwpe second child to first child ( temp 4-component vector of uint)
+0:78        move second child to first child ( temp 4-component vector of uint)
 0:78          'parti' ( temp 4-component vector of uint)
 0:78          subgroupPartitionNV ( global 4-component vector of uint)
 0:78            'f4' ( in 4-component vector of float)
@@ -337,28 +337,28 @@ ERROR: node is still EOpNull!
 0:113    Function Parameters: 
 0:115    Sequence
 0:115      Sequence
-0:115        mwpe second child to first child ( temp uint)
+0:115        move second child to first child ( temp uint)
 0:115          'lx' ( temp uint)
 0:115          direct index ( temp uint)
 0:115            'gl_LaunchIDNV' ( in 3-component vector of uint LaunchIdNV)
 0:115            Constant:
 0:115              0 (const int)
 0:116      Sequence
-0:116        mwpe second child to first child ( temp uint)
+0:116        move second child to first child ( temp uint)
 0:116          'ly' ( temp uint)
 0:116          direct index ( temp uint)
 0:116            'gl_LaunchIDNV' ( in 3-component vector of uint LaunchIdNV)
 0:116            Constant:
 0:116              1 (const int)
 0:117      Sequence
-0:117        mwpe second child to first child ( temp uint)
+0:117        move second child to first child ( temp uint)
 0:117          'sx' ( temp uint)
 0:117          direct index ( temp uint)
 0:117            'gl_LaunchSizeNV' ( in 3-component vector of uint LaunchSizeNV)
 0:117            Constant:
 0:117              0 (const int)
 0:118      Sequence
-0:118        mwpe second child to first child ( temp uint)
+0:118        move second child to first child ( temp uint)
 0:118          'sy' ( temp uint)
 0:118          direct index ( temp uint)
 0:118            'gl_LaunchSizeNV' ( in 3-component vector of uint LaunchSizeNV)
@@ -412,7 +412,7 @@ ERROR: node is still EOpNull!
 0:142      subgroupBroadcastFirst ( global 4-component vector of float)
 0:142        'f4' ( in 4-component vector of float)
 0:143      Sequence
-0:143        mwpe second child to first child ( temp 4-component vector of uint)
+0:143        move second child to first child ( temp 4-component vector of uint)
 0:143          'ballot' ( temp 4-component vector of uint)
 0:143          subgroupBallot ( global 4-component vector of uint)
 0:143            Constant:
@@ -520,7 +520,7 @@ ERROR: node is still EOpNull!
 0:199      'f4' ( in 4-component vector of float)
 0:201    Sequence
 0:201      Sequence
-0:201        mwpe second child to first child ( temp 4-component vector of uint)
+0:201        move second child to first child ( temp 4-component vector of uint)
 0:201          'ballot' ( temp 4-component vector of uint)
 0:201          Constant:
 0:201            85 (const uint)
@@ -574,12 +574,12 @@ ERROR: node is still EOpNull!
 0:221      'f4' ( in 4-component vector of float)
 0:223    Sequence
 0:223      Sequence
-0:223        mwpe second child to first child ( temp 4-component vector of uint)
+0:223        move second child to first child ( temp 4-component vector of uint)
 0:223          'parti' ( temp 4-component vector of uint)
 0:223          subgroupPartitionNV ( global 4-component vector of uint)
 0:223            'f4' ( in 4-component vector of float)
 0:224      Sequence
-0:224        mwpe second child to first child ( temp 4-component vector of uint)
+0:224        move second child to first child ( temp 4-component vector of uint)
 0:224          'ballot' ( temp 4-component vector of uint)
 0:224          Constant:
 0:224            85 (const uint)
@@ -690,28 +690,28 @@ ERROR: node is still EOpNull!
 0:113    Function Parameters: 
 0:115    Sequence
 0:115      Sequence
-0:115        mwpe second child to first child ( temp uint)
+0:115        move second child to first child ( temp uint)
 0:115          'lx' ( temp uint)
 0:115          direct index ( temp uint)
 0:115            'gl_LaunchIDNV' ( in 3-component vector of uint LaunchIdNV)
 0:115            Constant:
 0:115              0 (const int)
 0:116      Sequence
-0:116        mwpe second child to first child ( temp uint)
+0:116        move second child to first child ( temp uint)
 0:116          'ly' ( temp uint)
 0:116          direct index ( temp uint)
 0:116            'gl_LaunchIDNV' ( in 3-component vector of uint LaunchIdNV)
 0:116            Constant:
 0:116              1 (const int)
 0:117      Sequence
-0:117        mwpe second child to first child ( temp uint)
+0:117        move second child to first child ( temp uint)
 0:117          'sx' ( temp uint)
 0:117          direct index ( temp uint)
 0:117            'gl_LaunchSizeNV' ( in 3-component vector of uint LaunchSizeNV)
 0:117            Constant:
 0:117              0 (const int)
 0:118      Sequence
-0:118        mwpe second child to first child ( temp uint)
+0:118        move second child to first child ( temp uint)
 0:118          'sy' ( temp uint)
 0:118          direct index ( temp uint)
 0:118            'gl_LaunchSizeNV' ( in 3-component vector of uint LaunchSizeNV)

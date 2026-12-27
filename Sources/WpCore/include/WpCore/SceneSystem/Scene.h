@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -146,19 +146,19 @@ namespace WpCore::SceneSystem
 
 		/**
 		* Destroy and actor and return true on success
-		* @param p_target (The actor to remwpe from the scene)
+		* @param p_target (The actor to remove from the scene)
 		*/
 		bool DestroyActor(ECS::Actor& p_target);
 
 		/**
-		* Mwpe the given actor at the end of the actor list, which defines the order in which
+		* Move the given actor at the end of the actor list, which defines the order in which
 		* actors are stored, updated and serialized
 		* @param p_actor
 		*/
-		void MwpeActorToBack(ECS::Actor& p_actor);
+		void MoveActorToBack(ECS::Actor& p_actor);
 
 		/**
-		* Collect garbages by remwping Destroyed-marked actors
+		* Collect garbages by removing Destroyed-marked actors
 		*/
 		void CollectGarbages();
 
@@ -210,10 +210,10 @@ namespace WpCore::SceneSystem
 		void OnComponentAdded(ECS::Components::AComponent& p_compononent);
 
 		/**
-		* Callback method called everytime a component is remwped on an actor of the scene
+		* Callback method called everytime a component is removed on an actor of the scene
 		* @param p_component
 		*/
-		void OnComponentRemwped(ECS::Components::AComponent& p_compononent);
+		void OnComponentRemoved(ECS::Components::AComponent& p_compononent);
 
 		/**
 		* Return a reference on the actor map
@@ -230,14 +230,14 @@ namespace WpCore::SceneSystem
 		* @param p_doc
 		* @param p_root
 		*/
-		virtual void OnSerialize(tinyxml2::XMLDocument& p_doc, tinyxml2::XMLNode* p_root) wperride;
+		virtual void OnSerialize(tinyxml2::XMLDocument& p_doc, tinyxml2::XMLNode* p_root) override;
 
 		/**
 		* Deserialize the scene
 		* @param p_doc
 		* @param p_root
 		*/
-		virtual void OnDeserialize(tinyxml2::XMLDocument& p_doc, tinyxml2::XMLNode* p_root) wperride;
+		virtual void OnDeserialize(tinyxml2::XMLDocument& p_doc, tinyxml2::XMLNode* p_root) override;
 
 	private:
 		std::filesystem::path GetRealAssetPath(const std::string& p_path) const;

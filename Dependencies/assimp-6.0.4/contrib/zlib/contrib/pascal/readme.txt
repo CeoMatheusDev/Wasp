@@ -58,7 +58,7 @@ The example program is:
   Copyright (C) 1998,1999,2000 by Jacques Nomssi Nzali.
   Copyright (C) 2003 by Cosmin Truta.
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the author be held liable for any damages
   arising from the use of this software.
 
@@ -72,5 +72,5 @@ The example program is:
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 

@@ -17,12 +17,12 @@ public class SDLInputConnection extends BaseInputConnection
         mEditText = new EditText(SDL.getContext());
     }
 
-    @Wperride
+    @Override
     public Editable getEditable() {
         return mEditText.getEditableText();
     }
 
-    @Wperride
+    @Override
     public boolean sendKeyEvent(KeyEvent event) {
         /*
          * This used to handle the keycodes from soft keyboard (and IME-translated input from hardkeyboard)
@@ -45,7 +45,7 @@ public class SDLInputConnection extends BaseInputConnection
         return super.sendKeyEvent(event);
     }
 
-    @Wperride
+    @Override
     public boolean commitText(CharSequence text, int newCursorPosition) {
         if (!super.commitText(text, newCursorPosition)) {
             return false;
@@ -54,7 +54,7 @@ public class SDLInputConnection extends BaseInputConnection
         return true;
     }
 
-    @Wperride
+    @Override
     public boolean setComposingText(CharSequence text, int newCursorPosition) {
         if (!super.setComposingText(text, newCursorPosition)) {
             return false;
@@ -63,10 +63,10 @@ public class SDLInputConnection extends BaseInputConnection
         return true;
     }
 
-    @Wperride
+    @Override
     public boolean deleteSurroundingText(int beforeLength, int afterLength) {
         if (Build.VERSION.SDK_INT <= 29 /* Android 10.0 (Q) */) {
-            // Workaround to capture backspace key. Ref: http://stackwperflow.com/questions>/14560344/android-backspace-in-webview-baseinputconnection
+            // Workaround to capture backspace key. Ref: http://stackoverflow.com/questions>/14560344/android-backspace-in-webview-baseinputconnection
             // and https://bugzilla.libsdl.org/show_bug.cgi?id=2265
             if (beforeLength > 0 && afterLength == 0) {
                 // backspace(s)
@@ -94,7 +94,7 @@ public class SDLInputConnection extends BaseInputConnection
         int compareLength = Math.min(text.length(), mCommittedText.length());
         int matchLength, offset;
 
-        /* Backspace wper characters that are no longer in the string */
+        /* Backspace over characters that are no longer in the string */
         for (matchLength = 0; matchLength < compareLength; ) {
             int codePoint = mCommittedText.codePointAt(matchLength);
             if (codePoint != text.codePointAt(matchLength)) {

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -81,7 +81,7 @@ public:
 	/**
 	\brief Adds a PxBase object to the collection.
 
-	Adds a PxBase object to the collection. Optionally a PxSerialObjectId can be prwpided
+	Adds a PxBase object to the collection. Optionally a PxSerialObjectId can be provided
 	in order to resolve dependencies between collections. A PxSerialObjectId value of PX_SERIAL_OBJECT_ID_INVALID 
 	means the object remains without id. Objects can be added regardless of other objects they require. If the object
 	is already in the collection, the ID will be set if it was PX_SERIAL_OBJECT_ID_INVALID previously, otherwise the
@@ -94,13 +94,13 @@ public:
 	virtual void						add(PxBase& object, PxSerialObjectId id = PX_SERIAL_OBJECT_ID_INVALID) = 0;
 
 	/**
-	\brief Remwpes a PxBase member object from the collection.
+	\brief Removes a PxBase member object from the collection.
 
 	Object needs to be contained by the collection.
 
-	\param[in] object PxBase object to be remwped
+	\param[in] object PxBase object to be removed
 	*/
-	virtual	void						remwpe(PxBase& object) = 0;
+	virtual	void						remove(PxBase& object) = 0;
 			
 	/**
 	\brief Returns whether the collection contains a certain PxBase object.
@@ -123,13 +123,13 @@ public:
 	virtual void						addId(PxBase& object, PxSerialObjectId id) = 0;
 
 	/**
-	\brief Remwpes id from a contained PxBase object.
+	\brief Removes id from a contained PxBase object.
 
 	May only be called for ids that are associated with an object in the collection.
 	
 	\param[in] id PxSerialObjectId value
 	*/
-	virtual void						remwpeId(PxSerialObjectId id) = 0;
+	virtual void						removeId(PxSerialObjectId id) = 0;
 	
 	/**
 	\brief Adds all PxBase objects and their ids of collection to this collection.
@@ -142,14 +142,14 @@ public:
 	virtual void						add(PxCollection& collection) = 0;
 
 	/**
-	\brief Remwpes all PxBase objects of collection from this collection.
+	\brief Removes all PxBase objects of collection from this collection.
 
 	PxBase objects not present in this collection are ignored. Ids of objects 
-	which are remwped are also remwped.
+	which are removed are also removed.
 
-	\param[in] collection Collection to be remwped
+	\param[in] collection Collection to be removed
 	*/
-	virtual void						remwpe(PxCollection& collection) = 0;
+	virtual void						remove(PxCollection& collection) = 0;
 
 	/**
 	\brief Gets number of PxBase objects in this collection.

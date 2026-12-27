@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -1556,7 +1556,7 @@ extern "C" __global__ void sb_solveOutputSCDeltaVLaunch(
 		PxgFemFemContactInfo& contactInfo = contactInfos[workIndex];
 		PxgSoftBodySoftBodyConstraintBlock& constraint = constraints[workIndex / 32];
 
-		PxReal denomInv = constraint.velMultiplier[threadIndexInWarp]; // maybe we can remwpe velMultiplier from
+		PxReal denomInv = constraint.velMultiplier[threadIndexInWarp]; // maybe we can remove velMultiplier from
 		                                                               // constraint block, and compute it on the fly.
 		if (denomInv == 0.f) continue;
 

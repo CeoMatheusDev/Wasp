@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -32,7 +32,7 @@ namespace WpCore::Rendering
 		ShadowRenderPass(WpRendering::Core::CompositeRenderer& p_renderer);
 
 	private:
-		virtual void Draw(WpRendering::Data::PipelineState p_pso) wperride;
+		virtual void Draw(WpRendering::Data::PipelineState p_pso) override;
 
 		void _DrawShadows(
 			WpRendering::Data::PipelineState p_pso,

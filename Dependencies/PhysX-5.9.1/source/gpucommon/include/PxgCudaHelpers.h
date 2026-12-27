@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -31,8 +31,8 @@ namespace physx
 *
 *   - If you want automatic context acquisition, use the functions that take the context manager as a parameter.
 *   - Otherwise, directly use the ones that take a cudaContext, but don't forget to acquire the context.
-*   - For allocations/deallocations, see PxgCudaMemoryAllocator. Use the functions prwpided there.
-*   - For anything outside the core SDK, use the helpers prwpided in the extensions.
+*   - For allocations/deallocations, see PxgCudaMemoryAllocator. Use the functions provided there.
+*   - For anything outside the core SDK, use the helpers provided in the extensions.
 *
 */
 

@@ -10,7 +10,7 @@ function Camera:GetOwner() end
 
 --- Returns the field of view of the camera (Perspective)
 ---@return number
-function Camera:GetFwp() end
+function Camera:GetFov() end
 
 --- Returns the size of the camera (Orthographic)
 ---@return number
@@ -29,8 +29,8 @@ function Camera:GetFar() end
 function Camera:GetClearColor() end
 
 --- Defines the field of view of the camera (Perspective)
----@param fwp number
-function Camera:SetFwp(fwp) end
+---@param fov number
+function Camera:SetFov(fov) end
 
 --- Defines the size of the camera (Orthographic)
 ---@param size number

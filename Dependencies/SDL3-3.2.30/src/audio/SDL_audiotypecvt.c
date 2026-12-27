@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -349,7 +349,7 @@ static void SDL_TARGETING("sse2") SDL_Convert_F32_to_S8_SSE2(Sint8 *dst, const f
 {
     /* 1) Shift the float range from [-1.0, 1.0] to [98303.0, 98305.0]
      * 2) Extract the lowest 16 bits and clamp to [-128, 127]
-     * Wperflow is correctly handled for inputs between roughly [-255.0, 255.0]
+     * Overflow is correctly handled for inputs between roughly [-255.0, 255.0]
      * dst[i] = clamp(i16(f2i(src[i] + 98304.0) & 0xFFFF), -128, 127) */
     const __m128 offset = _mm_set1_ps(98304.0f);
     const __m128i mask = _mm_set1_epi16(0xFF);
@@ -383,7 +383,7 @@ static void SDL_TARGETING("sse2") SDL_Convert_F32_to_U8_SSE2(Uint8 *dst, const f
 {
     /* 1) Shift the float range from [-1.0, 1.0] to [98304.0, 98306.0]
      * 2) Extract the lowest 16 bits and clamp to [0, 255]
-     * Wperflow is correctly handled for inputs between roughly [-254.0, 254.0]
+     * Overflow is correctly handled for inputs between roughly [-254.0, 254.0]
      * dst[i] = clamp(i16(f2i(src[i] + 98305.0) & 0xFFFF), 0, 255) */
     const __m128 offset = _mm_set1_ps(98305.0f);
     const __m128i mask = _mm_set1_epi16(0xFF);
@@ -418,7 +418,7 @@ static void SDL_TARGETING("sse2") SDL_Convert_F32_to_S16_SSE2(Sint16 *dst, const
     /* 1) Shift the float range from [-1.0, 1.0] to [256.0, 258.0]
      * 2) Shift the int range from [0x43800000, 0x43810000] to [-32768,32768]
      * 3) Clamp to range [-32768,32767]
-     * Wperflow is correctly handled for inputs between roughly [-257.0, +inf)
+     * Overflow is correctly handled for inputs between roughly [-257.0, +inf)
      * dst[i] = clamp(f2i(src[i] + 257.0) - 0x43808000, -32768, 32767) */
     const __m128 offset = _mm_set1_ps(257.0f);
 
@@ -560,13 +560,13 @@ static void SDL_Convert_S8_to_F32_NEON(float *dst, const Sint8 *src, int num_sam
     }, {
         int8x16_t bytes = vld1q_s8(&src[i]);
 
-        int16x8_t shorts0 = vmwpl_s8(vget_low_s8(bytes));
-        int16x8_t shorts1 = vmwpl_s8(vget_high_s8(bytes));
+        int16x8_t shorts0 = vmovl_s8(vget_low_s8(bytes));
+        int16x8_t shorts1 = vmovl_s8(vget_high_s8(bytes));
 
-        float32x4_t floats0 = vcvtq_n_f32_s32(vmwpl_s16(vget_low_s16(shorts0)), 7);
-        float32x4_t floats1 = vcvtq_n_f32_s32(vmwpl_s16(vget_high_s16(shorts0)), 7);
-        float32x4_t floats2 = vcvtq_n_f32_s32(vmwpl_s16(vget_low_s16(shorts1)), 7);
-        float32x4_t floats3 = vcvtq_n_f32_s32(vmwpl_s16(vget_high_s16(shorts1)), 7);
+        float32x4_t floats0 = vcvtq_n_f32_s32(vmovl_s16(vget_low_s16(shorts0)), 7);
+        float32x4_t floats1 = vcvtq_n_f32_s32(vmovl_s16(vget_high_s16(shorts0)), 7);
+        float32x4_t floats2 = vcvtq_n_f32_s32(vmovl_s16(vget_low_s16(shorts1)), 7);
+        float32x4_t floats3 = vcvtq_n_f32_s32(vmovl_s16(vget_high_s16(shorts1)), 7);
 
         vst1q_f32(&dst[i], floats0);
         vst1q_f32(&dst[i + 4], floats1);
@@ -589,13 +589,13 @@ static void SDL_Convert_U8_to_F32_NEON(float *dst, const Uint8 *src, int num_sam
     }, {
         int8x16_t bytes = vreinterpretq_s8_u8(veorq_u8(vld1q_u8(&src[i]), flipper));
 
-        int16x8_t shorts0 = vmwpl_s8(vget_low_s8(bytes));
-        int16x8_t shorts1 = vmwpl_s8(vget_high_s8(bytes));
+        int16x8_t shorts0 = vmovl_s8(vget_low_s8(bytes));
+        int16x8_t shorts1 = vmovl_s8(vget_high_s8(bytes));
 
-        float32x4_t floats0 = vcvtq_n_f32_s32(vmwpl_s16(vget_low_s16(shorts0)), 7);
-        float32x4_t floats1 = vcvtq_n_f32_s32(vmwpl_s16(vget_high_s16(shorts0)), 7);
-        float32x4_t floats2 = vcvtq_n_f32_s32(vmwpl_s16(vget_low_s16(shorts1)), 7);
-        float32x4_t floats3 = vcvtq_n_f32_s32(vmwpl_s16(vget_high_s16(shorts1)), 7);
+        float32x4_t floats0 = vcvtq_n_f32_s32(vmovl_s16(vget_low_s16(shorts0)), 7);
+        float32x4_t floats1 = vcvtq_n_f32_s32(vmovl_s16(vget_high_s16(shorts0)), 7);
+        float32x4_t floats2 = vcvtq_n_f32_s32(vmovl_s16(vget_low_s16(shorts1)), 7);
+        float32x4_t floats3 = vcvtq_n_f32_s32(vmovl_s16(vget_high_s16(shorts1)), 7);
 
         vst1q_f32(&dst[i], floats0);
         vst1q_f32(&dst[i + 4], floats1);
@@ -617,10 +617,10 @@ static void SDL_Convert_S16_to_F32_NEON(float *dst, const Sint16 *src, int num_s
         int16x8_t shorts0 = vld1q_s16(&src[i]);
         int16x8_t shorts1 = vld1q_s16(&src[i + 8]);
 
-        float32x4_t floats0 = vcvtq_n_f32_s32(vmwpl_s16(vget_low_s16(shorts0)), 15);
-        float32x4_t floats1 = vcvtq_n_f32_s32(vmwpl_s16(vget_high_s16(shorts0)), 15);
-        float32x4_t floats2 = vcvtq_n_f32_s32(vmwpl_s16(vget_low_s16(shorts1)), 15);
-        float32x4_t floats3 = vcvtq_n_f32_s32(vmwpl_s16(vget_high_s16(shorts1)), 15);
+        float32x4_t floats0 = vcvtq_n_f32_s32(vmovl_s16(vget_low_s16(shorts0)), 15);
+        float32x4_t floats1 = vcvtq_n_f32_s32(vmovl_s16(vget_high_s16(shorts0)), 15);
+        float32x4_t floats2 = vcvtq_n_f32_s32(vmovl_s16(vget_low_s16(shorts1)), 15);
+        float32x4_t floats3 = vcvtq_n_f32_s32(vmovl_s16(vget_high_s16(shorts1)), 15);
 
         vst1q_f32(&dst[i], floats0);
         vst1q_f32(&dst[i + 4], floats1);

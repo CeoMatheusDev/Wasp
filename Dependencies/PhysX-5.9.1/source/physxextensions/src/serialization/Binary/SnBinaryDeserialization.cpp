@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -212,7 +212,7 @@ PxCollection* PxSerialization::createCollectionFromBinary(void* memBlock, PxSeri
 
 	DeserializationContext context(manifestTable, importReferences, addressObjectData, internalPtrReferencesMap, internalHandle16ReferencesMap, externalRefs, addressExtraData);
 	
-	// iterate wper memory containing PxBase objects, create the instances, resolve the addresses, import the external data, add to collection.
+	// iterate over memory containing PxBase objects, create the instances, resolve the addresses, import the external data, add to collection.
 	{
 		PxU32 nbObjects = nbObjectsInCollection;
 

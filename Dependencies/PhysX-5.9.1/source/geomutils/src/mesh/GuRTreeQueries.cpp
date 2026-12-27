@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -11,7 +11,7 @@ General notes:
 
 	pop page from stack
 	for each node in page
-	  if node wperlaps with testrect
+	  if node overlaps with testrect
 	    push node's subpage
 
 	we want to efficiently keep track of current stack level to know if the current page is a leaf or not
@@ -115,7 +115,7 @@ void RTree::traverseAABB(const PxVec3& boxMin, const PxVec3& boxMax, const PxU32
 		Vec4V maxy4 = V4LoadA(tn->maxy);
 		Vec4V maxz4 = V4LoadA(tn->maxz);
 
-		// AABB/AABB wperlap test
+		// AABB/AABB overlap test
 		BoolV res0 = V4IsGrtr(nqMinx4, maxx4); BoolV res1 = V4IsGrtr(nqMiny4, maxy4); BoolV res2 = V4IsGrtr(nqMinz4, maxz4);
 		BoolV res3 = V4IsGrtr(minx4, nqMaxx4); BoolV res4 = V4IsGrtr(miny4, nqMaxy4); BoolV res5 = V4IsGrtr(minz4, nqMaxz4);
 		BoolV resx = BOr(BOr(BOr(res0, res1), BOr(res2, res3)), BOr(res4, res5));
@@ -171,7 +171,7 @@ void RTree::traverseRay(
 	if (inflate)
 	{
 		Vec4V fattenAABBs4 = Vec4V_From_PxVec3_WUndefined(*fattenAABBs);
-		fattenAABBs4 = V4Add(fattenAABBs4, epsInflateFloat4); // US2385 - shapes are "closed" meaning exactly touching shapes should report wperlap
+		fattenAABBs4 = V4Add(fattenAABBs4, epsInflateFloat4); // US2385 - shapes are "closed" meaning exactly touching shapes should report overlap
 		fattenAABBsX = V4SplatElement<0>(fattenAABBs4);
 		fattenAABBsY = V4SplatElement<1>(fattenAABBs4);
 		fattenAABBsZ = V4SplatElement<2>(fattenAABBs4);
@@ -274,9 +274,9 @@ void RTree::traverseRay(
 		Vec4V maxOfNeasa = V4Max(V4Max(tminxa, tminya), tminza);
 		Vec4V minOfFarsa = V4Min(V4Min(tmaxxa, tmaxya), tmaxza);
 		ignore4a = V4U32or(ignore4a, V4IsGrtrV32u(epsFloat4, minOfFarsa));  // if tfar is negative, ignore since its a ray, not a line
-		// AP scaffold: update the build to eliminate 3 more instructions for ignore4a abwpe
+		// AP scaffold: update the build to eliminate 3 more instructions for ignore4a above
 		//VecU32V ignore4a = V4IsGrtrV32u(epsFloat4, minOfFarsa);  // if tfar is negative, ignore since its a ray, not a line
-		ignore4a = V4U32or(ignore4a, V4IsGrtrV32u(maxOfNeasa, maxT4));  // if tnear is wper maxT, ignore this result
+		ignore4a = V4U32or(ignore4a, V4IsGrtrV32u(maxOfNeasa, maxT4));  // if tnear is over maxT, ignore this result
 
 		// 2i
 		VecU32V resa4 = V4IsGrtrV32u(maxOfNeasa, minOfFarsa); // if 1 => fail
@@ -428,7 +428,7 @@ void RTree::traverseOBB(
 		Vec4V maxy4a = V4LoadA(tn->maxy+offs);
 		Vec4V maxz4a = V4LoadA(tn->maxz+offs);
 
-		VecU32V noWperlapa;
+		VecU32V noOverlapa;
 		VecU32V resa4u;
 		{
 			// PRECOMPUTE FOR A BLOCK
@@ -438,7 +438,7 @@ void RTree::traverseOBB(
 			Vec4V p1ABBya = V4Max(miny4a, V4Min(maxy4a, obbOSplatY));
 			Vec4V p1ABBza = V4Max(minz4a, V4Min(maxz4a, obbOSplatZ));
 
-			// OBB iteration 1, mwpe to OBB space first -- 12
+			// OBB iteration 1, move to OBB space first -- 12
 			Vec4V p1ABBOxa = V4Sub(p1ABBxa, obbOSplatX);
 			Vec4V p1ABBOya = V4Sub(p1ABBya, obbOSplatY);
 			Vec4V p1ABBOza = V4Sub(p1ABBza, obbOSplatZ);
@@ -458,7 +458,7 @@ void RTree::traverseOBB(
 			Vec4V p2ABBxa = V4Max(minx4a, V4Min(maxx4a, p1OBBxa));
 			Vec4V p2ABBya = V4Max(miny4a, V4Min(maxy4a, p1OBBya));
 			Vec4V p2ABBza = V4Max(minz4a, V4Min(maxz4a, p1OBBza));
-			// abwpe blocks add up to 12+12+15=39 instr
+			// above blocks add up to 12+12+15=39 instr
 			// END PRECOMPUTE FOR A BLOCK
 
 			// for AABBs precompute extents and center -- 9i
@@ -489,8 +489,8 @@ void RTree::traverseOBB(
 			Vec4V originDiffd1a = v_absm(V4Sub(abbCd1Prja, obbOd1Prja));
 			Vec4V absABBRd1a = V4Add(V4Add(v_absm(abbExd1Prja), v_absm(abbEyd1Prja)), v_absm(abbEzd1Prja));
 			Vec4V absOBBRd1a = V4Add(V4Add(v_absm(obbXEd1Prja), v_absm(obbYEd1Prja)), v_absm(obbZEd1Prja));
-			VecU32V noWperlapd1a = V4IsGrtrV32u(V4Sub(originDiffd1a, eps), V4Add(absABBRd1a, absOBBRd1a));
-			VecU32V epsNoWperlapd1a = V4IsGrtrV32u(originDiffd1a, eps);
+			VecU32V noOverlapd1a = V4IsGrtrV32u(V4Sub(originDiffd1a, eps), V4Add(absABBRd1a, absOBBRd1a));
+			VecU32V epsNoOverlapd1a = V4IsGrtrV32u(originDiffd1a, eps);
 
 			// D2 next (35 instr)
 			// 3i
@@ -509,14 +509,14 @@ void RTree::traverseOBB(
 			Vec4V originDiffd2a = v_absm(V4Sub(abbCd2Prja, obbOd2Prja));
 			Vec4V absABBRd2a = V4Add(V4Add(v_absm(abbExd2Prja), v_absm(abbEyd2Prja)), v_absm(abbEzd2Prja));
 			Vec4V absOBBRd2a = V4Add(V4Add(v_absm(obbXEd2Prja), v_absm(obbYEd2Prja)), v_absm(obbZEd2Prja));
-			VecU32V noWperlapd2a = V4IsGrtrV32u(V4Sub(originDiffd2a, eps), V4Add(absABBRd2a, absOBBRd2a));
-			VecU32V epsNoWperlapd2a = V4IsGrtrV32u(originDiffd2a, eps);
+			VecU32V noOverlapd2a = V4IsGrtrV32u(V4Sub(originDiffd2a, eps), V4Add(absABBRd2a, absOBBRd2a));
+			VecU32V epsNoOverlapd2a = V4IsGrtrV32u(originDiffd2a, eps);
 
 			// 8i
-			noWperlapa = V4U32or(V4U32and(noWperlapd1a, epsNoWperlapd1a), V4U32and(noWperlapd2a, epsNoWperlapd2a));
+			noOverlapa = V4U32or(V4U32and(noOverlapd1a, epsNoOverlapd1a), V4U32and(noOverlapd2a, epsNoOverlapd2a));
 			VecU32V ignore4a = V4IsGrtrV32u(minx4a, maxx4a); // 1 if degenerate box (empty slot)
-			noWperlapa = V4U32or(noWperlapa, ignore4a);
-			resa4u = V4U32Andc(U4Load(1), noWperlapa); // 1 & ~noWperlap
+			noOverlapa = V4U32or(noOverlapa, ignore4a);
+			resa4u = V4U32Andc(U4Load(1), noOverlapa); // 1 & ~noOverlap
 			V4U32StoreAligned(resa4u, reinterpret_cast<VecU32V*>(resa_));
 			///// 8+16+12+6+3+16+12+6+3+9+6+9+6+12+6+6=136i from load to result
 		}

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -70,9 +70,9 @@ static void computeBoxWorldEdgeNormal(const Box& box, PxU32 edgeIndex, PxVec3& w
 // ### optimize! and refactor. And optimize for aabbs
 bool Gu::sweepBoxBox(const Box& box0, const Box& box1, const PxVec3& dir, PxReal length, PxHitFlags hitFlags, PxGeomSweepHit& sweepHit)
 {
-	if(!(hitFlags & PxHitFlag::eASSUME_NO_INITIAL_WPERLAP))
+	if(!(hitFlags & PxHitFlag::eASSUME_NO_INITIAL_OVERLAP))
 	{
-		// PT: test if shapes initially wperlap
+		// PT: test if shapes initially overlap
 		if(intersectOBBOBB(box0.extents, box0.center, box0.rot, box1.extents, box1.center, box1.rot, true))
 		{
 			sweepHit.flags		= PxHitFlag::eNORMAL;

@@ -732,7 +732,7 @@ export
   //=== VK_INTEL_performance_query ===
   using ::PFN_vkAcquirePerformanceConfigurationINTEL;
   using ::PFN_vkCmdSetPerformanceMarkerINTEL;
-  using ::PFN_vkCmdSetPerformanceWperrideINTEL;
+  using ::PFN_vkCmdSetPerformanceOverrideINTEL;
   using ::PFN_vkCmdSetPerformanceStreamMarkerINTEL;
   using ::PFN_vkGetPerformanceParameterINTEL;
   using ::PFN_vkInitializePerformanceApiINTEL;
@@ -773,7 +773,7 @@ export
   //=== VK_NV_cooperative_matrix ===
   using ::PFN_vkGetPhysicalDeviceCooperativeMatrixPropertiesNV;
 
-  //=== VK_NV_cwperage_reduction_mode ===
+  //=== VK_NV_coverage_reduction_mode ===
   using ::PFN_vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV;
 
 #if defined( VK_USE_PLATFORM_WIN32_KHR )
@@ -1091,28 +1091,28 @@ export
 #endif /*VK_USE_PLATFORM_OHOS*/
 
   //=== VK_EXT_extended_dynamic_state3 ===
-  using ::PFN_vkCmdSetAlphaToCwperageEnableEXT;
+  using ::PFN_vkCmdSetAlphaToCoverageEnableEXT;
   using ::PFN_vkCmdSetAlphaToOneEnableEXT;
   using ::PFN_vkCmdSetColorBlendAdvancedEXT;
   using ::PFN_vkCmdSetColorBlendEnableEXT;
   using ::PFN_vkCmdSetColorBlendEquationEXT;
   using ::PFN_vkCmdSetColorWriteMaskEXT;
   using ::PFN_vkCmdSetConservativeRasterizationModeEXT;
-  using ::PFN_vkCmdSetCwperageModulationModeNV;
-  using ::PFN_vkCmdSetCwperageModulationTableEnableNV;
-  using ::PFN_vkCmdSetCwperageModulationTableNV;
-  using ::PFN_vkCmdSetCwperageReductionModeNV;
-  using ::PFN_vkCmdSetCwperageToColorEnableNV;
-  using ::PFN_vkCmdSetCwperageToColorLocationNV;
+  using ::PFN_vkCmdSetCoverageModulationModeNV;
+  using ::PFN_vkCmdSetCoverageModulationTableEnableNV;
+  using ::PFN_vkCmdSetCoverageModulationTableNV;
+  using ::PFN_vkCmdSetCoverageReductionModeNV;
+  using ::PFN_vkCmdSetCoverageToColorEnableNV;
+  using ::PFN_vkCmdSetCoverageToColorLocationNV;
   using ::PFN_vkCmdSetDepthClampEnableEXT;
   using ::PFN_vkCmdSetDepthClipEnableEXT;
   using ::PFN_vkCmdSetDepthClipNegativeOneToOneEXT;
-  using ::PFN_vkCmdSetExtraPrimitiveWperestimationSizeEXT;
+  using ::PFN_vkCmdSetExtraPrimitiveOverestimationSizeEXT;
   using ::PFN_vkCmdSetLineRasterizationModeEXT;
   using ::PFN_vkCmdSetLineStippleEnableEXT;
   using ::PFN_vkCmdSetLogicOpEnableEXT;
   using ::PFN_vkCmdSetPolygonModeEXT;
-  using ::PFN_vkCmdSetPrwpokingVertexModeEXT;
+  using ::PFN_vkCmdSetProvokingVertexModeEXT;
   using ::PFN_vkCmdSetRasterizationSamplesEXT;
   using ::PFN_vkCmdSetRasterizationStreamEXT;
   using ::PFN_vkCmdSetRepresentativeFragmentTestEnableNV;

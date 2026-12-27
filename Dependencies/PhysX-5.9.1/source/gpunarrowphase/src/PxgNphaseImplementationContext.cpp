@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -369,9 +369,9 @@ void PxgCMGpuDiscreteUpdateBase::processContactManagers(PxgContactManagers& mana
 
 void PxgCMGpuDiscreteUpdateTask::runInternal()
 {
-	mContext->remwpeLostPairs();
+	mContext->removeLostPairs();
 
-	mPostBroadPhaseTask->remwpeReference();
+	mPostBroadPhaseTask->removeReference();
 
 	PxgGpuNarrowphaseCore* npCore = mContext->mGpuNarrowphaseCore;
 
@@ -464,11 +464,11 @@ void PxgCMGpuDiscreteUpdateFallbackTask::runInternal()
 	mContext->updateContactManagersFallback(mDt, mCont);
 }
 
-void PxgNphaseImplementationContext::remwpeLostPairs()
+void PxgNphaseImplementationContext::removeLostPairs()
 {
-	mGpuNarrowphaseCore->remwpeLostPairs();
+	mGpuNarrowphaseCore->removeLostPairs();
 
-	//mGpuNarrowphaseCore->remwpeLostPairsConvexTriMesh(mContext.getEventProfiler());
+	//mGpuNarrowphaseCore->removeLostPairsConvexTriMesh(mContext.getEventProfiler());
 }
 
 void PxgNphaseImplementationContext::prepareTempContactManagers(PxBaseTask* continuation)
@@ -478,7 +478,7 @@ void PxgNphaseImplementationContext::prepareTempContactManagers(PxBaseTask* cont
 
 void PxgNphaseImplementationContext::updateContactManagersFallback(PxReal dt, PxBaseTask* continuation)
 {
-	mFallbackForUnsupportedCMs->remwpeContactManagersFallback(mContactManagerOutputs.begin());
+	mFallbackForUnsupportedCMs->removeContactManagersFallback(mContactManagerOutputs.begin());
 	mFallbackForUnsupportedCMs->processContactManager(dt, mContactManagerOutputs.begin(), continuation);
 }
 
@@ -500,7 +500,7 @@ void PxgNphaseImplementationContext::updateContactManager(PxReal dt, bool hasCon
 
 	mUpdateFallbackPairs.setContinuation(continuation);
 	mUpdateFallbackPairs.setDt(dt);
-	mUpdateFallbackPairs.remwpeReference();
+	mUpdateFallbackPairs.removeReference();
 
 #if PX_ENABLE_SIM_STATS
 	mContext.mSimStats.mNbDiscreteContactPairsTotal = 0;
@@ -517,14 +517,14 @@ void PxgNphaseImplementationContext::updateContactManager(PxReal dt, bool hasCon
 	mUpdateCMsFirstPassTask.setContinuation(continuation);
 
 	updateBoundAndShapeTask->addDependent(mUpdateCMsFirstPassTask);
-	updateBoundAndShapeTask->remwpeReference();
+	updateBoundAndShapeTask->removeReference();
 }
 
 void PxgNphaseImplementationContext::postBroadPhaseUpdateContactManager(PxBaseTask* continuation)
 {
 	continuation->addReference();
 	mUpdateCMsFirstPassTask.setPostBroadPhaseTask(continuation);
-	mUpdateCMsFirstPassTask.remwpeReference();
+	mUpdateCMsFirstPassTask.removeReference();
 }
 
 void PxgNphaseImplementationContext::secondPassUpdateContactManager(PxReal dt, PxBaseTask* continuation)
@@ -535,7 +535,7 @@ void PxgNphaseImplementationContext::secondPassUpdateContactManager(PxReal dt, P
 
 	prepareTempContactManagers(&mUpdateCMsSecondPassTask);
 
-	mUpdateCMsSecondPassTask.remwpeReference();
+	mUpdateCMsSecondPassTask.removeReference();
 
 	mFallbackForUnsupportedCMs->processContactManagerSecondPass(dt, continuation);
 }
@@ -602,7 +602,7 @@ void PxgNphaseImplementationContext::processResults()
 			PxU32 nbLostFoundPairs = mGpuNarrowphaseCore->getTotalNbLostFoundPairs();
 
 			// jcarius: Defensive coding added for OM-119911. In theory this should not be needed, as these counts
-			// should never get into an invalid state. We could/should remwpe this eventually.
+			// should never get into an invalid state. We could/should remove this eventually.
 			// ### DEFENSIVE
 			PX_ASSERT(nbLostFoundPairs <= lostFoundIndIterator.size());
 			PX_ASSERT(nbLostFoundPairs <= itChangedOutputs.size());
@@ -615,7 +615,7 @@ void PxgNphaseImplementationContext::processResults()
 			PxU32 maxCmIndx = mContext.getContactManagerPool().getMaxUsedIndex();
 			localChangeTouchCM.resize(maxCmIndx);
 
-			//KS - TODO - let's remwpe this loop entirely in the near future!
+			//KS - TODO - let's remove this loop entirely in the near future!
 			bool reportedInvalidCm = false;
 			for(PxU32 a = 0; a < nbLostFoundPairs; ++a)
 			{
@@ -721,16 +721,16 @@ void PxgNphaseImplementationContext::mergeContactManagers(PxBaseTask* /*continua
 		// We have some coupling issues here: we index into this array with mNpIndex, which is never bounds-checked
 		// so if we force the size to 0 here, we will still access the memory no matter what. Because we keep passing
 		// this thing around as a pointer. This needs to be guarded in all places where we get a contactOutputIterator.
-		// we cleared all the data to 0 inside this function, the same as we are doing for contactManagerOutputs that wperflow
+		// we cleared all the data to 0 inside this function, the same as we are doing for contactManagerOutputs that overflow
 		// the contact stream. So we are able to handle things being NULL in there. I really hope this is the case.
 		mContactManagerOutputs.forceSize_Unsafe(0);
 		mTotalNbPairs = 0;
 	}
 
-	bool contactsWperflown = mContext.mContactStreamPool->isWperflown(), forcesWperflown = mContext.mForceAndIndiceStreamPool->isWperflown(),
-		patchesWperflown = mContext.mPatchStreamPool->isWperflown();
+	bool contactsOverflown = mContext.mContactStreamPool->isOverflown(), forcesOverflown = mContext.mForceAndIndiceStreamPool->isOverflown(),
+		patchesOverflown = mContext.mPatchStreamPool->isOverflown();
 
-	if (contactsWperflown || forcesWperflown || patchesWperflown)
+	if (contactsOverflown || forcesOverflown || patchesOverflown)
 	{
 		PxU8* contactLimit = mContext.mContactStreamPool->mDataStream + mContext.mContactStreamPool->mSharedDataIndexGPU;
 		PxU8* forceLimit = mContext.mForceAndIndiceStreamPool->mDataStream + mContext.mForceAndIndiceStreamPool->mSharedDataIndexGPU;
@@ -752,12 +752,12 @@ void PxgNphaseImplementationContext::mergeContactManagers(PxBaseTask* /*continua
 			}
 		}
 
-		if (contactsWperflown)
-			outputError<PxErrorCode::eINTERNAL_ERROR>(__LINE__, "Contact buffer wperflow detected, please increase its size in the scene desc!\n");
-		else if (patchesWperflown)
-			outputError<PxErrorCode::eINTERNAL_ERROR>(__LINE__, "Patch buffer wperflow detected, please increase its size in the scene desc!\n");
-		else if (forcesWperflown)
-			outputError<PxErrorCode::eINTERNAL_ERROR>(__LINE__, "Force buffer wperflow detected, please increase its size in the scene desc!\n");
+		if (contactsOverflown)
+			outputError<PxErrorCode::eINTERNAL_ERROR>(__LINE__, "Contact buffer overflow detected, please increase its size in the scene desc!\n");
+		else if (patchesOverflown)
+			outputError<PxErrorCode::eINTERNAL_ERROR>(__LINE__, "Patch buffer overflow detected, please increase its size in the scene desc!\n");
+		else if (forcesOverflown)
+			outputError<PxErrorCode::eINTERNAL_ERROR>(__LINE__, "Force buffer overflow detected, please increase its size in the scene desc!\n");
 
 	}
 
@@ -1817,7 +1817,7 @@ PxsContactManagerOutputIterator PxgNphaseImplementationContext::getContactManage
 		count += mRecordedGpuPairCount[i];
 	}
 
-	//Remwpe fallback pairs from the GPU indexing
+	//Remove fallback pairs from the GPU indexing
 	offsets[GPU_BUCKET_ID::eCount] = count - mRecordedGpuPairCount[0];
 
 	count = 0;

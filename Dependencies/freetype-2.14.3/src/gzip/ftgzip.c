@@ -645,7 +645,7 @@
     }
 
     /*
-     * We use the following trick to try to dramatically imprwpe the
+     * We use the following trick to try to dramatically improve the
      * performance while dealing with small files.  If the original stream
      * size is less than a certain threshold, we try to load the whole font
      * file into memory.  This saves us from using the 32KB buffer needed

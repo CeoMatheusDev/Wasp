@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -54,9 +54,9 @@ namespace physx
 		{
 		}
 
-		virtual void runInternal() PX_WPERRIDE PX_FINAL;
+		virtual void runInternal() PX_OVERRIDE PX_FINAL;
 
-		virtual const char* getName() const PX_WPERRIDE PX_FINAL
+		virtual const char* getName() const PX_OVERRIDE PX_FINAL
 		{
 			return "PxgTGSCpuJointPrePrepTask";
 		}
@@ -76,9 +76,9 @@ namespace physx
 		{
 		}
 
-		virtual void runInternal() PX_WPERRIDE PX_FINAL;
+		virtual void runInternal() PX_OVERRIDE PX_FINAL;
 
-		virtual const char* getName() const PX_WPERRIDE PX_FINAL
+		virtual const char* getName() const PX_OVERRIDE PX_FINAL
 		{
 			return "PxgCpuPreIntegrationTask";
 		}
@@ -86,7 +86,7 @@ namespace physx
 
 	class PxgCpuContactPrePrepTask : public Cm::Task
 	{
-		//From the below, we should be able to iterate wper the partitions, process contact pairs
+		//From the below, we should be able to iterate over the partitions, process contact pairs
 		const PxgIncrementalPartition& mPartition;
 		const PxU32 mPartitionIndex;
 		const PxU32 mStartIndexWithinPartition;
@@ -123,9 +123,9 @@ namespace physx
 		{
 		}
 
-		virtual void runInternal() PX_WPERRIDE PX_FINAL;
+		virtual void runInternal() PX_OVERRIDE PX_FINAL;
 
-		virtual const char* getName() const PX_WPERRIDE PX_FINAL
+		virtual const char* getName() const PX_OVERRIDE PX_FINAL
 		{
 			return "PxgCpuContactPrePrepTask";
 		}
@@ -162,9 +162,9 @@ namespace physx
 		{
 		}
 
-		virtual void runInternal() PX_WPERRIDE PX_FINAL;
+		virtual void runInternal() PX_OVERRIDE PX_FINAL;
 
-		virtual const char* getName() const PX_WPERRIDE PX_FINAL
+		virtual const char* getName() const PX_OVERRIDE PX_FINAL
 		{
 			return "PxgCpuConstraintPrePrepTask";
 		}
@@ -203,9 +203,9 @@ namespace physx
 		{
 		}
 
-		virtual void		runInternal() PX_WPERRIDE PX_FINAL;
+		virtual void		runInternal() PX_OVERRIDE PX_FINAL;
 
-		virtual const char* getName() const PX_WPERRIDE PX_FINAL
+		virtual const char* getName() const PX_OVERRIDE PX_FINAL
 		{
 			return "PxgCpuArtiConstraintPrePrepTask";
 		}
@@ -220,8 +220,8 @@ namespace physx
 	public:
 							PxgCpuPrepTask(PxgGpuContext& context) : Cm::Task(0), mContext(context)	{}
 
-		virtual void		runInternal() PX_WPERRIDE PX_FINAL;
-		virtual const char*	getName() const PX_WPERRIDE PX_FINAL
+		virtual void		runInternal() PX_OVERRIDE PX_FINAL;
+		virtual const char*	getName() const PX_OVERRIDE PX_FINAL
 		{
 			return "PxgCpuPrepTask";
 		}
@@ -236,8 +236,8 @@ namespace physx
 	public:
 							PxgGpuPrePrepTask(PxgGpuContext& context) : Cm::Task(0), mContext(context)	{}
 
-		virtual void		runInternal() PX_WPERRIDE PX_FINAL;
-		virtual const char* getName() const PX_WPERRIDE PX_FINAL
+		virtual void		runInternal() PX_OVERRIDE PX_FINAL;
+		virtual const char* getName() const PX_OVERRIDE PX_FINAL
 		{
 			return "PxgGpuPrePrepTask";
 		}
@@ -252,8 +252,8 @@ namespace physx
 	public:
 							PxgPostSolveTask(PxgGpuContext& context) : Cm::Task(0), mContext(context)	{}
 
-		virtual void		runInternal() PX_WPERRIDE PX_FINAL;
-		virtual const char*	getName() const PX_WPERRIDE PX_FINAL
+		virtual void		runInternal() PX_OVERRIDE PX_FINAL;
+		virtual const char*	getName() const PX_OVERRIDE PX_FINAL
 		{
 			return "PxgPostSolveTask";
 		}
@@ -272,8 +272,8 @@ namespace physx
 
 				void		setMaxNodesAndWordCounts(const PxU32 maxNodes, Cm::PinnableBitMap& changedHandleMap) { mMaxNodes = maxNodes; mChangedHandleMap = &changedHandleMap; }
 
-		virtual void		runInternal() PX_WPERRIDE PX_FINAL;
-		virtual const char*	getName() const PX_WPERRIDE PX_FINAL
+		virtual void		runInternal() PX_OVERRIDE PX_FINAL;
+		virtual const char*	getName() const PX_OVERRIDE PX_FINAL
 		{
 			return "PxgGpuTask";
 		}
@@ -287,8 +287,8 @@ namespace physx
 	public:
 							PxgGpuIntegrationTask(PxgGpuContext& context) : Cm::Task(0), mContext(context)	{}
 
-		virtual void		runInternal() PX_WPERRIDE PX_FINAL;
-		virtual const char*	getName() const PX_WPERRIDE PX_FINAL
+		virtual void		runInternal() PX_OVERRIDE PX_FINAL;
+		virtual const char*	getName() const PX_OVERRIDE PX_FINAL
 		{
 			return "PxgGpuIntegrationTask";
 		}
@@ -338,22 +338,22 @@ namespace physx
 		//this method make sure we get PxgSimultionController instead of PxsSimulationController
 		PxgSimulationController*			getSimulationController();
 
-		virtual void						setSimulationController(PxsSimulationController* mSimulationController)	PX_WPERRIDE;
+		virtual void						setSimulationController(PxsSimulationController* mSimulationController)	PX_OVERRIDE;
 
-		virtual void						mergeResults()	PX_WPERRIDE;
-		virtual void						getDataStreamBase(void*& contactStreamBase, void*& patchStreamBase, void*& forceAndIndexStreamBase)	PX_WPERRIDE;
+		virtual void						mergeResults()	PX_OVERRIDE;
+		virtual void						getDataStreamBase(void*& contactStreamBase, void*& patchStreamBase, void*& forceAndIndexStreamBase)	PX_OVERRIDE;
 		
-		virtual void						updateBodyCore(PxBaseTask* continuation)	PX_WPERRIDE;
+		virtual void						updateBodyCore(PxBaseTask* continuation)	PX_OVERRIDE;
 
 		virtual void						update(	Cm::FlushPool& flushPool, PxBaseTask* continuation, PxBaseTask* postPartitioningTask, PxBaseTask* lostTouchTask,
 													PxvNphaseImplementationContext* nphase, PxU32 maxPatchesPerCM, PxU32 maxArticulationLinks, PxReal dt,
-													const PxVec3& gravity, Cm::PinnableBitMap& changedHandleMap)	PX_WPERRIDE;
+													const PxVec3& gravity, Cm::PinnableBitMap& changedHandleMap)	PX_OVERRIDE;
 
 		virtual void						updatePostPartitioning(	PxBaseTask* lostTouchTask,
 																	PxvNphaseImplementationContext* nphase, PxU32 maxPatchesPerCM, PxU32 maxArticulationLinks, PxReal dt,
-																	const PxVec3& gravity, Cm::PinnableBitMap& changedHandleMap)	PX_WPERRIDE;
+																	const PxVec3& gravity, Cm::PinnableBitMap& changedHandleMap)	PX_OVERRIDE;
 
-		virtual void setActiveBreakableConstraintCount(PxU32 activeBreakableConstraintCount) PX_WPERRIDE
+		virtual void setActiveBreakableConstraintCount(PxU32 activeBreakableConstraintCount) PX_OVERRIDE
 		{
 			mEnforceConstraintWriteBackToHostCopy = (activeBreakableConstraintCount > 0);
 		}
@@ -370,7 +370,7 @@ namespace physx
 		void								doPostSolveTask(physx::PxBaseTask* continuation);
 
 		virtual void						processPatches(	Cm::FlushPool& flushPool, PxBaseTask* continuation,
-															PxsContactManager** lostFoundPatchManagers, PxU32 nbLostFoundPatchManagers, PxsContactManagerOutputCounts* outCounts)	PX_WPERRIDE;
+															PxsContactManager** lostFoundPatchManagers, PxU32 nbLostFoundPatchManagers, PxsContactManagerOutputCounts* outCounts)	PX_OVERRIDE;
 
 		bool								isTGS() const { return mIsTGS; }
 		bool								isExternalForcesEveryTgsIterationEnabled() const { return mIsExternalForcesEveryTgsIterationEnabled; }

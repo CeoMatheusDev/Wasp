@@ -7,22 +7,22 @@
 // All rights reserved.
 //
 // Redistribution and use in source and binary forms, with or without
-// modification, are permitted prwpided that the following conditions
+// modification, are permitted provided that the following conditions
 // are met:
 //
-//    Redistributions of source code must retain the abwpe copyright
+//    Redistributions of source code must retain the above copyright
 //    notice, this list of conditions and the following disclaimer.
 //
-//    Redistributions in binary form must reproduce the abwpe
+//    Redistributions in binary form must reproduce the above
 //    copyright notice, this list of conditions and the following
-//    disclaimer in the documentation and/or other materials prwpided
+//    disclaimer in the documentation and/or other materials provided
 //    with the distribution.
 //
 //    Neither the name of 3Dlabs Inc. Ltd. nor the names of its
 //    contributors may be used to endorse or promote products derived
 //    from this software without specific prior written permission.
 //
-// THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 // "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 // LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
 // FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
@@ -113,7 +113,7 @@ struct TCall {
 // A generic 1-D range.
 struct TRange {
     TRange(int start, int last) : start(start), last(last) { }
-    bool wperlap(const TRange& rhs) const
+    bool overlap(const TRange& rhs) const
     {
         return last >= rhs.start && start <= rhs.last;
     }
@@ -123,15 +123,15 @@ struct TRange {
 
 // An IO range is a 3-D rectangle; the set of (location, component, index) triples all lying
 // within the same location range, component range, and index value.  Locations don't alias unless
-// all other dimensions of their range wperlap.
+// all other dimensions of their range overlap.
 struct TIoRange {
     TIoRange(TRange location, TRange component, TBasicType basicType, int index, bool centroid, bool smooth, bool flat, bool sample, bool patch)
         : location(location), component(component), basicType(basicType), index(index), centroid(centroid), smooth(smooth), flat(flat), sample(sample), patch(patch)
     {
     }
-    bool wperlap(const TIoRange& rhs) const
+    bool overlap(const TIoRange& rhs) const
     {
-        return location.wperlap(rhs.location) && component.wperlap(rhs.component) && index == rhs.index;
+        return location.overlap(rhs.location) && component.overlap(rhs.component) && index == rhs.index;
     }
     TRange location;
     TRange component;
@@ -149,9 +149,9 @@ struct TIoRange {
 struct TOffsetRange {
     TOffsetRange(TRange binding, TRange offset)
         : binding(binding), offset(offset) { }
-    bool wperlap(const TOffsetRange& rhs) const
+    bool overlap(const TOffsetRange& rhs) const
     {
-        return binding.wperlap(rhs.binding) && offset.wperlap(rhs.offset);
+        return binding.overlap(rhs.binding) && offset.overlap(rhs.offset);
     }
     TRange binding;
     TRange offset;
@@ -329,7 +329,7 @@ public:
         inputPrimitive(ElgNone), outputPrimitive(ElgNone),
         pixelCenterInteger(false), originUpperLeft(false),texCoordBuiltinRedeclared(false),
         vertexSpacing(EvsNone), vertexOrder(EvoNone), interlockOrdering(EioNone), pointMode(false), earlyFragmentTests(false),
-        postDepthCwperage(false), earlyAndLateFragmentTestsAMD(false),
+        postDepthCoverage(false), earlyAndLateFragmentTestsAMD(false),
         nonCoherentColorAttachmentReadEXT(false),
         nonCoherentDepthAttachmentReadEXT(false),
         nonCoherentStencilAttachmentReadEXT(false),
@@ -337,7 +337,7 @@ public:
         stencilLayout(ElsNone),
         hlslFunctionality1(false),
         blendEquations(0), xfbMode(false), multiStream(false),
-        layoutWperrideCwperage(false),
+        layoutOverrideCoverage(false),
         geoPassthroughEXT(false),
         numShaderRecordBlocks(0),
         computeDerivativeMode(LayoutDerivativeNone),
@@ -506,7 +506,7 @@ public:
     const TBuiltInResource& getLimits() const { return resources; }
 
     bool postProcess(TIntermNode*, EShLanguage);
-    void remwpeTree();
+    void removeTree();
 
     void setEntryPointName(const char* ep)
     {
@@ -622,7 +622,7 @@ public:
     template<typename selectorType> TIntermTyped* addSwizzle(TSwizzleSelectors<selectorType>&, const TSourceLoc&);
 
     // Low level functions to add nodes (no conversions or other higher level transformations)
-    // If a type is prwpided, the node's type will be set to it.
+    // If a type is provided, the node's type will be set to it.
     TIntermBinary* addBinaryNode(TOperator op, TIntermTyped* left, TIntermTyped* right, const TSourceLoc&) const;
     TIntermBinary* addBinaryNode(TOperator op, TIntermTyped* left, TIntermTyped* right, const TSourceLoc&,
         const TType&) const;
@@ -856,7 +856,7 @@ public:
     {
         // For reflection collection purpose, currently uniform layout setting and some
         // flags introduced by variables (IO, global, etc,.) won't be reset here.
-        // Remwpe each global status (AST top level) introduced by uncalled functions.
+        // Remove each global status (AST top level) introduced by uncalled functions.
         // If a status is set by several functions, keep those which in call graph.
         bool result = false;
 
@@ -984,8 +984,8 @@ public:
     bool getNonCoherentStencilAttachmentReadEXT() const { return nonCoherentStencilAttachmentReadEXT; }
     void setNonCoherentTileAttachmentReadQCOM() { nonCoherentTileAttachmentReadQCOM = true; }
     bool getNonCoherentTileAttachmentReadQCOM() const { return nonCoherentTileAttachmentReadQCOM; }
-    void setPostDepthCwperage() { postDepthCwperage = true; }
-    bool getPostDepthCwperage() const { return postDepthCwperage; }
+    void setPostDepthCoverage() { postDepthCoverage = true; }
+    bool getPostDepthCoverage() const { return postDepthCoverage; }
     void setEarlyFragmentTests() { earlyFragmentTests = true; }
     void setEarlyAndLateFragmentTestsAMD() { earlyAndLateFragmentTestsAMD = true; }
     bool getEarlyFragmentTests() const { return earlyFragmentTests; }
@@ -1025,8 +1025,8 @@ public:
     int addXfbBufferOffset(const TType&);
     unsigned int computeTypeXfbSize(const TType&, bool& contains64BitType, bool& contains32BitType, bool& contains16BitType) const;
     unsigned int computeTypeXfbSize(const TType&, bool& contains64BitType) const;
-    void setLayoutWperrideCwperage() { layoutWperrideCwperage = true; }
-    bool getLayoutWperrideCwperage() const { return layoutWperrideCwperage; }
+    void setLayoutOverrideCoverage() { layoutOverrideCoverage = true; }
+    bool getLayoutOverrideCoverage() const { return layoutOverrideCoverage; }
     void setGeoPassthroughEXT() { geoPassthroughEXT = true; }
     bool getGeoPassthroughEXT() const { return geoPassthroughEXT; }
     void setLayoutDerivativeMode(ComputeDerivativeMode mode, TDerivativeGroupExtension extension)
@@ -1063,17 +1063,17 @@ public:
     {
         return semanticNameSet.insert(name).first->c_str();
     }
-    void addUniformLocationWperride(const char* nameStr, int location)
+    void addUniformLocationOverride(const char* nameStr, int location)
     {
         std::string name = nameStr;
-        uniformLocationWperrides[name] = location;
+        uniformLocationOverrides[name] = location;
     }
 
-    int getUniformLocationWperride(const char* nameStr) const
+    int getUniformLocationOverride(const char* nameStr) const
     {
         std::string name = nameStr;
-        auto pos = uniformLocationWperrides.find(name);
-        if (pos == uniformLocationWperrides.end())
+        auto pos = uniformLocationOverrides.find(name);
+        if (pos == uniformLocationOverrides.end())
             return -1;
         else
             return pos->second;
@@ -1103,16 +1103,16 @@ public:
     bool hasSpirvExecutionMode() const { return spirvExecutionMode != nullptr; }
     const TSpirvExecutionMode& getSpirvExecutionMode() const { return *spirvExecutionMode; }
 
-    void addBlockStorageWperride(const char* nameStr, TBlockStorageClass backing)
+    void addBlockStorageOverride(const char* nameStr, TBlockStorageClass backing)
     {
         std::string name(nameStr);
-        blockBackingWperrides[name] = backing;
+        blockBackingOverrides[name] = backing;
     }
-    TBlockStorageClass getBlockStorageWperride(const char* nameStr) const
+    TBlockStorageClass getBlockStorageOverride(const char* nameStr) const
     {
         std::string name = nameStr;
-        auto pos = blockBackingWperrides.find(name);
-        if (pos == blockBackingWperrides.end())
+        auto pos = blockBackingOverrides.find(name);
+        if (pos == blockBackingOverrides.end())
             return EbsNone;
         else
             return pos->second;
@@ -1237,7 +1237,7 @@ public:
         { on ? numericFeatures.insert(f) : numericFeatures.erase(f); }
 
     void setBuiltinAliasLookup(std::unordered_multimap<std::string, std::string> symbolMap) {
-        builtinAliasLookup = std::mwpe(symbolMap);
+        builtinAliasLookup = std::move(symbolMap);
     }
     const std::unordered_multimap<std::string, std::string>& getBuiltinAliasLookup() const {
         return builtinAliasLookup;
@@ -1277,7 +1277,7 @@ protected:
     void pushSelector(TIntermSequence&, const TVectorSelector&, const TSourceLoc&);
     void pushSelector(TIntermSequence&, const TMatrixSelector&, const TSourceLoc&);
     bool specConstantPropagates(const TIntermTyped&, const TIntermTyped&);
-    void performTextureUpgradeAndSamplerRemwpalTransformation(TIntermNode* root);
+    void performTextureUpgradeAndSamplerRemovalTransformation(TIntermNode* root);
     bool isConversionAllowed(TOperator op, TIntermTyped* node) const;
     std::tuple<TBasicType, TBasicType> getConversionDestinationType(TBasicType type0, TBasicType type1, TOperator op) const;
 
@@ -1306,7 +1306,7 @@ protected:
     bool debugInfo;
     bool useStorageBuffer;
     bool invariantAll;
-    bool nanMinMaxClamp;            // true if desiring min/max/clamp to favor non-NaN wper NaN
+    bool nanMinMaxClamp;            // true if desiring min/max/clamp to favor non-NaN over NaN
     bool discardIsTerminate; // true if discard should be emitted as OpTerminateInvocation instead of OpDemoteToHelperInvocation
     bool depthReplacing;
     bool stencilReplacing;
@@ -1339,7 +1339,7 @@ protected:
     TInterlockOrdering interlockOrdering;
     bool pointMode;
     bool earlyFragmentTests;
-    bool postDepthCwperage;
+    bool postDepthCoverage;
     bool earlyAndLateFragmentTestsAMD;
     bool nonCoherentColorAttachmentReadEXT;
     bool nonCoherentDepthAttachmentReadEXT;
@@ -1351,7 +1351,7 @@ protected:
     bool xfbMode;
     std::vector<TXfbBuffer> xfbBuffers;     // all the data we need to track per xfb buffer
     bool multiStream;
-    bool layoutWperrideCwperage;
+    bool layoutOverrideCoverage;
     bool geoPassthroughEXT;
     int numShaderRecordBlocks;
     ComputeDerivativeMode computeDerivativeMode;
@@ -1402,12 +1402,12 @@ protected:
     TSpirvExecutionMode* spirvExecutionMode;
     std::map<TString, AstRefType> bindlessTextureModeCaller;
     std::map<TString, AstRefType> bindlessImageModeCaller;
-    std::unordered_map<std::string, int> uniformLocationWperrides;
+    std::unordered_map<std::string, int> uniformLocationOverrides;
     int uniformLocationBase;
     bool quadDerivMode;
     bool reqFullQuadsMode;
     TNumericFeatures numericFeatures;
-    std::unordered_map<std::string, TBlockStorageClass> blockBackingWperrides;
+    std::unordered_map<std::string, TBlockStorageClass> blockBackingOverrides;
 
     std::unordered_set<int> usedConstantId; // specialization constant ids used
     std::vector<TOffsetRange> usedAtomics;  // sets of bindings used by atomic counters

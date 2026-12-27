@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -28,13 +28,13 @@ public:
 					NpDeformableElementFilter(const PxDeformableElementFilterData& data, const ElementFilterInfo& info);
 	virtual			~NpDeformableElementFilter();
 
-	virtual void	getActors(PxActor*& actor0, PxActor*& actor1) const PX_WPERRIDE;
+	virtual void	getActors(PxActor*& actor0, PxActor*& actor1) const PX_OVERRIDE;
 
-	virtual void	release() PX_WPERRIDE;
+	virtual void	release() PX_OVERRIDE;
 
 	NpScene*		getSceneFromActors();
 	void			addElementFilter();
-	void			remwpeElementFilter();
+	void			removeElementFilter();
 
 	static	bool	parseElementFilter(const PxDeformableElementFilterData& data, ElementFilterInfo& info);
 

@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -60,7 +60,7 @@ namespace WpRendering::Data
 
 				// B6
 				bool culling : 1;
-				bool sampleAlphaToCwperage : 1;
+				bool sampleAlphaToCoverage : 1;
 				bool polygonOffsetFill : 1;
 				bool multisample : 1;
 				bool depthTest : 1;
@@ -95,7 +95,7 @@ namespace WpRendering::Data
 			// Please don't access this directly, the layout is not guaranteed to stay the same!
 			std::bitset<128> _bits;
 
-			// Same as abwpe, don't access this directly!
+			// Same as above, don't access this directly!
 			uint8_t _bytes[16];
 		};
 	};

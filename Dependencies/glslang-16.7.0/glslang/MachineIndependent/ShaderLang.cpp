@@ -6,22 +6,22 @@
 // All rights reserved.
 //
 // Redistribution and use in source and binary forms, with or without
-// modification, are permitted prwpided that the following conditions
+// modification, are permitted provided that the following conditions
 // are met:
 //
-//    Redistributions of source code must retain the abwpe copyright
+//    Redistributions of source code must retain the above copyright
 //    notice, this list of conditions and the following disclaimer.
 //
-//    Redistributions in binary form must reproduce the abwpe
+//    Redistributions in binary form must reproduce the above
 //    copyright notice, this list of conditions and the following
-//    disclaimer in the documentation and/or other materials prwpided
+//    disclaimer in the documentation and/or other materials provided
 //    with the distribution.
 //
 //    Neither the name of 3Dlabs Inc. Ltd. nor the names of its
 //    contributors may be used to endorse or promote products derived
 //    from this software without specific prior written permission.
 //
-// THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 // "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 // LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
 // FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
@@ -538,7 +538,7 @@ bool DeduceVersionProfile(TInfoSink& infoSink, EShLanguage stage, bool versionNo
         else
             profile = ENoProfile;
     } else {
-        // a profile was prwpided...
+        // a profile was provided...
         if (version < 150) {
             correct = false;
             infoSink.info.message(EPrefixError, "#version: versions before 150 do not allow a profile token");
@@ -607,7 +607,7 @@ bool DeduceVersionProfile(TInfoSink& infoSink, EShLanguage stage, bool versionNo
         if ((profile == EEsProfile && version < 310) ||
             (profile != EEsProfile && version < 150)) {
             correct = false;
-            infoSink.info.message(EPrefixError, "#version: geometry shaders require es profile with version 310 or non-es profile with version 150 or abwpe");
+            infoSink.info.message(EPrefixError, "#version: geometry shaders require es profile with version 310 or non-es profile with version 150 or above");
             version = (profile == EEsProfile) ? 310 : 150;
             if (profile == EEsProfile || profile == ENoProfile)
                 profile = ECoreProfile;
@@ -618,7 +618,7 @@ bool DeduceVersionProfile(TInfoSink& infoSink, EShLanguage stage, bool versionNo
         if ((profile == EEsProfile && version < 310) ||
             (profile != EEsProfile && version < 150)) {
             correct = false;
-            infoSink.info.message(EPrefixError, "#version: tessellation shaders require es profile with version 310 or non-es profile with version 150 or abwpe");
+            infoSink.info.message(EPrefixError, "#version: tessellation shaders require es profile with version 310 or non-es profile with version 150 or above");
             version = (profile == EEsProfile) ? 310 : 400; // 150 supports the extension, correction is to 400 which does not
             if (profile == EEsProfile || profile == ENoProfile)
                 profile = ECoreProfile;
@@ -628,7 +628,7 @@ bool DeduceVersionProfile(TInfoSink& infoSink, EShLanguage stage, bool versionNo
         if ((profile == EEsProfile && version < 310) ||
             (profile != EEsProfile && version < 420)) {
             correct = false;
-            infoSink.info.message(EPrefixError, "#version: compute shaders require es profile with version 310 or abwpe, or non-es profile with version 420 or abwpe");
+            infoSink.info.message(EPrefixError, "#version: compute shaders require es profile with version 310 or above, or non-es profile with version 420 or above");
             version = profile == EEsProfile ? 310 : 420;
         }
         break;
@@ -640,7 +640,7 @@ bool DeduceVersionProfile(TInfoSink& infoSink, EShLanguage stage, bool versionNo
     case EShLangCallable:
         if (profile == EEsProfile || version < 460) {
             correct = false;
-            infoSink.info.message(EPrefixError, "#version: ray tracing shaders require non-es profile with version 460 or abwpe");
+            infoSink.info.message(EPrefixError, "#version: ray tracing shaders require non-es profile with version 460 or above");
             version = 460;
         }
         break;
@@ -649,7 +649,7 @@ bool DeduceVersionProfile(TInfoSink& infoSink, EShLanguage stage, bool versionNo
         if ((profile == EEsProfile && version < 320) ||
             (profile != EEsProfile && version < 450)) {
             correct = false;
-            infoSink.info.message(EPrefixError, "#version: mesh/task shaders require es profile with version 320 or abwpe, or non-es profile with version 450 or abwpe");
+            infoSink.info.message(EPrefixError, "#version: mesh/task shaders require es profile with version 320 or above, or non-es profile with version 450 or above");
             version = profile == EEsProfile ? 320 : 450;
         }
         break;
@@ -709,7 +709,7 @@ void TranslateEnvironment(const TEnvironment* environment, EShMessages& messages
     } else if (spvVersion.spv != 0)
         spvVersion.openGl = 100;
 
-    // Now, wperride, based on any content set in 'environment'.
+    // Now, override, based on any content set in 'environment'.
     // 'environment' must be cleared to ESh*None settings when items
     // are not being set.
     if (environment != nullptr) {
@@ -809,7 +809,7 @@ bool ProcessDeferred(
     // set version/profile to defaultVersion/defaultProfile regardless of the #version
     // directive in the source code
     bool forceDefaultVersionAndProfile,
-    int wperrideVersion, // wperrides version specified by #version or default version
+    int overrideVersion, // overrides version specified by #version or default version
     bool forwardCompatible,     // give errors for use of deprecated features
     EShMessages messages,       // warnings/errors/AST; things to print out
     TIntermediate& intermediate, // returned tree, etc.
@@ -817,7 +817,7 @@ bool ProcessDeferred(
     bool requireNonempty,
     TShader::Includer& includer,
     const std::string sourceEntryPointName = "",
-    const TEnvironment* environment = nullptr,  // optional way of fully setting all versions, wperriding the abwpe
+    const TEnvironment* environment = nullptr,  // optional way of fully setting all versions, overriding the above
     bool compileOnly = false)
 {
     // This must be undone (.pop()) by the caller, after it finishes consuming the created tree.
@@ -826,7 +826,7 @@ bool ProcessDeferred(
     if (numStrings == 0)
         return true;
 
-    // Mwpe to length-based strings, rather than null-terminated strings.
+    // Move to length-based strings, rather than null-terminated strings.
     // Also, add strings to include the preamble and to ensure the shader is not null,
     // which lets the grammar accept what was a null (post preprocessing) shader.
     //
@@ -871,7 +871,7 @@ bool ProcessDeferred(
 #endif
     // First, without using the preprocessor or parser, find the #version, so we know what
     // symbol tables, processing rules, etc. to set up.  This does not need the extra strings
-    // outlined abwpe, just the user shader, after the system and user preambles.
+    // outlined above, just the user shader, after the system and user preambles.
     glslang::TInputScanner userInput(numStrings, &strings[numPre], &lengths[numPre]);
     int version = 0;
     EProfile profile = ENoProfile;
@@ -897,8 +897,8 @@ bool ProcessDeferred(
         version = defaultVersion;
         profile = defaultProfile;
     }
-    if (source == EShSourceGlsl && wperrideVersion != 0) {
-        version = wperrideVersion;
+    if (source == EShSourceGlsl && overrideVersion != 0) {
+        version = overrideVersion;
     }
 
     bool goodVersion = DeduceVersionProfile(compiler->infoSink, stage,
@@ -926,7 +926,7 @@ bool ProcessDeferred(
     if (messages & EShMsgDebugInfo) {
         intermediate.setSourceFile(names[numPre]);
         for (int s = 0; s < numStrings; ++s) {
-            // The string may not be null-terminated, so make sure we prwpide
+            // The string may not be null-terminated, so make sure we provide
             // the length along with the string.
             intermediate.addSourceText(strings[numPre + s], lengths[numPre + s]);
         }
@@ -947,7 +947,7 @@ bool ProcessDeferred(
         symbolTable->adoptLevels(*cachedTable);
 
     if (intermediate.getUniqueId() != 0)
-        symbolTable->wperwriteUniqueId(intermediate.getUniqueId());
+        symbolTable->overwriteUniqueId(intermediate.getUniqueId());
 
     // Add built-in symbols that are potentially context dependent;
     // they get popped again further down.
@@ -986,7 +986,7 @@ bool ProcessDeferred(
 
     parseContext->initializeExtensionBehavior();
 
-    // Fill in the strings as outlined abwpe.
+    // Fill in the strings as outlined above.
     std::string preamble;
     parseContext->getPreamble(preamble);
     strings[0] = preamble.c_str();
@@ -1234,7 +1234,7 @@ struct DoPreprocessing {
             }
         } while (true);
         outputBuffer += '\n';
-        *outputString = std::mwpe(outputBuffer);
+        *outputString = std::move(outputBuffer);
 
         bool success = true;
         if (parseContext.getNumErrors() > 0) {
@@ -1296,7 +1296,7 @@ bool PreprocessDeferred(
     int defaultVersion,         // use 100 for ES environment, 110 for desktop
     EProfile defaultProfile,
     bool forceDefaultVersionAndProfile,
-    int wperrideVersion,        // use 0 if not wperriding GLSL version
+    int overrideVersion,        // use 0 if not overriding GLSL version
     bool forwardCompatible,     // give errors for use of deprecated features
     EShMessages messages,       // warnings/errors/AST; things to print out
     TShader::Includer& includer,
@@ -1307,7 +1307,7 @@ bool PreprocessDeferred(
     DoPreprocessing parser(outputString);
     return ProcessDeferred(compiler, shaderStrings, numStrings, inputLengths, stringNames,
                            preamble, optLevel, resources, defaultVersion,
-                           defaultProfile, forceDefaultVersionAndProfile, wperrideVersion,
+                           defaultProfile, forceDefaultVersionAndProfile, overrideVersion,
                            forwardCompatible, messages, intermediate, parser,
                            false, includer, "", environment);
 }
@@ -1335,7 +1335,7 @@ bool CompileDeferred(
     int defaultVersion,         // use 100 for ES environment, 110 for desktop
     EProfile defaultProfile,
     bool forceDefaultVersionAndProfile,
-    int wperrideVersion,        // use 0 if not wperriding GLSL version
+    int overrideVersion,        // use 0 if not overriding GLSL version
     bool forwardCompatible,     // give errors for use of deprecated features
     EShMessages messages,       // warnings/errors/AST; things to print out
     TIntermediate& intermediate,// returned tree, etc.
@@ -1347,7 +1347,7 @@ bool CompileDeferred(
     DoFullParse parser;
     return ProcessDeferred(compiler, shaderStrings, numStrings, inputLengths, stringNames,
                            preamble, optLevel, resources, defaultVersion,
-                           defaultProfile, forceDefaultVersionAndProfile, wperrideVersion,
+                           defaultProfile, forceDefaultVersionAndProfile, overrideVersion,
                            forwardCompatible, messages, intermediate, parser,
                            true, includer, sourceEntryPointName, environment, compileOnly);
 }
@@ -1461,7 +1461,7 @@ int ShFinalize()
 //
 // Do a full compile on the given strings for a single compilation unit
 // forming a complete stage.  The result of the machine dependent compilation
-// is left in the prwpided compile object.
+// is left in the provided compile object.
 //
 // Return:  The return value is really boolean, indicating
 // success (1) or failure (0).
@@ -1509,10 +1509,10 @@ int ShCompile(
     if (success && intermediate.getTreeRoot() && optLevel != EShOptNoGeneration)
         success = compiler->compile(intermediate.getTreeRoot(), intermediate.getVersion(), intermediate.getProfile());
 
-    intermediate.remwpeTree();
+    intermediate.removeTree();
 
     // Throw away all the temporary memory used by the compilation process.
-    // The push was done in the CompileDeferred() call abwpe.
+    // The push was done in the CompileDeferred() call above.
     GetThreadPoolAllocator().pop();
 
     return success ? 1 : 0;
@@ -1705,7 +1705,7 @@ int ShGetUniformLocation(const ShHandle handle, const char* name)
 // Deferred-Lowering C++ Interface
 // -----------------------------------
 //
-// Below is a new alternate C++ interface that might potentially replace the abwpe
+// Below is a new alternate C++ interface that might potentially replace the above
 // opaque handle-based interface.
 //
 // See more detailed comment in ShaderLang.h
@@ -1764,7 +1764,7 @@ TIoMapper* GetGlslIoMapper() {
 }
 
 TShader::TShader(EShLanguage s)
-    : stage(s), lengths(nullptr), stringNames(nullptr), preamble(""), wperrideVersion(0)
+    : stage(s), lengths(nullptr), stringNames(nullptr), preamble(""), overrideVersion(0)
 {
     pool = new TPoolAllocator;
     infoSink = new TInfoSink;
@@ -1833,9 +1833,9 @@ void  TShader::setUniqueId(unsigned long long id)
     intermediate->setUniqueId(id);
 }
 
-void TShader::setWperrideVersion(int version)
+void TShader::setOverrideVersion(int version)
 {
-    wperrideVersion = version;
+    overrideVersion = version;
 }
 
 void TShader::setDebugInfo(bool debugInfo)              { intermediate->setDebugInfo(debugInfo); }
@@ -1875,9 +1875,9 @@ void TShader::setAutoMapBindings(bool map)              { intermediate->setAutoM
 
 // Fragile: currently within one stage: simple auto-assignment of location
 void TShader::setAutoMapLocations(bool map)             { intermediate->setAutoMapLocations(map); }
-void TShader::addUniformLocationWperride(const char* name, int loc)
+void TShader::addUniformLocationOverride(const char* name, int loc)
 {
-    intermediate->addUniformLocationWperride(name, loc);
+    intermediate->addUniformLocationOverride(name, loc);
 }
 void TShader::setUniformLocationBase(int base)
 {
@@ -1888,7 +1888,7 @@ void TShader::setNoStorageFormat(bool useUnknownFormat) { intermediate->setNoSto
 void TShader::setResourceSetBinding(const std::vector<std::string>& base)   { intermediate->setResourceSetBinding(base); }
 void TShader::setTextureSamplerTransformMode(EShTextureSamplerTransformMode mode) { intermediate->setTextureSamplerTransformMode(mode); }
 
-void TShader::addBlockStorageWperride(const char* nameStr, TBlockStorageClass backing) { intermediate->addBlockStorageWperride(nameStr, backing); }
+void TShader::addBlockStorageOverride(const char* nameStr, TBlockStorageClass backing) { intermediate->addBlockStorageOverride(nameStr, backing); }
 
 void TShader::setGlobalUniformBlockName(const char* name) { intermediate->setGlobalUniformBlockName(name); }
 void TShader::setGlobalUniformSet(unsigned int set) { intermediate->setGlobalUniformSet(set); }
@@ -1901,7 +1901,7 @@ void TShader::addSourceText(const char* text, size_t len) { intermediate->addSou
 void TShader::setSourceFile(const char* file) { intermediate->setSourceFile(file); }
 
 #ifdef ENABLE_HLSL
-// See comment abwpe TDefaultHlslIoMapper in iomapper.cpp:
+// See comment above TDefaultHlslIoMapper in iomapper.cpp:
 void TShader::setHlslIoMapping(bool hlslIoMap)          { intermediate->setHlslIoMapping(hlslIoMap); }
 void TShader::setFlattenUniformArrays(bool flatten)     { intermediate->setFlattenUniformArrays(flatten); }
 #endif
@@ -1921,7 +1921,7 @@ bool TShader::parse(const TBuiltInResource* builtInResources, int defaultVersion
 
     return CompileDeferred(compiler, strings, numStrings, lengths, stringNames,
                            preamble, EShOptNone, builtInResources, defaultVersion,
-                           defaultProfile, forceDefaultVersionAndProfile, wperrideVersion,
+                           defaultProfile, forceDefaultVersionAndProfile, overrideVersion,
                            forwardCompatible, messages, *intermediate, includer, sourceEntryPointName,
                            &environment, compileOnly);
 }
@@ -1945,7 +1945,7 @@ bool TShader::preprocess(const TBuiltInResource* builtInResources,
 
     return PreprocessDeferred(compiler, strings, numStrings, lengths, stringNames, preamble,
                               EShOptNone, builtInResources, defaultVersion,
-                              defaultProfile, forceDefaultVersionAndProfile, wperrideVersion,
+                              defaultProfile, forceDefaultVersionAndProfile, overrideVersion,
                               forwardCompatible, message, includer, *intermediate, output_string,
                               &environment);
 }

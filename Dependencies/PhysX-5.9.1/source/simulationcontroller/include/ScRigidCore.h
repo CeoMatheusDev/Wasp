@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -43,7 +43,7 @@ namespace Sc
 								}
 
 					void		addShapeToScene(ShapeCore& shape);
-					void		remwpeShapeFromScene(ShapeCore& shape, bool wakeOnLostTouch);
+					void		removeShapeFromScene(ShapeCore& shape, bool wakeOnLostTouch);
 					void		onShapeChange(ShapeCore& shape, ShapeChangeNotifyFlags notifyFlags);
 					void		onShapeFlagsChange(ShapeCore& shape, PxShapeFlags oldShapeFlags);
 					void		unregisterShapeFromNphase(ShapeCore& shapeCore);

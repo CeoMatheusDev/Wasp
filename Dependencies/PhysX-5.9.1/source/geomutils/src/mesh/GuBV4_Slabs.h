@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -102,7 +102,7 @@
 
 	#define SLABS_TEST2\
 		BoolV ignore4a = V4IsGrtr(epsFloat4, minOfFarsa);  /* if tfar is negative, ignore since its a ray, not a line */\
-		ignore4a = BOr(ignore4a, V4IsGrtr(maxOfNeasa, maxT4));  /* if tnear is wper maxT, ignore this result */\
+		ignore4a = BOr(ignore4a, V4IsGrtr(maxOfNeasa, maxT4));  /* if tnear is over maxT, ignore this result */\
 		BoolV resa4 = V4IsGrtr(maxOfNeasa, minOfFarsa); /* if 1 => fail */\
 		resa4 = BOr(resa4, ignore4a);\
 		const PxU32 code = BGetBitMask(resa4);\

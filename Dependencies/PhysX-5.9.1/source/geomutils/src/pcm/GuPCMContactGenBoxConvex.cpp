@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -31,11 +31,11 @@ using namespace aos;
 // 0+------+1      *---x	7 = -++
 
 static bool testFaceNormal(const PolygonalData& polyData0, const PolygonalData& polyData1, const SupportLocal* map0, const SupportLocal* map1, const PxMatTransformV& transform0To1, const PxMatTransformV& transform1To0, const FloatVArg contactDist, 
-	FloatV& minWperlap, PxU32& feature, Vec3V& faceNormal, FeatureStatus faceStatus, FeatureStatus& status)
+	FloatV& minOverlap, PxU32& feature, Vec3V& faceNormal, FeatureStatus faceStatus, FeatureStatus& status)
 {
 	PX_UNUSED(polyData1);
 		
-	FloatV _minWperlap = FMax();//minWperlap;
+	FloatV _minOverlap = FMax();//minOverlap;
 	PxU32 _feature = 0;
 	Vec3V _faceNormal = faceNormal;
 	FloatV min0, max0;
@@ -91,12 +91,12 @@ static bool testFaceNormal(const PolygonalData& polyData0, const PolygonalData& 
 		const FloatV _min = FMax(min0, _min1);
 		const FloatV _max = FMin(max0, _max1);
 
-		const FloatV _tempWperlap = FSub(_max, _min);
-		//const FloatV _tempWperlap = FSub(max0, _min1);	
+		const FloatV _tempOverlap = FSub(_max, _min);
+		//const FloatV _tempOverlap = FSub(max0, _min1);	
 
-		//Internal object wperlaps more than current min, so can skip it
+		//Internal object overlaps more than current min, so can skip it
 		//because (a) it isn't a separating axis and (b) it isn't the smallest axis
-		if(FAllGrtr(_tempWperlap, _minWperlap))
+		if(FAllGrtr(_tempOverlap, _minOverlap))
 			continue;
 #endif
 		const FloatV translate = V3Dot(center1To0, n0);
@@ -110,20 +110,20 @@ static bool testFaceNormal(const PolygonalData& polyData0, const PolygonalData& 
 		if(BAllEqTTTT(con))
 			return false;
 
-		const FloatV tempWperlap = FSub(max0, min1);
+		const FloatV tempOverlap = FSub(max0, min1);
 
-		if(FAllGrtr(_minWperlap, tempWperlap))
+		if(FAllGrtr(_minOverlap, tempOverlap))
 		{
-			_minWperlap = tempWperlap;
+			_minOverlap = tempOverlap;
 			_feature = i;
 			_faceNormal = n0;
 		}
 	}   
 
-	if(FAllGrtr(minWperlap, _minWperlap))
+	if(FAllGrtr(minOverlap, _minOverlap))
 	{
 		faceNormal = _faceNormal; 
-		minWperlap = _minWperlap;
+		minOverlap = _minOverlap;
 		status = faceStatus;
 	}
 
@@ -170,9 +170,9 @@ static void buildPartialHull(const PolygonalData& polyData, const SupportLocal* 
 }
 
 static bool testEdgeNormal(const PolygonalData& polyData0, const PolygonalData& polyData1, const SupportLocal* map0, const SupportLocal* map1, const PxMatTransformV& transform0To1, const PxMatTransformV& transform1To0, const FloatVArg contactDist,
-	FloatV& minWperlap, Vec3V& edgeNormalIn0, FeatureStatus edgeStatus, FeatureStatus& status)
+	FloatV& minOverlap, Vec3V& edgeNormalIn0, FeatureStatus edgeStatus, FeatureStatus& status)
 {
-	FloatV wperlap = minWperlap;
+	FloatV overlap = minOverlap;
 	FloatV min0, max0;
 	FloatV min1, max1;
 	const FloatV eps = FEps();
@@ -263,11 +263,11 @@ static bool testEdgeNormal(const PolygonalData& polyData0, const PolygonalData& 
 			const FloatV _min = FMax(_min0, _min1);
 			const FloatV _max = FMin(_max0, _max1);
 
-			const FloatV _tempWperlap = FSub(_max, _min);
+			const FloatV _tempOverlap = FSub(_max, _min);
 
-			//Internal object wperlaps more than current min, so can skip it
+			//Internal object overlaps more than current min, so can skip it
 			//because (a) it isn't a separating axis and (b) it isn't the smallest axis
-			if(FAllGrtr(_tempWperlap, wperlap))
+			if(FAllGrtr(_tempOverlap, overlap))
 				continue;
 #endif
 			//get polyData0's projection
@@ -285,21 +285,21 @@ static bool testEdgeNormal(const PolygonalData& polyData0, const PolygonalData& 
 			if(BAllEqTTTT(con))
 				return false;
 
-			const FloatV tempWperlap = FSub(max0, min1);
+			const FloatV tempOverlap = FSub(max0, min1);
 
 #if PCM_USE_INTERNAL_OBJECT
-			PX_ASSERT(FAllGrtrOrEq(tempWperlap, _tempWperlap));
+			PX_ASSERT(FAllGrtrOrEq(tempOverlap, _tempOverlap));
 #endif
-			if(FAllGrtr(wperlap, tempWperlap))
+			if(FAllGrtr(overlap, tempOverlap))
 			{
-				wperlap = tempWperlap;
+				overlap = tempOverlap;
 				edgeNormalIn0 = n0;
 				status = edgeStatus;
 			}
 		}
 	}
 
-	minWperlap = wperlap;
+	minOverlap = overlap;
 		
 	return true;
 }
@@ -507,27 +507,27 @@ static void generatedContacts(const PolygonalData& polyData0, const PolygonalDat
 }
 
 bool Gu::generateFullContactManifold(const PolygonalData& polyData0, const PolygonalData& polyData1, const SupportLocal* map0, const SupportLocal* map1, PersistentContact* manifoldContacts, PxU32& numContacts,
-	const FloatVArg contactDist, const Vec3VArg normal, const Vec3VArg closestA, const Vec3VArg closestB, PxReal marginA, PxReal marginB, bool doWperlapTest, 
+	const FloatVArg contactDist, const Vec3VArg normal, const Vec3VArg closestA, const Vec3VArg closestB, PxReal marginA, PxReal marginB, bool doOverlapTest, 
 	PxRenderOutput* renderOutput, PxReal toleranceLength)
 {
 	const PxMatTransformV transform1To0V = map0->transform.transformInv(map1->transform);
 	const PxMatTransformV transform0To1V = map1->transform.transformInv(map0->transform);
 	
-	if(doWperlapTest)
+	if(doOverlapTest)
 	{
 		//if gjk fail, SAT based yes/no test
 		FeatureStatus status = POLYDATA0;
-		FloatV minWperlap = FMax();
+		FloatV minOverlap = FMax();
 		Vec3V minNormal = V3Zero();
 	
 		PxU32 feature0;
 		//in the local space of polyData0, minNormal is in polyData0 space
-		if(!testFaceNormal(polyData0, polyData1, map0, map1, transform0To1V, transform1To0V, contactDist, minWperlap, feature0, minNormal, POLYDATA0, status))
+		if(!testFaceNormal(polyData0, polyData1, map0, map1, transform0To1V, transform1To0V, contactDist, minOverlap, feature0, minNormal, POLYDATA0, status))
 			return false;
 			
 		PxU32 feature1;
-		//in the local space of polyData1, if minWperlap is wperwrite inside this function, minNormal will be in polyData1 space
-		if(!testFaceNormal(polyData1, polyData0, map1, map0, transform1To0V, transform0To1V, contactDist, minWperlap, feature1, minNormal, POLYDATA1, status))
+		//in the local space of polyData1, if minOverlap is overwrite inside this function, minNormal will be in polyData1 space
+		if(!testFaceNormal(polyData1, polyData0, map1, map0, transform1To0V, transform0To1V, contactDist, minOverlap, feature1, minNormal, POLYDATA1, status))
 			return false;
 
 		bool doEdgeTest = false;
@@ -535,7 +535,7 @@ bool Gu::generateFullContactManifold(const PolygonalData& polyData0, const Polyg
 EdgeTest:
 		if(doEdgeTest)
 		{
-			if(!testEdgeNormal(polyData0, polyData1, map0, map1, transform0To1V, transform1To0V, contactDist, minWperlap, minNormal, EDGE, status))
+			if(!testEdgeNormal(polyData0, polyData1, map0, map1, transform0To1V, transform1To0V, contactDist, minOverlap, minNormal, EDGE, status))
 				return false;
 
 			if(status != EDGE)
@@ -646,7 +646,7 @@ bool Gu::addGJKEPAContacts(const GjkConvex* relativeConvex, const GjkConvex* loc
 	PersistentContact* manifoldContacts, const FloatV replaceBreakingThreshold, const FloatV tolerenceLength, GjkOutput& output,
 	PersistentContactManifold& manifold)
 {
-	bool doWperlapTest = false;
+	bool doOverlapTest = false;
 	if (status == GJK_DEGENERATE)
 	{
 		const Vec3V normal = output.normal;
@@ -665,12 +665,12 @@ bool Gu::addGJKEPAContacts(const GjkConvex* relativeConvex, const GjkConvex* loc
 			}
 			else
 			{
-				doWperlapTest = true;
+				doOverlapTest = true;
 			}
 		}
 		else
 		{
-			doWperlapTest = true;
+			doOverlapTest = true;
 		}
 	}
 	else if (status == GJK_CONTACT)
@@ -689,11 +689,11 @@ bool Gu::addGJKEPAContacts(const GjkConvex* relativeConvex, const GjkConvex* loc
 		}
 		else
 		{
-			doWperlapTest = true;
+			doOverlapTest = true;
 		}
 	}
 
-	return doWperlapTest;
+	return doOverlapTest;
 }
 
 bool Gu::computeMTD(const PolygonalData& polyData0, const PolygonalData& polyData1, const SupportLocal* map0, const SupportLocal* map1, FloatV& penDepth, Vec3V& normal)
@@ -704,24 +704,24 @@ bool Gu::computeMTD(const PolygonalData& polyData0, const PolygonalData& polyDat
 	const PxMatTransformV transform0To1V = map1->transform.transformInv(map0->transform);
 	
 	FeatureStatus status = POLYDATA0;
-	FloatV minWperlap = FMax();
+	FloatV minOverlap = FMax();
 	Vec3V minNormal = V3Zero();
 	const FloatV contactDist = FZero();
 
 	PxU32 feature0;
 	//in the local space of polyData0, minNormal is in polyData0 space
-	if(!testFaceNormal(polyData0, polyData1, map0, map1, transform0To1V, transform1To0V, contactDist, minWperlap, feature0, minNormal, POLYDATA0, status))
+	if(!testFaceNormal(polyData0, polyData1, map0, map1, transform0To1V, transform1To0V, contactDist, minOverlap, feature0, minNormal, POLYDATA0, status))
 		return false;
 		
 	PxU32 feature1;
-	//in the local space of polyData1, if minWperlap is wperwrite inside this function, minNormal will be in polyData1 space
-	if(!testFaceNormal(polyData1, polyData0, map1, map0, transform1To0V, transform0To1V, contactDist, minWperlap, feature1, minNormal, POLYDATA1, status))
+	//in the local space of polyData1, if minOverlap is overwrite inside this function, minNormal will be in polyData1 space
+	if(!testFaceNormal(polyData1, polyData0, map1, map0, transform1To0V, transform0To1V, contactDist, minOverlap, feature1, minNormal, POLYDATA1, status))
 		return false;
 	
-	if(!testEdgeNormal(polyData0, polyData1, map0, map1, transform0To1V, transform1To0V, contactDist, minWperlap, minNormal, EDGE, status))
+	if(!testEdgeNormal(polyData0, polyData1, map0, map1, transform0To1V, transform1To0V, contactDist, minOverlap, minNormal, EDGE, status))
 		return false;
 
-	penDepth = minWperlap;
+	penDepth = minOverlap;
 	if(status == POLYDATA1)
 	{
 		//minNormal is in the local space of polydata1

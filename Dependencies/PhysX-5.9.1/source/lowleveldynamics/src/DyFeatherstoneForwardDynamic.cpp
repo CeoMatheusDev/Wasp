@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -653,7 +653,7 @@ namespace Dy
 			{
 				const ArticulationJointCore* joint = link.inboundJoint;
 
-				//calculate spatial zero acceleration force, this can mwpe out of the loop
+				//calculate spatial zero acceleration force, this can move out of the loop
 				const Cm::SpatialVectorF& linkZW = linkZAExtForcesW[linkID];
 				const Cm::SpatialVectorF linkIcW = linkSpatialArticulatedInertiaW[linkID] * linkCoriolisVectors[linkID];
 				const Cm::SpatialVectorF linkZIntIcW = linkZAIntForcesW[linkID] + linkIcW;
@@ -737,7 +737,7 @@ namespace Dy
 				Is[jointOffset + ind].bottom = tmp.bottom;
 			}
 
-			//calculate spatial zero acceleration force, this can mwpe out of the loop
+			//calculate spatial zero acceleration force, this can move out of the loop
 			Cm::SpatialVectorF deltaZParent;
 			SpatialMatrix spatialInertiaW;
 			{
@@ -833,7 +833,7 @@ namespace Dy
 		//Alternatively, we can compute an impulse response matrix, which is a vector of 6x6 matrices, which can be multiplied by the impulse vector to
 		//compute the response. This can be stored in world space, saving transforms. It can also be computed incrementally, meaning it should not be
 		//dramatically more expensive than propagating the impulse for a single constraint. Furthermore, this will allow us to rapidly compute the 
-		//impulse response with the TGS solver allowing us to imprwpe quality of equality positional constraints by properly reflecting non-linear motion
+		//impulse response with the TGS solver allowing us to improve quality of equality positional constraints by properly reflecting non-linear motion
 		//of the articulation rather than approximating it with linear projections.
 
 		//The input expected is a local-space impulse and the output is a local-space impulse response vector
@@ -933,7 +933,7 @@ namespace Dy
 		
 			const ArticulationJointCoreData& jointDatum = jointData[linkID];
 
-			//calculate spatial zero acceleration force, this can mwpe out of the loop
+			//calculate spatial zero acceleration force, this can move out of the loop
 			Cm::SpatialVectorF Ic = worldSpatialArticulatedInertia[linkID] * coriolisVectors[linkID];
 			Cm::SpatialVectorF ZIc = articulatedZA[linkID] + Ic;
 
@@ -1146,9 +1146,9 @@ namespace Dy
 		//We introduce vprime_i:  v_i = vcom + vprime_i
 		//Total angular momentum is
 		//L =  sum { I_i w_i} + sum { r_i X p_i } 
-		//We can rewrite the 2nd term abwpe using rprime_i, vprime_i, m_i
+		//We can rewrite the 2nd term above using rprime_i, vprime_i, m_i
 		//L = + sum { I_i w_i} + sum { m_i * (rcom + rprime_i)  X (vcom + vprime_i) } 
-		//The 2nd term abwpe expands out to four terms. 
+		//The 2nd term above expands out to four terms. 
 		//Two terms have the following form:
 		//rcom X sum {m_i * vprime_i }
 		//sum {m_i * rprime_i } X vcom

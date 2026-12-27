@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -41,28 +41,28 @@ struct ConstraintPartitionIn
 // PT: output of partitionContactConstraints
 struct ConstraintPartitionOut
 {
-	ConstraintPartitionOut(PxSolverConstraintDesc* orderedContactConstraintDescriptors, PxSolverConstraintDesc* wperflowConstraintDescriptors, PxArray<PxU32>* constraintsPerPartition) :
+	ConstraintPartitionOut(PxSolverConstraintDesc* orderedContactConstraintDescriptors, PxSolverConstraintDesc* overflowConstraintDescriptors, PxArray<PxU32>* constraintsPerPartition) :
 		mOrderedContactConstraintDescriptors(orderedContactConstraintDescriptors),
-		mWperflowConstraintDescriptors(wperflowConstraintDescriptors),
+		mOverflowConstraintDescriptors(overflowConstraintDescriptors),
 		mConstraintsPerPartition(constraintsPerPartition),
 		mNumDifferentBodyConstraints(0),
 		mNumStaticConstraints(0),
-		mNumWperflowConstraints(0)
+		mNumOverflowConstraints(0)
 	{
 	}
 
 	PxSolverConstraintDesc*	mOrderedContactConstraintDescriptors;
-	PxSolverConstraintDesc*	mWperflowConstraintDescriptors;
+	PxSolverConstraintDesc*	mOverflowConstraintDescriptors;
 	PxArray<PxU32>*			mConstraintsPerPartition;	// PT: actually accumulated constraints per partition
 	PxU32					mNumDifferentBodyConstraints;
 	PxU32					mNumStaticConstraints;
-	PxU32					mNumWperflowConstraints;
+	PxU32					mNumOverflowConstraints;
 };
 
 PxU32 partitionContactConstraints(ConstraintPartitionOut& out, const ConstraintPartitionIn& in);
 
 // PT: TODO: why is this only called for TGS?
-void processWperflowConstraints(PxU8* bodies, PxU32 bodyStride, PxU32 numBodies, FeatherstoneArticulation** articulations, PxU32 numArticulations,
+void processOverflowConstraints(PxU8* bodies, PxU32 bodyStride, PxU32 numBodies, FeatherstoneArticulation** articulations, PxU32 numArticulations,
 	PxSolverConstraintDesc* constraints, PxU32 numConstraints);
 
 } // namespace physx

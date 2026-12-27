@@ -23,7 +23,7 @@ ERROR: node is still EOpNull!
 0:5  Function Definition: main( ( temp void)
 0:5    Function Parameters: 
 0:?     Sequence
-0:5      mwpe second child to first child ( temp 4-component vector of float)
+0:5      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:5        Function Call: @main( ( temp 4-component vector of float)
 0:?   Linker Objects
@@ -54,7 +54,7 @@ ERROR: node is still EOpNull!
 0:5  Function Definition: main( ( temp void)
 0:5    Function Parameters: 
 0:?     Sequence
-0:5      mwpe second child to first child ( temp 4-component vector of float)
+0:5      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:5        Function Call: @main( ( temp 4-component vector of float)
 0:?   Linker Objects

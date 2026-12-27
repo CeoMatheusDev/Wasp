@@ -6,7 +6,7 @@ ERROR: 0:24: 'fbs' : member of block cannot be or contain a sampler, image, or a
 ERROR: 0:45: 'variable indexing uniform block array' : not supported for this version or the enabled extensions 
 ERROR: 0:46: 'fooBlock' : cannot be used (maybe an instance name is needed) 
 ERROR: 0:46: 'fooBlock' : undeclared identifier 
-ERROR: 0:47: 'constructor' : not enough data prwpided for construction 
+ERROR: 0:47: 'constructor' : not enough data provided for construction 
 ERROR: 0:51: 'unreferenced' : cannot be used (maybe an instance name is needed) 
 ERROR: 0:51: 'unreferenced' : undeclared identifier 
 ERROR: 0:52: '++' :  l-value required "s" (can't modify a uniform)

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -14,19 +14,19 @@ using namespace Bp;
 BroadPhase* BroadPhase::create(
 	const PxBroadPhaseType::Enum bpType,
 	const PxU32 maxNbRegions,
-	const PxU32 maxNbBroadPhaseWperlaps,
+	const PxU32 maxNbBroadPhaseOverlaps,
 	const PxU32 maxNbStaticShapes,
 	const PxU32 maxNbDynamicShapes,
 	PxU64 contextID)
 {
 	if(bpType==PxBroadPhaseType::eABP)
-		return PX_NEW(BroadPhaseABP)(maxNbBroadPhaseWperlaps, maxNbStaticShapes, maxNbDynamicShapes, contextID, false);
+		return PX_NEW(BroadPhaseABP)(maxNbBroadPhaseOverlaps, maxNbStaticShapes, maxNbDynamicShapes, contextID, false);
 	else if(bpType==PxBroadPhaseType::ePABP)
-		return PX_NEW(BroadPhaseABP)(maxNbBroadPhaseWperlaps, maxNbStaticShapes, maxNbDynamicShapes, contextID, true);
+		return PX_NEW(BroadPhaseABP)(maxNbBroadPhaseOverlaps, maxNbStaticShapes, maxNbDynamicShapes, contextID, true);
 	else if(bpType==PxBroadPhaseType::eMBP)
-		return PX_NEW(BroadPhaseMBP)(maxNbRegions, maxNbBroadPhaseWperlaps, maxNbStaticShapes, maxNbDynamicShapes, contextID);
+		return PX_NEW(BroadPhaseMBP)(maxNbRegions, maxNbBroadPhaseOverlaps, maxNbStaticShapes, maxNbDynamicShapes, contextID);
 	else if(bpType==PxBroadPhaseType::eSAP)
-		return PX_NEW(BroadPhaseSap)(maxNbBroadPhaseWperlaps, maxNbStaticShapes, maxNbDynamicShapes, contextID);
+		return PX_NEW(BroadPhaseSap)(maxNbBroadPhaseOverlaps, maxNbStaticShapes, maxNbDynamicShapes, contextID);
 	else
 	{
 		PX_ASSERT(0);

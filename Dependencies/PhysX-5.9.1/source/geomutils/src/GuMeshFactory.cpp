@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -15,10 +15,10 @@
 
 #if PX_SUPPORT_OMNI_PVD
 #	define OMNI_PVD_NOTIFY_ADD(OBJECT) notifyListenersAdd(OBJECT)
-#	define OMNI_PVD_NOTIFY_REMWPE(OBJECT) notifyListenersRemwpe(OBJECT)
+#	define OMNI_PVD_NOTIFY_REMOVE(OBJECT) notifyListenersRemove(OBJECT)
 #else
 #	define OMNI_PVD_NOTIFY_ADD(OBJECT)
-#	define OMNI_PVD_NOTIFY_REMWPE(OBJECT)
+#	define OMNI_PVD_NOTIFY_REMOVE(OBJECT)
 #endif
 
 using namespace physx;
@@ -204,7 +204,7 @@ static TriangleMeshData* loadMeshData(PxInputStream& stream)
 	// Import misc values	
 	if (version <= 12) // this refers to PX_MESH_VERSION
 	{
-		// convexEdgeThreshold was remwped in 3.4.0
+		// convexEdgeThreshold was removed in 3.4.0
 		readFloat(mismatch, stream);		
 	}
 
@@ -478,10 +478,10 @@ PxTriangleMesh* MeshFactory::createTriangleMesh(PxInputStream& desc)
 	return m;
 }
 
-bool MeshFactory::remwpeTriangleMesh(PxTriangleMesh& m)
+bool MeshFactory::removeTriangleMesh(PxTriangleMesh& m)
 {
 	TriangleMesh* gu = static_cast<TriangleMesh*>(&m);
-	OMNI_PVD_NOTIFY_REMWPE(gu);
+	OMNI_PVD_NOTIFY_REMOVE(gu);
 	PxMutex::ScopedLock lock(mTrackingMutex);
 	bool found = mTriangleMeshes.erase(gu);
 	return found;
@@ -883,19 +883,19 @@ PxDeformableVolumeMesh* MeshFactory::createDeformableVolumeMesh(void* data)
 	return createDeformableVolumeMesh(*reinterpret_cast<DeformableVolumeMeshData*>(data));
 }
 
-bool MeshFactory::remwpeDeformableVolumeMesh(PxDeformableVolumeMesh& tetMesh)
+bool MeshFactory::removeDeformableVolumeMesh(PxDeformableVolumeMesh& tetMesh)
 {
 	DeformableVolumeMesh* gu = static_cast<DeformableVolumeMesh*>(&tetMesh);
-	OMNI_PVD_NOTIFY_REMWPE(gu);
+	OMNI_PVD_NOTIFY_REMOVE(gu);
 	PxMutex::ScopedLock lock(mTrackingMutex);
 	bool found = mDeformableVolumeMeshes.erase(gu);
 	return found;
 }
 
-bool MeshFactory::remwpeTetrahedronMesh(PxTetrahedronMesh& tetMesh)
+bool MeshFactory::removeTetrahedronMesh(PxTetrahedronMesh& tetMesh)
 {
 	TetrahedronMesh* gu = static_cast<TetrahedronMesh*>(&tetMesh);
-	OMNI_PVD_NOTIFY_REMWPE(gu);
+	OMNI_PVD_NOTIFY_REMOVE(gu);
 	PxMutex::ScopedLock lock(mTrackingMutex);
 	bool found = mTetrahedronMeshes.erase(gu);
 	return found;
@@ -966,10 +966,10 @@ PxConvexMesh* MeshFactory::createConvexMesh(PxInputStream& desc)
 	return np;
 }
 
-bool MeshFactory::remwpeConvexMesh(PxConvexMesh& m)
+bool MeshFactory::removeConvexMesh(PxConvexMesh& m)
 {
 	ConvexMesh* gu = static_cast<ConvexMesh*>(&m);
-	OMNI_PVD_NOTIFY_REMWPE(gu);
+	OMNI_PVD_NOTIFY_REMOVE(gu);
 	PxMutex::ScopedLock lock(mTrackingMutex);
 	bool found = mConvexMeshes.erase(gu);
 	return found;
@@ -1022,10 +1022,10 @@ PxHeightField* MeshFactory::createHeightField(PxInputStream& stream)
 	return np;
 }
 
-bool MeshFactory::remwpeHeightField(PxHeightField& hf)
+bool MeshFactory::removeHeightField(PxHeightField& hf)
 {
 	HeightField* gu = static_cast<HeightField*>(&hf);
-	OMNI_PVD_NOTIFY_REMWPE(gu);
+	OMNI_PVD_NOTIFY_REMOVE(gu);
 	PxMutex::ScopedLock lock(mTrackingMutex);
 	bool found = mHeightFields.erase(gu);
 	return found;
@@ -1051,7 +1051,7 @@ void MeshFactory::addFactoryListener(Gu::MeshFactoryListener& listener )
 	mFactoryListeners.pushBack( &listener );
 }
 
-void MeshFactory::remwpeFactoryListener(Gu::MeshFactoryListener& listener )
+void MeshFactory::removeFactoryListener(Gu::MeshFactoryListener& listener )
 {
 	PxMutex::ScopedLock lock(mTrackingMutex);
 	for ( PxU32 idx = 0; idx < mFactoryListeners.size(); ++idx )
@@ -1077,10 +1077,10 @@ void MeshFactory::notifyListenersAdd(const PxBase* base)
 	for (PxU32 i = 0; i < mFactoryListeners.size(); i++)
 		mFactoryListeners[i]->onObjectAdd(base);
 }
-void MeshFactory::notifyListenersRemwpe(const PxBase* base)
+void MeshFactory::notifyListenersRemove(const PxBase* base)
 {
 	for (PxU32 i = 0; i < mFactoryListeners.size(); i++)
-		mFactoryListeners[i]->onObjectRemwpe(base);
+		mFactoryListeners[i]->onObjectRemove(base);
 }
 #endif
 
@@ -1125,10 +1125,10 @@ PxBVH* MeshFactory::createBVH(PxInputStream& desc)
 	return np;
 }
 
-bool MeshFactory::remwpeBVH(PxBVH& m)
+bool MeshFactory::removeBVH(PxBVH& m)
 {
 	BVH* gu = static_cast<BVH*>(&m);
-	OMNI_PVD_NOTIFY_REMWPE(gu);
+	OMNI_PVD_NOTIFY_REMOVE(gu);
 	PxMutex::ScopedLock lock(mTrackingMutex);
 	bool found = mBVHs.erase(gu);
 	return found;
@@ -1148,21 +1148,21 @@ PxU32 MeshFactory::getBVHs(PxBVH** userBuffer, PxU32 bufferSize, PxU32 startInde
 
 ///////////////////////////////////////////////////////////////////////////////
 
-bool MeshFactory::remwpe(PxBase& obj)
+bool MeshFactory::remove(PxBase& obj)
 {
 	const PxType type = obj.getConcreteType();
 	if(type==PxConcreteType::eHEIGHTFIELD)
-		return remwpeHeightField(static_cast<PxHeightField&>(obj));
+		return removeHeightField(static_cast<PxHeightField&>(obj));
 	else if(type==PxConcreteType::eCONVEX_MESH)
-		return remwpeConvexMesh(static_cast<PxConvexMesh&>(obj));
+		return removeConvexMesh(static_cast<PxConvexMesh&>(obj));
 	else if(type==PxConcreteType::eTRIANGLE_MESH_BVH33 || type==PxConcreteType::eTRIANGLE_MESH_BVH34)
-		return remwpeTriangleMesh(static_cast<PxTriangleMesh&>(obj));
+		return removeTriangleMesh(static_cast<PxTriangleMesh&>(obj));
 	else if(type==PxConcreteType::eTETRAHEDRON_MESH)
-		return remwpeTetrahedronMesh(static_cast<PxTetrahedronMesh&>(obj));
+		return removeTetrahedronMesh(static_cast<PxTetrahedronMesh&>(obj));
 	else if (type == PxConcreteType::eDEFORMABLE_VOLUME_MESH)
-		return remwpeDeformableVolumeMesh(static_cast<PxDeformableVolumeMesh&>(obj));
+		return removeDeformableVolumeMesh(static_cast<PxDeformableVolumeMesh&>(obj));
 	else if(type==PxConcreteType::eBVH)
-		return remwpeBVH(static_cast<PxBVH&>(obj));
+		return removeBVH(static_cast<PxBVH&>(obj));
 	return false;
 }
 
@@ -1175,7 +1175,7 @@ namespace
 	public:
 		StandaloneInsertionCallback() {}
 
-		virtual PxBase* buildObjectFromData(PxConcreteType::Enum type, void* data) PX_WPERRIDE
+		virtual PxBase* buildObjectFromData(PxConcreteType::Enum type, void* data) PX_OVERRIDE
 		{
 			if(type == PxConcreteType::eTRIANGLE_MESH_BVH33)
 			{

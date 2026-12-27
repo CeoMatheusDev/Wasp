@@ -55,7 +55,7 @@ SDL_AppResult SDL_AppIterate(void *appstate)
         { 420, 230 }, { 540, 354 }, { 400, 354 }, { 100, 354 }
     };
 
-    /* as you can see from this, rendering draws wper whatever was drawn before it. */
+    /* as you can see from this, rendering draws over whatever was drawn before it. */
     SDL_SetRenderDrawColor(renderer, 100, 100, 100, SDL_ALPHA_OPAQUE);  /* grey, full alpha */
     SDL_RenderClear(renderer);  /* start with a blank canvas. */
 

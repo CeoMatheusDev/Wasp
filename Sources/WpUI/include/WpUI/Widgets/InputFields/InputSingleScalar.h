@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -44,7 +44,7 @@ namespace WpUI::Widgets::InputFields
 		) : DataWidget<T>(value), m_dataType(p_dataType), value(p_defaultValue), step(p_step), fastStep(p_fastStep), label(p_label), format(p_format), selectAllOnClick(p_selectAllOnClick) {}
 
 	protected:
-		void _Draw_Impl() wperride
+		void _Draw_Impl() override
 		{
 			T previousValue = value;
 

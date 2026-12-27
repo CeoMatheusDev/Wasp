@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -20,7 +20,7 @@ void WpUI::Widgets::Buttons::Button::_Draw_Impl()
 	using namespace WpUI::Internal;
 
 	ImGui::PushStyleColor(ImGuiCol_Button,        Converter::ToImVec4(backgroundColor.Resolve()));
-	ImGui::PushStyleColor(ImGuiCol_ButtonHwpered, Converter::ToImVec4(hwperedBackgroundColor.Resolve()));
+	ImGui::PushStyleColor(ImGuiCol_ButtonHovered, Converter::ToImVec4(hoveredBackgroundColor.Resolve()));
 	ImGui::PushStyleColor(ImGuiCol_ButtonActive,  Converter::ToImVec4(clickedBackgroundColor.Resolve()));
 	ImGui::PushStyleColor(ImGuiCol_Text,          Converter::ToImVec4(textColor.Resolve()));
 

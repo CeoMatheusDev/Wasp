@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -49,40 +49,40 @@
 #define DEBUG_XEVENTS
 #endif
 
-#ifndef _NET_WM_MWPERESIZE_SIZE_TOPLEFT
-#define _NET_WM_MWPERESIZE_SIZE_TOPLEFT 0
+#ifndef _NET_WM_MOVERESIZE_SIZE_TOPLEFT
+#define _NET_WM_MOVERESIZE_SIZE_TOPLEFT 0
 #endif
 
-#ifndef _NET_WM_MWPERESIZE_SIZE_TOP
-#define _NET_WM_MWPERESIZE_SIZE_TOP 1
+#ifndef _NET_WM_MOVERESIZE_SIZE_TOP
+#define _NET_WM_MOVERESIZE_SIZE_TOP 1
 #endif
 
-#ifndef _NET_WM_MWPERESIZE_SIZE_TOPRIGHT
-#define _NET_WM_MWPERESIZE_SIZE_TOPRIGHT 2
+#ifndef _NET_WM_MOVERESIZE_SIZE_TOPRIGHT
+#define _NET_WM_MOVERESIZE_SIZE_TOPRIGHT 2
 #endif
 
-#ifndef _NET_WM_MWPERESIZE_SIZE_RIGHT
-#define _NET_WM_MWPERESIZE_SIZE_RIGHT 3
+#ifndef _NET_WM_MOVERESIZE_SIZE_RIGHT
+#define _NET_WM_MOVERESIZE_SIZE_RIGHT 3
 #endif
 
-#ifndef _NET_WM_MWPERESIZE_SIZE_BOTTOMRIGHT
-#define _NET_WM_MWPERESIZE_SIZE_BOTTOMRIGHT 4
+#ifndef _NET_WM_MOVERESIZE_SIZE_BOTTOMRIGHT
+#define _NET_WM_MOVERESIZE_SIZE_BOTTOMRIGHT 4
 #endif
 
-#ifndef _NET_WM_MWPERESIZE_SIZE_BOTTOM
-#define _NET_WM_MWPERESIZE_SIZE_BOTTOM 5
+#ifndef _NET_WM_MOVERESIZE_SIZE_BOTTOM
+#define _NET_WM_MOVERESIZE_SIZE_BOTTOM 5
 #endif
 
-#ifndef _NET_WM_MWPERESIZE_SIZE_BOTTOMLEFT
-#define _NET_WM_MWPERESIZE_SIZE_BOTTOMLEFT 6
+#ifndef _NET_WM_MOVERESIZE_SIZE_BOTTOMLEFT
+#define _NET_WM_MOVERESIZE_SIZE_BOTTOMLEFT 6
 #endif
 
-#ifndef _NET_WM_MWPERESIZE_SIZE_LEFT
-#define _NET_WM_MWPERESIZE_SIZE_LEFT 7
+#ifndef _NET_WM_MOVERESIZE_SIZE_LEFT
+#define _NET_WM_MOVERESIZE_SIZE_LEFT 7
 #endif
 
-#ifndef _NET_WM_MWPERESIZE_MWPE
-#define _NET_WM_MWPERESIZE_MWPE 8
+#ifndef _NET_WM_MOVERESIZE_MOVE
+#define _NET_WM_MOVERESIZE_MOVE 8
 #endif
 
 typedef struct
@@ -490,7 +490,7 @@ static void X11_DispatchFocusOut(SDL_VideoDevice *_this, SDL_WindowData *data)
     SDL_Log("window 0x%lx: Dispatching FocusOut", data->xwindow);
 #endif
     /* If another window has already processed a focus in, then don't try to
-     * remwpe focus here.  Doing so will incorrectly remwpe focus from that
+     * remove focus here.  Doing so will incorrectly remove focus from that
      * window, and the focus lost event for this window will have already
      * been dispatched anyway. */
     if (data->window == SDL_GetKeyboardFocus()) {
@@ -534,7 +534,7 @@ static void X11_DispatchUnmapNotify(SDL_WindowData *data)
     }
 }
 
-static void DispatchWindowMwpe(SDL_VideoDevice *_this, const SDL_WindowData *data, const SDL_Point *point)
+static void DispatchWindowMove(SDL_VideoDevice *_this, const SDL_WindowData *data, const SDL_Point *point)
 {
     SDL_VideoData *videodata = _this->internal;
     SDL_Window *window = data->window;
@@ -547,11 +547,11 @@ static void DispatchWindowMwpe(SDL_VideoDevice *_this, const SDL_WindowData *dat
 
     evt.xclient.type = ClientMessage;
     evt.xclient.window = data->xwindow;
-    evt.xclient.message_type = videodata->atoms._NET_WM_MWPERESIZE;
+    evt.xclient.message_type = videodata->atoms._NET_WM_MOVERESIZE;
     evt.xclient.format = 32;
     evt.xclient.data.l[0] = (size_t)window->x + point->x;
     evt.xclient.data.l[1] = (size_t)window->y + point->y;
-    evt.xclient.data.l[2] = _NET_WM_MWPERESIZE_MWPE;
+    evt.xclient.data.l[2] = _NET_WM_MOVERESIZE_MOVE;
     evt.xclient.data.l[3] = Button1;
     evt.xclient.data.l[4] = 0;
     X11_XSendEvent(display, DefaultRootWindow(display), False, SubstructureRedirectMask | SubstructureNotifyMask, &evt);
@@ -559,10 +559,10 @@ static void DispatchWindowMwpe(SDL_VideoDevice *_this, const SDL_WindowData *dat
     X11_XSync(display, 0);
 }
 
-static void ScheduleWindowMwpe(SDL_VideoDevice *_this, SDL_WindowData *data, const SDL_Point *point)
+static void ScheduleWindowMove(SDL_VideoDevice *_this, SDL_WindowData *data, const SDL_Point *point)
 {
-    data->pending_mwpe = true;
-    data->pending_mwpe_point = *point;
+    data->pending_move = true;
+    data->pending_move_point = *point;
 }
 
 static void InitiateWindowResize(SDL_VideoDevice *_this, const SDL_WindowData *data, const SDL_Point *point, int direction)
@@ -572,7 +572,7 @@ static void InitiateWindowResize(SDL_VideoDevice *_this, const SDL_WindowData *d
     Display *display = videodata->display;
     XEvent evt;
 
-    if (direction < _NET_WM_MWPERESIZE_SIZE_TOPLEFT || direction > _NET_WM_MWPERESIZE_SIZE_LEFT) {
+    if (direction < _NET_WM_MOVERESIZE_SIZE_TOPLEFT || direction > _NET_WM_MOVERESIZE_SIZE_LEFT) {
         return;
     }
 
@@ -582,7 +582,7 @@ static void InitiateWindowResize(SDL_VideoDevice *_this, const SDL_WindowData *d
 
     evt.xclient.type = ClientMessage;
     evt.xclient.window = data->xwindow;
-    evt.xclient.message_type = videodata->atoms._NET_WM_MWPERESIZE;
+    evt.xclient.message_type = videodata->atoms._NET_WM_MOVERESIZE;
     evt.xclient.format = 32;
     evt.xclient.data.l[0] = (size_t)window->x + point->x;
     evt.xclient.data.l[1] = (size_t)window->y + point->y;
@@ -615,21 +615,21 @@ bool X11_TriggerHitTestAction(SDL_VideoDevice *_this, SDL_WindowData *data, cons
     if (window->hit_test) {
         const SDL_Point point = { (int)x, (int)y };
         static const int directions[] = {
-            _NET_WM_MWPERESIZE_SIZE_TOPLEFT, _NET_WM_MWPERESIZE_SIZE_TOP,
-            _NET_WM_MWPERESIZE_SIZE_TOPRIGHT, _NET_WM_MWPERESIZE_SIZE_RIGHT,
-            _NET_WM_MWPERESIZE_SIZE_BOTTOMRIGHT, _NET_WM_MWPERESIZE_SIZE_BOTTOM,
-            _NET_WM_MWPERESIZE_SIZE_BOTTOMLEFT, _NET_WM_MWPERESIZE_SIZE_LEFT
+            _NET_WM_MOVERESIZE_SIZE_TOPLEFT, _NET_WM_MOVERESIZE_SIZE_TOP,
+            _NET_WM_MOVERESIZE_SIZE_TOPRIGHT, _NET_WM_MOVERESIZE_SIZE_RIGHT,
+            _NET_WM_MOVERESIZE_SIZE_BOTTOMRIGHT, _NET_WM_MOVERESIZE_SIZE_BOTTOM,
+            _NET_WM_MOVERESIZE_SIZE_BOTTOMLEFT, _NET_WM_MOVERESIZE_SIZE_LEFT
         };
 
         switch (data->hit_test_result) {
         case SDL_HITTEST_DRAGGABLE:
-            /* Some window managers get in a bad state when a mwpe event starts while input is transitioning
+            /* Some window managers get in a bad state when a move event starts while input is transitioning
                to the SDL window. This can happen when clicking on a drag region of an unfocused window
                where the same mouse down event will trigger a drag event and a window activate. */
             if (data->window->flags & SDL_WINDOW_INPUT_FOCUS) {
-                DispatchWindowMwpe(_this, data, &point);
+                DispatchWindowMove(_this, data, &point);
             } else {
-                ScheduleWindowMwpe(_this, data, &point);
+                ScheduleWindowMove(_this, data, &point);
             }
             return true;
 
@@ -1111,14 +1111,14 @@ void X11_EmitConfigureNotifyEvents(SDL_WindowData *data, XConfigureEvent *xevent
 {
     if (xevent->x != data->last_xconfigure.x ||
         xevent->y != data->last_xconfigure.y) {
-        if (!data->size_mwpe_event_flags) {
+        if (!data->size_move_event_flags) {
             SDL_Window *w;
             int x = xevent->x;
             int y = xevent->y;
 
-            data->pending_operation &= ~X11_PENDING_OP_MWPE;
+            data->pending_operation &= ~X11_PENDING_OP_MOVE;
             SDL_GlobalToRelativeForWindow(data->window, x, y, &x, &y);
-            SDL_SendWindowEvent(data->window, SDL_EVENT_WINDOW_MWPED, x, y);
+            SDL_SendWindowEvent(data->window, SDL_EVENT_WINDOW_MOVED, x, y);
 
             for (w = data->window->first_child; w; w = w->next_sibling) {
                 // Don't update hidden child popup windows, their relative position doesn't change
@@ -1131,7 +1131,7 @@ void X11_EmitConfigureNotifyEvents(SDL_WindowData *data, XConfigureEvent *xevent
 
     if (xevent->width != data->last_xconfigure.width ||
         xevent->height != data->last_xconfigure.height) {
-        if (!data->size_mwpe_event_flags) {
+        if (!data->size_move_event_flags) {
             data->pending_operation &= ~X11_PENDING_OP_RESIZE;
             SDL_SendWindowEvent(data->window, SDL_EVENT_WINDOW_RESIZED,
                                 xevent->width,
@@ -1302,7 +1302,7 @@ static void X11_DispatchEvent(SDL_VideoDevice *_this, XEvent *xevent)
 
     switch (xevent->type) {
 
-        // Gaining mouse cwperage?
+        // Gaining mouse coverage?
     case EnterNotify:
     {
         SDL_Mouse *mouse = SDL_GetMouse();
@@ -1344,7 +1344,7 @@ static void X11_DispatchEvent(SDL_VideoDevice *_this, XEvent *xevent)
 
         X11_ProcessHitTest(_this, data, mouse->last_x, mouse->last_y, true);
     } break;
-        // Losing mouse cwperage?
+        // Losing mouse coverage?
     case LeaveNotify:
     {
 #ifdef DEBUG_XEVENTS
@@ -1487,7 +1487,7 @@ static void X11_DispatchEvent(SDL_VideoDevice *_this, XEvent *xevent)
 #endif // SDL_VIDEO_DRIVER_X11_XFIXES
     } break;
 
-        // Have we been resized or mwped?
+        // Have we been resized or moved?
     case ConfigureNotify:
     {
 #ifdef DEBUG_XEVENTS
@@ -1511,16 +1511,16 @@ static void X11_DispatchEvent(SDL_VideoDevice *_this, XEvent *xevent)
 
         /* Some window managers send ConfigureNotify before PropertyNotify when changing state (Xfce and
          * fvwm are known to do this), which is backwards from other window managers, as well as what is
-         * expected by SDL and its clients. Defer emitting the size/mwpe events until the corresponding
+         * expected by SDL and its clients. Defer emitting the size/move events until the corresponding
          * PropertyNotify arrives for consistency.
          */
         const SDL_WindowFlags changed = X11_GetNetWMState(_this, data->window, xevent->xproperty.window) ^ data->window->flags;
         if (changed & (SDL_WINDOW_FULLSCREEN | SDL_WINDOW_MAXIMIZED)) {
             SDL_copyp(&data->pending_xconfigure, &xevent->xconfigure);
-            data->emit_size_mwpe_after_property_notify = true;
+            data->emit_size_move_after_property_notify = true;
         }
 
-        if (!data->emit_size_mwpe_after_property_notify) {
+        if (!data->emit_size_move_after_property_notify) {
             X11_EmitConfigureNotifyEvents(data, &xevent->xconfigure);
         }
 
@@ -1867,7 +1867,7 @@ static void X11_DispatchEvent(SDL_VideoDevice *_this, XEvent *xevent)
                          * shut off to avoid bogus window sizes and positions, and
                          * note that the old borders were non-zero for restoration.
                          */
-                        data->size_mwpe_event_flags |= X11_SIZE_MWPE_EVENTS_WAIT_FOR_BORDERS;
+                        data->size_move_event_flags |= X11_SIZE_MOVE_EVENTS_WAIT_FOR_BORDERS;
                         data->previous_borders_nonzero = true;
                     } else if (!(flags & SDL_WINDOW_FULLSCREEN) &&
                                data->previous_borders_nonzero &&
@@ -1877,10 +1877,10 @@ static void X11_DispatchEvent(SDL_VideoDevice *_this, XEvent *xevent)
                          * off size events until the borders come back to avoid bogus
                          * window sizes and positions.
                          */
-                        data->size_mwpe_event_flags |= X11_SIZE_MWPE_EVENTS_WAIT_FOR_BORDERS;
+                        data->size_move_event_flags |= X11_SIZE_MOVE_EVENTS_WAIT_FOR_BORDERS;
                         data->previous_borders_nonzero = false;
                     } else {
-                        data->size_mwpe_event_flags = 0;
+                        data->size_move_event_flags = 0;
                         data->previous_borders_nonzero = false;
 
                         if (!(data->window->flags & SDL_WINDOW_FULLSCREEN) && data->toggle_borders) {
@@ -1910,10 +1910,10 @@ static void X11_DispatchEvent(SDL_VideoDevice *_this, XEvent *xevent)
                     if (!(flags & SDL_WINDOW_FULLSCREEN)) {
                         if (data->pending_position) {
                             data->pending_position = false;
-                            data->pending_operation |= X11_PENDING_OP_MWPE;
+                            data->pending_operation |= X11_PENDING_OP_MOVE;
                             data->expected.x = data->window->pending.x - data->border_left;
                             data->expected.y = data->window->pending.y - data->border_top;
-                            X11_XMwpeWindow(display, data->xwindow, data->expected.x, data->expected.y);
+                            X11_XMoveWindow(display, data->xwindow, data->expected.x, data->expected.y);
                         }
                         if (data->pending_size) {
                             data->pending_size = false;
@@ -1924,14 +1924,14 @@ static void X11_DispatchEvent(SDL_VideoDevice *_this, XEvent *xevent)
                         }
                     }
                 }
-                if (data->emit_size_mwpe_after_property_notify) {
+                if (data->emit_size_move_after_property_notify) {
                     X11_EmitConfigureNotifyEvents(data, &data->pending_xconfigure);
-                    data->emit_size_mwpe_after_property_notify = false;
+                    data->emit_size_move_after_property_notify = false;
                 }
                 if ((flags & SDL_WINDOW_INPUT_FOCUS)) {
-                    if (data->pending_mwpe) {
-                        DispatchWindowMwpe(_this, data, &data->pending_mwpe_point);
-                        data->pending_mwpe = false;
+                    if (data->pending_move) {
+                        DispatchWindowMove(_this, data, &data->pending_move_point);
+                        data->pending_move = false;
                     }
                 }
             }
@@ -1948,11 +1948,11 @@ static void X11_DispatchEvent(SDL_VideoDevice *_this, XEvent *xevent)
             X11_UpdateKeymap(_this, true);
         } else if (xevent->xproperty.atom == videodata->atoms._NET_FRAME_EXTENTS) {
             X11_GetBorderValues(data);
-            if (data->size_mwpe_event_flags) {
+            if (data->size_move_event_flags) {
                 /* Events are disabled when leaving fullscreen until the borders appear to avoid
                  * incorrect size/position events on compositing window managers.
                  */
-                data->size_mwpe_event_flags &= ~X11_SIZE_MWPE_EVENTS_WAIT_FOR_BORDERS;
+                data->size_move_event_flags &= ~X11_SIZE_MOVE_EVENTS_WAIT_FOR_BORDERS;
             }
             if (!(data->window->flags & SDL_WINDOW_FULLSCREEN) && data->toggle_borders) {
                 data->toggle_borders = false;

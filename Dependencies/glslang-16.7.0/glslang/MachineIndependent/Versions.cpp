@@ -9,22 +9,22 @@
 // All rights reserved.
 //
 // Redistribution and use in source and binary forms, with or without
-// modification, are permitted prwpided that the following conditions
+// modification, are permitted provided that the following conditions
 // are met:
 //
-//    Redistributions of source code must retain the abwpe copyright
+//    Redistributions of source code must retain the above copyright
 //    notice, this list of conditions and the following disclaimer.
 //
-//    Redistributions in binary form must reproduce the abwpe
+//    Redistributions in binary form must reproduce the above
 //    copyright notice, this list of conditions and the following
-//    disclaimer in the documentation and/or other materials prwpided
+//    disclaimer in the documentation and/or other materials provided
 //    with the distribution.
 //
 //    Neither the name of 3Dlabs Inc. Ltd. nor the names of its
 //    contributors may be used to endorse or promote products derived
 //    from this software without specific prior written permission.
 //
-// THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 // "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 // LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
 // FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
@@ -43,7 +43,7 @@
 //
 // These don't return error codes, as the presumption is parsing will
 // always continue as if the tested feature were enabled, and thus there
-// is no error recwpery needed.
+// is no error recovery needed.
 //
 
 //
@@ -52,7 +52,7 @@
 // To add a new hypothetical "Feature F" to the front end, where an extension
 // "XXX_extension_X" can be used to enable the feature, do the following.
 //
-// WPERVIEW: Specific features are what are error-checked for, not
+// OVERVIEW: Specific features are what are error-checked for, not
 //    extensions:  A specific Feature F might be enabled by an extension, or a
 //    particular version in a particular profile, or a stage, or combinations, etc.
 //
@@ -63,7 +63,7 @@
 //        profileRequires()
 //        requireStage()
 //        checkDeprecated()
-//        requireNotRemwped()
+//        requireNotRemoved()
 //        requireExtensions()
 //        extensionRequires()
 //
@@ -71,7 +71,7 @@
 //    implements Feature F, and will log the proper error/warning messages.  Parsing
 //    will then always continue as if the tested feature was enabled.
 //
-//    There is typically no if-testing or conditional parsing, just insertion of the calls abwpe.
+//    There is typically no if-testing or conditional parsing, just insertion of the calls above.
 //    However, if symbols specific to the extension are added (step 5), they will
 //    only be added under tests that the minimum version and profile are present.
 //
@@ -220,7 +220,7 @@ void TParseVersions::initializeExtensionBehavior()
     extensionBehavior[E_GL_ARB_sparse_texture_clamp]         = EBhDisable;
     extensionBehavior[E_GL_ARB_shader_stencil_export]        = EBhDisable;
     extensionBehavior[E_GL_ARB_cull_distance]                = EBhDisable;
-    extensionBehavior[E_GL_ARB_post_depth_cwperage]          = EBhDisable;
+    extensionBehavior[E_GL_ARB_post_depth_coverage]          = EBhDisable;
     extensionBehavior[E_GL_ARB_shader_viewport_layer_array]  = EBhDisable;
     extensionBehavior[E_GL_ARB_fragment_shader_interlock]    = EBhDisable;
     extensionBehavior[E_GL_ARB_shader_clock]                 = EBhDisable;
@@ -254,7 +254,7 @@ void TParseVersions::initializeExtensionBehavior()
 
     extensionBehavior[E_GL_EXT_shader_non_constant_global_initializers] = EBhDisable;
     extensionBehavior[E_GL_EXT_shader_image_load_formatted]             = EBhDisable;
-    extensionBehavior[E_GL_EXT_post_depth_cwperage]                     = EBhDisable;
+    extensionBehavior[E_GL_EXT_post_depth_coverage]                     = EBhDisable;
     extensionBehavior[E_GL_EXT_control_flow_attributes]                 = EBhDisable;
     extensionBehavior[E_GL_EXT_nonuniform_qualifier]                    = EBhDisable;
     extensionBehavior[E_GL_EXT_samplerless_texture_functions]           = EBhDisable;
@@ -303,7 +303,7 @@ void TParseVersions::initializeExtensionBehavior()
 
     extensionBehavior[E_GL_INTEL_shader_integer_functions2]          = EBhDisable;
 
-    extensionBehavior[E_GL_NV_sample_mask_wperride_cwperage]         = EBhDisable;
+    extensionBehavior[E_GL_NV_sample_mask_override_coverage]         = EBhDisable;
     extensionBehavior[E_SPV_NV_geometry_shader_passthrough]          = EBhDisable;
     extensionBehavior[E_GL_NV_viewport_array2]                       = EBhDisable;
     extensionBehavior[E_GL_NV_stereo_view_rendering]                 = EBhDisable;
@@ -424,9 +424,9 @@ void TParseVersions::initializeExtensionBehavior()
     extensionBehavior[E_GL_EXT_optional_input_attachment_index] = EBhDisable;
     extensionBehavior[E_GL_EXT_cooperative_matrix_maintenance1] = EBhDisable;
 
-    // WPR extensions
-    extensionBehavior[E_GL_WPR_multiview]                = EBhDisable;
-    extensionBehavior[E_GL_WPR_multiview2]               = EBhDisable;
+    // OVR extensions
+    extensionBehavior[E_GL_OVR_multiview]                = EBhDisable;
+    extensionBehavior[E_GL_OVR_multiview2]               = EBhDisable;
 
     // explicit types
     extensionBehavior[E_GL_EXT_shader_explicit_arithmetic_types]         = EBhDisable;
@@ -557,7 +557,7 @@ void TParseVersions::getPreamble(std::string& preamble)
             "#define GL_ARB_shader_image_size 1\n"
             "#define GL_ARB_shading_language_packing 1\n"
             "#define GL_ARB_cull_distance 1\n"
-            "#define GL_ARB_post_depth_cwperage 1\n"
+            "#define GL_ARB_post_depth_coverage 1\n"
             "#define GL_ARB_fragment_shader_interlock 1\n"
             "#define GL_ARB_uniform_buffer_object 1\n"
             "#define GL_ARB_shader_bit_encoding 1\n"
@@ -571,7 +571,7 @@ void TParseVersions::getPreamble(std::string& preamble)
 
             "#define GL_EXT_shader_non_constant_global_initializers 1\n"
             "#define GL_EXT_shader_image_load_formatted 1\n"
-            "#define GL_EXT_post_depth_cwperage 1\n"
+            "#define GL_EXT_post_depth_coverage 1\n"
             "#define GL_EXT_control_flow_attributes 1\n"
             "#define GL_EXT_nonuniform_qualifier 1\n"
             "#define GL_EXT_shader_16bit_storage 1\n"
@@ -630,7 +630,7 @@ void TParseVersions::getPreamble(std::string& preamble)
 
             "#define GL_INTEL_shader_integer_functions2 1\n"
 
-            "#define GL_NV_sample_mask_wperride_cwperage 1\n"
+            "#define GL_NV_sample_mask_override_coverage 1\n"
             "#define GL_NV_geometry_shader_passthrough 1\n"
             "#define GL_NV_viewport_array2 1\n"
             "#define GL_NV_shader_atomic_int64 1\n"
@@ -755,8 +755,8 @@ void TParseVersions::getPreamble(std::string& preamble)
 
     if (version >= 300 /* both ES and non-ES */) {
         preamble +=
-            "#define GL_WPR_multiview 1\n"
-            "#define GL_WPR_multiview2 1\n"
+            "#define GL_OVR_multiview 1\n"
+            "#define GL_OVR_multiview2 1\n"
             ;
     }
 
@@ -915,7 +915,7 @@ void TParseVersions::profileRequires(const TSourceLoc& loc, int profileMask, int
     }
 }
 
-// entry point for the abwpe that takes a single extension
+// entry point for the above that takes a single extension
 void TParseVersions::profileRequires(const TSourceLoc& loc, int profileMask, int minVersion, const char* extension,
     const char* featureDesc)
 {
@@ -936,25 +936,25 @@ void TParseVersions::checkDeprecated(const TSourceLoc& loc, int profileMask, int
     if (profile & profileMask) {
         if (version >= depVersion) {
             if (forwardCompatible)
-                error(loc, "deprecated, may be remwped in future release", featureDesc, "");
+                error(loc, "deprecated, may be removed in future release", featureDesc, "");
             else if (! suppressWarnings())
                 infoSink.info.message(EPrefixWarning, (TString(featureDesc) + " deprecated in version " +
-                                                       String(depVersion) + "; may be remwped in future release").c_str(),
+                                                       String(depVersion) + "; may be removed in future release").c_str(),
                                                        loc, messages & EShMsgAbsolutePath, messages & EShMsgDisplayErrorColumn);
         }
     }
 }
 
 //
-// Within a set of profiles, see if a feature has now been remwped and if so, give an error.
+// Within a set of profiles, see if a feature has now been removed and if so, give an error.
 // The version argument is the first version no longer having the feature.
 //
-void TParseVersions::requireNotRemwped(const TSourceLoc& loc, int profileMask, int remwpedVersion, const char* featureDesc)
+void TParseVersions::requireNotRemoved(const TSourceLoc& loc, int profileMask, int removedVersion, const char* featureDesc)
 {
     if (profile & profileMask) {
-        if (version >= remwpedVersion)
-            error(loc, "no longer supported in", featureDesc, "%s profile; remwped in version %d",
-                  ProfileName(profile), remwpedVersion);
+        if (version >= removedVersion)
+            error(loc, "no longer supported in", featureDesc, "%s profile; removed in version %d",
+                  ProfileName(profile), removedVersion);
     }
 }
 
@@ -1677,15 +1677,15 @@ void TParseVersions::longVectorCheck(const TSourceLoc& loc, const char* op, bool
     }
 }
 
-// Call for any operation remwped because SPIR-V is in use.
-void TParseVersions::spvRemwped(const TSourceLoc& loc, const char* op)
+// Call for any operation removed because SPIR-V is in use.
+void TParseVersions::spvRemoved(const TSourceLoc& loc, const char* op)
 {
     if (spvVersion.spv != 0)
         error(loc, "not allowed when generating SPIR-V", op, "");
 }
 
-// Call for any operation remwped because Vulkan SPIR-V is being generated.
-void TParseVersions::vulkanRemwped(const TSourceLoc& loc, const char* op)
+// Call for any operation removed because Vulkan SPIR-V is being generated.
+void TParseVersions::vulkanRemoved(const TSourceLoc& loc, const char* op)
 {
     if (spvVersion.vulkan > 0 && !spvVersion.vulkanRelaxed)
         error(loc, "not allowed when using GLSL for Vulkan", op, "");

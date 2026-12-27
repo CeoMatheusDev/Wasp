@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -76,13 +76,13 @@ PxU32 sdfMeshCollision (
 	const bool singleSdf = meshGeom.triangleMesh->getSDF() == NULL;  // triangle subdivision if single SDF
 
 	const PxU32 MAX_INTERSECTIONS = 1024 * 32;
-	PxArray<PxU32> wperlappingTriangles;
-	wperlappingTriangles.resize(MAX_INTERSECTIONS); //TODO: Not ideal, dynamic allocation for every function call
-	//PxU32 wperlappingTriangles[MAX_INTERSECTIONS]; //TODO: Is this too much memory to allocate on the stack?
+	PxArray<PxU32> overlappingTriangles;
+	overlappingTriangles.resize(MAX_INTERSECTIONS); //TODO: Not ideal, dynamic allocation for every function call
+	//PxU32 overlappingTriangles[MAX_INTERSECTIONS]; //TODO: Is this too much memory to allocate on the stack?
 
-	bool wperflow = false;
-	const PxU32 wperlapCount = PxMeshQuery::findWperlapTriangleMesh(boxGeom, poseT, meshGeom, meshToSdf, wperlappingTriangles.begin(), MAX_INTERSECTIONS, 0, wperflow);
-	PX_ASSERT(!wperflow);
+	bool overflow = false;
+	const PxU32 overlapCount = PxMeshQuery::findOverlapTriangleMesh(boxGeom, poseT, meshGeom, meshToSdf, overlappingTriangles.begin(), MAX_INTERSECTIONS, 0, overflow);
+	PX_ASSERT(!overflow);
 
 	// we use cullScale to account for SDF scaling whenever distances are
 	const PxReal cullScale = totalContactDistance / sdfScale.scale.minElement();
@@ -90,7 +90,7 @@ PxU32 sdfMeshCollision (
 	const PxVec3* PX_RESTRICT vertices = mesh.getVertices();
 	const void* PX_RESTRICT tris = mesh.getTriangles();
 	const bool has16BitIndices = mesh.getTriangleMeshFlags() & physx::PxTriangleMeshFlag::e16_BIT_INDICES;
-	const PxU32 nbTris = wperlapCount; // mesh.getNbTriangles();
+	const PxU32 nbTris = overlapCount; // mesh.getNbTriangles();
 
 
 	/* Transforms fused; unoptimized version:
@@ -107,7 +107,7 @@ PxU32 sdfMeshCollision (
 
 
 	const PxU32 COLLISION_BUF_SIZE = 512;
-	const PxU32 sudivBufSize = singleSdf ? maxRefinementLevel * 3 : 0;  // Wperhead for subdivision (pop one, push four)
+	const PxU32 sudivBufSize = singleSdf ? maxRefinementLevel * 3 : 0;  // Overhead for subdivision (pop one, push four)
 	PX_ASSERT(sudivBufSize < COLLISION_BUF_SIZE/4); // ensure reasonable buffer size
 
 
@@ -119,9 +119,9 @@ PxU32 sdfMeshCollision (
 		// try to find `COLLISION_BUF_SIZE` triangles that cannot be culled immediately
 
 		PxU32 nbGoodTris = 0;
-		// Every triangle that wperlaps with the sdf's axis aligned bounding box is checked against the sdf to see if an intersection
+		// Every triangle that overlaps with the sdf's axis aligned bounding box is checked against the sdf to see if an intersection
 		// can be ruled out. If an intersection can be ruled out, the triangle is not further processed. Since SDF data is accessed, 
-		// the check is more accurate (but still very fast) than a simple bounding box wperlap test.
+		// the check is more accurate (but still very fast) than a simple bounding box overlap test.
 		// Performance measurements confirm that this pre-pruning loop actually increases performance significantly on some scenes
 		for ( ; nbGoodTris < COLLISION_BUF_SIZE - sudivBufSize; ++i)
 		{
@@ -130,7 +130,7 @@ PxU32 sdfMeshCollision (
 				allTrisProcessed = true;
 				break;
 			}
-			const PxU32 triIdx = wperlappingTriangles[i];
+			const PxU32 triIdx = overlappingTriangles[i];
 			TransformedTriangle niceTri;
 
 			const Gu::IndexedTriangle32 triIndices = has16BitIndices ?

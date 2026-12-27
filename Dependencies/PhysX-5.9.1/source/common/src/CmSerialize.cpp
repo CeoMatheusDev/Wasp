@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -183,7 +183,7 @@ bool physx::writeHeader(PxI8 a, PxI8 b, PxI8 c, PxI8 d, PxU32 version, bool mism
 		streamFlags^=1;
 
 	// Export header
-	writeChunk('N', 'X', 'S', streamFlags, stream);	// "Nwpodex stream" identifier
+	writeChunk('N', 'X', 'S', streamFlags, stream);	// "Novodex stream" identifier
 	writeChunk(a, b, c, d, stream);					// Chunk identifier
 	writeDword(version, mismatch, stream);
 	return true;

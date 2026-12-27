@@ -59,24 +59,24 @@
     {
     case 1:     /* SingleSubstFormat1 */
       {
-        FT_Bytes  Cwperage;
+        FT_Bytes  Coverage;
         FT_Int    DeltaGlyphID;
-        FT_UInt   first_cwp, last_cwp;
+        FT_UInt   first_cov, last_cov;
         FT_UInt   first_idx, last_idx;
 
 
         OTV_LIMIT_CHECK( 4 );
-        Cwperage     = table + FT_NEXT_USHORT( p );
+        Coverage     = table + FT_NEXT_USHORT( p );
         DeltaGlyphID = FT_NEXT_SHORT( p );
 
-        otv_Cwperage_validate( Cwperage, otvalid, -1 );
+        otv_Coverage_validate( Coverage, otvalid, -1 );
 
-        first_cwp = otv_Cwperage_get_first( Cwperage );
-        last_cwp  = otv_Cwperage_get_last( Cwperage );
+        first_cov = otv_Coverage_get_first( Coverage );
+        last_cov  = otv_Coverage_get_last( Coverage );
 
         /* These additions are modulo 65536. */
-        first_idx = (FT_UInt)( (FT_Int)first_cwp + DeltaGlyphID ) & 0xFFFFU;
-        last_idx  = (FT_UInt)( (FT_Int)last_cwp + DeltaGlyphID ) & 0xFFFFU;
+        first_idx = (FT_UInt)( (FT_Int)first_cov + DeltaGlyphID ) & 0xFFFFU;
+        last_idx  = (FT_UInt)( (FT_Int)last_cov + DeltaGlyphID ) & 0xFFFFU;
 
         /* Since the maximum number of glyphs is 2^16 - 1 = 65535, */
         /* the largest possible glyph index is 65534.  For this    */
@@ -92,16 +92,16 @@
 
     case 2:     /* SingleSubstFormat2 */
       {
-        FT_UInt  Cwperage, GlyphCount;
+        FT_UInt  Coverage, GlyphCount;
 
 
         OTV_LIMIT_CHECK( 4 );
-        Cwperage   = FT_NEXT_USHORT( p );
+        Coverage   = FT_NEXT_USHORT( p );
         GlyphCount = FT_NEXT_USHORT( p );
 
         OTV_TRACE(( " (GlyphCount = %u)\n", GlyphCount ));
 
-        otv_Cwperage_validate( table + Cwperage,
+        otv_Coverage_validate( table + Coverage,
                                otvalid,
                                (FT_Int)GlyphCount );
 
@@ -468,7 +468,7 @@
   otv_ReverseChainSingleSubst_validate( FT_Bytes       table,
                                         OTV_Validator  otvalid )
   {
-    FT_Bytes  p = table, Cwperage;
+    FT_Bytes  p = table, Coverage;
     FT_UInt   SubstFormat;
     FT_UInt   BacktrackGlyphCount, LookaheadGlyphCount, GlyphCount;
 
@@ -484,17 +484,17 @@
     {
     case 1:     /* ReverseChainSingleSubstFormat1 */
       OTV_LIMIT_CHECK( 4 );
-      Cwperage            = table + FT_NEXT_USHORT( p );
+      Coverage            = table + FT_NEXT_USHORT( p );
       BacktrackGlyphCount = FT_NEXT_USHORT( p );
 
       OTV_TRACE(( " (BacktrackGlyphCount = %u)\n", BacktrackGlyphCount ));
 
-      otv_Cwperage_validate( Cwperage, otvalid, -1 );
+      otv_Coverage_validate( Coverage, otvalid, -1 );
 
       OTV_LIMIT_CHECK( BacktrackGlyphCount * 2 + 2 );
 
       for ( ; BacktrackGlyphCount > 0; BacktrackGlyphCount-- )
-        otv_Cwperage_validate( table + FT_NEXT_USHORT( p ), otvalid, -1 );
+        otv_Coverage_validate( table + FT_NEXT_USHORT( p ), otvalid, -1 );
 
       LookaheadGlyphCount = FT_NEXT_USHORT( p );
 
@@ -503,13 +503,13 @@
       OTV_LIMIT_CHECK( LookaheadGlyphCount * 2 + 2 );
 
       for ( ; LookaheadGlyphCount > 0; LookaheadGlyphCount-- )
-        otv_Cwperage_validate( table + FT_NEXT_USHORT( p ), otvalid, -1 );
+        otv_Coverage_validate( table + FT_NEXT_USHORT( p ), otvalid, -1 );
 
       GlyphCount = FT_NEXT_USHORT( p );
 
       OTV_TRACE(( " (GlyphCount = %u)\n", GlyphCount ));
 
-      if ( GlyphCount != otv_Cwperage_get_count( Cwperage ) )
+      if ( GlyphCount != otv_Coverage_get_count( Coverage ) )
         FT_INVALID_DATA;
 
       OTV_LIMIT_CHECK( GlyphCount * 2 );

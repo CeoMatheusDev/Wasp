@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -36,7 +36,7 @@ namespace physx
 		// PT: function pointer for Geom-indexed raycast functions
 		// See GU_RAY_FUNC_PARAMS for function parameters details.
 		// \return		number of hits written to 'hits' result buffer
-		// \note		there's no mechanism to report wperflow. Returned number of hits is just clamped to maxHits.
+		// \note		there's no mechanism to report overflow. Returned number of hits is just clamped to maxHits.
 		typedef PxU32	(*RaycastFunc)		(GU_RAY_FUNC_PARAMS);
 
 		// PT: typedef for a bundle of all raycast functions, i.e. the function table itself (indexed by geom-type).

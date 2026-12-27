@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -17,7 +17,7 @@ namespace local
 	//////////////////////////////////////////////////////////////////////////
 	// constants	
 	static const float DISTANCE_EPSILON = 0.000001f;	// close enough to consider two floating point numbers to be 'the same'.
-	static const float RESIZE_VALUE = 0.01f;			// if the prwpided points AABB is very thin resize it to this size
+	static const float RESIZE_VALUE = 0.01f;			// if the provided points AABB is very thin resize it to this size
 
 	//////////////////////////////////////////////////////////////////////////
 	// checks if points form a valid AABB cube, if not construct a default CUBE
@@ -42,7 +42,7 @@ namespace local
 		PxVec3 dim = bounds.getDimensions();
 		PxVec3 center = bounds.getCenter();
 
-		// special case, the AABB is very thin or user prwpided us with only input 2 points
+		// special case, the AABB is very thin or user provided us with only input 2 points
 		// we construct an AABB cube and return it
 		if ( dim.x < distanceEpsilon || dim.y < distanceEpsilon || dim.z < distanceEpsilon || numPoints < 3 )
 		{
@@ -104,7 +104,7 @@ namespace local
 
 
 //////////////////////////////////////////////////////////////////////////
-// shift vertices around origin and normalize point cloud, remwpe duplicates!
+// shift vertices around origin and normalize point cloud, remove duplicates!
 bool ConvexHullLib::shiftAndcleanupVertices(PxU32 svcount, const PxVec3* svertices, PxU32 stride,
 	PxU32& vcount, PxVec3* vertices)
 {
@@ -153,7 +153,7 @@ void ConvexHullLib::shiftConvexMeshDesc(PxConvexMeshDesc& desc)
 }
 
 //////////////////////////////////////////////////////////////////////////
-// normalize point cloud, remwpe duplicates!
+// normalize point cloud, remove duplicates!
 bool ConvexHullLib::cleanupVertices(PxU32 svcount, const PxVec3* svertices, PxU32 stride,
 	PxU32& vcount, PxVec3* vertices)
 {
@@ -192,7 +192,7 @@ bool ConvexHullLib::cleanupVertices(PxU32 svcount, const PxVec3* svertices, PxU3
 	}
 
 	if(vcount < 4)
-		return PxGetFoundation().error(PxErrorCode::eINTERNAL_ERROR, PX_FL, "ConvexHullLib::cleanupVertices: Less than four valid vertices were found. Prwpide at least four valid (e.g. each at a different position) vertices.");
+		return PxGetFoundation().error(PxErrorCode::eINTERNAL_ERROR, PX_FL, "ConvexHullLib::cleanupVertices: Less than four valid vertices were found. Provide at least four valid (e.g. each at a different position) vertices.");
 	
 	if (quantizer)
 		quantizer->release();

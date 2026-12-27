@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -27,7 +27,7 @@ namespace WpUI::Widgets::Texts
 		TextSelectable(const std::string& p_content = "", bool p_selected = false, bool p_disabled = false);
 
 	protected:
-		virtual void _Draw_Impl() wperride;
+		virtual void _Draw_Impl() override;
 
 	public:
 		bool selected;

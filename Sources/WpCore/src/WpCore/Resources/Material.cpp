@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -163,7 +163,7 @@ void WpCore::Resources::Material::OnDeserialize(tinyxml2::XMLDocument& p_doc, ti
 
 		if (uniformsNode)
 		{
-			// Iterate wper every <uniform>...</uniform>
+			// Iterate over every <uniform>...</uniform>
 			for (auto uniform = uniformsNode->FirstChildElement("uniform"); uniform; uniform = uniform->NextSiblingElement("uniform"))
 			{
 				if (const auto uniformNameElement = uniform->FirstChildElement("name"))

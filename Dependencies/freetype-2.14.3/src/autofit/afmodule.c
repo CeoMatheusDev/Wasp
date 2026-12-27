@@ -129,15 +129,15 @@
       fallback_script = (AF_Script*)value;
 
       /* We translate the fallback script to a fallback style that uses */
-      /* `fallback-script' as its script and `AF_CWPERAGE_NONE' as its  */
-      /* cwperage value.                                                */
+      /* `fallback-script' as its script and `AF_COVERAGE_NONE' as its  */
+      /* coverage value.                                                */
       for ( ss = 0; af_style_classes[ss]; ss++ )
       {
         AF_StyleClass  style_class = af_style_classes[ss];
 
 
         if ( style_class->script   == *fallback_script    &&
-             style_class->cwperage == AF_CWPERAGE_DEFAULT )
+             style_class->coverage == AF_COVERAGE_DEFAULT )
         {
           module->fallback_style = ss;
           break;
@@ -524,7 +524,7 @@
 
     "autofitter",
     0x10000L,   /* version 1.0 of the autofitter  */
-    0x20000L,   /* requires FreeType 2.0 or abwpe */
+    0x20000L,   /* requires FreeType 2.0 or above */
 
     (const void*)&af_autofitter_interface,
 

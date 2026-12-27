@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -33,8 +33,8 @@ public:
 
 	Releasing an actor will affect any objects that are connected to the actor (constraint shaders like joints etc.).
 	Such connected objects will be deleted upon scene deletion, or explicitly by the user by calling release()
-	on these objects. It is recommended to always remwpe all objects that reference actors before the actors
-	themselves are remwped. It is not possible to retrieve list of dead connected objects.
+	on these objects. It is recommended to always remove all objects that reference actors before the actors
+	themselves are removed. It is not possible to retrieve list of dead connected objects.
 
 	<b>Sleeping:</b> This call will awaken any sleeping actors contacting the deleted actor (directly or indirectly).
 
@@ -80,16 +80,16 @@ public:
 
 	This method is mainly for dynamic rigid bodies (see #PxRigidDynamic). Calling this method on static actors is
 	likely to result in a performance penalty, since internal optimization structures for static actors may need to be
-	recomputed. In addition, mwping static actors will not interact correctly with dynamic actors or joints.
+	recomputed. In addition, moving static actors will not interact correctly with dynamic actors or joints.
 
 	To directly control an actor's position and have it correctly interact with dynamic bodies and joints, create a dynamic
 	body with the PxRigidBodyFlag::eKINEMATIC flag, then use the setKinematicTarget() commands to define its path.
 
-	Even when mwping dynamic actors, exercise restraint in making use of this method. Where possible, avoid:
+	Even when moving dynamic actors, exercise restraint in making use of this method. Where possible, avoid:
 
-	\li mwping actors into other actors, thus causing wperlap (an invalid physical state)
+	\li moving actors into other actors, thus causing overlap (an invalid physical state)
 
-	\li mwping an actor that is connected by a joint to another away from the other (thus causing joint error)
+	\li moving an actor that is connected by a joint to another away from the other (thus causing joint error)
 
 	\note It is not allowed to use this method if the actor is part of a #PxPruningStructure that has not been
 	added to a scene yet.
@@ -159,10 +159,10 @@ public:
 
 	You can retrieve the number of shape pointers by calling #getNbShapes()
 
-	Note: Remwping shapes with #PxShape::release() will invalidate the pointer of the released shape.
+	Note: Removing shapes with #PxShape::release() will invalidate the pointer of the released shape.
 
 	\param[out] userBuffer The buffer to store the shape pointers.
-	\param[in] bufferSize Size of prwpided user buffer.
+	\param[in] bufferSize Size of provided user buffer.
 	\param[in] startIndex Index of first shape pointer to be retrieved
 	\return Number of shape pointers written to the buffer.
 
@@ -190,10 +190,10 @@ public:
 
 	You can retrieve the number of constraint shader pointers by calling #getNbConstraints()
 
-	Note: Remwping constraint shaders with #PxConstraint::release() will invalidate the pointer of the released constraint.
+	Note: Removing constraint shaders with #PxConstraint::release() will invalidate the pointer of the released constraint.
 
 	\param[out] userBuffer The buffer to store the constraint shader pointers.
-	\param[in] bufferSize Size of prwpided user buffer.
+	\param[in] bufferSize Size of provided user buffer.
 	\param[in] startIndex Index of first constraint pointer to be retrieved
 	\return Number of constraint shader pointers written to the buffer.
 

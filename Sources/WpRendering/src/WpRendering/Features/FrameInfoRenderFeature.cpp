@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -20,7 +20,7 @@ WpRendering::Features::FrameInfoRenderFeature::FrameInfoRenderFeature(
 
 WpRendering::Features::FrameInfoRenderFeature::~FrameInfoRenderFeature()
 {
-	m_renderer.postDrawEntityEvent.RemwpeListener(m_postDrawListener);
+	m_renderer.postDrawEntityEvent.RemoveListener(m_postDrawListener);
 }
 
 const WpRendering::Data::FrameInfo& WpRendering::Features::FrameInfoRenderFeature::GetFrameInfo() const

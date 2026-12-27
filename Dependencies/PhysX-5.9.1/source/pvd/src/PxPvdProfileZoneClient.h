@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -36,7 +36,7 @@ class PvdProfileZoneClient : public PvdClient, public profile::PxProfileZoneHand
 
 	// PxProfileZoneHandler
 	void onZoneAdded(profile::PxProfileZone& inSDK);
-	void onZoneRemwped(profile::PxProfileZone& inSDK);
+	void onZoneRemoved(profile::PxProfileZone& inSDK);
 
   private:
 	PxMutex mMutex; // zoneAdded can called from different threads

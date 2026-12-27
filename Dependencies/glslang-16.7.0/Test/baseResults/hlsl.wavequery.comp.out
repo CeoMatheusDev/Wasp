@@ -5,7 +5,7 @@ local_size = (32, 16, 1)
 0:5  Function Definition: @CSMain( ( temp void)
 0:5    Function Parameters: 
 0:?     Sequence
-0:6      mwpe second child to first child ( temp uint)
+0:6      move second child to first child ( temp uint)
 0:6        indirect index (layout( row_major std430) buffer uint)
 0:6          @data: direct index for structure (layout( row_major std430) buffer unsized 1-element array of uint)
 0:6            'data' (layout( row_major std430) buffer block{layout( row_major std430) buffer unsized 1-element array of uint @data})
@@ -37,7 +37,7 @@ local_size = (32, 16, 1)
 0:5  Function Definition: @CSMain( ( temp void)
 0:5    Function Parameters: 
 0:?     Sequence
-0:6      mwpe second child to first child ( temp uint)
+0:6      move second child to first child ( temp uint)
 0:6        indirect index (layout( row_major std430) buffer uint)
 0:6          @data: direct index for structure (layout( row_major std430) buffer unsized 1-element array of uint)
 0:6            'data' (layout( row_major std430) buffer block{layout( row_major std430) buffer unsized 1-element array of uint @data})

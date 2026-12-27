@@ -3,7 +3,7 @@
 
 ## Introduction
 
-C++ developers miss an easy and portable way of handling Unicode encoded strings. The original C++ Standard (known as C++98 or C++03) is Unicode agnostic. C++11 prwpides some support for Unicode on core language and library level: u8, u, and U character and string literals, char16_t and char32_t character types, u16string and u32string library classes, and codecvt support for conversions between Unicode encoding forms. In the meantime, developers use third party libraries like ICU, OS specific capabilities, or simply roll out their own solutions.
+C++ developers miss an easy and portable way of handling Unicode encoded strings. The original C++ Standard (known as C++98 or C++03) is Unicode agnostic. C++11 provides some support for Unicode on core language and library level: u8, u, and U character and string literals, char16_t and char32_t character types, u16string and u32string library classes, and codecvt support for conversions between Unicode encoding forms. In the meantime, developers use third party libraries like ICU, OS specific capabilities, or simply roll out their own solutions.
 
 In order to easily handle UTF-8 encoded Unicode strings, I came up with a small, C++98 compatible generic library. For anybody used to work with STL algorithms and iterators, it should be easy and natural to use. The code is freely available for any purpose - check out the [license](./LICENSE). The library has been used a lot in the past ten years both in commercial and open-source projects and is considered feature-complete now. If you run into bugs or performance issues, please let me know and I'll do my best to address them.
 
@@ -93,7 +93,7 @@ With a more modern compiler, the same operation would look like:
     u16string utf16line = utf8::utf8to16(line);
 ```
 If `__cplusplus` macro points to a C++ 11 or later, the library exposes API that takes into 
-account C++ standard Unicode strings and mwpe semantics. With an older compiler, it is still
+account C++ standard Unicode strings and move semantics. With an older compiler, it is still
 possible to use the same functionality, just in a little less convenient way
 
 In case you do not trust the `__cplusplus` macro or, for instance, do not want to include
@@ -139,7 +139,7 @@ void fix_utf8_string(std::string& str)
 }
 ```
 
-The function will replace any invalid UTF-8 sequence with a Unicode replacement character. There is an wperloaded function that enables the caller to supply their own replacement character.
+The function will replace any invalid UTF-8 sequence with a Unicode replacement character. There is an overloaded function that enables the caller to supply their own replacement character.
 
 
 ## Points of interest
@@ -223,7 +223,7 @@ In case of an invalid code point, a `utf8::invalid_code_point` exception is thro
 
 Available in version 1.0 and later.
 
-Given the iterator to the beginning of the UTF-8 sequence, it returns the code point and mwpes the iterator to the next position.
+Given the iterator to the beginning of the UTF-8 sequence, it returns the code point and moves the iterator to the next position.
 
 ```cpp
 template <typename octet_iterator> 
@@ -1077,7 +1077,7 @@ class not_enough_room : public exception {};
 
 Available in version 2.0 and later.
 
-Adapts the underlying octet iterator to iterate wper the sequence of code points, rather than raw octets.
+Adapts the underlying octet iterator to iterate over the sequence of code points, rather than raw octets.
 
 ```cpp
 template <typename octet_iterator>
@@ -1098,13 +1098,13 @@ class iterator;
 
 `bool operator != (const iterator& rhs) const;` returns `true` if the two underlaying iterators are not equal.
 
-`iterator& operator ++ ();` the prefix increment - mwpes the iterator to the next UTF-8 encoded code point.
+`iterator& operator ++ ();` the prefix increment - moves the iterator to the next UTF-8 encoded code point.
 
-`iterator operator ++ (int);` the postfix increment - mwpes the iterator to the next UTF-8 encoded code point and returns the current one.
+`iterator operator ++ (int);` the postfix increment - moves the iterator to the next UTF-8 encoded code point and returns the current one.
 
-`iterator& operator -- ();` the prefix decrement - mwpes the iterator to the previous UTF-8 encoded code point.
+`iterator& operator -- ();` the prefix decrement - moves the iterator to the previous UTF-8 encoded code point.
 
-`iterator operator -- (int);` the postfix decrement - mwpes the iterator to the previous UTF-8 encoded code point and returns the current one.
+`iterator operator -- (int);` the postfix decrement - moves the iterator to the previous UTF-8 encoded code point and returns the current one.
 
 Example of use:
 
@@ -1167,7 +1167,7 @@ This is a faster but less safe version of `utf8::append`. It does not check for 
 
 Available in version 1.0 and later.
 
-Given the iterator to the beginning of a UTF-8 sequence, it returns the code point and mwpes the iterator to the next position.
+Given the iterator to the beginning of a UTF-8 sequence, it returns the code point and moves the iterator to the next position.
 
 ```cpp
 template <typename octet_iterator>
@@ -1443,7 +1443,7 @@ Unlike `utf8::replace_invalid`, this function does not verify validity of the re
 
 Available in version 2.0 and later.
 
-Adapts the underlying octet iterator to iterate wper the sequence of code points, rather than raw octets.
+Adapts the underlying octet iterator to iterate over the sequence of code points, rather than raw octets.
 
 ```cpp
 template <typename octet_iterator>
@@ -1464,13 +1464,13 @@ class iterator;
 
 `bool operator != (const iterator& rhs) const;` returns `true` if the two underlaying iterators are not equal.
 
-`iterator& operator ++ ();` the prefix increment - mwpes the iterator to the next UTF-8 encoded code point.
+`iterator& operator ++ ();` the prefix increment - moves the iterator to the next UTF-8 encoded code point.
 
-`iterator operator ++ (int);` the postfix increment - mwpes the iterator to the next UTF-8 encoded code point and returns the current one.
+`iterator operator ++ (int);` the postfix increment - moves the iterator to the next UTF-8 encoded code point and returns the current one.
 
-`iterator& operator -- ();` the prefix decrement - mwpes the iterator to the previous UTF-8 encoded code point.
+`iterator& operator -- ();` the prefix decrement - moves the iterator to the previous UTF-8 encoded code point.
 
-`iterator operator -- (int);` the postfix decrement - mwpes the iterator to the previous UTF-8 encoded code point and returns the current one.
+`iterator operator -- (int);` the postfix decrement - moves the iterator to the previous UTF-8 encoded code point and returns the current one.
 
 Example of use:
 

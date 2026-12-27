@@ -13,7 +13,7 @@
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language gwperning permissions and
+ * See the License for the specific language governing permissions and
  * limitations under the License.
  *
  *
@@ -127,7 +127,7 @@ bool should_skip_logging_global_messages(VkFlags msg_type);
 TEST_FUNCTION_EXPORT VkResult get_settings_layers(const struct loader_instance* inst, struct loader_layer_list* settings_layers,
                                                   bool* should_search_for_other_layers);
 
-// Take the prwpided list of settings_layers and add in the layers from regular search paths
+// Take the provided list of settings_layers and add in the layers from regular search paths
 // Only adds layers that aren't already present in the settings_layers and in the location of the
 // layer configuration with LOADER_SETTINGS_LAYER_UNORDERED_LAYER_LOCATION set
 VkResult combine_settings_layers_with_regular_layers(const struct loader_instance* inst, struct loader_layer_list* settings_layers,

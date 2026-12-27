@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -31,7 +31,7 @@ namespace WpUI::Widgets::Buttons
 		Button(const std::string& p_label = "", const WpMaths::FVector2& p_size = WpMaths::FVector2(0.f, 0.f), bool p_disabled = false);
 
 	protected:
-		void _Draw_Impl() wperride;
+		void _Draw_Impl() override;
 
 	public:
 		std::string label;
@@ -39,7 +39,7 @@ namespace WpUI::Widgets::Buttons
 		bool disabled = false;
 
 		Types::ColorEffector backgroundColor = WPUI_STYLE(Button);
-		Types::ColorEffector hwperedBackgroundColor = WPUI_STYLE(ButtonHwpered);
+		Types::ColorEffector hoveredBackgroundColor = WPUI_STYLE(ButtonHovered);
 		Types::ColorEffector clickedBackgroundColor = WPUI_STYLE(ButtonActive);
 		Types::ColorEffector textColor = WPUI_STYLE(Text);
 	};

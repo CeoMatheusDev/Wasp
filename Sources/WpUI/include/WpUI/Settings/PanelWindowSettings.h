@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -16,7 +16,7 @@ namespace WpUI::Settings
 	{
 		bool closable					= false;
 		bool resizable					= true;
-		bool mwpable					= true;
+		bool movable					= true;
 		bool dockable					= false;
 		bool scrollable					= true;
 		bool hideBackground				= false;

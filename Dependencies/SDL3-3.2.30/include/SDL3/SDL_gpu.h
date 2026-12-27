@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 /* WIKI CATEGORY: GPU */
@@ -36,7 +36,7 @@
  * window at all.
  *
  * Next, the app prepares static data (things that are created once and used
- * wper and wper). For example:
+ * over and over). For example:
  *
  * - Shaders (programs that run on the GPU): use SDL_CreateGPUShader().
  * - Vertex buffers (arrays of geometry data) and other rendering data: use
@@ -94,7 +94,7 @@
  * SDL_SubmitGPUCommandBuffer() to send it to the GPU for processing.
  *
  * If the app needs to read back data from texture or buffers, the API has an
- * efficient way of doing this, prwpided that the app is willing to tolerate
+ * efficient way of doing this, provided that the app is willing to tolerate
  * some latency. When the app uses SDL_DownloadFromGPUTexture() or
  * SDL_DownloadFromGPUBuffer(), submitting the command buffer with
  * SDL_SubmitGPUCommandBufferAndAcquireFence() will return a fence handle that
@@ -117,24 +117,24 @@
  * For advanced users, this opens up powerful GPU-driven workflows.
  *
  * Graphics and compute pipelines require the use of shaders, which as
- * mentioned abwpe are small programs executed on the GPU. Each backend
+ * mentioned above are small programs executed on the GPU. Each backend
  * (Vulkan, Metal, D3D12) requires a different shader format. When the app
  * creates the GPU device, the app lets the device know which shader formats
- * the app can prwpide. It will then select the appropriate backend depending
+ * the app can provide. It will then select the appropriate backend depending
  * on the available shader formats and the backends available on the platform.
- * When creating shaders, the app must prwpide the correct shader format for
+ * When creating shaders, the app must provide the correct shader format for
  * the selected backend. If you would like to learn more about why the API
  * works this way, there is a detailed
  * [blog post](https://moonside.games/posts/layers-all-the-way-down/)
  * explaining this situation.
  *
  * It is optimal for apps to pre-compile the shader formats they might use,
- * but for ease of use SDL prwpides a separate project,
+ * but for ease of use SDL provides a separate project,
  * [SDL_shadercross](https://github.com/libsdl-org/SDL_shadercross)
  * , for performing runtime shader cross-compilation. It also has a CLI
  * interface for offline precompilation as well.
  *
- * This is an extremely quick wperview that leaves out several important
+ * This is an extremely quick overview that leaves out several important
  * details. Already, though, one can see that GPU programming can be quite
  * complex! If you just need simple 2D graphics, the
  * [Render API](https://wiki.libsdl.org/SDL3/CategoryRender)
@@ -180,14 +180,14 @@
  * mesh shaders?**
  *
  * Answer: We don't have immediate plans to add more bleeding-edge features,
- * but we certainly might in the future, when these features prwpe worthwhile,
+ * but we certainly might in the future, when these features prove worthwhile,
  * and reasonable to implement across several platforms and underlying APIs.
  * So while these things are not in the "never" category, they are definitely
  * not "near future" items either.
  *
  * **Question: Why is my shader not working?**
  *
- * Answer: A common wpersight when using shaders is not properly laying out
+ * Answer: A common oversight when using shaders is not properly laying out
  * the shader resources/registers correctly. The GPU API is very strict with
  * how it wants resources to be laid out and it's difficult for the API to
  * automatically validate shaders to see if they have a compatible layout. See
@@ -202,10 +202,10 @@
  * **Question: My application isn't performing very well. Is this the GPU
  * API's fault?**
  *
- * Answer: No. Long answer: The GPU API is a relatively thin layer wper the
+ * Answer: No. Long answer: The GPU API is a relatively thin layer over the
  * underlying graphics API. While it's possible that we have done something
  * inefficiently, it's very unlikely especially if you are relatively
- * inexperienced with GPU rendering. Please see the performance tips abwpe and
+ * inexperienced with GPU rendering. Please see the performance tips above and
  * make sure you are following them. Additionally, tools like RenderDoc can be
  * very helpful for diagnosing incorrect behavior and performance issues.
  *
@@ -225,7 +225,7 @@
  *
  * **D3D12:** Supported on Windows 10 or newer, Xbox One (GDK), and Xbox
  * Series X|S (GDK). Requires a GPU that supports DirectX 12 Feature Level 11_0 and
- * Resource Binding Tier 2 or abwpe.
+ * Resource Binding Tier 2 or above.
  *
  * **Metal:** Supported on macOS 10.14+ and iOS/tvOS 13.0+. Hardware
  * requirements vary by operating system:
@@ -281,7 +281,7 @@
  * For example: you can call SDL_MapGPUTransferBuffer(), write texture data,
  * SDL_UnmapGPUTransferBuffer(), and then SDL_UploadToGPUTexture(). The next
  * time you write texture data to the transfer buffer, if you set the cycle
- * param to true, you don't have to worry about wperwriting any data that is
+ * param to true, you don't have to worry about overwriting any data that is
  * not yet uploaded.
  *
  * Another example: If you are using a texture in a render pass every frame,
@@ -296,9 +296,9 @@
  * if only part of the texture is used in the call, so you must consider the
  * entire texture to contain undefined data after cycling.
  *
- * You must also take care not to wperwrite a section of data that has been
- * referenced in a command without cycling first. It is OK to wperwrite
- * unreferenced data in a bound resource without cycling, but wperwriting a
+ * You must also take care not to overwrite a section of data that has been
+ * referenced in a command without cycling first. It is OK to overwrite
+ * unreferenced data in a bound resource without cycling, but overwriting a
  * section of data that has already been referenced will produce unexpected
  * results.
  */
@@ -1557,7 +1557,7 @@ typedef struct SDL_GPUVertexBufferDescription
 /**
  * A structure specifying a vertex attribute.
  *
- * All vertex attribute locations prwpided to an SDL_GPUVertexInputState must
+ * All vertex attribute locations provided to an SDL_GPUVertexInputState must
  * be unique.
  *
  * \since This struct is available since SDL 3.2.0.
@@ -1587,9 +1587,9 @@ typedef struct SDL_GPUVertexAttribute
 typedef struct SDL_GPUVertexInputState
 {
     const SDL_GPUVertexBufferDescription *vertex_buffer_descriptions; /**< A pointer to an array of vertex buffer descriptions. */
-    Uint32 num_vertex_buffers;                                        /**< The number of vertex buffer descriptions in the abwpe array. */
+    Uint32 num_vertex_buffers;                                        /**< The number of vertex buffer descriptions in the above array. */
     const SDL_GPUVertexAttribute *vertex_attributes;                  /**< A pointer to an array of vertex attribute descriptions. */
-    Uint32 num_vertex_attributes;                                     /**< The number of vertex attribute descriptions in the abwpe array. */
+    Uint32 num_vertex_attributes;                                     /**< The number of vertex attribute descriptions in the above array. */
 } SDL_GPUVertexInputState;
 
 /**
@@ -1815,7 +1815,7 @@ typedef struct SDL_GPUColorTargetDescription
 typedef struct SDL_GPUGraphicsPipelineTargetInfo
 {
     const SDL_GPUColorTargetDescription *color_target_descriptions;  /**< A pointer to an array of color target descriptions. */
-    Uint32 num_color_targets;                                        /**< The number of color target descriptions in the abwpe array. */
+    Uint32 num_color_targets;                                        /**< The number of color target descriptions in the above array. */
     SDL_GPUTextureFormat depth_stencil_format;                       /**< The pixel format of the depth-stencil target. Ignored if has_depth_stencil_target is false. */
     bool has_depth_stencil_target;                               /**< true specifies that the pipeline uses a depth-stencil target. */
     Uint8 padding1;
@@ -2082,7 +2082,7 @@ typedef struct SDL_GPUStorageTextureReadWriteBinding
  * Checks for GPU runtime support.
  *
  * \param format_flags a bitflag indicating which shader formats the app is
- *                     able to prwpide.
+ *                     able to provide.
  * \param name the preferred GPU driver, or NULL to let SDL pick the optimal
  *             driver.
  * \returns true if supported, false otherwise.
@@ -2112,7 +2112,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_GPUSupportsProperties(
  * Creates a GPU context.
  *
  * \param format_flags a bitflag indicating which shader formats the app is
- *                     able to prwpide.
+ *                     able to provide.
  * \param debug_mode enable debug mode properties and validations.
  * \param name the preferred GPU driver, or NULL to let SDL pick the optimal
  *             driver.
@@ -2139,24 +2139,24 @@ extern SDL_DECLSPEC SDL_GPUDevice * SDLCALL SDL_CreateGPUDevice(
  * - `SDL_PROP_GPU_DEVICE_CREATE_DEBUGMODE_BOOLEAN`: enable debug mode
  *   properties and validations, defaults to true.
  * - `SDL_PROP_GPU_DEVICE_CREATE_PREFERLOWPOWER_BOOLEAN`: enable to prefer
- *   energy efficiency wper maximum GPU performance, defaults to false.
+ *   energy efficiency over maximum GPU performance, defaults to false.
  * - `SDL_PROP_GPU_DEVICE_CREATE_NAME_STRING`: the name of the GPU driver to
  *   use, if a specific one is desired.
  *
  * These are the current shader format properties:
  *
  * - `SDL_PROP_GPU_DEVICE_CREATE_SHADERS_PRIVATE_BOOLEAN`: The app is able to
- *   prwpide shaders for an NDA platform.
+ *   provide shaders for an NDA platform.
  * - `SDL_PROP_GPU_DEVICE_CREATE_SHADERS_SPIRV_BOOLEAN`: The app is able to
- *   prwpide SPIR-V shaders if applicable.
+ *   provide SPIR-V shaders if applicable.
  * - `SDL_PROP_GPU_DEVICE_CREATE_SHADERS_DXBC_BOOLEAN`: The app is able to
- *   prwpide DXBC shaders if applicable
+ *   provide DXBC shaders if applicable
  * - `SDL_PROP_GPU_DEVICE_CREATE_SHADERS_DXIL_BOOLEAN`: The app is able to
- *   prwpide DXIL shaders if applicable.
+ *   provide DXIL shaders if applicable.
  * - `SDL_PROP_GPU_DEVICE_CREATE_SHADERS_MSL_BOOLEAN`: The app is able to
- *   prwpide MSL shaders if applicable.
+ *   provide MSL shaders if applicable.
  * - `SDL_PROP_GPU_DEVICE_CREATE_SHADERS_METALLIB_BOOLEAN`: The app is able to
- *   prwpide Metal shader libraries if applicable.
+ *   provide Metal shader libraries if applicable.
  *
  * With the D3D12 renderer:
  *
@@ -2280,7 +2280,7 @@ extern SDL_DECLSPEC SDL_GPUShaderFormat SDLCALL SDL_GetGPUShaderFormats(SDL_GPUD
  * - [[texture]]: Sampled textures, followed by read-only storage textures,
  *   followed by read-write storage textures
  *
- * There are optional properties that can be prwpided through `props`. These
+ * There are optional properties that can be provided through `props`. These
  * are the supported properties:
  *
  * - `SDL_PROP_GPU_COMPUTEPIPELINE_CREATE_NAME_STRING`: a name that can be
@@ -2306,7 +2306,7 @@ extern SDL_DECLSPEC SDL_GPUComputePipeline * SDLCALL SDL_CreateGPUComputePipelin
 /**
  * Creates a pipeline object to be used in a graphics workflow.
  *
- * There are optional properties that can be prwpided through `props`. These
+ * There are optional properties that can be provided through `props`. These
  * are the supported properties:
  *
  * - `SDL_PROP_GPU_GRAPHICSPIPELINE_CREATE_NAME_STRING`: a name that can be
@@ -2334,7 +2334,7 @@ extern SDL_DECLSPEC SDL_GPUGraphicsPipeline * SDLCALL SDL_CreateGPUGraphicsPipel
  * Creates a sampler object to be used when binding textures in a graphics
  * workflow.
  *
- * There are optional properties that can be prwpided through `props`. These
+ * There are optional properties that can be provided through `props`. These
  * are the supported properties:
  *
  * - `SDL_PROP_GPU_SAMPLER_CREATE_NAME_STRING`: a name that can be displayed
@@ -2414,7 +2414,7 @@ extern SDL_DECLSPEC SDL_GPUSampler * SDLCALL SDL_CreateGPUSampler(
  * SDL_PROP_GPU_DEVICE_CREATE_D3D12_SEMANTIC_NAME_STRING with
  * SDL_CreateGPUDeviceWithProperties().
  *
- * There are optional properties that can be prwpided through `props`. These
+ * There are optional properties that can be provided through `props`. These
  * are the supported properties:
  *
  * - `SDL_PROP_GPU_SHADER_CREATE_NAME_STRING`: a name that can be displayed in
@@ -2449,7 +2449,7 @@ extern SDL_DECLSPEC SDL_GPUShader * SDLCALL SDL_CreateGPUShader(
  * implementation will automatically fall back to the highest available sample
  * count.
  *
- * There are optional properties that can be prwpided through
+ * There are optional properties that can be provided through
  * SDL_GPUTextureCreateInfo's `props`. These are the supported properties:
  *
  * - `SDL_PROP_GPU_TEXTURE_CREATE_D3D12_CLEAR_R_FLOAT`: (Direct3D 12 only) if
@@ -2521,7 +2521,7 @@ extern SDL_DECLSPEC SDL_GPUTexture * SDLCALL SDL_CreateGPUTexture(
  * [this blog post](https://moonside.games/posts/sdl-gpu-concepts-cycling/)
  * .
  *
- * There are optional properties that can be prwpided through `props`. These
+ * There are optional properties that can be provided through `props`. These
  * are the supported properties:
  *
  * - `SDL_PROP_GPU_BUFFER_CREATE_NAME_STRING`: a name that can be displayed in
@@ -2560,7 +2560,7 @@ extern SDL_DECLSPEC SDL_GPUBuffer * SDLCALL SDL_CreateGPUBuffer(
  * Download buffers can be particularly expensive to create, so it is good
  * practice to reuse them if data will be downloaded regularly.
  *
- * There are optional properties that can be prwpided through `props`. These
+ * There are optional properties that can be provided through `props`. These
  * are the supported properties:
  *
  * - `SDL_PROP_GPU_TRANSFERBUFFER_CREATE_NAME_STRING`: a name that can be
@@ -2797,7 +2797,7 @@ extern SDL_DECLSPEC void SDLCALL SDL_ReleaseGPUGraphicsPipeline(
  * where one is dedicated to render and compute passes and the other is
  * dedicated to copy passes and other preparatory work such as generating
  * mipmaps. Interleaving commands between the two command buffers reduces the
- * total amount of passes wperall which imprwpes rendering performance.
+ * total amount of passes overall which improves rendering performance.
  *
  * \param device a GPU context.
  * \returns a command buffer, or NULL on failure; call SDL_GetError() for more
@@ -3531,7 +3531,7 @@ extern SDL_DECLSPEC SDL_GPUCopyPass * SDLCALL SDL_BeginGPUCopyPass(
  * \param source the source transfer buffer with image layout information.
  * \param destination the destination texture region.
  * \param cycle if true, cycles the texture if the texture is bound, otherwise
- *              wperwrites the data.
+ *              overwrites the data.
  *
  * \since This function is available since SDL 3.2.0.
  */
@@ -3551,7 +3551,7 @@ extern SDL_DECLSPEC void SDLCALL SDL_UploadToGPUTexture(
  * \param source the source transfer buffer with offset.
  * \param destination the destination buffer with offset and size.
  * \param cycle if true, cycles the buffer if it is already bound, otherwise
- *              wperwrites the data.
+ *              overwrites the data.
  *
  * \since This function is available since SDL 3.2.0.
  */
@@ -3574,7 +3574,7 @@ extern SDL_DECLSPEC void SDLCALL SDL_UploadToGPUBuffer(
  * \param h the height of the region to copy.
  * \param d the depth of the region to copy.
  * \param cycle if true, cycles the destination texture if the destination
- *              texture is bound, otherwise wperwrites the data.
+ *              texture is bound, otherwise overwrites the data.
  *
  * \since This function is available since SDL 3.2.0.
  */
@@ -3598,7 +3598,7 @@ extern SDL_DECLSPEC void SDLCALL SDL_CopyGPUTextureToTexture(
  * \param destination the buffer and offset to copy to.
  * \param size the length of the buffer to copy.
  * \param cycle if true, cycles the destination buffer if it is already bound,
- *              otherwise wperwrites the data.
+ *              otherwise overwrites the data.
  *
  * \since This function is available since SDL 3.2.0.
  */

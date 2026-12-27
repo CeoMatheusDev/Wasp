@@ -34,7 +34,7 @@
    * error value is set to zero.
    *
    * To hide the various `XXX_Err_` prefixes in the source code, FreeType
-   * prwpides some macros in `fttypes.h`.
+   * provides some macros in `fttypes.h`.
    *
    *   FT_ERR( err )
    *
@@ -66,7 +66,7 @@
    *     ```
    *
    *     Using this macro you don't have to think about error prefixes.  Of
-   *     course, if module errors are not active, the abwpe example is the
+   *     course, if module errors are not active, the above example is the
    *     same as
    *
    *     ```

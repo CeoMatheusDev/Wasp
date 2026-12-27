@@ -214,10 +214,10 @@
       0,
       {NULL}
     }, {                                    /* 13 */
-      "Wperlapping Characters",
+      "Overlapping Characters",
       0,
       {
-        /* "Prevent Wperlap", */
+        /* "Prevent Overlap", */
         "Turns on the feature",
         NULL
       }

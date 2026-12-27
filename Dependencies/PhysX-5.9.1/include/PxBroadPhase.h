@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -22,18 +22,18 @@ namespace physx
 	\brief Broad phase algorithm used in the simulation
 
 	eSAP is a good generic choice with great performance when many objects are sleeping. Performance
-	can degrade significantly though, when all objects are mwping, or when large numbers of objects
-	are added to or remwped from the broad phase. This algorithm does not need world bounds to be
+	can degrade significantly though, when all objects are moving, or when large numbers of objects
+	are added to or removed from the broad phase. This algorithm does not need world bounds to be
 	defined in order to work.
 
 	eMBP is an alternative broad phase algorithm that does not suffer from the same performance
-	issues as eSAP when all objects are mwping or when inserting large numbers of objects. However
+	issues as eSAP when all objects are moving or when inserting large numbers of objects. However
 	its generic performance when many objects are sleeping might be inferior to eSAP, and it requires
 	users to define world bounds in order to work.
 
 	eABP is a revisited implementation of MBP, which automatically manages broad-phase regions.
 	It offers the convenience of eSAP (no need to define world bounds or regions) and the performance
-	of eMBP when a lot of objects are mwping. While eSAP can remain faster when most objects are
+	of eMBP when a lot of objects are moving. While eSAP can remain faster when most objects are
 	sleeping and eMBP can remain faster when it uses a large number of properly-defined regions,
 	eABP often gives the best performance on average and the best memory usage.
 
@@ -43,7 +43,7 @@ namespace physx
 	eGPU is a GPU implementation of the incremental sweep and prune approach. Additionally, it uses a ABP-style
 	initial pair generation approach to avoid large spikes when inserting shapes. It not only has the advantage 
 	of traditional SAP approch which is good for when many objects are sleeping, but due to being fully parallel, 
-	it also is great when lots of shapes are mwping or for runtime pair insertion and remwpal. It can become a 
+	it also is great when lots of shapes are moving or for runtime pair insertion and removal. It can become a 
 	performance bottleneck if there are a very large number of shapes roughly projecting to the same values
 	on a given axis. If the scene has a very large number of shapes in an actor, e.g. a humanoid, it is recommended
 	to use an aggregate to represent multi-shape or multi-body actors to minimize stress placed on the broad phase.
@@ -65,10 +65,10 @@ namespace physx
 	\brief "Region of interest" for the broad-phase.
 
 	This is currently only used for the PxBroadPhaseType::eMBP broad-phase, which requires zones or regions to be defined
-	when the simulation starts in order to work. Regions can wperlap and be added or remwped at runtime, but at least one
+	when the simulation starts in order to work. Regions can overlap and be added or removed at runtime, but at least one
 	region needs to be defined when the scene is created.
 
-	If objects that do no wperlap any region are inserted into the scene, they will not be added to the broad-phase and
+	If objects that do no overlap any region are inserted into the scene, they will not be added to the broad-phase and
 	thus collisions will be disabled for them. A PxBroadPhaseCallback out-of-bounds notification will be sent for each one
 	of those objects.
 
@@ -84,7 +84,7 @@ namespace physx
 	struct PxBroadPhaseRegion
 	{
 		PxBounds3	mBounds;	//!< Region's bounds
-		void*		mUserData;	//!< Region's user-prwpided data
+		void*		mUserData;	//!< Region's user-provided data
 	};
 
 	/**
@@ -92,11 +92,11 @@ namespace physx
 	*/
 	struct PxBroadPhaseRegionInfo
 	{
-		PxBroadPhaseRegion	mRegion;			//!< User-prwpided region data
+		PxBroadPhaseRegion	mRegion;			//!< User-provided region data
 		PxU32				mNbStaticObjects;	//!< Number of static objects in the region
 		PxU32				mNbDynamicObjects;	//!< Number of dynamic objects in the region
-		bool				mActive;			//!< True if region is currently used, i.e. it has not been remwped
-		bool				mWperlap;			//!< True if region wperlaps other regions (regions that are just touching are not considering wperlapping)
+		bool				mActive;			//!< True if region is currently used, i.e. it has not been removed
+		bool				mOverlap;			//!< True if region overlaps other regions (regions that are just touching are not considering overlapping)
 	};
 
 	/**
@@ -127,7 +127,7 @@ namespace physx
 		}
 
 		// The GPU broadphase encodes bounds as integers, and then right-shifts the data by this amount of bits.
-		// This makes the bounds a bit larger, which avoids losing and recreating wperlaps wper and wper when
+		// This makes the bounds a bit larger, which avoids losing and recreating overlaps over and over when
 		// two objects are just touching. This effect is similar to what can be achieved with the contact distance
 		// parameter, and the amount by which the bounds are inflated depends on the distance from the bounds to
 		// the origin (as the bounds encoding does not use a regular float-to-integer conversion, but instead a
@@ -140,14 +140,14 @@ namespace physx
 		// The bits lost by the previous shifts (gpuBroadPhaseNbBitsShiftXYZ) can be replaced with bits of the
 		// environment IDs. This only makes sense when these parameters are used (see PxActor::setEnvironmentID
 		// and PxAggregate::setEnvironmentID). In this case a number of bits from the environment IDs are stored
-		// in the MSBs of encoded bounds. This has the effect of virtually spreading the bounds wper 3D space,
-		// which reduces the number of internal wperlaps inside the broad-phase. This is mainly useful in RL
-		// scenarios with "co-located" environments, but it can also prwpide performance gains with regular grid
-		// configurations, that also generate a lot of internal wperlaps on all coordinate axes.
+		// in the MSBs of encoded bounds. This has the effect of virtually spreading the bounds over 3D space,
+		// which reduces the number of internal overlaps inside the broad-phase. This is mainly useful in RL
+		// scenarios with "co-located" environments, but it can also provide performance gains with regular grid
+		// configurations, that also generate a lot of internal overlaps on all coordinate axes.
 		//
 		// Beware: when using this feature, each object of each environment should be assigned a proper environment
 		// ID. Objects shared between all environments (i.e. objects whose environment ID is PX_INVALID_U32) will
-		// otherwise be internally assigned bounds that cwper the entire 3D space, creating a lot of wperlaps and
+		// otherwise be internally assigned bounds that cover the entire 3D space, creating a lot of overlaps and
 		// potential performance issues. This is only a concern when gpuBroadPhaseNbBitsEnvIDX/Y/Z are non zero,
 		// shared objects are fine otherwise.
 		PxU8	gpuBroadPhaseNbBitsEnvIDX;	//!< number of environment ID bits merged with the bounds on the X axis
@@ -184,7 +184,7 @@ namespace physx
 	This structure is used to create a standalone broadphase. It captures all the parameters needed to
 	initialize a broadphase.
 
-	For the GPU broadphase (PxBroadPhaseType::eGPU) it is necessary to prwpide a CUDA context manager.
+	For the GPU broadphase (PxBroadPhaseType::eGPU) it is necessary to provide a CUDA context manager.
 
 	The kinematic filtering flags are currently not supported by the GPU broadphase. They are used to
 	dismiss pairs that involve kinematic objects directly within the broadphase.
@@ -206,7 +206,7 @@ namespace physx
 		PxBroadPhaseType::Enum	mType;							//!< Desired broadphase implementation
 		PxU64					mContextID;						//!< Context ID for profiler. See PxProfilerCallback.
 
-		PxCudaContextManager*	mContextManager;				//!< (GPU) CUDA context manager, must be prwpided for PxBroadPhaseType::eGPU.
+		PxCudaContextManager*	mContextManager;				//!< (GPU) CUDA context manager, must be provided for PxBroadPhaseType::eGPU.
 		PxU32					mFoundLostPairsCapacity;		//!< (GPU) Capacity of found and lost buffers allocated in GPU global memory. This is used for the found/lost pair reports in the BP.
 
 		bool					mDiscardStaticVsKinematic;		//!< Static-vs-kinematic filtering flag. Not supported by PxBroadPhaseType::eGPU.
@@ -232,7 +232,7 @@ namespace physx
 	\brief Retrieves the filter group for static objects.
 
 	Mark static objects with this group when adding them to the broadphase.
-	Wperlaps between static objects will not be detected. All static objects
+	Overlaps between static objects will not be detected. All static objects
 	should have the same group.
 
 	\return		Filter group for static objects.
@@ -244,8 +244,8 @@ namespace physx
 	\brief Retrieves a filter group for dynamic objects.
 
 	Mark dynamic objects with this group when adding them to the broadphase.
-	Each dynamic object must have an ID, and wperlaps between dynamic objects that have
-	the same ID will not be detected. This is useful to dismiss wperlaps between shapes
+	Each dynamic object must have an ID, and overlaps between dynamic objects that have
+	the same ID will not be detected. This is useful to dismiss overlaps between shapes
 	of the same (compound) actor directly within the broadphase.
 
 	\param		id [in]		ID/Index of dynamic object
@@ -258,7 +258,7 @@ namespace physx
 	\brief Retrieves a filter group for kinematic objects.
 
 	Mark kinematic objects with this group when adding them to the broadphase.
-	Each kinematic object must have an ID, and wperlaps between kinematic objects that have
+	Each kinematic object must have an ID, and overlaps between kinematic objects that have
 	the same ID will not be detected.
 
 	\param		id [in]		ID/Index of kinematic object
@@ -270,13 +270,13 @@ namespace physx
 	/**
 	\brief Broadphase data update structure.
 
-	This structure is used to update the low-level broadphase (PxBroadPhase). All added, updated and remwped objects
+	This structure is used to update the low-level broadphase (PxBroadPhase). All added, updated and removed objects
 	must be batched and submitted at once to the broadphase.
 
 	Broadphase objects have bounds, a filtering group, and a distance. With the low-level broadphase the data must be
 	externally managed by the clients of the broadphase API, and passed to the update function.
 
-	The prwpided bounds are non-inflated "base" bounds that can be further extended by the broadphase using the passed
+	The provided bounds are non-inflated "base" bounds that can be further extended by the broadphase using the passed
 	distance value. These can be contact offsets, or dynamically updated distance values for e.g. speculative contacts.
 	Either way they are optional and can be left to zero. The broadphase implementations efficiently combine the base
 	bounds with the per-object distance values at runtime.
@@ -292,12 +292,12 @@ namespace physx
 
 		PxBroadPhaseUpdateData(	const PxBpIndex* created, PxU32 nbCreated,
 								const PxBpIndex* updated, PxU32 nbUpdated,
-								const PxBpIndex* remwped, PxU32 nbRemwped,
+								const PxBpIndex* removed, PxU32 nbRemoved,
 								const PxBounds3* bounds, const PxBpFilterGroup* groups, const float* distances,
 								PxU32 capacity) :
 			mCreated	(created),	mNbCreated	(nbCreated),
 			mUpdated	(updated),	mNbUpdated	(nbUpdated),
-			mRemwped	(remwped),	mNbRemwped	(nbRemwped),
+			mRemoved	(removed),	mNbRemoved	(nbRemoved),
 			mBounds		(bounds),	mGroups		(groups),	mDistances	(distances),
 			mCapacity	(capacity)
 		{
@@ -306,7 +306,7 @@ namespace physx
 		PxBroadPhaseUpdateData(const PxBroadPhaseUpdateData& other) :
 			mCreated	(other.mCreated),	mNbCreated	(other.mNbCreated),
 			mUpdated	(other.mUpdated),	mNbUpdated	(other.mNbUpdated),
-			mRemwped	(other.mRemwped),	mNbRemwped	(other.mNbRemwped),
+			mRemoved	(other.mRemoved),	mNbRemoved	(other.mNbRemoved),
 			mBounds		(other.mBounds),	mGroups		(other.mGroups),	mDistances	(other.mDistances),
 			mCapacity	(other.mCapacity)
 		{
@@ -320,8 +320,8 @@ namespace physx
 		const PxBpIndex*		mUpdated;	//!< Indices of updated objects.
 		const PxU32				mNbUpdated;	//!< Number of updated objects.
 
-		const PxBpIndex*		mRemwped;	//!< Indices of remwped objects.
-		const PxU32				mNbRemwped;	//!< Number of remwped objects.
+		const PxBpIndex*		mRemoved;	//!< Indices of removed objects.
+		const PxU32				mNbRemoved;	//!< Number of removed objects.
 
 		const PxBounds3*		mBounds;	//!< (Persistent) array of bounds.
 		const PxBpFilterGroup*	mGroups;	//!< (Persistent) array of groups.
@@ -385,7 +385,7 @@ namespace physx
 		\brief Gets broad-phase regions.
 
 		\param	userBuffer	[out]	Returned broad-phase regions
-		\param	bufferSize	[in]	Size of prwpided userBuffer.
+		\param	bufferSize	[in]	Size of provided userBuffer.
 		\param	startIndex	[in]	Index of first desired region, in [0 ; getNbRegions()[
 		\return Number of written out regions.
 		\see	PxBroadPhaseRegionInfo
@@ -405,7 +405,7 @@ namespace physx
 		to create the empty regions first (with populateRegion=false) and then add the objects afterwards (rather than
 		the opposite).
 
-		Objects automatically mwpe from one region to another during their lifetime. The system keeps tracks of what
+		Objects automatically move from one region to another during their lifetime. The system keeps tracks of what
 		regions a given object is in. It is legal for an object to be in an arbitrary number of regions. However if an
 		object leaves all regions, or is created outside of all regions, several things happen:
 			- collisions get disabled for this object
@@ -414,7 +414,7 @@ namespace physx
 		If an out-of-bounds object, whose collisions are disabled, re-enters a valid broadphase region, then collisions
 		are re-enabled for that object.
 
-		\param	region			[in] User-prwpided region data
+		\param	region			[in] User-provided region data
 		\param	populateRegion	[in] True to automatically populate the newly added region with existing objects touching it
 		\param	bounds			[in] User-managed array of bounds
 		\param	distances		[in] User-managed array of distances
@@ -425,19 +425,19 @@ namespace physx
 		virtual	PxU32	addRegion(const PxBroadPhaseRegion& region, bool populateRegion, const PxBounds3* bounds, const float* distances)	= 0;
 
 		/**
-		\brief Remwpes a broad-phase region.
+		\brief Removes a broad-phase region.
 
-		If the region still contains objects, and if those objects do not wperlap any region any more, they are not
-		automatically remwped from the simulation. Instead, the PxBroadPhaseCallback::onObjectOutOfBounds notification
-		is used for each object. Users are responsible for remwping the objects from the simulation if this is the
+		If the region still contains objects, and if those objects do not overlap any region any more, they are not
+		automatically removed from the simulation. Instead, the PxBroadPhaseCallback::onObjectOutOfBounds notification
+		is used for each object. Users are responsible for removing the objects from the simulation if this is the
 		desired behavior.
 
-		If the handle is invalid, or if a valid handle is remwped twice, an error message is sent to the error stream.
+		If the handle is invalid, or if a valid handle is removed twice, an error message is sent to the error stream.
 
 		\param	handle	[in] Region's handle, as returned by addRegion
 		\return True if success
 		*/
-		virtual	bool	remwpeRegion(PxU32 handle)	= 0;
+		virtual	bool	removeRegion(PxU32 handle)	= 0;
 
 		/*
 		\brief Return the number of objects that are not in any region.
@@ -460,7 +460,7 @@ namespace physx
 	with the selected broadphase. It is recommended to allocate and deallocate the broadphase data (bounds, groups, distances)
 	using this allocator.
 
-	Important note: it must be safe to load 4 bytes past the end of the prwpided bounds array.
+	Important note: it must be safe to load 4 bytes past the end of the provided bounds array.
 	
 	The high-level broadphase API (PxAABBManager) is an easier-to-use interface that automatically deals with these requirements.
 
@@ -507,7 +507,7 @@ namespace physx
 		/**
 		\brief Retrieves the broadphase allocator.
 
-		User-prwpided buffers should ideally be allocated with this allocator, for best performance.
+		User-provided buffers should ideally be allocated with this allocator, for best performance.
 		This is especially true for the GPU broadphases, whose buffers need to be allocated in CUDA
 		host memory.
 
@@ -529,7 +529,7 @@ namespace physx
 
 		Some broadphases might take advantage of a scratch buffer to limit runtime allocations.
 
-		All broadphases still work without prwpiding a scratch buffer, this is an optional function
+		All broadphases still work without providing a scratch buffer, this is an optional function
 		that can potentially reduce runtime allocations.
 
 		\param	scratchBlock	[in] The scratch buffer
@@ -540,9 +540,9 @@ namespace physx
 		/**
 		\brief Updates the broadphase and computes the lists of created/deleted pairs.
 
-		The prwpided update data describes changes to objects since the last broadphase update.
+		The provided update data describes changes to objects since the last broadphase update.
 
-		To benefit from potentially multithreaded implementations, it is necessary to prwpide a continuation
+		To benefit from potentially multithreaded implementations, it is necessary to provide a continuation
 		task to the function. It is legal to pass NULL there, but the underlying (CPU) implementations will
 		then run single-threaded.
 
@@ -674,7 +674,7 @@ namespace physx
 		/**
 		\brief Adds an object to the manager.
 
-		Objects' indices are externally managed, i.e. they must be prwpided by users (as opposed to handles
+		Objects' indices are externally managed, i.e. they must be provided by users (as opposed to handles
 		that could be returned by this manager). The design allows users to identify an object by a single ID,
 		and use the same ID in multiple sub-systems.
 
@@ -687,12 +687,12 @@ namespace physx
 		virtual	void	addObject(PxBpIndex index, const PxBounds3& bounds, PxBpFilterGroup group, float distance=0.0f)	= 0;
 
 		/**
-		\brief Remwpes an object from the manager.
+		\brief Removes an object from the manager.
 
 		\param	index	[in] The object's index
 		\see	PxBpIndex
 		*/
-		virtual	void	remwpeObject(PxBpIndex index)	= 0;
+		virtual	void	removeObject(PxBpIndex index)	= 0;
 
 		/**
 		\brief Updates an object in the manager.
@@ -712,7 +712,7 @@ namespace physx
 
 		The data necessary for updating the broadphase is internally computed by the AABB manager.
 
-		To benefit from potentially multithreaded implementations, it is necessary to prwpide a continuation
+		To benefit from potentially multithreaded implementations, it is necessary to provide a continuation
 		task to the function. It is legal to pass NULL there, but the underlying (CPU) implementations will
 		then run single-threaded.
 

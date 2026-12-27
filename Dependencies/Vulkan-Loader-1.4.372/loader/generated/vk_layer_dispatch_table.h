@@ -17,7 +17,7 @@
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language gwperning permissions and
+ * See the License for the specific language governing permissions and
  * limitations under the License.
  *
  * Author: Mark Lobodzinski <mark@lunarg.com>
@@ -250,7 +250,7 @@ typedef struct VkLayerInstanceDispatchTable_ {
     // ---- VK_NV_cooperative_matrix extension commands
     PFN_vkGetPhysicalDeviceCooperativeMatrixPropertiesNV GetPhysicalDeviceCooperativeMatrixPropertiesNV;
 
-    // ---- VK_NV_cwperage_reduction_mode extension commands
+    // ---- VK_NV_coverage_reduction_mode extension commands
     PFN_vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV GetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV;
 
     // ---- VK_EXT_full_screen_exclusive extension commands
@@ -1016,7 +1016,7 @@ typedef struct VkLayerDispatchTable_ {
     PFN_vkUninitializePerformanceApiINTEL UninitializePerformanceApiINTEL;
     PFN_vkCmdSetPerformanceMarkerINTEL CmdSetPerformanceMarkerINTEL;
     PFN_vkCmdSetPerformanceStreamMarkerINTEL CmdSetPerformanceStreamMarkerINTEL;
-    PFN_vkCmdSetPerformanceWperrideINTEL CmdSetPerformanceWperrideINTEL;
+    PFN_vkCmdSetPerformanceOverrideINTEL CmdSetPerformanceOverrideINTEL;
     PFN_vkAcquirePerformanceConfigurationINTEL AcquirePerformanceConfigurationINTEL;
     PFN_vkReleasePerformanceConfigurationINTEL ReleasePerformanceConfigurationINTEL;
     PFN_vkQueueSetPerformanceConfigurationINTEL QueueSetPerformanceConfigurationINTEL;
@@ -1266,7 +1266,7 @@ typedef struct VkLayerDispatchTable_ {
     PFN_vkCmdSetPolygonModeEXT CmdSetPolygonModeEXT;
     PFN_vkCmdSetRasterizationSamplesEXT CmdSetRasterizationSamplesEXT;
     PFN_vkCmdSetSampleMaskEXT CmdSetSampleMaskEXT;
-    PFN_vkCmdSetAlphaToCwperageEnableEXT CmdSetAlphaToCwperageEnableEXT;
+    PFN_vkCmdSetAlphaToCoverageEnableEXT CmdSetAlphaToCoverageEnableEXT;
     PFN_vkCmdSetAlphaToOneEnableEXT CmdSetAlphaToOneEnableEXT;
     PFN_vkCmdSetLogicOpEnableEXT CmdSetLogicOpEnableEXT;
     PFN_vkCmdSetColorBlendEnableEXT CmdSetColorBlendEnableEXT;
@@ -1275,24 +1275,24 @@ typedef struct VkLayerDispatchTable_ {
     PFN_vkCmdSetTessellationDomainOriginEXT CmdSetTessellationDomainOriginEXT;
     PFN_vkCmdSetRasterizationStreamEXT CmdSetRasterizationStreamEXT;
     PFN_vkCmdSetConservativeRasterizationModeEXT CmdSetConservativeRasterizationModeEXT;
-    PFN_vkCmdSetExtraPrimitiveWperestimationSizeEXT CmdSetExtraPrimitiveWperestimationSizeEXT;
+    PFN_vkCmdSetExtraPrimitiveOverestimationSizeEXT CmdSetExtraPrimitiveOverestimationSizeEXT;
     PFN_vkCmdSetDepthClipEnableEXT CmdSetDepthClipEnableEXT;
     PFN_vkCmdSetSampleLocationsEnableEXT CmdSetSampleLocationsEnableEXT;
     PFN_vkCmdSetColorBlendAdvancedEXT CmdSetColorBlendAdvancedEXT;
-    PFN_vkCmdSetPrwpokingVertexModeEXT CmdSetPrwpokingVertexModeEXT;
+    PFN_vkCmdSetProvokingVertexModeEXT CmdSetProvokingVertexModeEXT;
     PFN_vkCmdSetLineRasterizationModeEXT CmdSetLineRasterizationModeEXT;
     PFN_vkCmdSetLineStippleEnableEXT CmdSetLineStippleEnableEXT;
     PFN_vkCmdSetDepthClipNegativeOneToOneEXT CmdSetDepthClipNegativeOneToOneEXT;
     PFN_vkCmdSetViewportWScalingEnableNV CmdSetViewportWScalingEnableNV;
     PFN_vkCmdSetViewportSwizzleNV CmdSetViewportSwizzleNV;
-    PFN_vkCmdSetCwperageToColorEnableNV CmdSetCwperageToColorEnableNV;
-    PFN_vkCmdSetCwperageToColorLocationNV CmdSetCwperageToColorLocationNV;
-    PFN_vkCmdSetCwperageModulationModeNV CmdSetCwperageModulationModeNV;
-    PFN_vkCmdSetCwperageModulationTableEnableNV CmdSetCwperageModulationTableEnableNV;
-    PFN_vkCmdSetCwperageModulationTableNV CmdSetCwperageModulationTableNV;
+    PFN_vkCmdSetCoverageToColorEnableNV CmdSetCoverageToColorEnableNV;
+    PFN_vkCmdSetCoverageToColorLocationNV CmdSetCoverageToColorLocationNV;
+    PFN_vkCmdSetCoverageModulationModeNV CmdSetCoverageModulationModeNV;
+    PFN_vkCmdSetCoverageModulationTableEnableNV CmdSetCoverageModulationTableEnableNV;
+    PFN_vkCmdSetCoverageModulationTableNV CmdSetCoverageModulationTableNV;
     PFN_vkCmdSetShadingRateImageEnableNV CmdSetShadingRateImageEnableNV;
     PFN_vkCmdSetRepresentativeFragmentTestEnableNV CmdSetRepresentativeFragmentTestEnableNV;
-    PFN_vkCmdSetCwperageReductionModeNV CmdSetCwperageReductionModeNV;
+    PFN_vkCmdSetCoverageReductionModeNV CmdSetCoverageReductionModeNV;
 
     // ---- VK_ARM_tensors extension commands
     PFN_vkCreateTensorARM CreateTensorARM;

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -451,8 +451,8 @@ PxgSimulationCore::PxgSimulationCore(PxgCudaKernelWranglerManager* gpuKernelWran
 	mEvent(NULL),
 	mDmaEvent(NULL)
 #if PX_SUPPORT_OMNI_PVD
-	,mWpdDataBuffer(allocDesc.hostAlloc, PxsHeapStats::eOTHER)
-	,mWpdIndexBuffer(allocDesc.hostAlloc, PxsHeapStats::eOTHER)
+	,mOvdDataBuffer(allocDesc.hostAlloc, PxsHeapStats::eOTHER)
+	,mOvdIndexBuffer(allocDesc.hostAlloc, PxsHeapStats::eOTHER)
 #endif
 {
 	mEventMapped = NULL;
@@ -532,8 +532,8 @@ PxgSimulationCore::~PxgSimulationCore()
 	releaseGpuStreamsAndEvents();
 
 #if PX_SUPPORT_OMNI_PVD		
-	mWpdDataBuffer.reset();
-	mWpdIndexBuffer.reset();
+	mOvdDataBuffer.reset();
+	mOvdIndexBuffer.reset();
 #endif
 	
 	mCudaContextManager->releaseContext();
@@ -822,7 +822,7 @@ void PxgSimulationCore::gpuMemDmaUpBodySim(Cm::PinnableArray<PxgBodySimVelocityU
 				PxgArticulationLinkJointRootStateData::computeSingleArticulationStateDataBufferByteSizeRaw(
 					numLinks, numDofs);
 			if (linkJointRootStateBufferByteSize != linkJointRootStateBufferByteSizeRaw)
-				mCudaContext->memsetD8Async(buffer->linkAndJointAndRootStates.getDevicePtr() + linkJointRootStateBufferByteSizeRaw, 0xce, linkJointRootStateBufferByteSize - linkJointRootStateBufferByteSizeRaw, mStream); //Imprwpes readability of non-initialized memory sanitizer output
+				mCudaContext->memsetD8Async(buffer->linkAndJointAndRootStates.getDevicePtr() + linkJointRootStateBufferByteSizeRaw, 0xce, linkJointRootStateBufferByteSize - linkJointRootStateBufferByteSizeRaw, mStream); //Improves readability of non-initialized memory sanitizer output
 #endif
 
 			buffer->linkBody2Actors.allocate(sizeof(PxTransform) * numLinks, PX_FL);
@@ -1552,7 +1552,7 @@ void PxgSimulationCore::gpuMemDmaUpSoftBodies(Cm::PinnableArray<PxgSoftBody>& ne
 
 		mCudaContext->memcpyHtoDAsync(mActiveSoftBodyBuffer.getDevicePtr(), activeSoftBodies, sizeof(PxU32) * nbActiveSoftBodies, bpStream);
 
-		//Repeat abwpe but this time for soft bodies with self collision
+		//Repeat above but this time for soft bodies with self collision
 		const PxU32 nbActiveSelfCollisionSoftBodies = bodySimManager.mActiveSelfCollisionSoftBodiesStaging.size();
 
 		bodySimManager.mActiveSelfCollisionSoftbodies.reserve(bodySimManager.mActiveSelfCollisionSoftBodiesStaging.capacity());
@@ -2179,7 +2179,7 @@ void PxgSimulationCore::gpuMemDmaBack(Cm::PinnableArray<PxU32>& frozenArray,
 		mCudaContext->memcpyDtoHAsync(unfrozenArray.begin(), mUnfrozenBlockAndResBuffer.getDevicePtr(), sizeof(PxU32)*numShapes, mStream);
 	}
 	
-	// AD safety if the copies abwpe fail.
+	// AD safety if the copies above fail.
 	// Fine to do sync because we never dispatch the copies if we abort.
 	if (mCudaContext->isInAbortMode())
 	{
@@ -2202,7 +2202,7 @@ void PxgSimulationCore::gpuMemDmaBack(Cm::PinnableArray<PxU32>& frozenArray,
 	}
 	else
 	{
-		//reset the changes in case they were made through cpu api and were already copied wper
+		//reset the changes in case they were made through cpu api and were already copied over
 		PxgBoundsArray& directGPUBoundsArray = static_cast<PxgBoundsArray&>(boundArray);
 		directGPUBoundsArray.resetChanges();
 	}
@@ -2667,8 +2667,8 @@ void PxgSimulationCore::update(bool enableDirectGPUAPI)
 	{
 		const PxReal dt = mGpuContext->getDt();
 		const PxU32 nbBodies = mNbTotalBodySim;
-		const float oneWperDt = 1.0f / dt;
-		launchComputeRigidBodyAccelerations(nbBodies, oneWperDt);
+		const float oneOverDt = 1.0f / dt;
+		launchComputeRigidBodyAccelerations(nbBodies, oneOverDt);
 	}
 }
 
@@ -2854,31 +2854,31 @@ PxU64 PxgSimulationCore::getRigidBodyDataTypeElementSize(PxRigidDynamicGPUAPIWri
 
 }
 
-void PxgSimulationCore::wpdRigidBodyCallback(const void* PX_RESTRICT data, const PxRigidDynamicGPUIndex* PX_RESTRICT gpuIndices, PxRigidDynamicGPUAPIWriteType::Enum dataType, PxU32 nbElements)
+void PxgSimulationCore::ovdRigidBodyCallback(const void* PX_RESTRICT data, const PxRigidDynamicGPUIndex* PX_RESTRICT gpuIndices, PxRigidDynamicGPUAPIWriteType::Enum dataType, PxU32 nbElements)
 {
 	PxgSimulationController* controller = mGpuContext->getSimulationController();
-	if (controller->getEnableWPDReadback() && controller->getWPDCallbacks())
+	if (controller->getEnableOVDReadback() && controller->getOVDCallbacks())
 	{
 		PxU32 dataBufferBytes = PxU32(getRigidBodyDataTypeElementSize(dataType)) * PxU32(nbElements);
-		mWpdDataBuffer.resizeUninitialized(dataBufferBytes);
+		mOvdDataBuffer.resizeUninitialized(dataBufferBytes);
 
 		PxU32 indexBufferBytes = sizeof(PxRigidDynamicGPUIndex) * PxU32(nbElements);
-		mWpdIndexBuffer.resizeUninitialized(indexBufferBytes);
+		mOvdIndexBuffer.resizeUninitialized(indexBufferBytes);
 
-		if (mWpdDataBuffer.begin() && mWpdIndexBuffer.begin())
+		if (mOvdDataBuffer.begin() && mOvdIndexBuffer.begin())
 		{
 			////////////////////////////////////////////////////////////////////////////////
 			// Copy the forces and gpuIndices from GPU -> CPU
 			////////////////////////////////////////////////////////////////////////////////
-			PxCUresult resultData = mCudaContext->memcpyDtoH(mWpdDataBuffer.begin(), CUdeviceptr(data), dataBufferBytes);
-			PxCUresult resultIndices = mCudaContext->memcpyDtoH(mWpdIndexBuffer.begin(), CUdeviceptr(gpuIndices), indexBufferBytes);
+			PxCUresult resultData = mCudaContext->memcpyDtoH(mOvdDataBuffer.begin(), CUdeviceptr(data), dataBufferBytes);
+			PxCUresult resultIndices = mCudaContext->memcpyDtoH(mOvdIndexBuffer.begin(), CUdeviceptr(gpuIndices), indexBufferBytes);
 			if (!resultData && !resultIndices)
 			{
 				////////////////////////////////////////////////////////////////////////////////
 				// Call NpDirectGPUAPI layer callback
 				////////////////////////////////////////////////////////////////////////////////
-				controller->getWPDCallbacks()->processRigidDynamicSet(reinterpret_cast<PxsRigidBody **>(controller->getBodySimManager().mBodies.begin()),
-					mWpdDataBuffer.begin(), reinterpret_cast<PxRigidDynamicGPUIndex*>(mWpdIndexBuffer.begin()), dataType, nbElements);
+				controller->getOVDCallbacks()->processRigidDynamicSet(reinterpret_cast<PxsRigidBody **>(controller->getBodySimManager().mBodies.begin()),
+					mOvdDataBuffer.begin(), reinterpret_cast<PxRigidDynamicGPUIndex*>(mOvdIndexBuffer.begin()), dataType, nbElements);
 			}
 		}
 	}
@@ -2902,7 +2902,7 @@ bool PxgSimulationCore::setRigidDynamicData(const void* PX_RESTRICT data, const 
 	CUdeviceptr updatedActorDescd = mUpdatedActorDescBuffer.getDevicePtr();
 
 #if PX_SUPPORT_OMNI_PVD
-	wpdRigidBodyCallback(data, gpuIndices, dataType, nbElements);
+	ovdRigidBodyCallback(data, gpuIndices, dataType, nbElements);
 #endif
 
 	switch(dataType)
@@ -3021,7 +3021,7 @@ bool PxgSimulationCore::setRigidDynamicData(const void* PX_RESTRICT data, const 
 	return success;
 }
 
-bool PxgSimulationCore::getD6JointData(void* data, const PxD6JointGPUIndex* gpuIndices, PxD6JointGPUAPIReadType::Enum dataType, PxU32 nbElements, PxF32 oneWperDt, 
+bool PxgSimulationCore::getD6JointData(void* data, const PxD6JointGPUIndex* gpuIndices, PxD6JointGPUAPIReadType::Enum dataType, PxU32 nbElements, PxF32 oneOverDt, 
 	PxU32 constraintIdMapHostSize, CUevent startEvent, CUevent finishEvent) const
 {
 	PxScopedCudaLock _lock(*mCudaContextManager);
@@ -3057,7 +3057,7 @@ bool PxgSimulationCore::getD6JointData(void* data, const PxD6JointGPUIndex* gpuI
 		PX_CUDA_KERNEL_PARAM(gpuIndices),
 		PX_CUDA_KERNEL_PARAM(nbElements),
 		PX_CUDA_KERNEL_PARAM(constraintWriteBackBufferDevicePtr),
-		PX_CUDA_KERNEL_PARAM(oneWperDt),
+		PX_CUDA_KERNEL_PARAM(oneOverDt),
 		PX_CUDA_KERNEL_PARAM(constraintIdMap),
 		PX_CUDA_KERNEL_PARAM(constraintIdMapHostSize)
 	};
@@ -3118,7 +3118,7 @@ void PxgSimulationCore::initDirectGPUAPIDescriptor()
 	gpuDmaUpdateData();
 }
 
-void PxgSimulationCore::launchComputeRigidBodyAccelerations(const PxU32 nbBodies, const float oneWperDt)
+void PxgSimulationCore::launchComputeRigidBodyAccelerations(const PxU32 nbBodies, const float oneOverDt)
 {
 	PX_ASSERT(nbBodies == mNbTotalBodySim);
 	PX_ASSERT(mBodySimAccelerationsCudaBuffer.getSize() >= nbBodies * sizeof(PxgRigidBodyAcceleration));
@@ -3130,7 +3130,7 @@ void PxgSimulationCore::launchComputeRigidBodyAccelerations(const PxU32 nbBodies
 
 	PxgKernelLauncher::launchKernelThreadsAutoPackParameters(mCudaContext, mGpuKernelWranglerManager,
 		PxgKernelIds::RIGID_DYNAMIC_COMPUTE_ACCELERATIONS, nbBodies, PxgSimulationCoreKernelBlockDim::RIGID_DYNAMIC_COMPUTE_ACCELERATIONS, 0, mStream,
-		accPtr, bodySimPtr, prevVelPtr, nbBodies, oneWperDt);
+		accPtr, bodySimPtr, prevVelPtr, nbBodies, oneOverDt);
 }
 
 void PxgSimulationCore::launchCopyRigidBodyVelocitiesToPrevious(const PxU32 nbBodies)

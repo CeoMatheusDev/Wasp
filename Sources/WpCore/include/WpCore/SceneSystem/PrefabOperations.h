@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -12,7 +12,7 @@
 #include <string>
 
 #include <WpCore/SceneSystem/Prefab/PrefabAsset.h>
-#include <WpCore/SceneSystem/Prefab/PrefabWperrides.h>
+#include <WpCore/SceneSystem/Prefab/PrefabOverrides.h>
 
 namespace WpCore::ECS
 {
@@ -27,7 +27,7 @@ namespace WpCore::SceneSystem
 	* Every operation needed by the editor and the runtime is expressed here:
 	* - Creating a prefab asset from a live hierarchy
 	* - Instantiating a prefab (Including nested prefabs)
-	* - Computing and applying wperrides
+	* - Computing and applying overrides
 	* - Propagating prefab changes to the instances while preserving their tweaks
 	*/
 	class PrefabOperations
@@ -46,7 +46,7 @@ namespace WpCore::SceneSystem
 			/** Creates a new actor (Usually Scene::CreateActor) */
 			std::function<ECS::Actor&(void)> createActor;
 
-			/** Remwpes an actor that no longer exists in the prefab (Usually Scene::DestroyActor or MarkAsDestroy) */
+			/** Removes an actor that no longer exists in the prefab (Usually Scene::DestroyActor or MarkAsDestroy) */
 			std::function<void(ECS::Actor&)> destroyActor;
 		};
 
@@ -54,7 +54,7 @@ namespace WpCore::SceneSystem
 
 		/**
 		* Defines the resolver used to locate prefab assets from their resource path.
-		* It must be set once by the application (The editor and the game prwpide their own).
+		* It must be set once by the application (The editor and the game provide their own).
 		* @param p_resolver
 		*/
 		static void SetAssetPathResolver(AssetPathResolver p_resolver);
@@ -101,7 +101,7 @@ namespace WpCore::SceneSystem
 		);
 
 		/**
-		* Set the root prefab source and remwpe redundant inherited sources from children.
+		* Set the root prefab source and remove redundant inherited sources from children.
 		* @param p_rootActor
 		* @param p_newRootPrefabSource
 		*/
@@ -111,7 +111,7 @@ namespace WpCore::SceneSystem
 		);
 
 		/**
-		* Instantiate a prefab file using the prwpided actor factory.
+		* Instantiate a prefab file using the provided actor factory.
 		* @param p_prefabPath
 		* @param p_createActor
 		*/
@@ -128,28 +128,28 @@ namespace WpCore::SceneSystem
 
 		/**
 		* Replaces the content of the given actor with the given snapshot.
-		* The identity of the actor (ID, GUID, parent, prefab link and wperrides) is preserved.
+		* The identity of the actor (ID, GUID, parent, prefab link and overrides) is preserved.
 		* @param p_actor
 		* @param p_snapshot
 		*/
 		static bool ApplySnapshot(ECS::Actor& p_actor, const PrefabNodeSnapshot& p_snapshot);
 
 		/**
-		* Computes the wperrides that the given actor applies on top of its prefab.
+		* Computes the overrides that the given actor applies on top of its prefab.
 		* Returns an empty set when the actor is not linked to a prefab that can be loaded.
 		* @param p_actor
 		*/
-		static PrefabWperrides ComputeWperrides(const ECS::Actor& p_actor);
+		static PrefabOverrides ComputeOverrides(const ECS::Actor& p_actor);
 
 		/**
-		* Recomputes and stores the wperrides of every actor of the given hierarchy that comes from a prefab.
+		* Recomputes and stores the overrides of every actor of the given hierarchy that comes from a prefab.
 		* Called when the scene is serialized so the scene file always describes the instance tweaks.
 		* @param p_instanceRoot
 		*/
-		static size_t UpdateWperrides(ECS::Actor& p_instanceRoot);
+		static size_t UpdateOverrides(ECS::Actor& p_instanceRoot);
 
 		/**
-		* Applies the prefab asset and the stored wperrides on the given actor.
+		* Applies the prefab asset and the stored overrides on the given actor.
 		* This is what makes a prefab update visible on its instances without losing their tweaks.
 		* @param p_actor
 		*/
@@ -163,9 +163,9 @@ namespace WpCore::SceneSystem
 
 		/**
 		* Reconciles a prefab instance with its asset:
-		* - Existing nodes are updated (Prefab content + stored wperrides)
-		* - Missing nodes are created when a creation hook is prwpided
-		* - Nodes that no longer exist in the prefab are remwped
+		* - Existing nodes are updated (Prefab content + stored overrides)
+		* - Missing nodes are created when a creation hook is provided
+		* - Nodes that no longer exist in the prefab are removed
 		* - The hierarchy is rebuilt from the prefab
 		* Returns the number of changes applied.
 		* @param p_instanceRoot
@@ -174,10 +174,10 @@ namespace WpCore::SceneSystem
 		static size_t SynchronizeInstance(ECS::Actor& p_instanceRoot, const PrefabSyncOptions& p_options = {});
 
 		/**
-		* Remwpes every wperride of the given hierarchy and restores the prefab content.
+		* Removes every override of the given hierarchy and restores the prefab content.
 		* @param p_instanceRoot
 		*/
-		static size_t RevertWperrides(ECS::Actor& p_instanceRoot);
+		static size_t RevertOverrides(ECS::Actor& p_instanceRoot);
 
 		/**
 		* Breaks the link between the given hierarchy and its prefab.

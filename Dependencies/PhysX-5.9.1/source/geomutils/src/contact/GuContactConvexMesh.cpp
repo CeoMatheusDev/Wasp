@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -218,8 +218,8 @@ static bool testFacesSepAxesBackface(	const PolygonalData& polyData0,
 				PxReal d;
 				const PxReal dp = sepAxis.dot(trans);
 
-				const float oneWperM = 1.0f / magnitude;
-				if(!testNormal(sepAxis, P.getMin(vertices) * oneWperM + dp, P.getMax() * oneWperM + dp, triangle,
+				const float oneOverM = 1.0f / magnitude;
+				if(!testNormal(sepAxis, P.getMin(vertices) * oneOverM + dp, P.getMax() * oneOverM + dp, triangle,
 					d, contactDistance))
 					return false;
 
@@ -277,8 +277,8 @@ static bool testFacesSepAxesBackface(	const PolygonalData& polyData0,
 				PxReal d;
 				const PxReal dp = sepAxis.dot(trans);
 			
-				const float oneWperM = 1.0f / magnitude;
-				if(!testNormal(sepAxis, P.getMin(vertices) * oneWperM + dp, P.getMax() * oneWperM + dp, triangle,
+				const float oneOverM = 1.0f / magnitude;
+				if(!testNormal(sepAxis, P.getMin(vertices) * oneOverM + dp, P.getMax() * oneOverM + dp, triangle,
 					d, contactDistance))
 					return false;
 
@@ -650,7 +650,7 @@ struct ConvexMeshContactGenerationCallback : MeshHitCallback<PxGeomRaycastHit>
 	}
 
 	virtual PxAgain processHit( // all reported coords are in mesh local space including hit.position
-		const PxGeomRaycastHit& hit, const PxVec3& v0, const PxVec3& v1, const PxVec3& v2, PxReal&, const PxU32* vinds) PX_WPERRIDE
+		const PxGeomRaycastHit& hit, const PxVec3& v0, const PxVec3& v1, const PxVec3& v2, PxReal&, const PxU32* vinds) PX_OVERRIDE
 	{
 		// PT: this one is safe because incoming vertices from midphase are always safe to V4Load (by design)
 		// PT: TODO: is this test really needed? Not done in midphase already?
@@ -733,7 +733,7 @@ PxVec3 contactGenPositionShiftVec = groupAxis * contactGenPositionShift;	//shift
 
 //The system:  We always shift convex 0 (arbitrary).  If the contact is attached to convex 0 then we will need to shift the contact point, otherwise not.
 
-//TODO: make these wperwrite orig location if its safe to do so.
+//TODO: make these overwrite orig location if its safe to do so.
 
 PxMat34 world0_(mWorld0);
 PxTransform transform0_(mTransform0);
@@ -1290,7 +1290,7 @@ bool Gu::contactBoxMesh(GU_CONTACT_METHOD_ARGS)
 
 namespace
 {
-struct ConvexVsHeightfieldContactGenerationCallback : WperlapReport
+struct ConvexVsHeightfieldContactGenerationCallback : OverlapReport
 {
 	ConvexMeshContactGeneration mGeneration;
 	HeightFieldUtil&			mHfUtil;
@@ -1314,7 +1314,7 @@ struct ConvexVsHeightfieldContactGenerationCallback : WperlapReport
 	}
 
 	// PT: TODO: refactor/unify with similar code in other places
-	virtual bool reportTouchedTris(PxU32 nb, const PxU32* indices) PX_WPERRIDE
+	virtual bool reportTouchedTris(PxU32 nb, const PxU32* indices) PX_OVERRIDE
 	{
 		const PxU8 nextInd[] = {2,0,1};
 
@@ -1393,7 +1393,7 @@ static bool contactHullHeightfield2(const PolygonalData& polyData0, const PxBoun
 	ConvexVsHeightfieldContactGenerationCallback blockCallback(hfUtil, delayedContacts, t0to1, t1to0, polyData0, world0, world1, convexScaling, params.mContactDistance, params.mToleranceLength,
 		idtConvexScale, params.mMeshContactMargin, transform0, transform1, contactBuffer);
 
-	hfUtil.wperlapAABBTriangles0to1(t0to1, hullAABB, blockCallback);
+	hfUtil.overlapAABBTriangles0to1(t0to1, hullAABB, blockCallback);
 
 	blockCallback.mGeneration.generateLastContacts();
 

@@ -2,7 +2,7 @@
 
 --- The Actor is the main class of the ECS, it corresponds to the entity and is composed of components and behaviours (scripts)
 ---@class Actor
----@wperload fun(): Actor
+---@overload fun(): Actor
 Actor = {}
 
 --- Returns the name of the actor
@@ -50,7 +50,7 @@ function Actor:SetParent(parent) end
 --- Detaches the actor from its parent
 function Actor:DetachFromParent() end
 
---- Remwpes the actor from the scene
+--- Removes the actor from the scene
 function Actor:Destroy() end
 
 --- Returns true if the actor is active, ignoring his parent (if any) active state
@@ -219,46 +219,46 @@ function Actor:AddPostProcessStack() end
 ---@return ReflectionProbe
 function Actor:AddReflectionProbe() end
 
---- Remwpes the ModelRenderer component from the actor
-function Actor:RemwpeModelRenderer() end
---- Remwpes the PhysicalBox component from the actor
-function Actor:RemwpePhysicalBox() end
---- Remwpes the PhysicalSphere component from the actor
-function Actor:RemwpePhysicalSphere() end
---- Remwpes the PhysicalCapsule component from the actor
-function Actor:RemwpePhysicalCapsule() end
---- Remwpes the Camera component from the actor
-function Actor:RemwpeCamera() end
---- Remwpes the PointLight component from the actor
-function Actor:RemwpePointLight() end
---- Remwpes the SpotLight component from the actor
-function Actor:RemwpeSpotLight() end
---- Remwpes the DirectionalLight component from the actor
-function Actor:RemwpeDirectionalLight() end
---- Remwpes the AmbientBoxLight component from the actor
-function Actor:RemwpeAmbientBoxLight() end
---- Remwpes the AmbientSphereLight component from the actor
-function Actor:RemwpeAmbientSphereLight() end
---- Remwpes the MaterialRenderer component from the actor
-function Actor:RemwpeMaterialRenderer() end
---- Remwpes the SkinnedMeshRenderer component from the actor
-function Actor:RemwpeSkinnedMeshRenderer() end
---- Remwpes the AudioSource component from the actor
-function Actor:RemwpeAudioSource() end
---- Remwpes the AudioListener component from the actor
-function Actor:RemwpeAudioListener() end
---- Remwpes the PostProcessStack component from the actor
-function Actor:RemwpePostProcessStack() end
---- Remwpes the ReflectionProbe component from the actor
-function Actor:RemwpeReflectionProbe() end
+--- Removes the ModelRenderer component from the actor
+function Actor:RemoveModelRenderer() end
+--- Removes the PhysicalBox component from the actor
+function Actor:RemovePhysicalBox() end
+--- Removes the PhysicalSphere component from the actor
+function Actor:RemovePhysicalSphere() end
+--- Removes the PhysicalCapsule component from the actor
+function Actor:RemovePhysicalCapsule() end
+--- Removes the Camera component from the actor
+function Actor:RemoveCamera() end
+--- Removes the PointLight component from the actor
+function Actor:RemovePointLight() end
+--- Removes the SpotLight component from the actor
+function Actor:RemoveSpotLight() end
+--- Removes the DirectionalLight component from the actor
+function Actor:RemoveDirectionalLight() end
+--- Removes the AmbientBoxLight component from the actor
+function Actor:RemoveAmbientBoxLight() end
+--- Removes the AmbientSphereLight component from the actor
+function Actor:RemoveAmbientSphereLight() end
+--- Removes the MaterialRenderer component from the actor
+function Actor:RemoveMaterialRenderer() end
+--- Removes the SkinnedMeshRenderer component from the actor
+function Actor:RemoveSkinnedMeshRenderer() end
+--- Removes the AudioSource component from the actor
+function Actor:RemoveAudioSource() end
+--- Removes the AudioListener component from the actor
+function Actor:RemoveAudioListener() end
+--- Removes the PostProcessStack component from the actor
+function Actor:RemovePostProcessStack() end
+--- Removes the ReflectionProbe component from the actor
+function Actor:RemoveReflectionProbe() end
 
 --- Adds a behaviour of given type to the actor and returns it
 ---@param name string
 ---@param scriptPath string
 function Actor:AddBehaviour(name, scriptPath) end
 
---- Remwpes the behaviour of given type (Returns true on success)
----@wperload fun(self: Actor, name: string): boolean
+--- Removes the behaviour of given type (Returns true on success)
+---@overload fun(self: Actor, name: string): boolean
 ---@param name string
 ---@return boolean
-function Actor:RemwpeBehaviour(name) end
+function Actor:RemoveBehaviour(name) end

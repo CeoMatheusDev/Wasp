@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -29,7 +29,7 @@ namespace
 		{ ".wpprefab", WpCore::AssetSystem::EAssetType::PREFAB,      true  },
 		{ ".wpmat",    WpCore::AssetSystem::EAssetType::MATERIAL,    true  },
 		{ ".wpfx",     WpCore::AssetSystem::EAssetType::SHADER,      true  },
-		{ ".wpanim",   WpCore::AssetSystem::EAssetType::ANIMATION,   true  },
+		{ ".ovanim",   WpCore::AssetSystem::EAssetType::ANIMATION,   true  },
 		{ ".lua",      WpCore::AssetSystem::EAssetType::SCRIPT,      true  },
 		{ ".glsl",     WpCore::AssetSystem::EAssetType::SHADER_PART, true  },
 		{ ".vert",     WpCore::AssetSystem::EAssetType::SHADER_PART, true  },

@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -37,6 +37,6 @@ namespace WpRendering::Resources::Parsers
 			std::vector<Resources::EmbeddedTextureData>& p_embeddedTextures,
 			EModelParserFlags p_parserFlags,
 			bool p_generateEmbeddedAssets
-		) wperride;
+		) override;
 	};
 }

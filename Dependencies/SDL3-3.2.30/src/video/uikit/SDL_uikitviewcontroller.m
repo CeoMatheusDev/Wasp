@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -130,13 +130,13 @@ static void SDLCALL SDL_HideHomeIndicatorHintChanged(void *userdata, const char 
 #endif
 
 #ifdef SDL_PLATFORM_TVOS
-    SDL_RemwpeHintCallback(SDL_HINT_APPLE_TV_CONTROLLER_UI_EVENTS,
+    SDL_RemoveHintCallback(SDL_HINT_APPLE_TV_CONTROLLER_UI_EVENTS,
                         SDL_AppleTVControllerUIHintChanged,
                         (__bridge void *)self);
 #endif
 
 #ifndef SDL_PLATFORM_TVOS
-    SDL_RemwpeHintCallback(SDL_HINT_IOS_HIDE_HOME_INDICATOR,
+    SDL_RemoveHintCallback(SDL_HINT_IOS_HIDE_HOME_INDICATOR,
                         SDL_HideHomeIndicatorHintChanged,
                         (__bridge void *)self);
 #endif
@@ -364,17 +364,17 @@ static void SDLCALL SDL_HideHomeIndicatorHintChanged(void *userdata, const char 
 {
     NSNotificationCenter *center = [NSNotificationCenter defaultCenter];
 #ifndef SDL_PLATFORM_TVOS
-    [center remwpeObserver:self
+    [center removeObserver:self
                       name:UIKeyboardWillShowNotification
                     object:nil];
-    [center remwpeObserver:self
+    [center removeObserver:self
                       name:UIKeyboardWillHideNotification
                     object:nil];
-    [center remwpeObserver:self
+    [center removeObserver:self
                       name:UIKeyboardDidHideNotification
                     object:nil];
 #endif
-    [center remwpeObserver:self
+    [center removeObserver:self
                       name:UITextFieldTextDidChangeNotification
                     object:nil];
 }
@@ -471,7 +471,7 @@ static void SDLCALL SDL_HideHomeIndicatorHintChanged(void *userdata, const char 
 
     // the text field needs to be re-added to the view in order to update correctly.
     UIView *superview = textField.superview;
-    [textField remwpeFromSuperview];
+    [textField removeFromSuperview];
     [superview addSubview:textField];
 
     if (SDL_TextInputActive(window)) {
@@ -558,7 +558,7 @@ static void SDLCALL SDL_HideHomeIndicatorHintChanged(void *userdata, const char 
         NSUInteger compareLength = SDL_min(textField.text.length, committedText.length);
         NSUInteger matchLength;
 
-        // Backspace wper characters that are no longer in the string
+        // Backspace over characters that are no longer in the string
         for (matchLength = 0; matchLength < compareLength; ++matchLength) {
             if ([committedText characterAtIndex:matchLength] != [textField.text characterAtIndex:matchLength]) {
                 break;

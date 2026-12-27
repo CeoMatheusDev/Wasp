@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -64,8 +64,8 @@ namespace Gu
 	};
 
 	typedef		HitCode		(*MeshRayCallback)			(void* userData, const PxVec3& p0, const PxVec3& p1, const PxVec3& p2, PxU32 triangleIndex, float dist, float u, float v);
-	typedef		bool		(*MeshWperlapCallback)		(void* userData, const PxVec3& p0, const PxVec3& p1, const PxVec3& p2, PxU32 triangleIndex, const PxU32* vertexIndices);
-	typedef		bool		(*TetMeshWperlapCallback)	(void* userData, const PxVec3& p0, const PxVec3& p1, const PxVec3& p2, const PxVec3& p3, PxU32 tetIndex, const PxU32* vertexIndices);
+	typedef		bool		(*MeshOverlapCallback)		(void* userData, const PxVec3& p0, const PxVec3& p1, const PxVec3& p2, PxU32 triangleIndex, const PxU32* vertexIndices);
+	typedef		bool		(*TetMeshOverlapCallback)	(void* userData, const PxVec3& p0, const PxVec3& p1, const PxVec3& p2, const PxVec3& p3, PxU32 tetIndex, const PxU32* vertexIndices);
 	typedef		bool		(*MeshSweepCallback)		(void* userData, const PxVec3& p0, const PxVec3& p1, const PxVec3& p2, PxU32 triangleIndex, /*const PxU32* vertexIndices,*/ float& dist);
 	typedef		bool		(*SweepUnlimitedCallback)	(void* userData, const SweepHit& hit);
 
@@ -160,7 +160,7 @@ namespace Gu
 	}
 
 #ifdef GU_BV4_USE_SLABS
-	// PT: this class mwped here to make things compile with pedantic compilers.
+	// PT: this class moved here to make things compile with pedantic compilers.
 
 	// PT: now duplicated because not easy to do otherwise
 
@@ -374,7 +374,7 @@ namespace Gu
 			}
 			else
 			{
-				// PT: TODO: we shouldn't compute impact in world space, and in fact mwping this to local space is necessary if we want to reuse this for box-sweeps (TA34704)
+				// PT: TODO: we shouldn't compute impact in world space, and in fact moving this to local space is necessary if we want to reuse this for box-sweeps (TA34704)
 				PxTrianglePadded WP;
 				if(worldm)
 				{

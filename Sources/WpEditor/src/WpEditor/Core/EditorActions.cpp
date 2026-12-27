@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -257,7 +257,7 @@ namespace
 		field->SetText(p_value.c_str());
 	}
 
-	void RemwpeActorComponentsAndBehaviours(WpCore::ECS::Actor& p_actor)
+	void RemoveActorComponentsAndBehaviours(WpCore::ECS::Actor& p_actor)
 	{
 		const auto components = p_actor.GetComponents();
 
@@ -265,7 +265,7 @@ namespace
 		{
 			if (!dynamic_cast<WpCore::ECS::Components::CTransform*>(component.get()))
 			{
-				p_actor.RemwpeComponent(*component);
+				p_actor.RemoveComponent(*component);
 			}
 		}
 
@@ -273,11 +273,11 @@ namespace
 
 		for (const auto& behaviourName : behaviourNames)
 		{
-			p_actor.RemwpeBehaviour(behaviourName);
+			p_actor.RemoveBehaviour(behaviourName);
 		}
 	}
 
-	void WperwriteActorFromPrefabTemplate(
+	void OverwriteActorFromPrefabTemplate(
 		WpCore::ECS::Actor& p_targetActor,
 		WpCore::ECS::Actor& p_templateActor,
 		const std::unordered_map<uint64_t, uint64_t>& p_guidRemap,
@@ -306,7 +306,7 @@ namespace
 		const auto previousLocalRotation = p_targetActor.transform.GetLocalRotation();
 		const auto previousLocalScale = p_targetActor.transform.GetLocalScale();
 
-		RemwpeActorComponentsAndBehaviours(p_targetActor);
+		RemoveActorComponentsAndBehaviours(p_targetActor);
 		p_targetActor.OnDeserialize(doc, actorNode);
 
 		if (p_preserveName)
@@ -347,14 +347,14 @@ namespace
 	}
 
 	template<typename TResourceManager, typename TAssetNameValidator>
-	void MwpeEmbeddedResourcesForRenamedModel(
+	void MoveEmbeddedResourcesForRenamedModel(
 		TResourceManager& p_resourceManager,
 		const std::string& p_previousModelPath,
 		const std::string& p_newModelPath,
 		TAssetNameValidator p_validateAssetName
 	)
 	{
-		std::vector<std::pair<std::string, std::string>> mwpes;
+		std::vector<std::pair<std::string, std::string>> moves;
 
 		for (const auto& [resourcePath, resource] : p_resourceManager.GetResources())
 		{
@@ -371,12 +371,12 @@ namespace
 				continue;
 			}
 
-			mwpes.emplace_back(resourcePath.string(), p_newModelPath + ":" + embeddedPath->assetName);
+			moves.emplace_back(resourcePath.string(), p_newModelPath + ":" + embeddedPath->assetName);
 		}
 
-		for (const auto& [oldPath, newPath] : mwpes)
+		for (const auto& [oldPath, newPath] : moves)
 		{
-			if (!p_resourceManager.MwpeResource(oldPath, newPath))
+			if (!p_resourceManager.MoveResource(oldPath, newPath))
 			{
 				continue;
 			}
@@ -388,9 +388,9 @@ namespace
 		}
 	}
 
-	void MwpeAllEmbeddedResourcesForRenamedModel(const std::string& p_previousModelPath, const std::string& p_newModelPath)
+	void MoveAllEmbeddedResourcesForRenamedModel(const std::string& p_previousModelPath, const std::string& p_newModelPath)
 	{
-		MwpeEmbeddedResourcesForRenamedModel(
+		MoveEmbeddedResourcesForRenamedModel(
 			WpCore::Global::ServiceLocator::Get<WpCore::ResourceManagement::MaterialManager>(),
 			p_previousModelPath,
 			p_newModelPath,
@@ -400,7 +400,7 @@ namespace
 			}
 		);
 
-		MwpeEmbeddedResourcesForRenamedModel(
+		MoveEmbeddedResourcesForRenamedModel(
 			WpCore::Global::ServiceLocator::Get<WpCore::ResourceManagement::TextureManager>(),
 			p_previousModelPath,
 			p_newModelPath,
@@ -430,12 +430,12 @@ WpEditor::Core::EditorActions::EditorActions(Context& p_context, PanelsManager& 
 	m_context(p_context), 
 	m_panelsManager(p_panelsManager)
 {
-	WpCore::Global::ServiceLocator::Prwpide<WpEditor::Core::EditorActions>(*this);
+	WpCore::Global::ServiceLocator::Provide<WpEditor::Core::EditorActions>(*this);
 
 	WpCore::Helpers::GUIHelpers::SetFileItemBuilder(
 		[](WpTools::Utils::PathParser::EFileType p_type, std::function<void(std::string)> p_callback, bool p_searchProject, bool p_searchEngine) {
 			WpCore::Helpers::GUIHelpers::PickerItemList items;
-			WpEditor::Helpers::PickerHelpers::AddFileItems(items, p_type, std::mwpe(p_callback), p_searchProject, p_searchEngine);
+			WpEditor::Helpers::PickerHelpers::AddFileItems(items, p_type, std::move(p_callback), p_searchProject, p_searchEngine);
 			return items;
 		}
 	);
@@ -535,7 +535,7 @@ void WpEditor::Core::EditorActions::SaveAs()
 	WpWindowing::Dialogs::SaveFileDialog dialog("New Scene");
 	const auto initialPath = m_context.projectAssetsPath / "New Scene";
 	dialog.SetInitialDirectory(initialPath.string());
-	dialog.DefineExtension("Wperload Scene", ".wpscene");
+	dialog.DefineExtension("WaspEngine Scene", ".wpscene");
 	dialog.Show();
 
 	if (dialog.HasSucceeded())
@@ -611,7 +611,7 @@ void WpEditor::Core::EditorActions::Build(bool p_autoRun, bool p_tempFolder)
 
 		try
 		{
-			std::filesystem::remwpe_all(destinationFolder);
+			std::filesystem::remove_all(destinationFolder);
 		}
 		catch (std::filesystem::filesystem_error error)
 		{
@@ -826,7 +826,7 @@ void WpEditor::Core::EditorActions::ExecuteDelayedActions()
 			p_element.second();
 	});
 
-	m_delayedActions.erase(std::remwpe_if(m_delayedActions.begin(), m_delayedActions.end(), [](std::pair<uint32_t, std::function<void()>> & p_element)
+	m_delayedActions.erase(std::remove_if(m_delayedActions.begin(), m_delayedActions.end(), [](std::pair<uint32_t, std::function<void()>> & p_element)
 	{
 		return p_element.first == 0;
 	}), m_delayedActions.end());
@@ -1214,7 +1214,7 @@ bool WpEditor::Core::EditorActions::ApplyActorToPrefab(WpCore::ECS::Actor& p_act
 		return false;
 	}
 
-	/* The prefab now contains the instance content: instances are no longer wperridden */
+	/* The prefab now contains the instance content: instances are no longer overridden */
 	WpCore::SceneSystem::PrefabOperations::SetRootPrefabSourceAndNormalizeChildren(
 		*prefabInstanceRoot,
 		prefabInstanceRoot->GetPrefabSource()
@@ -1227,7 +1227,7 @@ bool WpEditor::Core::EditorActions::ApplyActorToPrefab(WpCore::ECS::Actor& p_act
 
 	for (auto* actor : instanceActors)
 	{
-		actor->ClearPrefabWperrides();
+		actor->ClearPrefabOverrides();
 	}
 
 	WPLOG_INFO("Applied \"" + p_actor.GetName() + "\" to prefab: " + realPath);
@@ -1244,7 +1244,7 @@ bool WpEditor::Core::EditorActions::RevertActorToPrefab(WpCore::ECS::Actor& p_ac
 		return false;
 	}
 
-	/* Reverting means dropping every instance wperride, then reconciling
+	/* Reverting means dropping every instance override, then reconciling
 	   the hierarchy with the prefab asset (Content, structure and names). */
 	std::vector<WpCore::ECS::Actor*> instanceActors{ prefabInstanceRoot };
 	prefabInstanceRoot->ForEachChildRecursive([&instanceActors](WpCore::ECS::Actor& p_child) {
@@ -1253,7 +1253,7 @@ bool WpEditor::Core::EditorActions::RevertActorToPrefab(WpCore::ECS::Actor& p_ac
 
 	for (auto* actor : instanceActors)
 	{
-		actor->ClearPrefabWperrides();
+		actor->ClearPrefabOverrides();
 	}
 
 	WpCore::SceneSystem::PrefabOperations::PrefabSyncOptions options;
@@ -1333,9 +1333,9 @@ WpCore::ECS::Actor& WpEditor::Core::EditorActions::GetSelectedActor() const
 	return EDITOR_PANEL(Panels::Inspector, "Inspector").GetTargetActor().value();
 }
 
-void WpEditor::Core::EditorActions::MwpeToTarget(WpCore::ECS::Actor& p_target)
+void WpEditor::Core::EditorActions::MoveToTarget(WpCore::ECS::Actor& p_target)
 {
-	EDITOR_PANEL(Panels::SceneView, "Scene View").GetCameraController().MwpeToTarget(p_target);
+	EDITOR_PANEL(Panels::SceneView, "Scene View").GetCameraController().MoveToTarget(p_target);
 }
 
 void WpEditor::Core::EditorActions::CompileShaders()
@@ -1449,7 +1449,7 @@ bool WpEditor::Core::EditorActions::OpenInCodeEditor(const std::filesystem::path
 	}
 	else
 	{
-		WPLOG_ERROR("No command prwpided to open in code editor.");
+		WPLOG_ERROR("No command provided to open in code editor.");
 		return false;
 	}
 
@@ -1495,7 +1495,7 @@ bool WpEditor::Core::EditorActions::ImportAsset(const std::string& p_initialDest
 
 			if (!std::filesystem::exists(destination) || MessageBox("File already exists", "The destination you have selected already exists, importing this file will erase the previous file content, are you sure about that?", MessageBox::EMessageType::WARNING, MessageBox::EButtonLayout::OK_CANCEL).GetUserAction() == MessageBox::EUserAction::OK)
 			{
-				std::filesystem::copy(source, destination, std::filesystem::copy_options::wperwrite_existing);
+				std::filesystem::copy(source, destination, std::filesystem::copy_options::overwrite_existing);
 				WPLOG_INFO("Asset \"" + destination + "\" imported");
 				return true;
 			}
@@ -1569,7 +1569,7 @@ bool WpEditor::Core::EditorActions::ImportAssetAtLocation(const std::string& p_d
 
 		if (!std::filesystem::exists(destination) || MessageBox("File already exists", "The destination you have selected already exists, importing this file will erase the previous file content, are you sure about that?", MessageBox::EMessageType::WARNING, MessageBox::EButtonLayout::OK_CANCEL).GetUserAction() == MessageBox::EUserAction::OK)
 		{
-			std::filesystem::copy(source, destination, std::filesystem::copy_options::wperwrite_existing);
+			std::filesystem::copy(source, destination, std::filesystem::copy_options::overwrite_existing);
 			WPLOG_INFO("Asset \"" + destination + "\" imported");
 			return true;
 		}
@@ -1681,7 +1681,7 @@ void WpEditor::Core::EditorActions::MigrateScripts()
 		"Scripts are now stored inside \"Assets/\" and support subdirectories.\n\n"
 		"Would you like to migrate your scripts to \"Assets/Scripts/\"?\n"
 		"All scene files referencing these scripts will be updated automatically.\n\n"
-		"Note that any script already present in Assets/Scripts/ with the same name as a script in Scripts/ will be wperridden.",
+		"Note that any script already present in Assets/Scripts/ with the same name as a script in Scripts/ will be overridden.",
 		MessageBox::EMessageType::WARNING,
 		MessageBox::EButtonLayout::YES_NO,
 		true
@@ -1732,7 +1732,7 @@ void WpEditor::Core::EditorActions::MigrateScripts()
 
 					if (!err)
 					{
-						std::filesystem::copy_file(entry.path(), destination, std::filesystem::copy_options::wperwrite_existing, err);
+						std::filesystem::copy_file(entry.path(), destination, std::filesystem::copy_options::overwrite_existing, err);
 					}
 				}
 
@@ -1745,7 +1745,7 @@ void WpEditor::Core::EditorActions::MigrateScripts()
 
 		if (!err)
 		{
-			std::filesystem::remwpe_all(legacyScriptsPath, err);
+			std::filesystem::remove_all(legacyScriptsPath, err);
 		}
 	}
 	else
@@ -1784,31 +1784,31 @@ void WpEditor::Core::EditorActions::PropagateFileRename(std::string p_previousNa
 	{
 		/* If not a real rename is asked (Not delete) */
 
-		if (WpCore::Global::ServiceLocator::Get<WpCore::ResourceManagement::ModelManager>().MwpeResource(p_previousName, p_newName))
+		if (WpCore::Global::ServiceLocator::Get<WpCore::ResourceManagement::ModelManager>().MoveResource(p_previousName, p_newName))
 		{
 			WpRendering::Resources::Model* resource = WpCore::Global::ServiceLocator::Get<WpCore::ResourceManagement::ModelManager>()[p_newName];
 			const_cast<std::string&>(resource->path) = p_newName;
 		}
 
-		if (WpCore::Global::ServiceLocator::Get<WpCore::ResourceManagement::TextureManager>().MwpeResource(p_previousName, p_newName))
+		if (WpCore::Global::ServiceLocator::Get<WpCore::ResourceManagement::TextureManager>().MoveResource(p_previousName, p_newName))
 		{
 			WpRendering::Resources::Texture* resource = WpCore::Global::ServiceLocator::Get<WpCore::ResourceManagement::TextureManager>()[p_newName];
 			const_cast<std::string&>(resource->path) = p_newName;
 		}
 
-		if (WpCore::Global::ServiceLocator::Get<WpCore::ResourceManagement::ShaderManager>().MwpeResource(p_previousName, p_newName))
+		if (WpCore::Global::ServiceLocator::Get<WpCore::ResourceManagement::ShaderManager>().MoveResource(p_previousName, p_newName))
 		{
 			WpRendering::Resources::Shader* resource = WpCore::Global::ServiceLocator::Get<WpCore::ResourceManagement::ShaderManager>()[p_newName];
 			const_cast<std::string&>(resource->path) = p_newName;
 		}
 
-		if (WpCore::Global::ServiceLocator::Get<WpCore::ResourceManagement::MaterialManager>().MwpeResource(p_previousName, p_newName))
+		if (WpCore::Global::ServiceLocator::Get<WpCore::ResourceManagement::MaterialManager>().MoveResource(p_previousName, p_newName))
 		{
 			WpCore::Resources::Material* resource = WpCore::Global::ServiceLocator::Get<WpCore::ResourceManagement::MaterialManager>()[p_newName];
 			const_cast<std::string&>(resource->path) = p_newName;
 		}
 
-		if (WpCore::Global::ServiceLocator::Get<WpCore::ResourceManagement::SoundManager>().MwpeResource(p_previousName, p_newName))
+		if (WpCore::Global::ServiceLocator::Get<WpCore::ResourceManagement::SoundManager>().MoveResource(p_previousName, p_newName))
 		{
 			WpAudio::Resources::Sound* resource = WpCore::Global::ServiceLocator::Get<WpCore::ResourceManagement::SoundManager>()[p_newName];
 			const_cast<std::string&>(resource->path) = p_newName;
@@ -1816,7 +1816,7 @@ void WpEditor::Core::EditorActions::PropagateFileRename(std::string p_previousNa
 
 		if (WpTools::Utils::PathParser::GetFileType(p_previousName) == WpTools::Utils::PathParser::EFileType::MODEL)
 		{
-			MwpeAllEmbeddedResourcesForRenamedModel(p_previousName, p_newName);
+			MoveAllEmbeddedResourcesForRenamedModel(p_previousName, p_newName);
 		}
 	}
 	else
@@ -1879,7 +1879,7 @@ void WpEditor::Core::EditorActions::PropagateFileRename(std::string p_previousNa
 			auto& materialEditor = EDITOR_PANEL(Panels::MaterialEditor, "Material Editor");
 			
 			if (materialEditor.GetTarget() == material)
-				materialEditor.RemwpeTarget();
+				materialEditor.RemoveTarget();
 
 			auto& assetView = EDITOR_PANEL(Panels::AssetView, "Asset View");
 			auto assetViewRes = assetView.GetResource();
@@ -1889,7 +1889,7 @@ void WpEditor::Core::EditorActions::PropagateFileRename(std::string p_previousNa
 			if (auto currentScene = m_context.sceneManager.GetCurrentScene())
 				for (auto actor : currentScene->GetActors())
 					if (auto materialRenderer = actor->GetComponent<WpCore::ECS::Components::CMaterialRenderer>(); materialRenderer)
-						materialRenderer->RemwpeMaterialByInstance(*material);
+						materialRenderer->RemoveMaterialByInstance(*material);
 
 			WpCore::Global::ServiceLocator::Get<WpCore::ResourceManagement::MaterialManager>().UnloadResource(p_previousName);
 		}
@@ -1922,7 +1922,7 @@ void WpEditor::Core::EditorActions::PropagateFileRename(std::string p_previousNa
 				if (next != "?")
 					actor->RenameBehaviour(prev, next);
 				else
-					actor->RemwpeBehaviour(prev);
+					actor->RemoveBehaviour(prev);
 			}
 		}
 

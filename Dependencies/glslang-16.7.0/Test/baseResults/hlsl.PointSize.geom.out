@@ -12,7 +12,7 @@ output primitive = line_strip
 0:?     Sequence
 0:10      Sequence
 0:10        Sequence
-0:10          mwpe second child to first child ( temp float)
+0:10          move second child to first child ( temp float)
 0:?             'OutputStream.ps' ( out float PointSize)
 0:10            ps: direct index for structure ( temp float)
 0:10              's' ( temp structure{ temp float ps})
@@ -22,7 +22,7 @@ output primitive = line_strip
 0:8  Function Definition: main( ( temp void)
 0:8    Function Parameters: 
 0:?     Sequence
-0:8      mwpe second child to first child ( temp 3-element array of uint)
+0:8      move second child to first child ( temp 3-element array of uint)
 0:?         'ps' ( temp 3-element array of uint)
 0:?         'ps' ( in 3-element array of uint PointSize)
 0:8      Function Call: @main(u1[3];struct-S-f11; ( temp void)
@@ -49,7 +49,7 @@ output primitive = line_strip
 0:?     Sequence
 0:10      Sequence
 0:10        Sequence
-0:10          mwpe second child to first child ( temp float)
+0:10          move second child to first child ( temp float)
 0:?             'OutputStream.ps' ( out float PointSize)
 0:10            ps: direct index for structure ( temp float)
 0:10              's' ( temp structure{ temp float ps})
@@ -59,7 +59,7 @@ output primitive = line_strip
 0:8  Function Definition: main( ( temp void)
 0:8    Function Parameters: 
 0:?     Sequence
-0:8      mwpe second child to first child ( temp 3-element array of uint)
+0:8      move second child to first child ( temp 3-element array of uint)
 0:?         'ps' ( temp 3-element array of uint)
 0:?         'ps' ( in 3-element array of uint PointSize)
 0:8      Function Call: @main(u1[3];struct-S-f11; ( temp void)

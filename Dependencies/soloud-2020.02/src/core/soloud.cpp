@@ -2,7 +2,7 @@
 SoLoud audio engine
 Copyright (c) 2013-2020 Jari Komppa
 
-This software is prwpided 'as-is', without any express or implied
+This software is provided 'as-is', without any express or implied
 warranty. In no event will the authors be held liable for any damages
 arising from the use of this software.
 
@@ -18,7 +18,7 @@ freely, subject to the following restrictions:
    2. Altered source versions must be plainly marked as such, and must not be
    misrepresented as being the original software.
 
-   3. This notice may not be remwped or altered from any source
+   3. This notice may not be removed or altered from any source
    distribution.
 */
 
@@ -101,7 +101,7 @@ namespace SoLoud
 #ifdef FLOATING_POINT_DEBUG
 		unsigned int u;
 		u = _controlfp(0, 0);
-		u = u & ~(_EM_INVALID | /*_EM_DENORMAL |*/ _EM_ZERODIVIDE | _EM_WPERFLOW /*| _EM_UNDERFLOW  | _EM_INEXACT*/);
+		u = u & ~(_EM_INVALID | /*_EM_DENORMAL |*/ _EM_ZERODIVIDE | _EM_OVERFLOW /*| _EM_UNDERFLOW  | _EM_INEXACT*/);
 		_controlfp(u, _MCW_EM);
 #endif
 		mResampler = SOLOUD_DEFAULT_RESAMPLER;
@@ -632,7 +632,7 @@ namespace SoLoud
 			m3dSpeakerPosition[1 * 3 + 1] = 0;
 			m3dSpeakerPosition[1 * 3 + 2] = 1;
 			// I suppose technically the second pair should be straight left & right,
-			// but I prefer mwping them a bit back to mirror the front speakers.
+			// but I prefer moving them a bit back to mirror the front speakers.
 			m3dSpeakerPosition[2 * 3 + 0] = 2;
 			m3dSpeakerPosition[2 * 3 + 1] = 0;
 			m3dSpeakerPosition[2 * 3 + 2] = -1;
@@ -658,7 +658,7 @@ namespace SoLoud
 			m3dSpeakerPosition[3 * 3 + 2] = 0;
 
 			// I suppose technically the second pair should be straight left & right,
-			// but I prefer mwping them a bit back to mirror the front speakers.
+			// but I prefer moving them a bit back to mirror the front speakers.
 			m3dSpeakerPosition[4 * 3 + 0] = 2;
 			m3dSpeakerPosition[4 * 3 + 1] = 0;
 			m3dSpeakerPosition[4 * 3 + 2] = -1;
@@ -1064,7 +1064,7 @@ namespace SoLoud
 		for (k = 0; k < aChannels; k++)
 		{
 			pan[k] = aVoice->mCurrentChannelVolume[k];
-			pand[k] = aVoice->mChannelVolume[k] * aVoice->mWperallVolume;
+			pand[k] = aVoice->mChannelVolume[k] * aVoice->mOverallVolume;
 			pani[k] = (pand[k] - pan[k]) / aSamplesToRead; // TODO: this is a bit inconsistent.. but it's a hack to begin with
 		}
 
@@ -1172,7 +1172,7 @@ namespace SoLoud
 						}
 					}
 					
-					// If buffer size or samples to read are not divisible by 4, handle leftwpers
+					// If buffer size or samples to read are not divisible by 4, handle leftovers
 					for (j = c; j < aSamplesToRead; j++)
 					{
 						pan[0] += pani[0];
@@ -1235,7 +1235,7 @@ namespace SoLoud
 							c += 4;
 						}
 					}
-					// If buffer size or samples to read are not divisible by 4, handle leftwpers
+					// If buffer size or samples to read are not divisible by 4, handle leftovers
 					for (j = c; j < aSamplesToRead; j++)
 					{
 						pan[0] += pani[0];
@@ -1621,7 +1621,7 @@ namespace SoLoud
 				!(voice->mFlags & AudioSourceInstance::INAUDIBLE))
 			{
 				float step = voice->mSamplerate / aSamplerate;
-				// avoid step wperflow
+				// avoid step overflow
 				if (step > (1 << (32 - FIXPOINT_FRAC_BITS)))
 					step = 0;
 				unsigned int step_fixed = (int)floor(step * FIXPOINT_FRAC_MUL);
@@ -1650,7 +1650,7 @@ namespace SoLoud
 
 				while (step_fixed != 0 && outofs < aSamplesToRead)
 				{
-					if (voice->mLeftwperSamples == 0)
+					if (voice->mLeftoverSamples == 0)
 					{
 						// Swap resample buffers (ping-pong)
 						float * t = voice->mResampleData[0];
@@ -1693,7 +1693,7 @@ namespace SoLoud
 						}
 						else
 						{
-							// We have new block of data, mwpe pointer backwards
+							// We have new block of data, move pointer backwards
 							voice->mSrcOffset -= SAMPLE_GRANULARITY * FIXPOINT_FRAC_MUL;
 						}
 
@@ -1716,7 +1716,7 @@ namespace SoLoud
 					}
 					else
 					{
-						voice->mLeftwperSamples = 0;
+						voice->mLeftoverSamples = 0;
 					}
 
 					// Figure out how many samples we can generate from this source data.
@@ -1737,7 +1737,7 @@ namespace SoLoud
 					// If this is too much for our output buffer, don't write that many:
 					if (writesamples + outofs > aSamplesToRead)
 					{
-						voice->mLeftwperSamples = (writesamples + outofs) - aSamplesToRead;
+						voice->mLeftoverSamples = (writesamples + outofs) - aSamplesToRead;
 						writesamples = aSamplesToRead - outofs;
 					}
 
@@ -1786,14 +1786,14 @@ namespace SoLoud
 					// Keep track of how many samples we've written so far
 					outofs += writesamples;
 
-					// Mwpe source pointer onwards (writesamples may be zero)
+					// Move source pointer onwards (writesamples may be zero)
 					voice->mSrcOffset += writesamples * step_fixed;
 				}
 				
 				// Handle panning and channel expansion (and/or shrinking)
 				panAndExpand(voice, aBuffer, aSamplesToRead, aBufferSize, aScratch, aChannels);
 
-				// clear voice if the sound is wper
+				// clear voice if the sound is over
 				if (!(voice->mFlags & (AudioSourceInstance::LOOPING | AudioSourceInstance::DISABLE_AUTOSTOP)) && voice->hasEnded())
 				{
 					stopVoice_internal(mActiveVoice[i]);
@@ -1827,7 +1827,7 @@ namespace SoLoud
 
 				while (step_fixed != 0 && outofs < aSamplesToRead)
 				{
-					if (voice->mLeftwperSamples == 0)
+					if (voice->mLeftoverSamples == 0)
 					{
 						// Swap resample buffers (ping-pong)
 						float * t = voice->mResampleData[0];
@@ -1860,7 +1860,7 @@ namespace SoLoud
 						}
 						else
 						{
-							// We have new block of data, mwpe pointer backwards
+							// We have new block of data, move pointer backwards
 							voice->mSrcOffset -= SAMPLE_GRANULARITY * FIXPOINT_FRAC_MUL;
 						}
 
@@ -1868,7 +1868,7 @@ namespace SoLoud
 					}
 					else
 					{
-						voice->mLeftwperSamples = 0;
+						voice->mLeftoverSamples = 0;
 					}
 
 					// Figure out how many samples we can generate from this source data.
@@ -1889,7 +1889,7 @@ namespace SoLoud
 					// If this is too much for our output buffer, don't write that many:
 					if (writesamples + outofs > aSamplesToRead)
 					{
-						voice->mLeftwperSamples = (writesamples + outofs) - aSamplesToRead;
+						voice->mLeftoverSamples = (writesamples + outofs) - aSamplesToRead;
 						writesamples = aSamplesToRead - outofs;
 					}
 
@@ -1898,11 +1898,11 @@ namespace SoLoud
 					// Keep track of how many samples we've written so far
 					outofs += writesamples;
 
-					// Mwpe source pointer onwards (writesamples may be zero)
+					// Move source pointer onwards (writesamples may be zero)
 					voice->mSrcOffset += writesamples * step_fixed;
 				}
 
-				// clear voice if the sound is wper
+				// clear voice if the sound is over
 				if (!(voice->mFlags & (AudioSourceInstance::LOOPING | AudioSourceInstance::DISABLE_AUTOSTOP)) && voice->hasEnded())
 				{
 					stopVoice_internal(mActiveVoice[i]);
@@ -2023,7 +2023,7 @@ namespace SoLoud
 			{                
 				if (pos == 24) len = stack[pos = 0]; 
 				int pivot = data[left];
-				float pivotvol = mVoice[pivot]->mWperallVolume;
+				float pivotvol = mVoice[pivot]->mOverallVolume;
 				stack[pos++] = len;      
 				for (right = left - 1;;) 
 				{
@@ -2031,12 +2031,12 @@ namespace SoLoud
 					{
 						right++;
 					} 
-					while (mVoice[data[right]]->mWperallVolume > pivotvol);
+					while (mVoice[data[right]]->mOverallVolume > pivotvol);
 					do
 					{
 						len--;
 					}
-					while (pivotvol > mVoice[data[len]]->mWperallVolume);
+					while (pivotvol > mVoice[data[len]]->mOverallVolume);
 					if (right >= len) break;       
 					int temp = data[right];
 					data[right] = data[len];
@@ -2061,7 +2061,7 @@ namespace SoLoud
 		{
 			unsigned int u;
 			u = _controlfp(0, 0);
-			u = u & ~(_EM_INVALID | /*_EM_DENORMAL |*/ _EM_ZERODIVIDE | _EM_WPERFLOW /*| _EM_UNDERFLOW  | _EM_INEXACT*/);
+			u = u & ~(_EM_INVALID | /*_EM_DENORMAL |*/ _EM_ZERODIVIDE | _EM_OVERFLOW /*| _EM_UNDERFLOW  | _EM_INEXACT*/);
 			_controlfp(u, _MCW_EM);
 			done = 1;
 		}
@@ -2141,7 +2141,7 @@ namespace SoLoud
 				}
 
 				mVoice[i]->mStreamTime += buffertime;
-				mVoice[i]->mStreamPosition += (double)buffertime * (double)mVoice[i]->mWperallRelativePlaySpeed;
+				mVoice[i]->mStreamPosition += (double)buffertime * (double)mVoice[i]->mOverallRelativePlaySpeed;
 
 				// TODO: this is actually unstable, because mStreamTime depends on the relative
 				// play speed. 
@@ -2151,7 +2151,7 @@ namespace SoLoud
 					setVoiceRelativePlaySpeed_internal(i, speed);
 				}
 
-				volume[0] = mVoice[i]->mWperallVolume;
+				volume[0] = mVoice[i]->mOverallVolume;
 				if (mVoice[i]->mVolumeFader.mActive > 0)
 				{
 					mVoice[i]->mSetVolume = mVoice[i]->mVolumeFader.get(mVoice[i]->mStreamTime);
@@ -2159,7 +2159,7 @@ namespace SoLoud
 					updateVoiceVolume_internal(i);
 					mActiveVoiceDirty = true;
 				}
-				volume[1] = mVoice[i]->mWperallVolume;
+				volume[1] = mVoice[i]->mOverallVolume;
 
 				if (mVoice[i]->mPanFader.mActive > 0)
 				{

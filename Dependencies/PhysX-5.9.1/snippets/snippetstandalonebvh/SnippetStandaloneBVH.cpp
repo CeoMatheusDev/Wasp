@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -7,7 +7,7 @@
 // This snippet illustrates how to use a standalone PxBVH.
 // It creates a small custom scene (no PxScene) and creates a PxBVH for the
 // scene objects. The BVH is then used to raytrace the scene. The snippet
-// also shows how to update the BVH after the objects have mwped.
+// also shows how to update the BVH after the objects have moved.
 // ****************************************************************************
 
 #include <ctype.h>

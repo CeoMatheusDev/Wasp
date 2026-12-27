@@ -2,7 +2,7 @@
 SoLoud audio engine
 Copyright (c) 2013-2015 Jari Komppa
 
-This software is prwpided 'as-is', without any express or implied
+This software is provided 'as-is', without any express or implied
 warranty. In no event will the authors be held liable for any damages
 arising from the use of this software.
 
@@ -18,7 +18,7 @@ freely, subject to the following restrictions:
    2. Altered source versions must be plainly marked as such, and must not be
    misrepresented as being the original software.
 
-   3. This notice may not be remwped or altered from any source
+   3. This notice may not be removed or altered from any source
    distribution.
 */
 
@@ -193,7 +193,7 @@ namespace SoLoud
 		return res;
 	}
 
-	// Remwpe all non-active voices from group
+	// Remove all non-active voices from group
 	void Soloud::trimVoiceGroup_internal(handle aVoiceGroupHandle)
 	{
 		if (!isVoiceGroup(aVoiceGroupHandle))
@@ -223,7 +223,7 @@ namespace SoLoud
 			while (!isValidVoiceHandle(mVoiceGroup[c][i])) // function locks mutex, so we need to unlock it before the call
 			{
 				lockAudioMutex_internal();
-				// current index is an invalid handle, mwpe all following handles backwards
+				// current index is an invalid handle, move all following handles backwards
 				unsigned int j;
 				for (j = i; j < mVoiceGroup[c][0] - 1; j++)
 				{

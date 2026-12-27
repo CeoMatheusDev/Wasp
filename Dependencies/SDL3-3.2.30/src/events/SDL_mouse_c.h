@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -67,7 +67,7 @@ typedef struct
     bool (*ShowCursor)(SDL_Cursor *cursor);
 
     // This is called when a mouse motion event occurs
-    bool (*MwpeCursor)(SDL_Cursor *cursor);
+    bool (*MoveCursor)(SDL_Cursor *cursor);
 
     // Free a window manager cursor
     void (*FreeCursor)(SDL_Cursor *cursor);
@@ -162,8 +162,8 @@ extern bool SDL_IsMouse(Uint16 vendor, Uint16 product);
 // A mouse has been added to the system
 extern void SDL_AddMouse(SDL_MouseID mouseID, const char *name, bool send_event);
 
-// A mouse has been remwped from the system
-extern void SDL_RemwpeMouse(SDL_MouseID mouseID, bool send_event);
+// A mouse has been removed from the system
+extern void SDL_RemoveMouse(SDL_MouseID mouseID, bool send_event);
 
 // Get the mouse state structure
 extern SDL_Mouse *SDL_GetMouse(void);
@@ -192,7 +192,7 @@ extern void SDL_SendMouseButtonClicks(Uint64 timestamp, SDL_Window *window, SDL_
 // Send a mouse wheel event
 extern void SDL_SendMouseWheel(Uint64 timestamp, SDL_Window *window, SDL_MouseID mouseID, float x, float y, SDL_MouseWheelDirection direction);
 
-// Warp the mouse within the window, potentially wperriding relative mode
+// Warp the mouse within the window, potentially overriding relative mode
 extern void SDL_PerformWarpMouseInWindow(SDL_Window *window, float x, float y, bool ignore_relative_mode);
 
 // Relative mouse mode

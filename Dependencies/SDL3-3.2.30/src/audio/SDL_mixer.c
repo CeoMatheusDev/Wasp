@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,16 +16,16 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
-// This prwpides the default mixing callback for the SDL audio routines
+// This provides the default mixing callback for the SDL audio routines
 
 #include "SDL_sysaudio.h"
 
 /* This table is used to add two sound values together and pin
- * the value to avoid wperflow.  (used with permission from ARDI)
+ * the value to avoid overflow.  (used with permission from ARDI)
  */
 static const Uint8 mix8[] = {
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
@@ -114,8 +114,8 @@ bool SDL_MixAudio(Uint8 *dst, const Uint8 *src, SDL_AudioFormat format, Uint32 l
         Sint8 *dst8, *src8;
         Sint8 src_sample;
         int dst_sample;
-        const int max_audiwpal = SDL_MAX_SINT8;
-        const int min_audiwpal = SDL_MIN_SINT8;
+        const int max_audioval = SDL_MAX_SINT8;
+        const int min_audioval = SDL_MIN_SINT8;
 
         src8 = (Sint8 *)src;
         dst8 = (Sint8 *)dst;
@@ -123,10 +123,10 @@ bool SDL_MixAudio(Uint8 *dst, const Uint8 *src, SDL_AudioFormat format, Uint32 l
             src_sample = *src8;
             ADJUST_VOLUME(Sint8, src_sample, volume);
             dst_sample = *dst8 + src_sample;
-            if (dst_sample > max_audiwpal) {
-                dst_sample = max_audiwpal;
-            } else if (dst_sample < min_audiwpal) {
-                dst_sample = min_audiwpal;
+            if (dst_sample > max_audioval) {
+                dst_sample = max_audioval;
+            } else if (dst_sample < min_audioval) {
+                dst_sample = min_audioval;
             }
             *dst8 = (Sint8)dst_sample;
             ++dst8;
@@ -138,8 +138,8 @@ bool SDL_MixAudio(Uint8 *dst, const Uint8 *src, SDL_AudioFormat format, Uint32 l
     {
         Sint16 src1, src2;
         int dst_sample;
-        const int max_audiwpal = SDL_MAX_SINT16;
-        const int min_audiwpal = SDL_MIN_SINT16;
+        const int max_audioval = SDL_MAX_SINT16;
+        const int min_audioval = SDL_MIN_SINT16;
 
         len /= 2;
         while (len--) {
@@ -148,10 +148,10 @@ bool SDL_MixAudio(Uint8 *dst, const Uint8 *src, SDL_AudioFormat format, Uint32 l
             src2 = SDL_Swap16LE(*(Sint16 *)dst);
             src += 2;
             dst_sample = src1 + src2;
-            if (dst_sample > max_audiwpal) {
-                dst_sample = max_audiwpal;
-            } else if (dst_sample < min_audiwpal) {
-                dst_sample = min_audiwpal;
+            if (dst_sample > max_audioval) {
+                dst_sample = max_audioval;
+            } else if (dst_sample < min_audioval) {
+                dst_sample = min_audioval;
             }
             *(Sint16 *)dst = SDL_Swap16LE((Sint16)dst_sample);
             dst += 2;
@@ -162,8 +162,8 @@ bool SDL_MixAudio(Uint8 *dst, const Uint8 *src, SDL_AudioFormat format, Uint32 l
     {
         Sint16 src1, src2;
         int dst_sample;
-        const int max_audiwpal = SDL_MAX_SINT16;
-        const int min_audiwpal = SDL_MIN_SINT16;
+        const int max_audioval = SDL_MAX_SINT16;
+        const int min_audioval = SDL_MIN_SINT16;
 
         len /= 2;
         while (len--) {
@@ -172,10 +172,10 @@ bool SDL_MixAudio(Uint8 *dst, const Uint8 *src, SDL_AudioFormat format, Uint32 l
             src2 = SDL_Swap16BE(*(Sint16 *)dst);
             src += 2;
             dst_sample = src1 + src2;
-            if (dst_sample > max_audiwpal) {
-                dst_sample = max_audiwpal;
-            } else if (dst_sample < min_audiwpal) {
-                dst_sample = min_audiwpal;
+            if (dst_sample > max_audioval) {
+                dst_sample = max_audioval;
+            } else if (dst_sample < min_audioval) {
+                dst_sample = min_audioval;
             }
             *(Sint16 *)dst = SDL_Swap16BE((Sint16)dst_sample);
             dst += 2;
@@ -188,8 +188,8 @@ bool SDL_MixAudio(Uint8 *dst, const Uint8 *src, SDL_AudioFormat format, Uint32 l
         Uint32 *dst32 = (Uint32 *)dst;
         Sint64 src1, src2;
         Sint64 dst_sample;
-        const Sint64 max_audiwpal = SDL_MAX_SINT32;
-        const Sint64 min_audiwpal = SDL_MIN_SINT32;
+        const Sint64 max_audioval = SDL_MAX_SINT32;
+        const Sint64 min_audioval = SDL_MIN_SINT32;
 
         len /= 4;
         while (len--) {
@@ -198,10 +198,10 @@ bool SDL_MixAudio(Uint8 *dst, const Uint8 *src, SDL_AudioFormat format, Uint32 l
             ADJUST_VOLUME(Sint64, src1, volume);
             src2 = (Sint64)((Sint32)SDL_Swap32LE(*dst32));
             dst_sample = src1 + src2;
-            if (dst_sample > max_audiwpal) {
-                dst_sample = max_audiwpal;
-            } else if (dst_sample < min_audiwpal) {
-                dst_sample = min_audiwpal;
+            if (dst_sample > max_audioval) {
+                dst_sample = max_audioval;
+            } else if (dst_sample < min_audioval) {
+                dst_sample = min_audioval;
             }
             *(dst32++) = SDL_Swap32LE((Uint32)((Sint32)dst_sample));
         }
@@ -213,8 +213,8 @@ bool SDL_MixAudio(Uint8 *dst, const Uint8 *src, SDL_AudioFormat format, Uint32 l
         Uint32 *dst32 = (Uint32 *)dst;
         Sint64 src1, src2;
         Sint64 dst_sample;
-        const Sint64 max_audiwpal = SDL_MAX_SINT32;
-        const Sint64 min_audiwpal = SDL_MIN_SINT32;
+        const Sint64 max_audioval = SDL_MAX_SINT32;
+        const Sint64 min_audioval = SDL_MIN_SINT32;
 
         len /= 4;
         while (len--) {
@@ -223,10 +223,10 @@ bool SDL_MixAudio(Uint8 *dst, const Uint8 *src, SDL_AudioFormat format, Uint32 l
             ADJUST_VOLUME(Sint64, src1, volume);
             src2 = (Sint64)((Sint32)SDL_Swap32BE(*dst32));
             dst_sample = src1 + src2;
-            if (dst_sample > max_audiwpal) {
-                dst_sample = max_audiwpal;
-            } else if (dst_sample < min_audiwpal) {
-                dst_sample = min_audiwpal;
+            if (dst_sample > max_audioval) {
+                dst_sample = max_audioval;
+            } else if (dst_sample < min_audioval) {
+                dst_sample = min_audioval;
             }
             *(dst32++) = SDL_Swap32BE((Uint32)((Sint32)dst_sample));
         }
@@ -238,8 +238,8 @@ bool SDL_MixAudio(Uint8 *dst, const Uint8 *src, SDL_AudioFormat format, Uint32 l
         float *dst32 = (float *)dst;
         float src1, src2;
         float dst_sample;
-        const float max_audiwpal = 1.0f;
-        const float min_audiwpal = -1.0f;
+        const float max_audioval = 1.0f;
+        const float min_audioval = -1.0f;
 
         len /= 4;
         while (len--) {
@@ -248,10 +248,10 @@ bool SDL_MixAudio(Uint8 *dst, const Uint8 *src, SDL_AudioFormat format, Uint32 l
             src32++;
 
             dst_sample = src1 + src2;
-            if (dst_sample > max_audiwpal) {
-                dst_sample = max_audiwpal;
-            } else if (dst_sample < min_audiwpal) {
-                dst_sample = min_audiwpal;
+            if (dst_sample > max_audioval) {
+                dst_sample = max_audioval;
+            } else if (dst_sample < min_audioval) {
+                dst_sample = min_audioval;
             }
             *(dst32++) = SDL_SwapFloatLE(dst_sample);
         }
@@ -263,8 +263,8 @@ bool SDL_MixAudio(Uint8 *dst, const Uint8 *src, SDL_AudioFormat format, Uint32 l
         float *dst32 = (float *)dst;
         float src1, src2;
         float dst_sample;
-        const float max_audiwpal = 1.0f;
-        const float min_audiwpal = -1.0f;
+        const float max_audioval = 1.0f;
+        const float min_audioval = -1.0f;
 
         len /= 4;
         while (len--) {
@@ -273,10 +273,10 @@ bool SDL_MixAudio(Uint8 *dst, const Uint8 *src, SDL_AudioFormat format, Uint32 l
             src32++;
 
             dst_sample = src1 + src2;
-            if (dst_sample > max_audiwpal) {
-                dst_sample = max_audiwpal;
-            } else if (dst_sample < min_audiwpal) {
-                dst_sample = min_audiwpal;
+            if (dst_sample > max_audioval) {
+                dst_sample = max_audioval;
+            } else if (dst_sample < min_audioval) {
+                dst_sample = min_audioval;
             }
             *(dst32++) = SDL_SwapFloatBE(dst_sample);
         }

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -19,7 +19,7 @@
 using namespace physx;
 using namespace Cct;
 
-static const PxF32 gMaxWperlapRecwper = 4.0f;	// PT: TODO: expose this
+static const PxF32 gMaxOverlapRecover = 4.0f;	// PT: TODO: expose this
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -29,7 +29,7 @@ CharacterControllerManager::CharacterControllerManager(PxScene& scene, bool lock
 	mDebugRenderingFlags					(0),
 	mMaxEdgeLength							(1.0f),
 	mTessellation							(false),
-	mWperlapRecwpery						(true),
+	mOverlapRecovery						(true),
 	mPreciseSweeps							(true),
 	mPreventVerticalSlidingAgainstCeiling	(false),
 	mLockingEnabled							(lockingEnabled)
@@ -60,7 +60,7 @@ void CharacterControllerManager::release()
 		}
 	}
 
-	// PT: TODO: use non virtual calls & mwpe to dtor
+	// PT: TODO: use non virtual calls & move to dtor
 	while(getNbControllers()!= 0)
 		releaseController(*getController(0));
 
@@ -316,11 +316,11 @@ void CharacterControllerManager::releaseObstacleContext(ObstacleContext& oc)
 	PX_DELETE(ptr);
 }
 
-void CharacterControllerManager::onObstacleRemwped(PxObstacleHandle index) const
+void CharacterControllerManager::onObstacleRemoved(PxObstacleHandle index) const
 {
 	for(PxU32 i = 0; i<mControllers.size(); i++)
 	{
-		mControllers[i]->mCctModule.onObstacleRemwped(index);
+		mControllers[i]->mCctModule.onObstacleRemoved(index);
 	}
 }
 
@@ -358,9 +358,9 @@ void CharacterControllerManager::setTessellation(bool flag, float maxEdgeLength)
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-void CharacterControllerManager::setWperlapRecwperyModule(bool flag)
+void CharacterControllerManager::setOverlapRecoveryModule(bool flag)
 {
-	mWperlapRecwpery = flag;
+	mOverlapRecovery = flag;
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -413,7 +413,7 @@ static bool computeMTD(PxVec3& mtd, PxF32& depth, const PxVec3& e0, const PxVec3
 	PxReal FR[3][3];
 	PxReal ra, rb, t, d;
 
-	PxReal wperlap[15];
+	PxReal overlap[15];
 
 	// Calculate rotation matrix
 	for(PxU32 i=0;i<3;i++)
@@ -436,7 +436,7 @@ static bool computeMTD(PxVec3& mtd, PxF32& depth, const PxVec3& e0, const PxVec3
 		if(d<0.0f)
 			return false;
 
-		wperlap[i] = d;
+		overlap[i] = d;
 	}
 
 	// B's basis vectors
@@ -450,18 +450,18 @@ static bool computeMTD(PxVec3& mtd, PxF32& depth, const PxVec3& e0, const PxVec3
 		if(d<0.0f)
 			return false;
 
-		wperlap[k+3] = d;
+		overlap[k+3] = d;
 	}
 
 	// PT: edge-edge tests are skipped, by design
 
 	PxU32 minIndex=0;
-	PxReal minD = wperlap[0];
+	PxReal minD = overlap[0];
 	for(PxU32 i=1;i<6;i++)
 	{
-		if(wperlap[i]<minD)
+		if(overlap[i]<minD)
 		{
-			minD = wperlap[i];
+			minD = overlap[i];
 			minIndex = i;
 		}
 	}
@@ -493,7 +493,7 @@ static void InteractionCharacterCharacter(Controller* entity0, Controller* entit
 	PX_ASSERT(entity0);
 	PX_ASSERT(entity1);
 
-	PxF32 wperlap=0.0f;
+	PxF32 overlap=0.0f;
 	PxVec3 dir(0.0f);
 
 	if(entity0->mType>entity1->mType)
@@ -525,7 +525,7 @@ static void InteractionCharacterCharacter(Controller* entity0, Controller* entit
 			const PxVec3 center1 = t * p10 + (1.0f - t) * p11;
 			const PxVec3 up = entity0->mCctModule.mUserParams.mUpDirection;
 			dir = fixDir(center0 - center1, up);
-			wperlap = r - d;
+			overlap = r - d;
 		}
 	}
 	else if(entity0->mType==PxControllerShapeType::eBOX && entity1->mType==PxControllerShapeType::eCAPSULE)
@@ -554,7 +554,7 @@ static void InteractionCharacterCharacter(Controller* entity0, Controller* entit
 			const PxVec3 center1 = (p0 + p1)*0.5f;
 			const PxVec3 up = entity0->mCctModule.mUserParams.mUpDirection;
 			dir = fixDir(center0 - center1, up);
-			wperlap = capsule.radius - d;
+			overlap = capsule.radius - d;
 		}
 	}
 	else
@@ -585,20 +585,20 @@ static void InteractionCharacterCharacter(Controller* entity0, Controller* entit
 				dir = mtd;
 			const PxVec3 up = entity0->mCctModule.mUserParams.mUpDirection;
 			dir = fixDir(dir, up);
-			wperlap = depth;
+			overlap = depth;
 		}
 	}
 
-	if(wperlap!=0.0f)
+	if(overlap!=0.0f)
 	{
 		// We want to limit this to some reasonable amount, to avoid obvious "popping".
-		const PxF32 maxWperlap = gMaxWperlapRecwper * elapsedTime;
-		if(wperlap>maxWperlap)
-			wperlap=maxWperlap;
+		const PxF32 maxOverlap = gMaxOverlapRecover * elapsedTime;
+		if(overlap>maxOverlap)
+			overlap=maxOverlap;
 
-		const PxVec3 sep = dir * wperlap * 0.5f;
-		entity0->mWperlapRecwper += sep;
-		entity1->mWperlapRecwper -= sep;
+		const PxVec3 sep = dir * overlap * 0.5f;
+		entity0->mOverlapRecover += sep;
+		entity1->mOverlapRecover -= sep;
 	}
 }
 

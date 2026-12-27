@@ -172,7 +172,7 @@
 
 
   FT_CALLBACK_DEF( FT_Bool )
-  ftc_cmap_node_remwpe_faceid( FTC_Node    ftcnode,
+  ftc_cmap_node_remove_faceid( FTC_Node    ftcnode,
                                FT_Pointer  ftcface_id,
                                FTC_Cache   cache,
                                FT_Bool*    list_changed )
@@ -203,7 +203,7 @@
     ftc_cmap_node_new,           /* FTC_Node_NewFunc      node_new           */
     ftc_cmap_node_weight,        /* FTC_Node_WeightFunc   node_weight        */
     ftc_cmap_node_compare,       /* FTC_Node_CompareFunc  node_compare       */
-    ftc_cmap_node_remwpe_faceid, /* FTC_Node_CompareFunc  node_remwpe_faceid */
+    ftc_cmap_node_remove_faceid, /* FTC_Node_CompareFunc  node_remove_faceid */
     ftc_cmap_node_free,          /* FTC_Node_FreeFunc     node_free          */
 
     sizeof ( FTC_CacheRec ),

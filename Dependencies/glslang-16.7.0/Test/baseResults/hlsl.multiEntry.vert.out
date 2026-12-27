@@ -20,10 +20,10 @@ Shader version: 500
 0:9  Function Definition: RealEntrypoint( ( temp void)
 0:9    Function Parameters: 
 0:?     Sequence
-0:9      mwpe second child to first child ( temp uint)
+0:9      move second child to first child ( temp uint)
 0:?         'Index' ( temp uint)
 0:?         'Index' ( in uint VertexIndex)
-0:9      mwpe second child to first child ( temp 4-component vector of float)
+0:9      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' ( out 4-component vector of float Position)
 0:9        Function Call: @RealEntrypoint(u1; ( temp 4-component vector of float)
 0:?           'Index' ( temp uint)
@@ -57,10 +57,10 @@ Shader version: 500
 0:9  Function Definition: RealEntrypoint( ( temp void)
 0:9    Function Parameters: 
 0:?     Sequence
-0:9      mwpe second child to first child ( temp uint)
+0:9      move second child to first child ( temp uint)
 0:?         'Index' ( temp uint)
 0:?         'Index' ( in uint VertexIndex)
-0:9      mwpe second child to first child ( temp 4-component vector of float)
+0:9      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' ( out 4-component vector of float Position)
 0:9        Function Call: @RealEntrypoint(u1; ( temp 4-component vector of float)
 0:?           'Index' ( temp uint)

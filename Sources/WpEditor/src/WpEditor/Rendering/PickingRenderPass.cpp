@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -214,7 +214,7 @@ void WpEditor::Rendering::PickingRenderPass::DrawPickableModels(
 			finalDrawable.stateMask.frontfaceCulling = false;
 			finalDrawable.stateMask.backfaceCulling = false;
 			finalDrawable.pass = kPickingPassName;
-			finalDrawable.featureSetWperride = std::nullopt;
+			finalDrawable.featureSetOverride = std::nullopt;
 
 			m_renderer.DrawEntity(p_pso, finalDrawable);
 		}

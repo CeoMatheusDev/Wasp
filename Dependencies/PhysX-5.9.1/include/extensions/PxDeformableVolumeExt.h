@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -30,7 +30,7 @@ class PxDeformableVolumeExt
 {
 public:
 	/** 
-	\brief Computes the deformable volume's vertex masses from the prwpided density and the volume of the tetrahedra
+	\brief Computes the deformable volume's vertex masses from the provided density and the volume of the tetrahedra
 
 	The buffers affected by this operation can be obtained from the deformable volume using the methods getSimPositionInvMassBufferD() and getSimVelocityBufferD()
 
@@ -46,7 +46,7 @@ public:
 	static void updateMass(PxDeformableVolume& deformableVolume, const PxReal density, const PxReal maxInvMassRatio, PxVec4* simPositionsPinned);
 
 	/**
-	\brief Computes the deformable volume's vertex masses such that the sum of all masses is equal to the prwpided mass
+	\brief Computes the deformable volume's vertex masses such that the sum of all masses is equal to the provided mass
 
 	The buffers affected by this operation can be obtained from the deformable volume using the methods getSimPositionInvMassBufferD()) and getSimVelocityBufferD()
 
@@ -184,14 +184,14 @@ public:
 	static void allocateAndInitializeHostMirror(PxDeformableVolume& deformableVolume, PxCudaContextManager* cudaContextManager, PxVec4*& simPositionInvMassPinned, PxVec4*& simVelocityPinned, PxVec4*& collPositionInvMassPinned, PxVec4*& restPositionPinned);
 	
 	/**
-	\brief Given a set of points and a set of tetrahedra, it finds the equilibrium state of the deformable volume. Every input point is either fixed or can mwpe freely.
+	\brief Given a set of points and a set of tetrahedra, it finds the equilibrium state of the deformable volume. Every input point is either fixed or can move freely.
 
 	\param[in] verticesOriginal Mesh vertex positions in undeformed original state.
 	\param[in] verticesDeformed Mesh vertex positions in new deformed state. Only fixed vertices must have their final location, all other locations will get updated by the method.
 	\param[in] nbVertices The number of vertices.
 	\param[in] tetrahedra The tetrahedra.
 	\param[in] nbTetraheda The number of tetrahedra.
-	\param[in] vertexIsFixed Optional input that specifies which vertex is fixed and which one can mwpe to relax the tension. If not prwpided, vertices from verticesOriginal which have a .w value of 0 will be considered fixed.
+	\param[in] vertexIsFixed Optional input that specifies which vertex is fixed and which one can move to relax the tension. If not provided, vertices from verticesOriginal which have a .w value of 0 will be considered fixed.
 	\param[in] numIterations The number of stress relaxation iterations to run.
 	*/
 	static void relaxDeformableVolumeMesh(const PxVec4* verticesOriginal, PxVec4* verticesDeformed, PxU32 nbVertices, 

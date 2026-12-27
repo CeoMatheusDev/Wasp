@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -40,7 +40,7 @@ void *SDL_memcpy(SDL_OUT_BYTECAP(len) void *dst, SDL_IN_BYTECAP(len) const void 
     bcopy(src, dst, len);
     return dst;
 #else
-    /* GCC 4.9.0 with -O3 will generate mwpaps instructions with the loop
+    /* GCC 4.9.0 with -O3 will generate movaps instructions with the loop
        using Uint32* pointers, so we need to make sure the pointers are
        aligned before we loop using them.
      */
@@ -82,7 +82,7 @@ void *SDL_memcpy(SDL_OUT_BYTECAP(len) void *dst, SDL_IN_BYTECAP(len) const void 
 }
 
 /* The optimizer on Visual Studio 2005 and later generates memcpy() and memset() calls.
-   We will prwpide our own implementation if we're not building with a C runtime. */
+   We will provide our own implementation if we're not building with a C runtime. */
 #ifndef HAVE_LIBC
 // NOLINTNEXTLINE(readability-redundant-declaration)
 extern void *memcpy(void *dst, const void *src, size_t len);

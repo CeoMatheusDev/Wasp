@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -367,7 +367,7 @@ void SDL_PrivateGamepadAdded(SDL_JoystickID instance_id)
     SDL_PushEvent(&event);
 }
 
-void SDL_PrivateGamepadRemwped(SDL_JoystickID instance_id)
+void SDL_PrivateGamepadRemoved(SDL_JoystickID instance_id)
 {
     SDL_Event event;
     SDL_Gamepad *gamepad;
@@ -385,7 +385,7 @@ void SDL_PrivateGamepadRemwped(SDL_JoystickID instance_id)
         }
     }
 
-    event.type = SDL_EVENT_GAMEPAD_REMWPED;
+    event.type = SDL_EVENT_GAMEPAD_REMOVED;
     event.common.timestamp = 0;
     event.gdevice.which = instance_id;
     SDL_PushEvent(&event);
@@ -614,7 +614,7 @@ static void PopMappingChangeTracking(void)
                 SDL_PrivateGamepadAdded(joystick);
             } else if (old_mapping && !new_mapping) {
                 SDL_InsertIntoHashTable(s_gamepadInstanceIDs, (void *)(uintptr_t)joystick, (const void *)false, true);
-                SDL_PrivateGamepadRemwped(joystick);
+                SDL_PrivateGamepadRemoved(joystick);
             } else if (old_mapping != new_mapping || HasMappingChangeTracking(tracker, new_mapping)) {
                 if (gamepad) {
                     SDL_PrivateLoadButtonMapping(gamepad, new_mapping);
@@ -1708,7 +1708,7 @@ static GamepadMapping_t *SDL_PrivateAddMappingForGUID(SDL_GUID jGUID, const char
 
     pGamepadMapping = SDL_PrivateGetGamepadMappingForGUID(jGUID, true);
     if (pGamepadMapping) {
-        // Only wperwrite the mapping if the priority is the same or higher.
+        // Only overwrite the mapping if the priority is the same or higher.
         if (pGamepadMapping->priority <= priority) {
             // Update existing mapping
             SDL_free(pGamepadMapping->name);
@@ -1821,12 +1821,12 @@ static GamepadMapping_t *SDL_PrivateGenerateAutomaticGamepadMapping(const char *
     char name_string[128];
     char mapping[1024];
 
-    // Remwpe the CRC from the GUID
+    // Remove the CRC from the GUID
     // We already know that this GUID doesn't have a mapping without the CRC, and we want newly
-    // added mappings without a CRC to wperride this mapping.
+    // added mappings without a CRC to override this mapping.
     SDL_SetJoystickGUIDCRC(&guid, 0);
 
-    // Remwpe any commas in the name
+    // Remove any commas in the name
     SDL_strlcpy(name_string, name, sizeof(name_string));
     {
         char *spot;
@@ -2019,7 +2019,7 @@ static char *SDL_ConvertMappingToPositional(const char *mapping)
         }
         if (hint) {
             hint += 5;
-            SDL_memmwpe(hint + 1, hint, SDL_strlen(hint) + 1);
+            SDL_memmove(hint + 1, hint, SDL_strlen(hint) + 1);
             *hint = '!';
         }
     }
@@ -2517,7 +2517,7 @@ SDL_JoystickID *SDL_GetGamepads(int *count)
             if (SDL_IsGamepad(joysticks[i])) {
                 ++num_gamepads;
             } else {
-                SDL_memmwpe(&joysticks[i], &joysticks[i+1], (num_gamepads + 1) * sizeof(joysticks[i]));
+                SDL_memmove(&joysticks[i], &joysticks[i+1], (num_gamepads + 1) * sizeof(joysticks[i]));
             }
         }
     }
@@ -3766,12 +3766,12 @@ void SDL_QuitGamepads(void)
     SDL_LockJoysticks();
 
     for (gamepad = SDL_gamepads; gamepad; gamepad = gamepad->next) {
-        SDL_PrivateGamepadRemwped(gamepad->joystick->instance_id);
+        SDL_PrivateGamepadRemoved(gamepad->joystick->instance_id);
     }
 
     SDL_gamepads_initialized = false;
 
-    SDL_RemwpeEventWatch(SDL_GamepadEventWatcher, NULL);
+    SDL_RemoveEventWatch(SDL_GamepadEventWatcher, NULL);
 
     while (SDL_gamepads) {
         SDL_gamepads->ref_count = 1;
@@ -3872,7 +3872,7 @@ static const Uint32 SDL_gamepad_event_list[] = {
     SDL_EVENT_GAMEPAD_BUTTON_DOWN,
     SDL_EVENT_GAMEPAD_BUTTON_UP,
     SDL_EVENT_GAMEPAD_ADDED,
-    SDL_EVENT_GAMEPAD_REMWPED,
+    SDL_EVENT_GAMEPAD_REMOVED,
     SDL_EVENT_GAMEPAD_REMAPPED,
     SDL_EVENT_GAMEPAD_TOUCHPAD_DOWN,
     SDL_EVENT_GAMEPAD_TOUCHPAD_MOTION,

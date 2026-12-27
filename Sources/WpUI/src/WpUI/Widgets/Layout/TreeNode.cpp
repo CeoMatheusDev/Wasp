@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -86,14 +86,14 @@ void WpUI::Widgets::Layout::TreeNode::_Draw_Impl()
 	const bool inLabelArea = (ImGui::GetMousePos().x - ImGui::GetItemRectMin().x) > ImGui::GetTreeNodeToLabelSpacing();
 
 	// DoubleClickedEvent fires on the down event so it is detected reliably.
-	if (ImGui::IsItemHwpered() && inLabelArea && ImGui::IsMouseDoubleClicked(0))
+	if (ImGui::IsItemHovered() && inLabelArea && ImGui::IsMouseDoubleClicked(0))
 	{
 		DoubleClickedEvent.Invoke();
 	}
 
 	// ClickedEvent fires on mouse release so that initiating a drag-and-drop does not
 	// immediately select the actor (which would hide the drop target in the inspector).
-	if (ImGui::IsItemHwpered() && inLabelArea && ImGui::IsMouseReleased(0) && !ImGui::IsMouseDragging(0))
+	if (ImGui::IsItemHovered() && inLabelArea && ImGui::IsMouseReleased(0) && !ImGui::IsMouseDragging(0))
 	{
 		ClickedEvent.Invoke();
 	}

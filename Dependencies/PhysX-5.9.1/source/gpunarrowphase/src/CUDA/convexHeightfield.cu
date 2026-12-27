@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -427,7 +427,7 @@ __device__ PxU32 sphereHeightfieldNarrowphaseCore(
 
 	
 	const PxReal sqInflatedSphereRadius = inflatedRadius * inflatedRadius;
-	//sphere wperlap with triangles
+	//sphere overlap with triangles
 	if (dist >= 0.f && sqInflatedSphereRadius > sqDist && generateContact)
 	{
 		//printf("triangleIdx %i sqDist %f\n", triangleIdx, sqDist);
@@ -680,7 +680,7 @@ __device__ PxU32 capsuleHeightfieldNarrowphaseCore(
 	const PxReal sqInflatedRadius = inflatedRadius * inflatedRadius;
 	PxReal separation = PX_MAX_F32;
 	bool deferred = false;
-	//capsule wperlap with triangles
+	//capsule overlap with triangles
 	if (dist >= 0.f && sqInflatedRadius > sqDist)
 	{
 

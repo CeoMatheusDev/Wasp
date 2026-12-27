@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -82,9 +82,9 @@ namespace physx
 		{
 		}
 
-		virtual void runInternal() PX_WPERRIDE;
+		virtual void runInternal() PX_OVERRIDE;
 
-		virtual const char* getName() const PX_WPERRIDE
+		virtual const char* getName() const PX_OVERRIDE
 		{
 			return "PxgCopyToBodySimTask";
 		}
@@ -128,9 +128,9 @@ namespace physx
 		{
 		}
 
-		virtual void runInternal() PX_WPERRIDE;
+		virtual void runInternal() PX_OVERRIDE;
 
-		virtual const char* getName() const PX_WPERRIDE
+		virtual const char* getName() const PX_OVERRIDE
 		{
 			return "PxgCopyToArticulationSimTask";
 		}
@@ -171,9 +171,9 @@ namespace physx
 		{
 		}
 
-		virtual void runInternal() PX_WPERRIDE;
+		virtual void runInternal() PX_OVERRIDE;
 
-		virtual const char* getName() const PX_WPERRIDE
+		virtual const char* getName() const PX_OVERRIDE
 		{
 			return "PxgUpdateArticulationSimTask";
 		}
@@ -197,9 +197,9 @@ namespace physx
 		{
 		}
 
-		virtual void runInternal() PX_WPERRIDE;
+		virtual void runInternal() PX_OVERRIDE;
 
-		virtual const char* getName() const PX_WPERRIDE
+		virtual const char* getName() const PX_OVERRIDE
 		{
 			return "PxgCopyToSoftBodySimTask";
 		}
@@ -223,9 +223,9 @@ namespace physx
 		{
 		}
 
-		virtual void runInternal() PX_WPERRIDE;
+		virtual void runInternal() PX_OVERRIDE;
 
-		virtual const char* getName() const PX_WPERRIDE
+		virtual const char* getName() const PX_OVERRIDE
 		{
 			return "PxgCopyToFEMClothSimTask";
 		}
@@ -247,9 +247,9 @@ namespace physx
 		{
 		}
 
-		virtual void runInternal() PX_WPERRIDE;
+		virtual void runInternal() PX_OVERRIDE;
 
-		virtual const char* getName() const PX_WPERRIDE
+		virtual const char* getName() const PX_OVERRIDE
 		{
 			return "PxgCopyToPBDParticleSystemSimTask";
 		}
@@ -267,9 +267,9 @@ namespace physx
 		{
 		}
 
-		virtual void runInternal() PX_WPERRIDE;
+		virtual void runInternal() PX_OVERRIDE;
 
-		virtual const char* getName() const PX_WPERRIDE
+		virtual const char* getName() const PX_OVERRIDE
 		{
 			return "PxgPostCopyToShapeSimTask";
 		}
@@ -287,9 +287,9 @@ namespace physx
 		{
 		}
 
-		virtual void runInternal() PX_WPERRIDE;
+		virtual void runInternal() PX_OVERRIDE;
 
-		virtual const char* getName() const PX_WPERRIDE
+		virtual const char* getName() const PX_OVERRIDE
 		{
 			return "PxgPostCopyToBodySimTask";
 		}
@@ -305,12 +305,12 @@ namespace physx
 	public:
 		PxgPostUpdateParticleAndSoftBodyTask(PxgSimulationController& controller) : Cm::Task(0), mController(controller) {}
 
-		virtual void runInternal() PX_WPERRIDE;
+		virtual void runInternal() PX_OVERRIDE;
 
 		void setGravity(const PxVec3 gravity) { mGravity = gravity; }
 		void setDt(const PxReal dt) { mDt = dt; }
 
-		virtual const char* getName() const PX_WPERRIDE
+		virtual const char* getName() const PX_OVERRIDE
 		{
 			return "PxgPostUpdateParticleAndSoftBodyTask";
 		}
@@ -329,176 +329,176 @@ namespace physx
 
 		virtual ~PxgSimulationController();
 
-		virtual void addPxgShape(Sc::ShapeSimBase* shapeSimBase, const PxsShapeCore* shapeCore, PxNodeIndex nodeIndex, PxU32 index)	PX_WPERRIDE;
-		virtual void setPxgShapeBodyNodeIndex(PxNodeIndex nodeIndex, PxU32 index)	PX_WPERRIDE;
-		virtual void remwpePxgShape(PxU32 index)	PX_WPERRIDE;
+		virtual void addPxgShape(Sc::ShapeSimBase* shapeSimBase, const PxsShapeCore* shapeCore, PxNodeIndex nodeIndex, PxU32 index)	PX_OVERRIDE;
+		virtual void setPxgShapeBodyNodeIndex(PxNodeIndex nodeIndex, PxU32 index)	PX_OVERRIDE;
+		virtual void removePxgShape(PxU32 index)	PX_OVERRIDE;
 
-		virtual void addDynamic(PxsRigidBody* rigidBody, const PxNodeIndex& nodeIndex)	PX_WPERRIDE;
-		virtual void addDynamics(PxsRigidBody** rigidBody, const PxU32* nodeIndex, PxU32 nbBodies)	PX_WPERRIDE;
+		virtual void addDynamic(PxsRigidBody* rigidBody, const PxNodeIndex& nodeIndex)	PX_OVERRIDE;
+		virtual void addDynamics(PxsRigidBody** rigidBody, const PxU32* nodeIndex, PxU32 nbBodies)	PX_OVERRIDE;
 
-		virtual void addArticulation(Dy::FeatherstoneArticulation* articulation, const PxNodeIndex& nodeIndex)	PX_WPERRIDE;
-		virtual void releaseArticulation(Dy::FeatherstoneArticulation* articulation, const PxNodeIndex& nodeIndex)	PX_WPERRIDE;
-		virtual void releaseDeferredArticulationIds()	PX_WPERRIDE;
+		virtual void addArticulation(Dy::FeatherstoneArticulation* articulation, const PxNodeIndex& nodeIndex)	PX_OVERRIDE;
+		virtual void releaseArticulation(Dy::FeatherstoneArticulation* articulation, const PxNodeIndex& nodeIndex)	PX_OVERRIDE;
+		virtual void releaseDeferredArticulationIds()	PX_OVERRIDE;
 
 
 		virtual PxU32 addRigidAttachment(Dy::DeformableVolume* deformableVolume, const PxNodeIndex& softBodyNodeIndex,
 			PxsRigidBody* rigidBody, const PxNodeIndex& rigidNodeIndex, PxU32 vertIndex, const PxVec3& actorSpacePose,
-			const bool isActive, bool doConversion)	PX_WPERRIDE;
+			const bool isActive, bool doConversion)	PX_OVERRIDE;
 
 		virtual PxU32 addTetRigidAttachment(Dy::DeformableVolume* deformableVolume,
 			PxsRigidBody* rigidBody, const PxNodeIndex& rigidNodeIndex, PxU32 tetIdx, const PxVec4& barycentrics, const PxVec3& actorSpacePose,
-			const bool isActive, bool doConversion)	PX_WPERRIDE;
+			const bool isActive, bool doConversion)	PX_OVERRIDE;
 
-		virtual void remwpeRigidAttachment(Dy::DeformableVolume* deformableVolume, PxU32 handle)	PX_WPERRIDE;
+		virtual void removeRigidAttachment(Dy::DeformableVolume* deformableVolume, PxU32 handle)	PX_OVERRIDE;
 
 		virtual void addTetRigidFilter(Dy::DeformableVolume* deformableVolume,
-			const PxNodeIndex& rigidNodeIndex, PxU32 tetId)	PX_WPERRIDE;
-		virtual void remwpeTetRigidFilter(Dy::DeformableVolume* deformableVolume,
-			const PxNodeIndex& rigidNodeIndex, PxU32 tetId)	PX_WPERRIDE;
+			const PxNodeIndex& rigidNodeIndex, PxU32 tetId)	PX_OVERRIDE;
+		virtual void removeTetRigidFilter(Dy::DeformableVolume* deformableVolume,
+			const PxNodeIndex& rigidNodeIndex, PxU32 tetId)	PX_OVERRIDE;
 
 		virtual void addSoftBodyFilter(Dy::DeformableVolume* deformableVolume0, Dy::DeformableVolume* deformableVolume1, PxU32 tetIdx0,
-			PxU32 tetIdx1)	PX_WPERRIDE;
-		virtual void remwpeSoftBodyFilter(Dy::DeformableVolume* deformableVolume0, Dy::DeformableVolume* deformableVolume1, PxU32 tetIdx0,
-			PxU32 tetId1)	PX_WPERRIDE;
+			PxU32 tetIdx1)	PX_OVERRIDE;
+		virtual void removeSoftBodyFilter(Dy::DeformableVolume* deformableVolume0, Dy::DeformableVolume* deformableVolume1, PxU32 tetIdx0,
+			PxU32 tetId1)	PX_OVERRIDE;
 		virtual void addSoftBodyFilters(Dy::DeformableVolume* deformableVolume0, Dy::DeformableVolume* deformableVolume1, PxU32* tetIndices0, PxU32* tetIndices1,
-			PxU32 tetIndicesSize)	PX_WPERRIDE;
-		virtual void remwpeSoftBodyFilters(Dy::DeformableVolume* deformableVolume0, Dy::DeformableVolume* deformableVolume1, PxU32* tetIndices0, PxU32* tetIndices1,
-			PxU32 tetIndicesSize)	PX_WPERRIDE;
+			PxU32 tetIndicesSize)	PX_OVERRIDE;
+		virtual void removeSoftBodyFilters(Dy::DeformableVolume* deformableVolume0, Dy::DeformableVolume* deformableVolume1, PxU32* tetIndices0, PxU32* tetIndices1,
+			PxU32 tetIndicesSize)	PX_OVERRIDE;
 
 		virtual PxU32 addSoftBodyAttachment(Dy::DeformableVolume* deformableVolume0, Dy::DeformableVolume* deformableVolume1, PxU32 tetIdx0, PxU32 tetIdx1,
 			const PxVec4& tetBarycentric0, const PxVec4& tetBarycentric1,
-			const bool addToActive, bool doConversion)	PX_WPERRIDE;
+			const bool addToActive, bool doConversion)	PX_OVERRIDE;
 
-		virtual void remwpeSoftBodyAttachment(Dy::DeformableVolume* deformableVolume0, PxU32 handle)	PX_WPERRIDE;
+		virtual void removeSoftBodyAttachment(Dy::DeformableVolume* deformableVolume0, PxU32 handle)	PX_OVERRIDE;
 
-		virtual void addClothFilter(Dy::DeformableVolume* deformableVolume, Dy::DeformableSurface* deformableSurface, PxU32 triIdx, PxU32 tetIdx)	PX_WPERRIDE;
-		virtual void remwpeClothFilter(Dy::DeformableVolume* deformableVolume, Dy::DeformableSurface* deformableSurface, PxU32 triId, PxU32 tetIdx)	PX_WPERRIDE;
+		virtual void addClothFilter(Dy::DeformableVolume* deformableVolume, Dy::DeformableSurface* deformableSurface, PxU32 triIdx, PxU32 tetIdx)	PX_OVERRIDE;
+		virtual void removeClothFilter(Dy::DeformableVolume* deformableVolume, Dy::DeformableSurface* deformableSurface, PxU32 triId, PxU32 tetIdx)	PX_OVERRIDE;
 
 		virtual PxU32 addClothAttachment(Dy::DeformableVolume* deformableVolume, Dy::DeformableSurface* deformableSurface, PxU32 triIdx,
 			const PxVec4& triBarycentric, PxU32 tetIdx, const PxVec4& tetBarycentric,
-			const bool isActive, bool doConversion)	PX_WPERRIDE;
+			const bool isActive, bool doConversion)	PX_OVERRIDE;
 
-		virtual void remwpeClothAttachment(Dy::DeformableVolume* deformableVolume, PxU32 handle)	PX_WPERRIDE;
+		virtual void removeClothAttachment(Dy::DeformableVolume* deformableVolume, PxU32 handle)	PX_OVERRIDE;
 
 		virtual PxU32 addRigidAttachment(Dy::DeformableSurface* deformableSurface, const PxNodeIndex& clothNodeIndex,
 			PxsRigidBody* rigidBody, const PxNodeIndex& rigidNodeIndex, PxU32 vertIndex, const PxVec3& actorSpacePose,
-			const bool isActive)	PX_WPERRIDE;
+			const bool isActive)	PX_OVERRIDE;
 
-		virtual void remwpeRigidAttachment(Dy::DeformableSurface* deformableSurface, PxU32 handle)	PX_WPERRIDE;
+		virtual void removeRigidAttachment(Dy::DeformableSurface* deformableSurface, PxU32 handle)	PX_OVERRIDE;
 
 		virtual void addTriRigidFilter(Dy::DeformableSurface* deformableSurface,
-			const PxNodeIndex& rigidNodeIndex, PxU32 triIdx)	PX_WPERRIDE;
+			const PxNodeIndex& rigidNodeIndex, PxU32 triIdx)	PX_OVERRIDE;
 
-		virtual void remwpeTriRigidFilter(Dy::DeformableSurface* deformableSurface, const PxNodeIndex& rigidNodeIndex,PxU32 triIdx)	PX_WPERRIDE;
+		virtual void removeTriRigidFilter(Dy::DeformableSurface* deformableSurface, const PxNodeIndex& rigidNodeIndex,PxU32 triIdx)	PX_OVERRIDE;
 
 		virtual PxU32 addTriRigidAttachment(Dy::DeformableSurface* deformableSurface,
 			PxsRigidBody* rigidBody, const PxNodeIndex& rigidNodeIndex, PxU32 triIdx, const PxVec4& barycentrics,
 			const PxVec3& actorSpacePose,
-			const bool isActive)	PX_WPERRIDE;
+			const bool isActive)	PX_OVERRIDE;
 
-		virtual void remwpeTriRigidAttachment(Dy::DeformableSurface* deformableSurface, PxU32 handle)	PX_WPERRIDE;
+		virtual void removeTriRigidAttachment(Dy::DeformableSurface* deformableSurface, PxU32 handle)	PX_OVERRIDE;
 
-		virtual void addClothFilter(Dy::DeformableSurface* deformableSurface0, Dy::DeformableSurface* deformableSurface1, PxU32 triIdx0, PxU32 triIdx1)	PX_WPERRIDE;
-		virtual void remwpeClothFilter(Dy::DeformableSurface* deformableSurface0, Dy::DeformableSurface* deformableSurface1, PxU32 triIdx0, PxU32 triId1)	PX_WPERRIDE;
+		virtual void addClothFilter(Dy::DeformableSurface* deformableSurface0, Dy::DeformableSurface* deformableSurface1, PxU32 triIdx0, PxU32 triIdx1)	PX_OVERRIDE;
+		virtual void removeClothFilter(Dy::DeformableSurface* deformableSurface0, Dy::DeformableSurface* deformableSurface1, PxU32 triIdx0, PxU32 triId1)	PX_OVERRIDE;
 
 		virtual PxU32 addTriClothAttachment(Dy::DeformableSurface* deformableSurface0, Dy::DeformableSurface* deformableSurface1, PxU32 triIdx0, PxU32 triIdx1,
-			const PxVec4& triBarycentric0, const PxVec4& triBarycentric1, const bool addToActive)	PX_WPERRIDE;
+			const PxVec4& triBarycentric0, const PxVec4& triBarycentric1, const bool addToActive)	PX_OVERRIDE;
 		
-		virtual void remwpeTriClothAttachment(Dy::DeformableSurface* deformableSurface0, PxU32 handle)	PX_WPERRIDE;
+		virtual void removeTriClothAttachment(Dy::DeformableSurface* deformableSurface0, PxU32 handle)	PX_OVERRIDE;
 
 		PxU32 addRigidAttachmentInternal(const PxU32 nonRigidId, const PxU32 elemId, const bool isVertex, const PxVec4& barycentric, PxsRigidBody* rigidBody,
 			const PxNodeIndex& rigidNodeIndex, const PxVec3& actorSpacePose,
 			AttachmentManager<PxgFEMRigidAttachment>& attachments, bool addToActive);
 
 		void addSoftBodyFiltersInternal(Dy::DeformableVolume* deformableVolume0, Dy::DeformableVolume* deformableVolume1, PxU32* tetIndices, PxU32 size);
-		void remwpeSoftBodyFiltersInternal(Dy::DeformableVolume* deformableVolume0, Dy::DeformableVolume* deformableVolume1, PxU32* tetIndices, PxU32 size);
+		void removeSoftBodyFiltersInternal(Dy::DeformableVolume* deformableVolume0, Dy::DeformableVolume* deformableVolume1, PxU32* tetIndices, PxU32 size);
 
 		void createDeformableSurfaceCore();
 		void createDeformableVolumeCore();
-		virtual void addSoftBody(Dy::DeformableVolume* deformableVolume, const PxNodeIndex& nodeIndex)	PX_WPERRIDE;
-		virtual void releaseSoftBody(Dy::DeformableVolume* deformableVolume)	PX_WPERRIDE;
-		virtual void releaseDeferredSoftBodyIds()	PX_WPERRIDE;
-		virtual void activateSoftbody(Dy::DeformableVolume* deformableVolume)	PX_WPERRIDE;
-		virtual void deactivateSoftbody(Dy::DeformableVolume* deformableVolume)	PX_WPERRIDE;
-		virtual void activateSoftbodySelfCollision(Dy::DeformableVolume* deformableVolume)	PX_WPERRIDE;
-		virtual void deactivateSoftbodySelfCollision(Dy::DeformableVolume* deformableVolume)	PX_WPERRIDE;
-		virtual void setSoftBodyWakeCounter(Dy::DeformableVolume* deformableVolume)	PX_WPERRIDE;
+		virtual void addSoftBody(Dy::DeformableVolume* deformableVolume, const PxNodeIndex& nodeIndex)	PX_OVERRIDE;
+		virtual void releaseSoftBody(Dy::DeformableVolume* deformableVolume)	PX_OVERRIDE;
+		virtual void releaseDeferredSoftBodyIds()	PX_OVERRIDE;
+		virtual void activateSoftbody(Dy::DeformableVolume* deformableVolume)	PX_OVERRIDE;
+		virtual void deactivateSoftbody(Dy::DeformableVolume* deformableVolume)	PX_OVERRIDE;
+		virtual void activateSoftbodySelfCollision(Dy::DeformableVolume* deformableVolume)	PX_OVERRIDE;
+		virtual void deactivateSoftbodySelfCollision(Dy::DeformableVolume* deformableVolume)	PX_OVERRIDE;
+		virtual void setSoftBodyWakeCounter(Dy::DeformableVolume* deformableVolume)	PX_OVERRIDE;
 
-		virtual void addFEMCloth(Dy::DeformableSurface* deformableSurface, const PxNodeIndex& nodeIndex)	PX_WPERRIDE;
-		virtual void releaseFEMCloth(Dy::DeformableSurface* deformableSurface)	PX_WPERRIDE;
-		virtual void releaseDeferredFEMClothIds()	PX_WPERRIDE;
-		virtual void activateCloth(Dy::DeformableSurface* deformableSurface)	PX_WPERRIDE;
-		virtual void deactivateCloth(Dy::DeformableSurface* deformableSurface)	PX_WPERRIDE;
-		virtual void setClothWakeCounter(Dy::DeformableSurface* deformableSurface)	PX_WPERRIDE;
+		virtual void addFEMCloth(Dy::DeformableSurface* deformableSurface, const PxNodeIndex& nodeIndex)	PX_OVERRIDE;
+		virtual void releaseFEMCloth(Dy::DeformableSurface* deformableSurface)	PX_OVERRIDE;
+		virtual void releaseDeferredFEMClothIds()	PX_OVERRIDE;
+		virtual void activateCloth(Dy::DeformableSurface* deformableSurface)	PX_OVERRIDE;
+		virtual void deactivateCloth(Dy::DeformableSurface* deformableSurface)	PX_OVERRIDE;
+		virtual void setClothWakeCounter(Dy::DeformableSurface* deformableSurface)	PX_OVERRIDE;
 
-		virtual void addParticleSystem(Dy::ParticleSystem* particleSystem, const PxNodeIndex& nodeIndex)	PX_WPERRIDE;
-		virtual void releaseParticleSystem(Dy::ParticleSystem* particleSystem)	PX_WPERRIDE;
-		virtual void releaseDeferredParticleSystemIds()	PX_WPERRIDE;
+		virtual void addParticleSystem(Dy::ParticleSystem* particleSystem, const PxNodeIndex& nodeIndex)	PX_OVERRIDE;
+		virtual void releaseParticleSystem(Dy::ParticleSystem* particleSystem)	PX_OVERRIDE;
+		virtual void releaseDeferredParticleSystemIds()	PX_OVERRIDE;
 
-		virtual void updateDynamic(Dy::FeatherstoneArticulation* articulation, const PxNodeIndex& nodeIndex)	PX_WPERRIDE;
-		virtual void updateBodies(PxsRigidBody** rigidBodies, PxU32* nodeIndices, const PxU32 nbBodies, PxsExternalAccelerationPrwpider* externalAccelerations)	PX_WPERRIDE;
-		virtual void addJoint(const Dy::Constraint&) PX_WPERRIDE;
-		virtual void updateJoint(const PxU32 edgeIndex, Dy::Constraint* constraint)	PX_WPERRIDE;
-		virtual void updateBodies(PxBaseTask* continuation)	PX_WPERRIDE;
-		virtual void updateShapes(PxBaseTask* continuation)	PX_WPERRIDE;
+		virtual void updateDynamic(Dy::FeatherstoneArticulation* articulation, const PxNodeIndex& nodeIndex)	PX_OVERRIDE;
+		virtual void updateBodies(PxsRigidBody** rigidBodies, PxU32* nodeIndices, const PxU32 nbBodies, PxsExternalAccelerationProvider* externalAccelerations)	PX_OVERRIDE;
+		virtual void addJoint(const Dy::Constraint&) PX_OVERRIDE;
+		virtual void updateJoint(const PxU32 edgeIndex, Dy::Constraint* constraint)	PX_OVERRIDE;
+		virtual void updateBodies(PxBaseTask* continuation)	PX_OVERRIDE;
+		virtual void updateShapes(PxBaseTask* continuation)	PX_OVERRIDE;
 
-		virtual void preIntegrateAndUpdateBound(PxBaseTask* continuation, const PxVec3 gravity, const PxReal dt)	PX_WPERRIDE;
-		virtual void updateParticleSystemsAndSoftBodies()	PX_WPERRIDE;
-		virtual void sortContacts()	PX_WPERRIDE;
-		virtual void update(Cm::PinnableBitMap& changedHandleMap)	PX_WPERRIDE;
-		virtual void mergeChangedAABBMgHandle()	PX_WPERRIDE;
-		virtual void gpuDmabackData(PxsTransformCache& cache, Bp::BoundsArray& boundArray, Cm::PinnableBitMap& changedAABBMgrHandles, bool enableDirectGPUAPI)	PX_WPERRIDE;
-		virtual void updateScBodyAndShapeSim(PxsTransformCache& cache, Bp::BoundsArray& boundArray, PxBaseTask* continuation)	PX_WPERRIDE;
+		virtual void preIntegrateAndUpdateBound(PxBaseTask* continuation, const PxVec3 gravity, const PxReal dt)	PX_OVERRIDE;
+		virtual void updateParticleSystemsAndSoftBodies()	PX_OVERRIDE;
+		virtual void sortContacts()	PX_OVERRIDE;
+		virtual void update(Cm::PinnableBitMap& changedHandleMap)	PX_OVERRIDE;
+		virtual void mergeChangedAABBMgHandle()	PX_OVERRIDE;
+		virtual void gpuDmabackData(PxsTransformCache& cache, Bp::BoundsArray& boundArray, Cm::PinnableBitMap& changedAABBMgrHandles, bool enableDirectGPUAPI)	PX_OVERRIDE;
+		virtual void updateScBodyAndShapeSim(PxsTransformCache& cache, Bp::BoundsArray& boundArray, PxBaseTask* continuation)	PX_OVERRIDE;
 		
-		virtual const void* getRigidBodyAccelerations() const PX_WPERRIDE;
+		virtual const void* getRigidBodyAccelerations() const PX_OVERRIDE;
 
-		virtual void updateArticulation(Dy::FeatherstoneArticulation* articulation, const PxNodeIndex& nodeIndex)	PX_WPERRIDE;
-		virtual void updateArticulationJoint(Dy::FeatherstoneArticulation* articulation, const PxNodeIndex& nodeIndex)	PX_WPERRIDE;
-		virtual void updateArticulationExtAccel(Dy::FeatherstoneArticulation* articulation, const PxNodeIndex& nodeIndex)	PX_WPERRIDE;
+		virtual void updateArticulation(Dy::FeatherstoneArticulation* articulation, const PxNodeIndex& nodeIndex)	PX_OVERRIDE;
+		virtual void updateArticulationJoint(Dy::FeatherstoneArticulation* articulation, const PxNodeIndex& nodeIndex)	PX_OVERRIDE;
+		virtual void updateArticulationExtAccel(Dy::FeatherstoneArticulation* articulation, const PxNodeIndex& nodeIndex)	PX_OVERRIDE;
 		virtual void updateArticulationAfterIntegration(PxsContext* /*llContext*/, Bp::AABBManagerBase* /*aabbManager*/,
-			PxArray<Sc::BodySim*>& /*ccdBodies*/, PxBaseTask* /*continuation*/, IG::IslandSim& /*islandSim*/, float /*dt*/, bool /*isSleepingDisabled*/) PX_WPERRIDE	{}
-		virtual PxU32* getActiveBodies()	PX_WPERRIDE;
-		virtual PxU32* getDeactiveBodies()	PX_WPERRIDE;
-		virtual void** getRigidBodies()	PX_WPERRIDE;
-		virtual PxU32	getNbBodies()	PX_WPERRIDE;
+			PxArray<Sc::BodySim*>& /*ccdBodies*/, PxBaseTask* /*continuation*/, IG::IslandSim& /*islandSim*/, float /*dt*/, bool /*isSleepingDisabled*/) PX_OVERRIDE	{}
+		virtual PxU32* getActiveBodies()	PX_OVERRIDE;
+		virtual PxU32* getDeactiveBodies()	PX_OVERRIDE;
+		virtual void** getRigidBodies()	PX_OVERRIDE;
+		virtual PxU32	getNbBodies()	PX_OVERRIDE;
 
-		virtual Sc::ShapeSimBase** getShapeSims()	PX_WPERRIDE;
-		virtual PxU32*	getUnfrozenShapes()	PX_WPERRIDE;
-		virtual PxU32*	getFrozenShapes()	PX_WPERRIDE;
-		virtual PxU32	getNbFrozenShapes()	PX_WPERRIDE;
-		virtual PxU32	getNbUnfrozenShapes()	PX_WPERRIDE;
-		virtual PxU32	getNbShapes()	PX_WPERRIDE;
-		virtual void	clear()	PX_WPERRIDE	{ mNbFrozenShapes = 0; mNbUnfrozenShapes = 0; }
-		virtual void	setBounds(Bp::BoundsArray* boundArray)	PX_WPERRIDE;
-		virtual void	reserve(const PxU32 nbBodies)	PX_WPERRIDE;
+		virtual Sc::ShapeSimBase** getShapeSims()	PX_OVERRIDE;
+		virtual PxU32*	getUnfrozenShapes()	PX_OVERRIDE;
+		virtual PxU32*	getFrozenShapes()	PX_OVERRIDE;
+		virtual PxU32	getNbFrozenShapes()	PX_OVERRIDE;
+		virtual PxU32	getNbUnfrozenShapes()	PX_OVERRIDE;
+		virtual PxU32	getNbShapes()	PX_OVERRIDE;
+		virtual void	clear()	PX_OVERRIDE	{ mNbFrozenShapes = 0; mNbUnfrozenShapes = 0; }
+		virtual void	setBounds(Bp::BoundsArray* boundArray)	PX_OVERRIDE;
+		virtual void	reserve(const PxU32 nbBodies)	PX_OVERRIDE;
 
-		virtual PX_INLINE PxU32   getArticulationRemapIndex(const PxU32 nodeIndex) PX_WPERRIDE { return mBodySimManager.getArticulationRemapIndex(nodeIndex); }
+		virtual PX_INLINE PxU32   getArticulationRemapIndex(const PxU32 nodeIndex) PX_OVERRIDE { return mBodySimManager.getArticulationRemapIndex(nodeIndex); }
 		
-		virtual void	setDeformableSurfaceGpuPostSolveCallback(PxPostSolveCallback* postSolveCallback) PX_WPERRIDE PX_FINAL;
-		virtual void	setDeformableVolumeGpuPostSolveCallback(PxPostSolveCallback* postSolveCallback) PX_WPERRIDE PX_FINAL;
+		virtual void	setDeformableSurfaceGpuPostSolveCallback(PxPostSolveCallback* postSolveCallback) PX_OVERRIDE PX_FINAL;
+		virtual void	setDeformableVolumeGpuPostSolveCallback(PxPostSolveCallback* postSolveCallback) PX_OVERRIDE PX_FINAL;
 
 		// new direct-GPU API
-		virtual bool	getRigidDynamicData(void* data, const PxRigidDynamicGPUIndex* gpuIndices, PxRigidDynamicGPUAPIReadType::Enum dataType, PxU32 nbElements, CUevent startEvent, CUevent finishEvent) const PX_WPERRIDE PX_FINAL;
-		virtual bool 	setRigidDynamicData(const void* data, const PxRigidDynamicGPUIndex* gpuIndices, PxRigidDynamicGPUAPIWriteType::Enum dataType, PxU32 nbElements, CUevent startEvent, CUevent finishEvent) PX_WPERRIDE PX_FINAL;
+		virtual bool	getRigidDynamicData(void* data, const PxRigidDynamicGPUIndex* gpuIndices, PxRigidDynamicGPUAPIReadType::Enum dataType, PxU32 nbElements, CUevent startEvent, CUevent finishEvent) const PX_OVERRIDE PX_FINAL;
+		virtual bool 	setRigidDynamicData(const void* data, const PxRigidDynamicGPUIndex* gpuIndices, PxRigidDynamicGPUAPIWriteType::Enum dataType, PxU32 nbElements, CUevent startEvent, CUevent finishEvent) PX_OVERRIDE PX_FINAL;
 		
-		virtual bool 	getArticulationData(void* data, const PxArticulationGPUIndex* gpuIndices, PxArticulationGPUAPIReadType::Enum dataType, PxU32 nbElements, CUevent startEvent, CUevent finishEvent) const PX_WPERRIDE PX_FINAL;
-		virtual bool 	setArticulationData(const void* data, const PxArticulationGPUIndex* gpuIndices, PxArticulationGPUAPIWriteType::Enum dataType, PxU32 nbElements, CUevent startEvent, CUevent finishEvent) PX_WPERRIDE PX_FINAL;
-		virtual	bool	computeArticulationData(void* data, const PxArticulationGPUIndex* gpuIndices, PxArticulationGPUAPIComputeType::Enum operation, PxU32 nbElements, CUevent startEvent, CUevent finishEvent) PX_WPERRIDE PX_FINAL;
+		virtual bool 	getArticulationData(void* data, const PxArticulationGPUIndex* gpuIndices, PxArticulationGPUAPIReadType::Enum dataType, PxU32 nbElements, CUevent startEvent, CUevent finishEvent) const PX_OVERRIDE PX_FINAL;
+		virtual bool 	setArticulationData(const void* data, const PxArticulationGPUIndex* gpuIndices, PxArticulationGPUAPIWriteType::Enum dataType, PxU32 nbElements, CUevent startEvent, CUevent finishEvent) PX_OVERRIDE PX_FINAL;
+		virtual	bool	computeArticulationData(void* data, const PxArticulationGPUIndex* gpuIndices, PxArticulationGPUAPIComputeType::Enum operation, PxU32 nbElements, CUevent startEvent, CUevent finishEvent) PX_OVERRIDE PX_FINAL;
 
-		virtual bool 	evaluateSDFDistances(PxVec4* localGradientAndSDFConcatenated, const PxShapeGPUIndex* shapeIndices, const PxVec4* localSamplePointsConcatenated, const PxU32* samplePointCountPerShape, PxU32 nbElements, PxU32 maxPointCount, CUevent startEvent, CUevent finishEvent) PX_WPERRIDE PX_FINAL;
-		virtual	bool	copyContactData(void* data, PxU32* numContactPairs, const PxU32 maxContactPairs, CUevent startEvent, CUevent copyEvent) PX_WPERRIDE PX_FINAL;
+		virtual bool 	evaluateSDFDistances(PxVec4* localGradientAndSDFConcatenated, const PxShapeGPUIndex* shapeIndices, const PxVec4* localSamplePointsConcatenated, const PxU32* samplePointCountPerShape, PxU32 nbElements, PxU32 maxPointCount, CUevent startEvent, CUevent finishEvent) PX_OVERRIDE PX_FINAL;
+		virtual	bool	copyContactData(void* data, PxU32* numContactPairs, const PxU32 maxContactPairs, CUevent startEvent, CUevent copyEvent) PX_OVERRIDE PX_FINAL;
 
-		virtual PxArticulationGPUAPIMaxCounts getArticulationGPUAPIMaxCounts()	const	PX_WPERRIDE PX_FINAL;
+		virtual PxArticulationGPUAPIMaxCounts getArticulationGPUAPIMaxCounts()	const	PX_OVERRIDE PX_FINAL;
 
-		virtual bool	getD6JointData(void* data, const PxD6JointGPUIndex* gpuIndices, PxD6JointGPUAPIReadType::Enum dataType, PxU32 nbElements, PxF32 oneWperDt, CUevent startEvent, CUevent finishEvent) const PX_WPERRIDE PX_FINAL;
+		virtual bool	getD6JointData(void* data, const PxD6JointGPUIndex* gpuIndices, PxD6JointGPUAPIReadType::Enum dataType, PxU32 nbElements, PxF32 oneOverDt, CUevent startEvent, CUevent finishEvent) const PX_OVERRIDE PX_FINAL;
 
 		void		 initDirectGPUAPIState();
 		// end new direct-GPU API
 
-		virtual	PxU32	getInternalShapeIndex(const PxsShapeCore& shapeCore)	PX_WPERRIDE PX_FINAL;
+		virtual	PxU32	getInternalShapeIndex(const PxsShapeCore& shapeCore)	PX_OVERRIDE PX_FINAL;
 
-		virtual void	syncParticleData()	PX_WPERRIDE;
-		virtual void	updateBoundsAndShapes(Bp::AABBManagerBase& aabbManager, bool useDirectApi)	PX_WPERRIDE;
+		virtual void	syncParticleData()	PX_OVERRIDE;
+		virtual void	updateBoundsAndShapes(Bp::AABBManagerBase& aabbManager, bool useDirectApi)	PX_OVERRIDE;
 
 		PX_FORCE_INLINE PxgSimulationCore* getSimulationCore() { return mSimulationCore; }
 		PX_FORCE_INLINE PxgJointManager& getJointManager() { return mJointManager; }
@@ -541,33 +541,33 @@ namespace physx
 
 		PX_FORCE_INLINE PxU32 getMaxFemContacts() { return mMaxFemClothContacts; }
 
-		virtual PxU32					getNbDeactivatedDeformableSurfaces() const PX_WPERRIDE;
-		virtual PxU32					getNbActivatedDeformableSurfaces() const PX_WPERRIDE;
+		virtual PxU32					getNbDeactivatedDeformableSurfaces() const PX_OVERRIDE;
+		virtual PxU32					getNbActivatedDeformableSurfaces() const PX_OVERRIDE;
 
-		virtual Dy::DeformableSurface**	getDeactivatedDeformableSurfaces() const PX_WPERRIDE;
-		virtual Dy::DeformableSurface**	getActivatedDeformableSurfaces() const PX_WPERRIDE;
+		virtual Dy::DeformableSurface**	getDeactivatedDeformableSurfaces() const PX_OVERRIDE;
+		virtual Dy::DeformableSurface**	getActivatedDeformableSurfaces() const PX_OVERRIDE;
 
-		virtual PxU32					getNbDeactivatedDeformableVolumes() const PX_WPERRIDE;
-		virtual PxU32					getNbActivatedDeformableVolumes() const PX_WPERRIDE;
+		virtual PxU32					getNbDeactivatedDeformableVolumes() const PX_OVERRIDE;
+		virtual PxU32					getNbActivatedDeformableVolumes() const PX_OVERRIDE;
 
-		virtual Dy::DeformableVolume**	getDeactivatedDeformableVolumes() const PX_WPERRIDE;
-		virtual Dy::DeformableVolume**	getActivatedDeformableVolumes() const PX_WPERRIDE;
+		virtual Dy::DeformableVolume**	getDeactivatedDeformableVolumes() const PX_OVERRIDE;
+		virtual Dy::DeformableVolume**	getActivatedDeformableVolumes() const PX_OVERRIDE;
 
-		virtual const PxReal*			getDeformableVolumeWakeCounters() const PX_WPERRIDE;
+		virtual const PxReal*			getDeformableVolumeWakeCounters() const PX_OVERRIDE;
 
 
-		virtual void setEnableWPDReadback(bool enableWPDReadback) PX_WPERRIDE;
-		virtual bool getEnableWPDReadback() const PX_WPERRIDE;
+		virtual void setEnableOVDReadback(bool enableOVDReadback) PX_OVERRIDE;
+		virtual bool getEnableOVDReadback() const PX_OVERRIDE;
 
-		virtual void setEnableWPDCollisionReadback(bool enableWPDCollisionsReadback) PX_WPERRIDE;
-		virtual bool getEnableWPDCollisionReadback() const PX_WPERRIDE;
+		virtual void setEnableOVDCollisionReadback(bool enableOVDCollisionsReadback) PX_OVERRIDE;
+		virtual bool getEnableOVDCollisionReadback() const PX_OVERRIDE;
 
 #if PX_SUPPORT_OMNI_PVD
-		virtual void setWPDCallbacks(PxsSimulationControllerWPDCallbacks& wpdCallbacks) PX_WPERRIDE;
-		PX_FORCE_INLINE PxsSimulationControllerWPDCallbacks* getWPDCallbacks() { return mWpdCallbacks; }
+		virtual void setOVDCallbacks(PxsSimulationControllerOVDCallbacks& ovdCallbacks) PX_OVERRIDE;
+		PX_FORCE_INLINE PxsSimulationControllerOVDCallbacks* getOVDCallbacks() { return mOvdCallbacks; }
 #endif
-		virtual bool hasDeformableSurfaces() const PX_WPERRIDE	{ return mFEMClothCore != NULL;  }
-		virtual bool hasDeformableVolumes() const PX_WPERRIDE	{ return mSoftBodyCore != NULL; }
+		virtual bool hasDeformableSurfaces() const PX_OVERRIDE	{ return mFEMClothCore != NULL;  }
+		virtual bool hasDeformableVolumes() const PX_OVERRIDE	{ return mSoftBodyCore != NULL; }
 
 		bool	 		getRecomputeArticulationBlockFormat() const { return mRecomputeArticulationBlockFormat; }
 
@@ -739,10 +739,10 @@ namespace physx
 		PxU32													mCollisionStackSizeBytes;
 
 		bool 													mRecomputeArticulationBlockFormat;
-		bool													mEnableWPDReadback;
-		bool													mEnableWPDCollisionReadback;
+		bool													mEnableOVDReadback;
+		bool													mEnableOVDCollisionReadback;
 #if PX_SUPPORT_OMNI_PVD
-		PxsSimulationControllerWPDCallbacks*					mWpdCallbacks;
+		PxsSimulationControllerOVDCallbacks*					mOvdCallbacks;
 #endif
 		friend class PxgCopyToBodySimTask;
 		friend class PxgCopyToArticulationSimTask;

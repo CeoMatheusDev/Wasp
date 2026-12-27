@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -48,9 +48,9 @@ struct PxgPairManagementData
 	PxsTorsionalFrictionData*		mTorsionalData;
 	PxU32*							mTempAccumulator;
 	PxU32*							mBlockSharedAccumulator;
-	PxU32*							mRemwpeIndices;
+	PxU32*							mRemoveIndices;
 	PxU32							mNbPairs;
-	PxU32							mNbToRemwpe;
+	PxU32							mNbToRemove;
 
 	void*							mPersistentContactManagers;// either PxgPersistentContactManifold or PxgPersistentMultiManagementData
 
@@ -63,32 +63,32 @@ struct PxgPairManagementData
 
 struct PX_ALIGN_PREFIX(16) PxgPatchAndContactCounters
 {
-	enum WperflowError
+	enum OverflowError
 	{
-		NO_WPERFLOW = 0,
-		CONTACT_BUFFER_WPERFLOW = 1 << 0,
-		FORCE_BUFFER_WPERFLOW = 1 << 1,
-		PATCH_BUFFER_WPERFLOW = 1 << 2
+		NO_OVERFLOW = 0,
+		CONTACT_BUFFER_OVERFLOW = 1 << 0,
+		FORCE_BUFFER_OVERFLOW = 1 << 1,
+		PATCH_BUFFER_OVERFLOW = 1 << 2
 	};
 
 	PxU32 patchesBytes;
 	PxU32 contactsBytes;
 	PxU32 forceAndIndiceBytes;
-	PxU32 wperflowError;
+	PxU32 overflowError;
 
 	__device__
-	void setWperflowError(const WperflowError& err)
+	void setOverflowError(const OverflowError& err)
 	{
 		PX_UNUSED(err);
 #if __CUDA_ARCH__
-		atomicOr(&wperflowError, PxU32(err));
+		atomicOr(&overflowError, PxU32(err));
 #endif
 	}
 
 	__host__ __device__
-	PxU32 getWperflowError() const
+	PxU32 getOverflowError() const
 	{
-		return wperflowError;
+		return overflowError;
 	}
 } PX_ALIGN_SUFFIX(16);
 
@@ -199,14 +199,14 @@ public:
 	}
 
 	//Transforms a normal vector from vertex to shape space. This keeps the normal vector perpendicular to surfaces that get scaled with the same transform.
-	//Does not preserve length. Is applicable to other cwpariant vectors too.
+	//Does not preserve length. Is applicable to other covariant vectors too.
 	__device__ inline PxVec3 vertex2ShapeNormalVector(const PxVec3& normal)	const
 	{
 		return shape2Vertex(normal);
 	}
 
 	//Transforms a normal vector from shape to vertex space. This keeps the normal vector perpendicular to surfaces that get scaled with the same transform.
-	//Does not preserve length. Is applicable to other cwpariant vectors too.
+	//Does not preserve length. Is applicable to other covariant vectors too.
 	__device__ inline PxVec3 shape2VertexNormalVector(const PxVec3& normal)	const
 	{
 		return vertex2Shape(normal);
@@ -252,7 +252,7 @@ PxVec3 vertex2Shape(const PxVec3& v, const PxVec3& scale, const PxQuat& rotation
 	return rotation.rotateInv(temp);
 }
 
-//Remwpes a potentially non-uniform scaling from the point v. The scaling can be expressed in a rotated coordinate frame defined by the quaternion called rotation.
+//Removes a potentially non-uniform scaling from the point v. The scaling can be expressed in a rotated coordinate frame defined by the quaternion called rotation.
 __device__ inline
 PxVec3 shape2Vertex(const PxVec3& v, const PxVec3& scale, const PxQuat& rotation)
 {
@@ -266,7 +266,7 @@ PxVec3 shape2Vertex(const PxVec3& v, const PxVec3& scale, const PxQuat& rotation
 }
 
 //Transforms a normal vector from vertex to shape space. This keeps the normal vector perpendicular to surfaces that get scaled with the same transform.
-//Does not preserve length. Is applicable to other cwpariant vectors too.
+//Does not preserve length. Is applicable to other covariant vectors too.
 __device__ inline
 PxVec3 vertex2ShapeNormalVector(const PxVec3& normal, const PxVec3& scale, const PxQuat& rotation)
 {
@@ -274,7 +274,7 @@ PxVec3 vertex2ShapeNormalVector(const PxVec3& normal, const PxVec3& scale, const
 }
 
 //Transforms a normal vector from shape to vertex space. This keeps the normal vector perpendicular to surfaces that get scaled with the same transform.
-//Does not preserve length. Is applicable to other cwpariant vectors too.
+//Does not preserve length. Is applicable to other covariant vectors too.
 __device__ inline
 PxVec3 shape2VertexNormalVector(const PxVec3& normal, const PxVec3& scale, const PxQuat& rotation)
 {

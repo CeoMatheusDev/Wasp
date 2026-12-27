@@ -3,11 +3,11 @@ ERROR: 0:2: 'float' : type requires declaration of default precision qualifier
 ERROR: 0:8: 'origin_upper_left' : not supported with this profile: es
 ERROR: 0:8: 'pixel_center_integer' : not supported with this profile: es
 ERROR: 0:8: 'gl_FragCoord' : identifiers starting with "gl_" are reserved 
-ERROR: 0:11: 'location' : wperlapping use of location 2
+ERROR: 0:11: 'location' : overlapping use of location 2
 ERROR: 0:15: 'usampler2DRect' : Reserved word. 
 ERROR: 0:15: 'sampler/image' : type requires declaration of default precision qualifier 
 ERROR: 0:23: 'variable indexing sampler array' : not supported for this version or the enabled extensions 
-ERROR: 0:27: 'textureGatherOffsets' : no matching wperloaded function found 
+ERROR: 0:27: 'textureGatherOffsets' : no matching overloaded function found 
 ERROR: 0:27: '=' :  cannot convert from ' const float' to ' temp mediump 4-component vector of uint'
 ERROR: 0:30: 'textureGatherOffset(...)' : must be a compile-time constant: component argument
 ERROR: 0:31: 'textureGatherOffset(...)' : must be 0, 1, 2, or 3: component argument
@@ -29,7 +29,7 @@ ERROR: 0:73: 'binding' : requires block, or sampler/image, or atomic-counter typ
 ERROR: 0:77: 'location' : location is too large 
 ERROR: 0:81: 'location' : too large for fragment output 
 ERROR: 0:82: 'location' : too large for fragment output 
-ERROR: 0:82: 'location' : wperlapping use of location 40
+ERROR: 0:82: 'location' : overlapping use of location 40
 ERROR: 0:83: 'non-literal layout-id value' : not supported with this profile: es
 ERROR: 0:83: 'layout-id value' : cannot be negative 
 ERROR: 0:96: 'sampler/image' : type requires declaration of default precision qualifier 
@@ -50,7 +50,7 @@ ERROR: 0:125: 'fragment-shader struct input containing structure' : not supporte
 ERROR: 0:125: 'SS' : A structure containing an struct is not allowed as input in ES 
 ERROR: 0:133: 'output block' : not supported in this stage: fragment
 ERROR: 0:138: '' : cannot nest a structure definition inside a structure or block 
-ERROR: 0:146: 'location' : wperlapping use of location 13
+ERROR: 0:146: 'location' : overlapping use of location 13
 ERROR: 0:148: 'inbname2' : Cannot reuse block name within the same interface: in
 ERROR: 0:153: 'badmember' : nameless block contains a member that already has a name at global scope 
 ERROR: 0:157: 'inbname' : redefinition 
@@ -115,13 +115,13 @@ ERROR: 0:355: 'interpolateAtCentroid' : required extension not requested: GL_OES
 ERROR: 0:356: 'interpolateAtSample' : required extension not requested: GL_OES_shader_multisample_interpolation
 ERROR: 0:357: 'interpolateAtOffset' : required extension not requested: GL_OES_shader_multisample_interpolation
 ERROR: 0:365: 'centroid/sample/patch' : can't use auxiliary qualifier on a fragment output 
-ERROR: 0:380: 'interpolateAtCentroid' : no matching wperloaded function found 
+ERROR: 0:380: 'interpolateAtCentroid' : no matching overloaded function found 
 ERROR: 0:380: 'assign' :  cannot convert from ' const float' to ' temp mediump 3-component vector of float'
 ERROR: 0:382: 'interpolateAtCentroid' : first argument must be an interpolant, or interpolant-array element 
-ERROR: 0:384: 'interpolateAtSample' : no matching wperloaded function found 
+ERROR: 0:384: 'interpolateAtSample' : no matching overloaded function found 
 ERROR: 0:384: 'assign' :  cannot convert from ' const float' to ' temp mediump 3-component vector of float'
 ERROR: 0:386: 'interpolateAtSample' : first argument must be an interpolant, or interpolant-array element 
-ERROR: 0:389: 'interpolateAtOffset' : no matching wperloaded function found 
+ERROR: 0:389: 'interpolateAtOffset' : no matching overloaded function found 
 ERROR: 0:389: 'assign' :  cannot convert from ' const float' to ' temp mediump 3-component vector of float'
 ERROR: 0:391: 'interpolateAtOffset' : first argument must be an interpolant, or interpolant-array element 
 ERROR: 0:392: 'interpolateAtOffset' : first argument must be an interpolant, or interpolant-array element 
@@ -138,7 +138,7 @@ ERROR: 0:429: 'blend_support' : unknown blend equation
 ERROR: 0:431: 'fragment-shader array-of-array output' : not supported with this profile: es
 ERROR: 0:435: 'gl_DeviceIndex' : required extension not requested: GL_EXT_device_group
 ERROR: 0:436: 'gl_ViewIndex' : required extension not requested: GL_EXT_multiview
-ERROR: 0:461: 'func' : wperloaded functions must have the same return type 
+ERROR: 0:461: 'func' : overloaded functions must have the same return type 
 ERROR: 0:461: 'func' : function already has a body 
 ERROR: 0:463: 'return' : void function cannot return a value 
 ERROR: 0:472: '=' :  cannot convert from ' temp mediump uint' to ' temp mediump int'
@@ -163,13 +163,13 @@ gl_FragCoord pixel center is integer
 gl_FragCoord origin is upper left
 using early_fragment_tests
 using depth_any
-using blend_support_multiply blend_support_screen blend_support_wperlay blend_support_darken blend_support_lighten blend_support_colordodge blend_support_colorburn blend_support_hardlight blend_support_softlight blend_support_difference blend_support_exclusion blend_support_hsl_hue blend_support_hsl_saturation blend_support_hsl_color blend_support_hsl_luminosity blend_support_all_equations
+using blend_support_multiply blend_support_screen blend_support_overlay blend_support_darken blend_support_lighten blend_support_colordodge blend_support_colorburn blend_support_hardlight blend_support_softlight blend_support_difference blend_support_exclusion blend_support_hsl_hue blend_support_hsl_saturation blend_support_hsl_color blend_support_hsl_luminosity blend_support_all_equations
 ERROR: node is still EOpNull!
 0:21  Function Definition: main( ( global void)
 0:21    Function Parameters: 
 0:23    Sequence
 0:23      Sequence
-0:23        mwpe second child to first child ( temp highp 4-component vector of float)
+0:23        move second child to first child ( temp highp 4-component vector of float)
 0:23          'v' ( temp mediump 4-component vector of float)
 0:23          texture ( global highp 4-component vector of float)
 0:23            indirect index ( temp highp sampler2D)
@@ -177,7 +177,7 @@ ERROR: node is still EOpNull!
 0:23              'i' ( uniform mediump int)
 0:23            'c2D' ( smooth in mediump 2-component vector of float)
 0:28      Sequence
-0:28        mwpe second child to first child ( temp highp 4-component vector of float)
+0:28        move second child to first child ( temp highp 4-component vector of float)
 0:28          'v4' ( temp mediump 4-component vector of float)
 0:28          textureGather ( global highp 4-component vector of float)
 0:28            direct index ( temp highp sampler2D)
@@ -186,7 +186,7 @@ ERROR: node is still EOpNull!
 0:28                0 (const int)
 0:28            'c2D' ( smooth in mediump 2-component vector of float)
 0:29      Sequence
-0:29        mwpe second child to first child ( temp highp 4-component vector of int)
+0:29        move second child to first child ( temp highp 4-component vector of int)
 0:29          'iv4' ( temp mediump 4-component vector of int)
 0:29          textureGatherOffset ( global highp 4-component vector of int)
 0:29            'isamp2DA' ( uniform highp isampler2DArray)
@@ -199,7 +199,7 @@ ERROR: node is still EOpNull!
 0:29              1 (const int)
 0:29            Constant:
 0:29              3 (const int)
-0:30      mwpe second child to first child ( temp highp 4-component vector of int)
+0:30      move second child to first child ( temp highp 4-component vector of int)
 0:30        'iv4' ( temp mediump 4-component vector of int)
 0:30        textureGatherOffset ( global highp 4-component vector of int)
 0:30          'isamp2DA' ( uniform highp isampler2DArray)
@@ -211,7 +211,7 @@ ERROR: node is still EOpNull!
 0:30            1 (const int)
 0:30            1 (const int)
 0:30          'i' ( uniform mediump int)
-0:31      mwpe second child to first child ( temp highp 4-component vector of int)
+0:31      move second child to first child ( temp highp 4-component vector of int)
 0:31        'iv4' ( temp mediump 4-component vector of int)
 0:31        textureGatherOffset ( global highp 4-component vector of int)
 0:31          'isamp2DA' ( uniform highp isampler2DArray)
@@ -224,7 +224,7 @@ ERROR: node is still EOpNull!
 0:31            1 (const int)
 0:31          Constant:
 0:31            4 (const int)
-0:32      mwpe second child to first child ( temp highp 4-component vector of int)
+0:32      move second child to first child ( temp highp 4-component vector of int)
 0:32        'iv4' ( temp mediump 4-component vector of int)
 0:32        textureGatherOffset ( global highp 4-component vector of int)
 0:32          'isamp2DA' ( uniform highp isampler2DArray)
@@ -237,7 +237,7 @@ ERROR: node is still EOpNull!
 0:32            1 (const int)
 0:32          Constant:
 0:32            3 (const int)
-0:33      mwpe second child to first child ( temp highp 4-component vector of int)
+0:33      move second child to first child ( temp highp 4-component vector of int)
 0:33        'iv4' ( temp mediump 4-component vector of int)
 0:33        textureGatherOffset ( global highp 4-component vector of int)
 0:33          'isamp2DA' ( uniform highp isampler2DArray)
@@ -248,7 +248,7 @@ ERROR: node is still EOpNull!
 0:33          Constant:
 0:33            0 (const int)
 0:33            0 (const int)
-0:34      mwpe second child to first child ( temp highp 4-component vector of int)
+0:34      move second child to first child ( temp highp 4-component vector of int)
 0:34        'iv4' ( temp mediump 4-component vector of int)
 0:34        textureGatherOffset ( global highp 4-component vector of int)
 0:34          'isamp2DA' ( uniform highp isampler2DArray)
@@ -315,18 +315,18 @@ ERROR: node is still EOpNull!
 0:48        Pre-Increment ( temp mediump 4-component vector of float)
 0:48          'outp' ( out mediump 4-component vector of float)
 0:50      Sequence
-0:50        mwpe second child to first child ( temp mediump int)
+0:50        move second child to first child ( temp mediump int)
 0:50          'sum' ( temp mediump int)
 0:50          Constant:
 0:50            32 (const int)
-0:58      mwpe second child to first child ( temp bool)
+0:58      move second child to first child ( temp bool)
 0:58        'b1' ( temp bool)
 0:58        mix ( global bool)
 0:58          'b2' ( temp bool)
 0:58          'b3' ( temp bool)
 0:58          'b' ( temp bool)
 0:59      Sequence
-0:59        mwpe second child to first child ( temp mediump 3-component vector of uint)
+0:59        move second child to first child ( temp mediump 3-component vector of uint)
 0:59          'um3' ( temp mediump 3-component vector of uint)
 0:59          mix ( global mediump 3-component vector of uint)
 0:59            Construct uvec3 ( temp mediump 3-component vector of uint)
@@ -338,7 +338,7 @@ ERROR: node is still EOpNull!
 0:59            Construct bvec3 ( temp 3-component vector of bool)
 0:59              'b' ( temp bool)
 0:60      Sequence
-0:60        mwpe second child to first child ( temp mediump 4-component vector of int)
+0:60        move second child to first child ( temp mediump 4-component vector of int)
 0:60          'im4' ( temp mediump 4-component vector of int)
 0:60          mix ( global mediump 4-component vector of int)
 0:60            Construct ivec4 ( temp mediump 4-component vector of int)
@@ -361,40 +361,40 @@ ERROR: node is still EOpNull!
 0:98    Function Parameters: 
 0:100    Sequence
 0:100      Sequence
-0:100        mwpe second child to first child ( temp highp 2-component vector of int)
+0:100        move second child to first child ( temp highp 2-component vector of int)
 0:100          'v2' ( temp highp 2-component vector of int)
 0:100          textureSize ( global highp 2-component vector of int)
 0:100            's1' (layout( binding=3) uniform highp sampler2D)
 0:100            Constant:
 0:100              2 (const int)
 0:101      Sequence
-0:101        mwpe second child to first child ( temp highp 3-component vector of int)
+0:101        move second child to first child ( temp highp 3-component vector of int)
 0:101          'v3' ( temp highp 3-component vector of int)
 0:101          textureSize ( global highp 3-component vector of int)
 0:101            'isamp2DA' ( uniform highp isampler2DArray)
 0:101            Constant:
 0:101              3 (const int)
-0:102      mwpe second child to first child ( temp highp 2-component vector of int)
+0:102      move second child to first child ( temp highp 2-component vector of int)
 0:102        'v2' ( temp highp 2-component vector of int)
 0:102        textureSize ( global highp 2-component vector of int, operation at mediump)
 0:102          's2dms' ( uniform mediump sampler2DMS)
-0:103      mwpe second child to first child ( temp highp 2-component vector of int)
+0:103      move second child to first child ( temp highp 2-component vector of int)
 0:103        'v2' ( temp highp 2-component vector of int)
 0:103        imageQuerySize ( global highp 2-component vector of int)
 0:103          'i2D' (layout( binding=2) writeonly uniform highp image2D)
-0:104      mwpe second child to first child ( temp highp 3-component vector of int)
+0:104      move second child to first child ( temp highp 3-component vector of int)
 0:104        'v3' ( temp highp 3-component vector of int)
 0:104        imageQuerySize ( global highp 3-component vector of int, operation at mediump)
 0:104          'i3D' (layout( binding=4) readonly uniform mediump image3D)
-0:105      mwpe second child to first child ( temp highp 2-component vector of int)
+0:105      move second child to first child ( temp highp 2-component vector of int)
 0:105        'v2' ( temp highp 2-component vector of int)
 0:105        imageQuerySize ( global highp 2-component vector of int, operation at mediump)
 0:105          'iCube' (layout( binding=5) uniform mediump imageCube)
-0:106      mwpe second child to first child ( temp highp 3-component vector of int)
+0:106      move second child to first child ( temp highp 3-component vector of int)
 0:106        'v3' ( temp highp 3-component vector of int)
 0:106        imageQuerySize ( global highp 3-component vector of int, operation at mediump)
 0:106          'i2DA' (layout( binding=6) uniform mediump image2DArray)
-0:107      mwpe second child to first child ( temp highp 2-component vector of int)
+0:107      move second child to first child ( temp highp 2-component vector of int)
 0:107        'v2' ( temp highp 2-component vector of int)
 0:107        imageQuerySize ( global highp 2-component vector of int, operation at mediump)
 0:107          'i2Dqualified' (layout( binding=6) coherent volatile restrict uniform mediump image2D)
@@ -402,7 +402,7 @@ ERROR: node is still EOpNull!
 0:165    Function Parameters: 
 0:167    Sequence
 0:167      Sequence
-0:167        mwpe second child to first child ( temp mediump 4-component vector of float)
+0:167        move second child to first child ( temp mediump 4-component vector of float)
 0:167          'v' ( temp mediump 4-component vector of float)
 0:167          add ( temp mediump 4-component vector of float)
 0:167            v: direct index for structure ( in mediump 4-component vector of float)
@@ -433,31 +433,31 @@ ERROR: node is still EOpNull!
 0:179  Function Definition: foo_IO( ( global void)
 0:179    Function Parameters: 
 0:181    Sequence
-0:181      mwpe second child to first child ( temp highp float)
+0:181      move second child to first child ( temp highp float)
 0:181        'gl_FragDepth' ( gl_FragDepth highp float FragDepth)
 0:181        Constant:
 0:181          0.200000
 0:182      'gl_Layer' ( flat in highp int Layer)
 0:183      'gl_PrimitiveID' ( flat in highp int PrimitiveID)
 0:184      Sequence
-0:184        mwpe second child to first child ( temp bool)
+0:184        move second child to first child ( temp bool)
 0:184          'f' ( temp bool)
 0:184          'gl_FrontFacing' ( gl_FrontFacing bool Face)
 0:191  Function Definition: foo_GS( ( global void)
 0:191    Function Parameters: 
 0:193    Sequence
 0:193      Sequence
-0:193        mwpe second child to first child ( temp highp int)
+0:193        move second child to first child ( temp highp int)
 0:193          'l' ( temp highp int)
 0:193          'gl_Layer' ( flat in highp int Layer)
 0:194      Sequence
-0:194        mwpe second child to first child ( temp highp int)
+0:194        move second child to first child ( temp highp int)
 0:194          'p' ( temp highp int)
 0:194          'gl_PrimitiveID' ( flat in highp int PrimitiveID)
 0:207  Function Definition: pfooBad( ( global void)
 0:207    Function Parameters: 
 0:?     Sequence
-0:210      mwpe second child to first child ( temp mediump 2-component vector of float)
+0:210      move second child to first child ( temp mediump 2-component vector of float)
 0:210        'h' ( noContraction temp mediump 2-component vector of float)
 0:210        fma ( global mediump 2-component vector of float)
 0:210          'inf' ( smooth in mediump 2-component vector of float)
@@ -493,7 +493,7 @@ ERROR: node is still EOpNull!
 0:217  Function Definition: pfoo( ( global void)
 0:217    Function Parameters: 
 0:?     Sequence
-0:220      mwpe second child to first child ( temp mediump 2-component vector of float)
+0:220      move second child to first child ( temp mediump 2-component vector of float)
 0:220        'h' ( noContraction temp mediump 2-component vector of float)
 0:220        fma ( global mediump 2-component vector of float)
 0:220          'inf' ( smooth in mediump 2-component vector of float)
@@ -539,7 +539,7 @@ ERROR: node is still EOpNull!
 0:248    Function Parameters: 
 0:250    Sequence
 0:250      Sequence
-0:250        mwpe second child to first child ( temp highp 4-component vector of float)
+0:250        move second child to first child ( temp highp 4-component vector of float)
 0:250          'b4' ( temp highp 4-component vector of float)
 0:250          texture ( global highp 4-component vector of float)
 0:250            'CA4' ( uniform highp samplerCubeArray)
@@ -551,7 +551,7 @@ ERROR: node is still EOpNull!
 0:250            Constant:
 0:250              0.240000
 0:251      Sequence
-0:251        mwpe second child to first child ( temp highp 4-component vector of int)
+0:251        move second child to first child ( temp highp 4-component vector of int)
 0:251          'b6' ( temp highp 4-component vector of int)
 0:251          texture ( global highp 4-component vector of int)
 0:251            'CA6' ( uniform highp isamplerCubeArray)
@@ -563,7 +563,7 @@ ERROR: node is still EOpNull!
 0:251            Constant:
 0:251              0.260000
 0:252      Sequence
-0:252        mwpe second child to first child ( temp highp 4-component vector of uint)
+0:252        move second child to first child ( temp highp 4-component vector of uint)
 0:252          'b7' ( temp highp 4-component vector of uint)
 0:252          texture ( global highp 4-component vector of uint)
 0:252            'CA7' ( uniform highp usamplerCubeArray)
@@ -578,61 +578,61 @@ ERROR: node is still EOpNull!
 0:255    Function Parameters: 
 0:257    Sequence
 0:257      Sequence
-0:257        mwpe second child to first child ( temp lowp int)
+0:257        move second child to first child ( temp lowp int)
 0:257          'a1' ( temp lowp int)
 0:257          'gl_SampleID' ( flat in lowp int SampleId)
 0:258      Sequence
-0:258        mwpe second child to first child ( temp mediump 2-component vector of float)
+0:258        move second child to first child ( temp mediump 2-component vector of float)
 0:258          'a2' ( temp mediump 2-component vector of float)
 0:258          'gl_SamplePosition' ( smooth in mediump 2-component vector of float SamplePosition)
 0:259      Sequence
-0:259        mwpe second child to first child ( temp highp int)
+0:259        move second child to first child ( temp highp int)
 0:259          'a3' ( temp highp int)
 0:259          direct index ( flat temp highp int SampleMaskIn)
 0:259            'gl_SampleMaskIn' ( flat in unsized 1-element array of highp int SampleMaskIn)
 0:259            Constant:
 0:259              0 (const int)
-0:260      mwpe second child to first child ( temp highp int)
+0:260      move second child to first child ( temp highp int)
 0:260        direct index ( temp highp int SampleMaskIn)
 0:260          'gl_SampleMask' ( out unsized 1-element array of highp int SampleMaskIn)
 0:260          Constant:
 0:260            0 (const int)
 0:260        'a3' ( temp highp int)
 0:261      Sequence
-0:261        mwpe second child to first child ( temp mediump int)
+0:261        move second child to first child ( temp mediump int)
 0:261          'n' ( temp mediump int)
 0:261          'gl_NumSamples' ( uniform lowp int)
 0:268  Function Definition: goodSample( ( global void)
 0:268    Function Parameters: 
 0:270    Sequence
 0:270      Sequence
-0:270        mwpe second child to first child ( temp lowp int)
+0:270        move second child to first child ( temp lowp int)
 0:270          'a1' ( temp lowp int)
 0:270          'gl_SampleID' ( flat in lowp int SampleId)
 0:271      Sequence
-0:271        mwpe second child to first child ( temp mediump 2-component vector of float)
+0:271        move second child to first child ( temp mediump 2-component vector of float)
 0:271          'a2' ( temp mediump 2-component vector of float)
 0:271          'gl_SamplePosition' ( smooth in mediump 2-component vector of float SamplePosition)
 0:272      Sequence
-0:272        mwpe second child to first child ( temp highp int)
+0:272        move second child to first child ( temp highp int)
 0:272          'a3' ( temp highp int)
 0:272          direct index ( flat temp highp int SampleMaskIn)
 0:272            'gl_SampleMaskIn' ( flat in unsized 1-element array of highp int SampleMaskIn)
 0:272            Constant:
 0:272              0 (const int)
-0:273      mwpe second child to first child ( temp highp int)
+0:273      move second child to first child ( temp highp int)
 0:273        direct index ( temp highp int SampleMaskIn)
 0:273          'gl_SampleMask' ( out unsized 1-element array of highp int SampleMaskIn)
 0:273          Constant:
 0:273            0 (const int)
 0:273        'a3' ( temp highp int)
 0:274      Sequence
-0:274        mwpe second child to first child ( temp mediump int)
+0:274        move second child to first child ( temp mediump int)
 0:274          'n1' ( temp mediump int)
 0:274          Constant:
 0:274            4 (const int)
 0:275      Sequence
-0:275        mwpe second child to first child ( temp mediump int)
+0:275        move second child to first child ( temp mediump int)
 0:275          'n2' ( temp mediump int)
 0:275          'gl_NumSamples' ( uniform lowp int)
 0:283  Function Definition: badImageAtom( ( global void)
@@ -814,31 +814,31 @@ ERROR: node is still EOpNull!
 0:369  Function Definition: interp( ( global void)
 0:369    Function Parameters: 
 0:?     Sequence
-0:376      mwpe second child to first child ( temp mediump 2-component vector of float)
+0:376      move second child to first child ( temp mediump 2-component vector of float)
 0:376        'res2' ( temp mediump 2-component vector of float)
 0:376        interpolateAtCentroid ( global mediump 2-component vector of float)
 0:376          'colorfc' ( centroid flat in mediump 2-component vector of float)
-0:377      mwpe second child to first child ( temp mediump 4-component vector of float)
+0:377      move second child to first child ( temp mediump 4-component vector of float)
 0:377        'res4' ( temp mediump 4-component vector of float)
 0:377        interpolateAtCentroid ( global mediump 4-component vector of float)
 0:377          'colorSampIn' ( smooth sample in mediump 4-component vector of float)
-0:378      mwpe second child to first child ( temp mediump 4-component vector of float)
+0:378      move second child to first child ( temp mediump 4-component vector of float)
 0:378        'res4' ( temp mediump 4-component vector of float)
 0:378        interpolateAtCentroid ( global mediump 4-component vector of float)
 0:378          'colorfsi' ( flat sample in mediump 4-component vector of float)
-0:379      mwpe second child to first child ( temp mediump float)
+0:379      move second child to first child ( temp mediump float)
 0:379        'res' ( temp mediump float)
 0:379        interpolateAtCentroid ( global mediump float)
 0:379          'scalarIn' ( smooth in mediump float)
 0:380      'res3' ( temp mediump 3-component vector of float)
-0:381      mwpe second child to first child ( temp mediump 3-component vector of float)
+0:381      move second child to first child ( temp mediump 3-component vector of float)
 0:381        'res3' ( temp mediump 3-component vector of float)
 0:381        interpolateAtCentroid ( global mediump 3-component vector of float)
 0:381          direct index ( smooth sample temp mediump 3-component vector of float)
 0:381            'sampInArray' ( smooth sample in 4-element array of mediump 3-component vector of float)
 0:381            Constant:
 0:381              2 (const int)
-0:382      mwpe second child to first child ( temp mediump 2-component vector of float)
+0:382      move second child to first child ( temp mediump 2-component vector of float)
 0:382        'res2' ( temp mediump 2-component vector of float)
 0:382        interpolateAtCentroid ( global mediump 2-component vector of float)
 0:382          vector swizzle ( temp mediump 2-component vector of float)
@@ -852,7 +852,7 @@ ERROR: node is still EOpNull!
 0:382              Constant:
 0:382                1 (const int)
 0:384      'res3' ( temp mediump 3-component vector of float)
-0:385      mwpe second child to first child ( temp mediump 3-component vector of float)
+0:385      move second child to first child ( temp mediump 3-component vector of float)
 0:385        'res3' ( temp mediump 3-component vector of float)
 0:385        interpolateAtSample ( global mediump 3-component vector of float)
 0:385          indirect index ( smooth sample temp mediump 3-component vector of float)
@@ -860,7 +860,7 @@ ERROR: node is still EOpNull!
 0:385            'i' ( uniform mediump int)
 0:385          Constant:
 0:385            0 (const int)
-0:386      mwpe second child to first child ( temp mediump 2-component vector of float)
+0:386      move second child to first child ( temp mediump 2-component vector of float)
 0:386        'res2' ( temp mediump 2-component vector of float)
 0:386        interpolateAtSample ( global mediump 2-component vector of float)
 0:386          vector swizzle ( temp mediump 2-component vector of float)
@@ -875,14 +875,14 @@ ERROR: node is still EOpNull!
 0:386                1 (const int)
 0:386          Constant:
 0:386            2 (const int)
-0:387      mwpe second child to first child ( temp mediump float)
+0:387      move second child to first child ( temp mediump float)
 0:387        'res' ( temp mediump float)
 0:387        interpolateAtSample ( global mediump float)
 0:387          'scalarIn' ( smooth in mediump float)
 0:387          Constant:
 0:387            1 (const int)
 0:389      'res3' ( temp mediump 3-component vector of float)
-0:390      mwpe second child to first child ( temp mediump 3-component vector of float)
+0:390      move second child to first child ( temp mediump 3-component vector of float)
 0:390        'res3' ( temp mediump 3-component vector of float)
 0:390        interpolateAtOffset ( global mediump 3-component vector of float)
 0:390          direct index ( smooth sample temp mediump 3-component vector of float)
@@ -892,7 +892,7 @@ ERROR: node is still EOpNull!
 0:390          Constant:
 0:390            0.200000
 0:390            0.200000
-0:391      mwpe second child to first child ( temp mediump 2-component vector of float)
+0:391      move second child to first child ( temp mediump 2-component vector of float)
 0:391        'res2' ( temp mediump 2-component vector of float)
 0:391        interpolateAtOffset ( global mediump 2-component vector of float)
 0:391          vector swizzle ( temp mediump 2-component vector of float)
@@ -908,7 +908,7 @@ ERROR: node is still EOpNull!
 0:391          Constant:
 0:391            0.200000
 0:391            0.200000
-0:392      mwpe second child to first child ( temp mediump float)
+0:392      move second child to first child ( temp mediump float)
 0:392        'res' ( temp mediump float)
 0:392        interpolateAtOffset ( global mediump float)
 0:392          add ( temp mediump float)
@@ -917,18 +917,18 @@ ERROR: node is still EOpNull!
 0:392          Constant:
 0:392            0.200000
 0:392            0.200000
-0:393      mwpe second child to first child ( temp mediump float)
+0:393      move second child to first child ( temp mediump float)
 0:393        'res' ( temp mediump float)
 0:393        interpolateAtOffset ( global mediump float)
 0:393          'scalarIn' ( smooth in mediump float)
 0:393          Constant:
 0:393            0.200000
 0:393            0.200000
-0:396      mwpe second child to first child ( temp mediump float)
+0:396      move second child to first child ( temp mediump float)
 0:396        'res' ( temp mediump float)
 0:396        interpolateAtCentroid ( global mediump float)
 0:396          'f' ( temp mediump float)
-0:397      mwpe second child to first child ( temp mediump 4-component vector of float)
+0:397      move second child to first child ( temp mediump 4-component vector of float)
 0:397        'res4' ( temp mediump 4-component vector of float)
 0:397        interpolateAtSample ( global mediump 4-component vector of float)
 0:397          'outp' ( out mediump 4-component vector of float)
@@ -963,12 +963,12 @@ ERROR: node is still EOpNull!
 0:468    Function Parameters: 
 0:470    Sequence
 0:470      Sequence
-0:470        mwpe second child to first child ( temp mediump uint)
+0:470        move second child to first child ( temp mediump uint)
 0:470          'a' ( temp mediump uint)
 0:470          Convert int to uint ( temp mediump uint)
 0:470            'b' ( global mediump int)
 0:471      Sequence
-0:471        mwpe second child to first child ( temp mediump 4-component vector of float)
+0:471        move second child to first child ( temp mediump 4-component vector of float)
 0:471          'col' ( temp mediump 4-component vector of float)
 0:471          Constant:
 0:471            1.000000
@@ -976,7 +976,7 @@ ERROR: node is still EOpNull!
 0:471            3.000000
 0:471            4.000000
 0:475      Sequence
-0:475        mwpe second child to first child ( temp mediump uint)
+0:475        move second child to first child ( temp mediump uint)
 0:475          'c' ( temp mediump uint)
 0:475          Convert int to uint ( temp mediump uint)
 0:475            component-wise multiply ( temp mediump int)
@@ -984,7 +984,7 @@ ERROR: node is still EOpNull!
 0:475              Constant:
 0:475                3 (const int)
 0:476      Sequence
-0:476        mwpe second child to first child ( temp mediump uint)
+0:476        move second child to first child ( temp mediump uint)
 0:476          'd' ( temp mediump uint)
 0:476          component-wise multiply ( temp mediump uint)
 0:476            Convert int to uint ( temp mediump uint)
@@ -992,7 +992,7 @@ ERROR: node is still EOpNull!
 0:476            Constant:
 0:476              3 (const uint)
 0:477      Sequence
-0:477        mwpe second child to first child ( temp mediump uint)
+0:477        move second child to first child ( temp mediump uint)
 0:477          'e' ( temp mediump uint)
 0:477          Convert int to uint ( temp mediump uint)
 0:477            mod ( temp mediump int)
@@ -1000,7 +1000,7 @@ ERROR: node is still EOpNull!
 0:477              Constant:
 0:477                3 (const int)
 0:478      Sequence
-0:478        mwpe second child to first child ( temp mediump uint)
+0:478        move second child to first child ( temp mediump uint)
 0:478          'f' ( temp mediump uint)
 0:478          Test condition and select ( temp mediump uint)
 0:478            Condition
@@ -1141,13 +1141,13 @@ gl_FragCoord pixel center is integer
 gl_FragCoord origin is upper left
 using early_fragment_tests
 using depth_any
-using blend_support_multiply blend_support_screen blend_support_wperlay blend_support_darken blend_support_lighten blend_support_colordodge blend_support_colorburn blend_support_hardlight blend_support_softlight blend_support_difference blend_support_exclusion blend_support_hsl_hue blend_support_hsl_saturation blend_support_hsl_color blend_support_hsl_luminosity blend_support_all_equations
+using blend_support_multiply blend_support_screen blend_support_overlay blend_support_darken blend_support_lighten blend_support_colordodge blend_support_colorburn blend_support_hardlight blend_support_softlight blend_support_difference blend_support_exclusion blend_support_hsl_hue blend_support_hsl_saturation blend_support_hsl_color blend_support_hsl_luminosity blend_support_all_equations
 ERROR: node is still EOpNull!
 0:21  Function Definition: main( ( global void)
 0:21    Function Parameters: 
 0:23    Sequence
 0:23      Sequence
-0:23        mwpe second child to first child ( temp highp 4-component vector of float)
+0:23        move second child to first child ( temp highp 4-component vector of float)
 0:23          'v' ( temp mediump 4-component vector of float)
 0:23          texture ( global highp 4-component vector of float)
 0:23            indirect index ( temp highp sampler2D)
@@ -1155,7 +1155,7 @@ ERROR: node is still EOpNull!
 0:23              'i' ( uniform mediump int)
 0:23            'c2D' ( smooth in mediump 2-component vector of float)
 0:28      Sequence
-0:28        mwpe second child to first child ( temp highp 4-component vector of float)
+0:28        move second child to first child ( temp highp 4-component vector of float)
 0:28          'v4' ( temp mediump 4-component vector of float)
 0:28          textureGather ( global highp 4-component vector of float)
 0:28            direct index ( temp highp sampler2D)
@@ -1164,7 +1164,7 @@ ERROR: node is still EOpNull!
 0:28                0 (const int)
 0:28            'c2D' ( smooth in mediump 2-component vector of float)
 0:29      Sequence
-0:29        mwpe second child to first child ( temp highp 4-component vector of int)
+0:29        move second child to first child ( temp highp 4-component vector of int)
 0:29          'iv4' ( temp mediump 4-component vector of int)
 0:29          textureGatherOffset ( global highp 4-component vector of int)
 0:29            'isamp2DA' ( uniform highp isampler2DArray)
@@ -1177,7 +1177,7 @@ ERROR: node is still EOpNull!
 0:29              1 (const int)
 0:29            Constant:
 0:29              3 (const int)
-0:30      mwpe second child to first child ( temp highp 4-component vector of int)
+0:30      move second child to first child ( temp highp 4-component vector of int)
 0:30        'iv4' ( temp mediump 4-component vector of int)
 0:30        textureGatherOffset ( global highp 4-component vector of int)
 0:30          'isamp2DA' ( uniform highp isampler2DArray)
@@ -1189,7 +1189,7 @@ ERROR: node is still EOpNull!
 0:30            1 (const int)
 0:30            1 (const int)
 0:30          'i' ( uniform mediump int)
-0:31      mwpe second child to first child ( temp highp 4-component vector of int)
+0:31      move second child to first child ( temp highp 4-component vector of int)
 0:31        'iv4' ( temp mediump 4-component vector of int)
 0:31        textureGatherOffset ( global highp 4-component vector of int)
 0:31          'isamp2DA' ( uniform highp isampler2DArray)
@@ -1202,7 +1202,7 @@ ERROR: node is still EOpNull!
 0:31            1 (const int)
 0:31          Constant:
 0:31            4 (const int)
-0:32      mwpe second child to first child ( temp highp 4-component vector of int)
+0:32      move second child to first child ( temp highp 4-component vector of int)
 0:32        'iv4' ( temp mediump 4-component vector of int)
 0:32        textureGatherOffset ( global highp 4-component vector of int)
 0:32          'isamp2DA' ( uniform highp isampler2DArray)
@@ -1215,7 +1215,7 @@ ERROR: node is still EOpNull!
 0:32            1 (const int)
 0:32          Constant:
 0:32            3 (const int)
-0:33      mwpe second child to first child ( temp highp 4-component vector of int)
+0:33      move second child to first child ( temp highp 4-component vector of int)
 0:33        'iv4' ( temp mediump 4-component vector of int)
 0:33        textureGatherOffset ( global highp 4-component vector of int)
 0:33          'isamp2DA' ( uniform highp isampler2DArray)
@@ -1226,7 +1226,7 @@ ERROR: node is still EOpNull!
 0:33          Constant:
 0:33            0 (const int)
 0:33            0 (const int)
-0:34      mwpe second child to first child ( temp highp 4-component vector of int)
+0:34      move second child to first child ( temp highp 4-component vector of int)
 0:34        'iv4' ( temp mediump 4-component vector of int)
 0:34        textureGatherOffset ( global highp 4-component vector of int)
 0:34          'isamp2DA' ( uniform highp isampler2DArray)

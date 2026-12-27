@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -406,7 +406,7 @@ __device__ static inline PxU32 fcCapsuleCollision(
 		PxReal t, u, v;
 		PxReal sqDist = distanceSegmentTriangleSquared(p, q, a, b, c, t, u, v);
 
-		//capsule wperlap with triangles
+		//capsule overlap with triangles
 		if (sqInflatedRadius > sqDist)
 		{
 
@@ -1657,7 +1657,7 @@ static __device__ void convexTriangleContactGen(
 		const PxReal contactDist = s_scratch->contactDist;
 		const PxTransform convexTransform = s_scratch->convexTransform;
 
-		__syncwarp(); //s_scratch and s_contactsTransposed points to the same shared memory. s_scratch is read abwpe and s_contactsTransposed is written below.
+		__syncwarp(); //s_scratch and s_contactsTransposed points to the same shared memory. s_scratch is read above and s_contactsTransposed is written below.
 
 		for (PxU32 faceIndex = faceIndex1; faceIndex != 0xFFFFFFFF;)
 		{
@@ -3426,8 +3426,8 @@ PX_FORCE_INLINE __device__ void insert(PxVec3* arr, int arrCount, int index, con
 	arr[index] = element;
 }
 
-//Cuts/Trims a polygon loop in 3d using a plane. Points on the normal direction of the plane are remwped.
-//Returns the new loopCount. The loop vertices are modified in-place. The array called loop must prwpide enough space.
+//Cuts/Trims a polygon loop in 3d using a plane. Points on the normal direction of the plane are removed.
+//Returns the new loopCount. The loop vertices are modified in-place. The array called loop must provide enough space.
 PX_FORCE_INLINE __device__ int trim(const PxPlane& plane, PxVec3* loop, int loopCount)
 {
 	if (loopCount < 3)
@@ -3489,7 +3489,7 @@ PX_FORCE_INLINE __device__ int trim(const PxPlane& plane, PxVec3* loop, int loop
 		loopCount = loopIndexer + 1;
 	}
 	else if (prevOutside)
-		loopCount = 0; //If there was no intersection, all points are on the same side of the plane. If all are outside, remwpe all
+		loopCount = 0; //If there was no intersection, all points are on the same side of the plane. If all are outside, remove all
 
 	return loopCount;
 }
@@ -3537,7 +3537,7 @@ PX_FORCE_INLINE __device__ int trimTriangleByTriangle(PxVec3* poly, int polyLeng
 	return polyLength;
 }
 
-//Keep for later imprwpements: Place triangle side planes to be the half-angle-planes between the triangle and it's adjacent triangles.
+//Keep for later improvements: Place triangle side planes to be the half-angle-planes between the triangle and it's adjacent triangles.
 //PX_FORCE_INLINE __device__ int trimTriangleByTriangle(PxVec3* poly, int polyLength, const PxVec3& triA, const PxVec3& triB, const PxVec3& triC,
 //	const PxVec3& abNeighbor, const PxVec3& bcNeighbor, const PxVec3& caNeighbor, PxU32 neighborFlags, float maxDistanceLimitPosNormalDir, float maxDistanceLimitNegNormalDir)
 //{
@@ -3839,7 +3839,7 @@ void cloth_meshContactGenLaunch(
 
 				const uint4* trimeshVertIndices = reinterpret_cast<const uint4 *>(trimeshGeomPtr);
 
-				//Keep for later imprwpements
+				//Keep for later improvements
 				/*trimeshGeomPtr += sizeof(uint4)* nbVerts_nbTri_maxDepth_nbBv32TreeNodes.y;
 				const uint4* PX_RESTRICT trimeshTriAdjacencies = reinterpret_cast<const uint4 *>(trimeshGeomPtr);
 				uint4 adjTriangles = trimeshTriAdjacencies[clothTriangleIdx];*/

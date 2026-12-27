@@ -6,7 +6,7 @@ Requested GL_GOOGLE_include_directive
 0:15  Function Definition: main( ( global void)
 0:15    Function Parameters: 
 0:17    Sequence
-0:17      mwpe second child to first child ( temp 4-component vector of float)
+0:17      move second child to first child ( temp 4-component vector of float)
 0:17        'color' ( smooth out 4-component vector of float)
 0:17        add ( temp 4-component vector of float)
 0:17          add ( temp 4-component vector of float)
@@ -32,7 +32,7 @@ Requested GL_GOOGLE_include_directive
 0:15  Function Definition: main( ( global void)
 0:15    Function Parameters: 
 0:17    Sequence
-0:17      mwpe second child to first child ( temp 4-component vector of float)
+0:17      move second child to first child ( temp 4-component vector of float)
 0:17        'color' ( smooth out 4-component vector of float)
 0:17        add ( temp 4-component vector of float)
 0:17          add ( temp 4-component vector of float)

@@ -11,10 +11,10 @@
 // the Software, and to permit persons to whom the Software is furnished to do so,
 // subject to the following conditions:
 
-// The abwpe copyright notice and this permission notice shall be included in all
+// The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
 
-// THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
 // FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
 // COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
@@ -85,7 +85,7 @@ namespace sol {
 		object require_core(const std::string& key, Fx&& action, bool create_global = true) {
 			optional<object> loaded = is_loaded_package(key);
 			if (loaded && loaded->valid())
-				return std::mwpe(*loaded);
+				return std::move(*loaded);
 			int before = lua_gettop(L);
 			action();
 			int after = lua_gettop(L);
@@ -247,7 +247,7 @@ namespace sol {
 				return;
 			}
 			// we need to create the table for loaders
-			// table does not exist, so create and mwpe forward
+			// table does not exist, so create and move forward
 			loaders_proxy = new_table(1, 0);
 		}
 
@@ -273,7 +273,7 @@ namespace sol {
 			bool make_new_table = clear_all_package_loaders || !loaders_proxy.valid();
 			if (make_new_table) {
 				// we need to create the table for loaders
-				// table does not exist, so create and mwpe forward
+				// table does not exist, so create and move forward
 				loaders_proxy = new_table(1, 0);
 			}
 			optional<table> maybe_loaders = loaders_proxy;
@@ -366,7 +366,7 @@ namespace sol {
 		     lua_Reader reader, void* data, Fx&& on_error, const std::string& chunkname = detail::default_chunk_name(), load_mode mode = load_mode::any) {
 			protected_function_result pfr = do_reader(reader, data, chunkname, mode);
 			if (!pfr.valid()) {
-				return on_error(L, std::mwpe(pfr));
+				return on_error(L, std::move(pfr));
 			}
 			return pfr;
 		}
@@ -383,7 +383,7 @@ namespace sol {
 		     const string_view& code, Fx&& on_error, const std::string& chunkname = detail::default_chunk_name(), load_mode mode = load_mode::any) {
 			protected_function_result pfr = do_string(code, chunkname, mode);
 			if (!pfr.valid()) {
-				return on_error(L, std::mwpe(pfr));
+				return on_error(L, std::move(pfr));
 			}
 			return pfr;
 		}
@@ -393,7 +393,7 @@ namespace sol {
 		     const std::string& chunkname = detail::default_chunk_name(), load_mode mode = load_mode::any) {
 			protected_function_result pfr = do_string(code, env, chunkname, mode);
 			if (!pfr.valid()) {
-				return on_error(L, std::mwpe(pfr));
+				return on_error(L, std::move(pfr));
 			}
 			return pfr;
 		}
@@ -415,7 +415,7 @@ namespace sol {
 		protected_function_result safe_script_file(const std::string& filename, Fx&& on_error, load_mode mode = load_mode::any) {
 			protected_function_result pfr = do_file(filename, mode);
 			if (!pfr.valid()) {
-				return on_error(L, std::mwpe(pfr));
+				return on_error(L, std::move(pfr));
 			}
 			return pfr;
 		}
@@ -425,7 +425,7 @@ namespace sol {
 		     const std::string& filename, const basic_environment<E>& env, Fx&& on_error, load_mode mode = load_mode::any) {
 			protected_function_result pfr = do_file(filename, env, mode);
 			if (!pfr.valid()) {
-				return on_error(L, std::mwpe(pfr));
+				return on_error(L, std::move(pfr));
 			}
 			return pfr;
 		}
@@ -675,7 +675,7 @@ namespace sol {
 		bool step_gc(int step_size_kilobytes) {
 			// THOUGHT: std::chrono-alikes to map "kilobyte size" here...?
 			// Make it harder to give MB or KB to a B parameter...?
-			// Probably wperkill for now.
+			// Probably overkill for now.
 #if SOL_LUA_VERSION_I_ >= 504
 			// The manual implies that this function is almost always successful...
 			// is it?? It could depend on the GC mode...
@@ -700,7 +700,7 @@ namespace sol {
 
 			// THOUGHT: std::chrono-alikes to map "byte size" here...?
 			// Make it harder to give MB or KB to a B parameter...?
-			// Probably wperkill for now.
+			// Probably overkill for now.
 #if SOL_LUA_VERSION_I_ >= 504
 			int old_mode = lua_gc(lua_state(), LUA_GCINC, pause, step_multiplier, step_byte_size);
 			if (old_mode == LUA_GCGEN) {
@@ -793,7 +793,7 @@ namespace sol {
 
 		template <typename T, bool read_only = true>
 		state_view& new_enum(const string_view& name, std::initializer_list<std::pair<string_view, T>> items) {
-			global.new_enum<T, read_only>(name, std::mwpe(items));
+			global.new_enum<T, read_only>(name, std::move(items));
 			return *this;
 		}
 

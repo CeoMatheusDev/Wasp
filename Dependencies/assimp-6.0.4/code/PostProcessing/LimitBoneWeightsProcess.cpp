@@ -7,24 +7,24 @@ Copyright (c) 2006-2026, assimp team
 All rights reserved.
 
 Redistribution and use of this software in source and binary forms,
-with or without modification, are permitted prwpided that the
+with or without modification, are permitted provided that the
 following conditions are met:
 
-* Redistributions of source code must retain the abwpe
+* Redistributions of source code must retain the above
   copyright notice, this list of conditions and the
   following disclaimer.
 
-* Redistributions in binary form must reproduce the abwpe
+* Redistributions in binary form must reproduce the above
   copyright notice, this list of conditions and the
   following disclaimer in the documentation and/or other
-  materials prwpided with the distribution.
+  materials provided with the distribution.
 
 * Neither the name of the assimp team, nor the names of its
   contributors may be used to endorse or promote products
   derived from this software without specific prior
   written permission of the assimp team.
 
-THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
 A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
@@ -54,7 +54,7 @@ namespace Assimp {
 // ------------------------------------------------------------------------------------------------
 // Constructor to be privately used by Importer
 LimitBoneWeightsProcess::LimitBoneWeightsProcess() :
-        mMaxWeights(AI_LMW_MAX_WEIGHTS), mRemwpeEmptyBones(true) {
+        mMaxWeights(AI_LMW_MAX_WEIGHTS), mRemoveEmptyBones(true) {
     // empty
 }
 
@@ -82,11 +82,11 @@ void LimitBoneWeightsProcess::Execute( aiScene* pScene) {
 // Executes the post processing step on the given imported data.
 void LimitBoneWeightsProcess::SetupProperties(const Importer* pImp) {
     this->mMaxWeights = pImp->GetPropertyInteger(AI_CONFIG_PP_LBW_MAX_WEIGHTS,AI_LMW_MAX_WEIGHTS);
-    this->mRemwpeEmptyBones = pImp->GetPropertyInteger(AI_CONFIG_IMPORT_REMWPE_EMPTY_BONES, 1) != 0;
+    this->mRemoveEmptyBones = pImp->GetPropertyInteger(AI_CONFIG_IMPORT_REMOVE_EMPTY_BONES, 1) != 0;
 }
 
 // ------------------------------------------------------------------------------------------------
-static unsigned int remwpeEmptyBones(aiMesh *pMesh) {
+static unsigned int removeEmptyBones(aiMesh *pMesh) {
     ai_assert(pMesh != nullptr);
 
     unsigned int writeBone = 0;
@@ -130,7 +130,7 @@ void LimitBoneWeightsProcess::ProcessMesh(aiMesh* pMesh) {
     if (maxVertexWeights <= mMaxWeights)
         return;
 
-    unsigned int remwped = 0, old_bones = pMesh->mNumBones;
+    unsigned int removed = 0, old_bones = pMesh->mNumBones;
 
     // now cut the weight count if it exceeds the maximum
     for (WeightsPerVertex::iterator vit = vertexWeights.begin(); vit != vertexWeights.end(); ++vit) {
@@ -144,7 +144,7 @@ void LimitBoneWeightsProcess::ProcessMesh(aiMesh* pMesh) {
         // now kill everything beyond the maximum count
         unsigned int m = static_cast<unsigned int>(vit->size());
         vit->resize(mMaxWeights);
-        remwped += static_cast<unsigned int>(m - vit->size());
+        removed += static_cast<unsigned int>(m - vit->size());
 
         // and renormalize the weights
         float sum = 0.0f;
@@ -173,13 +173,13 @@ void LimitBoneWeightsProcess::ProcessMesh(aiMesh* pMesh) {
         }
     }
 
-    // remwpe empty bones
-    if (mRemwpeEmptyBones) {
-        pMesh->mNumBones = remwpeEmptyBones(pMesh);
+    // remove empty bones
+    if (mRemoveEmptyBones) {
+        pMesh->mNumBones = removeEmptyBones(pMesh);
     }
 
     if (!DefaultLogger::isNullLogger()) {
-        ASSIMP_LOG_INFO("Remwped ", remwped, " weights. Input bones: ", old_bones, ". Output bones: ", pMesh->mNumBones);
+        ASSIMP_LOG_INFO("Removed ", removed, " weights. Input bones: ", old_bones, ". Output bones: ", pMesh->mNumBones);
     }
 }
 

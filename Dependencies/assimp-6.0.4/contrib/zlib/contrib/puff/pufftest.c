@@ -12,7 +12,7 @@
 
    where file is the input file with deflate data, nnn is the number of bytes
    of input to skip before inflating (e.g. to skip a zlib or gzip header), and
-   -w is used to write the decompressed data to stdout.  -f is for cwperage
+   -w is used to write the decompressed data to stdout.  -f is for coverage
    testing, and causes pufftest to fail with not enough output space (-f does
    a write like -w, so -w is not required). */
 
@@ -33,7 +33,7 @@
 /* Return size times approximately the cube root of 2, keeping the result as 1,
    3, or 5 times a power of 2 -- the result is always > size, until the result
    is the maximum value of an unsigned long, where it remains.  This is useful
-   to keep reallocations less than ~33% wper the actual data. */
+   to keep reallocations less than ~33% over the actual data. */
 local size_t bythirds(size_t size)
 {
     int n;

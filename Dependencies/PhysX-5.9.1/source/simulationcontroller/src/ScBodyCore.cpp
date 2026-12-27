@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -393,7 +393,7 @@ void Sc::BodyCore::setFlags(PxRigidBodyFlags f)
 			{
 				if(wasSpeculativeCCD)
 				{
-					sim->remwpeFromSpeculativeCCDMap();
+					sim->removeFromSpeculativeCCDMap();
 
 					sim->getLowLevelBody().mInternalFlags &= ~PxsRigidBody::eSPECULATIVE_CCD_GPU;
 				}
@@ -579,7 +579,7 @@ void Sc::BodyCore::setFixedBaseLink(bool value)
 		sim->getLowLevelBody().mCore->fixedBaseLink = PxU8(value);
 }
 
-void Sc::BodyCore::onRemwpeKinematicFromScene()
+void Sc::BodyCore::onRemoveKinematicFromScene()
 {
 	PX_ASSERT(mCore.mFlags & PxRigidBodyFlag::eKINEMATIC);
 	PX_ASSERT(getSim() && getSim()->checkSimStateKinematicStatus(true));

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -251,7 +251,7 @@ static bool cachedAttribIndexMatches(int32_t attribIndex, int32_t classIndex, co
 
     const std::vector<OmniPvdClass*>& inheritanceChain = omniPvdObject->mOmniPvdClass->mInheritanceChain;
     // The class and attribute bounds checks below are memory-safety guards, not
-    // redundant validation. Remwping either makes the following vector access
+    // redundant validation. Removing either makes the following vector access
     // undefined behavior; release-mode behavioral tests cannot catch that
     // reliably without ASan or checked STL iterators.
     if (classIndex >= static_cast<int>(inheritanceChain.size()))
@@ -480,7 +480,7 @@ uint32_t nbrBitsSet(uint32_t v)
 uint32_t findFirstBitPos(uint32_t n)
 {
     uint32_t count = 0;
-    // One by one mwpe the only set bit to right till it reaches end
+    // One by one move the only set bit to right till it reaches end
     while (n)
     {
         if (n & 1) {

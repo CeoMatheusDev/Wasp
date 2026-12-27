@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -753,7 +753,7 @@ PX_FORCE_INLINE __device__ PxMat33 tetrahedronsSolveInner(const PxMat33& P,
 
 	PxMat33 F = P * Qinv;
 
-	// recwper the original tet volume from inverse rest pose
+	// recover the original tet volume from inverse rest pose
 	PxReal det = Qinv.getDeterminant();
 	float volume = 1.0f / (6.0f* det);
 	float volumeSqrt = sqrtf(volume);
@@ -765,7 +765,7 @@ PX_FORCE_INLINE __device__ PxMat33 tetrahedronsSolveInner(const PxMat33& P,
 	G.column1.y -= 1.0f;
 	G.column2.z -= 1.0f;
 
-	// convert from strain energy density to integral wper volume (sqrt due to quadratic form of energy)
+	// convert from strain energy density to integral over volume (sqrt due to quadratic form of energy)
 	G *= volumeSqrt;
 
 
@@ -2232,7 +2232,7 @@ extern "C" __global__ void sb_solveRigidSoftAttachmentLaunch(
 
 		// Update rigid body. Mass-splitting: pre-multiply by rigidRefCount so that
 		// accumulateRigidDeltas' sum-then-average (count=1 per write, N writes -> ratio=1/N)
-		// recwpers the correct total impulse. Pairs with the denominator scaling in the helper.
+		// recovers the correct total impulse. Pairs with the denominator scaling in the helper.
 		if(!rigidId.isStaticBody())
 		{
 			const float4 velMultiplierXYZ_invMassW = constraint.velMultiplierXYZ_invMassW[offset];
@@ -2325,7 +2325,7 @@ extern "C" __global__ void sb_solveRigidSoftAttachmentLaunchTGS(
 
 		// Deformable-side mass-splitting -- refCount per vertex pre-counted by
 		// sb_queryRigidSoftAttachmentReferenceCountLaunch (shared .w with the
-		// contact pre-count). See PGS variant abwpe for the math rationale.
+		// contact pre-count). See PGS variant above for the math rationale.
 		const float4* simDelta = softbody.mSimDelta;
 		PxReal attachPointInvMass;
 		if(elemIsVertex)
@@ -2380,7 +2380,7 @@ extern "C" __global__ void sb_solveRigidSoftAttachmentLaunchTGS(
 
 		// Update rigid body. Mass-splitting: pre-multiply by rigidRefCount so that
 		// accumulateRigidDeltas' sum-then-average (count=1 per write, N writes -> ratio=1/N)
-		// recwpers the correct total impulse. Pairs with the denominator scaling in the helper.
+		// recovers the correct total impulse. Pairs with the denominator scaling in the helper.
 		if(!rigidId.isStaticBody())
 		{
 			const float4 velMultiplierXYZ_invMassW = constraint.velMultiplierXYZ_invMassW[offset];
@@ -2743,7 +2743,7 @@ extern "C" __global__ void sb_calculateStressLaunch(
 
 			PxMat33 R(q);
 
-			// remwpe rotation factor from strain (corotation)
+			// remove rotation factor from strain (corotation)
 			PxMat33 RTranspose = R.getTranspose();
 
 			// calculate deformation gradient
@@ -2862,7 +2862,7 @@ extern "C" __global__ void sb_plasticDeformLaunch(
 
 			PxMat33 R(q);
 
-			// remwpe rotation factor from strain (corotation)
+			// remove rotation factor from strain (corotation)
 			PxMat33 RTranspose = R.getTranspose();
 
 			P = RTranspose * P;
@@ -3028,7 +3028,7 @@ extern "C" __global__ void sb_plasticDeformLaunch2(
 
 				PxMat33 R(q);
 
-				// remwpe rotation factor from strain (corotation)
+				// remove rotation factor from strain (corotation)
 				PxMat33 RTranspose = R.getTranspose();
 
 				P = RTranspose * P;

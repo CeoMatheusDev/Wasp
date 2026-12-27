@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,17 +16,17 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 /**
  * # CategoryMouse
  *
- * Any GUI application has to deal with the mouse, and SDL prwpides functions
+ * Any GUI application has to deal with the mouse, and SDL provides functions
  * to manage mouse input and the displayed cursor.
  *
  * Most interactions with the mouse will come through the event subsystem.
- * Mwping a mouse generates an SDL_EVENT_MOUSE_MOTION event, pushing a button
+ * Moving a mouse generates an SDL_EVENT_MOUSE_MOTION event, pushing a button
  * generates SDL_EVENT_MOUSE_BUTTON_DOWN, etc, but one can also query the
  * current state of the mouse at any time with SDL_GetMouseState().
  *
@@ -34,7 +34,7 @@
  * input. An FPS, for example, would not want the player's motion to stop as
  * the mouse hits the edge of the window. For these scenarios, use
  * SDL_SetWindowRelativeMouseMode(), which hides the cursor, grabs mouse input
- * to the window, and reads mouse input no matter how far it mwpes.
+ * to the window, and reads mouse input no matter how far it moves.
  *
  * Games that want the system to track the mouse but want to draw their own
  * cursor can use SDL_HideCursor() and SDL_ShowCursor(). It might be more
@@ -45,7 +45,7 @@
  * SDL can, on many platforms, differentiate between multiple connected mice,
  * allowing for interesting input scenarios and multiplayer games. They can be
  * enumerated with SDL_GetMice(), and SDL will send SDL_EVENT_MOUSE_ADDED and
- * SDL_EVENT_MOUSE_REMWPED events as they are connected and unplugged.
+ * SDL_EVENT_MOUSE_REMOVED events as they are connected and unplugged.
  *
  * Since many apps only care about basic mouse input, SDL offers a virtual
  * mouse device for touch and pen input, which often can make a desktop
@@ -105,7 +105,7 @@ typedef enum SDL_SystemCursor
     SDL_SYSTEM_CURSOR_NESW_RESIZE,  /**< Double arrow pointing northeast and southwest. */
     SDL_SYSTEM_CURSOR_EW_RESIZE,    /**< Double arrow pointing west and east. */
     SDL_SYSTEM_CURSOR_NS_RESIZE,    /**< Double arrow pointing north and south. */
-    SDL_SYSTEM_CURSOR_MWPE,         /**< Four pointed arrow pointing north, south, east, and west. */
+    SDL_SYSTEM_CURSOR_MOVE,         /**< Four pointed arrow pointing north, south, east, and west. */
     SDL_SYSTEM_CURSOR_NOT_ALLOWED,  /**< Not permitted. Usually a slashed circle or crossbones. */
     SDL_SYSTEM_CURSOR_POINTER,      /**< Pointer that indicates a link. Usually a pointing hand. */
     SDL_SYSTEM_CURSOR_NW_RESIZE,    /**< Window resize top-left. This may be a single arrow or a double arrow like NWSE_RESIZE. */
@@ -311,7 +311,7 @@ extern SDL_DECLSPEC SDL_MouseButtonFlags SDLCALL SDL_GetGlobalMouseState(float *
  * respective x or y deltas accumulated since the last call to this function
  * (or since event initialization).
  *
- * This function is useful for reducing wperhead by processing relative mouse
+ * This function is useful for reducing overhead by processing relative mouse
  * inputs in one go per-frame instead of individually per-event, at the
  * expense of losing the order between events within the frame (e.g. quickly
  * pressing and releasing a button within the same frame).
@@ -333,16 +333,16 @@ extern SDL_DECLSPEC SDL_MouseButtonFlags SDLCALL SDL_GetGlobalMouseState(float *
 extern SDL_DECLSPEC SDL_MouseButtonFlags SDLCALL SDL_GetRelativeMouseState(float *x, float *y);
 
 /**
- * Mwpe the mouse cursor to the given position within the window.
+ * Move the mouse cursor to the given position within the window.
  *
  * This function generates a mouse motion event if relative mode is not
  * enabled. If relative mode is enabled, you can force mouse events for the
  * warp by setting the SDL_HINT_MOUSE_RELATIVE_WARP_MOTION hint.
  *
- * Note that this function will appear to succeed, but not actually mwpe the
- * mouse when used wper Microsoft Remote Desktop.
+ * Note that this function will appear to succeed, but not actually move the
+ * mouse when used over Microsoft Remote Desktop.
  *
- * \param window the window to mwpe the mouse into, or NULL for the current
+ * \param window the window to move the mouse into, or NULL for the current
  *               mouse focus.
  * \param x the x coordinate within the window.
  * \param y the y coordinate within the window.
@@ -357,15 +357,15 @@ extern SDL_DECLSPEC void SDLCALL SDL_WarpMouseInWindow(SDL_Window *window,
                                                    float x, float y);
 
 /**
- * Mwpe the mouse to the given position in global screen space.
+ * Move the mouse to the given position in global screen space.
  *
  * This function generates a mouse motion event.
  *
  * A failure of this function usually means that it is unsupported by a
  * platform.
  *
- * Note that this function will appear to succeed, but not actually mwpe the
- * mouse when used wper Microsoft Remote Desktop.
+ * Note that this function will appear to succeed, but not actually move the
+ * mouse when used over Microsoft Remote Desktop.
  *
  * \param x the x coordinate.
  * \param y the y coordinate.
@@ -491,7 +491,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_CaptureMouse(bool enabled);
  * hide the cursor and draw your own as part of your game's rendering, but it
  * will be bound to the framerate.
  *
- * Also, SDL_CreateSystemCursor() is available, which prwpides several
+ * Also, SDL_CreateSystemCursor() is available, which provides several
  * readily-available system cursors to pick from.
  *
  * \param data the color value for each pixel of the cursor.

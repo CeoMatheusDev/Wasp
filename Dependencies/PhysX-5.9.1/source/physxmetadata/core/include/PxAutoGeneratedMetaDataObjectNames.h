@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -415,7 +415,7 @@ PxSceneLimits_MaxNbDynamicShapes,
 PxSceneLimits_MaxNbAggregates,
 PxSceneLimits_MaxNbConstraints,
 PxSceneLimits_MaxNbRegions,
-PxSceneLimits_MaxNbBroadPhaseWperlaps,
+PxSceneLimits_MaxNbBroadPhaseOverlaps,
 PxSceneLimits_PropertiesStop,
 PxGpuDynamicsMemoryConfig_PropertiesStart,
 PxGpuDynamicsMemoryConfig_IsValid,
@@ -484,7 +484,7 @@ PxSimulationStatistics_GpuMemHeapDeformableVolumes,
 PxSimulationStatistics_GpuMemHeapOther,
 PxSimulationStatistics_GpuDynamicsMemoryConfigStatistics,
 PxSimulationStatistics_NbBroadPhaseAdds,
-PxSimulationStatistics_NbBroadPhaseRemwpes,
+PxSimulationStatistics_NbBroadPhaseRemoves,
 PxSimulationStatistics_NbDiscreteContactPairs,
 PxSimulationStatistics_NbModifiedContactPairs,
 PxSimulationStatistics_NbCCDPairs,

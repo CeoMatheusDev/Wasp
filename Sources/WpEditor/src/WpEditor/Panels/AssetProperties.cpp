@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -144,7 +144,7 @@ void WpEditor::Panels::AssetProperties::CreateHeaderButtons()
 {
 	m_applyButton = &CreateWidget<WpUI::Widgets::Buttons::Button>("Apply");
 	m_applyButton->backgroundColor = WPUI_STYLE(SuccessButton);
-	m_applyButton->hwperedBackgroundColor = WPUI_STYLE(SuccessButtonHwpered);
+	m_applyButton->hoveredBackgroundColor = WPUI_STYLE(SuccessButtonHovered);
 	m_applyButton->clickedBackgroundColor = WPUI_STYLE(SuccessButtonActive);
 	m_applyButton->tooltip = "Save changes and reimport the asset with the new settings";
 	m_applyButton->enabled = false;
@@ -167,12 +167,12 @@ void WpEditor::Panels::AssetProperties::CreateHeaderButtons()
 	m_resetButton = &CreateWidget<WpUI::Widgets::Buttons::Button>("Reset");
 	m_resetButton->tooltip = "Reset all settings to default values";
 	m_resetButton->backgroundColor = WPUI_STYLE(DangerButton);
-	m_resetButton->hwperedBackgroundColor = WPUI_STYLE(DangerButtonHwpered);
+	m_resetButton->hoveredBackgroundColor = WPUI_STYLE(DangerButtonHovered);
 	m_resetButton->clickedBackgroundColor = WPUI_STYLE(DangerButtonActive);
 	m_resetButton->enabled = false;
 	m_resetButton->lineBreak = false;
 	m_resetButton->ClickedEvent += [this] {
-		m_metadata->RemwpeAll();
+		m_metadata->RemoveAll();
 		CreateSettings();
 	};
 
@@ -192,7 +192,7 @@ void WpEditor::Panels::AssetProperties::CreateAssetSelector()
 
 void WpEditor::Panels::AssetProperties::CreateSettings()
 {
-	m_settingsColumns->RemwpeAllWidgets();
+	m_settingsColumns->RemoveAllWidgets();
 
 	const auto fileType = WpTools::Utils::PathParser::GetFileType(m_resource);
 
@@ -216,7 +216,7 @@ void WpEditor::Panels::AssetProperties::CreateInfo()
 {
 	const auto realPath = EDITOR_EXEC(GetRealPath(m_resource));
 
-	m_infoColumns->RemwpeAllWidgets();
+	m_infoColumns->RemoveAllWidgets();
 
 	if (std::filesystem::exists(realPath))
 	{
@@ -247,15 +247,15 @@ void WpEditor::Panels::AssetProperties::CreateModelSettings()
 	m_metadata->Add("JOIN_IDENTICAL_VERTICES", true);
 	m_metadata->Add("MAKE_LEFT_HANDED", false);
 	m_metadata->Add("TRIANGULATE", true);
-	m_metadata->Add("REMWPE_COMPONENT", false);
+	m_metadata->Add("REMOVE_COMPONENT", false);
 	m_metadata->Add("GEN_NORMALS", false);
 	m_metadata->Add("GEN_SMOOTH_NORMALS", true);
 	m_metadata->Add("SPLIT_LARGE_MESHES", false);
 	m_metadata->Add("PRE_TRANSFORM_VERTICES", false);
 	m_metadata->Add("LIMIT_BONE_WEIGHTS", true);
 	m_metadata->Add("VALIDATE_DATA_STRUCTURE", false);
-	m_metadata->Add("IMPRWPE_CACHE_LOCALITY", true);
-	m_metadata->Add("REMWPE_REDUNDANT_MATERIALS", false);
+	m_metadata->Add("IMPROVE_CACHE_LOCALITY", true);
+	m_metadata->Add("REMOVE_REDUNDANT_MATERIALS", false);
 	m_metadata->Add("FIX_INFACING_NORMALS", false);
 	m_metadata->Add("SORT_BY_PTYPE", false);
 	m_metadata->Add("FIND_DEGENERATES", false);
@@ -280,15 +280,15 @@ void WpEditor::Panels::AssetProperties::CreateModelSettings()
 	MODEL_FLAG_ENTRY("JOIN_IDENTICAL_VERTICES");
 	MODEL_FLAG_ENTRY("MAKE_LEFT_HANDED");
 	MODEL_FLAG_ENTRY("TRIANGULATE");
-	MODEL_FLAG_ENTRY("REMWPE_COMPONENT");
+	MODEL_FLAG_ENTRY("REMOVE_COMPONENT");
 	MODEL_FLAG_ENTRY("GEN_NORMALS");
 	MODEL_FLAG_ENTRY("GEN_SMOOTH_NORMALS");
 	MODEL_FLAG_ENTRY("SPLIT_LARGE_MESHES");
 	MODEL_FLAG_ENTRY("PRE_TRANSFORM_VERTICES");
 	MODEL_FLAG_ENTRY("LIMIT_BONE_WEIGHTS");
 	MODEL_FLAG_ENTRY("VALIDATE_DATA_STRUCTURE");
-	MODEL_FLAG_ENTRY("IMPRWPE_CACHE_LOCALITY");
-	MODEL_FLAG_ENTRY("REMWPE_REDUNDANT_MATERIALS");
+	MODEL_FLAG_ENTRY("IMPROVE_CACHE_LOCALITY");
+	MODEL_FLAG_ENTRY("REMOVE_REDUNDANT_MATERIALS");
 	MODEL_FLAG_ENTRY("FIX_INFACING_NORMALS");
 	MODEL_FLAG_ENTRY("SORT_BY_PTYPE");
 	MODEL_FLAG_ENTRY("FIND_DEGENERATES");

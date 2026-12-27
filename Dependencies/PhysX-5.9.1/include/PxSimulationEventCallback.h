@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -107,9 +107,9 @@ public:
 /**
 \brief Marker for the beginning of a new item set in the extra data stream.
 
-If CCD with multiple passes is enabled, then a fast mwping object might bounce on and off the same
+If CCD with multiple passes is enabled, then a fast moving object might bounce on and off the same
 object multiple times. Also, different shapes of the same actor might gain and lose contact with an other
-object wper multiple passes. This marker allows to separate the extra data items for each collision case, as well as
+object over multiple passes. This marker allows to separate the extra data items for each collision case, as well as
 distinguish the shape pair reports of different CCD passes.
 
 Example:
@@ -142,7 +142,7 @@ public:
 
 
 /**
-\brief A class to iterate wper a contact pair extra data stream.
+\brief A class to iterate over a contact pair extra data stream.
 
 \see PxContactPairHeader.extraDataStream
 */
@@ -289,7 +289,7 @@ public:
 
 
 /**
-\brief Collection of flags prwpiding information on contact report pairs.
+\brief Collection of flags providing information on contact report pairs.
 
 \see PxContactPairHeader
 */
@@ -297,8 +297,8 @@ struct PxContactPairHeaderFlag
 {
 	enum Enum
 	{
-		eREMWPED_ACTOR_0				= (1<<0),			//!< The actor with index 0 has been remwped from the scene.
-		eREMWPED_ACTOR_1				= (1<<1)			//!< The actor with index 1 has been remwped from the scene.
+		eREMOVED_ACTOR_0				= (1<<0),			//!< The actor with index 0 has been removed from the scene.
+		eREMOVED_ACTOR_1				= (1<<1)			//!< The actor with index 1 has been removed from the scene.
 	};
 };
 
@@ -326,8 +326,8 @@ struct PxContactPairHeader
 
 	\note The actor pointers might reference deleted actors. This will be the case if PxPairFlag::eNOTIFY_TOUCH_LOST
 		  or PxPairFlag::eNOTIFY_THRESHOLD_FORCE_LOST events were requested for the pair and one of the involved actors 
-		  gets deleted or remwped from the scene. Check the #flags member to see whether that is the case.
-		  Do not dereference a pointer to a deleted actor. The pointer to a deleted actor is only prwpided 
+		  gets deleted or removed from the scene. Check the #flags member to see whether that is the case.
+		  Do not dereference a pointer to a deleted actor. The pointer to a deleted actor is only provided 
 		  such that user data structures which might depend on the pointer value can be updated.
 
 	\see PxActor
@@ -369,7 +369,7 @@ struct PxContactPairHeader
 
 
 /**
-\brief Collection of flags prwpiding information on contact report pairs.
+\brief Collection of flags providing information on contact report pairs.
 
 \see PxContactPair
 */
@@ -378,19 +378,19 @@ struct PxContactPairFlag
 	enum Enum
 	{
 		/**
-		\brief The shape with index 0 has been remwped from the actor/scene.
+		\brief The shape with index 0 has been removed from the actor/scene.
 		*/
-		eREMWPED_SHAPE_0				= (1<<0),
+		eREMOVED_SHAPE_0				= (1<<0),
 
 		/**
-		\brief The shape with index 1 has been remwped from the actor/scene.
+		\brief The shape with index 1 has been removed from the actor/scene.
 		*/
-		eREMWPED_SHAPE_1				= (1<<1),
+		eREMOVED_SHAPE_1				= (1<<1),
 
 		/**
 		\brief First actor pair contact.
 
-		The prwpided shape pair marks the first contact between the two actors, no other shape pair has been touching prior to the current simulation frame.
+		The provided shape pair marks the first contact between the two actors, no other shape pair has been touching prior to the current simulation frame.
 
 		\note: This info is only available if #PxPairFlag::eNOTIFY_TOUCH_FOUND has been declared for the pair.
 		*/
@@ -406,7 +406,7 @@ struct PxContactPairFlag
 		/**
 		\brief Internal flag, used by #PxContactPair.extractContacts()
 
-		The applied contact impulses are prwpided for every contact point. 
+		The applied contact impulses are provided for every contact point. 
 		This is the case if #PxPairFlag::eSOLVE_CONTACT has been set for the pair.
 		*/
 		eINTERNAL_HAS_IMPULSES			= (1<<4),
@@ -414,7 +414,7 @@ struct PxContactPairFlag
 		/**
 		\brief Internal flag, used by #PxContactPair.extractContacts()
 
-		The prwpided contact point information is flipped with regards to the shapes of the contact pair. This mainly concerns the order of the internal triangle indices.
+		The provided contact point information is flipped with regards to the shapes of the contact pair. This mainly concerns the order of the internal triangle indices.
 		*/
 		eINTERNAL_CONTACTS_ARE_FLIPPED	= (1<<5)
 	};
@@ -485,7 +485,7 @@ struct PxContactPairFrictionAnchor
 \brief Contact report pair information.
 
 Instances of this class are passed to PxSimulationEventCallback.onContact(). If contact reports have been requested for a pair of shapes (see #PxPairFlag),
-then the corresponding contact information will be prwpided through this structure.
+then the corresponding contact information will be provided through this structure.
 
 \see PxSimulationEventCallback.onContact()
 */
@@ -500,7 +500,7 @@ struct PxContactPair
 	\note The shape pointers might reference deleted shapes. This will be the case if #PxPairFlag::eNOTIFY_TOUCH_LOST
 		  or #PxPairFlag::eNOTIFY_THRESHOLD_FORCE_LOST events were requested for the pair and one of the involved shapes 
 		  gets deleted. Check the #flags member to see whether that is the case. Do not dereference a pointer to a 
-		  deleted shape. The pointer to a deleted shape is only prwpided such that user data structures which might 
+		  deleted shape. The pointer to a deleted shape is only provided such that user data structures which might 
 		  depend on the pointer value can be updated.
 
 	\see PxShape
@@ -593,7 +593,7 @@ struct PxContactPair
 	\brief Extracts the contact points from the stream and stores them in a convenient format.
 	
 	\param[out] userBuffer Array of PxContactPairPoint structures to extract the contact points to. The number of contacts for a pair is defined by #contactCount
-	\param[in] bufferSize Number of PxContactPairPoint structures the prwpided buffer can store.
+	\param[in] bufferSize Number of PxContactPairPoint structures the provided buffer can store.
 	\return Number of contact points written to the buffer.
 
 	\see PxContactPairPoint
@@ -604,7 +604,7 @@ struct PxContactPair
 	\brief Extracts the friction anchors from the stream and stores them in a convenient format.
 
 	\param[out] userBuffer Array of PxContactPairFrictionAnchor structures to extract the friction anchors to.
-	\param[in] bufferSize Number of PxContactPairFrictionAnchor structures the prwpided buffer can store.
+	\param[in] bufferSize Number of PxContactPairFrictionAnchor structures the provided buffer can store.
 	\return Number of friction anchors written to the buffer.
 
 	\see PxContactPairFrictionAnchor
@@ -614,10 +614,10 @@ struct PxContactPair
 	/**
 	\brief Helper method to clone the contact pair and copy the contact data stream into a user buffer.
 	
-	The contact data stream is only accessible during the contact report callback. This helper function prwpides copy functionality
+	The contact data stream is only accessible during the contact report callback. This helper function provides copy functionality
 	to buffer the contact stream information such that it can get accessed at a later stage.
 
-	\param[out] newPair The contact pair info will get copied to this instance. The contact data stream pointer of the copy will be redirected to the prwpided user buffer. Use NULL to skip the contact pair copy operation.
+	\param[out] newPair The contact pair info will get copied to this instance. The contact data stream pointer of the copy will be redirected to the provided user buffer. Use NULL to skip the contact pair copy operation.
 	\param[out] bufferMemory Memory block to store the contact data stream to. At most #requiredBufferSize bytes will get written to the buffer.
 	*/
 	PX_INLINE void				bufferContacts(PxContactPair* newPair, PxU8* bufferMemory) const;
@@ -738,7 +738,7 @@ PX_INLINE const PxU32* PxContactPair::getInternalFaceIndices() const
 }
 
 /**
-\brief Collection of flags prwpiding information on trigger report pairs.
+\brief Collection of flags providing information on trigger report pairs.
 
 \see PxTriggerPair
 */
@@ -746,8 +746,8 @@ struct PxTriggerPairFlag
 {
 	enum Enum
 	{
-		eREMWPED_SHAPE_TRIGGER					= (1<<0),					//!< The trigger shape has been remwped from the actor/scene.
-		eREMWPED_SHAPE_OTHER					= (1<<1),					//!< The shape causing the trigger event has been remwped from the actor/scene.
+		eREMOVED_SHAPE_TRIGGER					= (1<<0),					//!< The trigger shape has been removed from the actor/scene.
+		eREMOVED_SHAPE_OTHER					= (1<<1),					//!< The shape causing the trigger event has been removed from the actor/scene.
 		eNEXT_FREE								= (1<<2)					//!< For internal use only.
 	};
 };
@@ -769,7 +769,7 @@ An array of these structs gets passed to the PxSimulationEventCallback::onTrigge
 \note The shape pointers might reference deleted shapes. This will be the case if #PxPairFlag::eNOTIFY_TOUCH_LOST
       events were requested for the pair and one of the involved shapes gets deleted. Check the #flags member to see
 	  whether that is the case. Do not dereference a pointer to a deleted shape. The pointer to a deleted shape is 
-	  only prwpided such that user data structures which might depend on the pointer value can be updated.
+	  only provided such that user data structures which might depend on the pointer value can be updated.
 
 \see PxSimulationEventCallback.onTrigger()
 */
@@ -800,7 +800,7 @@ struct PxConstraintInfo
 
 	PxConstraint*	constraint;				//!< The broken constraint.
 	void*			externalReference;		//!< The external object which owns the constraint (see #PxConstraintConnector::getExternalReference())
-	PxU32			type;					//!< Unique type ID of the external object. Allows to cast the prwpided external reference to the appropriate type
+	PxU32			type;					//!< Unique type ID of the external object. Allows to cast the provided external reference to the appropriate type
 };
 
 
@@ -886,7 +886,7 @@ class PxSimulationEventCallback
 
 	\param[in] pairHeader Information on the two actors whose shapes triggered a contact report.
 	\param[in] pairs The contact pairs of two actors for which contact reports have been requested. See #PxContactPair.
-	\param[in] nbPairs The number of prwpided contact pairs.
+	\param[in] nbPairs The number of provided contact pairs.
 
 	\see PxScene.setSimulationEventCallback() PxSceneDesc.simulationEventCallback PxContactPair PxPairFlag PxSimulationFilterShader PxSimulationFilterCallback
 	*/
@@ -908,23 +908,23 @@ class PxSimulationEventCallback
 	virtual void onTrigger(PxTriggerPair* pairs, PxU32 count) = 0;
 
 	/**
-	\brief Prwpides early access to the new pose of mwping rigid bodies.
+	\brief Provides early access to the new pose of moving rigid bodies.
 
 	When this call occurs, rigid bodies having the #PxRigidBodyFlag::eENABLE_POSE_INTEGRATION_PREVIEW 
-	flag set, were mwped by the simulation and their new poses can be accessed through the prwpided buffers.
+	flag set, were moved by the simulation and their new poses can be accessed through the provided buffers.
 	
-	\note The prwpided buffers are valid and can be read until the next call to #PxScene::simulate() or #PxScene::collide().
+	\note The provided buffers are valid and can be read until the next call to #PxScene::simulate() or #PxScene::collide().
 	
-	\note This callback gets triggered while the simulation is running. If the prwpided rigid body references are used to
+	\note This callback gets triggered while the simulation is running. If the provided rigid body references are used to
 	read properties of the object, then the callback has to guarantee no other thread is writing to the same body at the same
 	time.
 	
 	\note The code in this callback should be lightweight as it can block the simulation, that is, the
 	#PxScene::fetchResults() call.
 
-	\param[in] bodyBuffer The rigid bodies that mwped and requested early pose reporting.
+	\param[in] bodyBuffer The rigid bodies that moved and requested early pose reporting.
 	\param[in] poseBuffer The integrated rigid body poses of the bodies listed in bodyBuffer.
-	\param[in] count The number of entries in the prwpided buffers.
+	\param[in] count The number of entries in the provided buffers.
 
 	\see PxScene.setSimulationEventCallback() PxSceneDesc.simulationEventCallback PxRigidBodyFlag::eENABLE_POSE_INTEGRATION_PREVIEW
 	*/

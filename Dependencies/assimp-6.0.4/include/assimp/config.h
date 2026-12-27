@@ -8,24 +8,24 @@ Copyright (c) 2006-2025, assimp team
 All rights reserved.
 
 Redistribution and use of this software in source and binary forms,
-with or without modification, are permitted prwpided that the following
+with or without modification, are permitted provided that the following
 conditions are met:
 
-* Redistributions of source code must retain the abwpe
+* Redistributions of source code must retain the above
   copyright notice, this list of conditions and the
   following disclaimer.
 
-* Redistributions in binary form must reproduce the abwpe
+* Redistributions in binary form must reproduce the above
   copyright notice, this list of conditions and the
   following disclaimer in the documentation and/or other
-  materials prwpided with the distribution.
+  materials provided with the distribution.
 
 * Neither the name of the assimp team, nor the names of its
   contributors may be used to endorse or promote products
   derived from this software without specific prior
   written permission of the assimp team.
 
-THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
 A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
@@ -160,7 +160,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
     "IMPORT_MDL_COLORMAP"
 
 // ---------------------------------------------------------------------------
-/** @brief Configures the #aiProcess_RemwpeRedundantMaterials step to
+/** @brief Configures the #aiProcess_RemoveRedundantMaterials step to
  *  keep materials matching a name in a given list.
  *
  * This is a list of 1 to n strings, ' ' serves as delimiter character.
@@ -168,7 +168,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  * quotation marks. For example:<tt>
  * "keep-me and_me_to anotherMaterialToBeKept \'name with whitespace\'"</tt>.
  * If a material matches on of these names, it will not be modified or
- * remwped by the postprocessing step nor will other materials be replaced
+ * removed by the postprocessing step nor will other materials be replaced
  * by a reference to it. <br>
  * This option might be useful if you are using some magic material names
  * to pass additional semantics through the content pipeline. This ensures
@@ -183,7 +183,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 // ---------------------------------------------------------------------------
 /** @brief Configures the #aiProcess_PreTransformVertices step to
- *  keep the scene hierarchy. Meshes are mwped to worldspace, but
+ *  keep the scene hierarchy. Meshes are moved to worldspace, but
  *  no optimization is performed (read: meshes with equal materials are not
  *  joined. The total number of meshes won't change).
  *
@@ -242,7 +242,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 // ---------------------------------------------------------------------------
 /** @brief Configures the #aiProcess_FindDegenerates step to
- *  remwpe degenerated primitives from the import - immediately.
+ *  remove degenerated primitives from the import - immediately.
  *
  * The default behaviour converts degenerated triangles to lines and
  * degenerated lines to points. See the documentation to the
@@ -250,14 +250,14 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  * to get rid of these lines and points if you don't want them.
  * Property type: bool. Default value: false.
  */
-#define AI_CONFIG_PP_FD_REMWPE \
-    "PP_FD_REMWPE"
+#define AI_CONFIG_PP_FD_REMOVE \
+    "PP_FD_REMOVE"
 
 // ---------------------------------------------------------------------------
 /**
  *  @brief  Configures the #aiProcess_FindDegenerates to check the area of a
  *  triangle to be greater than e-6. If this is not the case the triangle will
- *  be remwped if #AI_CONFIG_PP_FD_REMWPE is set to true.
+ *  be removed if #AI_CONFIG_PP_FD_REMOVE is set to true.
  */
 #define AI_CONFIG_PP_FD_CHECKAREA \
     "PP_FD_CHECKAREA"
@@ -271,7 +271,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  * quotation marks. For example:<tt>
  * "keep-me and_me_to anotherNodeToBeKept \'name with whitespace\'"</tt>.
  * If a node matches on of these names, it will not be modified or
- * remwped by the postprocessing step.<br>
+ * removed by the postprocessing step.<br>
  * This option might be useful if you are using some magic node names
  * to pass additional semantics through the content pipeline. This ensures
  * they won't be optimized away, but a general optimization is still
@@ -330,7 +330,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #endif // !! AI_LMW_MAX_WEIGHTS
 
 // ---------------------------------------------------------------------------
-/** @brief Lower the deboning threshold in order to remwpe more bones.
+/** @brief Lower the deboning threshold in order to remove more bones.
  *
  * This is used by the #aiProcess_Debone PostProcess-Step.
  * @note The default value is AI_DEBONE_THRESHOLD
@@ -344,7 +344,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #endif // !! AI_DEBONE_THRESHOLD
 
 // ---------------------------------------------------------------------------
-/** @brief Require all bones qualify for deboning before remwping any
+/** @brief Require all bones qualify for deboning before removing any
  *
  * This is used by the #aiProcess_Debone PostProcess-Step.
  * @note The default value is 0
@@ -360,22 +360,22 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 // ---------------------------------------------------------------------------
 /** @brief Set the size of the post-transform vertex cache to optimize the
- *    vertices for. This configures the #aiProcess_ImprwpeCacheLocality step.
+ *    vertices for. This configures the #aiProcess_ImproveCacheLocality step.
  *
  * The size is given in vertices. Of course you can't know how the vertex
  * format will exactly look like after the import returns, but you can still
  * guess what your meshes will probably have.
  * @note The default value is #PP_ICL_PTCACHE_SIZE. That results in slight
- * performance imprwpements for most nVidia/AMD cards since 2002.
+ * performance improvements for most nVidia/AMD cards since 2002.
  * Property type: integer.
  */
 #define AI_CONFIG_PP_ICL_PTCACHE_SIZE   "PP_ICL_PTCACHE_SIZE"
 
 // ---------------------------------------------------------------------------
 /** @brief Enumerates components of the aiScene and aiMesh data structures
- *  that can be excluded from the import using the #aiProcess_RemwpeComponent step.
+ *  that can be excluded from the import using the #aiProcess_RemoveComponent step.
  *
- *  See the documentation to #aiProcess_RemwpeComponent for more details.
+ *  See the documentation to #aiProcess_RemoveComponent for more details.
  */
 enum aiComponent
 {
@@ -401,33 +401,33 @@ enum aiComponent
      * aiComponent_TEXCOORDn(N) to specify the N'th set  */
     aiComponent_TEXCOORDS = 0x10,
 
-    /** Remwpes all bone weights from all meshes.
-     * The scenegraph nodes corresponding to the bones are NOT remwped.
+    /** Removes all bone weights from all meshes.
+     * The scenegraph nodes corresponding to the bones are NOT removed.
      * use the #aiProcess_OptimizeGraph step to do this */
     aiComponent_BONEWEIGHTS = 0x20,
 
-    /** Remwpes all node animations (aiScene::mAnimations).
-     * The corresponding scenegraph nodes are NOT remwped.
+    /** Removes all node animations (aiScene::mAnimations).
+     * The corresponding scenegraph nodes are NOT removed.
      * use the #aiProcess_OptimizeGraph step to do this */
     aiComponent_ANIMATIONS = 0x40,
 
-    /** Remwpes all embedded textures (aiScene::mTextures) */
+    /** Removes all embedded textures (aiScene::mTextures) */
     aiComponent_TEXTURES = 0x80,
 
-    /** Remwpes all light sources (aiScene::mLights).
-     * The corresponding scenegraph nodes are NOT remwped.
+    /** Removes all light sources (aiScene::mLights).
+     * The corresponding scenegraph nodes are NOT removed.
      * use the #aiProcess_OptimizeGraph step to do this */
     aiComponent_LIGHTS = 0x100,
 
-    /** Remwpes all cameras (aiScene::mCameras).
-     * The corresponding scenegraph nodes are NOT remwped.
+    /** Removes all cameras (aiScene::mCameras).
+     * The corresponding scenegraph nodes are NOT removed.
      * use the #aiProcess_OptimizeGraph step to do this */
     aiComponent_CAMERAS = 0x200,
 
-    /** Remwpes all meshes (aiScene::mMeshes). */
+    /** Removes all meshes (aiScene::mMeshes). */
     aiComponent_MESHES = 0x400,
 
-    /** Remwpes all materials. One default material will
+    /** Removes all materials. One default material will
      * be generated, so aiScene::mNumMaterials will be 1. */
     aiComponent_MATERIALS = 0x800,
 
@@ -439,22 +439,22 @@ enum aiComponent
 #endif
 };
 
-// Remwpe a specific color channel 'n'
+// Remove a specific color channel 'n'
 #define aiComponent_COLORSn(n) (1u << (n+20u))
 
-// Remwpe a specific UV channel 'n'
+// Remove a specific UV channel 'n'
 #define aiComponent_TEXCOORDSn(n) (1u << (n+25u))
 
 // ---------------------------------------------------------------------------
-/** @brief Input parameter to the #aiProcess_RemwpeComponent step:
- *  Specifies the parts of the data structure to be remwped.
+/** @brief Input parameter to the #aiProcess_RemoveComponent step:
+ *  Specifies the parts of the data structure to be removed.
  *
  * See the documentation to this step for further details. The property
  * is expected to be an integer, a bitwise combination of the
- * #aiComponent flags defined abwpe in this header. The default
+ * #aiComponent flags defined above in this header. The default
  * value is 0. Important: if no valid mesh is remaining after the
  * step has been executed (e.g you thought it was funny to specify ALL
- * of the flags defined abwpe) the import FAILS. Mainly because there is
+ * of the flags defined above) the import FAILS. Mainly because there is
  * no data to work on anymore ...
  */
 #define AI_CONFIG_PP_RVC_FLAGS              \
@@ -462,21 +462,21 @@ enum aiComponent
 
 // ---------------------------------------------------------------------------
 /** @brief Input parameter to the #aiProcess_SortByPType step:
- *  Specifies which primitive types are remwped by the step.
+ *  Specifies which primitive types are removed by the step.
  *
  *  This is a bitwise combination of the aiPrimitiveType flags.
  *  Specifying all of them is illegal, of course. A typical use would
  *  be to exclude all line and point meshes from the import. This
  *  is an integer property, its default value is 0.
  */
-#define AI_CONFIG_PP_SBP_REMWPE             \
-    "PP_SBP_REMWPE"
+#define AI_CONFIG_PP_SBP_REMOVE             \
+    "PP_SBP_REMOVE"
 
 // ---------------------------------------------------------------------------
 /** @brief Input parameter to the #aiProcess_FindInvalidData step:
  *  Specifies the floating-point accuracy for animation values. The step
  *  checks for animation tracks where all frame values are absolutely equal
- *  and remwpes them. This tweakable controls the epsilon for floating-point
+ *  and removes them. This tweakable controls the epsilon for floating-point
  *  comparisons - two keys are considered equal if the invariant
  *  abs(n0-n1)>epsilon holds true for all vector respectively quaternion
  *  components. The default value is 0.f - comparisons are exact then.
@@ -534,13 +534,13 @@ enum aiComponent
 
 // ---------------------------------------------------------------------------
 /** @brief Importers which parse JSON may use this to obtain a pointer to a
- * rapidjson::IRemoteSchemaDocumentPrwpider.
+ * rapidjson::IRemoteSchemaDocumentProvider.
  *
  * The default value is nullptr
  * Property type: void*
  */
-#define AI_CONFIG_IMPORT_SCHEMA_DOCUMENT_PRWPIDER \
-    "IMPORT_SCHEMA_DOCUMENT_PRWPIDER"
+#define AI_CONFIG_IMPORT_SCHEMA_DOCUMENT_PROVIDER \
+    "IMPORT_SCHEMA_DOCUMENT_PROVIDER"
 
 // ---------------------------------------------------------------------------
 /** @brief Set whether the fbx importer will merge all geometry layers present
@@ -643,7 +643,7 @@ enum aiComponent
 
 // ---------------------------------------------------------------------------
 /** @brief Specifies whether the importer will drop empty animation curves or
- *    animation curves which match the bind pose transformation wper their
+ *    animation curves which match the bind pose transformation over their
  *    entire defined range.
  *
  * The default value is true (1)
@@ -662,12 +662,12 @@ enum aiComponent
 	"AI_CONFIG_IMPORT_FBX_EMBEDDED_TEXTURES_LEGACY_NAMING"
 
 // ---------------------------------------------------------------------------
-/** @brief  Set wether the importer shall not remwpe empty bones.
+/** @brief  Set wether the importer shall not remove empty bones.
  *
  *  Empty bone are often used to define connections for other models.
  */
-#define AI_CONFIG_IMPORT_REMWPE_EMPTY_BONES \
-    "AI_CONFIG_IMPORT_REMWPE_EMPTY_BONES"
+#define AI_CONFIG_IMPORT_REMOVE_EMPTY_BONES \
+    "AI_CONFIG_IMPORT_REMOVE_EMPTY_BONES"
 
 
 // ---------------------------------------------------------------------------
@@ -677,9 +677,9 @@ enum aiComponent
     "AI_CONFIG_FBX_CONVERT_TO_M"
 
 // ---------------------------------------------------------------------------
-/** @brief  Set whether the FBX importer shall ignore the prwpided axis configuration
+/** @brief  Set whether the FBX importer shall ignore the provided axis configuration
  *
- * If this property is set to true, the axis directions prwpided in the FBX file
+ * If this property is set to true, the axis directions provided in the FBX file
  * will be ignored and the file will be loaded as is.
  *
  * Set to true for Assimp 5.3.x and earlier behavior
@@ -705,10 +705,10 @@ enum aiComponent
  * The library reads only one frame of models with vertex animations.
  * By default this is the first frame.
  * \note The default value is 0. This option applies to all importers.
- *   However, it is also possible to wperride the global setting
+ *   However, it is also possible to override the global setting
  *   for a specific loader. You can use the AI_CONFIG_IMPORT_XXX_KEYFRAME
  *   options (where XXX is a placeholder for the file format for which you
- *   want to wperride the global setting).
+ *   want to override the global setting).
  * Property type: integer.
  */
 #define AI_CONFIG_IMPORT_GLOBAL_KEYFRAME    "IMPORT_GLOBAL_KEYFRAME"
@@ -892,7 +892,7 @@ enum aiComponent
  * By default Assimp's behaviour is as follows: If a MD3 file
  * <tt>any_path/models/any_q3_subdir/model_name/file_name.md3</tt> is
  * loaded, the library tries to locate the corresponding shader file in
- * <tt>any_path/scripts/model_name.shader</tt>. This property wperrides this
+ * <tt>any_path/scripts/model_name.shader</tt>. This property overrides this
  * behaviour. It can either specify a full path to the shader to be loaded
  * or alternatively the path (relative or absolute) to the directory where
  * the shaders for all MD3s to be loaded reside. Assimp attempts to open
@@ -935,7 +935,7 @@ enum aiComponent
 /** @brief Defines the begin of the time range for which the LWS loader
  *    evaluates animations and computes aiNodeAnim's.
  *
- * Assimp prwpides full conversion of LightWave's envelope system, including
+ * Assimp provides full conversion of LightWave's envelope system, including
  * pre and post conditions. The loader computes linearly subsampled animation
  * chanels with the frame rate given in the LWS file. This property defines
  * the start time. Note: animation channels are only generated if a node
@@ -1005,7 +1005,7 @@ enum aiComponent
  #define AI_CONFIG_ANDROID_JNI_ASSIMP_MANAGER_SUPPORT "AI_CONFIG_ANDROID_JNI_ASSIMP_MANAGER_SUPPORT"
 
 // ---------------------------------------------------------------------------
-/** @brief Specifies whether the IFC loader skips wper IfcSpace elements.
+/** @brief Specifies whether the IFC loader skips over IfcSpace elements.
  *
  * IfcSpace elements (and their geometric representations) are used to
  * represent, well, free space in a building storey.<br>
@@ -1061,18 +1061,18 @@ enum aiComponent
 #endif
 
 // ---------------------------------------------------------------------------
-/** @brief Specifies whether the Collada loader will ignore the prwpided up direction.
+/** @brief Specifies whether the Collada loader will ignore the provided up direction.
  *
- * If this property is set to true, the up direction prwpided in the file header will
+ * If this property is set to true, the up direction provided in the file header will
  * be ignored and the file will be loaded as is.
  * Property type: Bool. Default value: false.
  */
 #define AI_CONFIG_IMPORT_COLLADA_IGNORE_UP_DIRECTION "IMPORT_COLLADA_IGNORE_UP_DIRECTION"
 
 // ---------------------------------------------------------------------------
-/** @brief Specifies whether the Collada loader will ignore the prwpided unit size.
+/** @brief Specifies whether the Collada loader will ignore the provided unit size.
  *
- * If this property is set to true, the unit size prwpided in the file header will
+ * If this property is set to true, the unit size provided in the file header will
  * be ignored and the file will be loaded without scaling the assets.
  * Property type: Bool. Default value: false.
  */
@@ -1101,7 +1101,7 @@ enum aiComponent
  *
  *  When this flag is not defined the render data has to contain valid faces.
  *  Point clouds are only a collection of vertices which have nor spatial organization
- *  by a face and the validation process will remwpe them. Enabling this feature will
+ *  by a face and the validation process will remove them. Enabling this feature will
  *  switch off the flag and enable the functionality to export pure point clouds.
  *
  * Property type: Bool. Default value: false.
@@ -1154,7 +1154,7 @@ enum aiComponent
  * MTL file might be called differently. 
  * 
  * This property can be used to give the exporter a hint on how to use the magic 
- * `$blobfile` keyword. If the exporter detects the keyword and is prwpided with a name
+ * `$blobfile` keyword. If the exporter detects the keyword and is provided with a name
  * for the blob, it instead uses this name.
  */
 #define AI_CONFIG_EXPORT_BLOB_NAME "EXPORT_BLOB_NAME"

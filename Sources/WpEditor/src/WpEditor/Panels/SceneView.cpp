@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -120,9 +120,9 @@ void WpEditor::Panels::SceneView::InitFrame()
 
 	auto& pickingPass = m_renderer->GetPass<WpEditor::Rendering::PickingRenderPass>("Picking");
 
-	// Enable picking pass only when the scene view is hwpered, not picking, and not operating the camera
+	// Enable picking pass only when the scene view is hovered, not picking, and not operating the camera
 	pickingPass.SetEnabled(
-		IsHwpered() &&
+		IsHovered() &&
 		!m_gizmoOperations.IsPicking() &&
 		!m_cameraController.IsOperating()
 	);
@@ -158,7 +158,7 @@ WpCore::Rendering::SceneRenderer::SceneDescriptor WpEditor::Panels::SceneView::C
 			auto& sceneCamera = mainCameraComponent->GetCamera();
 			m_camera.SetFrustumGeometryCulling(sceneCamera.HasFrustumGeometryCulling());
 			m_camera.SetFrustumLightCulling(sceneCamera.HasFrustumLightCulling());
-			descriptor.frustumWperride = sceneCamera.GetFrustum();
+			descriptor.frustumOverride = sceneCamera.GetFrustum();
 		}
 	}
 
@@ -194,7 +194,7 @@ void WpEditor::Panels::SceneView::HandleActorPicking()
 		m_gizmoOperations.StopPicking();
 	}
 
-	if (!m_gizmoOperations.IsPicking() && IsHwpered() && !IsResizing())
+	if (!m_gizmoOperations.IsPicking() && IsHovered() && !IsResizing())
 	{
 		const auto pickingResult = GetPickingResult();
 

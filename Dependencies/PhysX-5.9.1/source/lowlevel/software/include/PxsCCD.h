@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -38,7 +38,7 @@ namespace physx
 // a fraction of objects will be CCD active so this is dynamic, not a member of PsxRigidBody
 // CCD code builds a temporary array of PxsCCDPair objects (allocated in blocks)
 // this is done to gather scattered data from memory and also to reduce PxsRidigBody permanent memory footprint
-// we have to do it every pass since new CMs can become fast mwping after each pass (and sometimes cease to be)
+// we have to do it every pass since new CMs can become fast moving after each pass (and sometimes cease to be)
 //
 struct PxsCCDBody;
 class PxsRigidBody;
@@ -59,12 +59,12 @@ namespace Dy
 /**
 \brief structure to represent interactions between a given body and another body.
 */
-struct PxsCCDWperlap
+struct PxsCCDOverlap
 {
 	//The body the interaction relates to
 	PxsCCDBody* mBody;
 	//The next interaction in the list
-	PxsCCDWperlap* mNext;
+	PxsCCDOverlap* mNext;
 };
 
 /**
@@ -91,7 +91,7 @@ struct PxsCCDBody
 	bool					mHasAnyPassDone;			//Whether this body was influenced by any passes
 	PxReal					mTimeLeft;					//CCD time left to elapse (normalized in range 0-1)
 	PxsRigidBody*			mBody;						//The rigid body 
-	PxsCCDWperlap*			mWperlappingObjects;		//A list of wperlapping bodies for island update
+	PxsCCDOverlap*			mOverlappingObjects;		//A list of overlapping bodies for island update
 	PxU32					mUpdateCount;				//How many times this body has eben updated in the CCD. This is correlated with CCD shapes' update counts.
 	PxU32					mNbInteractionsThisPass;	//How many interactions this pass
 
@@ -102,31 +102,31 @@ struct PxsCCDBody
 	PX_FORCE_INLINE PxU32 getIndex() const { return mIndex; }
 
 	/**
-	\brief Tests whether this body has already registered an wperlap with a given body.
+	\brief Tests whether this body has already registered an overlap with a given body.
 	\param[in] body The body to test against.
-	\return Whether this body has already registered an wperlap with a given body.
+	\return Whether this body has already registered an overlap with a given body.
 	*/
-	bool wperlaps(PxsCCDBody* body) const
+	bool overlaps(PxsCCDBody* body) const
 	{
-		PxsCCDWperlap* wperlaps = mWperlappingObjects;
+		PxsCCDOverlap* overlaps = mOverlappingObjects;
 
-		while(wperlaps)
+		while(overlaps)
 		{
-			if(wperlaps->mBody == body)
+			if(overlaps->mBody == body)
 				return true;
-			wperlaps = wperlaps->mNext;
+			overlaps = overlaps->mNext;
 		}
 		return false;
 	}
 
 	/**
-	\brief Registers an wperlap with a given body
-	\param[in] wperlap The CCD wperlap to register.
+	\brief Registers an overlap with a given body
+	\param[in] overlap The CCD overlap to register.
 	*/
-	void addWperlap(PxsCCDWperlap* wperlap)
+	void addOverlap(PxsCCDOverlap* overlap)
 	{
-		wperlap->mNext = mWperlappingObjects;
-		mWperlappingObjects = wperlap;
+		overlap->mNext = mOverlappingObjects;
+		mOverlappingObjects = overlap;
 	}
 
 };
@@ -367,9 +367,9 @@ typedef PxsCCDBlockArray<PxsCCDBody, 128> PxsCCDBodyArray;
 */
 typedef PxsCCDBlockArray<PxsCCDPair, 128> PxsCCDPairArray;
 /**
-\brief Block array of CCD wperlaps
+\brief Block array of CCD overlaps
 */
-typedef PxsCCDBlockArray<PxsCCDWperlap, 128> PxsCCDWperlapArray;
+typedef PxsCCDBlockArray<PxsCCDOverlap, 128> PxsCCDOverlapArray;
 /**
 \brief Block array of CCD shapes
 */
@@ -472,7 +472,7 @@ public:
 	\param[in] islandSim The island manager
 	\param[in] disableResweep If this is true, we perform a reduced-fidelity CCD approach
 	*/
-						void					updateCCD(PxReal dt, PxBaseTask* continuation, IG::IslandSim& islandSim, bool disableResweep, PxI32 numFastMwpingShapes);
+						void					updateCCD(PxReal dt, PxBaseTask* continuation, IG::IslandSim& islandSim, bool disableResweep, PxI32 numFastMovingShapes);
 
 	/**
 	\brief Signals the beginning of a CCD multi-pass update
@@ -530,7 +530,7 @@ private:
 
 		// a fraction of objects will be CCD active so PxsCCDBody is dynamic, not a member of PxsRigidBody
 		PxsCCDBodyArray mCCDBodies;
-		PxsCCDWperlapArray mCCDWperlaps;
+		PxsCCDOverlapArray mCCDOverlaps;
 		PxsCCDShapeArray mCCDShapes;
 		PxArray<PxsCCDBody*> mIslandBodies;
 		PxArray<PxU16> mIslandSizes;

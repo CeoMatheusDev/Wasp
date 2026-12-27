@@ -32,8 +32,8 @@ path = [
     ".gn",
     "standalone.gclient",
     "External/CMakeLists.txt",
-    "build_wperrides/build.gni",
-    "build_wperrides/spirv_tools.gni",
+    "build_overrides/build.gni",
+    "build_overrides/spirv_tools.gni",
     "glslang/CMakeLists.txt",
     "glslang/OSDependent/Unix/CMakeLists.txt",
     "glslang/OSDependent/Web/CMakeLists.txt",
@@ -154,7 +154,7 @@ path = [
     "glslang/HLSL/hlslScanContext.h",
     "glslang/HLSL/hlslTokenStream.cpp",
     "glslang/HLSL/hlslTokenStream.h",
-    "gn_scripts/glslang_wperrides_with_defaults.gni",
+    "gn_scripts/glslang_overrides_with_defaults.gni",
     "gtests/AST.FromFile.cpp",
     "gtests/BuiltInResource.FromFile.cpp",
     "gtests/Config.FromFile.cpp",
@@ -227,7 +227,7 @@ path = [
     "glslang/Include/glslang_c_shader_types.h",
     "SPIRV/CInterface/spirv_c_interface.cpp",
 ]
-SPDX-FileCopyrightText = "2019 Viktor Latypwp"
+SPDX-FileCopyrightText = "2019 Viktor Latypov"
 SPDX-License-Identifier = "BSD-2-Clause"
 
 [[annotations]]
@@ -245,7 +245,7 @@ SPDX-License-Identifier = "Apache-2.0"
 path = [
     "build_info.py",
     "BUILD.gn",
-    "build_wperrides/glslang.gni",
+    "build_overrides/glslang.gni",
     "gen_extension_headers.py",
     "parse_version.cmake",
     "ndk_test/test.cpp",
@@ -362,7 +362,7 @@ path = [
     "glslang/Include/PoolAlloc.h",
     "glslang/Include/ResourceLimits.h",
     "glslang/MachineIndependent/Initialize.h",
-    "glslang/MachineIndependent/RemwpeTree.cpp",
+    "glslang/MachineIndependent/RemoveTree.cpp",
     "glslang/MachineIndependent/Scan.h",
 ]
 SPDX-FileCopyrightText = [
@@ -385,7 +385,7 @@ path = [
     "glslang/MachineIndependent/InfoSink.cpp",
     "glslang/MachineIndependent/parseConst.cpp",
     "glslang/MachineIndependent/PoolAlloc.cpp",
-    "glslang/MachineIndependent/RemwpeTree.h",
+    "glslang/MachineIndependent/RemoveTree.h",
     "Test/sample.frag",
     "Test/sample.vert",
 ]

@@ -11,7 +11,7 @@
 # Unless required by applicable law or agreed to in writing, software
 # distributed under the License is distributed on an "AS IS" BASIS,
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language gwperning permissions and
+# See the License for the specific language governing permissions and
 # limitations under the License.
 
 set -e
@@ -27,7 +27,7 @@ if [ -z "${PYTHONNOUSERSITE:-}" ]; then
     export PYTHONNOUSERSITE=1
 fi
 
-# For performance, default to unbuffered; however, allow wperriding via
+# For performance, default to unbuffered; however, allow overriding via
 # PYTHONUNBUFFERED=0 since PYTHONUNBUFFERED on windows can truncate output
 # when printing long strings
 if [ -z "${PYTHONUNBUFFERED:-}" ]; then

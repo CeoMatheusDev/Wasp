@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -39,19 +39,19 @@ namespace Ext
 //~PX_SERIALIZATION
 										PrismaticJoint(const PxTolerancesScale& scale, PxRigidActor* actor0, const PxTransform& localFrame0, PxRigidActor* actor1, const PxTransform& localFrame1);
 		// PxPrismaticJoint
-		virtual	PxReal					getPosition()	const	PX_WPERRIDE	{	return getRelativeTransform().p.x;		}
-		virtual	PxReal					getVelocity()	const 	PX_WPERRIDE	{	return getRelativeLinearVelocity().x;	}
-		virtual	void					setLimit(const PxJointLinearLimitPair& limit)	PX_WPERRIDE;
-		virtual	PxJointLinearLimitPair	getLimit()	const	PX_WPERRIDE;
-		virtual	void					setPrismaticJointFlags(PxPrismaticJointFlags flags)	PX_WPERRIDE;
-		virtual	void					setPrismaticJointFlag(PxPrismaticJointFlag::Enum flag, bool value)	PX_WPERRIDE;
-		virtual	PxPrismaticJointFlags	getPrismaticJointFlags()	const	PX_WPERRIDE;
+		virtual	PxReal					getPosition()	const	PX_OVERRIDE	{	return getRelativeTransform().p.x;		}
+		virtual	PxReal					getVelocity()	const 	PX_OVERRIDE	{	return getRelativeLinearVelocity().x;	}
+		virtual	void					setLimit(const PxJointLinearLimitPair& limit)	PX_OVERRIDE;
+		virtual	PxJointLinearLimitPair	getLimit()	const	PX_OVERRIDE;
+		virtual	void					setPrismaticJointFlags(PxPrismaticJointFlags flags)	PX_OVERRIDE;
+		virtual	void					setPrismaticJointFlag(PxPrismaticJointFlag::Enum flag, bool value)	PX_OVERRIDE;
+		virtual	PxPrismaticJointFlags	getPrismaticJointFlags()	const	PX_OVERRIDE;
 		//~PxPrismaticJoint
 
 		// PxConstraintConnector
-		virtual PxConstraintSolverPrep	getPrep()	const	PX_WPERRIDE;
+		virtual PxConstraintSolverPrep	getPrep()	const	PX_OVERRIDE;
 #if PX_SUPPORT_OMNI_PVD
-		virtual void updateOmniPvdProperties() const PX_WPERRIDE;
+		virtual void updateOmniPvdProperties() const PX_OVERRIDE;
 #endif
 		//~PxConstraintConnector
 	};

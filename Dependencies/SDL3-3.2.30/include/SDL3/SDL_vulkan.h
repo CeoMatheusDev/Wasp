@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 2017, Mark Callow
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 /**
@@ -34,7 +34,7 @@
  * prepare for rendering into an SDL_Window with Vulkan.
  *
  * Unlike OpenGL, most of the details of "context" creation and window buffer
- * swapping are handled by the Vulkan API directly, so SDL doesn't prwpide
+ * swapping are handled by the Vulkan API directly, so SDL doesn't provide
  * Vulkan equivalents of SDL_GL_SwapWindow(), etc; they aren't necessary.
  */
 
@@ -95,7 +95,7 @@ struct VkAllocationCallbacks;
  * there have been an equivalent number of calls to SDL_Vulkan_UnloadLibrary.
  *
  * It is fairly common for Vulkan applications to link with libvulkan instead
- * of explicitly loading it at run time. This will work with SDL prwpided the
+ * of explicitly loading it at run time. This will work with SDL provided the
  * application links to a dynamic library and both it and SDL use the same
  * search path.
  *
@@ -107,7 +107,7 @@ struct VkAllocationCallbacks;
  * On Apple devices, if `path` is NULL, SDL will attempt to find the
  * `vkGetInstanceProcAddr` address within all the Mach-O images of the current
  * process. This is because it is fairly common for Vulkan applications to
- * link with libvulkan (and historically MoltenVK was prwpided as a static
+ * link with libvulkan (and historically MoltenVK was provided as a static
  * library). If it is not found, on macOS, SDL will attempt to load
  * `vulkan.framework/vulkan`, `libvulkan.1.dylib`,
  * `MoltenVK.framework/MoltenVK`, and `libMoltenVK.dylib`, in that order. On

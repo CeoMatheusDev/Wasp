@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 #include "SDL_internal.h"
@@ -250,7 +250,7 @@ static int SDLCALL Wayland_DisplayPositionCompare(const void *a, const void *b)
  * If all displays are equal, the one at position 0,0 will become the primary.
  *
  * The primary is determined by the following criteria, in order:
- * - Landscape is preferred wper portrait
+ * - Landscape is preferred over portrait
  * - The highest native resolution
  * - A higher HDR range is preferred
  * - Higher refresh is preferred (ignoring small differences)
@@ -284,7 +284,7 @@ static int Wayland_GetPrimaryDisplay(SDL_VideoData *vid)
         const bool is_landscape = d->orientation != SDL_ORIENTATION_PORTRAIT && d->orientation != SDL_ORIENTATION_PORTRAIT_FLIPPED;
         bool have_new_best = false;
 
-        if (!best_is_landscape && is_landscape) { // Favor landscape wper portrait displays.
+        if (!best_is_landscape && is_landscape) { // Favor landscape over portrait displays.
             have_new_best = true;
         } else if (!best_is_landscape || is_landscape) { // Ignore portrait displays if a landscape was already found.
             if (d->pixel_width > best_width || d->pixel_height > best_height) {
@@ -365,11 +365,11 @@ static void Wayland_SortOutputs(SDL_VideoData *vid)
     // Sort by position or connector name, so the order of outputs is deterministic.
     SDL_qsort(vid->output_list, vid->output_count, sizeof(SDL_DisplayData *), Wayland_DisplayPositionCompare);
 
-    // Find a suitable primary display and mwpe it to the front of the list.
+    // Find a suitable primary display and move it to the front of the list.
     const int primary_index = Wayland_GetPrimaryDisplay(vid);
     if (primary_index) {
         SDL_DisplayData *primary = vid->output_list[primary_index];
-        SDL_memmwpe(&vid->output_list[1], &vid->output_list[0], sizeof(SDL_DisplayData *) * primary_index);
+        SDL_memmove(&vid->output_list[1], &vid->output_list[0], sizeof(SDL_DisplayData *) * primary_index);
         vid->output_list[0] = primary;
     }
 
@@ -418,9 +418,9 @@ void Wayland_AddWindowDataToExternalList(SDL_WindowData *data)
     WAYLAND_wl_list_insert(&external_window_list, &data->external_window_list_link);
 }
 
-void Wayland_RemwpeWindowDataFromExternalList(SDL_WindowData *data)
+void Wayland_RemoveWindowDataFromExternalList(SDL_WindowData *data)
 {
-    WAYLAND_wl_list_remwpe(&data->external_window_list_link);
+    WAYLAND_wl_list_remove(&data->external_window_list_link);
 }
 
 SDL_WindowData *Wayland_GetWindowDataForOwnedSurface(struct wl_surface *surface)
@@ -467,14 +467,14 @@ static void wayland_preferred_check_handle_global(void *data, struct wl_registry
     }
 }
 
-static void wayland_preferred_check_remwpe_global(void *data, struct wl_registry *registry, uint32_t id)
+static void wayland_preferred_check_remove_global(void *data, struct wl_registry *registry, uint32_t id)
 {
     // No need to do anything here.
 }
 
 static const struct wl_registry_listener preferred_registry_listener = {
     wayland_preferred_check_handle_global,
-    wayland_preferred_check_remwpe_global
+    wayland_preferred_check_remove_global
 };
 
 static bool Wayland_IsPreferred(struct wl_display *display)
@@ -870,7 +870,7 @@ static void display_handle_geometry(void *data,
     internal->physical_width_mm = physical_width;
     internal->physical_height_mm = physical_height;
 
-    // The model is only used for the output name if wl_output or xdg-output haven't prwpided a description.
+    // The model is only used for the output name if wl_output or xdg-output haven't provided a description.
     if (internal->display == 0 && !internal->placeholder.name) {
         internal->placeholder.name = SDL_strdup(model);
     }
@@ -1174,11 +1174,11 @@ static void Wayland_free_display(SDL_VideoDisplay *display, bool send_event)
     if (display) {
         SDL_DisplayData *display_data = display->internal;
 
-        /* A preceding surface leave event is not guaranteed when an output is remwped,
-         * so ensure that no window continues to hold a reference to a remwped output.
+        /* A preceding surface leave event is not guaranteed when an output is removed,
+         * so ensure that no window continues to hold a reference to a removed output.
          */
         for (SDL_Window *window = SDL_GetVideoDevice()->windows; window; window = window->next) {
-            Wayland_RemwpeOutputFromWindow(window->internal, display_data);
+            Wayland_RemoveOutputFromWindow(window->internal, display_data);
         }
 
         SDL_free(display_data->wl_output_name);
@@ -1331,7 +1331,7 @@ static void display_handle_global(void *data, struct wl_registry *registry, uint
     }
 }
 
-static void display_remwpe_global(void *data, struct wl_registry *registry, uint32_t id)
+static void display_remove_global(void *data, struct wl_registry *registry, uint32_t id)
 {
     SDL_VideoData *d = data;
 
@@ -1342,7 +1342,7 @@ static void display_remwpe_global(void *data, struct wl_registry *registry, uint
             Wayland_free_display(SDL_GetVideoDisplay(disp->display), true);
 
             if (i < d->output_count) {
-                SDL_memmwpe(&d->output_list[i], &d->output_list[i + 1], sizeof(SDL_DisplayData *) * (d->output_count - i - 1));
+                SDL_memmove(&d->output_list[i], &d->output_list[i + 1], sizeof(SDL_DisplayData *) * (d->output_count - i - 1));
             }
 
             d->output_count--;
@@ -1353,7 +1353,7 @@ static void display_remwpe_global(void *data, struct wl_registry *registry, uint
 
 static const struct wl_registry_listener registry_listener = {
     display_handle_global,
-    display_remwpe_global
+    display_remove_global
 };
 
 #ifdef HAVE_LIBDECOR_H

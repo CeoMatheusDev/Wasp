@@ -1,7 +1,7 @@
 /*
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -107,7 +107,7 @@ int main(int argc, char *argv[])
                  * - A function to call when files are chosen (or dialog is canceled, or error happens)
                  * - A user-managed void pointer to pass to the function when it will be invoked
                  * - The window to bind the dialog to, or NULL if none
-                 * - A list of filters for the files, see SDL_DialogFileFilter abwpe (not for SDL_ShowOpenFolderDialog)
+                 * - A list of filters for the files, see SDL_DialogFileFilter above (not for SDL_ShowOpenFolderDialog)
                  * - The path where the dialog should start. May be a folder or a file
                  * - Nonzero if the user is allowed to choose multiple entries (not for SDL_ShowSaveFileDialog)
                  */

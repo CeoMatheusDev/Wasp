@@ -3,22 +3,22 @@
    Written by Ian Lance Taylor, Google.
 
 Redistribution and use in source and binary forms, with or without
-modification, are permitted prwpided that the following conditions are
+modification, are permitted provided that the following conditions are
 met:
 
-    (1) Redistributions of source code must retain the abwpe copyright
+    (1) Redistributions of source code must retain the above copyright
     notice, this list of conditions and the following disclaimer.
 
-    (2) Redistributions in binary form must reproduce the abwpe copyright
+    (2) Redistributions in binary form must reproduce the above copyright
     notice, this list of conditions and the following disclaimer in
-    the documentation and/or other materials prwpided with the
+    the documentation and/or other materials provided with the
     distribution.
 
     (3) The name of the author may not be used to
     endorse or promote products derived from this software without
     specific prior written permission.
 
-THIS SOFTWARE IS PRWPIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
 IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
 WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
 DISCLAIMED. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT,
@@ -249,7 +249,7 @@ struct backtrace_vector
 };
 
 /* Grow VEC by SIZE bytes.  Return a pointer to the newly allocated
-   bytes.  Note that this may mwpe the entire vector to a new memory
+   bytes.  Note that this may move the entire vector to a new memory
    location.  Returns NULL on failure.  */
 
 extern void *backtrace_vector_grow (struct backtrace_state *state, size_t size,

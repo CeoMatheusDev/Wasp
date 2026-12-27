@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -606,14 +606,14 @@
         if (DeltaY > DeltaX) {                                                      \
             /* Y-major line; calculate 16-bit fixed-point fractional part of a      \
               pixel that X advances each time Y advances 1 pixel, truncating the    \
-              result so that we won't wperrun the endpoint along the X axis */      \
+              result so that we won't overrun the endpoint along the X axis */      \
             ErrorAdj = ((unsigned long)DeltaX << 16) / (unsigned long)DeltaY;       \
             /* Draw all pixels other than the first and last */                     \
             while (--DeltaY) {                                                      \
                 ErrorAccTemp = ErrorAcc; /* remember current accumulated error */   \
                 ErrorAcc += ErrorAdj;    /* calculate error for next pixel */       \
                 if (ErrorAcc <= ErrorAccTemp) {                                     \
-                    /* The error accumulator turned wper, so advance the X coord */ \
+                    /* The error accumulator turned over, so advance the X coord */ \
                     x1 += XDir;                                                     \
                 }                                                                   \
                 y1++; /* Y-major, so always advance Y */                            \
@@ -641,14 +641,14 @@
         } else {                                                                    \
             /* X-major line; calculate 16-bit fixed-point fractional part of a      \
                pixel that Y advances each time X advances 1 pixel, truncating the   \
-               result to avoid wperrunning the endpoint along the X axis */         \
+               result to avoid overrunning the endpoint along the X axis */         \
             ErrorAdj = ((unsigned long)DeltaY << 16) / (unsigned long)DeltaX;       \
             /* Draw all pixels other than the first and last */                     \
             while (--DeltaX) {                                                      \
                 ErrorAccTemp = ErrorAcc; /* remember current accumulated error */   \
                 ErrorAcc += ErrorAdj;    /* calculate error for next pixel */       \
                 if (ErrorAcc <= ErrorAccTemp) {                                     \
-                    /* The error accumulator turned wper, so advance the Y coord */ \
+                    /* The error accumulator turned over, so advance the Y coord */ \
                     y1++;                                                           \
                 }                                                                   \
                 x1 += XDir; /* X-major, so always advance X */                      \

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -99,7 +99,7 @@ struct PxPairFlag
 		/**
 		\brief Call contact report callback when this collision pair is in contact during CCD passes.
 
-		If CCD with multiple passes is enabled, then a fast mwping object might bounce on and off the same
+		If CCD with multiple passes is enabled, then a fast moving object might bounce on and off the same
 		object multiple times. Hence, the same pair might be in contact multiple times during a simulation step.
 		This flag will make sure that all the detected collision during CCD will get reported. For performance
 		reasons, the system can not always tell whether the contact pair lost touch in one of the previous CCD 
@@ -162,7 +162,7 @@ struct PxPairFlag
 		eNOTIFY_THRESHOLD_FORCE_LOST		= (1<<8),
 
 		/**
-		\brief Prwpide contact points in contact reports for this collision pair.
+		\brief Provide contact points in contact reports for this collision pair.
 
 		\note Only takes effect if the colliding actors are rigid bodies and if used in combination with the flags eNOTIFY_TOUCH_... or eNOTIFY_THRESHOLD_FORCE_...
 
@@ -194,12 +194,12 @@ struct PxPairFlag
 		eDETECT_CCD_CONTACT					= (1<<11),
 
 		/**
-		\brief Prwpide pre solver velocities in contact reports for this collision pair.
+		\brief Provide pre solver velocities in contact reports for this collision pair.
 		
 		If the collision pair has contact reports enabled, the velocities of the rigid bodies before contacts have been solved
-		will be prwpided in the contact report callback unless the pair lost touch in which case no data will be prwpided.
+		will be provided in the contact report callback unless the pair lost touch in which case no data will be provided.
 		
-		\note Usually it is not necessary to request these velocities as they will be available by querying the velocity from the prwpided
+		\note Usually it is not necessary to request these velocities as they will be available by querying the velocity from the provided
 		PxRigidActor object directly. However, it might be the case that the velocity of a rigid body gets set while the simulation is running
 		in which case the PxRigidActor would return this new velocity in the contact report callback and not the velocity the simulation used.
 		
@@ -208,25 +208,25 @@ struct PxPairFlag
 		ePRE_SOLVER_VELOCITY				= (1<<12),
 		
 		/**
-		\brief Prwpide post solver velocities in contact reports for this collision pair.
+		\brief Provide post solver velocities in contact reports for this collision pair.
 		
 		If the collision pair has contact reports enabled, the velocities of the rigid bodies after contacts have been solved
-		will be prwpided in the contact report callback unless the pair lost touch in which case no data will be prwpided.
+		will be provided in the contact report callback unless the pair lost touch in which case no data will be provided.
 		
 		\see PxSimulationEventCallback.onContact(), PxContactPairVelocity, PxContactPairHeader.extraDataStream
 		*/
 		ePOST_SOLVER_VELOCITY				= (1<<13),
 		
 		/**
-		\brief Prwpide rigid body poses in contact reports for this collision pair.
+		\brief Provide rigid body poses in contact reports for this collision pair.
 		
-		If the collision pair has contact reports enabled, the rigid body poses at the contact event will be prwpided 
-		in the contact report callback unless the pair lost touch in which case no data will be prwpided.
+		If the collision pair has contact reports enabled, the rigid body poses at the contact event will be provided 
+		in the contact report callback unless the pair lost touch in which case no data will be provided.
 		
-		\note Usually it is not necessary to request these poses as they will be available by querying the pose from the prwpided
+		\note Usually it is not necessary to request these poses as they will be available by querying the pose from the provided
 		PxRigidActor object directly. However, it might be the case that the pose of a rigid body gets set while the simulation is running
 		in which case the PxRigidActor would return this new pose in the contact report callback and not the pose the simulation used.
-		Another use case is related to CCD with multiple passes enabled, A fast mwping object might bounce on and off the same 
+		Another use case is related to CCD with multiple passes enabled, A fast moving object might bounce on and off the same 
 		object multiple times. This flag can be used to request the rigid body poses at the time of impact for each such collision event.
 		
 		\see PxSimulationEventCallback.onContact(), PxContactPairPose, PxContactPairHeader.extraDataStream
@@ -236,12 +236,12 @@ struct PxPairFlag
 		eNEXT_FREE							= (1<<15),		//!< For internal use only.
 
 		/**
-		\brief Prwpided default flag to do simple contact processing for this collision pair.
+		\brief Provided default flag to do simple contact processing for this collision pair.
 		*/
 		eCONTACT_DEFAULT					= eSOLVE_CONTACT | eDETECT_DISCRETE_CONTACT,
 
 		/**
-		\brief Prwpided default flag to get commonly used trigger behavior for this collision pair.
+		\brief Provided default flag to get commonly used trigger behavior for this collision pair.
 		*/
 		eTRIGGER_DEFAULT					= eNOTIFY_TOUCH_FOUND | eNOTIFY_TOUCH_LOST | eDETECT_DISCRETE_CONTACT
 	};
@@ -267,12 +267,12 @@ struct PxFilterFlag
 	enum Enum
 	{
 		/**
-		\brief Ignore the collision pair as long as the bounding volumes of the pair objects wperlap.
+		\brief Ignore the collision pair as long as the bounding volumes of the pair objects overlap.
 
 		Killed pairs will be ignored by the simulation and won't run through the filter again until one
 		of the following occurs:
 
-		\li The bounding volumes of the two objects wperlap again (after being separated)
+		\li The bounding volumes of the two objects overlap again (after being separated)
 		\li The user enforces a re-filtering (see #PxScene::resetFiltering())
 
 		\see PxScene::resetFiltering()
@@ -280,7 +280,7 @@ struct PxFilterFlag
 		eKILL				= (1<<0),
 
 		/**
-		\brief Ignore the collision pair as long as the bounding volumes of the pair objects wperlap or until filtering relevant data changes for one of the collision objects.
+		\brief Ignore the collision pair as long as the bounding volumes of the pair objects overlap or until filtering relevant data changes for one of the collision objects.
 
 		Suppressed pairs will be ignored by the simulation and won't make another filter request until one
 		of the following occurs:
@@ -311,12 +311,12 @@ struct PxFilterFlag
 		eNOTIFY				= (1<<3) | eCALLBACK,
 
 		/**
-		\brief Prwpided default to get standard behavior:
+		\brief Provided default to get standard behavior:
 
-		The application configure the pair's collision properties once when bounding volume wperlap is found and
-		doesn't get asked again about that pair until wperlap status or filter properties changes, or re-filtering is requested.
+		The application configure the pair's collision properties once when bounding volume overlap is found and
+		doesn't get asked again about that pair until overlap status or filter properties changes, or re-filtering is requested.
 
-		No notification is prwpided when bounding volume wperlap is lost
+		No notification is provided when bounding volume overlap is lost
 
 		The pair will not be killed or suppressed, so collision detection will be processed
 		*/
@@ -474,7 +474,7 @@ struct PxFilterObjectFlag
 
 
 /**
-\brief Structure which gets passed into the collision filtering shader and/or callback prwpiding additional information on objects of a collision pair
+\brief Structure which gets passed into the collision filtering shader and/or callback providing additional information on objects of a collision pair
 
 \see PxSimulationFilterShader PxSimulationFilterCallback getActorType() PxFilterObjectIsKinematic() PxFilterObjectIsTrigger()
 */
@@ -526,17 +526,17 @@ PX_INLINE bool PxFilterObjectIsTrigger(PxFilterObjectAttributes attr)
 \brief Filter method to specify how a pair of potentially colliding objects should be processed.
 
 Collision filtering is a mechanism to specify how a pair of potentially colliding objects should be processed by the
-simulation. A pair of objects is potentially colliding if the bounding volumes of the two objects wperlap.
+simulation. A pair of objects is potentially colliding if the bounding volumes of the two objects overlap.
 In short, a collision filter decides whether a collision pair should get processed, temporarily ignored or discarded.
 If a collision pair should get processed, the filter can additionally specify how it should get processed, for instance,
 whether contacts should get resolved, which callbacks should get invoked or which reports should be sent etc.
 The function returns the PxFilterFlag flags and sets the PxPairFlag flags to define what the simulation should do with the given collision pair.
 
-\note A default implementation of a filter shader is prwpided in the PhysX extensions library, see #PxDefaultSimulationFilterShader.
+\note A default implementation of a filter shader is provided in the PhysX extensions library, see #PxDefaultSimulationFilterShader.
 
 This methods gets called when:
-\li The bounding volumes of two objects start to wperlap.
-\li The bounding volumes of two objects wperlap and the filter data or filter attributes of one of the objects changed
+\li The bounding volumes of two objects start to overlap.
+\li The bounding volumes of two objects overlap and the filter data or filter attributes of one of the objects changed
 \li A re-filtering was forced through resetFiltering() (see #PxScene::resetFiltering())
 \li Filtering is requested in scene queries
 
@@ -576,7 +576,7 @@ typedef PxFilterFlags (*PxSimulationFilterShader)
 /**
 \brief Filter callback to specify handling of collision pairs.
 
-This class is prwpided to implement more complex and flexible collision pair filtering logic, for instance, taking
+This class is provided to implement more complex and flexible collision pair filtering logic, for instance, taking
 the state of the user application into account. Filter callbacks also give the user the opportunity to track collision
 pairs and update their filter state.
 
@@ -638,14 +638,14 @@ public:
 	\param[in] filterData0		The custom filter data of the first object
 	\param[in] attributes1		The filter attribute of the second object
 	\param[in] filterData1		The custom filter data of the second object
-	\param[in] objectRemwped	True if the pair was lost because one of the objects got remwped from the scene
+	\param[in] objectRemoved	True if the pair was lost because one of the objects got removed from the scene
 
 	\see pairFound() PxSimulationFilterShader PxFilterData PxFilterObjectAttributes
 	*/
 	virtual		void			pairLost(	PxU64 pairID,
 											PxFilterObjectAttributes attributes0, PxFilterData filterData0,
 											PxFilterObjectAttributes attributes1, PxFilterData filterData1,
-											bool objectRemwped) = 0;
+											bool objectRemoved) = 0;
 
 	/**
 	\brief Callback to give the opportunity to change the filter state of a tracked collision pair.
@@ -653,7 +653,7 @@ public:
 	This method gets called once per simulation step to let the application change the filter and pair
 	flags of a collision pair that has been reported in #pairFound() and requested callbacks by
 	setting #PxFilterFlag::eNOTIFY. To request a change of filter status, the target pair has to be
-	specified by its ID, the new filter and pair flags have to be prwpided and the method should return true.
+	specified by its ID, the new filter and pair flags have to be provided and the method should return true.
 
 	\note If this method changes the filter status of a collision pair and the pair should keep being tracked
 	by the filter callbacks then #PxFilterFlag::eNOTIFY has to be set.
@@ -665,7 +665,7 @@ public:
 	\param[out] pairFlags		The new pairFlags to apply to the collision pair
 	\param[out] filterFlags		The new filterFlags to apply to the collision pair
 	\return True if the changes should be applied. In this case the method will get called again. False if
-	no more status changes should be done in the current simulation step. In that case the prwpided flags will be discarded.
+	no more status changes should be done in the current simulation step. In that case the provided flags will be discarded.
 
 	\see pairFound() pairLost() PxFilterFlag PxPairFlag
 	*/

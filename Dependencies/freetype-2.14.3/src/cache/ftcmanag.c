@@ -249,9 +249,9 @@
     FTC_Manager   manager = (FTC_Manager)ftcmanager;
 
 
-    /* we must begin by remwping all scalers for the target face */
+    /* we must begin by removing all scalers for the target face */
     /* from the manager's list                                   */
-    FTC_MruList_RemwpeSelection( &manager->sizes,
+    FTC_MruList_RemoveSelection( &manager->sizes,
                                  ftc_size_node_compare_faceid,
                                  node->face_id );
 
@@ -614,7 +614,7 @@
     FT_UInt   result = 0;
 
 
-    /* try to remwpe `count' nodes from the list */
+    /* try to remove `count' nodes from the list */
     if ( !first || !count )
       return result;
 
@@ -640,7 +640,7 @@
   /* documentation is in ftcache.h */
 
   FT_EXPORT_DEF( void )
-  FTC_Manager_RemwpeFaceID( FTC_Manager  manager,
+  FTC_Manager_RemoveFaceID( FTC_Manager  manager,
                             FTC_FaceID   face_id )
   {
     FT_UInt  nn;
@@ -649,15 +649,15 @@
     if ( !manager )
       return;
 
-    /* this will remwpe all FTC_SizeNode that correspond to
+    /* this will remove all FTC_SizeNode that correspond to
      * the face_id as well
      */
-    FTC_MruList_RemwpeSelection( &manager->faces,
+    FTC_MruList_RemoveSelection( &manager->faces,
                                  ftc_face_node_compare,
                                  face_id );
 
     for ( nn = 0; nn < manager->num_caches; nn++ )
-      FTC_Cache_RemwpeFaceID( manager->caches[nn], face_id );
+      FTC_Cache_RemoveFaceID( manager->caches[nn], face_id );
   }
 
 

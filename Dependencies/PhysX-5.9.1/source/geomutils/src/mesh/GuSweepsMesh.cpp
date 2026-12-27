@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -34,11 +34,11 @@ static bool sweepSphereTriangle(const PxTriangle& tri,
 								PxHitFlags hitFlags, bool isDoubleSided)
 {
 	const bool meshBothSides = hitFlags & PxHitFlag::eMESH_BOTH_SIDES;
-	if(!(hitFlags & PxHitFlag::eASSUME_NO_INITIAL_WPERLAP))
+	if(!(hitFlags & PxHitFlag::eASSUME_NO_INITIAL_OVERLAP))
 	{
 		const bool doBackfaceCulling = !isDoubleSided && !meshBothSides;
 
-		// PT: test if shapes initially wperlap
+		// PT: test if shapes initially overlap
 		// PT: add culling here for now, but could be made more efficiently...
 
 		// Create triangle normal
@@ -55,7 +55,7 @@ static bool sweepSphereTriangle(const PxTriangle& tri,
 		if(dist2<=radius*radius)
 		{
 			triNormalOut = denormalizedNormal.getNormalized();
-			return setInitialWperlapResults(hit, unitDir, 0);
+			return setInitialOverlapResults(hit, unitDir, 0);
 		}
 	}
 	
@@ -73,7 +73,7 @@ SweepShapeMeshHitCallback::SweepShapeMeshHitCallback(CallbackMode::Enum inMode, 
 	MeshHitCallback<PxGeomRaycastHit>	(inMode),
 	mHitFlags							(hitFlags),
 	mStatus								(false),
-	mInitialWperlap						(false),
+	mInitialOverlap						(false),
 	mFlipNormal							(flipNormal),
 	mDistCoeff							(distCoef)
 {
@@ -149,10 +149,10 @@ PxAgain SweepCapsuleMeshHitCallback::processHit( // all reported coords are in m
 		mSweepHit.faceIndex	= aHit.faceIndex;
 
 		mStatus = true;
-		//ML:this is the initial wperlap condition
+		//ML:this is the initial overlap condition
 		if(localHit.distance == 0.0f)
 		{
-			mInitialWperlap = true;
+			mInitialOverlap = true;
 			return false;
 		}
 		if(mHitFlags & PxHitFlag::eANY_HIT)
@@ -174,9 +174,9 @@ bool SweepCapsuleMeshHitCallback::finalizeHit(	PxGeomSweepHit& sweepHit, const C
 	if(!mStatus)
 		return false;
 
-	if(mInitialWperlap)
+	if(mInitialOverlap)
 	{
-		// PT: TODO: consider using 'setInitialWperlapResults' here
+		// PT: TODO: consider using 'setInitialOverlapResults' here
 		bool hasContacts = false;
 		if(mHitFlags & PxHitFlag::eMTD)
 		{
@@ -244,7 +244,7 @@ SweepBoxMeshHitCallback::SweepBoxMeshHitCallback(	CallbackMode::Enum mode_, cons
 	mLocalMotionV = V3LoadU(localMotion);
 	mDistV = FLoad(distance);
 	mDist0 = distance;
-	mOneWperDir = PxVec3(
+	mOneOverDir = PxVec3(
 		mLocalDir.x!=0.0f ? 1.0f/mLocalDir.x : 0.0f,
 		mLocalDir.y!=0.0f ? 1.0f/mLocalDir.y : 0.0f,
 		mLocalDir.z!=0.0f ? 1.0f/mLocalDir.z : 0.0f);
@@ -261,12 +261,12 @@ PxAgain SweepBoxMeshHitCallback::processHit( // all reported coords are in mesh 
 				mMeshToBox.transform(mFlipNormal ? lp1 : lp2));
 
 		PxF32 t = PX_MAX_REAL; // PT: could be better!
-		if(!triBoxSweepTestBoxSpace(currentTriangle, mBox.extents, mLocalDir, mOneWperDir, mDist, t, !mBothTriangleSidesCollide))
+		if(!triBoxSweepTestBoxSpace(currentTriangle, mBox.extents, mLocalDir, mOneOverDir, mDist, t, !mBothTriangleSidesCollide))
 			return true;
 
 		if(t <= mDist)
 		{
-			// PT: test if shapes initially wperlap
+			// PT: test if shapes initially overlap
 			mDist				= t;
 			shrinkMaxT			= t * mDistCoeff; // shrunkMaxT is scaled
 			mMinClosestA		= V3LoadU(currentTriangle.verts[0]); // PT: this is arbitrary
@@ -276,7 +276,7 @@ PxAgain SweepBoxMeshHitCallback::processHit( // all reported coords are in mesh 
 			mHitTriangle		= currentTriangle;
 			if(t == 0.0f)
 			{
-				mInitialWperlap = true;
+				mInitialOverlap = true;
 				return false; // abort traversal
 			}
 		}
@@ -323,9 +323,9 @@ PxAgain SweepBoxMeshHitCallback::processHit( // all reported coords are in mesh 
 		mStatus = true;
 		mMinClosestA = closestA;
 		mMinTriangleIndex = meshHit.faceIndex;
-		if(FAllGrtrOrEq(zero, lambda)) // lambda < 0? => initial wperlap
+		if(FAllGrtrOrEq(zero, lambda)) // lambda < 0? => initial overlap
 		{
-			mInitialWperlap = true;
+			mInitialOverlap = true;
 			shrinkMaxT = 0.0f;
 			mDistV = zero;
 			mDist = 0.0f;
@@ -361,7 +361,7 @@ bool SweepBoxMeshHitCallback::finalizeHit(	PxGeomSweepHit& sweepHit, const PxTri
 	Vec3V minNormal = mMinNormal;
 	sweepHit.faceIndex = mMinTriangleIndex;
 
-	if(mInitialWperlap)
+	if(mInitialOverlap)
 	{
 		bool hasContacts = false;
 		if(mHitFlags & PxHitFlag::eMTD)
@@ -403,7 +403,7 @@ bool SweepBoxMeshHitCallback::finalizeHit(	PxGeomSweepHit& sweepHit, const PxTri
 			if(shouldFlipNormal(tmp, meshBothSides, isDoubleSided, mHitTriangle, localDir, NULL))
 				minNormal = V3Neg(minNormal);
 
-			// PT: finally, this mwpes everything back to world space
+			// PT: finally, this moves everything back to world space
 			V3StoreU(boxPos.rotate(minNormal), sweepHit.normal);
 			V3StoreU(boxPos.transform(minClosestA), sweepHit.position);
 		}
@@ -478,7 +478,7 @@ PxAgain SweepConvexMeshHitCallback::processHit( // all reported coords are in me
 	if(sweepConvexVsTriangle(
 		v0, v1, v2, mConvexHull, mMeshToConvex, mConvexPoseV, mConvexSpaceDir,
 		mUnitDir, mMeshSpaceUnitDir, mInitialDistance, oldDist, mSweepHit, mBothTriangleSidesCollide,
-		mInflation, mInitialWperlap, hit.faceIndex))
+		mInflation, mInitialOverlap, hit.faceIndex))
 	{
 		mStatus = true;
 		shrunkMaxT = mSweepHit.distance * mDistCoeff; // shrunkMaxT is scaled
@@ -505,7 +505,7 @@ bool SweepConvexMeshHitCallback::finalizeHit(	PxGeomSweepHit& sweepHit, const Px
 	if(!mStatus)
 		return false;
 
-	if(mInitialWperlap)
+	if(mInitialOverlap)
 	{
 		bool hasContacts = false;
 		if(isMtd)

@@ -1,5 +1,5 @@
 simpleFunctionCall.frag
-WARNING: 0:4: varying deprecated in version 130; may be remwped in future release
+WARNING: 0:4: varying deprecated in version 130; may be removed in future release
 
 Shader version: 150
 0:? Sequence
@@ -11,7 +11,7 @@ Shader version: 150
 0:12  Function Definition: main( ( global void)
 0:12    Function Parameters: 
 0:14    Sequence
-0:14      mwpe second child to first child ( temp 4-component vector of float)
+0:14      move second child to first child ( temp 4-component vector of float)
 0:14        'gl_FragColor' ( fragColor 4-component vector of float FragColor)
 0:14        Function Call: foo( ( global 4-component vector of float)
 0:?   Linker Objects
@@ -33,7 +33,7 @@ Shader version: 150
 0:12  Function Definition: main( ( global void)
 0:12    Function Parameters: 
 0:14    Sequence
-0:14      mwpe second child to first child ( temp 4-component vector of float)
+0:14      move second child to first child ( temp 4-component vector of float)
 0:14        'gl_FragColor' ( fragColor 4-component vector of float FragColor)
 0:14        Function Call: foo( ( global 4-component vector of float)
 0:?   Linker Objects

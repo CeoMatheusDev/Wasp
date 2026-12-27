@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -25,7 +25,7 @@ namespace WpUI::Widgets::Texts
 		TextClickable(const std::string& p_content = "");
 
 	protected:
-		virtual void _Draw_Impl() wperride;
+		virtual void _Draw_Impl() override;
 
 	public:
 		WpTools::Eventing::Event<> ClickedEvent;

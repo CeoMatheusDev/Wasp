@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -17,7 +17,7 @@
 #include "GuHeightFieldData.h"
 
 //#define PX_HEIGHTFIELD_VERSION 0
-//#define PX_HEIGHTFIELD_VERSION 1  // tiled version that was needed for PS3 only has been remwped
+//#define PX_HEIGHTFIELD_VERSION 1  // tiled version that was needed for PS3 only has been removed
 #define PX_HEIGHTFIELD_VERSION 2  // some floats are now integers
 
 namespace physx
@@ -46,41 +46,41 @@ public:
 		 															HeightField(MeshFactory* factory);
 																	HeightField(MeshFactory* factory, Gu::HeightFieldData& data);
 		// PxHeightField
-							 virtual	void						release() PX_WPERRIDE;
-							 virtual	PxU32						saveCells(void* destBuffer, PxU32 destBufferSize) const PX_WPERRIDE;
-							 virtual	bool						modifySamples(PxI32 startCol, PxI32 startRow, const PxHeightFieldDesc& subfieldDesc, bool shrinkBounds) PX_WPERRIDE;
-							 virtual	PxU32						getNbRows()						const PX_WPERRIDE { return mData.rows;						}
-							 virtual	PxU32						getNbColumns()					const PX_WPERRIDE { return mData.columns;					}
-							 virtual	PxHeightFieldFormat::Enum	getFormat()						const PX_WPERRIDE { return mData.format;					}
-							 virtual	PxU32						getSampleStride()				const PX_WPERRIDE { return sizeof(PxHeightFieldSample);		}
-							 virtual	PxReal						getConvexEdgeThreshold()		const PX_WPERRIDE { return mData.convexEdgeThreshold;		}
-							 virtual	PxHeightFieldFlags			getFlags()						const PX_WPERRIDE { return mData.flags;						}
-							 virtual	PxReal						getHeight(PxReal x, PxReal z)	const PX_WPERRIDE { return getHeightInternal(x, z);			}
-							 virtual	PxMaterialTableIndex		getTriangleMaterialIndex(PxTriangleID triangleIndex)	const PX_WPERRIDE
+							 virtual	void						release() PX_OVERRIDE;
+							 virtual	PxU32						saveCells(void* destBuffer, PxU32 destBufferSize) const PX_OVERRIDE;
+							 virtual	bool						modifySamples(PxI32 startCol, PxI32 startRow, const PxHeightFieldDesc& subfieldDesc, bool shrinkBounds) PX_OVERRIDE;
+							 virtual	PxU32						getNbRows()						const PX_OVERRIDE { return mData.rows;						}
+							 virtual	PxU32						getNbColumns()					const PX_OVERRIDE { return mData.columns;					}
+							 virtual	PxHeightFieldFormat::Enum	getFormat()						const PX_OVERRIDE { return mData.format;					}
+							 virtual	PxU32						getSampleStride()				const PX_OVERRIDE { return sizeof(PxHeightFieldSample);		}
+							 virtual	PxReal						getConvexEdgeThreshold()		const PX_OVERRIDE { return mData.convexEdgeThreshold;		}
+							 virtual	PxHeightFieldFlags			getFlags()						const PX_OVERRIDE { return mData.flags;						}
+							 virtual	PxReal						getHeight(PxReal x, PxReal z)	const PX_OVERRIDE { return getHeightInternal(x, z);			}
+							 virtual	PxMaterialTableIndex		getTriangleMaterialIndex(PxTriangleID triangleIndex)	const PX_OVERRIDE
 																	{
 																		return getTriangleMaterial(triangleIndex);
 																	}
 
-							 virtual	PxVec3						getTriangleNormal(PxTriangleID triangleIndex)	const PX_WPERRIDE
+							 virtual	PxVec3						getTriangleNormal(PxTriangleID triangleIndex)	const PX_OVERRIDE
 																	{
 																		return getTriangleNormalInternal(triangleIndex);
 																	}
 
-							 virtual	const PxHeightFieldSample&	getSample(PxU32 row, PxU32 column) const PX_WPERRIDE
+							 virtual	const PxHeightFieldSample&	getSample(PxU32 row, PxU32 column) const PX_OVERRIDE
 																	{
 																		const PxU32 cell = row * getNbColumnsFast() + column;
 																		return getSample(cell);
 																	}
-							 virtual	PxU32						getTimestamp()	const PX_WPERRIDE { return mModifyCount;	}
+							 virtual	PxU32						getTimestamp()	const PX_OVERRIDE { return mModifyCount;	}
 		//~PxHeightField
 
 		// PxRefCounted
-							 virtual	void						acquireReference() PX_WPERRIDE;
-							 virtual	PxU32						getReferenceCount()	const PX_WPERRIDE;
+							 virtual	void						acquireReference() PX_OVERRIDE;
+							 virtual	PxU32						getReferenceCount()	const PX_OVERRIDE;
 		//~PxRefCounted
 
 		// PxBase
-							 virtual	void						onRefCountZero() PX_WPERRIDE;
+							 virtual	void						onRefCountZero() PX_OVERRIDE;
 		//~PxBase
 										 bool						loadFromDesc(const PxHeightFieldDesc&);
 										 bool						load(PxInputStream&);
@@ -212,7 +212,7 @@ public:
 
 										Gu::HeightFieldData			mData;
 										PxU32						mSampleStride;
-										PxU32						mNbSamples;	// PT: added for platform conversion. Try to remwpe later.
+										PxU32						mNbSamples;	// PT: added for platform conversion. Try to remove later.
 										PxReal						mMinHeight;
 										PxReal						mMaxHeight;
 										PxU32						mModifyCount;
@@ -234,7 +234,7 @@ PX_INLINE PxVec3 Gu::HeightField::getVertex(PxU32 vertexIndex) const
 	return PxVec3(PxReal(row), getHeight(vertexIndex), PxReal(column));
 }
 
-// PT: only called from "isCollisionVertex", should mwpe
+// PT: only called from "isCollisionVertex", should move
 PX_INLINE bool Gu::HeightField::isConvexVertex(PxU32 vertexIndex, PxU32 row, PxU32 column) const
 {
 #ifdef PX_HEIGHTFIELD_DEBUG
@@ -975,7 +975,7 @@ PX_INLINE PxReal Gu::HeightField::getHeightInternal2(PxU32 vertexIndex, PxReal f
 			//      0----2 |
 			//             V
 			//
-			// Note that we need to flip fracX and fracZ since we are mwping the origin
+			// Note that we need to flip fracX and fracZ since we are moving the origin
 			const PxReal h0 = getHeight(vertexIndex + mData.columns + 1);
 			return h0 + (1.0f - fracZ)*(h2-h0) + (1.0f - fracX)*(h1-h0);
 		}
@@ -1076,7 +1076,7 @@ PX_INLINE PxVec3 Gu::HeightField::getNormal_2(PxU32 vertexIndex, PxReal fracX, P
 			//      0----1 |
 			//             V
 			//
-			// Note that we need to flip fracX and fracZ since we are mwping the origin
+			// Note that we need to flip fracX and fracZ since we are moving the origin
 //			const PxReal h2 = getHeight(vertexIndex + 1);
 //			const PxReal h1 = getHeight(vertexIndex + mData.columns);
 //			const PxReal h0 = getHeight(vertexIndex + mData.columns + 1);

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -38,12 +38,12 @@ class BroadPhaseBase : public PxBroadPhaseRegions, public PxUserAllocated
 	}
 
 	// PxBroadPhaseRegions
-	virtual	PxU32			getNbRegions()														const	PX_WPERRIDE	{ return 0;			}
-	virtual	PxU32			getRegions(PxBroadPhaseRegionInfo*, PxU32, PxU32)					const	PX_WPERRIDE	{ return 0;			}
-	virtual	PxU32			addRegion(const PxBroadPhaseRegion&, bool, const PxBounds3*, const PxReal*)	PX_WPERRIDE	{ return 0xffffffff;}
-	virtual	bool			remwpeRegion(PxU32)															PX_WPERRIDE	{ return false;		}
-	virtual	PxU32			getNbOutOfBoundsObjects()											const	PX_WPERRIDE	{ return 0;			}
-	virtual	const PxU32*	getOutOfBoundsObjects()												const	PX_WPERRIDE	{ return NULL;		}
+	virtual	PxU32			getNbRegions()														const	PX_OVERRIDE	{ return 0;			}
+	virtual	PxU32			getRegions(PxBroadPhaseRegionInfo*, PxU32, PxU32)					const	PX_OVERRIDE	{ return 0;			}
+	virtual	PxU32			addRegion(const PxBroadPhaseRegion&, bool, const PxBounds3*, const PxReal*)	PX_OVERRIDE	{ return 0xffffffff;}
+	virtual	bool			removeRegion(PxU32)															PX_OVERRIDE	{ return false;		}
+	virtual	PxU32			getNbOutOfBoundsObjects()											const	PX_OVERRIDE	{ return 0;			}
+	virtual	const PxU32*	getOutOfBoundsObjects()												const	PX_OVERRIDE	{ return NULL;		}
 	//~PxBroadPhaseRegions
 };
 
@@ -78,18 +78,18 @@ public:
 	\brief Instantiate a BroadPhase instance.
 	\param[in] bpType - the bp type (either mbp or sap).  This is typically specified in PxSceneDesc. 
 	\param[in] maxNbRegions is the expected maximum number of broad-phase regions.
-	\param[in] maxNbBroadPhaseWperlaps is the expected maximum number of broad-phase wperlaps.
+	\param[in] maxNbBroadPhaseOverlaps is the expected maximum number of broad-phase overlaps.
 	\param[in] maxNbStaticShapes is the expected maximum number of static shapes.
 	\param[in] maxNbDynamicShapes is the expected maximum number of dynamic shapes.
 	\param[in] contextID is the context ID parameter sent to the profiler
 	\return The instantiated BroadPhase.
 	\note maxNbRegions is only used if mbp is the chosen broadphase (PxBroadPhaseType::eMBP)
-	\note maxNbRegions, maxNbBroadPhaseWperlaps, maxNbStaticShapes and maxNbDynamicShapes are typically specified in PxSceneLimits
+	\note maxNbRegions, maxNbBroadPhaseOverlaps, maxNbStaticShapes and maxNbDynamicShapes are typically specified in PxSceneLimits
 	*/
 	static BroadPhase* create(
 		const PxBroadPhaseType::Enum bpType,
 		const PxU32 maxNbRegions,
-		const PxU32 maxNbBroadPhaseWperlaps,
+		const PxU32 maxNbBroadPhaseOverlaps,
 		const PxU32 maxNbStaticShapes,
 		const PxU32 maxNbDynamicShapes,
 		PxU64 contextID);
@@ -108,7 +108,7 @@ public:
 	This must be non-null.
 
 	\param[in] updateData a description of changes to the collection of aabbs since the last broadphase update.
-	The changes detail the indices of the bounds that have been added/updated/remwped as well as an array of all
+	The changes detail the indices of the bounds that have been added/updated/removed as well as an array of all
 	bound coordinates and an array of group ids used to filter pairs with the same id.
 	\see BroadPhaseUpdateData
 
@@ -134,14 +134,14 @@ public:
 	/*
 	\brief	Get created pairs.
 
-	Note that each wperlap pair is reported only on the frame when the wperlap first occurs. The wperlap persists
-	until the pair appears in the list of deleted pairs or either of the bounds in the pair is remwped from the broadphase.  
-	A created wperlap must involve at least one of the bounds of the wperlap pair appearing in either the created or updated list.
-	It is impossible for the same pair to appear simultaneously in the list of created and deleted wperlap pairs.
-	An wperlap is defined as a pair of bounds that wperlap on all three axes; that is when maxA > minB and maxB > minA for all three axes. 
+	Note that each overlap pair is reported only on the frame when the overlap first occurs. The overlap persists
+	until the pair appears in the list of deleted pairs or either of the bounds in the pair is removed from the broadphase.  
+	A created overlap must involve at least one of the bounds of the overlap pair appearing in either the created or updated list.
+	It is impossible for the same pair to appear simultaneously in the list of created and deleted overlap pairs.
+	An overlap is defined as a pair of bounds that overlap on all three axes; that is when maxA > minB and maxB > minA for all three axes. 
 
-	\param	nbCreatedPairs [out]	The number of created aabb wperlap pairs computed in the execution of update() that has just completed.
-	\return	The array of created aabb wperlap pairs computed in the execution of update() that has just completed.
+	\param	nbCreatedPairs [out]	The number of created aabb overlap pairs computed in the execution of update() that has just completed.
+	\return	The array of created aabb overlap pairs computed in the execution of update() that has just completed.
 	*/
 	virtual	const BroadPhasePair*	getCreatedPairs(PxU32& nbCreatedPairs)	const	= 0;
 
@@ -149,13 +149,13 @@ public:
 	\brief	Get deleted pairs.
 
 	Note that a deleted pair can only be reported if that pair has already appeared in the list of created pairs in an earlier update.
-	A lost wperlap occurs when a pair of bounds previously wperlapped on all three axes but have now separated on at least one axis.
-	A lost wperlap must involve at least one of the bounds of the lost wperlap pair appearing in the updated list.
-	Lost wperlaps arising from remwpal of bounds from the broadphase do not appear in the list of deleted pairs.
+	A lost overlap occurs when a pair of bounds previously overlapped on all three axes but have now separated on at least one axis.
+	A lost overlap must involve at least one of the bounds of the lost overlap pair appearing in the updated list.
+	Lost overlaps arising from removal of bounds from the broadphase do not appear in the list of deleted pairs.
 	It is impossible for the same pair to appear simultaneously in the list of created and deleted pairs.
 
-	\param	nbDeletedPairs [out]	The number of deleted wperlap pairs computed in the execution of update() that has just completed.
-	\return	The array of deleted wperlap pairs computed in the execution of update() that has just completed.
+	\param	nbDeletedPairs [out]	The number of deleted overlap pairs computed in the execution of update() that has just completed.
+	\return	The array of deleted overlap pairs computed in the execution of update() that has just completed.
 	*/
 	virtual	const BroadPhasePair*	getDeletedPairs(PxU32& nbDeletedPairs)	const	= 0;
 
@@ -173,10 +173,10 @@ public:
 
 #if PX_CHECKED
 	/**
-	\brief Test that the created/updated/remwped lists obey the rules that 
-	1. object ids can only feature in the created list if they have never been previously added or if they were previously remwped.
-	2. object ids can only be added to the updated list if they have been previously added without being remwped.
-	3. objects ids can only be added to the remwped list if they have been previously added without being remwped.
+	\brief Test that the created/updated/removed lists obey the rules that 
+	1. object ids can only feature in the created list if they have never been previously added or if they were previously removed.
+	2. object ids can only be added to the updated list if they have been previously added without being removed.
+	3. objects ids can only be added to the removed list if they have been previously added without being removed.
 	*/
 	virtual BroadPhaseUpdateError::Enum	isValid(const BroadPhaseUpdateData& updateData) const = 0;
 #endif

@@ -6,7 +6,7 @@ Requested GL_ARB_draw_instanced
 0:10    Function Parameters: 
 0:12    Sequence
 0:12      Sequence
-0:12        mwpe second child to first child ( temp 4-component vector of float)
+0:12        move second child to first child ( temp 4-component vector of float)
 0:12          'vertex' ( temp 4-component vector of float)
 0:12          add ( temp 4-component vector of float)
 0:12            Construct vec4 ( temp 4-component vector of float)
@@ -39,7 +39,7 @@ Requested GL_ARB_draw_instanced
 0:12                'gl_InstanceID' ( gl_InstanceId int InstanceId)
 0:12              Constant:
 0:12                1.000000
-0:13      mwpe second child to first child ( temp 4-component vector of float)
+0:13      move second child to first child ( temp 4-component vector of float)
 0:13        'color' ( smooth out 4-component vector of float)
 0:13        Constant:
 0:13          0.000000
@@ -48,7 +48,7 @@ Requested GL_ARB_draw_instanced
 0:13          0.000000
 0:14      Sequence
 0:14        Sequence
-0:14          mwpe second child to first child ( temp int)
+0:14          move second child to first child ( temp int)
 0:14            'i' ( temp int)
 0:14            Constant:
 0:14              1 (const int)
@@ -67,7 +67,7 @@ Requested GL_ARB_draw_instanced
 0:14          Loop Terminal Expression
 0:14          Post-Increment ( temp int)
 0:14            'i' ( temp int)
-0:16      mwpe second child to first child ( temp 4-component vector of float)
+0:16      move second child to first child ( temp 4-component vector of float)
 0:16        gl_Position: direct index for structure ( gl_Position 4-component vector of float Position)
 0:16          'anon@0' ( out block{ gl_Position 4-component vector of float Position gl_Position,  gl_PointSize float PointSize gl_PointSize,  out unsized 1-element array of float ClipDistance gl_ClipDistance})
 0:16          Constant:
@@ -75,7 +75,7 @@ Requested GL_ARB_draw_instanced
 0:16        matrix-times-vector ( temp 4-component vector of float)
 0:16          'gtf_ModelViewProjectionMatrix' ( uniform 4X4 matrix of float)
 0:16          'vertex' ( temp 4-component vector of float)
-0:17      mwpe second child to first child ( temp float)
+0:17      move second child to first child ( temp float)
 0:17        gl_PointSize: direct index for structure ( gl_PointSize float PointSize)
 0:17          'anon@0' ( out block{ gl_Position 4-component vector of float Position gl_Position,  gl_PointSize float PointSize gl_PointSize,  out unsized 1-element array of float ClipDistance gl_ClipDistance})
 0:17          Constant:
@@ -102,7 +102,7 @@ Requested GL_ARB_draw_instanced
 0:10    Function Parameters: 
 0:12    Sequence
 0:12      Sequence
-0:12        mwpe second child to first child ( temp 4-component vector of float)
+0:12        move second child to first child ( temp 4-component vector of float)
 0:12          'vertex' ( temp 4-component vector of float)
 0:12          add ( temp 4-component vector of float)
 0:12            Construct vec4 ( temp 4-component vector of float)
@@ -135,7 +135,7 @@ Requested GL_ARB_draw_instanced
 0:12                'gl_InstanceID' ( gl_InstanceId int InstanceId)
 0:12              Constant:
 0:12                1.000000
-0:13      mwpe second child to first child ( temp 4-component vector of float)
+0:13      move second child to first child ( temp 4-component vector of float)
 0:13        'color' ( smooth out 4-component vector of float)
 0:13        Constant:
 0:13          0.000000
@@ -144,7 +144,7 @@ Requested GL_ARB_draw_instanced
 0:13          0.000000
 0:14      Sequence
 0:14        Sequence
-0:14          mwpe second child to first child ( temp int)
+0:14          move second child to first child ( temp int)
 0:14            'i' ( temp int)
 0:14            Constant:
 0:14              1 (const int)
@@ -163,7 +163,7 @@ Requested GL_ARB_draw_instanced
 0:14          Loop Terminal Expression
 0:14          Post-Increment ( temp int)
 0:14            'i' ( temp int)
-0:16      mwpe second child to first child ( temp 4-component vector of float)
+0:16      move second child to first child ( temp 4-component vector of float)
 0:16        gl_Position: direct index for structure ( gl_Position 4-component vector of float Position)
 0:16          'anon@0' ( out block{ gl_Position 4-component vector of float Position gl_Position,  gl_PointSize float PointSize gl_PointSize,  out 1-element array of float ClipDistance gl_ClipDistance})
 0:16          Constant:
@@ -171,7 +171,7 @@ Requested GL_ARB_draw_instanced
 0:16        matrix-times-vector ( temp 4-component vector of float)
 0:16          'gtf_ModelViewProjectionMatrix' ( uniform 4X4 matrix of float)
 0:16          'vertex' ( temp 4-component vector of float)
-0:17      mwpe second child to first child ( temp float)
+0:17      move second child to first child ( temp float)
 0:17        gl_PointSize: direct index for structure ( gl_PointSize float PointSize)
 0:17          'anon@0' ( out block{ gl_Position 4-component vector of float Position gl_Position,  gl_PointSize float PointSize gl_PointSize,  out 1-element array of float ClipDistance gl_ClipDistance})
 0:17          Constant:

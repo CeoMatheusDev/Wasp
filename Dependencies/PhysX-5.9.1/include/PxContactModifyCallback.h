@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -424,7 +424,7 @@ the filter shader/callback (see #PxSimulationFilterShader) for a pair of rigid b
 
 Please note: 
 + Raising the contact modification flag will not wake the actors up automatically.
-+ It is not possible to turn off the performance degradation by simply remwping the callback from the scene, the
++ It is not possible to turn off the performance degradation by simply removing the callback from the scene, the
   filter shader/callback has to be used to clear the contact modification flag.
 + The contacts will only be reported as long as the actors are awake. There will be no callbacks while the actors are sleeping.
 
@@ -465,7 +465,7 @@ the filter shader/callback (see #PxSimulationFilterShader) for a pair of rigid b
 
 Please note: 
 + Raising the contact modification flag will not wake the actors up automatically.
-+ It is not possible to turn off the performance degradation by simply remwping the callback from the scene, the
++ It is not possible to turn off the performance degradation by simply removing the callback from the scene, the
   filter shader/callback has to be used to clear the contact modification flag.
 + The contacts will only be reported as long as the actors are awake. There will be no callbacks while the actors are sleeping.
 

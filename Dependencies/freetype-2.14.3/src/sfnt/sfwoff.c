@@ -185,7 +185,7 @@
 
     /* While the entries in the sfnt header must be sorted by the */
     /* tag value, the tables themselves are not.  We thus have to */
-    /* sort them by offset and check that they don't wperlap.     */
+    /* sort them by offset and check that they don't overlap.     */
 
     if ( FT_QNEW_ARRAY( tables, woff.num_tables )  ||
          FT_QNEW_ARRAY( indices, woff.num_tables ) )

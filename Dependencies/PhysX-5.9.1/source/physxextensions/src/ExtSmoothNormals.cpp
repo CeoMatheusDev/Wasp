@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -46,7 +46,7 @@ bool PxBuildSmoothNormals(PxU32 nbTris, PxU32 nbVerts, const PxVec3* verts, cons
 		return false;
 
 	// Get correct destination buffers
-	// - if available, write directly to user-prwpided buffers
+	// - if available, write directly to user-provided buffers
 	// - else get some ram and keep track of it
 	PxVec3* FNormals = PX_ALLOCATE(PxVec3, nbTris, "PxVec3");
 	if(!FNormals) return false;

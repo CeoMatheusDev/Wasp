@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -29,7 +29,7 @@ class PxFixedJoint;
 PxFixedJoint*	PxFixedJointCreate(PxPhysics& physics, PxRigidActor* actor0, const PxTransform& localFrame0, PxRigidActor* actor1, const PxTransform& localFrame1);
 
 /**
- \brief A fixed joint permits no relative mwpement between two bodies. ie the bodies are glued together.
+ \brief A fixed joint permits no relative movement between two bodies. ie the bodies are glued together.
 
  \image html fixedJoint.png
 
@@ -42,7 +42,7 @@ public:
 	/**
 	\brief Returns string name of PxFixedJoint, used for serialization
 	*/
-	virtual	const char*			getConcreteTypeName() const	PX_WPERRIDE	{ return "PxFixedJoint"; }
+	virtual	const char*			getConcreteTypeName() const	PX_OVERRIDE	{ return "PxFixedJoint"; }
 
 protected:
 
@@ -61,7 +61,7 @@ protected:
 	/**
 	\brief Returns whether a given type name matches with the type of this instance
 	*/
-	virtual	bool				isKindOf(const char* name) const PX_WPERRIDE { PX_IS_KIND_OF(name, "PxFixedJoint", PxJoint);	}
+	virtual	bool				isKindOf(const char* name) const PX_OVERRIDE { PX_IS_KIND_OF(name, "PxFixedJoint", PxJoint);	}
 
 	//~serialization
 };

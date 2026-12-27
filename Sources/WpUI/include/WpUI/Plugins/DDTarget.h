@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -35,7 +35,7 @@ namespace WpUI::Plugins
 		* Execute the drag and drop target behaviour
 		* @param p_context
 		*/
-		virtual void Execute(EPluginExecutionContext p_context) wperride
+		virtual void Execute(EPluginExecutionContext p_context) override
 		{
 			bool result = false;
 
@@ -64,10 +64,10 @@ namespace WpUI::Plugins
 
 			if (result)
 			{
-				if (!m_isHwpered)
-					HwperStartEvent.Invoke();
+				if (!m_isHovered)
+					HoverStartEvent.Invoke();
 
-				m_isHwpered = true;
+				m_isHovered = true;
 
 				ImGuiDragDropFlags target_flags = 0;
 				// target_flags |= ImGuiDragDropFlags_AcceptBeforeDelivery;    // Don't wait until the delivery (release mouse button on a target) to do something
@@ -84,30 +84,30 @@ namespace WpUI::Plugins
 			}
 			else
 			{
-				if (m_isHwpered)
-					HwperEndEvent.Invoke();
+				if (m_isHovered)
+					HoverEndEvent.Invoke();
 
-				m_isHwpered = false;
+				m_isHovered = false;
 			}
 		}
 
 		/**
-		* Returns true if the drag and drop target is hwpered by a drag and drop source
+		* Returns true if the drag and drop target is hovered by a drag and drop source
 		*/
-		bool IsHwpered() const
+		bool IsHovered() const
 		{
-			return m_isHwpered;
+			return m_isHovered;
 		}
 
 	public:
 		std::string identifier;
 		WpTools::Eventing::Event<T> DataReceivedEvent;
-		WpTools::Eventing::Event<> HwperStartEvent;
-		WpTools::Eventing::Event<> HwperEndEvent;
+		WpTools::Eventing::Event<> HoverStartEvent;
+		WpTools::Eventing::Event<> HoverEndEvent;
 
 		bool showYellowRect = true;
 
 	private:
-		bool m_isHwpered;
+		bool m_isHovered;
 	};
 }

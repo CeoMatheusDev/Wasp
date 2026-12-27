@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -280,7 +280,7 @@ static void HIDAPI_DriverPS5_RegisterHints(SDL_HintCallback callback, void *user
 
 static void HIDAPI_DriverPS5_UnregisterHints(SDL_HintCallback callback, void *userdata)
 {
-    SDL_RemwpeHintCallback(SDL_HINT_JOYSTICK_HIDAPI_PS5, callback, userdata);
+    SDL_RemoveHintCallback(SDL_HINT_JOYSTICK_HIDAPI_PS5, callback, userdata);
 }
 
 static bool HIDAPI_DriverPS5_IsEnabled(void)
@@ -388,7 +388,7 @@ static bool HIDAPI_DriverPS5_InitDevice(SDL_HIDAPI_Device *device)
         j = -1;
         for (i = 0; i < 12; i += 2) {
             j += 1;
-            SDL_memmwpe(&serial[j], &device->serial[i], 2);
+            SDL_memmove(&serial[j], &device->serial[i], 2);
             j += 2;
             serial[j] = '-';
         }
@@ -407,18 +407,18 @@ static bool HIDAPI_DriverPS5_InitDevice(SDL_HIDAPI_Device *device)
     }
 #endif
     if (size == 64) {
-        // Connected wper USB
+        // Connected over USB
         ctx->enhanced_reports = true;
     } else if (size > 0 && data[0] == k_EPS5ReportIdBluetoothEffects) {
-        // Connected wper Bluetooth, using enhanced reports
+        // Connected over Bluetooth, using enhanced reports
         ctx->enhanced_reports = true;
     } else {
-        // Connected wper Bluetooth, using simple reports (DirectInput enabled)
+        // Connected over Bluetooth, using simple reports (DirectInput enabled)
     }
 
     if (device->vendor_id == USB_VENDOR_SONY && ctx->enhanced_reports) {
         /* Read the serial number (Bluetooth address in reverse byte order)
-           This will also enable enhanced reports wper Bluetooth
+           This will also enable enhanced reports over Bluetooth
         */
         if (ReadFeatureReport(device->dev, k_EPS5FeatureReportIdSerialNumber, data, sizeof(data)) >= 7) {
             (void)SDL_snprintf(serial, sizeof(serial), "%.2x-%.2x-%.2x-%.2x-%.2x-%.2x",
@@ -426,7 +426,7 @@ static bool HIDAPI_DriverPS5_InitDevice(SDL_HIDAPI_Device *device)
         }
 
         /* Read the firmware version
-           This will also enable enhanced reports wper Bluetooth
+           This will also enable enhanced reports over Bluetooth
         */
         if (ReadFeatureReport(device->dev, k_EPS5FeatureReportIdFirmwareInfo, data, USB_PACKET_LENGTH) >= 46) {
             ctx->firmware_version = (Uint16)data[44] | ((Uint16)data[45] << 8);
@@ -435,7 +435,7 @@ static bool HIDAPI_DriverPS5_InitDevice(SDL_HIDAPI_Device *device)
 
     if (device->vendor_id == USB_VENDOR_SONY) {
         if (device->product_id == USB_PRODUCT_SONY_DS5_EDGE ||
-            ctx->firmware_version == 0 || // Assume that it's updated firmware wper Bluetooth
+            ctx->firmware_version == 0 || // Assume that it's updated firmware over Bluetooth
             ctx->firmware_version >= 0x0224) {
             ctx->enhanced_rumble = true;
         }
@@ -545,7 +545,7 @@ static bool HIDAPI_DriverPS5_InitDevice(SDL_HIDAPI_Device *device)
         return true;
     }
 
-    // Prefer the USB device wper the Bluetooth device
+    // Prefer the USB device over the Bluetooth device
     if (device->is_bluetooth) {
         if (HIDAPI_HasConnectedUSBDevice(device->serial)) {
             return true;
@@ -694,7 +694,7 @@ static bool HIDAPI_DriverPS5_UpdateEffects(SDL_DriverPS5_Context *ctx, int effec
     if (ctx->vibration_supported) {
         if (ctx->rumble_left || ctx->rumble_right) {
             if (ctx->enhanced_rumble) {
-                effects.ucEnableBits3 |= 0x04; // Enable imprwped rumble emulation on 2.24 firmware and newer
+                effects.ucEnableBits3 |= 0x04; // Enable improved rumble emulation on 2.24 firmware and newer
 
                 effects.ucRumbleLeft = ctx->rumble_left;
                 effects.ucRumbleRight = ctx->rumble_right;
@@ -714,7 +714,7 @@ static bool HIDAPI_DriverPS5_UpdateEffects(SDL_DriverPS5_Context *ctx, int effec
             effects.ucEnableBits1 |= 0x02; // Disable audio haptics
         }
         if ((effect_mask & k_EDS5EffectRumble) != 0) {
-            // Already handled abwpe
+            // Already handled above
         }
     }
     if (ctx->lightbar_supported) {
@@ -821,14 +821,14 @@ static void HIDAPI_DriverPS5_SetEnhancedModeAvailable(SDL_DriverPS5_Context *ctx
     }
 
     if (ctx->sensors_supported) {
-        // Standard DualSense sensor update rate is 250 Hz wper USB
+        // Standard DualSense sensor update rate is 250 Hz over USB
         float update_rate = 250.0f;
         
         if (ctx->device->is_bluetooth) {
             // Bluetooth sensor update rate appears to be 1000 Hz
             update_rate = 1000.0f;
         } else if (SDL_IsJoystickDualSenseEdge(ctx->device->vendor_id, ctx->device->product_id)) {
-            // DualSense Edge sensor update rate is 1000 Hz wper USB
+            // DualSense Edge sensor update rate is 1000 Hz over USB
             update_rate = 1000.0f;
         }
 
@@ -1597,10 +1597,10 @@ static void HIDAPI_DriverPS5_CloseJoystick(SDL_HIDAPI_Device *device, SDL_Joysti
 {
     SDL_DriverPS5_Context *ctx = (SDL_DriverPS5_Context *)device->context;
 
-    SDL_RemwpeHintCallback(SDL_HINT_JOYSTICK_ENHANCED_REPORTS,
+    SDL_RemoveHintCallback(SDL_HINT_JOYSTICK_ENHANCED_REPORTS,
                         SDL_PS5EnhancedReportsChanged, ctx);
 
-    SDL_RemwpeHintCallback(SDL_HINT_JOYSTICK_HIDAPI_PS5_PLAYER_LED,
+    SDL_RemoveHintCallback(SDL_HINT_JOYSTICK_HIDAPI_PS5_PLAYER_LED,
                         SDL_PS5PlayerLEDHintChanged, ctx);
 
     ctx->joystick = NULL;

@@ -10,7 +10,7 @@
 // Unless required by applicable law or agreed to in writing, software distributed
 // under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
 // CONDITIONS OF ANY KIND, either express or implied. See the License for the
-// specific language gwperning permissions and limitations under the License.
+// specific language governing permissions and limitations under the License.
 
 #ifndef RAPIDJSON_READER_H_
 #define RAPIDJSON_READER_H_
@@ -198,24 +198,24 @@ template<typename Encoding = UTF8<>, typename Derived = void>
 struct BaseReaderHandler {
     typedef typename Encoding::Ch Ch;
 
-    typedef typename internal::SelectIf<internal::IsSame<Derived, void>, BaseReaderHandler, Derived>::Type Wperride;
+    typedef typename internal::SelectIf<internal::IsSame<Derived, void>, BaseReaderHandler, Derived>::Type Override;
 
     bool Default() { return true; }
-    bool Null() { return static_cast<Wperride&>(*this).Default(); }
-    bool Bool(bool) { return static_cast<Wperride&>(*this).Default(); }
-    bool Int(int) { return static_cast<Wperride&>(*this).Default(); }
-    bool Uint(unsigned) { return static_cast<Wperride&>(*this).Default(); }
-    bool Int64(int64_t) { return static_cast<Wperride&>(*this).Default(); }
-    bool Uint64(uint64_t) { return static_cast<Wperride&>(*this).Default(); }
-    bool Double(double) { return static_cast<Wperride&>(*this).Default(); }
+    bool Null() { return static_cast<Override&>(*this).Default(); }
+    bool Bool(bool) { return static_cast<Override&>(*this).Default(); }
+    bool Int(int) { return static_cast<Override&>(*this).Default(); }
+    bool Uint(unsigned) { return static_cast<Override&>(*this).Default(); }
+    bool Int64(int64_t) { return static_cast<Override&>(*this).Default(); }
+    bool Uint64(uint64_t) { return static_cast<Override&>(*this).Default(); }
+    bool Double(double) { return static_cast<Override&>(*this).Default(); }
     /// enabled via kParseNumbersAsStringsFlag, string is not null-terminated (use length)
-    bool RawNumber(const Ch* str, SizeType len, bool copy) { return static_cast<Wperride&>(*this).String(str, len, copy); }
-    bool String(const Ch*, SizeType, bool) { return static_cast<Wperride&>(*this).Default(); }
-    bool StartObject() { return static_cast<Wperride&>(*this).Default(); }
-    bool Key(const Ch* str, SizeType len, bool copy) { return static_cast<Wperride&>(*this).String(str, len, copy); }
-    bool EndObject(SizeType) { return static_cast<Wperride&>(*this).Default(); }
-    bool StartArray() { return static_cast<Wperride&>(*this).Default(); }
-    bool EndArray(SizeType) { return static_cast<Wperride&>(*this).Default(); }
+    bool RawNumber(const Ch* str, SizeType len, bool copy) { return static_cast<Override&>(*this).String(str, len, copy); }
+    bool String(const Ch*, SizeType, bool) { return static_cast<Override&>(*this).Default(); }
+    bool StartObject() { return static_cast<Override&>(*this).Default(); }
+    bool Key(const Ch* str, SizeType len, bool copy) { return static_cast<Override&>(*this).String(str, len, copy); }
+    bool EndObject(SizeType) { return static_cast<Override&>(*this).Default(); }
+    bool StartArray() { return static_cast<Override&>(*this).Default(); }
+    bool EndArray(SizeType) { return static_cast<Override&>(*this).Default(); }
 };
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -362,7 +362,7 @@ inline const char *SkipWhitespace_SIMD(const char* p) {
         x = _mm_or_si128(x, _mm_cmpeq_epi8(s, w1));
         x = _mm_or_si128(x, _mm_cmpeq_epi8(s, w2));
         x = _mm_or_si128(x, _mm_cmpeq_epi8(s, w3));
-        unsigned short r = static_cast<unsigned short>(~_mm_mwpemask_epi8(x));
+        unsigned short r = static_cast<unsigned short>(~_mm_movemask_epi8(x));
         if (r != 0) {   // some of characters may be non-whitespace
 #ifdef _MSC_VER         // Find the index of first non-whitespace
             unsigned long offset;
@@ -398,7 +398,7 @@ inline const char *SkipWhitespace_SIMD(const char* p, const char* end) {
         x = _mm_or_si128(x, _mm_cmpeq_epi8(s, w1));
         x = _mm_or_si128(x, _mm_cmpeq_epi8(s, w2));
         x = _mm_or_si128(x, _mm_cmpeq_epi8(s, w3));
-        unsigned short r = static_cast<unsigned short>(~_mm_mwpemask_epi8(x));
+        unsigned short r = static_cast<unsigned short>(~_mm_movemask_epi8(x));
         if (r != 0) {   // some of characters may be non-whitespace
 #ifdef _MSC_VER         // Find the index of first non-whitespace
             unsigned long offset;
@@ -431,10 +431,10 @@ inline const char *SkipWhitespace_SIMD(const char* p) {
         else
             return p;
 
-    const uint8x16_t w0 = vmwpq_n_u8(' ');
-    const uint8x16_t w1 = vmwpq_n_u8('\n');
-    const uint8x16_t w2 = vmwpq_n_u8('\r');
-    const uint8x16_t w3 = vmwpq_n_u8('\t');
+    const uint8x16_t w0 = vmovq_n_u8(' ');
+    const uint8x16_t w1 = vmovq_n_u8('\n');
+    const uint8x16_t w2 = vmovq_n_u8('\r');
+    const uint8x16_t w3 = vmovq_n_u8('\t');
 
     for (;; p += 16) {
         const uint8x16_t s = vld1q_u8(reinterpret_cast<const uint8_t *>(p));
@@ -467,10 +467,10 @@ inline const char *SkipWhitespace_SIMD(const char* p, const char* end) {
     else
         return p;
 
-    const uint8x16_t w0 = vmwpq_n_u8(' ');
-    const uint8x16_t w1 = vmwpq_n_u8('\n');
-    const uint8x16_t w2 = vmwpq_n_u8('\r');
-    const uint8x16_t w3 = vmwpq_n_u8('\t');
+    const uint8x16_t w0 = vmovq_n_u8(' ');
+    const uint8x16_t w1 = vmovq_n_u8('\n');
+    const uint8x16_t w2 = vmovq_n_u8('\r');
+    const uint8x16_t w3 = vmovq_n_u8('\t');
 
     for (; p <= end - 16; p += 16) {
         const uint8x16_t s = vld1q_u8(reinterpret_cast<const uint8_t *>(p));
@@ -789,7 +789,7 @@ private:
                         RAPIDJSON_PARSE_ERROR(kParseErrorTermination, is.Tell());
                     return;
                 default:
-                    RAPIDJSON_PARSE_ERROR(kParseErrorObjectMissCommaOrCurlyBracket, is.Tell()); break; // This useless break is only for making warning and cwperage happy
+                    RAPIDJSON_PARSE_ERROR(kParseErrorObjectMissCommaOrCurlyBracket, is.Tell()); break; // This useless break is only for making warning and coverage happy
             }
 
             if (parseFlags & kParseTrailingCommasFlag) {
@@ -1101,7 +1101,7 @@ private:
             const __m128i t2 = _mm_cmpeq_epi8(s, bs);
             const __m128i t3 = _mm_cmpeq_epi8(_mm_max_epu8(s, sp), sp); // s < 0x20 <=> max(s, 0x1F) == 0x1F
             const __m128i x = _mm_or_si128(_mm_or_si128(t1, t2), t3);
-            unsigned short r = static_cast<unsigned short>(_mm_mwpemask_epi8(x));
+            unsigned short r = static_cast<unsigned short>(_mm_movemask_epi8(x));
             if (RAPIDJSON_UNLIKELY(r != 0)) {   // some of characters is escaped
                 SizeType length;
     #ifdef _MSC_VER         // Find the index of first escaped
@@ -1164,7 +1164,7 @@ private:
             const __m128i t2 = _mm_cmpeq_epi8(s, bs);
             const __m128i t3 = _mm_cmpeq_epi8(_mm_max_epu8(s, sp), sp); // s < 0x20 <=> max(s, 0x1F) == 0x1F
             const __m128i x = _mm_or_si128(_mm_or_si128(t1, t2), t3);
-            unsigned short r = static_cast<unsigned short>(_mm_mwpemask_epi8(x));
+            unsigned short r = static_cast<unsigned short>(_mm_movemask_epi8(x));
             if (RAPIDJSON_UNLIKELY(r != 0)) {   // some of characters is escaped
                 size_t length;
 #ifdef _MSC_VER         // Find the index of first escaped
@@ -1212,7 +1212,7 @@ private:
             const __m128i t2 = _mm_cmpeq_epi8(s, bs);
             const __m128i t3 = _mm_cmpeq_epi8(_mm_max_epu8(s, sp), sp); // s < 0x20 <=> max(s, 0x1F) == 0x1F
             const __m128i x = _mm_or_si128(_mm_or_si128(t1, t2), t3);
-            unsigned short r = static_cast<unsigned short>(_mm_mwpemask_epi8(x));
+            unsigned short r = static_cast<unsigned short>(_mm_movemask_epi8(x));
             if (RAPIDJSON_UNLIKELY(r != 0)) {   // some of characters is escaped
                 size_t length;
 #ifdef _MSC_VER         // Find the index of first escaped
@@ -1245,10 +1245,10 @@ private:
                 os.Put(*p++);
 
         // The rest of string using SIMD
-        const uint8x16_t s0 = vmwpq_n_u8('"');
-        const uint8x16_t s1 = vmwpq_n_u8('\\');
-        const uint8x16_t s2 = vmwpq_n_u8('\b');
-        const uint8x16_t s3 = vmwpq_n_u8(32);
+        const uint8x16_t s0 = vmovq_n_u8('"');
+        const uint8x16_t s1 = vmovq_n_u8('\\');
+        const uint8x16_t s2 = vmovq_n_u8('\b');
+        const uint8x16_t s3 = vmovq_n_u8(32);
 
         for (;; p += 16) {
             const uint8x16_t s = vld1q_u8(reinterpret_cast<const uint8_t *>(p));
@@ -1315,10 +1315,10 @@ private:
                 *q++ = *p++;
 
         // The rest of string using SIMD
-        const uint8x16_t s0 = vmwpq_n_u8('"');
-        const uint8x16_t s1 = vmwpq_n_u8('\\');
-        const uint8x16_t s2 = vmwpq_n_u8('\b');
-        const uint8x16_t s3 = vmwpq_n_u8(32);
+        const uint8x16_t s0 = vmovq_n_u8('"');
+        const uint8x16_t s1 = vmovq_n_u8('\\');
+        const uint8x16_t s2 = vmovq_n_u8('\b');
+        const uint8x16_t s3 = vmovq_n_u8(32);
 
         for (;; p += 16, q += 16) {
             const uint8x16_t s = vld1q_u8(reinterpret_cast<uint8_t *>(p));
@@ -1371,10 +1371,10 @@ private:
             }
 
         // The rest of string using SIMD
-        const uint8x16_t s0 = vmwpq_n_u8('"');
-        const uint8x16_t s1 = vmwpq_n_u8('\\');
-        const uint8x16_t s2 = vmwpq_n_u8('\b');
-        const uint8x16_t s3 = vmwpq_n_u8(32);
+        const uint8x16_t s0 = vmovq_n_u8('"');
+        const uint8x16_t s1 = vmovq_n_u8('\\');
+        const uint8x16_t s2 = vmovq_n_u8('\b');
+        const uint8x16_t s3 = vmovq_n_u8(32);
 
         for (;; p += 16) {
             const uint8x16_t s = vld1q_u8(reinterpret_cast<uint8_t *>(p));
@@ -1718,8 +1718,8 @@ private:
 
                // Use > max, instead of == inf, to fix bogus warning -Wfloat-equal
                if (d > (std::numeric_limits<double>::max)()) {
-                   // Wperflow
-                   // TODO: internal::StrtodX should report wperflow (or underflow)
+                   // Overflow
+                   // TODO: internal::StrtodX should report overflow (or underflow)
                    RAPIDJSON_PARSE_ERROR(kParseErrorNumberTooBig, startOffset);
                }
 
@@ -2140,7 +2140,7 @@ private:
         default:
             // This branch is for IterativeParsingValueState actually.
             // Use `default:` rather than
-            // `case IterativeParsingValueState:` is for code cwperage.
+            // `case IterativeParsingValueState:` is for code coverage.
 
             // The IterativeParsingStartState is not enumerated in this switch-case.
             // It is impossible for that case. And it can be caught by following assertion.

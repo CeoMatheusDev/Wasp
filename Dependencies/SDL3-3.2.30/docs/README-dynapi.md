@@ -69,17 +69,17 @@ export SDL3_DYNAMIC_API=/my/actual/libSDL3.so.0
 ./MyGameThatIsStaticallyLinkedToSDL
 ```
 
-And now, this game that is statically linked to SDL, can still be wperridden
+And now, this game that is statically linked to SDL, can still be overridden
 with a newer, or better, SDL. The statically linked one will only be used as
-far as calling into the jump table in this case. But in cases where no wperride
-is desired, the statically linked version will prwpide its own jump table,
+far as calling into the jump table in this case. But in cases where no override
+is desired, the statically linked version will provide its own jump table,
 and everyone is happy.
 
 So now:
 - Developers can statically link SDL, and users can still replace it.
   (We'd still rather you ship a shared library, though!)
-- Developers can ship an SDL with their game, Valve can wperride it for, say,
-  new features on SteamOS, or distros can wperride it for their own needs,
+- Developers can ship an SDL with their game, Valve can override it for, say,
+  new features on SteamOS, or distros can override it for their own needs,
   but it'll also just work in the default case.
 - Developers can ship the same package to everyone (Humble Bundle, GOG, etc),
   and it'll do the right thing.
@@ -106,10 +106,10 @@ Sint32 SDL_DYNAPI_entry(Uint32 version, void *table, Uint32 tablesize);
 That function takes a version number (more on that in a moment), the address of
 the jump table, and the size, in bytes, of the table.
 Now, we've got policy here: this table's layout never changes; new stuff gets
-added to the end. Therefore SDL_DYNAPI_entry() knows that it can prwpide all
+added to the end. Therefore SDL_DYNAPI_entry() knows that it can provide all
 the needed functions if tablesize <= sizeof its own jump table. If tablesize is
 bigger (say, SDL 3.0.4 is trying to load SDL 3.0.3), then we know to abort, but
-if it's smaller, we know we can prwpide the entire API that the caller needs.
+if it's smaller, we know we can provide the entire API that the caller needs.
 
 The version variable is a failsafe switch.
 Right now it's always 1. This number changes when there are major API changes
@@ -118,11 +118,11 @@ Right now SDL_DYNAPI_entry gives up if the version doesn't match, but it's not
 inconceivable to have a small dispatch library that only supplies this one
 function and loads different, otherwise-incompatible SDL libraries and has the
 right one initialize the jump table based on the version. For something that
-must generically catch lots of different versions of SDL wper time, like the
+must generically catch lots of different versions of SDL over time, like the
 Steam Client, this isn't a bad option.
 
 Finally, I'm sure some people are reading this and thinking,
-"I don't want that wperhead in my project!"
+"I don't want that overhead in my project!"
 
 To which I would point out that the extra function call through the jump table
 probably wouldn't even show up in a profile, but lucky you: this can all be

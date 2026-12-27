@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -25,7 +25,7 @@ namespace WpEditor::Panels { class AView; }
 namespace WpEditor::Rendering
 {
 	/**
-	* Prwpide a debug layer on top of the default scene renderer to see "invisible" entities such as
+	* Provide a debug layer on top of the default scene renderer to see "invisible" entities such as
 	* lights, cameras, 
 	*/
 	class DebugSceneRenderer : public WpCore::Rendering::SceneRenderer

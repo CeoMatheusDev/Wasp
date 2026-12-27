@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -36,12 +36,12 @@ namespace physx
 		virtual ~PxgMemoryManager();
 
 		// PxsMemoryManager
-		virtual Cm::VirtualAllocatorCallback* getPinnedHostMemoryAllocator() PX_WPERRIDE
+		virtual Cm::VirtualAllocatorCallback* getPinnedHostMemoryAllocator() PX_OVERRIDE
 		{
 			return mPinnedHostMemoryAllocator;
 		}
 
-		virtual Cm::VirtualAllocatorCallback* getDeviceMemoryAllocator() PX_WPERRIDE
+		virtual Cm::VirtualAllocatorCallback* getDeviceMemoryAllocator() PX_OVERRIDE
 		{
 			return mDeviceMemoryAllocator;
 		}

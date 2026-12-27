@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -15,7 +15,7 @@ namespace physx
 namespace aos
 {
 
-// imprwped estimates
+// improved estimates
 #define VRECIPEQ recipq_newton<1>
 #define VRECIPE recip_newton<1>
 #define VRECIPSQRTEQ rsqrtq_newton<1>
@@ -96,36 +96,36 @@ namespace internalUnitNeonSimd
 PX_FORCE_INLINE PxU32 BAllTrue4_R(const BoolV a)
 {
 	const uint16x4_t dHigh = vget_high_u16(vreinterpretq_u16_u32(a));
-	const uint16x4_t dLow = vmwpn_u32(a);
+	const uint16x4_t dLow = vmovn_u32(a);
 	const uint16x8_t combined = vcombine_u16(dLow, dHigh);
-	const uint32x2_t finalReduce = vreinterpret_u32_u8(vmwpn_u16(combined));
+	const uint32x2_t finalReduce = vreinterpret_u32_u8(vmovn_u16(combined));
 	return PxU32(vget_lane_u32(finalReduce, 0) == 0xffffFFFF);
 }
 
 PX_FORCE_INLINE PxU32 BAllTrue3_R(const BoolV a)
 {
 	const uint16x4_t dHigh = vget_high_u16(vreinterpretq_u16_u32(a));
-	const uint16x4_t dLow = vmwpn_u32(a);
+	const uint16x4_t dLow = vmovn_u32(a);
 	const uint16x8_t combined = vcombine_u16(dLow, dHigh);
-	const uint32x2_t finalReduce = vreinterpret_u32_u8(vmwpn_u16(combined));
+	const uint32x2_t finalReduce = vreinterpret_u32_u8(vmovn_u16(combined));
 	return PxU32((vget_lane_u32(finalReduce, 0) & 0xffFFff) == 0xffFFff);
 }
 
 PX_FORCE_INLINE PxU32 BAnyTrue4_R(const BoolV a)
 {
 	const uint16x4_t dHigh = vget_high_u16(vreinterpretq_u16_u32(a));
-	const uint16x4_t dLow = vmwpn_u32(a);
+	const uint16x4_t dLow = vmovn_u32(a);
 	const uint16x8_t combined = vcombine_u16(dLow, dHigh);
-	const uint32x2_t finalReduce = vreinterpret_u32_u8(vmwpn_u16(combined));
+	const uint32x2_t finalReduce = vreinterpret_u32_u8(vmovn_u16(combined));
 	return PxU32(vget_lane_u32(finalReduce, 0) != 0x0);
 }
 
 PX_FORCE_INLINE PxU32 BAnyTrue3_R(const BoolV a)
 {
 	const uint16x4_t dHigh = vget_high_u16(vreinterpretq_u16_u32(a));
-	const uint16x4_t dLow = vmwpn_u32(a);
+	const uint16x4_t dLow = vmovn_u32(a);
 	const uint16x8_t combined = vcombine_u16(dLow, dHigh);
-	const uint32x2_t finalReduce = vreinterpret_u32_u8(vmwpn_u16(combined));
+	const uint32x2_t finalReduce = vreinterpret_u32_u8(vmovn_u16(combined));
 	return PxU32((vget_lane_u32(finalReduce, 0) & 0xffFFff) != 0);
 }
 }
@@ -1916,32 +1916,32 @@ PX_FORCE_INLINE Vec4V V4UnpackZW(const Vec4VArg a, const Vec4VArg b)
 
 PX_FORCE_INLINE Vec4V V4UnitW()
 {
-	const float32x2_t zeros = vreinterpret_f32_u32(vmwp_n_u32(0));
-	const float32x2_t ones = vmwp_n_f32(1.0f);
+	const float32x2_t zeros = vreinterpret_f32_u32(vmov_n_u32(0));
+	const float32x2_t ones = vmov_n_f32(1.0f);
 	const float32x2_t zo = vext_f32(zeros, ones, 1);
 	return vcombine_f32(zeros, zo);
 }
 
 PX_FORCE_INLINE Vec4V V4UnitX()
 {
-	const float32x2_t zeros = vreinterpret_f32_u32(vmwp_n_u32(0));
-	const float32x2_t ones = vmwp_n_f32(1.0f);
+	const float32x2_t zeros = vreinterpret_f32_u32(vmov_n_u32(0));
+	const float32x2_t ones = vmov_n_f32(1.0f);
 	const float32x2_t oz = vext_f32(ones, zeros, 1);
 	return vcombine_f32(oz, zeros);
 }
 
 PX_FORCE_INLINE Vec4V V4UnitY()
 {
-	const float32x2_t zeros = vreinterpret_f32_u32(vmwp_n_u32(0));
-	const float32x2_t ones = vmwp_n_f32(1.0f);
+	const float32x2_t zeros = vreinterpret_f32_u32(vmov_n_u32(0));
+	const float32x2_t ones = vmov_n_f32(1.0f);
 	const float32x2_t zo = vext_f32(zeros, ones, 1);
 	return vcombine_f32(zo, zeros);
 }
 
 PX_FORCE_INLINE Vec4V V4UnitZ()
 {
-	const float32x2_t zeros = vreinterpret_f32_u32(vmwp_n_u32(0));
-	const float32x2_t ones = vmwp_n_f32(1.0f);
+	const float32x2_t zeros = vreinterpret_f32_u32(vmov_n_u32(0));
+	const float32x2_t ones = vmov_n_f32(1.0f);
 	const float32x2_t oz = vext_f32(ones, zeros, 1);
 	return vcombine_f32(zeros, oz);
 }
@@ -2078,18 +2078,18 @@ PX_FORCE_INLINE Vec4V V4Perm(const Vec4V V)
 
 PX_FORCE_INLINE Vec4V V4Zero()
 {
-	return vreinterpretq_f32_u32(vmwpq_n_u32(0));
-	//	return vmwpq_n_f32(0.0f);
+	return vreinterpretq_f32_u32(vmovq_n_u32(0));
+	//	return vmovq_n_f32(0.0f);
 }
 
 PX_FORCE_INLINE Vec4V V4One()
 {
-	return vmwpq_n_f32(1.0f);
+	return vmovq_n_f32(1.0f);
 }
 
 PX_FORCE_INLINE Vec4V V4Eps()
 {
-	//	return vmwpq_n_f32(PX_EPS_REAL);
+	//	return vmovq_n_f32(PX_EPS_REAL);
 	return V4Load(PX_EPS_REAL);
 }
 
@@ -2516,52 +2516,52 @@ PX_FORCE_INLINE void V4Transpose(Vec4V& col0, Vec4V& col1, Vec4V& col2, Vec4V& c
 
 PX_FORCE_INLINE BoolV BFFFF()
 {
-	return vmwpq_n_u32(0);
+	return vmovq_n_u32(0);
 }
 
 PX_FORCE_INLINE BoolV BFFFT()
 {
-	const uint32x2_t zeros = vmwp_n_u32(0);
-	const uint32x2_t ones = vmwp_n_u32(0xffffFFFF);
+	const uint32x2_t zeros = vmov_n_u32(0);
+	const uint32x2_t ones = vmov_n_u32(0xffffFFFF);
 	const uint32x2_t zo = vext_u32(zeros, ones, 1);
 	return vcombine_u32(zeros, zo);
 }
 
 PX_FORCE_INLINE BoolV BFFTF()
 {
-	const uint32x2_t zeros = vmwp_n_u32(0);
-	const uint32x2_t ones = vmwp_n_u32(0xffffFFFF);
+	const uint32x2_t zeros = vmov_n_u32(0);
+	const uint32x2_t ones = vmov_n_u32(0xffffFFFF);
 	const uint32x2_t oz = vext_u32(ones, zeros, 1);
 	return vcombine_u32(zeros, oz);
 }
 
 PX_FORCE_INLINE BoolV BFFTT()
 {
-	const uint32x2_t zeros = vmwp_n_u32(0);
-	const uint32x2_t ones = vmwp_n_u32(0xffffFFFF);
+	const uint32x2_t zeros = vmov_n_u32(0);
+	const uint32x2_t ones = vmov_n_u32(0xffffFFFF);
 	return vcombine_u32(zeros, ones);
 }
 
 PX_FORCE_INLINE BoolV BFTFF()
 {
-	const uint32x2_t zeros = vmwp_n_u32(0);
-	const uint32x2_t ones = vmwp_n_u32(0xffffFFFF);
+	const uint32x2_t zeros = vmov_n_u32(0);
+	const uint32x2_t ones = vmov_n_u32(0xffffFFFF);
 	const uint32x2_t zo = vext_u32(zeros, ones, 1);
 	return vcombine_u32(zo, zeros);
 }
 
 PX_FORCE_INLINE BoolV BFTFT()
 {
-	const uint32x2_t zeros = vmwp_n_u32(0);
-	const uint32x2_t ones = vmwp_n_u32(0xffffFFFF);
+	const uint32x2_t zeros = vmov_n_u32(0);
+	const uint32x2_t ones = vmov_n_u32(0xffffFFFF);
 	const uint32x2_t zo = vext_u32(zeros, ones, 1);
 	return vcombine_u32(zo, zo);
 }
 
 PX_FORCE_INLINE BoolV BFTTF()
 {
-	const uint32x2_t zeros = vmwp_n_u32(0);
-	const uint32x2_t ones = vmwp_n_u32(0xffffFFFF);
+	const uint32x2_t zeros = vmov_n_u32(0);
+	const uint32x2_t ones = vmov_n_u32(0xffffFFFF);
 	const uint32x2_t zo = vext_u32(zeros, ones, 1);
 	const uint32x2_t oz = vext_u32(ones, zeros, 1);
 	return vcombine_u32(zo, oz);
@@ -2569,16 +2569,16 @@ PX_FORCE_INLINE BoolV BFTTF()
 
 PX_FORCE_INLINE BoolV BFTTT()
 {
-	const uint32x2_t zeros = vmwp_n_u32(0);
-	const uint32x2_t ones = vmwp_n_u32(0xffffFFFF);
+	const uint32x2_t zeros = vmov_n_u32(0);
+	const uint32x2_t ones = vmov_n_u32(0xffffFFFF);
 	const uint32x2_t zo = vext_u32(zeros, ones, 1);
 	return vcombine_u32(zo, ones);
 }
 
 PX_FORCE_INLINE BoolV BTFFF()
 {
-	const uint32x2_t zeros = vmwp_n_u32(0);
-	const uint32x2_t ones = vmwp_n_u32(0xffffFFFF);
+	const uint32x2_t zeros = vmov_n_u32(0);
+	const uint32x2_t ones = vmov_n_u32(0xffffFFFF);
 	// const uint32x2_t zo = vext_u32(zeros, ones, 1);
 	const uint32x2_t oz = vext_u32(ones, zeros, 1);
 	return vcombine_u32(oz, zeros);
@@ -2586,8 +2586,8 @@ PX_FORCE_INLINE BoolV BTFFF()
 
 PX_FORCE_INLINE BoolV BTFFT()
 {
-	const uint32x2_t zeros = vmwp_n_u32(0);
-	const uint32x2_t ones = vmwp_n_u32(0xffffFFFF);
+	const uint32x2_t zeros = vmov_n_u32(0);
+	const uint32x2_t ones = vmov_n_u32(0xffffFFFF);
 	const uint32x2_t zo = vext_u32(zeros, ones, 1);
 	const uint32x2_t oz = vext_u32(ones, zeros, 1);
 	return vcombine_u32(oz, zo);
@@ -2595,46 +2595,46 @@ PX_FORCE_INLINE BoolV BTFFT()
 
 PX_FORCE_INLINE BoolV BTFTF()
 {
-	const uint32x2_t zeros = vmwp_n_u32(0);
-	const uint32x2_t ones = vmwp_n_u32(0xffffFFFF);
+	const uint32x2_t zeros = vmov_n_u32(0);
+	const uint32x2_t ones = vmov_n_u32(0xffffFFFF);
 	const uint32x2_t oz = vext_u32(ones, zeros, 1);
 	return vcombine_u32(oz, oz);
 }
 
 PX_FORCE_INLINE BoolV BTFTT()
 {
-	const uint32x2_t zeros = vmwp_n_u32(0);
-	const uint32x2_t ones = vmwp_n_u32(0xffffFFFF);
+	const uint32x2_t zeros = vmov_n_u32(0);
+	const uint32x2_t ones = vmov_n_u32(0xffffFFFF);
 	const uint32x2_t oz = vext_u32(ones, zeros, 1);
 	return vcombine_u32(oz, ones);
 }
 
 PX_FORCE_INLINE BoolV BTTFF()
 {
-	const uint32x2_t zeros = vmwp_n_u32(0);
-	const uint32x2_t ones = vmwp_n_u32(0xffffFFFF);
+	const uint32x2_t zeros = vmov_n_u32(0);
+	const uint32x2_t ones = vmov_n_u32(0xffffFFFF);
 	return vcombine_u32(ones, zeros);
 }
 
 PX_FORCE_INLINE BoolV BTTFT()
 {
-	const uint32x2_t zeros = vmwp_n_u32(0);
-	const uint32x2_t ones = vmwp_n_u32(0xffffFFFF);
+	const uint32x2_t zeros = vmov_n_u32(0);
+	const uint32x2_t ones = vmov_n_u32(0xffffFFFF);
 	const uint32x2_t zo = vext_u32(zeros, ones, 1);
 	return vcombine_u32(ones, zo);
 }
 
 PX_FORCE_INLINE BoolV BTTTF()
 {
-	const uint32x2_t zeros = vmwp_n_u32(0);
-	const uint32x2_t ones = vmwp_n_u32(0xffffFFFF);
+	const uint32x2_t zeros = vmov_n_u32(0);
+	const uint32x2_t ones = vmov_n_u32(0xffffFFFF);
 	const uint32x2_t oz = vext_u32(ones, zeros, 1);
 	return vcombine_u32(ones, oz);
 }
 
 PX_FORCE_INLINE BoolV BTTTT()
 {
-	return vmwpq_n_u32(0xffffFFFF);
+	return vmovq_n_u32(0xffffFFFF);
 }
 
 PX_FORCE_INLINE BoolV BXMask()
@@ -2724,44 +2724,44 @@ PX_FORCE_INLINE BoolV BOr(const BoolV a, const BoolV b)
 
 PX_FORCE_INLINE BoolV BAllTrue4(const BoolV a)
 {
-	const uint32x2_t allTrue = vmwp_n_u32(0xffffFFFF);
+	const uint32x2_t allTrue = vmov_n_u32(0xffffFFFF);
 	const uint16x4_t dHigh = vget_high_u16(vreinterpretq_u16_u32(a));
-	const uint16x4_t dLow = vmwpn_u32(a);
+	const uint16x4_t dLow = vmovn_u32(a);
 	uint16x8_t combined = vcombine_u16(dLow, dHigh);
-	const uint32x2_t finalReduce = vreinterpret_u32_u8(vmwpn_u16(combined));
+	const uint32x2_t finalReduce = vreinterpret_u32_u8(vmovn_u16(combined));
 	const uint32x2_t result = vceq_u32(finalReduce, allTrue);
 	return vdupq_lane_u32(result, 0);
 }
 
 PX_FORCE_INLINE BoolV BAnyTrue4(const BoolV a)
 {
-	const uint32x2_t allTrue = vmwp_n_u32(0xffffFFFF);
+	const uint32x2_t allTrue = vmov_n_u32(0xffffFFFF);
 	const uint16x4_t dHigh = vget_high_u16(vreinterpretq_u16_u32(a));
-	const uint16x4_t dLow = vmwpn_u32(a);
+	const uint16x4_t dLow = vmovn_u32(a);
 	uint16x8_t combined = vcombine_u16(dLow, dHigh);
-	const uint32x2_t finalReduce = vreinterpret_u32_u8(vmwpn_u16(combined));
+	const uint32x2_t finalReduce = vreinterpret_u32_u8(vmovn_u16(combined));
 	const uint32x2_t result = vtst_u32(finalReduce, allTrue);
 	return vdupq_lane_u32(result, 0);
 }
 
 PX_FORCE_INLINE BoolV BAllTrue3(const BoolV a)
 {
-	const uint32x2_t allTrue3 = vmwp_n_u32(0x00ffFFFF);
+	const uint32x2_t allTrue3 = vmov_n_u32(0x00ffFFFF);
 	const uint16x4_t dHigh = vget_high_u16(vreinterpretq_u16_u32(a));
-	const uint16x4_t dLow = vmwpn_u32(a);
+	const uint16x4_t dLow = vmovn_u32(a);
 	uint16x8_t combined = vcombine_u16(dLow, dHigh);
-	const uint32x2_t finalReduce = vreinterpret_u32_u8(vmwpn_u16(combined));
+	const uint32x2_t finalReduce = vreinterpret_u32_u8(vmovn_u16(combined));
 	const uint32x2_t result = vceq_u32(vand_u32(finalReduce, allTrue3), allTrue3);
 	return vdupq_lane_u32(result, 0);
 }
 
 PX_FORCE_INLINE BoolV BAnyTrue3(const BoolV a)
 {
-	const uint32x2_t allTrue3 = vmwp_n_u32(0x00ffFFFF);
+	const uint32x2_t allTrue3 = vmov_n_u32(0x00ffFFFF);
 	const uint16x4_t dHigh = vget_high_u16(vreinterpretq_u16_u32(a));
-	const uint16x4_t dLow = vmwpn_u32(a);
+	const uint16x4_t dLow = vmovn_u32(a);
 	uint16x8_t combined = vcombine_u16(dLow, dHigh);
-	const uint32x2_t finalReduce = vreinterpret_u32_u8(vmwpn_u16(combined));
+	const uint32x2_t finalReduce = vreinterpret_u32_u8(vmovn_u16(combined));
 	const uint32x2_t result = vtst_u32(vand_u32(finalReduce, allTrue3), allTrue3);
 	return vdupq_lane_u32(result, 0);
 }
@@ -2842,7 +2842,7 @@ PX_FORCE_INLINE Mat33V M33Scale(const Mat33V& a, const FloatV& b)
 
 PX_FORCE_INLINE Mat33V M33Inverse(const Mat33V& a)
 {
-	const float32x2_t zeros = vreinterpret_f32_u32(vmwp_n_u32(0));
+	const float32x2_t zeros = vreinterpret_f32_u32(vmov_n_u32(0));
 	const BoolV btttf = BTTTF();
 
 	const Vec3V cross01 = V3Cross(a.col0, a.col1);
@@ -3044,9 +3044,9 @@ PX_FORCE_INLINE Mat44V M44Inverse(const Mat44V& a)
 	float32x4_t row0, row1, row2, row3;
 	float32x4_t det, tmp1;
 
-	tmp1 = vmwpq_n_f32(0.0f);
-	row1 = vmwpq_n_f32(0.0f);
-	row3 = vmwpq_n_f32(0.0f);
+	tmp1 = vmovq_n_f32(0.0f);
+	row1 = vmovq_n_f32(0.0f);
+	row3 = vmovq_n_f32(0.0f);
 
 	row0 = a.col0;
 	row1 = vextq_f32(a.col1, a.col1, 2);
@@ -3127,7 +3127,7 @@ PX_FORCE_INLINE Vec4V V4LoadXYZW(PxF32 x, PxF32 y, PxF32 z, PxF32 w)
 /*
 PX_FORCE_INLINE VecU16V V4U32PK(VecU32V a, VecU32V b)
 {
-    return vcombine_u16(vqmwpn_u32(a), vqmwpn_u32(b));
+    return vcombine_u16(vqmovn_u32(a), vqmovn_u32(b));
 }
 */
 

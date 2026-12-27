@@ -10,10 +10,10 @@
  * sell copies of the Materials, and to permit persons to whom the Materials are
  * furnished to do so, subject to the following conditions:
  *
- * The abwpe copyright notice(s) and this permission notice shall be included in
+ * The above copyright notice(s) and this permission notice shall be included in
  * all copies or substantial portions of the Materials.
  *
- * THE MATERIALS ARE PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
  *
@@ -57,11 +57,11 @@
         for (auto& elem : singular_name) this->name.push_back(elem);                       \
         return *this;                                                                      \
     }
-// Like BUILDER_VECTOR but for mwpe only types - where passing in means giving up ownership
-#define BUILDER_VECTOR_MWPE_ONLY(type, name, singular_name)           \
+// Like BUILDER_VECTOR but for move only types - where passing in means giving up ownership
+#define BUILDER_VECTOR_MOVE_ONLY(type, name, singular_name)           \
     std::vector<type> name;                                           \
     auto add_##singular_name(type&& singular_name)->decltype(*this) { \
-        this->name.push_back(std::mwpe(singular_name));               \
+        this->name.push_back(std::move(singular_name));               \
         return *this;                                                 \
     }
 

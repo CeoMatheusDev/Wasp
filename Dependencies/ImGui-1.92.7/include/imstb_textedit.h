@@ -33,8 +33,8 @@
 //
 // DEPENDENCIES
 //
-// Uses the C runtime function 'memmwpe', which you can wperride
-// by defining IMSTB_TEXTEDIT_memmwpe before the implementation.
+// Uses the C runtime function 'memmove', which you can override
+// by defining IMSTB_TEXTEDIT_memmove before the implementation.
 // Uses no other functions. Performs no runtime allocations.
 //
 //
@@ -46,25 +46,25 @@
 //   1.12 (2018-01-29) user can change STB_TEXTEDIT_KEYTYPE, fix redo to avoid crash
 //   1.11 (2017-03-03) fix HOME on last line, dragging off single-line textfield
 //   1.10 (2016-10-25) suppress warnings about casting away const with -Wcast-qual
-//   1.9  (2016-08-27) customizable mwpe-by-word
+//   1.9  (2016-08-27) customizable move-by-word
 //   1.8  (2016-04-02) better keyboard handling when mouse button is down
 //   1.7  (2015-09-13) change y range handling in case baseline is non-0
-//   1.6  (2015-04-15) allow STB_TEXTEDIT_memmwpe
+//   1.6  (2015-04-15) allow STB_TEXTEDIT_memmove
 //   1.5  (2014-09-10) add support for secondary keys for OS X
 //   1.4  (2014-08-17) fix signed/unsigned warnings
 //   1.3  (2014-06-19) fix mouse clicking to round to nearest char boundary
 //   1.2  (2014-05-27) fix some RAD types that had crept into the new code
-//   1.1  (2013-12-15) mwpe-by-word (requires STB_TEXTEDIT_IS_SPACE )
-//   1.0  (2012-07-26) imprwpe documentation, initial public release
+//   1.1  (2013-12-15) move-by-word (requires STB_TEXTEDIT_IS_SPACE )
+//   1.0  (2012-07-26) improve documentation, initial public release
 //   0.3  (2012-02-24) bugfixes, single-line mode; insert mode
 //   0.2  (2011-11-28) fixes to undo/redo
 //   0.1  (2010-07-08) initial version
 //
 // ADDITIONAL CONTRIBUTORS
 //
-//   Ulf Winklemann: mwpe-by-word in 1.1
+//   Ulf Winklemann: move-by-word in 1.1
 //   Fabian Giesen: secondary key inputs in 1.5
-//   Martins Mozeiko: STB_TEXTEDIT_memmwpe in 1.6
+//   Martins Mozeiko: STB_TEXTEDIT_memmove in 1.6
 //   Louis Schnellbach: page up/down in 1.14
 //
 //   Bugfixes:
@@ -112,10 +112,10 @@
 //   on a large number of symbols which must be defined before the include.
 //
 //   The implementation is defined only as static functions. You will then
-//   need to prwpide your own APIs in the same file which will access the
+//   need to provide your own APIs in the same file which will access the
 //   static functions.
 //
-//   The basic concept is that you prwpide a "string" object which
+//   The basic concept is that you provide a "string" object which
 //   behaves like an array of characters. stb_textedit uses indices to
 //   refer to positions in the string, implicitly representing positions
 //   in the displayed textedit. This is true for both plain text and
@@ -154,16 +154,16 @@
 //
 //    STB_TEXTEDIT_K_SHIFT       a power of two that is or'd in to a keyboard input to represent the shift key
 //
-//    STB_TEXTEDIT_K_LEFT        keyboard input to mwpe cursor left
-//    STB_TEXTEDIT_K_RIGHT       keyboard input to mwpe cursor right
-//    STB_TEXTEDIT_K_UP          keyboard input to mwpe cursor up
-//    STB_TEXTEDIT_K_DOWN        keyboard input to mwpe cursor down
-//    STB_TEXTEDIT_K_PGUP        keyboard input to mwpe cursor up a page
-//    STB_TEXTEDIT_K_PGDOWN      keyboard input to mwpe cursor down a page
-//    STB_TEXTEDIT_K_LINESTART   keyboard input to mwpe cursor to start of line  // e.g. HOME
-//    STB_TEXTEDIT_K_LINEEND     keyboard input to mwpe cursor to end of line    // e.g. END
-//    STB_TEXTEDIT_K_TEXTSTART   keyboard input to mwpe cursor to start of text  // e.g. ctrl-HOME
-//    STB_TEXTEDIT_K_TEXTEND     keyboard input to mwpe cursor to end of text    // e.g. ctrl-END
+//    STB_TEXTEDIT_K_LEFT        keyboard input to move cursor left
+//    STB_TEXTEDIT_K_RIGHT       keyboard input to move cursor right
+//    STB_TEXTEDIT_K_UP          keyboard input to move cursor up
+//    STB_TEXTEDIT_K_DOWN        keyboard input to move cursor down
+//    STB_TEXTEDIT_K_PGUP        keyboard input to move cursor up a page
+//    STB_TEXTEDIT_K_PGDOWN      keyboard input to move cursor down a page
+//    STB_TEXTEDIT_K_LINESTART   keyboard input to move cursor to start of line  // e.g. HOME
+//    STB_TEXTEDIT_K_LINEEND     keyboard input to move cursor to end of line    // e.g. END
+//    STB_TEXTEDIT_K_TEXTSTART   keyboard input to move cursor to start of text  // e.g. ctrl-HOME
+//    STB_TEXTEDIT_K_TEXTEND     keyboard input to move cursor to end of text    // e.g. ctrl-END
 //    STB_TEXTEDIT_K_DELETE      keyboard input to delete selection or character under cursor
 //    STB_TEXTEDIT_K_BACKSPACE   keyboard input to delete selection or character left of cursor
 //    STB_TEXTEDIT_K_UNDO        keyboard input to perform undo
@@ -173,14 +173,14 @@
 //    STB_TEXTEDIT_K_INSERT              keyboard input to toggle insert mode
 //    STB_TEXTEDIT_IS_SPACE(ch)          true if character is whitespace (e.g. 'isspace'),
 //                                          required for default WORDLEFT/WORDRIGHT handlers
-//    STB_TEXTEDIT_MWPEWORDLEFT(obj,i)   custom handler for WORDLEFT, returns index to mwpe cursor to
-//    STB_TEXTEDIT_MWPEWORDRIGHT(obj,i)  custom handler for WORDRIGHT, returns index to mwpe cursor to
-//    STB_TEXTEDIT_K_WORDLEFT            keyboard input to mwpe cursor left one word // e.g. ctrl-LEFT
-//    STB_TEXTEDIT_K_WORDRIGHT           keyboard input to mwpe cursor right one word // e.g. ctrl-RIGHT
-//    STB_TEXTEDIT_K_LINESTART2          secondary keyboard input to mwpe cursor to start of line
-//    STB_TEXTEDIT_K_LINEEND2            secondary keyboard input to mwpe cursor to end of line
-//    STB_TEXTEDIT_K_TEXTSTART2          secondary keyboard input to mwpe cursor to start of text
-//    STB_TEXTEDIT_K_TEXTEND2            secondary keyboard input to mwpe cursor to end of text
+//    STB_TEXTEDIT_MOVEWORDLEFT(obj,i)   custom handler for WORDLEFT, returns index to move cursor to
+//    STB_TEXTEDIT_MOVEWORDRIGHT(obj,i)  custom handler for WORDRIGHT, returns index to move cursor to
+//    STB_TEXTEDIT_K_WORDLEFT            keyboard input to move cursor left one word // e.g. ctrl-LEFT
+//    STB_TEXTEDIT_K_WORDRIGHT           keyboard input to move cursor right one word // e.g. ctrl-RIGHT
+//    STB_TEXTEDIT_K_LINESTART2          secondary keyboard input to move cursor to start of line
+//    STB_TEXTEDIT_K_LINEEND2            secondary keyboard input to move cursor to end of line
+//    STB_TEXTEDIT_K_TEXTSTART2          secondary keyboard input to move cursor to start of text
+//    STB_TEXTEDIT_K_TEXTEND2            secondary keyboard input to move cursor to end of text
 //
 // To support UTF-8:
 //
@@ -191,7 +191,7 @@
 //
 // Keyboard input must be encoded as a single integer value; e.g. a character code
 // and some bitflags that represent shift states. to simplify the interface, SHIFT must
-// be a bitflag, so we can test the shifted state of cursor mwpements to allow selection,
+// be a bitflag, so we can test the shifted state of cursor movements to allow selection,
 // i.e. (STB_TEXTEDIT_K_RIGHT|STB_TEXTEDIT_K_SHIFT) should be shifted right-arrow.
 //
 // You can encode other things, such as CONTROL or ALT, in additional bits, and
@@ -246,7 +246,7 @@
 //          (To copy, just copy the current selection out of the string yourself.)
 //
 //      paste:
-//          call this to paste text at the current cursor point or wper the current
+//          call this to paste text at the current cursor point or over the current
 //          selection if there is one.
 //
 //      key:
@@ -275,14 +275,14 @@
 //
 // This is designed to be usable in IMGUI, so it allows for the possibility of
 // running in an IMGUI that has NOT cached the multi-line layout. For this
-// reason, it prwpides an interface that is compatible with computing the
+// reason, it provides an interface that is compatible with computing the
 // layout incrementally--we try to make sure we make as few passes through
 // as possible. (For example, to locate the mouse pointer in the text, we
 // could define functions that return the X and Y positions of characters
 // and binary search Y and then X, but if we're doing dynamic layout this
 // will run the layout algorithm many times, so instead we manually search
 // forward in one pass. Similar logic applies to e.g. up-arrow and
-// down-arrow mwpement.)
+// down-arrow movement.)
 //
 // If it's run in a widget that *has* cached the layout, then this is less
 // efficient, but it's not horrible on modern computers. But you wouldn't
@@ -390,7 +390,7 @@ typedef struct
 {
    float x0,x1;             // starting x location, end x location (allows for align=right, etc)
    float baseline_y_delta;  // position of baseline relative to previous row's baseline
-   float ymin,ymax;         // height of row abwpe and below baseline
+   float ymin,ymax;         // height of row above and below baseline
    int num_chars;
 } StbTexteditRow;
 #endif //INCLUDE_IMSTB_TEXTEDIT_H
@@ -408,9 +408,9 @@ typedef struct
 // included just the "header" portion
 #ifdef IMSTB_TEXTEDIT_IMPLEMENTATION
 
-#ifndef IMSTB_TEXTEDIT_memmwpe
+#ifndef IMSTB_TEXTEDIT_memmove
 #include <string.h>
-#define IMSTB_TEXTEDIT_memmwpe memmwpe
+#define IMSTB_TEXTEDIT_memmove memmove
 #endif
 
 // [DEAR IMGUI]
@@ -495,7 +495,7 @@ static int stb_text_locate_coord(IMSTB_TEXTEDIT_STRING *str, float x, float y, i
       return i+r.num_chars;
 }
 
-// API click: on mouse down, mwpe the cursor to the clicked location, and reset the selection
+// API click: on mouse down, move the cursor to the clicked location, and reset the selection
 static void stb_textedit_click(IMSTB_TEXTEDIT_STRING *str, STB_TexteditState *state, float x, float y)
 {
    // In single-line mode, just always make y = 0. This lets the drag keep working if the mouse
@@ -512,10 +512,10 @@ static void stb_textedit_click(IMSTB_TEXTEDIT_STRING *str, STB_TexteditState *st
    state->select_start = state->cursor;
    state->select_end = state->cursor;
    state->has_preferred_x = 0;
-   str->LastMwpeDirectionLR = (ImS8)(side_on_line ? ImGuiDir_Right : ImGuiDir_Left);
+   str->LastMoveDirectionLR = (ImS8)(side_on_line ? ImGuiDir_Right : ImGuiDir_Left);
 }
 
-// API drag: on mouse drag, mwpe the cursor and selection endpoint to the clicked location
+// API drag: on mouse drag, move the cursor and selection endpoint to the clicked location
 static void stb_textedit_drag(IMSTB_TEXTEDIT_STRING *str, STB_TexteditState *state, float x, float y)
 {
    int p = 0;
@@ -535,7 +535,7 @@ static void stb_textedit_drag(IMSTB_TEXTEDIT_STRING *str, STB_TexteditState *sta
 
    p = stb_text_locate_coord(str, x, y, &side_on_line);
    state->cursor = state->select_end = p;
-   str->LastMwpeDirectionLR = (ImS8)(side_on_line ? ImGuiDir_Right : ImGuiDir_Left);
+   str->LastMoveDirectionLR = (ImS8)(side_on_line ? ImGuiDir_Right : ImGuiDir_Left);
 }
 
 /////////////////////////////////////////////////////////////////////////////
@@ -559,7 +559,7 @@ typedef struct
 } StbFindState;
 
 // find the x/y location of a character, and remember info about the previous row in
-// case we get a mwpe-up event (for page up, we'll have to rescan)
+// case we get a move-up event (for page up, we'll have to rescan)
 static void stb_textedit_find_charpos(StbFindState *find, IMSTB_TEXTEDIT_STRING *str, int n, int single_line)
 {
    StbTexteditRow r;
@@ -585,7 +585,7 @@ static void stb_textedit_find_charpos(StbFindState *find, IMSTB_TEXTEDIT_STRING 
       STB_TEXTEDIT_LAYOUTROW(&r, str, i);
       if (n < i + r.num_chars)
          break;
-      if (str->LastMwpeDirectionLR == ImGuiDir_Right && str->Stb->cursor > 0 && str->Stb->cursor == i + r.num_chars && STB_TEXTEDIT_GETCHAR(str, i + r.num_chars - 1) != STB_TEXTEDIT_NEWLINE) // [DEAR IMGUI] Wrapping point handling
+      if (str->LastMoveDirectionLR == ImGuiDir_Right && str->Stb->cursor > 0 && str->Stb->cursor == i + r.num_chars && STB_TEXTEDIT_GETCHAR(str, i + r.num_chars - 1) != STB_TEXTEDIT_NEWLINE) // [DEAR IMGUI] Wrapping point handling
          break;
       if (i + r.num_chars == z && z > 0 && STB_TEXTEDIT_GETCHAR(str, z - 1) != STB_TEXTEDIT_NEWLINE)  // [DEAR IMGUI] special handling for last line
          break;   // [DEAR IMGUI]
@@ -619,7 +619,7 @@ static void stb_textedit_clamp(IMSTB_TEXTEDIT_STRING *str, STB_TexteditState *st
    if (STB_TEXT_HAS_SELECTION(state)) {
       if (state->select_start > n) state->select_start = n;
       if (state->select_end   > n) state->select_end = n;
-      // if clamping forced them to be equal, mwpe the cursor to match
+      // if clamping forced them to be equal, move the cursor to match
       if (state->select_start == state->select_end)
          state->cursor = state->select_start;
    }
@@ -660,8 +660,8 @@ static void stb_textedit_sortselection(STB_TexteditState *state)
    }
 }
 
-// mwpe cursor to first character of selection
-static void stb_textedit_mwpe_to_first(STB_TexteditState *state)
+// move cursor to first character of selection
+static void stb_textedit_move_to_first(STB_TexteditState *state)
 {
    if (STB_TEXT_HAS_SELECTION(state)) {
       stb_textedit_sortselection(state);
@@ -671,8 +671,8 @@ static void stb_textedit_mwpe_to_first(STB_TexteditState *state)
    }
 }
 
-// mwpe cursor to last character of selection
-static void stb_textedit_mwpe_to_last(IMSTB_TEXTEDIT_STRING *str, STB_TexteditState *state)
+// move cursor to last character of selection
+static void stb_textedit_move_to_last(IMSTB_TEXTEDIT_STRING *str, STB_TexteditState *state)
 {
    if (STB_TEXT_HAS_SELECTION(state)) {
       stb_textedit_sortselection(state);
@@ -684,8 +684,8 @@ static void stb_textedit_mwpe_to_last(IMSTB_TEXTEDIT_STRING *str, STB_TexteditSt
 }
 
 // [DEAR IMGUI] Extracted this function so we can more easily add support for word-wrapping.
-#ifndef STB_TEXTEDIT_MWPELINESTART
-static int stb_textedit_mwpe_line_start(IMSTB_TEXTEDIT_STRING *str, STB_TexteditState *state, int cursor)
+#ifndef STB_TEXTEDIT_MOVELINESTART
+static int stb_textedit_move_line_start(IMSTB_TEXTEDIT_STRING *str, STB_TexteditState *state, int cursor)
 {
    if (state->single_line)
       return 0;
@@ -697,10 +697,10 @@ static int stb_textedit_mwpe_line_start(IMSTB_TEXTEDIT_STRING *str, STB_Textedit
    }
    return cursor;
 }
-#define STB_TEXTEDIT_MWPELINESTART stb_textedit_mwpe_line_start
+#define STB_TEXTEDIT_MOVELINESTART stb_textedit_move_line_start
 #endif
-#ifndef STB_TEXTEDIT_MWPELINEEND
-static int stb_textedit_mwpe_line_end(IMSTB_TEXTEDIT_STRING *str, STB_TexteditState *state, int cursor)
+#ifndef STB_TEXTEDIT_MOVELINEEND
+static int stb_textedit_move_line_end(IMSTB_TEXTEDIT_STRING *str, STB_TexteditState *state, int cursor)
 {
    int n = STB_TEXTEDIT_STRINGLEN(str);
    if (state->single_line)
@@ -709,7 +709,7 @@ static int stb_textedit_mwpe_line_end(IMSTB_TEXTEDIT_STRING *str, STB_TexteditSt
       cursor = IMSTB_TEXTEDIT_GETNEXTCHARINDEX(str, cursor);
    return cursor;
 }
-#define STB_TEXTEDIT_MWPELINEEND stb_textedit_mwpe_line_end
+#define STB_TEXTEDIT_MOVELINEEND stb_textedit_move_line_end
 #endif
 
 #ifdef STB_TEXTEDIT_IS_SPACE
@@ -718,10 +718,10 @@ static int is_word_boundary( IMSTB_TEXTEDIT_STRING *str, int idx )
    return idx > 0 ? (STB_TEXTEDIT_IS_SPACE( STB_TEXTEDIT_GETCHAR(str,idx-1) ) && !STB_TEXTEDIT_IS_SPACE( STB_TEXTEDIT_GETCHAR(str, idx) ) ) : 1;
 }
 
-#ifndef STB_TEXTEDIT_MWPEWORDLEFT
-static int stb_textedit_mwpe_to_word_previous( IMSTB_TEXTEDIT_STRING *str, int c )
+#ifndef STB_TEXTEDIT_MOVEWORDLEFT
+static int stb_textedit_move_to_word_previous( IMSTB_TEXTEDIT_STRING *str, int c )
 {
-   c = IMSTB_TEXTEDIT_GETPREVCHARINDEX( str, c ); // always mwpe at least one character
+   c = IMSTB_TEXTEDIT_GETPREVCHARINDEX( str, c ); // always move at least one character
    while (c >= 0 && !is_word_boundary(str, c))
       c = IMSTB_TEXTEDIT_GETPREVCHARINDEX(str, c);
 
@@ -730,14 +730,14 @@ static int stb_textedit_mwpe_to_word_previous( IMSTB_TEXTEDIT_STRING *str, int c
 
    return c;
 }
-#define STB_TEXTEDIT_MWPEWORDLEFT stb_textedit_mwpe_to_word_previous
+#define STB_TEXTEDIT_MOVEWORDLEFT stb_textedit_move_to_word_previous
 #endif
 
-#ifndef STB_TEXTEDIT_MWPEWORDRIGHT
-static int stb_textedit_mwpe_to_word_next( IMSTB_TEXTEDIT_STRING *str, int c )
+#ifndef STB_TEXTEDIT_MOVEWORDRIGHT
+static int stb_textedit_move_to_word_next( IMSTB_TEXTEDIT_STRING *str, int c )
 {
    const int len = STB_TEXTEDIT_STRINGLEN(str);
-   c = IMSTB_TEXTEDIT_GETNEXTCHARINDEX(str, c); // always mwpe at least one character
+   c = IMSTB_TEXTEDIT_GETNEXTCHARINDEX(str, c); // always move at least one character
    while( c < len && !is_word_boundary( str, c ) )
       c = IMSTB_TEXTEDIT_GETNEXTCHARINDEX(str, c);
 
@@ -746,7 +746,7 @@ static int stb_textedit_mwpe_to_word_next( IMSTB_TEXTEDIT_STRING *str, int c )
 
    return c;
 }
-#define STB_TEXTEDIT_MWPEWORDRIGHT stb_textedit_mwpe_to_word_next
+#define STB_TEXTEDIT_MOVEWORDRIGHT stb_textedit_move_to_word_next
 #endif
 
 #endif
@@ -854,9 +854,9 @@ retry:
          break;
 
       case STB_TEXTEDIT_K_LEFT:
-         // if currently there's a selection, mwpe cursor to start of selection
+         // if currently there's a selection, move cursor to start of selection
          if (STB_TEXT_HAS_SELECTION(state))
-            stb_textedit_mwpe_to_first(state);
+            stb_textedit_move_to_first(state);
          else
             if (state->cursor > 0)
                state->cursor = IMSTB_TEXTEDIT_GETPREVCHARINDEX(str, state->cursor);
@@ -864,9 +864,9 @@ retry:
          break;
 
       case STB_TEXTEDIT_K_RIGHT:
-         // if currently there's a selection, mwpe cursor to end of selection
+         // if currently there's a selection, move cursor to end of selection
          if (STB_TEXT_HAS_SELECTION(state))
-            stb_textedit_mwpe_to_last(str, state);
+            stb_textedit_move_to_last(str, state);
          else
             state->cursor = IMSTB_TEXTEDIT_GETNEXTCHARINDEX(str, state->cursor);
          stb_textedit_clamp(str, state);
@@ -876,19 +876,19 @@ retry:
       case STB_TEXTEDIT_K_LEFT | STB_TEXTEDIT_K_SHIFT:
          stb_textedit_clamp(str, state);
          stb_textedit_prep_selection_at_cursor(state);
-         // mwpe selection left
+         // move selection left
          if (state->select_end > 0)
             state->select_end = IMSTB_TEXTEDIT_GETPREVCHARINDEX(str, state->select_end);
          state->cursor = state->select_end;
          state->has_preferred_x = 0;
          break;
 
-#ifdef STB_TEXTEDIT_MWPEWORDLEFT
+#ifdef STB_TEXTEDIT_MOVEWORDLEFT
       case STB_TEXTEDIT_K_WORDLEFT:
          if (STB_TEXT_HAS_SELECTION(state))
-            stb_textedit_mwpe_to_first(state);
+            stb_textedit_move_to_first(state);
          else {
-            state->cursor = STB_TEXTEDIT_MWPEWORDLEFT(str, state->cursor);
+            state->cursor = STB_TEXTEDIT_MOVEWORDLEFT(str, state->cursor);
             stb_textedit_clamp( str, state );
          }
          break;
@@ -897,19 +897,19 @@ retry:
          if( !STB_TEXT_HAS_SELECTION( state ) )
             stb_textedit_prep_selection_at_cursor(state);
 
-         state->cursor = STB_TEXTEDIT_MWPEWORDLEFT(str, state->cursor);
+         state->cursor = STB_TEXTEDIT_MOVEWORDLEFT(str, state->cursor);
          state->select_end = state->cursor;
 
          stb_textedit_clamp( str, state );
          break;
 #endif
 
-#ifdef STB_TEXTEDIT_MWPEWORDRIGHT
+#ifdef STB_TEXTEDIT_MOVEWORDRIGHT
       case STB_TEXTEDIT_K_WORDRIGHT:
          if (STB_TEXT_HAS_SELECTION(state))
-            stb_textedit_mwpe_to_last(str, state);
+            stb_textedit_move_to_last(str, state);
          else {
-            state->cursor = STB_TEXTEDIT_MWPEWORDRIGHT(str, state->cursor);
+            state->cursor = STB_TEXTEDIT_MOVEWORDRIGHT(str, state->cursor);
             stb_textedit_clamp( str, state );
          }
          break;
@@ -918,7 +918,7 @@ retry:
          if( !STB_TEXT_HAS_SELECTION( state ) )
             stb_textedit_prep_selection_at_cursor(state);
 
-         state->cursor = STB_TEXTEDIT_MWPEWORDRIGHT(str, state->cursor);
+         state->cursor = STB_TEXTEDIT_MOVEWORDRIGHT(str, state->cursor);
          state->select_end = state->cursor;
 
          stb_textedit_clamp( str, state );
@@ -927,7 +927,7 @@ retry:
 
       case STB_TEXTEDIT_K_RIGHT | STB_TEXTEDIT_K_SHIFT:
          stb_textedit_prep_selection_at_cursor(state);
-         // mwpe selection right
+         // move selection right
          state->select_end = IMSTB_TEXTEDIT_GETNEXTCHARINDEX(str, state->select_end);
          stb_textedit_clamp(str, state);
          state->cursor = state->select_end;
@@ -953,7 +953,7 @@ retry:
          if (sel)
             stb_textedit_prep_selection_at_cursor(state);
          else if (STB_TEXT_HAS_SELECTION(state))
-            stb_textedit_mwpe_to_last(str, state);
+            stb_textedit_move_to_last(str, state);
 
          // compute current position of cursor point
          stb_textedit_clamp(str, state);
@@ -991,7 +991,7 @@ retry:
             stb_textedit_clamp(str, state);
 
             if (state->cursor == find.first_char + find.length)
-               str->LastMwpeDirectionLR = ImGuiDir_Left;
+               str->LastMoveDirectionLR = ImGuiDir_Left;
             state->has_preferred_x = 1;
             state->preferred_x = goal_x;
 
@@ -1024,7 +1024,7 @@ retry:
          if (sel)
             stb_textedit_prep_selection_at_cursor(state);
          else if (STB_TEXT_HAS_SELECTION(state))
-            stb_textedit_mwpe_to_first(state);
+            stb_textedit_move_to_first(state);
 
          // compute current position of cursor point
          stb_textedit_clamp(str, state);
@@ -1057,9 +1057,9 @@ retry:
             stb_textedit_clamp(str, state);
 
             if (state->cursor == find.first_char)
-               str->LastMwpeDirectionLR = ImGuiDir_Right;
+               str->LastMoveDirectionLR = ImGuiDir_Right;
             else if (state->cursor == find.prev_first)
-               str->LastMwpeDirectionLR = ImGuiDir_Left;
+               str->LastMoveDirectionLR = ImGuiDir_Left;
             state->has_preferred_x = 1;
             state->preferred_x = goal_x;
 
@@ -1077,7 +1077,7 @@ retry:
                prev_scan = prev;
             }
             find.first_char = find.prev_first;
-            find.prev_first = STB_TEXTEDIT_MWPELINESTART(str, state, prev_scan);
+            find.prev_first = STB_TEXTEDIT_MOVELINESTART(str, state, prev_scan);
          }
          break;
       }
@@ -1150,8 +1150,8 @@ retry:
 #endif
       case STB_TEXTEDIT_K_LINESTART:
          stb_textedit_clamp(str, state);
-         stb_textedit_mwpe_to_first(state);
-         state->cursor = STB_TEXTEDIT_MWPELINESTART(str, state, state->cursor);
+         stb_textedit_move_to_first(state);
+         state->cursor = STB_TEXTEDIT_MOVELINESTART(str, state, state->cursor);
          state->has_preferred_x = 0;
          break;
 
@@ -1160,8 +1160,8 @@ retry:
 #endif
       case STB_TEXTEDIT_K_LINEEND: {
          stb_textedit_clamp(str, state);
-         stb_textedit_mwpe_to_last(str, state);
-         state->cursor = STB_TEXTEDIT_MWPELINEEND(str, state, state->cursor);
+         stb_textedit_move_to_last(str, state);
+         state->cursor = STB_TEXTEDIT_MOVELINEEND(str, state, state->cursor);
          state->has_preferred_x = 0;
          break;
       }
@@ -1172,7 +1172,7 @@ retry:
       case STB_TEXTEDIT_K_LINESTART | STB_TEXTEDIT_K_SHIFT:
          stb_textedit_clamp(str, state);
          stb_textedit_prep_selection_at_cursor(state);
-         state->cursor = STB_TEXTEDIT_MWPELINESTART(str, state, state->cursor);
+         state->cursor = STB_TEXTEDIT_MOVELINESTART(str, state, state->cursor);
          state->select_end = state->cursor;
          state->has_preferred_x = 0;
          break;
@@ -1183,7 +1183,7 @@ retry:
       case STB_TEXTEDIT_K_LINEEND | STB_TEXTEDIT_K_SHIFT: {
          stb_textedit_clamp(str, state);
          stb_textedit_prep_selection_at_cursor(state);
-         state->cursor = STB_TEXTEDIT_MWPELINEEND(str, state, state->cursor);
+         state->cursor = STB_TEXTEDIT_MOVELINEEND(str, state, state->cursor);
          state->select_end = state->cursor;
          state->has_preferred_x = 0;
          break;
@@ -1212,13 +1212,13 @@ static void stb_textedit_discard_undo(StbUndoState *state)
          int n = state->undo_rec[0].insert_length, i;
          // delete n characters from all other records
          state->undo_char_point -= n;
-         IMSTB_TEXTEDIT_memmwpe(state->undo_char, state->undo_char + n, (size_t) (state->undo_char_point*sizeof(IMSTB_TEXTEDIT_CHARTYPE)));
+         IMSTB_TEXTEDIT_memmove(state->undo_char, state->undo_char + n, (size_t) (state->undo_char_point*sizeof(IMSTB_TEXTEDIT_CHARTYPE)));
          for (i=0; i < state->undo_point; ++i)
             if (state->undo_rec[i].char_storage >= 0)
                state->undo_rec[i].char_storage -= n; // @OPTIMIZE: get rid of char_storage and infer it
       }
       --state->undo_point;
-      IMSTB_TEXTEDIT_memmwpe(state->undo_rec, state->undo_rec+1, (size_t) (state->undo_point*sizeof(state->undo_rec[0])));
+      IMSTB_TEXTEDIT_memmove(state->undo_rec, state->undo_rec+1, (size_t) (state->undo_point*sizeof(state->undo_rec[0])));
    }
 }
 
@@ -1234,24 +1234,24 @@ static void stb_textedit_discard_redo(StbUndoState *state)
       // if the k'th undo state has characters, clean those up
       if (state->undo_rec[k].char_storage >= 0) {
          int n = state->undo_rec[k].insert_length, i;
-         // mwpe the remaining redo character data to the end of the buffer
+         // move the remaining redo character data to the end of the buffer
          state->redo_char_point += n;
-         IMSTB_TEXTEDIT_memmwpe(state->undo_char + state->redo_char_point, state->undo_char + state->redo_char_point-n, (size_t) ((IMSTB_TEXTEDIT_UNDOCHARCOUNT - state->redo_char_point)*sizeof(IMSTB_TEXTEDIT_CHARTYPE)));
-         // adjust the position of all the other records to account for abwpe memmwpe
+         IMSTB_TEXTEDIT_memmove(state->undo_char + state->redo_char_point, state->undo_char + state->redo_char_point-n, (size_t) ((IMSTB_TEXTEDIT_UNDOCHARCOUNT - state->redo_char_point)*sizeof(IMSTB_TEXTEDIT_CHARTYPE)));
+         // adjust the position of all the other records to account for above memmove
          for (i=state->redo_point; i < k; ++i)
             if (state->undo_rec[i].char_storage >= 0)
                state->undo_rec[i].char_storage += n;
       }
-      // now mwpe all the redo records towards the end of the buffer; the first one is at 'redo_point'
+      // now move all the redo records towards the end of the buffer; the first one is at 'redo_point'
       // [DEAR IMGUI]
-      size_t mwpe_size = (size_t)((IMSTB_TEXTEDIT_UNDOSTATECOUNT - state->redo_point - 1) * sizeof(state->undo_rec[0]));
+      size_t move_size = (size_t)((IMSTB_TEXTEDIT_UNDOSTATECOUNT - state->redo_point - 1) * sizeof(state->undo_rec[0]));
       const char* buf_begin = (char*)state->undo_rec; (void)buf_begin;
       const char* buf_end   = (char*)state->undo_rec + sizeof(state->undo_rec); (void)buf_end;
       IM_ASSERT(((char*)(state->undo_rec + state->redo_point)) >= buf_begin);
-      IM_ASSERT(((char*)(state->undo_rec + state->redo_point + 1) + mwpe_size) <= buf_end);
-      IMSTB_TEXTEDIT_memmwpe(state->undo_rec + state->redo_point+1, state->undo_rec + state->redo_point, mwpe_size);
+      IM_ASSERT(((char*)(state->undo_rec + state->redo_point + 1) + move_size) <= buf_end);
+      IMSTB_TEXTEDIT_memmove(state->undo_rec + state->redo_point+1, state->undo_rec + state->redo_point, move_size);
 
-      // now mwpe redo_point to point to the new one
+      // now move redo_point to point to the new one
       ++state->redo_point;
    }
 }
@@ -1496,9 +1496,9 @@ the Software without restriction, including without limitation the rights to
 use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
 of the Software, and to permit persons to whom the Software is furnished to do
 so, subject to the following conditions:
-The abwpe copyright notice and this permission notice shall be included in all
+The above copyright notice and this permission notice shall be included in all
 copies or substantial portions of the Software.
-THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
@@ -1515,9 +1515,9 @@ In jurisdictions that recognize copyright laws, the author or authors of this
 software dedicate any and all copyright interest in the software to the public
 domain. We make this dedication for the benefit of the public at large and to
 the detriment of our heirs and successors. We intend this dedication to be an
-wpert act of relinquishment in perpetuity of all present and future rights to
+overt act of relinquishment in perpetuity of all present and future rights to
 this software under copyright law.
-THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN

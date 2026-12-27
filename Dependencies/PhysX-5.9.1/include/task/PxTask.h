@@ -33,7 +33,7 @@ public:
     virtual void        run() = 0;
 
     /**
-     * \brief Return a user-prwpided task name for profiling purposes.
+     * \brief Return a user-provided task name for profiling purposes.
      *
      * It does not have to be unique, but unique names are helpful.
 	 *
@@ -44,7 +44,7 @@ public:
     //! \brief Implemented by derived implementation classes
     virtual void		addReference() = 0;
     //! \brief Implemented by derived implementation classes
-    virtual void		remwpeReference() = 0;
+    virtual void		removeReference() = 0;
 	//! \brief Implemented by derived implementation classes
 	virtual int32_t		getReference() const = 0;
 
@@ -52,7 +52,7 @@ public:
 	 *
 	 * A task may assume in its release() method that the task system no longer holds 
 	 * references to it - so it may safely run its destructor, recycle itself, etc.
-	 * prwpided no additional user references to the task exist
+	 * provided no additional user references to the task exist
 	 */
     virtual void		release() = 0;
 
@@ -103,7 +103,7 @@ public:
 	virtual ~PxTask() {}
 
     //! \brief Release method implementation
-    virtual void release() PX_WPERRIDE
+    virtual void release() PX_OVERRIDE
 	{
 		PX_ASSERT(mTm);
 
@@ -131,9 +131,9 @@ public:
 
     /**
      * \brief Manually increment this task's reference count. The task will
-     * not be allowed to run until remwpeReference() is called.
+     * not be allowed to run until removeReference() is called.
      */
-    virtual void addReference() PX_WPERRIDE
+    virtual void addReference() PX_OVERRIDE
 	{
 		PX_ASSERT(mTm);
 		mTm->addReference(mTaskID);
@@ -143,7 +143,7 @@ public:
      * \brief Manually decrement this task's reference count. If the reference
      * count reaches zero, the task will be dispatched.
      */
-    virtual void remwpeReference() PX_WPERRIDE
+    virtual void removeReference() PX_OVERRIDE
 	{
 		PX_ASSERT(mTm);
 		mTm->decrReference(mTaskID);
@@ -152,7 +152,7 @@ public:
 	/** 
 	 * \brief Return the ref-count for this task 
 	 */
-	virtual int32_t getReference() const PX_WPERRIDE
+	virtual int32_t getReference() const PX_OVERRIDE
 	{
 		return mTm->getReference(mTaskID);
 	}
@@ -229,7 +229,7 @@ public:
     /**
      * \brief Initialize this task and specify the task that will have its ref count decremented on completion.
      *
-     * This wperload of setContinuation() queries the PxTaskManager from the continuation
+     * This overload of setContinuation() queries the PxTaskManager from the continuation
      * task, which cannot be NULL.
 	 * \param[in] c The task to be executed after this task has finished running
 	 */
@@ -259,22 +259,22 @@ public:
      * \brief Manually decrement this task's reference count. If the reference
      * count reaches zero, the task will be dispatched.
      */
-	virtual void remwpeReference() PX_WPERRIDE
+	virtual void removeReference() PX_OVERRIDE
 	{
 		mTm->decrReference(*this);
 	}
 
 	/** \brief Return the ref-count for this task */
-	virtual int32_t getReference() const PX_WPERRIDE
+	virtual int32_t getReference() const PX_OVERRIDE
 	{
 		return mRefCount;
 	}
 
     /**
      * \brief Manually increment this task's reference count. The task will
-     * not be allowed to run until remwpeReference() is called.
+     * not be allowed to run until removeReference() is called.
      */
-	virtual void addReference() PX_WPERRIDE
+	virtual void addReference() PX_OVERRIDE
 	{
 		mTm->addReference(*this);
 	}
@@ -284,10 +284,10 @@ public:
      *
      * Decrements the continuation task's reference count, if specified.
      */
-	virtual void release() PX_WPERRIDE
+	virtual void release() PX_OVERRIDE
 	{
 		if(mCont)
-			mCont->remwpeReference();
+			mCont->removeReference();
 	}
 
 protected:

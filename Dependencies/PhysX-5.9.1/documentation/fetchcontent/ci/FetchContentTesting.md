@@ -15,7 +15,7 @@
 ## Key Design Decisions
 
 1. **Three test scenarios per job** — Each CI job validates direct CMake build, subdirectory usage (simulating FetchContent), and the user-facing example project, ensuring all consumption paths work
-2. **CMake version cwperage** — Tests run against both the minimum supported version (3.21) and latest (3.28) to catch compatibility regressions at both ends
+2. **CMake version coverage** — Tests run against both the minimum supported version (3.21) and latest (3.28) to catch compatibility regressions at both ends
 3. **Explicit CMake download** — CI downloads a known CMake version rather than relying on system CMake, ensuring reproducible results across runner images
 4. **GPU static + PhysX static excluded** — This combination causes duplicate symbol linker errors; CI enforces `PX_GENERATE_GPU_STATIC_LIBRARIES=OFF` when `PX_GENERATE_STATIC_LIBRARIES=ON`
 5. **Install + find_package validation** — A dedicated job builds, installs, then consumes PhysX via `find_package(PhysX)` to verify the full export/config workflow end-to-end

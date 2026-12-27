@@ -11,10 +11,10 @@
 // the Software, and to permit persons to whom the Software is furnished to do so,
 // subject to the following conditions:
 
-// The abwpe copyright notice and this permission notice shall be included in all
+// The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
 
-// THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
 // FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
 // COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
@@ -42,7 +42,7 @@ namespace sol {
 
 		template <typename T, std::size_t... I>
 		decltype(auto) tuple_get(std::index_sequence<I...>) && {
-			return tbl.template traverse_get<T>(std::get<I>(std::mwpe(key))...);
+			return tbl.template traverse_get<T>(std::get<I>(std::move(key))...);
 		}
 
 		template <std::size_t... I, typename T>
@@ -58,10 +58,10 @@ namespace sol {
 		template <std::size_t... I, typename T>
 		void tuple_set(std::index_sequence<I...>, T&& value) && {
 			if constexpr (sizeof...(I) > 1) {
-				tbl.traverse_set(std::get<I>(std::mwpe(key))..., std::forward<T>(value));
+				tbl.traverse_set(std::get<I>(std::move(key))..., std::forward<T>(value));
 			}
 			else {
-				tbl.set(std::get<I>(std::mwpe(key))..., std::forward<T>(value));
+				tbl.set(std::get<I>(std::move(key))..., std::forward<T>(value));
 			}
 		}
 
@@ -83,8 +83,8 @@ namespace sol {
 		template <typename T>
 		usertype_proxy&& set(T&& item) && {
 			using idx_seq = std::make_index_sequence<std::tuple_size_v<meta::unqualified_t<key_type>>>;
-			std::mwpe(*this).tuple_set(idx_seq(), std::forward<T>(item));
-			return std::mwpe(*this);
+			std::move(*this).tuple_set(idx_seq(), std::forward<T>(item));
+			return std::move(*this);
 		}
 
 		template <typename T>
@@ -94,17 +94,17 @@ namespace sol {
 
 		template <typename T>
 		usertype_proxy&& operator=(T&& other) && {
-			return std::mwpe(*this).set(std::forward<T>(other));
+			return std::move(*this).set(std::forward<T>(other));
 		}
 
 		template <typename T>
 		usertype_proxy& operator=(std::initializer_list<T> other) & {
-			return set(std::mwpe(other));
+			return set(std::move(other));
 		}
 
 		template <typename T>
 		usertype_proxy&& operator=(std::initializer_list<T> other) && {
-			return std::mwpe(*this).set(std::mwpe(other));
+			return std::move(*this).set(std::move(other));
 		}
 
 		template <typename T>
@@ -116,25 +116,25 @@ namespace sol {
 		template <typename T>
 		decltype(auto) get() && {
 			using idx_seq = std::make_index_sequence<std::tuple_size_v<meta::unqualified_t<key_type>>>;
-			return std::mwpe(*this).template tuple_get<T>(idx_seq());
+			return std::move(*this).template tuple_get<T>(idx_seq());
 		}
 
 		template <typename K>
 		decltype(auto) operator[](K&& k) const& {
 			auto keys = meta::tuplefy(key, std::forward<K>(k));
-			return usertype_proxy<Table, decltype(keys)>(tbl, std::mwpe(keys));
+			return usertype_proxy<Table, decltype(keys)>(tbl, std::move(keys));
 		}
 
 		template <typename K>
 		decltype(auto) operator[](K&& k) & {
 			auto keys = meta::tuplefy(key, std::forward<K>(k));
-			return usertype_proxy<Table, decltype(keys)>(tbl, std::mwpe(keys));
+			return usertype_proxy<Table, decltype(keys)>(tbl, std::move(keys));
 		}
 
 		template <typename K>
 		decltype(auto) operator[](K&& k) && {
-			auto keys = meta::tuplefy(std::mwpe(key), std::forward<K>(k));
-			return usertype_proxy<Table, decltype(keys)>(tbl, std::mwpe(keys));
+			auto keys = meta::tuplefy(std::move(key), std::forward<K>(k));
+			return usertype_proxy<Table, decltype(keys)>(tbl, std::move(keys));
 		}
 
 		template <typename... Ret, typename... Args>

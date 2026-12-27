@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -19,11 +19,11 @@ namespace physx
 #define BP_FILTERING_TYPE_MASK		7
 
 	/*
-	\brief AABBManager volumes with the same filter group value are guaranteed never to generate an wperlap pair.
-	\note To ensure that static pairs never wperlap, add static shapes with eSTATICS.
-	The value eDYNAMICS_BASE prwpides a minimum recommended group value for dynamic shapes.
+	\brief AABBManager volumes with the same filter group value are guaranteed never to generate an overlap pair.
+	\note To ensure that static pairs never overlap, add static shapes with eSTATICS.
+	The value eDYNAMICS_BASE provides a minimum recommended group value for dynamic shapes.
 	If dynamics shapes are assigned group values greater than or equal to eDYNAMICS_BASE then
-	they are allowed to generate broadphase wperlaps with statics, and other dynamic shapes prwpided 
+	they are allowed to generate broadphase overlaps with statics, and other dynamic shapes provided 
 	they have different group values.
 	\see AABBManager::createVolume
 	*/

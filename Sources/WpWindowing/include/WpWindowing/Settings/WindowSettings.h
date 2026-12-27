@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -103,7 +103,7 @@ namespace WpWindowing::Settings
 		bool maximized = false;
 
 		/**
-		* Specifies whether the windowed mode window will be floating abwpe other regular windows, also called topmost or always-on-top.
+		* Specifies whether the windowed mode window will be floating above other regular windows, also called topmost or always-on-top.
 		* This is intended primarily for debugging purposes and cannot be used to implement proper full screen windows. This hint is
 		* ignored for full screen windows.
 		*/
@@ -137,7 +137,7 @@ namespace WpWindowing::Settings
 		Cursor::ECursorShape cursorShape = Cursor::ECursorShape::ARROW;
 
 		/**
-		* @deprecated MSAA sample count of the (remwped) OpenGL context.
+		* @deprecated MSAA sample count of the (removed) OpenGL context.
 		* Kept for compatibility with existing project settings files: it is
 		* currently ignored (see DeviceSettings::samples).
 		*/

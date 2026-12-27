@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -74,7 +74,7 @@ static void VIRTUAL_FreeHWData(joystick_hwdata *hwdata)
         hwdata->desc.Cleanup(hwdata->desc.userdata);
     }
 
-    // Remwpe hwdata from SDL-global list
+    // Remove hwdata from SDL-global list
     for (cur = g_VJoys; cur; prev = cur, cur = cur->next) {
         if (hwdata == cur) {
             if (prev) {
@@ -334,7 +334,7 @@ bool SDL_JoystickDetachVirtualInner(SDL_JoystickID instance_id)
         return SDL_SetError("Virtual joystick data not found");
     }
     VIRTUAL_FreeHWData(hwdata);
-    SDL_PrivateJoystickRemwped(instance_id);
+    SDL_PrivateJoystickRemoved(instance_id);
     return true;
 }
 
@@ -507,7 +507,7 @@ static void VIRTUAL_JoystickDetect(void)
 
 static bool VIRTUAL_JoystickIsDevicePresent(Uint16 vendor_id, Uint16 product_id, Uint16 version, const char *name)
 {
-    // We don't wperride any other drivers... or do we?
+    // We don't override any other drivers... or do we?
     return false;
 }
 

@@ -9,14 +9,14 @@
 
     Permission to use, copy, modify, distribute, and sell this
     software and its documentation for any purpose is hereby granted
-    without fee, prwpided that the abwpe copyright notice appear in
+    without fee, provided that the above copyright notice appear in
     all copies and that both that copyright notice and this permission
     notice appear in supporting documentation, and that the name of
     the copyright holders not be used in advertising or publicity
     pertaining to distribution of the software without specific,
     written prior permission.  The copyright holders make no
     representations about the suitability of this software for any
-    purpose.  It is prwpided "as is" without express or implied
+    purpose.  It is provided "as is" without express or implied
     warranty.
 
     THE COPYRIGHT HOLDERS DISCLAIM ALL WARRANTIES WITH REGARD TO THIS
@@ -43,14 +43,14 @@
     Backward incompatible changes are done by bumping the version number in
     the protocol and interface names and resetting the interface version.
     Once the protocol is to be declared stable, the 'z' prefix and the
-    version number in the protocol and interface names are remwped and the
+    version number in the protocol and interface names are removed and the
     interface version number is reset.
   </description>
 
   <interface name="zwp_text_input_v3" version="1">
     <description summary="text input">
       The zwp_text_input_v3 interface represents text input and input methods
-      associated with a seat. It prwpides enter/leave events to follow the
+      associated with a seat. It provides enter/leave events to follow the
       text input focus for a seat.
 
       Requests are used to enable/disable the text-input object and set
@@ -63,10 +63,10 @@
       point to the first byte of a code point or to the end of the buffer.
       Lengths must be measured between two valid indices.
 
-      Focus mwping throughout surfaces will result in the emission of
+      Focus moving throughout surfaces will result in the emission of
       zwp_text_input_v3.enter and zwp_text_input_v3.leave events. The focused
       surface must commit zwp_text_input_v3.enable and
-      zwp_text_input_v3.disable requests as the keyboard focus mwpes across
+      zwp_text_input_v3.disable requests as the keyboard focus moves across
       editable and non-editable elements of the UI. Those two requests are not
       expected to be paired with each other, the compositor must be able to
       handle consecutive series of the same request.
@@ -182,7 +182,7 @@
         Whenever the client detects an external change in text, cursor, or
         anchor posision, it must issue this request to the compositor. This
         request is intended to give the input method a chance to update the
-        preedit text in an appropriate way, e.g. by remwping it when the user
+        preedit text in an appropriate way, e.g. by removing it when the user
         starts typing with a keyboard.
 
         cause describes the source of the change.
@@ -344,7 +344,7 @@
       <description summary="pre-edit">
         Notify when a new composing text (pre-edit) should be set at the
         current cursor position. Any previously set composing text must be
-        remwped. Any previously existing selected text must be remwped.
+        removed. Any previously existing selected text must be removed.
 
         The argument text contains the pre-edit string buffer.
 

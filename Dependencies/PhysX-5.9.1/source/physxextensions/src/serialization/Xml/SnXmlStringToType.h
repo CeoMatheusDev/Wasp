@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -92,7 +92,7 @@ namespace physx { namespace Sn {
 	}
 
 	// copy the source data to the dest buffer until the first whitespace is encountered.
-	// Do not wperflow the buffer based on the bufferLen prwpided.
+	// Do not overflow the buffer based on the bufferLen provided.
 	// Advance the input 'ioData' pointer so that it sits just at the next whitespace
 	PX_INLINE void nullTerminateWhite(const char*& ioData,char *buffer,PxU32 bufferLen)
 	{

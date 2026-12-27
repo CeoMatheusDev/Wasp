@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -52,14 +52,14 @@ const NpArticulationReducedCoordinate* NpOmniPvdSimulationControllerCallbacks::c
 
 #define SET_RIGID_DYNAMIC_ATTRIBUTES_WITH_RESET(rigids, dataVec, gpuIndices, nbElements, npScene, resetAttributeFunction, PxActorType, DataVecType, attribute) \
 { \
-	NpOmniPvdSceneClient& wpdClient = npScene.getSceneWpdClientInternal(); \
+	NpOmniPvdSceneClient& ovdClient = npScene.getSceneOvdClientInternal(); \
 	DataVecType* dataVecCasted = (DataVecType*)dataVec; \
 	OMNI_PVD_WRITE_SCOPE_BEGIN(pvdWriter, pvdRegData) \
 	for (PxU32 i = 0; i < nbElements; i++) \
 	{ \
 		const PxRigidDynamic* ridiDynamic = castPxsRigidBodyToPxRigidDynamic(rigids[gpuIndices[i]]); \
 		OMNI_PVD_SET_EXPLICIT(pvdWriter, pvdRegData, OMNI_PVD_CONTEXT_HANDLE, PxActorType, attribute, *ridiDynamic, dataVecCasted[i]); \
-		wpdClient.resetAttributeFunction(ridiDynamic); \
+		ovdClient.resetAttributeFunction(ridiDynamic); \
 	} \
 	OMNI_PVD_WRITE_SCOPE_END \
 }
@@ -123,7 +123,7 @@ void NpOmniPvdSimulationControllerCallbacks::setDofOffsetVec(PxArray<PxU32>& dof
 void NpOmniPvdSimulationControllerCallbacks::streamJointValues(const PxArticulationGPUAPIWriteType::Enum dataType, const Dy::FeatherstoneArticulation* const * articulations, PxReal* realsDataVec, const PxArticulationGPUIndex* nodeIndices,
 	PxU32 nbArticulations, PxU32 maxLinks, PxU32 maxSubElementsInBlock)
 {
-	NpOmniPvdSceneClient& wpdClient = mNpScene.getSceneWpdClientInternal();
+	NpOmniPvdSceneClient& ovdClient = mNpScene.getSceneOvdClientInternal();
 	mDofStarts.resizeUninitialized(maxLinks);
 	OMNI_PVD_WRITE_SCOPE_BEGIN(pvdWriter, pvdRegData)
 	for (PxU32 artId = 0; artId < nbArticulations; artId++)
@@ -131,7 +131,7 @@ void NpOmniPvdSimulationControllerCallbacks::streamJointValues(const PxArticulat
 		const NpArticulationReducedCoordinate* npArticulation = castFeatherstoneToNpArticulation(articulations[nodeIndices[artId]]);		
 		if (dataType==PxArticulationGPUAPIWriteType::eJOINT_FORCE)
 		{
-			wpdClient.addArticulationJointsForceReset(static_cast<const PxArticulationReducedCoordinate*>(npArticulation));
+			ovdClient.addArticulationJointsForceReset(static_cast<const PxArticulationReducedCoordinate*>(npArticulation));
 		}
 		PxReal* realsForArticulation = &realsDataVec[ artId * maxSubElementsInBlock ];
 		const PxU32 nbLinks = npArticulation->getNbLinks();
@@ -194,13 +194,13 @@ void NpOmniPvdSimulationControllerCallbacks::streamJointValues(const PxArticulat
 
 #define SET_ARTICULATION_LINK_ATTRIBUTES(articulations, dataVec, nbrSubElementsPerBlock, npScene, linkAttributeResetFunction, PxActorType, DataVecType, attribute) \
 { \
-	NpOmniPvdSceneClient& wpdClient = npScene.getSceneWpdClientInternal(); \
+	NpOmniPvdSceneClient& ovdClient = npScene.getSceneOvdClientInternal(); \
 	OMNI_PVD_WRITE_SCOPE_BEGIN(pvdWriter, pvdRegData) \
 	DataVecType* dataVecCasted = (DataVecType*)dataVec; \
 	for (PxU32 artId = 0; artId < nbElements; artId++) \
 	{ \
 		const NpArticulationReducedCoordinate* npArticulation = castFeatherstoneToNpArticulation(articulations[nodeIndices[artId]]); \
-		wpdClient.linkAttributeResetFunction(static_cast<const PxArticulationReducedCoordinate*>(npArticulation)); \
+		ovdClient.linkAttributeResetFunction(static_cast<const PxArticulationReducedCoordinate*>(npArticulation)); \
 		DataVecType* attribData = &dataVecCasted[ artId * nbrSubElementsPerBlock ]; \
 		const PxU32 nbLinks = npArticulation->getNbLinks(); \
 		const NpArticulationLink* const * npLinks = npArticulation->getLinks(); \
@@ -216,7 +216,7 @@ void NpOmniPvdSimulationControllerCallbacks::streamJointValues(const PxArticulat
 } 
 
 // The nodeIndices are expected to be remapped from gpuIndices to nodeIndices before this function is called
-// The remapping is done in PxgArticulationCore::wpdArticulationCallback
+// The remapping is done in PxgArticulationCore::ovdArticulationCallback
 void NpOmniPvdSimulationControllerCallbacks::processArticulationSet(const Dy::FeatherstoneArticulation* const *articulations, const void* dataVec, const PxArticulationGPUIndex* nodeIndices, PxArticulationGPUAPIWriteType::Enum dataType, PxU32 nbElements,
 		PxU32 maxLinks, PxU32 maxDofs, PxU32 maxFixedTendons, PxU32 maxTendonJoints, PxU32 maxSpatialTendons, PxU32 maxSpatialTendonAttachments)
 {

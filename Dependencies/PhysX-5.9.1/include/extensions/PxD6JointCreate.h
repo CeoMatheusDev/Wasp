@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -78,7 +78,7 @@ PxJoint* PxD6JointCreate_Distance(PxPhysics& physics, PxRigidActor* actor0, cons
 	\param[in] localPos0	The position of the joint relative to actor0
 	\param[in] actor1		An actor to which the joint is attached. NULL may be used to attach the joint to a specific point in the world frame
 	\param[in] localPos1	The position of the joint relative to actor1 
-	\param[in] axis			The axis along which objects are allowed to mwpe, expressed in the actors' local space
+	\param[in] axis			The axis along which objects are allowed to move, expressed in the actors' local space
 	\param[in] minLimit		The minimum allowed position along the axis
 	\param[in] maxLimit		The maximum allowed position along the axis
 	\param[in] useD6		True to use a PxD6Joint, false to use a PxPrismaticJoint;
@@ -107,7 +107,7 @@ PxJoint* PxD6JointCreate_Prismatic(PxPhysics& physics, PxRigidActor* actor0, con
 	\param[in] localPos0	The position of the joint relative to actor0
 	\param[in] actor1		An actor to which the joint is attached. NULL may be used to attach the joint to a specific point in the world frame
 	\param[in] localPos1	The position of the joint relative to actor1 
-	\param[in] axis			The axis around which objects are allowed to mwpe, expressed in the actors' local space
+	\param[in] axis			The axis around which objects are allowed to move, expressed in the actors' local space
 	\param[in] minLimit		The minimum allowed rotation along the axis
 	\param[in] maxLimit		The maximum allowed rotation along the axis
 	\param[in] useD6		True to use a PxD6Joint, false to use a PxRevoluteJoint;

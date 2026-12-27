@@ -6,7 +6,7 @@
 ; * For conditions of distribution and use, see copyright notice in zlib.h
 ; *
 ; * Copyright (C) 2003 Chris Anderson <christop@charm.net>
-; * Please use the copyright conditions abwpe.
+; * Please use the copyright conditions above.
 ; *
 ; * Mar-13-2003 -- Most of this is derived from inffast.S which is derived from
 ; * the gcc -S output of zlib-1.2.0/inffast.c.  Zlib-1.2.0 is in beta release at
@@ -171,8 +171,8 @@ _inflate_fast proc near
 
 
 
-	mwp  esi, [esp+88]
-	mwp  edi, [esi+28]
+	mov  esi, [esp+88]
+	mov  edi, [esi+28]
 
 
 
@@ -180,18 +180,18 @@ _inflate_fast proc near
 
 
 
-	mwp  edx, [esi+4]
-	mwp  eax, [esi+0]
+	mov  edx, [esi+4]
+	mov  eax, [esi+0]
 
 	add  edx,eax
 	sub  edx,11
 
-	mwp  [esp+44],eax
-	mwp  [esp+20],edx
+	mov  [esp+44],eax
+	mov  [esp+20],edx
 
-	mwp  ebp, [esp+92]
-	mwp  ecx, [esi+16]
-	mwp  ebx, [esi+12]
+	mov  ebp, [esp+92]
+	mov  ecx, [esi+16]
+	mov  ebx, [esi+12]
 
 	sub  ebp,ecx
 	neg  ebp
@@ -200,55 +200,55 @@ _inflate_fast proc near
 	sub  ecx,257
 	add  ecx,ebx
 
-	mwp  [esp+60],ebx
-	mwp  [esp+40],ebp
-	mwp  [esp+16],ecx
+	mov  [esp+60],ebx
+	mov  [esp+40],ebp
+	mov  [esp+16],ecx
 ; 285 "inffast.S"
-	mwp  eax, [edi+lencode_state]
-	mwp  ecx, [edi+distcode_state]
+	mov  eax, [edi+lencode_state]
+	mov  ecx, [edi+distcode_state]
 
-	mwp  [esp+8],eax
-	mwp  [esp+12],ecx
+	mov  [esp+8],eax
+	mov  [esp+12],ecx
 
-	mwp  eax,1
-	mwp  ecx, [edi+lenbits_state]
+	mov  eax,1
+	mov  ecx, [edi+lenbits_state]
 	shl  eax,cl
 	dec  eax
-	mwp  [esp+0],eax
+	mov  [esp+0],eax
 
-	mwp  eax,1
-	mwp  ecx, [edi+distbits_state]
+	mov  eax,1
+	mov  ecx, [edi+distbits_state]
 	shl  eax,cl
 	dec  eax
-	mwp  [esp+4],eax
+	mov  [esp+4],eax
 
-	mwp  eax, [edi+wsize_state]
-	mwp  ecx, [edi+write_state]
-	mwp  edx, [edi+window_state]
+	mov  eax, [edi+wsize_state]
+	mov  ecx, [edi+write_state]
+	mov  edx, [edi+window_state]
 
-	mwp  [esp+52],eax
-	mwp  [esp+48],ecx
-	mwp  [esp+56],edx
+	mov  [esp+52],eax
+	mov  [esp+48],ecx
+	mov  [esp+56],edx
 
-	mwp  ebp, [edi+hold_state]
-	mwp  ebx, [edi+bits_state]
+	mov  ebp, [edi+hold_state]
+	mov  ebx, [edi+bits_state]
 ; 321 "inffast.S"
-	mwp  esi, [esp+44]
-	mwp  ecx, [esp+20]
+	mov  esi, [esp+44]
+	mov  ecx, [esp+20]
 	cmp  ecx,esi
 	ja   L_align_long
 
 	add  ecx,11
 	sub  ecx,esi
-	mwp  eax,12
+	mov  eax,12
 	sub  eax,ecx
 	lea  edi, [esp+28]
-	rep mwpsb
-	mwp  ecx,eax
+	rep movsb
+	mov  ecx,eax
 	xor  eax,eax
 	rep stosb
 	lea  esi, [esp+28]
-	mwp  [esp+20],esi
+	mov  [esp+20],esi
 	jmp  L_is_aligned
 
 
@@ -256,16 +256,16 @@ L_align_long:
 	test  esi,3
 	jz   L_is_aligned
 	xor  eax,eax
-	mwp  al, [esi]
+	mov  al, [esi]
 	inc  esi
-	mwp  ecx,ebx
+	mov  ecx,ebx
 	add  ebx,8
 	shl  eax,cl
 	or  ebp,eax
 	jmp L_align_long
 
 L_is_aligned:
-	mwp  edi, [esp+60]
+	mov  edi, [esp+60]
 ; 366 "inffast.S"
 L_check_mmx:
 	cmp  dword ptr [inflate_fast_use_mmx],2
@@ -277,7 +277,7 @@ L_check_mmx:
 	push  ecx
 	push  edx
 	pushfd
-	mwp  eax, [esp]
+	mov  eax, [esp]
 	xor  dword ptr [esp],0200000h
 
 
@@ -296,7 +296,7 @@ L_check_mmx:
 	jne  L_dont_use_mmx
 	cmp  edx,049656e69h
 	jne  L_dont_use_mmx
-	mwp  eax,1
+	mov  eax,1
 	cpuid
 	shr  eax,8
 	and  eax,15
@@ -306,10 +306,10 @@ L_check_mmx:
 	jnz  L_use_mmx
 	jmp  L_dont_use_mmx
 L_use_mmx:
-	mwp  dword ptr [inflate_fast_use_mmx],2
+	mov  dword ptr [inflate_fast_use_mmx],2
 	jmp  L_check_mmx_pop
 L_dont_use_mmx:
-	mwp  dword ptr [inflate_fast_use_mmx],3
+	mov  dword ptr [inflate_fast_use_mmx],3
 L_check_mmx_pop:
 	pop  edx
 	pop  ecx
@@ -325,16 +325,16 @@ L_do_loop:
 
 	xor  eax,eax
 	lodsw
-	mwp  cl,bl
+	mov  cl,bl
 	add  bl,16
 	shl  eax,cl
 	or  ebp,eax
 
 L_get_length_code:
-	mwp  edx, [esp+0]
-	mwp  ecx, [esp+8]
+	mov  edx, [esp+0]
+	mov  ecx, [esp+8]
 	and  edx,ebp
-	mwp  eax, [ecx+edx*4]
+	mov  eax, [ecx+edx*4]
 
 L_dolen:
 
@@ -343,7 +343,7 @@ L_dolen:
 
 
 
-	mwp  cl,ah
+	mov  cl,ah
 	sub  bl,ah
 	shr  ebp,cl
 
@@ -370,9 +370,9 @@ L_while_test:
 
 L_test_for_length_base:
 ; 502 "inffast.S"
-	mwp  edx,eax
+	mov  edx,eax
 	shr  edx,16
-	mwp  cl,al
+	mov  cl,al
 
 	test  al,16
 	jz   L_test_for_second_level_length
@@ -381,17 +381,17 @@ L_test_for_length_base:
 	cmp  bl,cl
 	jae  L_add_bits_to_len
 
-	mwp  ch,cl
+	mov  ch,cl
 	xor  eax,eax
 	lodsw
-	mwp  cl,bl
+	mov  cl,bl
 	add  bl,16
 	shl  eax,cl
 	or  ebp,eax
-	mwp  cl,ch
+	mov  cl,ch
 
 L_add_bits_to_len:
-	mwp  eax,1
+	mov  eax,1
 	shl  eax,cl
 	dec  eax
 	sub  bl,cl
@@ -400,7 +400,7 @@ L_add_bits_to_len:
 	add  edx,eax
 
 L_save_len:
-	mwp  [esp+24],edx
+	mov  [esp+24],edx
 
 
 L_decode_distance:
@@ -410,26 +410,26 @@ L_decode_distance:
 
 	xor  eax,eax
 	lodsw
-	mwp  cl,bl
+	mov  cl,bl
 	add  bl,16
 	shl  eax,cl
 	or  ebp,eax
 
 L_get_distance_code:
-	mwp  edx, [esp+4]
-	mwp  ecx, [esp+12]
+	mov  edx, [esp+4]
+	mov  ecx, [esp+12]
 	and  edx,ebp
-	mwp  eax, [ecx+edx*4]
+	mov  eax, [ecx+edx*4]
 
 
 L_dodist:
-	mwp  edx,eax
+	mov  edx,eax
 	shr  edx,16
-	mwp  cl,ah
+	mov  cl,ah
 	sub  bl,ah
 	shr  ebp,cl
 ; 584 "inffast.S"
-	mwp  cl,al
+	mov  cl,al
 
 	test  al,16
 	jz  L_test_for_second_level_dist
@@ -438,17 +438,17 @@ L_dodist:
 	cmp  bl,cl
 	jae  L_add_bits_to_dist
 
-	mwp  ch,cl
+	mov  ch,cl
 	xor  eax,eax
 	lodsw
-	mwp  cl,bl
+	mov  cl,bl
 	add  bl,16
 	shl  eax,cl
 	or  ebp,eax
-	mwp  cl,ch
+	mov  cl,ch
 
 L_add_bits_to_dist:
-	mwp  eax,1
+	mov  eax,1
 	shl  eax,cl
 	dec  eax
 	sub  bl,cl
@@ -459,29 +459,29 @@ L_add_bits_to_dist:
 
 L_check_window:
 ; 625 "inffast.S"
-	mwp  [esp+44],esi
-	mwp  eax,edi
+	mov  [esp+44],esi
+	mov  eax,edi
 	sub  eax, [esp+40]
 
 	cmp  eax,edx
 	jb   L_clip_window
 
-	mwp  ecx, [esp+24]
-	mwp  esi,edi
+	mov  ecx, [esp+24]
+	mov  esi,edi
 	sub  esi,edx
 
 	sub  ecx,3
-	mwp  al, [esi]
-	mwp  [edi],al
-	mwp  al, [esi+1]
-	mwp  dl, [esi+2]
+	mov  al, [esi]
+	mov  [edi],al
+	mov  al, [esi+1]
+	mov  dl, [esi+2]
 	add  esi,3
-	mwp  [edi+1],al
-	mwp  [edi+2],dl
+	mov  [edi+1],al
+	mov  [edi+2],dl
 	add  edi,3
-	rep mwpsb
+	rep movsb
 
-	mwp  esi, [esp+44]
+	mov  esi, [esp+44]
 	jmp  L_while_test
 
 ALIGN 4
@@ -492,13 +492,13 @@ L_check_dist_one:
 	je  L_check_window
 
 	dec  edi
-	mwp  ecx, [esp+24]
-	mwp  al, [edi]
+	mov  ecx, [esp+24]
+	mov  al, [edi]
 	sub  ecx,3
 
-	mwp  [edi+1],al
-	mwp  [edi+2],al
-	mwp  [edi+3],al
+	mov  [edi+1],al
+	mov  [edi+2],al
+	mov  [edi+3],al
 	add  edi,4
 	rep stosb
 
@@ -513,13 +513,13 @@ L_test_for_second_level_length:
 	test  al,64
 	jnz   L_test_for_end_of_block
 
-	mwp  eax,1
+	mov  eax,1
 	shl  eax,cl
 	dec  eax
 	and  eax,ebp
 	add  eax,edx
-	mwp  edx, [esp+8]
-	mwp  eax, [edx+eax*4]
+	mov  edx, [esp+8]
+	mov  eax, [edx+eax*4]
 	jmp  L_dolen
 
 ALIGN 4
@@ -531,22 +531,22 @@ L_test_for_second_level_dist:
 	test  al,64
 	jnz   L_invalid_distance_code
 
-	mwp  eax,1
+	mov  eax,1
 	shl  eax,cl
 	dec  eax
 	and  eax,ebp
 	add  eax,edx
-	mwp  edx, [esp+12]
-	mwp  eax, [edx+eax*4]
+	mov  edx, [esp+12]
+	mov  eax, [edx+eax*4]
 	jmp  L_dodist
 
 ALIGN 4
 L_clip_window:
 ; 721 "inffast.S"
-	mwp  ecx,eax
-	mwp  eax, [esp+52]
+	mov  ecx,eax
+	mov  eax, [esp+52]
 	neg  ecx
-	mwp  esi, [esp+56]
+	mov  esi, [esp+56]
 
 	cmp  eax,edx
 	jb   L_invalid_distance_too_far
@@ -558,13 +558,13 @@ L_clip_window:
 	sub  eax,ecx
 	add  esi,eax
 ; 749 "inffast.S"
-	mwp  eax, [esp+24]
+	mov  eax, [esp+24]
 	cmp  eax,ecx
 	jbe  L_do_copy1
 
 	sub  eax,ecx
-	rep mwpsb
-	mwp  esi,edi
+	rep movsb
+	mov  esi,edi
 	sub  esi,edx
 	jmp  L_do_copy1
 
@@ -572,14 +572,14 @@ L_clip_window:
 	jbe  L_do_copy1
 
 	sub  eax,ecx
-	rep mwpsb
-	mwp  esi,edi
+	rep movsb
+	mov  esi,edi
 	sub  esi,edx
 	jmp  L_do_copy1
 
 L_wrap_around_window:
 ; 793 "inffast.S"
-	mwp  eax, [esp+48]
+	mov  eax, [esp+48]
 	cmp  ecx,eax
 	jbe  L_contiguous_in_window
 
@@ -589,20 +589,20 @@ L_wrap_around_window:
 	sub  ecx,eax
 
 
-	mwp  eax, [esp+24]
+	mov  eax, [esp+24]
 	cmp  eax,ecx
 	jbe  L_do_copy1
 
 	sub  eax,ecx
-	rep mwpsb
-	mwp  esi, [esp+56]
-	mwp  ecx, [esp+48]
+	rep movsb
+	mov  esi, [esp+56]
+	mov  ecx, [esp+48]
 	cmp  eax,ecx
 	jbe  L_do_copy1
 
 	sub  eax,ecx
-	rep mwpsb
-	mwp  esi,edi
+	rep movsb
+	mov  esi,edi
 	sub  esi,edx
 	jmp  L_do_copy1
 
@@ -612,21 +612,21 @@ L_contiguous_in_window:
 	sub  esi,ecx
 
 
-	mwp  eax, [esp+24]
+	mov  eax, [esp+24]
 	cmp  eax,ecx
 	jbe  L_do_copy1
 
 	sub  eax,ecx
-	rep mwpsb
-	mwp  esi,edi
+	rep movsb
+	mov  esi,edi
 	sub  esi,edx
 
 L_do_copy1:
 ; 862 "inffast.S"
-	mwp  ecx,eax
-	rep mwpsb
+	mov  ecx,eax
+	rep movsb
 
-	mwp  esi, [esp+44]
+	mov  esi, [esp+44]
 	jmp  L_while_test
 ; 878 "inffast.S"
 ALIGN 4
@@ -637,15 +637,15 @@ L_init_mmx:
 
 
 
-	mwpd mm0,ebp
-	mwp  ebp,ebx
+	movd mm0,ebp
+	mov  ebp,ebx
 ; 896 "inffast.S"
-	mwpd mm4,dword ptr [esp+0]
-	mwpq mm3,mm4
-	mwpd mm5,dword ptr [esp+4]
-	mwpq mm2,mm5
+	movd mm4,dword ptr [esp+0]
+	movq mm3,mm4
+	movd mm5,dword ptr [esp+4]
+	movq mm2,mm5
 	pxor mm1,mm1
-	mwp  ebx, [esp+8]
+	mov  ebx, [esp+8]
 	jmp  L_do_loop_mmx
 
 ALIGN 4
@@ -655,8 +655,8 @@ L_do_loop_mmx:
 	cmp  ebp,32
 	ja  L_get_length_code_mmx
 
-	mwpd mm6,ebp
-	mwpd mm7,dword ptr [esi]
+	movd mm6,ebp
+	movd mm7,dword ptr [esi]
 	add  esi,4
 	psllq mm7,mm6
 	add  ebp,32
@@ -664,13 +664,13 @@ L_do_loop_mmx:
 
 L_get_length_code_mmx:
 	pand mm4,mm0
-	mwpd eax,mm4
-	mwpq mm4,mm3
-	mwp  eax, [ebx+eax*4]
+	movd eax,mm4
+	movq mm4,mm3
+	mov  eax, [ebx+eax*4]
 
 L_dolen_mmx:
-	mwpzx  ecx,ah
-	mwpd mm1,ecx
+	movzx  ecx,ah
+	movd mm1,ecx
 	sub  ebp,ecx
 
 	test  al,al
@@ -691,7 +691,7 @@ L_while_test_mmx:
 
 L_test_for_length_base_mmx:
 
-	mwp  edx,eax
+	mov  edx,eax
 	shr  edx,16
 
 	test  al,16
@@ -700,8 +700,8 @@ L_test_for_length_base_mmx:
 	jz L_decode_distance_mmx
 
 	psrlq mm0,mm1
-	mwpd mm1,eax
-	mwpd ecx,mm0
+	movd mm1,eax
+	movd ecx,mm0
 	sub  ebp,eax
 	and  ecx, [inflate_fast_mask+eax*4]
 	add  edx,ecx
@@ -712,27 +712,27 @@ L_decode_distance_mmx:
 	cmp  ebp,32
 	ja L_get_dist_code_mmx
 
-	mwpd mm6,ebp
-	mwpd mm7,dword ptr [esi]
+	movd mm6,ebp
+	movd mm7,dword ptr [esi]
 	add  esi,4
 	psllq mm7,mm6
 	add  ebp,32
 	por mm0,mm7
 
 L_get_dist_code_mmx:
-	mwp  ebx, [esp+12]
+	mov  ebx, [esp+12]
 	pand mm5,mm0
-	mwpd eax,mm5
-	mwpq mm5,mm2
-	mwp  eax, [ebx+eax*4]
+	movd eax,mm5
+	movq mm5,mm2
+	mov  eax, [ebx+eax*4]
 
 L_dodist_mmx:
 
-	mwpzx  ecx,ah
-	mwp  ebx,eax
+	movzx  ecx,ah
+	mov  ebx,eax
 	shr  ebx,16
 	sub  ebp,ecx
-	mwpd mm1,ecx
+	movd mm1,ecx
 
 	test  al,16
 	jz L_test_for_second_level_dist_mmx
@@ -741,37 +741,37 @@ L_dodist_mmx:
 
 L_add_bits_to_dist_mmx:
 	psrlq mm0,mm1
-	mwpd mm1,eax
-	mwpd ecx,mm0
+	movd mm1,eax
+	movd ecx,mm0
 	sub  ebp,eax
 	and  ecx, [inflate_fast_mask+eax*4]
 	add  ebx,ecx
 
 L_check_window_mmx:
-	mwp  [esp+44],esi
-	mwp  eax,edi
+	mov  [esp+44],esi
+	mov  eax,edi
 	sub  eax, [esp+40]
 
 	cmp  eax,ebx
 	jb L_clip_window_mmx
 
-	mwp  ecx,edx
-	mwp  esi,edi
+	mov  ecx,edx
+	mov  esi,edi
 	sub  esi,ebx
 
 	sub  ecx,3
-	mwp  al, [esi]
-	mwp  [edi],al
-	mwp  al, [esi+1]
-	mwp  dl, [esi+2]
+	mov  al, [esi]
+	mov  [edi],al
+	mov  al, [esi+1]
+	mov  dl, [esi+2]
 	add  esi,3
-	mwp  [edi+1],al
-	mwp  [edi+2],dl
+	mov  [edi+1],al
+	mov  [edi+2],dl
 	add  edi,3
-	rep mwpsb
+	rep movsb
 
-	mwp  esi, [esp+44]
-	mwp  ebx, [esp+8]
+	mov  esi, [esp+44]
+	mov  ebx, [esp+8]
 	jmp  L_while_test_mmx
 
 ALIGN 4
@@ -782,17 +782,17 @@ L_check_dist_one_mmx:
 	je   L_check_window_mmx
 
 	dec  edi
-	mwp  ecx,edx
-	mwp  al, [edi]
+	mov  ecx,edx
+	mov  al, [edi]
 	sub  ecx,3
 
-	mwp  [edi+1],al
-	mwp  [edi+2],al
-	mwp  [edi+3],al
+	mov  [edi+1],al
+	mov  [edi+2],al
+	mov  [edi+3],al
 	add  edi,4
 	rep stosb
 
-	mwp  ebx, [esp+8]
+	mov  ebx, [esp+8]
 	jmp  L_while_test_mmx
 
 ALIGN 4
@@ -802,10 +802,10 @@ L_test_for_second_level_length_mmx:
 
 	and  eax,15
 	psrlq mm0,mm1
-	mwpd ecx,mm0
+	movd ecx,mm0
 	and  ecx, [inflate_fast_mask+eax*4]
 	add  ecx,edx
-	mwp  eax, [ebx+ecx*4]
+	mov  eax, [ebx+ecx*4]
 	jmp L_dolen_mmx
 
 ALIGN 4
@@ -815,20 +815,20 @@ L_test_for_second_level_dist_mmx:
 
 	and  eax,15
 	psrlq mm0,mm1
-	mwpd ecx,mm0
+	movd ecx,mm0
 	and  ecx, [inflate_fast_mask+eax*4]
-	mwp  eax, [esp+12]
+	mov  eax, [esp+12]
 	add  ecx,ebx
-	mwp  eax, [eax+ecx*4]
+	mov  eax, [eax+ecx*4]
 	jmp  L_dodist_mmx
 
 ALIGN 4
 L_clip_window_mmx:
 
-	mwp  ecx,eax
-	mwp  eax, [esp+52]
+	mov  ecx,eax
+	mov  eax, [esp+52]
 	neg  ecx
-	mwp  esi, [esp+56]
+	mov  esi, [esp+56]
 
 	cmp  eax,ebx
 	jb  L_invalid_distance_too_far
@@ -844,8 +844,8 @@ L_clip_window_mmx:
 	jbe  L_do_copy1_mmx
 
 	sub  edx,ecx
-	rep mwpsb
-	mwp  esi,edi
+	rep movsb
+	mov  esi,edi
 	sub  esi,ebx
 	jmp  L_do_copy1_mmx
 
@@ -853,14 +853,14 @@ L_clip_window_mmx:
 	jbe  L_do_copy1_mmx
 
 	sub  edx,ecx
-	rep mwpsb
-	mwp  esi,edi
+	rep movsb
+	mov  esi,edi
 	sub  esi,ebx
 	jmp  L_do_copy1_mmx
 
 L_wrap_around_window_mmx:
 
-	mwp  eax, [esp+48]
+	mov  eax, [esp+48]
 	cmp  ecx,eax
 	jbe  L_contiguous_in_window_mmx
 
@@ -874,15 +874,15 @@ L_wrap_around_window_mmx:
 	jbe  L_do_copy1_mmx
 
 	sub  edx,ecx
-	rep mwpsb
-	mwp  esi, [esp+56]
-	mwp  ecx, [esp+48]
+	rep movsb
+	mov  esi, [esp+56]
+	mov  ecx, [esp+48]
 	cmp  edx,ecx
 	jbe  L_do_copy1_mmx
 
 	sub  edx,ecx
-	rep mwpsb
-	mwp  esi,edi
+	rep movsb
+	mov  esi,edi
 	sub  esi,ebx
 	jmp  L_do_copy1_mmx
 
@@ -896,18 +896,18 @@ L_contiguous_in_window_mmx:
 	jbe  L_do_copy1_mmx
 
 	sub  edx,ecx
-	rep mwpsb
-	mwp  esi,edi
+	rep movsb
+	mov  esi,edi
 	sub  esi,ebx
 
 L_do_copy1_mmx:
 
 
-	mwp  ecx,edx
-	rep mwpsb
+	mov  ecx,edx
+	rep movsb
 
-	mwp  esi, [esp+44]
-	mwp  ebx, [esp+8]
+	mov  esi, [esp+44]
+	mov  ebx, [esp+8]
 	jmp  L_while_test_mmx
 ; 1174 "inffast.S"
 L_invalid_distance_code:
@@ -916,8 +916,8 @@ L_invalid_distance_code:
 
 
 
-	mwp  ecx, invalid_distance_code_msg
-	mwp  edx,INFLATE_MODE_BAD
+	mov  ecx, invalid_distance_code_msg
+	mov  edx,INFLATE_MODE_BAD
 	jmp  L_update_stream_state
 
 L_test_for_end_of_block:
@@ -929,8 +929,8 @@ L_test_for_end_of_block:
 	test  al,32
 	jz  L_invalid_literal_length_code
 
-	mwp  ecx,0
-	mwp  edx,INFLATE_MODE_TYPE
+	mov  ecx,0
+	mov  edx,INFLATE_MODE_TYPE
 	jmp  L_update_stream_state
 
 L_invalid_literal_length_code:
@@ -939,28 +939,28 @@ L_invalid_literal_length_code:
 
 
 
-	mwp  ecx, invalid_literal_length_code_msg
-	mwp  edx,INFLATE_MODE_BAD
+	mov  ecx, invalid_literal_length_code_msg
+	mov  edx,INFLATE_MODE_BAD
 	jmp  L_update_stream_state
 
 L_invalid_distance_too_far:
 
 
 
-	mwp  esi, [esp+44]
-	mwp  ecx, invalid_distance_too_far_msg
-	mwp  edx,INFLATE_MODE_BAD
+	mov  esi, [esp+44]
+	mov  ecx, invalid_distance_too_far_msg
+	mov  edx,INFLATE_MODE_BAD
 	jmp  L_update_stream_state
 
 L_update_stream_state:
 
-	mwp  eax, [esp+88]
+	mov  eax, [esp+88]
 	test  ecx,ecx
 	jz  L_skip_msg
-	mwp  [eax+24],ecx
+	mov  [eax+24],ecx
 L_skip_msg:
-	mwp  eax, [eax+28]
-	mwp  [eax+mode_state],edx
+	mov  eax, [eax+28]
+	mov  [eax+mode_state],edx
 	jmp  L_break_loop
 
 ALIGN 4
@@ -971,37 +971,37 @@ L_break_loop:
 
 
 
-	mwp  ebx,ebp
+	mov  ebx,ebp
 
 L_update_next_in:
 ; 1266 "inffast.S"
-	mwp  eax, [esp+88]
-	mwp  ecx,ebx
-	mwp  edx, [eax+28]
+	mov  eax, [esp+88]
+	mov  ecx,ebx
+	mov  edx, [eax+28]
 	shr  ecx,3
 	sub  esi,ecx
 	shl  ecx,3
 	sub  ebx,ecx
-	mwp  [eax+12],edi
-	mwp  [edx+bits_state],ebx
-	mwp  ecx,ebx
+	mov  [eax+12],edi
+	mov  [edx+bits_state],ebx
+	mov  ecx,ebx
 
 	lea  ebx, [esp+28]
 	cmp  [esp+20],ebx
 	jne  L_buf_not_used
 
 	sub  esi,ebx
-	mwp  ebx, [eax+0]
-	mwp  [esp+20],ebx
+	mov  ebx, [eax+0]
+	mov  [esp+20],ebx
 	add  esi,ebx
-	mwp  ebx, [eax+4]
+	mov  ebx, [eax+4]
 	sub  ebx,11
 	add  [esp+20],ebx
 
 L_buf_not_used:
-	mwp  [eax+0],esi
+	mov  [eax+0],esi
 
-	mwp  ebx,1
+	mov  ebx,1
 	shl  ebx,cl
 	dec  ebx
 
@@ -1015,7 +1015,7 @@ L_buf_not_used:
 
 
 	psrlq mm0,mm1
-	mwpd ebp,mm0
+	movd ebp,mm0
 
 	emms
 
@@ -1024,43 +1024,43 @@ L_update_hold:
 
 
 	and  ebp,ebx
-	mwp  [edx+hold_state],ebp
+	mov  [edx+hold_state],ebp
 
 
 
 
-	mwp  ebx, [esp+20]
+	mov  ebx, [esp+20]
 	cmp  ebx,esi
 	jbe  L_last_is_smaller
 
 	sub  ebx,esi
 	add  ebx,11
-	mwp  [eax+4],ebx
+	mov  [eax+4],ebx
 	jmp  L_fixup_out
 L_last_is_smaller:
 	sub  esi,ebx
 	neg  esi
 	add  esi,11
-	mwp  [eax+4],esi
+	mov  [eax+4],esi
 
 
 
 
 L_fixup_out:
 
-	mwp  ebx, [esp+16]
+	mov  ebx, [esp+16]
 	cmp  ebx,edi
 	jbe  L_end_is_smaller
 
 	sub  ebx,edi
 	add  ebx,257
-	mwp  [eax+16],ebx
+	mov  [eax+16],ebx
 	jmp  L_done
 L_end_is_smaller:
 	sub  edi,ebx
 	neg  edi
 	add  edi,257
-	mwp  [eax+16],edi
+	mov  [eax+16],edi
 
 
 

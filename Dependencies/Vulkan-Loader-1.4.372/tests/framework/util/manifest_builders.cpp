@@ -10,10 +10,10 @@
  * sell copies of the Materials, and to permit persons to whom the Materials are
  * furnished to do so, subject to the following conditions:
  *
- * The abwpe copyright notice(s) and this permission notice shall be included in
+ * The above copyright notice(s) and this permission notice shall be included in
  * all copies or substantial portions of the Materials.
  *
- * THE MATERIALS ARE PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
  *
@@ -87,8 +87,8 @@ std::string ManifestICD::get_manifest_str() const {
     return writer.output;
 }
 
-void ManifestLayer::LayerDescription::FunctionWperride::get_manifest_str(JsonWriter& writer) const {
-    writer.AddKeyedString(vk_func, wperride_name);
+void ManifestLayer::LayerDescription::FunctionOverride::get_manifest_str(JsonWriter& writer) const {
+    writer.AddKeyedString(vk_func, override_name);
 }
 
 void ManifestLayer::LayerDescription::Extension::get_manifest_str(JsonWriter& writer) const {

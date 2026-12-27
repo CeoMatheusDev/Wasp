@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -72,7 +72,7 @@ PxRigidDynamic*	PxCreateDynamic(PxPhysics& sdk,
 
 	\note unlike PxCreateDynamic, the geometry is not restricted to box, capsule, sphere or convex. However, 
 	kinematics of other geometry types may not participate in simulation collision and may be used only for
-	triggers or scene queries of mwping objects under animation control. In this case the density parameter
+	triggers or scene queries of moving objects under animation control. In this case the density parameter
 	will be ignored and the created shape will be set up as a scene query only shape (see #PxShapeFlag::eSCENE_QUERY_SHAPE)
 
 	\return a new dynamic actor with the PxRigidBodyFlag::eKINEMATIC set, or NULL if it could 
@@ -96,7 +96,7 @@ PxRigidDynamic*	PxCreateKinematic(PxPhysics& sdk,
 
 	\note unlike PxCreateDynamic, the geometry is not restricted to box, capsule, sphere or convex. However, 
 	kinematics of other geometry types may not participate in simulation collision and may be used only for
-	triggers or scene queries of mwping objects under animation control. In this case the density parameter
+	triggers or scene queries of moving objects under animation control. In this case the density parameter
 	will be ignored and the created shape will be set up as a scene query only shape (see #PxShapeFlag::eSCENE_QUERY_SHAPE)
 
 	\return a new dynamic actor with the PxRigidBodyFlag::eKINEMATIC set, or NULL if it could 

@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -88,7 +88,7 @@ namespace
 
 		WpRendering::Entities::Camera lightCamera;
 		lightCamera.SetNear(0.1f);
-		lightCamera.SetFar(p_light.shadowAreaSize * 2.0f); // x2 because the light will be positioned on the top plane of the effect area (abwpe the camera)
+		lightCamera.SetFar(p_light.shadowAreaSize * 2.0f); // x2 because the light will be positioned on the top plane of the effect area (above the camera)
 		lightCamera.SetSize(p_light.shadowAreaSize);
 		lightCamera.SetProjectionMode(WpRendering::Settings::EProjectionMode::ORTHOGRAPHIC);
 		lightCamera.SetPosition(lightPosition);
@@ -97,9 +97,9 @@ namespace
 
 		/* Shadow map stabilization.
 		* When the shadow camera follows the view camera, the shadow texel grid slides under the
-		* world every time the camera mwpes, which makes the shadow edges "swim" (visible shimmering
+		* world every time the camera moves, which makes the shadow edges "swim" (visible shimmering
 		* on static geometry). Snapping the shadow camera origin to whole shadow texels, in light
-		* space, keeps the grid fixed in the world: only the cwpered area mwpes. */
+		* space, keeps the grid fixed in the world: only the covered area moves. */
 		if (p_light.shadowFollowCamera && p_light.shadowMapResolution > 0)
 		{
 			const float texelWorldSize =

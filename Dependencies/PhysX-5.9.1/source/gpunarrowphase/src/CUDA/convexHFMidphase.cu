@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -158,9 +158,9 @@ __device__ static inline void heightfieldMidphaseCore(
 			PxHeightFieldSample* samples = reinterpret_cast<PxHeightFieldSample*>(&heightfieldData[2]);
 
 
-			const PxReal oneWperHeightScale = 1.f / heightFieldShape.scale.scale.y;
-			const PxReal oneWperRowScale = 1.f / PxAbs(heightFieldShape.scale.scale.x);
-			const PxReal oneWperlColScale = 1.f / PxAbs(heightFieldShape.scale.scale.z);
+			const PxReal oneOverHeightScale = 1.f / heightFieldShape.scale.scale.y;
+			const PxReal oneOverRowScale = 1.f / PxAbs(heightFieldShape.scale.scale.x);
+			const PxReal oneOverlColScale = 1.f / PxAbs(heightFieldShape.scale.scale.z);
 
 			PxBounds3 worldBound;
 			PxBounds3_ReadWarp(worldBound, bounds + npWorkItem.transformCacheRef0);
@@ -170,13 +170,13 @@ __device__ static inline void heightfieldMidphaseCore(
 			const PxReal contactDist = contactDistance[npWorkItem.transformCacheRef0] + contactDistance[npWorkItem.transformCacheRef1];
 			localBound.fattenFast(contactDist);
 
-			localBound.minimum.x *= oneWperRowScale;
-			localBound.minimum.y *= oneWperHeightScale;
-			localBound.minimum.z *= oneWperlColScale;
+			localBound.minimum.x *= oneOverRowScale;
+			localBound.minimum.y *= oneOverHeightScale;
+			localBound.minimum.z *= oneOverlColScale;
 
-			localBound.maximum.x *= oneWperRowScale;
-			localBound.maximum.y *= oneWperHeightScale;
-			localBound.maximum.z *= oneWperlColScale;
+			localBound.maximum.x *= oneOverRowScale;
+			localBound.maximum.y *= oneOverHeightScale;
+			localBound.maximum.z *= oneOverlColScale;
 
 			//row scale
 			if (heightFieldShape.scale.scale.x < 0.f)
@@ -195,16 +195,16 @@ __device__ static inline void heightfieldMidphaseCore(
 				localBound.maximum.z = swap;
 			}
 
-			bool boundsDontWperlap = false;
+			bool boundsDontOverlap = false;
 
 			// this tests if the complete shape is outside of the bounds of the HF in the XZ plane.
 			if ((localBound.minimum.x > nbRows - 1) || (localBound.minimum.z > nbCols - 1)
 				|| (localBound.maximum.x < 0) || (localBound.maximum.z < 0)) 
 			{
-				boundsDontWperlap = true;
+				boundsDontOverlap = true;
 			}
 
-			if (!boundsDontWperlap)
+			if (!boundsDontOverlap)
 			{
 				PxU32 minRow = getMinRow(localBound.minimum.x, nbRows);
 				PxU32 maxRow = getMaxRow(localBound.maximum.x, nbRows); 
@@ -214,7 +214,7 @@ __device__ static inline void heightfieldMidphaseCore(
 				bool noTriangles = false;
 
 				// AD: This test whether we have any triangles at all.
-				// Given the clamping abwpe I can only see this happening if we have a 
+				// Given the clamping above I can only see this happening if we have a 
 				// flat shape that lies exactly on one of the grid lines for sampling.
 
 				// Also, the 2x looks unnecessary here if my basic math isn't failing me.
@@ -296,7 +296,7 @@ __device__ static inline void heightfieldMidphaseCore(
 						nbPairsPerCM += validCount;
 					}
 				} // noTriangles
-			} // boundsDontWperlap
+			} // boundsDontOverlap
 		}
 
 		PxU32 prevIntermArraysOffset = 0xFFffFFff;

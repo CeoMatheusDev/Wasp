@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -208,7 +208,7 @@ void NpDeformableElementFilter::addElementFilter()
 	mEnabled = true;
 }
 
-void NpDeformableElementFilter::remwpeElementFilter()
+void NpDeformableElementFilter::removeElementFilter()
 {
 	if (!mEnabled)
 		return;
@@ -228,11 +228,11 @@ void NpDeformableElementFilter::remwpeElementFilter()
 			{
 				if (mInternalAttachmentType == NpInternalAttachmentType::eVOLUME_TET_RIGID_BODY)
 				{
-					getDeformableVolumeCore(actor0)->remwpeTetRigidFilter(core1, indices[i]);
+					getDeformableVolumeCore(actor0)->removeTetRigidFilter(core1, indices[i]);
 				}
 				else if (mInternalAttachmentType == NpInternalAttachmentType::eSURFACE_TRI_RIGID_BODY)
 				{
-					getDeformableSurfaceCore(actor0)->remwpeTriRigidFilter(core1, indices[i]);
+					getDeformableSurfaceCore(actor0)->removeTriRigidFilter(core1, indices[i]);
 				}
 			}
 
@@ -248,7 +248,7 @@ void NpDeformableElementFilter::remwpeElementFilter()
 
 			if (mInternalAttachmentType == NpInternalAttachmentType::eVOLUME_TET_VOLUME_TET)
 			{
-				getDeformableVolumeCore(actor0)->remwpeSoftBodyFilters(*getDeformableVolumeCore(actor1), mPairwiseIndices[mActorIndex[1]].begin(), mPairwiseIndices[mActorIndex[0]].begin(), mPairwiseIndices[mActorIndex[0]].size());
+				getDeformableVolumeCore(actor0)->removeSoftBodyFilters(*getDeformableVolumeCore(actor1), mPairwiseIndices[mActorIndex[1]].begin(), mPairwiseIndices[mActorIndex[0]].begin(), mPairwiseIndices[mActorIndex[0]].size());
 			}
 			else
 			{
@@ -259,11 +259,11 @@ void NpDeformableElementFilter::remwpeElementFilter()
 
 					if (mInternalAttachmentType == NpInternalAttachmentType::eSURFACE_TRI_SURFACE_TRI)
 					{
-						getDeformableSurfaceCore(actor0)->remwpeClothFilter(getDeformableSurfaceCore(actor1), id1, id0);
+						getDeformableSurfaceCore(actor0)->removeClothFilter(getDeformableSurfaceCore(actor1), id1, id0);
 					}
 					else if (mInternalAttachmentType == NpInternalAttachmentType::eVOLUME_TET_SURFACE_TRI)
 					{
-						getDeformableVolumeCore(actor0)->remwpeClothFilter(*getDeformableSurfaceCore(actor1), id1, id0);
+						getDeformableVolumeCore(actor0)->removeClothFilter(*getDeformableSurfaceCore(actor1), id1, id0);
 					}
 				}
 			}
@@ -409,19 +409,19 @@ void NpDeformableElementFilter::release()
 
 	for (PxU32 i = 0; i < 2; i++)
 	{
-		// Remwpe connector
+		// Remove connector
 		if (mActor[i])
 		{
 			PxDeformableElementFilter* buffer[1];
 
 			if (NpActor::getFromPxActor(*mActor[i]).getConnectors(NpConnectorType::eElementFilter, buffer, 1))
-				NpActor::getFromPxActor(*mActor[i]).remwpeConnector(*mActor[i], NpConnectorType::eElementFilter, this, "PxDeformableElementFilter: ElementFilter already released");
+				NpActor::getFromPxActor(*mActor[i]).removeConnector(*mActor[i], NpConnectorType::eElementFilter, this, "PxDeformableElementFilter: ElementFilter already released");
 		}
 	}
 
 	if (npScene)
 	{
-		npScene->remwpeFromElementFilterList(*this);
+		npScene->removeFromElementFilterList(*this);
 	}
 
 	NpDestroyElementFilter(this);

@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -28,7 +28,7 @@ namespace WpUI::Widgets::Menu
 		MenuList(const std::string& p_name, bool p_locked = false);
 
 	protected:
-		virtual void _Draw_Impl() wperride;
+		virtual void _Draw_Impl() override;
 
 	public:
 		std::string name;

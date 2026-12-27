@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -40,7 +40,7 @@ void WpUI::Styling::Style::PopulateFromImGuiStyle(const ImGuiStyle& p_style)
 	Border                      = Converter::ToColor(p_style.Colors[ImGuiCol_Border]);
 	BorderShadow                = Converter::ToColor(p_style.Colors[ImGuiCol_BorderShadow]);
 	FrameBg                     = Converter::ToColor(p_style.Colors[ImGuiCol_FrameBg]);
-	FrameBgHwpered              = Converter::ToColor(p_style.Colors[ImGuiCol_FrameBgHwpered]);
+	FrameBgHovered              = Converter::ToColor(p_style.Colors[ImGuiCol_FrameBgHovered]);
 	FrameBgActive               = Converter::ToColor(p_style.Colors[ImGuiCol_FrameBgActive]);
 	TitleBg                     = Converter::ToColor(p_style.Colors[ImGuiCol_TitleBg]);
 	TitleBgActive               = Converter::ToColor(p_style.Colors[ImGuiCol_TitleBgActive]);
@@ -48,37 +48,37 @@ void WpUI::Styling::Style::PopulateFromImGuiStyle(const ImGuiStyle& p_style)
 	MenuBarBg                   = Converter::ToColor(p_style.Colors[ImGuiCol_MenuBarBg]);
 	ScrollbarBg                 = Converter::ToColor(p_style.Colors[ImGuiCol_ScrollbarBg]);
 	ScrollbarGrab               = Converter::ToColor(p_style.Colors[ImGuiCol_ScrollbarGrab]);
-	ScrollbarGrabHwpered        = Converter::ToColor(p_style.Colors[ImGuiCol_ScrollbarGrabHwpered]);
+	ScrollbarGrabHovered        = Converter::ToColor(p_style.Colors[ImGuiCol_ScrollbarGrabHovered]);
 	ScrollbarGrabActive         = Converter::ToColor(p_style.Colors[ImGuiCol_ScrollbarGrabActive]);
 	CheckMark                   = Converter::ToColor(p_style.Colors[ImGuiCol_CheckMark]);
 	SliderGrab                  = Converter::ToColor(p_style.Colors[ImGuiCol_SliderGrab]);
 	SliderGrabActive            = Converter::ToColor(p_style.Colors[ImGuiCol_SliderGrabActive]);
 	Button                      = Converter::ToColor(p_style.Colors[ImGuiCol_Button]);
-	ButtonHwpered               = Converter::ToColor(p_style.Colors[ImGuiCol_ButtonHwpered]);
+	ButtonHovered               = Converter::ToColor(p_style.Colors[ImGuiCol_ButtonHovered]);
 	ButtonActive                = Converter::ToColor(p_style.Colors[ImGuiCol_ButtonActive]);
 	Header                      = Converter::ToColor(p_style.Colors[ImGuiCol_Header]);
-	HeaderHwpered               = Converter::ToColor(p_style.Colors[ImGuiCol_HeaderHwpered]);
+	HeaderHovered               = Converter::ToColor(p_style.Colors[ImGuiCol_HeaderHovered]);
 	HeaderActive                = Converter::ToColor(p_style.Colors[ImGuiCol_HeaderActive]);
 	Separator                   = Converter::ToColor(p_style.Colors[ImGuiCol_Separator]);
-	SeparatorHwpered            = Converter::ToColor(p_style.Colors[ImGuiCol_SeparatorHwpered]);
+	SeparatorHovered            = Converter::ToColor(p_style.Colors[ImGuiCol_SeparatorHovered]);
 	SeparatorActive             = Converter::ToColor(p_style.Colors[ImGuiCol_SeparatorActive]);
 	ResizeGrip                  = Converter::ToColor(p_style.Colors[ImGuiCol_ResizeGrip]);
-	ResizeGripHwpered           = Converter::ToColor(p_style.Colors[ImGuiCol_ResizeGripHwpered]);
+	ResizeGripHovered           = Converter::ToColor(p_style.Colors[ImGuiCol_ResizeGripHovered]);
 	ResizeGripActive            = Converter::ToColor(p_style.Colors[ImGuiCol_ResizeGripActive]);
 	InputTextCursor             = Converter::ToColor(p_style.Colors[ImGuiCol_InputTextCursor]);
-	TabHwpered                  = Converter::ToColor(p_style.Colors[ImGuiCol_TabHwpered]);
+	TabHovered                  = Converter::ToColor(p_style.Colors[ImGuiCol_TabHovered]);
 	Tab                         = Converter::ToColor(p_style.Colors[ImGuiCol_Tab]);
 	TabSelected                 = Converter::ToColor(p_style.Colors[ImGuiCol_TabSelected]);
-	TabSelectedWperline         = Converter::ToColor(p_style.Colors[ImGuiCol_TabSelectedWperline]);
+	TabSelectedOverline         = Converter::ToColor(p_style.Colors[ImGuiCol_TabSelectedOverline]);
 	TabDimmed                   = Converter::ToColor(p_style.Colors[ImGuiCol_TabDimmed]);
 	TabDimmedSelected           = Converter::ToColor(p_style.Colors[ImGuiCol_TabDimmedSelected]);
-	TabDimmedSelectedWperline   = Converter::ToColor(p_style.Colors[ImGuiCol_TabDimmedSelectedWperline]);
+	TabDimmedSelectedOverline   = Converter::ToColor(p_style.Colors[ImGuiCol_TabDimmedSelectedOverline]);
 	DockingPreview              = Converter::ToColor(p_style.Colors[ImGuiCol_DockingPreview]);
 	DockingEmptyBg              = Converter::ToColor(p_style.Colors[ImGuiCol_DockingEmptyBg]);
 	PlotLines                   = Converter::ToColor(p_style.Colors[ImGuiCol_PlotLines]);
-	PlotLinesHwpered            = Converter::ToColor(p_style.Colors[ImGuiCol_PlotLinesHwpered]);
+	PlotLinesHovered            = Converter::ToColor(p_style.Colors[ImGuiCol_PlotLinesHovered]);
 	PlotHistogram               = Converter::ToColor(p_style.Colors[ImGuiCol_PlotHistogram]);
-	PlotHistogramHwpered        = Converter::ToColor(p_style.Colors[ImGuiCol_PlotHistogramHwpered]);
+	PlotHistogramHovered        = Converter::ToColor(p_style.Colors[ImGuiCol_PlotHistogramHovered]);
 	TableHeaderBg               = Converter::ToColor(p_style.Colors[ImGuiCol_TableHeaderBg]);
 	TableBorderStrong           = Converter::ToColor(p_style.Colors[ImGuiCol_TableBorderStrong]);
 	TableBorderLight            = Converter::ToColor(p_style.Colors[ImGuiCol_TableBorderLight]);
@@ -130,27 +130,27 @@ void WpUI::Styling::Style::SetSemanticDefaults(bool darkTheme, bool lighterOnAct
 
 	// Button background colors — muted enough to work as interactive backgrounds.
 	SuccessButton        = darkTheme ? Color{0.15f, 0.49f, 0.15f, 1.00f} : Color{0.22f, 0.75f, 0.22f, 1.00f};
-	SuccessButtonHwpered = darkTheme ? Color{0.20f, 0.64f, 0.20f, 1.00f} : Color{0.32f, 0.85f, 0.32f, 1.00f};
-	// lighter: step up from hwpered (ImGui built-in style behavior)
+	SuccessButtonHovered = darkTheme ? Color{0.20f, 0.64f, 0.20f, 1.00f} : Color{0.32f, 0.85f, 0.32f, 1.00f};
+	// lighter: step up from hovered (ImGui built-in style behavior)
 	// darker:  step down from base   (custom style behavior)
 	SuccessButtonActive  = lighterOnActive
 		? (darkTheme ? Color{0.26f, 0.76f, 0.26f, 1.00f} : Color{0.42f, 0.95f, 0.42f, 1.00f})
 		: (darkTheme ? Color{0.11f, 0.37f, 0.11f, 1.00f} : Color{0.15f, 0.62f, 0.15f, 1.00f});
 
 	DangerButton        = darkTheme ? Color{0.50f, 0.08f, 0.08f, 1.00f} : Color{0.85f, 0.22f, 0.22f, 1.00f};
-	DangerButtonHwpered = darkTheme ? Color{0.65f, 0.11f, 0.11f, 1.00f} : Color{0.92f, 0.35f, 0.35f, 1.00f};
+	DangerButtonHovered = darkTheme ? Color{0.65f, 0.11f, 0.11f, 1.00f} : Color{0.92f, 0.35f, 0.35f, 1.00f};
 	DangerButtonActive  = lighterOnActive
 		? (darkTheme ? Color{0.78f, 0.15f, 0.15f, 1.00f} : Color{1.00f, 0.48f, 0.48f, 1.00f})
 		: (darkTheme ? Color{0.38f, 0.06f, 0.06f, 1.00f} : Color{0.72f, 0.15f, 0.15f, 1.00f});
 
 	WarningButton        = darkTheme ? Color{0.70f, 0.50f, 0.00f, 1.00f} : Color{0.90f, 0.65f, 0.08f, 1.00f};
-	WarningButtonHwpered = darkTheme ? Color{0.80f, 0.60f, 0.00f, 1.00f} : Color{1.00f, 0.75f, 0.18f, 1.00f};
+	WarningButtonHovered = darkTheme ? Color{0.80f, 0.60f, 0.00f, 1.00f} : Color{1.00f, 0.75f, 0.18f, 1.00f};
 	WarningButtonActive  = lighterOnActive
 		? (darkTheme ? Color{0.92f, 0.72f, 0.04f, 1.00f} : Color{1.00f, 0.86f, 0.30f, 1.00f})
 		: (darkTheme ? Color{0.55f, 0.38f, 0.00f, 1.00f} : Color{0.78f, 0.54f, 0.04f, 1.00f});
 
 	AccentButton        = darkTheme ? Color{0.10f, 0.30f, 0.70f, 1.00f} : Color{0.15f, 0.45f, 0.90f, 1.00f};
-	AccentButtonHwpered = darkTheme ? Color{0.15f, 0.40f, 0.85f, 1.00f} : Color{0.25f, 0.55f, 1.00f, 1.00f};
+	AccentButtonHovered = darkTheme ? Color{0.15f, 0.40f, 0.85f, 1.00f} : Color{0.25f, 0.55f, 1.00f, 1.00f};
 	AccentButtonActive  = lighterOnActive
 		? (darkTheme ? Color{0.20f, 0.52f, 1.00f, 1.00f} : Color{0.36f, 0.67f, 1.00f, 1.00f})
 		: (darkTheme ? Color{0.07f, 0.22f, 0.55f, 1.00f} : Color{0.10f, 0.35f, 0.75f, 1.00f});
@@ -182,7 +182,7 @@ void WpUI::Styling::Style::ApplyImLightStyle()
 
 void WpUI::Styling::Style::ApplyDuneDarkStyle()
 {
-	// Start from the ImGui dark base, then wperride with Dune Dark values.
+	// Start from the ImGui dark base, then override with Dune Dark values.
 	ApplyImDarkStyle();
 
 	Text                 = { 0.80f, 0.80f, 0.83f, 1.00f };
@@ -193,7 +193,7 @@ void WpUI::Styling::Style::ApplyDuneDarkStyle()
 	Border               = { 0.20f, 0.20f, 0.20f, 0.88f };
 	BorderShadow         = { 0.92f, 0.91f, 0.88f, 0.00f };
 	FrameBg              = { 0.10f, 0.09f, 0.12f, 1.00f };
-	FrameBgHwpered       = { 0.24f, 0.23f, 0.29f, 1.00f };
+	FrameBgHovered       = { 0.24f, 0.23f, 0.29f, 1.00f };
 	FrameBgActive        = { 0.07f, 0.06f, 0.09f, 1.00f };
 	TitleBg              = { 0.10f, 0.09f, 0.12f, 1.00f };
 	TitleBgCollapsed     = { 0.30f, 0.30f, 0.30f, 0.75f };
@@ -201,28 +201,28 @@ void WpUI::Styling::Style::ApplyDuneDarkStyle()
 	MenuBarBg            = { 0.10f, 0.09f, 0.12f, 1.00f };
 	ScrollbarBg          = { 0.10f, 0.09f, 0.12f, 1.00f };
 	ScrollbarGrab        = { 0.80f, 0.80f, 0.83f, 0.31f };
-	ScrollbarGrabHwpered = { 0.56f, 0.56f, 0.58f, 1.00f };
+	ScrollbarGrabHovered = { 0.56f, 0.56f, 0.58f, 1.00f };
 	ScrollbarGrabActive  = { 0.06f, 0.05f, 0.07f, 1.00f };
 	CheckMark            = { 0.80f, 0.80f, 0.83f, 0.31f };
 	SliderGrab           = { 0.80f, 0.80f, 0.83f, 0.31f };
 	SliderGrabActive     = { 0.06f, 0.05f, 0.07f, 1.00f };
 	Button               = { 0.10f, 0.09f, 0.12f, 1.00f };
-	ButtonHwpered        = { 0.24f, 0.23f, 0.29f, 1.00f };
+	ButtonHovered        = { 0.24f, 0.23f, 0.29f, 1.00f };
 	ButtonActive         = { 0.07f, 0.06f, 0.09f, 1.00f };
 	Header               = { 0.10f, 0.09f, 0.12f, 1.00f };
-	HeaderHwpered        = { 0.56f, 0.56f, 0.58f, 1.00f };
+	HeaderHovered        = { 0.56f, 0.56f, 0.58f, 1.00f };
 	HeaderActive         = { 0.06f, 0.05f, 0.07f, 1.00f };
 	Separator            = { 0.56f, 0.56f, 0.58f, 1.00f };
-	SeparatorHwpered     = { 0.24f, 0.23f, 0.29f, 1.00f };
+	SeparatorHovered     = { 0.24f, 0.23f, 0.29f, 1.00f };
 	SeparatorActive      = { 0.56f, 0.56f, 0.58f, 1.00f };
 	ResizeGrip           = { 0.00f, 0.00f, 0.00f, 0.00f };
-	ResizeGripHwpered    = { 0.56f, 0.56f, 0.58f, 1.00f };
+	ResizeGripHovered    = { 0.56f, 0.56f, 0.58f, 1.00f };
 	ResizeGripActive     = { 0.06f, 0.05f, 0.07f, 1.00f };
 	Tab                  = TabDimmed; // mirrors original TStyle behavior
 	PlotLines            = { 0.40f, 0.39f, 0.38f, 0.63f };
-	PlotLinesHwpered     = { 0.25f, 1.00f, 0.00f, 1.00f };
+	PlotLinesHovered     = { 0.25f, 1.00f, 0.00f, 1.00f };
 	PlotHistogram        = { 0.40f, 0.39f, 0.38f, 0.63f };
-	PlotHistogramHwpered = { 0.25f, 1.00f, 0.00f, 1.00f };
+	PlotHistogramHovered = { 0.25f, 1.00f, 0.00f, 1.00f };
 	TextSelectedBg       = { 0.25f, 1.00f, 0.00f, 0.43f };
 	ModalWindowDimBg     = { 1.00f, 0.98f, 0.95f, 0.73f };
 
@@ -238,7 +238,7 @@ void WpUI::Styling::Style::ApplyDuneDarkStyle()
 	GrabMinSize      = 5.0f;
 	GrabRounding     = 3.0f;
 
-	// Wperride semantics inherited from ApplyImDarkStyle() — this is a custom style.
+	// Override semantics inherited from ApplyImDarkStyle() — this is a custom style.
 	SetSemanticDefaults(true, false);
 }
 
@@ -252,7 +252,7 @@ void WpUI::Styling::Style::ApplyDefaultDarkStyle()
 	Border                      = { 0.12f, 0.12f, 0.14f, 1.00f };
 	BorderShadow                = { 0.00f, 0.00f, 0.00f, 0.00f };
 	FrameBg                     = { 0.12f, 0.12f, 0.13f, 1.00f };
-	FrameBgHwpered              = { 0.20f, 0.20f, 0.22f, 1.00f };
+	FrameBgHovered              = { 0.20f, 0.20f, 0.22f, 1.00f };
 	FrameBgActive               = { 0.08f, 0.08f, 0.09f, 1.00f };
 	TitleBg                     = { 0.07f, 0.07f, 0.07f, 1.00f };
 	TitleBgActive               = { 0.07f, 0.07f, 0.07f, 1.00f };
@@ -260,37 +260,37 @@ void WpUI::Styling::Style::ApplyDefaultDarkStyle()
 	MenuBarBg                   = { 0.07f, 0.07f, 0.07f, 1.00f };
 	ScrollbarBg                 = { 0.07f, 0.07f, 0.07f, 1.00f };
 	ScrollbarGrab               = { 0.31f, 0.31f, 0.32f, 1.00f };
-	ScrollbarGrabHwpered        = { 0.41f, 0.41f, 0.42f, 1.00f };
+	ScrollbarGrabHovered        = { 0.41f, 0.41f, 0.42f, 1.00f };
 	ScrollbarGrabActive         = { 0.51f, 0.51f, 0.53f, 1.00f };
 	CheckMark                   = { 0.44f, 0.44f, 0.47f, 1.00f };
 	SliderGrab                  = { 0.44f, 0.44f, 0.47f, 1.00f };
 	SliderGrabActive            = { 0.59f, 0.59f, 0.61f, 1.00f };
 	Button                      = { 0.20f, 0.20f, 0.22f, 1.00f };
-	ButtonHwpered               = { 0.44f, 0.44f, 0.47f, 1.00f };
+	ButtonHovered               = { 0.44f, 0.44f, 0.47f, 1.00f };
 	ButtonActive                = { 0.13f, 0.13f, 0.14f, 1.00f };
 	Header                      = { 0.20f, 0.20f, 0.22f, 1.00f };
-	HeaderHwpered               = { 0.44f, 0.44f, 0.47f, 1.00f };
+	HeaderHovered               = { 0.44f, 0.44f, 0.47f, 1.00f };
 	HeaderActive                = { 0.13f, 0.13f, 0.14f, 1.00f };
 	Separator                   = { 1.00f, 1.00f, 1.00f, 0.20f };
-	SeparatorHwpered            = { 0.44f, 0.44f, 0.47f, 0.39f };
+	SeparatorHovered            = { 0.44f, 0.44f, 0.47f, 0.39f };
 	SeparatorActive             = { 0.44f, 0.44f, 0.47f, 0.59f };
 	ResizeGrip                  = { 0.26f, 0.59f, 0.98f, 0.00f };
-	ResizeGripHwpered           = { 0.26f, 0.59f, 0.98f, 0.00f };
+	ResizeGripHovered           = { 0.26f, 0.59f, 0.98f, 0.00f };
 	ResizeGripActive            = { 0.26f, 0.59f, 0.98f, 0.00f };
 	InputTextCursor             = { 1.00f, 1.00f, 1.00f, 1.00f };
 	Tab                         = { 0.20f, 0.20f, 0.22f, 1.00f };
-	TabHwpered                  = { 0.44f, 0.44f, 0.47f, 1.00f };
+	TabHovered                  = { 0.44f, 0.44f, 0.47f, 1.00f };
 	TabSelected                 = { 0.44f, 0.44f, 0.47f, 1.00f };
-	TabSelectedWperline         = { 0.44f, 0.44f, 0.47f, 1.00f };
+	TabSelectedOverline         = { 0.44f, 0.44f, 0.47f, 1.00f };
 	TabDimmed                   = { 0.20f, 0.20f, 0.22f, 0.39f };
 	TabDimmedSelected           = { 0.44f, 0.44f, 0.47f, 0.39f };
-	TabDimmedSelectedWperline   = { 0.44f, 0.44f, 0.47f, 0.39f };
+	TabDimmedSelectedOverline   = { 0.44f, 0.44f, 0.47f, 0.39f };
 	DockingPreview              = { 0.91f, 0.62f, 0.00f, 0.78f };
 	DockingEmptyBg              = { 0.20f, 0.20f, 0.20f, 1.00f };
 	PlotLines                   = { 0.96f, 0.96f, 0.99f, 1.00f };
-	PlotLinesHwpered            = { 0.12f, 1.00f, 0.12f, 1.00f };
+	PlotLinesHovered            = { 0.12f, 1.00f, 0.12f, 1.00f };
 	PlotHistogram               = { 0.96f, 0.96f, 0.99f, 1.00f };
-	PlotHistogramHwpered        = { 0.12f, 1.00f, 0.12f, 1.00f };
+	PlotHistogramHovered        = { 0.12f, 1.00f, 0.12f, 1.00f };
 	TableHeaderBg               = { 0.12f, 0.12f, 0.14f, 1.00f };
 	TableBorderStrong           = { 0.20f, 0.20f, 0.22f, 1.00f };
 	TableBorderLight            = { 0.15f, 0.15f, 0.17f, 1.00f };
@@ -338,7 +338,7 @@ void WpUI::Styling::Style::ApplyEvenDarkerStyle()
 	Border                      = { 0.06f, 0.07f, 0.08f, 1.00f };
 	BorderShadow                = { 0.00f, 0.00f, 0.00f, 0.00f };
 	FrameBg                     = { 0.12f, 0.12f, 0.13f, 1.00f };
-	FrameBgHwpered              = { 0.20f, 0.20f, 0.22f, 1.00f };
+	FrameBgHovered              = { 0.20f, 0.20f, 0.22f, 1.00f };
 	FrameBgActive               = { 0.08f, 0.08f, 0.09f, 1.00f };
 	TitleBg                     = { 0.01f, 0.02f, 0.03f, 1.00f };
 	TitleBgActive               = { 0.01f, 0.02f, 0.03f, 1.00f };
@@ -346,37 +346,37 @@ void WpUI::Styling::Style::ApplyEvenDarkerStyle()
 	MenuBarBg                   = { 0.01f, 0.02f, 0.03f, 1.00f };
 	ScrollbarBg                 = { 0.07f, 0.07f, 0.07f, 1.00f };
 	ScrollbarGrab               = { 0.31f, 0.31f, 0.32f, 1.00f };
-	ScrollbarGrabHwpered        = { 0.41f, 0.41f, 0.42f, 1.00f };
+	ScrollbarGrabHovered        = { 0.41f, 0.41f, 0.42f, 1.00f };
 	ScrollbarGrabActive         = { 0.51f, 0.51f, 0.53f, 1.00f };
 	CheckMark                   = { 0.44f, 0.44f, 0.47f, 1.00f };
 	SliderGrab                  = { 0.44f, 0.44f, 0.47f, 1.00f };
 	SliderGrabActive            = { 0.59f, 0.59f, 0.61f, 1.00f };
 	Button                      = { 0.20f, 0.20f, 0.22f, 1.00f };
-	ButtonHwpered               = { 0.44f, 0.44f, 0.47f, 1.00f };
+	ButtonHovered               = { 0.44f, 0.44f, 0.47f, 1.00f };
 	ButtonActive                = { 0.13f, 0.13f, 0.14f, 1.00f };
 	Header                      = { 0.10f, 0.10f, 0.11f, 1.00f };
-	HeaderHwpered               = { 0.15f, 0.15f, 0.17f, 1.00f };
+	HeaderHovered               = { 0.15f, 0.15f, 0.17f, 1.00f };
 	HeaderActive                = { 0.06f, 0.06f, 0.07f, 1.00f };
 	Separator                   = { 1.00f, 1.00f, 1.00f, 0.20f };
-	SeparatorHwpered            = { 0.44f, 0.44f, 0.47f, 0.39f };
+	SeparatorHovered            = { 0.44f, 0.44f, 0.47f, 0.39f };
 	SeparatorActive             = { 0.44f, 0.44f, 0.47f, 0.59f };
 	ResizeGrip                  = { 0.26f, 0.59f, 0.98f, 0.00f };
-	ResizeGripHwpered           = { 0.26f, 0.59f, 0.98f, 0.00f };
+	ResizeGripHovered           = { 0.26f, 0.59f, 0.98f, 0.00f };
 	ResizeGripActive            = { 0.26f, 0.59f, 0.98f, 0.00f };
 	InputTextCursor             = { 1.00f, 1.00f, 1.00f, 1.00f };
 	Tab                         = { 0.10f, 0.10f, 0.11f, 1.00f };
-	TabHwpered                  = { 0.15f, 0.15f, 0.17f, 1.00f };
+	TabHovered                  = { 0.15f, 0.15f, 0.17f, 1.00f };
 	TabSelected                 = { 0.20f, 0.20f, 0.22f, 1.00f };
-	TabSelectedWperline         = { 0.20f, 0.20f, 0.22f, 1.00f };
+	TabSelectedOverline         = { 0.20f, 0.20f, 0.22f, 1.00f };
 	TabDimmed                   = { 0.10f, 0.10f, 0.11f, 1.00f };
 	TabDimmedSelected           = { 0.15f, 0.15f, 0.17f, 1.00f };
-	TabDimmedSelectedWperline   = { 0.15f, 0.15f, 0.17f, 1.00f };
+	TabDimmedSelectedOverline   = { 0.15f, 0.15f, 0.17f, 1.00f };
 	DockingPreview              = { 0.91f, 0.62f, 0.00f, 0.78f };
 	DockingEmptyBg              = { 0.20f, 0.20f, 0.20f, 1.00f };
 	PlotLines                   = { 0.96f, 0.96f, 0.99f, 1.00f };
-	PlotLinesHwpered            = { 0.12f, 1.00f, 0.12f, 1.00f };
+	PlotLinesHovered            = { 0.12f, 1.00f, 0.12f, 1.00f };
 	PlotHistogram               = { 0.96f, 0.96f, 0.99f, 1.00f };
-	PlotHistogramHwpered        = { 0.12f, 1.00f, 0.12f, 1.00f };
+	PlotHistogramHovered        = { 0.12f, 1.00f, 0.12f, 1.00f };
 	TableHeaderBg               = { 0.06f, 0.07f, 0.08f, 1.00f };
 	TableBorderStrong           = { 0.10f, 0.10f, 0.12f, 1.00f };
 	TableBorderLight            = { 0.07f, 0.07f, 0.09f, 1.00f };
@@ -427,7 +427,7 @@ void WpUI::Styling::Style::ApplyToImGui(float p_scale)
 	style.Colors[ImGuiCol_Border]                   = ToImVec4(Border);
 	style.Colors[ImGuiCol_BorderShadow]             = ToImVec4(BorderShadow);
 	style.Colors[ImGuiCol_FrameBg]                  = ToImVec4(FrameBg);
-	style.Colors[ImGuiCol_FrameBgHwpered]           = ToImVec4(FrameBgHwpered);
+	style.Colors[ImGuiCol_FrameBgHovered]           = ToImVec4(FrameBgHovered);
 	style.Colors[ImGuiCol_FrameBgActive]            = ToImVec4(FrameBgActive);
 	style.Colors[ImGuiCol_TitleBg]                  = ToImVec4(TitleBg);
 	style.Colors[ImGuiCol_TitleBgActive]            = ToImVec4(TitleBgActive);
@@ -435,37 +435,37 @@ void WpUI::Styling::Style::ApplyToImGui(float p_scale)
 	style.Colors[ImGuiCol_MenuBarBg]                = ToImVec4(MenuBarBg);
 	style.Colors[ImGuiCol_ScrollbarBg]              = ToImVec4(ScrollbarBg);
 	style.Colors[ImGuiCol_ScrollbarGrab]            = ToImVec4(ScrollbarGrab);
-	style.Colors[ImGuiCol_ScrollbarGrabHwpered]     = ToImVec4(ScrollbarGrabHwpered);
+	style.Colors[ImGuiCol_ScrollbarGrabHovered]     = ToImVec4(ScrollbarGrabHovered);
 	style.Colors[ImGuiCol_ScrollbarGrabActive]      = ToImVec4(ScrollbarGrabActive);
 	style.Colors[ImGuiCol_CheckMark]                = ToImVec4(CheckMark);
 	style.Colors[ImGuiCol_SliderGrab]               = ToImVec4(SliderGrab);
 	style.Colors[ImGuiCol_SliderGrabActive]         = ToImVec4(SliderGrabActive);
 	style.Colors[ImGuiCol_Button]                   = ToImVec4(Button);
-	style.Colors[ImGuiCol_ButtonHwpered]            = ToImVec4(ButtonHwpered);
+	style.Colors[ImGuiCol_ButtonHovered]            = ToImVec4(ButtonHovered);
 	style.Colors[ImGuiCol_ButtonActive]             = ToImVec4(ButtonActive);
 	style.Colors[ImGuiCol_Header]                   = ToImVec4(Header);
-	style.Colors[ImGuiCol_HeaderHwpered]            = ToImVec4(HeaderHwpered);
+	style.Colors[ImGuiCol_HeaderHovered]            = ToImVec4(HeaderHovered);
 	style.Colors[ImGuiCol_HeaderActive]             = ToImVec4(HeaderActive);
 	style.Colors[ImGuiCol_Separator]                = ToImVec4(Separator);
-	style.Colors[ImGuiCol_SeparatorHwpered]         = ToImVec4(SeparatorHwpered);
+	style.Colors[ImGuiCol_SeparatorHovered]         = ToImVec4(SeparatorHovered);
 	style.Colors[ImGuiCol_SeparatorActive]          = ToImVec4(SeparatorActive);
 	style.Colors[ImGuiCol_ResizeGrip]               = ToImVec4(ResizeGrip);
-	style.Colors[ImGuiCol_ResizeGripHwpered]        = ToImVec4(ResizeGripHwpered);
+	style.Colors[ImGuiCol_ResizeGripHovered]        = ToImVec4(ResizeGripHovered);
 	style.Colors[ImGuiCol_ResizeGripActive]         = ToImVec4(ResizeGripActive);
 	style.Colors[ImGuiCol_InputTextCursor]          = ToImVec4(InputTextCursor);
-	style.Colors[ImGuiCol_TabHwpered]               = ToImVec4(TabHwpered);
+	style.Colors[ImGuiCol_TabHovered]               = ToImVec4(TabHovered);
 	style.Colors[ImGuiCol_Tab]                      = ToImVec4(Tab);
 	style.Colors[ImGuiCol_TabSelected]              = ToImVec4(TabSelected);
-	style.Colors[ImGuiCol_TabSelectedWperline]      = ToImVec4(TabSelectedWperline);
+	style.Colors[ImGuiCol_TabSelectedOverline]      = ToImVec4(TabSelectedOverline);
 	style.Colors[ImGuiCol_TabDimmed]                = ToImVec4(TabDimmed);
 	style.Colors[ImGuiCol_TabDimmedSelected]        = ToImVec4(TabDimmedSelected);
-	style.Colors[ImGuiCol_TabDimmedSelectedWperline]= ToImVec4(TabDimmedSelectedWperline);
+	style.Colors[ImGuiCol_TabDimmedSelectedOverline]= ToImVec4(TabDimmedSelectedOverline);
 	style.Colors[ImGuiCol_DockingPreview]           = ToImVec4(DockingPreview);
 	style.Colors[ImGuiCol_DockingEmptyBg]           = ToImVec4(DockingEmptyBg);
 	style.Colors[ImGuiCol_PlotLines]                = ToImVec4(PlotLines);
-	style.Colors[ImGuiCol_PlotLinesHwpered]         = ToImVec4(PlotLinesHwpered);
+	style.Colors[ImGuiCol_PlotLinesHovered]         = ToImVec4(PlotLinesHovered);
 	style.Colors[ImGuiCol_PlotHistogram]            = ToImVec4(PlotHistogram);
-	style.Colors[ImGuiCol_PlotHistogramHwpered]     = ToImVec4(PlotHistogramHwpered);
+	style.Colors[ImGuiCol_PlotHistogramHovered]     = ToImVec4(PlotHistogramHovered);
 	style.Colors[ImGuiCol_TableHeaderBg]            = ToImVec4(TableHeaderBg);
 	style.Colors[ImGuiCol_TableBorderStrong]        = ToImVec4(TableBorderStrong);
 	style.Colors[ImGuiCol_TableBorderLight]         = ToImVec4(TableBorderLight);

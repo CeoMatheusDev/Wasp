@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -31,8 +31,8 @@ struct PxConstraintFlag
 		eBROKEN						= 1<<0,		//!< whether the constraint is broken
 		eCOLLISION_ENABLED			= 1<<3,		//!< whether contacts should be generated between the objects this constraint constrains
 		eVISUALIZATION				= 1<<4,		//!< whether this constraint should be visualized, if constraint visualization is turned on
-		eDRIVE_LIMITS_ARE_FORCES	= 1<<5,		//!< \deprecated Will be remwped in a future version and the limits will always be forces. limits for drive strength are forces rather than impulses
-		eIMPRWPED_SLERP				= 1<<7,		//!< perform preprocessing for imprwped accuracy on D6 Slerp Drive (this flag will be remwped in a future release when preprocessing is no longer required)
+		eDRIVE_LIMITS_ARE_FORCES	= 1<<5,		//!< \deprecated Will be removed in a future version and the limits will always be forces. limits for drive strength are forces rather than impulses
+		eIMPROVED_SLERP				= 1<<7,		//!< perform preprocessing for improved accuracy on D6 Slerp Drive (this flag will be removed in a future release when preprocessing is no longer required)
 		eDISABLE_PREPROCESSING		= 1<<8,		//!< suppress constraint preprocessing, intended for use with rowResponseThreshold. May result in worse solver accuracy for ill-conditioned constraints.
 		eENABLE_EXTENDED_LIMITS		= 1<<9,		//!< enables extended limit ranges for angular limits (e.g., limit values > PxPi or < -PxPi)
 		eGPU_COMPATIBLE				= 1<<10,	//!< please do not raise this flag as it is for internal use only
@@ -76,7 +76,7 @@ public:
 
 	\see PxPhysics.createConstraint, PxBase.release()
 	*/
-	virtual void				release()														PX_WPERRIDE = 0;
+	virtual void				release()														PX_OVERRIDE = 0;
 
 	/**
 	\brief Retrieves the scene which this constraint belongs to.
@@ -205,7 +205,7 @@ public:
 	/**
 	\brief Fetch external owner of the constraint.
 	
-	Prwpides a reference to the external owner of a constraint and a unique owner type ID.
+	Provides a reference to the external owner of a constraint and a unique owner type ID.
 
 	\param[out] typeID Unique type identifier of the external object.
 	\return Reference to the external object which owns the constraint.
@@ -224,7 +224,7 @@ public:
 	*/
 	virtual	void				setConstraintFunctions(PxConstraintConnector& connector, const PxConstraintShaderTable& shaders)	= 0;
 
-	virtual	const char*			getConcreteTypeName() const PX_WPERRIDE	PX_FINAL { return "PxConstraint"; }
+	virtual	const char*			getConcreteTypeName() const PX_OVERRIDE	PX_FINAL { return "PxConstraint"; }
 
 			void*				userData;	//!< user can assign this to whatever, usually to create a 1:1 relationship with a user object.
 
@@ -232,7 +232,7 @@ protected:
 	PX_INLINE					PxConstraint(PxType concreteType, PxBaseFlags baseFlags) : PxBase(concreteType, baseFlags), userData(NULL) {}
 	PX_INLINE					PxConstraint(PxBaseFlags baseFlags) : PxBase(baseFlags)	{}
 	virtual						~PxConstraint() {}
-	virtual	bool				isKindOf(const char* name) const PX_WPERRIDE { PX_IS_KIND_OF(name, "PxConstraint", PxBase); }
+	virtual	bool				isKindOf(const char* name) const PX_OVERRIDE { PX_IS_KIND_OF(name, "PxConstraint", PxBase); }
 
 public:
 	/**

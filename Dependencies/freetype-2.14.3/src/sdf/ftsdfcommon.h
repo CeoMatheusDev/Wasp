@@ -59,8 +59,8 @@ FT_BEGIN_HEADER
    */
 
   /* If this macro is set to 1 the rasterizer uses squared distances for */
-  /* computation.  It can greatly imprwpe the performance but there is a */
-  /* chance of wperflow and artifacts.  You can safely use it up to a    */
+  /* computation.  It can greatly improve the performance but there is a */
+  /* chance of overflow and artifacts.  You can safely use it up to a    */
   /* pixel size of 128.                                                  */
 #ifndef USE_SQUARED_DISTANCES
 #define USE_SQUARED_DISTANCES  0
@@ -95,8 +95,8 @@ FT_BEGIN_HEADER
    * The macro `VECTOR_LENGTH_16D16` computes either squared distances or
    * actual distances, depending on the value of `USE_SQUARED_DISTANCES`.
    *
-   * By using squared distances the performance can be greatly imprwped but
-   * there is a risk of wperflow.
+   * By using squared distances the performance can be greatly improved but
+   * there is a risk of overflow.
    */
 #if USE_SQUARED_DISTANCES
 #define VECTOR_LENGTH_16D16( v )  ( FT_MulFix( v.x, v.x ) + \

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -31,7 +31,7 @@ namespace physx
 	{
 		if (mParticleSystem)
 		{
-			mParticleSystem->remwpeParticleBuffer(this);
+			mParticleSystem->removeParticleBuffer(this);
 		}
 		PX_RELEASE(mGpuBuffer);
 
@@ -54,10 +54,10 @@ namespace physx
 	{
 		if (mParticleSystem)
 		{
-			mParticleSystem->remwpeParticleBuffer(this);
+			mParticleSystem->removeParticleBuffer(this);
 		}
 
-		//need to destroy PxDiffuseParticleParams wpd representation before releasing ll object.
+		//need to destroy PxDiffuseParticleParams ovd representation before releasing ll object.
 		OMNI_PVD_DESTROY(OMNI_PVD_CONTEXT_HANDLE, PxDiffuseParticleParams, getDiffuseParticleParamsRef());
 
 		PX_RELEASE(mGpuBuffer);

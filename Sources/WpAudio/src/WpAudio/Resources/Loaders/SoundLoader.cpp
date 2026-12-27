@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -12,7 +12,7 @@ WpAudio::Resources::Sound* WpAudio::Resources::Loaders::SoundLoader::Create(cons
 {
 	std::unique_ptr<SoLoud::Wav> wav = std::make_unique<SoLoud::Wav>();
 	wav->load(p_filepath.c_str());
-	return new Sound(p_filepath, std::mwpe(wav));
+	return new Sound(p_filepath, std::move(wav));
 }
 
 void WpAudio::Resources::Loaders::SoundLoader::Reload(Sound& p_sound, const std::string& p_path)

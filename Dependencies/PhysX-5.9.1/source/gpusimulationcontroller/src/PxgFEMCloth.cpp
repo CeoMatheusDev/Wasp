@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -242,7 +242,7 @@ PxU32 PxgFEMClothUtil::initialTriangleData(PxgFEMCloth& femCloth, PxArray<uint2>
 					const PxU32 ti0 = vertexIndicesAndTriangleIndexPair[i].w;
 					const PxU32 ti1 = vertexIndicesAndTriangleIndexPair[j].w;
 
-					// This case should not happen: bending within the same triangle. However, in case triangle duplicates are not remwped,
+					// This case should not happen: bending within the same triangle. However, in case triangle duplicates are not removed,
 					// extra branching is used.
 					if (vi0 == vi1)
 						continue;
@@ -303,7 +303,7 @@ PxU32 PxgFEMClothUtil::initialTriangleData(PxgFEMCloth& femCloth, PxArray<uint2>
 	}
 
 	// Query triangles that should participate in PAIR0 edge encoding.
-	// This minimizes the number of triangles needed to cwper all edges.
+	// This minimizes the number of triangles needed to cover all edges.
 	PxArray<bool> pair0_isActiveTriangle;
 	queryTrianglesWithActiveEdges(pair0_isActiveTriangle, triangleVertexIndices, nbVertices, nbTriangles, innerTriangles, borderTriangles,
 								  maxEdgesPerVertex);

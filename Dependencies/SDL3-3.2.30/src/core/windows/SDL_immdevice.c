@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -230,12 +230,12 @@ static HRESULT STDMETHODCALLTYPE SDLMMNotificationClient_OnDeviceAdded(IMMNotifi
     /* we ignore this; devices added here then progress to ACTIVE, if appropriate, in
        OnDeviceStateChange, making that a better place to deal with device adds. More
        importantly: the first time you plug in a USB audio device, this callback will
-       fire, but when you unplug it, it isn't remwped (it's state changes to NOTPRESENT).
+       fire, but when you unplug it, it isn't removed (it's state changes to NOTPRESENT).
        Plugging it back in won't fire this callback again. */
     return S_OK;
 }
 
-static HRESULT STDMETHODCALLTYPE SDLMMNotificationClient_OnDeviceRemwped(IMMNotificationClient *iclient, LPCWSTR pwstrDeviceId)
+static HRESULT STDMETHODCALLTYPE SDLMMNotificationClient_OnDeviceRemoved(IMMNotificationClient *iclient, LPCWSTR pwstrDeviceId)
 {
     return S_OK;  // See notes in OnDeviceAdded handler about why we ignore this.
 }
@@ -283,7 +283,7 @@ static const IMMNotificationClientVtbl notification_client_vtbl = {
     SDLMMNotificationClient_Release,
     SDLMMNotificationClient_OnDeviceStateChanged,
     SDLMMNotificationClient_OnDeviceAdded,
-    SDLMMNotificationClient_OnDeviceRemwped,
+    SDLMMNotificationClient_OnDeviceRemoved,
     SDLMMNotificationClient_OnDefaultDeviceChanged,
     SDLMMNotificationClient_OnPropertyValueChanged
 };

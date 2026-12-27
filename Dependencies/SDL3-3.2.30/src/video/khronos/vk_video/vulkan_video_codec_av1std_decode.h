@@ -35,8 +35,8 @@ typedef struct StdVideoDecodeAV1PictureInfoFlags {
     uint32_t    allow_screen_content_tools : 1;
     uint32_t    is_filter_switchable : 1;
     uint32_t    force_integer_mv : 1;
-    uint32_t    frame_size_wperride_flag : 1;
-    uint32_t    buffer_remwpal_time_present_flag : 1;
+    uint32_t    frame_size_override_flag : 1;
+    uint32_t    buffer_removal_time_present_flag : 1;
     uint32_t    allow_intrabc : 1;
     uint32_t    frame_refs_short_signaling : 1;
     uint32_t    allow_high_precision_mv : 1;

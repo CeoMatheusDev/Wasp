@@ -5,7 +5,7 @@
 # Build PhysXCudaContextManager
 #
 
-# Remwped -malign_double
+# Removed -malign_double
 
 
 IF(PX_GENERATE_GPU_STATIC_LIBRARIES)

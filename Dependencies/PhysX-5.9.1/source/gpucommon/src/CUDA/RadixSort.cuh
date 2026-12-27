@@ -400,7 +400,7 @@ __device__ inline void radixSortCalculateRanks(const uint4* PX_RESTRICT gInputKe
 
 		if(baseInputKeyIndex < numKeys)
 		{
-			//If there were keys to process... The if statement defends against the PxU32 becoming huge and us wperflowing the arrays
+			//If there were keys to process... The if statement defends against the PxU32 becoming huge and us overflowing the arrays
 			//const PxU32 keysToProcess = min(WARP_SIZE*WARP_PERBLOCK_SIZE*4, (numKeys - baseInputKeyIndex)*4);
 			const PxU32 keysToProcess = min(WARP_SIZE*WARP_PERBLOCK_SIZE * 4, (gNumOfKeys - baseInputKeyIndex*4));
 

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -33,10 +33,10 @@
 
 #if PX_SUPPORT_OMNI_PVD
 #	define OMNI_PVD_NOTIFY_ADD(OBJECT) notifyListenersAdd(OBJECT)
-#	define OMNI_PVD_NOTIFY_REMWPE(OBJECT) notifyListenersRemwpe(OBJECT)
+#	define OMNI_PVD_NOTIFY_REMOVE(OBJECT) notifyListenersRemove(OBJECT)
 #else
 #	define OMNI_PVD_NOTIFY_ADD(OBJECT)
-#	define OMNI_PVD_NOTIFY_REMWPE(OBJECT)
+#	define OMNI_PVD_NOTIFY_REMOVE(OBJECT)
 #endif
 
 using namespace physx;
@@ -56,12 +56,12 @@ NpFactory::NpFactory() :
 template <typename T>
 static void releaseAll(PxHashSet<T*>& container)
 {
-	// a bit tricky: release will call the factory back to remwpe the object from
+	// a bit tricky: release will call the factory back to remove the object from
 	// the tracking array, immediately invalidating the iterator. Reconstructing the
 	// iterator per delete can be expensive. So, we use a temporary object.
 	//
-	// a coalesced hash would be efficient too, but we only ever iterate wper it
-	// here so it's not worth the 2x remwpe penalty wper the normal hash.
+	// a coalesced hash would be efficient too, but we only ever iterate over it
+	// here so it's not worth the 2x remove penalty over the normal hash.
 
 	PxArray<T*, PxReflectionAllocator<T*> > tmp;
 	tmp.reserve(container.size());
@@ -150,14 +150,14 @@ void NpFactory::addShape(PxShape* shape, bool lock)
 
 void NpFactory::onActorRelease(PxActor* a)
 {
-	OMNI_PVD_NOTIFY_REMWPE(a);
+	OMNI_PVD_NOTIFY_REMOVE(a);
 	PxMutex::ScopedLock lock(mTrackingMutex);
 	mActorTracking.erase(a);
 }
 
 void NpFactory::onShapeRelease(PxShape* a)
 {
-	OMNI_PVD_NOTIFY_REMWPE(a);
+	OMNI_PVD_NOTIFY_REMOVE(a);
 	PxMutex::ScopedLock lock(mTrackingMutex);
 	mShapeTracking.erase(a);
 }
@@ -201,7 +201,7 @@ PxArticulationReducedCoordinate* NpFactory::createArticulationRC()
 
 void NpFactory::onArticulationRelease(PxArticulationReducedCoordinate* a)
 {
-	OMNI_PVD_NOTIFY_REMWPE(a);
+	OMNI_PVD_NOTIFY_REMOVE(a);
 	PxMutex::ScopedLock lock(mTrackingMutex);
 	mArticulationTracking.erase(a);
 }
@@ -219,7 +219,7 @@ NpArticulationLink* NpFactory::createNpArticulationLink(NpArticulationReducedCoo
 void NpFactory::releaseArticulationLinkToPool(NpArticulationLink& articulationLink)
 {
 	PX_ASSERT(articulationLink.getBaseFlags() & PxBaseFlag::eOWNS_MEMORY);
-	OMNI_PVD_NOTIFY_REMWPE(&articulationLink);
+	OMNI_PVD_NOTIFY_REMOVE(&articulationLink);
 	PxMutex::ScopedLock lock(mArticulationLinkPoolLock);
 	mArticulationLinkPool.destroy(&articulationLink);
 }
@@ -270,7 +270,7 @@ NpArticulationJointReducedCoordinate* NpFactory::createNpArticulationJointRC(NpA
 void NpFactory::releaseArticulationJointRCToPool(NpArticulationJointReducedCoordinate& articulationJoint)
 {
 	PX_ASSERT(articulationJoint.getBaseFlags() & PxBaseFlag::eOWNS_MEMORY);
-	OMNI_PVD_NOTIFY_REMWPE(&articulationJoint);
+	OMNI_PVD_NOTIFY_REMOVE(&articulationJoint);
 	PxMutex::ScopedLock lock(mArticulationJointRCPoolLock);
 	mArticulationRCJointPool.destroy(&articulationJoint);
 }
@@ -293,7 +293,7 @@ NpArticulationMimicJoint* NpFactory::createNpArticulationMimicJoint
 void NpFactory::releaseArticulationMimicJointToPool(NpArticulationMimicJoint& articulationMimicJoint)
 {
 	PX_ASSERT(articulationMimicJoint.getBaseFlags() & PxBaseFlag::eOWNS_MEMORY);
-	OMNI_PVD_NOTIFY_REMWPE(&articulationMimicJoint);
+	OMNI_PVD_NOTIFY_REMOVE(&articulationMimicJoint);
 	PxMutex::ScopedLock lock(mArticulationMimicJointPoolLock);
 	mArticulationMimicJointPool.destroy(&articulationMimicJoint);
 }
@@ -314,7 +314,7 @@ PxDeformableSurface* NpFactory::createDeformableSurface(PxCudaContextManager& cu
 void NpFactory::releaseDeformableSurfaceToPool(PxDeformableSurface& deformableSurface)
 {
 	PX_ASSERT(deformableSurface.getBaseFlags() & PxBaseFlag::eOWNS_MEMORY);
-	OMNI_PVD_NOTIFY_REMWPE(&deformableSurface);
+	OMNI_PVD_NOTIFY_REMOVE(&deformableSurface);
 	PxMutex::ScopedLock lock(mDeformableSurfacePoolLock);
 	mDeformableSurfacePool.destroy(static_cast<NpDeformableSurface*>(&deformableSurface));
 }
@@ -333,7 +333,7 @@ PxDeformableVolume* NpFactory::createDeformableVolume(PxCudaContextManager& cuda
 void NpFactory::releaseDeformableVolumeToPool(PxDeformableVolume& deformableVolume)
 {
 	PX_ASSERT(deformableVolume.getBaseFlags() & PxBaseFlag::eOWNS_MEMORY);
-	OMNI_PVD_NOTIFY_REMWPE(&deformableVolume);
+	OMNI_PVD_NOTIFY_REMOVE(&deformableVolume);
 	PxMutex::ScopedLock lock(mDeformableVolumePoolLock);
 	mDeformableVolumePool.destroy(static_cast<NpDeformableVolume*>(&deformableVolume));
 }
@@ -374,7 +374,7 @@ void NpFactory::releaseAttachmentToPool(PxDeformableAttachment& attachment)
 
 void NpFactory::onAttachmentRelease(PxDeformableAttachment* a)
 {
-	OMNI_PVD_NOTIFY_REMWPE(a);
+	OMNI_PVD_NOTIFY_REMOVE(a);
 	PxMutex::ScopedLock lock(mTrackingMutex);
 	mAttachmentTracking.erase(a);
 }
@@ -415,7 +415,7 @@ void NpFactory::releaseElementFilterToPool(PxDeformableElementFilter& elementFil
 
 void NpFactory::onElementFilterRelease(PxDeformableElementFilter* e)
 {
-	OMNI_PVD_NOTIFY_REMWPE(e);
+	OMNI_PVD_NOTIFY_REMOVE(e);
 	PxMutex::ScopedLock lock(mTrackingMutex);
 	mElementFilterTracking.erase(e);
 }
@@ -433,7 +433,7 @@ PxPBDParticleSystem* NpFactory::createPBDParticleSystem(PxU32 maxNeighborhood, P
 void NpFactory::releasePBDParticleSystemToPool(PxPBDParticleSystem& particleSystem)
 {
 	PX_ASSERT(particleSystem.getBaseFlags() & PxBaseFlag::eOWNS_MEMORY);
-	OMNI_PVD_NOTIFY_REMWPE(&particleSystem);
+	OMNI_PVD_NOTIFY_REMOVE(&particleSystem);
 	PxMutex::ScopedLock lock(mPBDParticleSystemPoolLock);
 	mPBDParticleSystemPool.destroy(static_cast<NpPBDParticleSystem*>(&particleSystem));
 }
@@ -478,7 +478,7 @@ void NpFactory::releaseParticleAndDiffuseBufferToPool(PxParticleAndDiffuseBuffer
 
 void NpFactory::onParticleBufferRelease(PxParticleBuffer* buffer)
 {
-	OMNI_PVD_NOTIFY_REMWPE(buffer);
+	OMNI_PVD_NOTIFY_REMOVE(buffer);
 	PxMutex::ScopedLock lock(mTrackingMutex);
 	mParticleBufferTracking.erase(buffer);
 }
@@ -558,7 +558,7 @@ void NpFactory::releaseAggregateToPool(NpAggregate& aggregate)
 
 void NpFactory::onAggregateRelease(PxAggregate* a)
 {
-	OMNI_PVD_NOTIFY_REMWPE(a);
+	OMNI_PVD_NOTIFY_REMOVE(a);
 	PxMutex::ScopedLock lock(mTrackingMutex);
 	mAggregateTracking.erase(a);
 }
@@ -806,7 +806,7 @@ NpShape* NpFactory::createShapeInternal(const PxGeometry& geometry,
 	if (!npShape)
 		return NULL;
 
-	// PT: TODO: add material base class, mwpe this to NpShape, drop getMaterial<>
+	// PT: TODO: add material base class, move this to NpShape, drop getMaterial<>
 	for (PxU32 i = 0; i < materialCount; i++)
 	{
 		PxMaterialType* mat = npShape->getMaterial<PxMaterialType, NpMaterialType>(i);

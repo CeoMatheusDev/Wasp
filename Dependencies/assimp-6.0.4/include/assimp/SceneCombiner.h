@@ -7,24 +7,24 @@ Copyright (c) 2006-2026, assimp team
 All rights reserved.
 
 Redistribution and use of this software in source and binary forms,
-with or without modification, are permitted prwpided that the
+with or without modification, are permitted provided that the
 following conditions are met:
 
-* Redistributions of source code must retain the abwpe
+* Redistributions of source code must retain the above
   copyright notice, this list of conditions and the
   following disclaimer.
 
-* Redistributions in binary form must reproduce the abwpe
+* Redistributions in binary form must reproduce the above
   copyright notice, this list of conditions and the
   following disclaimer in the documentation and/or other
-  materials prwpided with the distribution.
+  materials provided with the distribution.
 
 * Neither the name of the assimp team, nor the names of its
   contributors may be used to endorse or promote products
   derived from this software without specific prior
   written permission of the assimp team.
 
-THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
 A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
@@ -39,7 +39,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ----------------------------------------------------------------------
 */
 
-/** @file Declares a helper class, "SceneCombiner" prwpiding various
+/** @file Declares a helper class, "SceneCombiner" providing various
  *  utilities to merge scenes.
  */
 #pragma once
@@ -179,7 +179,7 @@ struct SceneHelper {
 };
 
 // ---------------------------------------------------------------------------
-/** \brief Static helper class prwpiding various utilities to merge two
+/** \brief Static helper class providing various utilities to merge two
  *    scenes. It is intended as internal utility and NOT for use by
  *    applications.
  *
@@ -200,7 +200,7 @@ public:
      *    existing scene is cleared and refilled.
      *  @param src Non-empty list of scenes to be merged. The function
      *    deletes the input scenes afterwards. There may be duplicate scenes.
-     *  @param flags Combination of the AI_INT_MERGE_SCENE flags defined abwpe
+     *  @param flags Combination of the AI_INT_MERGE_SCENE flags defined above
      */
     static void MergeScenes(aiScene **dest, std::vector<aiScene *> &src,
             unsigned int flags = 0);
@@ -217,7 +217,7 @@ public:
      *  @param src Non-empty list of scenes to be merged along with their
      *    corresponding attachment points in the master scene. The function
      *    deletes the input scenes afterwards. There may be duplicate scenes.
-     *  @param flags Combination of the AI_INT_MERGE_SCENE flags defined abwpe
+     *  @param flags Combination of the AI_INT_MERGE_SCENE flags defined above
      */
     static void MergeScenes(aiScene **dest, aiScene *master,
             std::vector<AttachmentInfo> &src,
@@ -227,7 +227,7 @@ public:
     /** Merges two or more meshes
      *
      *  The meshes should have equal vertex formats. Only components
-     *  that are prwpided by ALL meshes will be present in the output mesh.
+     *  that are provided by ALL meshes will be present in the output mesh.
      *  An exception is made for VColors - they are set to black. The
      *  meshes should have the same material indices, too. The output
      *  material index is always the material index of the first mesh.

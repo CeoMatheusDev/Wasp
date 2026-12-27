@@ -7,7 +7,7 @@ ERROR: 0:24: 'sub-byte sized types not allowed in storage class' : qualifier
 ERROR: 0:25: 'sub-byte sized types not allowed in storage class' : qualifier 
 ERROR: 0:26: 'sub-byte sized types not allowed in storage class' : qualifier 
 ERROR: 0:27: 'sub-byte sized types not allowed in storage class' : qualifier 
-ERROR: 0:37: 'funcfe2m1' : no matching wperloaded function found 
+ERROR: 0:37: 'funcfe2m1' : no matching overloaded function found 
 ERROR: 0:40: '=' :  cannot convert from ' temp floatue8m0_t' to ' temp highp float'
 ERROR: 0:41: '=' :  cannot convert from ' temp floatue8m0_t' to ' temp double'
 ERROR: 0:43: 'constructor' : constructor argument must be a non-spec constant 

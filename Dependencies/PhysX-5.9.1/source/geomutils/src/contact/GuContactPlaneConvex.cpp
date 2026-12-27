@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -33,7 +33,7 @@ bool Gu::contactPlaneConvex(GU_CONTACT_METHOD_ARGS)
 	const PxMat33 convexToPlane_rot(convexToPlane0[0], convexToPlane0[1], convexToPlane0[2] );
 
 	bool idtScale = shapeConvex.scale.isIdentity();
-	FastVertex2ShapeScaling convexScaling;	// PT: TODO: remwpe default ctor
+	FastVertex2ShapeScaling convexScaling;	// PT: TODO: remove default ctor
 	if(!idtScale)
 		convexScaling.init(shapeConvex.scale);
 

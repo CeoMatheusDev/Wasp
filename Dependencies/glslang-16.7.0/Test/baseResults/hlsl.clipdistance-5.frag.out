@@ -37,14 +37,14 @@ gl_FragCoord origin is upper left
 0:7    Function Parameters: 
 0:?     Sequence
 0:7      Sequence
-0:7        mwpe second child to first child ( temp 4-component vector of float)
+0:7        move second child to first child ( temp 4-component vector of float)
 0:7          Position: direct index for structure ( temp 4-component vector of float)
 0:?             'v' ( temp structure{ temp 4-component vector of float Position,  temp 2-element array of 2-component vector of float ClipRect})
 0:7            Constant:
 0:7              0 (const int)
 0:?           'v.Position' ( in 4-component vector of float FragCoord)
 0:?         Sequence
-0:7          mwpe second child to first child ( temp float)
+0:7          move second child to first child ( temp float)
 0:7            direct index ( temp float)
 0:7              direct index ( temp 2-component vector of float)
 0:7                ClipRect: direct index for structure ( temp 2-element array of 2-component vector of float)
@@ -59,7 +59,7 @@ gl_FragCoord origin is upper left
 0:?               'v.ClipRect' ( in 4-element array of float ClipDistance)
 0:7              Constant:
 0:7                0 (const int)
-0:7          mwpe second child to first child ( temp float)
+0:7          move second child to first child ( temp float)
 0:7            direct index ( temp float)
 0:7              direct index ( temp 2-component vector of float)
 0:7                ClipRect: direct index for structure ( temp 2-element array of 2-component vector of float)
@@ -74,7 +74,7 @@ gl_FragCoord origin is upper left
 0:?               'v.ClipRect' ( in 4-element array of float ClipDistance)
 0:7              Constant:
 0:7                1 (const int)
-0:7          mwpe second child to first child ( temp float)
+0:7          move second child to first child ( temp float)
 0:7            direct index ( temp float)
 0:7              direct index ( temp 2-component vector of float)
 0:7                ClipRect: direct index for structure ( temp 2-element array of 2-component vector of float)
@@ -89,7 +89,7 @@ gl_FragCoord origin is upper left
 0:?               'v.ClipRect' ( in 4-element array of float ClipDistance)
 0:7              Constant:
 0:7                2 (const int)
-0:7          mwpe second child to first child ( temp float)
+0:7          move second child to first child ( temp float)
 0:7            direct index ( temp float)
 0:7              direct index ( temp 2-component vector of float)
 0:7                ClipRect: direct index for structure ( temp 2-element array of 2-component vector of float)
@@ -104,7 +104,7 @@ gl_FragCoord origin is upper left
 0:?               'v.ClipRect' ( in 4-element array of float ClipDistance)
 0:7              Constant:
 0:7                3 (const int)
-0:7      mwpe second child to first child ( temp 4-component vector of float)
+0:7      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:7        Function Call: @main(struct-VS_OUTPUT-vf4-vf2[2]1; ( temp 4-component vector of float)
 0:?           'v' ( temp structure{ temp 4-component vector of float Position,  temp 2-element array of 2-component vector of float ClipRect})
@@ -155,14 +155,14 @@ gl_FragCoord origin is upper left
 0:7    Function Parameters: 
 0:?     Sequence
 0:7      Sequence
-0:7        mwpe second child to first child ( temp 4-component vector of float)
+0:7        move second child to first child ( temp 4-component vector of float)
 0:7          Position: direct index for structure ( temp 4-component vector of float)
 0:?             'v' ( temp structure{ temp 4-component vector of float Position,  temp 2-element array of 2-component vector of float ClipRect})
 0:7            Constant:
 0:7              0 (const int)
 0:?           'v.Position' ( in 4-component vector of float FragCoord)
 0:?         Sequence
-0:7          mwpe second child to first child ( temp float)
+0:7          move second child to first child ( temp float)
 0:7            direct index ( temp float)
 0:7              direct index ( temp 2-component vector of float)
 0:7                ClipRect: direct index for structure ( temp 2-element array of 2-component vector of float)
@@ -177,7 +177,7 @@ gl_FragCoord origin is upper left
 0:?               'v.ClipRect' ( in 4-element array of float ClipDistance)
 0:7              Constant:
 0:7                0 (const int)
-0:7          mwpe second child to first child ( temp float)
+0:7          move second child to first child ( temp float)
 0:7            direct index ( temp float)
 0:7              direct index ( temp 2-component vector of float)
 0:7                ClipRect: direct index for structure ( temp 2-element array of 2-component vector of float)
@@ -192,7 +192,7 @@ gl_FragCoord origin is upper left
 0:?               'v.ClipRect' ( in 4-element array of float ClipDistance)
 0:7              Constant:
 0:7                1 (const int)
-0:7          mwpe second child to first child ( temp float)
+0:7          move second child to first child ( temp float)
 0:7            direct index ( temp float)
 0:7              direct index ( temp 2-component vector of float)
 0:7                ClipRect: direct index for structure ( temp 2-element array of 2-component vector of float)
@@ -207,7 +207,7 @@ gl_FragCoord origin is upper left
 0:?               'v.ClipRect' ( in 4-element array of float ClipDistance)
 0:7              Constant:
 0:7                2 (const int)
-0:7          mwpe second child to first child ( temp float)
+0:7          move second child to first child ( temp float)
 0:7            direct index ( temp float)
 0:7              direct index ( temp 2-component vector of float)
 0:7                ClipRect: direct index for structure ( temp 2-element array of 2-component vector of float)
@@ -222,7 +222,7 @@ gl_FragCoord origin is upper left
 0:?               'v.ClipRect' ( in 4-element array of float ClipDistance)
 0:7              Constant:
 0:7                3 (const int)
-0:7      mwpe second child to first child ( temp 4-component vector of float)
+0:7      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:7        Function Call: @main(struct-VS_OUTPUT-vf4-vf2[2]1; ( temp 4-component vector of float)
 0:?           'v' ( temp structure{ temp 4-component vector of float Position,  temp 2-element array of 2-component vector of float ClipRect})

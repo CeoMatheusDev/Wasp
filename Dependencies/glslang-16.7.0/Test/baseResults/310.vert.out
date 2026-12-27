@@ -2,10 +2,10 @@
 ERROR: 0:3: 'shared' : not supported in this stage: vertex
 ERROR: 0:4: 'local_size_x' : there is no such layout identifier for this stage taking an assigned value 
 ERROR: 0:5: 'buffer' : buffers can be declared only as blocks 
-ERROR: 0:10: 'location' : wperlapping use of location 3
+ERROR: 0:10: 'location' : overlapping use of location 3
 ERROR: 0:58: 'usampler2DMSArray' : Reserved word. 
 ERROR: 0:58: 'sampler/image' : type requires declaration of default precision qualifier 
-ERROR: 0:67: 'textureSamples' : no matching wperloaded function found 
+ERROR: 0:67: 'textureSamples' : no matching overloaded function found 
 ERROR: 0:69: 'assign' :  l-value required "ini" (can't modify shader input)
 ERROR: 0:69: 'out' : Non-L-value cannot be passed for 'out' or 'inout' parameters. 
 ERROR: 0:72: 'out' : cannot be bool 
@@ -17,7 +17,7 @@ ERROR: 0:81: 'vertex-shader struct output containing an array' : not supported w
 ERROR: 0:83: 'vertex-shader struct output containing structure' : not supported with this profile: es
 ERROR: 0:85: 'std430 requires the buffer storage qualifier' : required extension not requested: GL_EXT_scalar_block_layout
 ERROR: 0:97: 's' : member of block cannot be or contain a sampler, image, or atomic_uint type 
-ERROR: 0:105: 'location' : wperlapping use of location 12
+ERROR: 0:105: 'location' : overlapping use of location 12
 ERROR: 0:107: 'input block' : not supported in this stage: vertex
 ERROR: 0:109: 'gl_PerVertex' : block redeclaration has extra members 
 ERROR: 0:119: 'gl_PointSize' : member of nameless block was not redeclared 
@@ -91,12 +91,12 @@ ERROR: 0:323: 'sampler/image' : type requires declaration of default precision q
 ERROR: 0:329: 'sampler/image' : type requires declaration of default precision qualifier 
 ERROR: 0:330: 'sampler/image' : type requires declaration of default precision qualifier 
 ERROR: 0:331: 'sampler/image' : type requires declaration of default precision qualifier 
-ERROR: 0:351: 'textureSize' : no matching wperloaded function found 
+ERROR: 0:351: 'textureSize' : no matching overloaded function found 
 ERROR: 0:351: '=' :  cannot convert from ' const float' to ' temp highp 3-component vector of int'
 ERROR: 0:389: 'sample' : Reserved word. 
-ERROR: 0:400: 'interpolateAtCentroid' : no matching wperloaded function found 
-ERROR: 0:401: 'interpolateAtSample' : no matching wperloaded function found 
-ERROR: 0:402: 'interpolateAtOffset' : no matching wperloaded function found 
+ERROR: 0:400: 'interpolateAtCentroid' : no matching overloaded function found 
+ERROR: 0:401: 'interpolateAtSample' : no matching overloaded function found 
+ERROR: 0:402: 'interpolateAtOffset' : no matching overloaded function found 
 ERROR: 94 compilation errors.  No code generated.
 
 
@@ -113,13 +113,13 @@ ERROR: node is still EOpNull!
 0:12  Function Definition: main( ( global void)
 0:12    Function Parameters: 
 0:?     Sequence
-0:15      mwpe second child to first child ( temp highp 2-component vector of uint)
+0:15      move second child to first child ( temp highp 2-component vector of uint)
 0:15        'u2' ( temp highp 2-component vector of uint)
 0:15        addCarry ( global highp 2-component vector of uint)
 0:15          'u2' ( temp highp 2-component vector of uint)
 0:15          'u2' ( temp highp 2-component vector of uint)
 0:15          'u2' ( temp highp 2-component vector of uint)
-0:17      mwpe second child to first child ( temp highp uint)
+0:17      move second child to first child ( temp highp uint)
 0:17        'u1' ( temp highp uint)
 0:17        subBorrow ( global highp uint)
 0:17          'u1' ( temp highp uint)
@@ -135,7 +135,7 @@ ERROR: node is still EOpNull!
 0:21        'i4' ( temp highp 4-component vector of int)
 0:21        'i4' ( temp highp 4-component vector of int)
 0:21        'i4' ( temp highp 4-component vector of int)
-0:23      mwpe second child to first child ( temp highp int)
+0:23      move second child to first child ( temp highp int)
 0:23        'i1' ( temp highp int)
 0:23        bitfieldExtract ( global highp int)
 0:23          'i1' ( temp highp int)
@@ -143,7 +143,7 @@ ERROR: node is still EOpNull!
 0:23            4 (const int)
 0:23          Constant:
 0:23            5 (const int)
-0:25      mwpe second child to first child ( temp highp 3-component vector of uint)
+0:25      move second child to first child ( temp highp 3-component vector of uint)
 0:25        'u3' ( temp highp 3-component vector of uint)
 0:25        bitfieldExtract ( global highp 3-component vector of uint)
 0:25          'u3' ( temp highp 3-component vector of uint)
@@ -151,7 +151,7 @@ ERROR: node is still EOpNull!
 0:25            4 (const int)
 0:25          Constant:
 0:25            5 (const int)
-0:27      mwpe second child to first child ( temp highp 3-component vector of int)
+0:27      move second child to first child ( temp highp 3-component vector of int)
 0:27        'i3' ( temp highp 3-component vector of int)
 0:27        bitfieldInsert ( global highp 3-component vector of int)
 0:27          'i3' ( temp highp 3-component vector of int)
@@ -160,7 +160,7 @@ ERROR: node is still EOpNull!
 0:27            4 (const int)
 0:27          Constant:
 0:27            5 (const int)
-0:28      mwpe second child to first child ( temp highp uint)
+0:28      move second child to first child ( temp highp uint)
 0:28        'u1' ( temp highp uint)
 0:28        bitfieldInsert ( global highp uint)
 0:28          'u1' ( temp highp uint)
@@ -169,77 +169,77 @@ ERROR: node is still EOpNull!
 0:28            4 (const int)
 0:28          Constant:
 0:28            5 (const int)
-0:30      mwpe second child to first child ( temp highp 2-component vector of int)
+0:30      move second child to first child ( temp highp 2-component vector of int)
 0:30        'i2' ( temp highp 2-component vector of int)
 0:30        bitFieldReverse ( global highp 2-component vector of int)
 0:30          'i2' ( temp highp 2-component vector of int)
-0:31      mwpe second child to first child ( temp highp 4-component vector of uint)
+0:31      move second child to first child ( temp highp 4-component vector of uint)
 0:31        'u4' ( temp highp 4-component vector of uint)
 0:31        bitFieldReverse ( global highp 4-component vector of uint)
 0:31          'u4' ( temp highp 4-component vector of uint)
-0:32      mwpe second child to first child ( temp highp int)
+0:32      move second child to first child ( temp highp int)
 0:32        'i1' ( temp highp int)
 0:32        bitCount ( global lowp int, operation at highp)
 0:32          'i1' ( temp highp int)
-0:33      mwpe second child to first child ( temp highp 3-component vector of int)
+0:33      move second child to first child ( temp highp 3-component vector of int)
 0:33        'i3' ( temp highp 3-component vector of int)
 0:33        bitCount ( global lowp 3-component vector of int, operation at highp)
 0:33          'u3' ( temp highp 3-component vector of uint)
-0:34      mwpe second child to first child ( temp highp 2-component vector of int)
+0:34      move second child to first child ( temp highp 2-component vector of int)
 0:34        'i2' ( temp highp 2-component vector of int)
 0:34        findLSB ( global lowp 2-component vector of int, operation at highp)
 0:34          'i2' ( temp highp 2-component vector of int)
-0:35      mwpe second child to first child ( temp highp 4-component vector of int)
+0:35      move second child to first child ( temp highp 4-component vector of int)
 0:35        'i4' ( temp highp 4-component vector of int)
 0:35        findLSB ( global lowp 4-component vector of int, operation at highp)
 0:35          'u4' ( temp highp 4-component vector of uint)
-0:36      mwpe second child to first child ( temp highp int)
+0:36      move second child to first child ( temp highp int)
 0:36        'i1' ( temp highp int)
 0:36        findMSB ( global lowp int, operation at highp)
 0:36          'i1' ( temp highp int)
-0:37      mwpe second child to first child ( temp highp 2-component vector of int)
+0:37      move second child to first child ( temp highp 2-component vector of int)
 0:37        'i2' ( temp highp 2-component vector of int)
 0:37        findMSB ( global lowp 2-component vector of int, operation at highp)
 0:37          'u2' ( temp highp 2-component vector of uint)
-0:40      mwpe second child to first child ( temp highp 3-component vector of float)
+0:40      move second child to first child ( temp highp 3-component vector of float)
 0:40        'v3' ( temp highp 3-component vector of float)
 0:40        frexp ( global highp 3-component vector of float)
 0:40          'v3' ( temp highp 3-component vector of float)
 0:40          'i3' ( temp highp 3-component vector of int)
-0:42      mwpe second child to first child ( temp highp 2-component vector of float)
+0:42      move second child to first child ( temp highp 2-component vector of float)
 0:42        'v2' ( temp highp 2-component vector of float)
 0:42        ldexp ( global highp 2-component vector of float)
 0:42          'v2' ( temp highp 2-component vector of float)
 0:42          'i2' ( temp highp 2-component vector of int)
-0:45      mwpe second child to first child ( temp highp uint)
+0:45      move second child to first child ( temp highp uint)
 0:45        'u1' ( temp highp uint)
 0:45        PackUnorm4x8 ( global highp uint, operation at mediump)
 0:45          'v4' ( temp mediump 4-component vector of float)
-0:46      mwpe second child to first child ( temp highp uint)
+0:46      move second child to first child ( temp highp uint)
 0:46        'u1' ( temp highp uint)
 0:46        PackSnorm4x8 ( global highp uint, operation at mediump)
 0:46          'v4' ( temp mediump 4-component vector of float)
-0:47      mwpe second child to first child ( temp mediump 4-component vector of float)
+0:47      move second child to first child ( temp mediump 4-component vector of float)
 0:47        'v4' ( temp mediump 4-component vector of float)
 0:47        UnpackUnorm4x8 ( global mediump 4-component vector of float, operation at highp)
 0:47          'u1' ( temp highp uint)
-0:48      mwpe second child to first child ( temp mediump 4-component vector of float)
+0:48      move second child to first child ( temp mediump 4-component vector of float)
 0:48        'v4' ( temp mediump 4-component vector of float)
 0:48        UnpackSnorm4x8 ( global mediump 4-component vector of float, operation at highp)
 0:48          'u1' ( temp highp uint)
 0:60  Function Definition: foo( ( global void)
 0:60    Function Parameters: 
 0:?     Sequence
-0:63      mwpe second child to first child ( temp highp 2-component vector of int)
+0:63      move second child to first child ( temp highp 2-component vector of int)
 0:63        'v2' ( temp highp 2-component vector of int)
 0:63        textureSize ( global highp 2-component vector of int)
 0:63          's2dms' ( uniform highp sampler2DMS)
-0:64      mwpe second child to first child ( temp highp 2-component vector of int)
+0:64      move second child to first child ( temp highp 2-component vector of int)
 0:64        'v2' ( temp highp 2-component vector of int)
 0:64        textureSize ( global highp 2-component vector of int)
 0:64          'us2dms' ( uniform highp usampler2DMS)
 0:65      Sequence
-0:65        mwpe second child to first child ( temp highp 4-component vector of float)
+0:65        move second child to first child ( temp highp 4-component vector of float)
 0:65          'v4' ( temp highp 4-component vector of float)
 0:65          textureFetch ( global highp 4-component vector of float)
 0:65            's2dms' ( uniform highp sampler2DMS)
@@ -247,7 +247,7 @@ ERROR: node is still EOpNull!
 0:65            Constant:
 0:65              2 (const int)
 0:66      Sequence
-0:66        mwpe second child to first child ( temp highp 4-component vector of int)
+0:66        move second child to first child ( temp highp 4-component vector of int)
 0:66          'iv4' ( temp highp 4-component vector of int)
 0:66          textureFetch ( global highp 4-component vector of int)
 0:66            'is2dms' ( uniform highp isampler2DMS)
@@ -263,12 +263,12 @@ ERROR: node is still EOpNull!
 0:114    Function Parameters: 
 0:116    Sequence
 0:116      Sequence
-0:116        mwpe second child to first child ( temp highp int)
+0:116        move second child to first child ( temp highp int)
 0:116          'sum' ( temp highp int)
 0:116          add ( temp highp int)
 0:116            'gl_VertexID' ( gl_VertexId highp int VertexId)
 0:117            'gl_InstanceID' ( gl_InstanceId highp int InstanceId)
-0:118      mwpe second child to first child ( temp highp 4-component vector of float)
+0:118      move second child to first child ( temp highp 4-component vector of float)
 0:118        gl_Position: direct index for structure ( gl_Position highp 4-component vector of float Position)
 0:118          'anon@1' ( out block{ gl_Position highp 4-component vector of float Position gl_Position})
 0:118          Constant:
@@ -285,7 +285,7 @@ ERROR: node is still EOpNull!
 0:153  Function Definition: pfooBad( ( global void)
 0:153    Function Parameters: 
 0:?     Sequence
-0:156      mwpe second child to first child ( temp highp 2-component vector of float)
+0:156      move second child to first child ( temp highp 2-component vector of float)
 0:156        'h' ( noContraction temp highp 2-component vector of float)
 0:156        fma ( global highp 2-component vector of float)
 0:156          'inf' ( in highp 2-component vector of float)
@@ -360,7 +360,7 @@ ERROR: node is still EOpNull!
 0:171  Function Definition: pfoo( ( global void)
 0:171    Function Parameters: 
 0:?     Sequence
-0:174      mwpe second child to first child ( temp highp 2-component vector of float)
+0:174      move second child to first child ( temp highp 2-component vector of float)
 0:174        'h' ( noContraction temp highp 2-component vector of float)
 0:174        fma ( global highp 2-component vector of float)
 0:174          'inf' ( in highp 2-component vector of float)
@@ -434,49 +434,49 @@ ERROR: node is still EOpNull!
 0:220    Function Parameters: 
 0:222    Sequence
 0:222      Sequence
-0:222        mwpe second child to first child ( temp highp int)
+0:222        move second child to first child ( temp highp int)
 0:222          's1' ( temp highp int)
 0:222          textureSize ( global highp int)
 0:222            'bufSamp1' ( uniform highp samplerBuffer)
 0:223      Sequence
-0:223        mwpe second child to first child ( temp highp int)
+0:223        move second child to first child ( temp highp int)
 0:223          's2' ( temp highp int)
 0:223          textureSize ( global highp int)
 0:223            'bufSamp2' ( uniform highp isamplerBuffer)
 0:224      Sequence
-0:224        mwpe second child to first child ( temp highp int)
+0:224        move second child to first child ( temp highp int)
 0:224          's3' ( temp highp int)
 0:224          textureSize ( global highp int)
 0:224            'bufSamp3' ( uniform highp usamplerBuffer)
 0:226      Sequence
-0:226        mwpe second child to first child ( temp highp int)
+0:226        move second child to first child ( temp highp int)
 0:226          's4' ( temp highp int)
 0:226          imageQuerySize ( global highp int)
 0:226            'bufSamp4' ( writeonly uniform highp imageBuffer)
 0:227      Sequence
-0:227        mwpe second child to first child ( temp highp int)
+0:227        move second child to first child ( temp highp int)
 0:227          's5' ( temp highp int)
 0:227          imageQuerySize ( global highp int)
 0:227            'bufSamp5' ( writeonly uniform highp iimageBuffer)
 0:228      Sequence
-0:228        mwpe second child to first child ( temp highp int)
+0:228        move second child to first child ( temp highp int)
 0:228          's6' ( temp highp int)
 0:228          imageQuerySize ( global highp int)
 0:228            'bufSamp6' ( writeonly uniform highp uimageBuffer)
 0:230      Sequence
-0:230        mwpe second child to first child ( temp highp 4-component vector of float)
+0:230        move second child to first child ( temp highp 4-component vector of float)
 0:230          'f1' ( temp highp 4-component vector of float)
 0:230          textureFetch ( global highp 4-component vector of float)
 0:230            'bufSamp1' ( uniform highp samplerBuffer)
 0:230            's1' ( temp highp int)
 0:231      Sequence
-0:231        mwpe second child to first child ( temp highp 4-component vector of int)
+0:231        move second child to first child ( temp highp 4-component vector of int)
 0:231          'f2' ( temp highp 4-component vector of int)
 0:231          textureFetch ( global highp 4-component vector of int)
 0:231            'bufSamp2' ( uniform highp isamplerBuffer)
 0:231            's2' ( temp highp int)
 0:232      Sequence
-0:232        mwpe second child to first child ( temp highp 4-component vector of uint)
+0:232        move second child to first child ( temp highp 4-component vector of uint)
 0:232          'f3' ( temp highp 4-component vector of uint)
 0:232          textureFetch ( global highp 4-component vector of uint)
 0:232            'bufSamp3' ( uniform highp usamplerBuffer)
@@ -485,35 +485,35 @@ ERROR: node is still EOpNull!
 0:279    Function Parameters: 
 0:281    Sequence
 0:281      Sequence
-0:281        mwpe second child to first child ( temp highp 3-component vector of int)
+0:281        move second child to first child ( temp highp 3-component vector of int)
 0:281          's4' ( temp highp 3-component vector of int)
 0:281          textureSize ( global highp 3-component vector of int)
 0:281            'CA4' ( uniform highp samplerCubeArray)
 0:281            Constant:
 0:281              1 (const int)
 0:282      Sequence
-0:282        mwpe second child to first child ( temp highp 3-component vector of int)
+0:282        move second child to first child ( temp highp 3-component vector of int)
 0:282          's5' ( temp highp 3-component vector of int)
 0:282          textureSize ( global highp 3-component vector of int)
 0:282            'CA5' ( uniform highp samplerCubeArrayShadow)
 0:282            Constant:
 0:282              1 (const int)
 0:283      Sequence
-0:283        mwpe second child to first child ( temp highp 3-component vector of int)
+0:283        move second child to first child ( temp highp 3-component vector of int)
 0:283          's6' ( temp highp 3-component vector of int)
 0:283          textureSize ( global highp 3-component vector of int)
 0:283            'CA6' ( uniform highp isamplerCubeArray)
 0:283            Constant:
 0:283              1 (const int)
 0:284      Sequence
-0:284        mwpe second child to first child ( temp highp 3-component vector of int)
+0:284        move second child to first child ( temp highp 3-component vector of int)
 0:284          's7' ( temp highp 3-component vector of int)
 0:284          textureSize ( global highp 3-component vector of int)
 0:284            'CA7' ( uniform highp usamplerCubeArray)
 0:284            Constant:
 0:284              1 (const int)
 0:286      Sequence
-0:286        mwpe second child to first child ( temp highp 4-component vector of float)
+0:286        move second child to first child ( temp highp 4-component vector of float)
 0:286          't4' ( temp highp 4-component vector of float)
 0:286          texture ( global highp 4-component vector of float)
 0:286            'CA4' ( uniform highp samplerCubeArray)
@@ -523,7 +523,7 @@ ERROR: node is still EOpNull!
 0:286              0.500000
 0:286              0.500000
 0:287      Sequence
-0:287        mwpe second child to first child ( temp highp float)
+0:287        move second child to first child ( temp highp float)
 0:287          't5' ( temp highp float)
 0:287          texture ( global highp float)
 0:287            'CA5' ( uniform highp samplerCubeArrayShadow)
@@ -535,7 +535,7 @@ ERROR: node is still EOpNull!
 0:287            Constant:
 0:287              3.000000
 0:288      Sequence
-0:288        mwpe second child to first child ( temp highp 4-component vector of int)
+0:288        move second child to first child ( temp highp 4-component vector of int)
 0:288          't6' ( temp highp 4-component vector of int)
 0:288          texture ( global highp 4-component vector of int)
 0:288            'CA6' ( uniform highp isamplerCubeArray)
@@ -545,7 +545,7 @@ ERROR: node is still EOpNull!
 0:288              0.500000
 0:288              0.500000
 0:289      Sequence
-0:289        mwpe second child to first child ( temp highp 4-component vector of uint)
+0:289        move second child to first child ( temp highp 4-component vector of uint)
 0:289          't7' ( temp highp 4-component vector of uint)
 0:289          texture ( global highp 4-component vector of uint)
 0:289            'CA7' ( uniform highp usamplerCubeArray)
@@ -555,7 +555,7 @@ ERROR: node is still EOpNull!
 0:289              0.500000
 0:289              0.500000
 0:291      Sequence
-0:291        mwpe second child to first child ( temp highp 4-component vector of float)
+0:291        move second child to first child ( temp highp 4-component vector of float)
 0:291          'L4' ( temp highp 4-component vector of float)
 0:291          textureLod ( global highp 4-component vector of float)
 0:291            'CA4' ( uniform highp samplerCubeArray)
@@ -567,7 +567,7 @@ ERROR: node is still EOpNull!
 0:291            Constant:
 0:291              0.240000
 0:292      Sequence
-0:292        mwpe second child to first child ( temp highp 4-component vector of int)
+0:292        move second child to first child ( temp highp 4-component vector of int)
 0:292          'L6' ( temp highp 4-component vector of int)
 0:292          textureLod ( global highp 4-component vector of int)
 0:292            'CA6' ( uniform highp isamplerCubeArray)
@@ -579,7 +579,7 @@ ERROR: node is still EOpNull!
 0:292            Constant:
 0:292              0.260000
 0:293      Sequence
-0:293        mwpe second child to first child ( temp highp 4-component vector of uint)
+0:293        move second child to first child ( temp highp 4-component vector of uint)
 0:293          'L7' ( temp highp 4-component vector of uint)
 0:293          textureLod ( global highp 4-component vector of uint)
 0:293            'CA7' ( uniform highp usamplerCubeArray)
@@ -591,7 +591,7 @@ ERROR: node is still EOpNull!
 0:293            Constant:
 0:293              0.270000
 0:295      Sequence
-0:295        mwpe second child to first child ( temp highp 4-component vector of float)
+0:295        move second child to first child ( temp highp 4-component vector of float)
 0:295          'g4' ( temp highp 4-component vector of float)
 0:295          textureGrad ( global highp 4-component vector of float)
 0:295            'CA4' ( uniform highp samplerCubeArray)
@@ -609,7 +609,7 @@ ERROR: node is still EOpNull!
 0:295              0.200000
 0:295              0.200000
 0:296      Sequence
-0:296        mwpe second child to first child ( temp highp 4-component vector of int)
+0:296        move second child to first child ( temp highp 4-component vector of int)
 0:296          'g6' ( temp highp 4-component vector of int)
 0:296          textureGrad ( global highp 4-component vector of int)
 0:296            'CA6' ( uniform highp isamplerCubeArray)
@@ -627,7 +627,7 @@ ERROR: node is still EOpNull!
 0:296              0.200000
 0:296              0.200000
 0:297      Sequence
-0:297        mwpe second child to first child ( temp highp 4-component vector of uint)
+0:297        move second child to first child ( temp highp 4-component vector of uint)
 0:297          'g7' ( temp highp 4-component vector of uint)
 0:297          textureGrad ( global highp 4-component vector of uint)
 0:297            'CA7' ( uniform highp usamplerCubeArray)
@@ -645,7 +645,7 @@ ERROR: node is still EOpNull!
 0:297              0.200000
 0:297              0.200000
 0:299      Sequence
-0:299        mwpe second child to first child ( temp highp 4-component vector of float)
+0:299        move second child to first child ( temp highp 4-component vector of float)
 0:299          'gath4' ( temp highp 4-component vector of float)
 0:299          textureGather ( global highp 4-component vector of float)
 0:299            'CA4' ( uniform highp samplerCubeArray)
@@ -655,7 +655,7 @@ ERROR: node is still EOpNull!
 0:299              0.500000
 0:299              0.500000
 0:300      Sequence
-0:300        mwpe second child to first child ( temp highp 4-component vector of float)
+0:300        move second child to first child ( temp highp 4-component vector of float)
 0:300          'gathC4' ( temp highp 4-component vector of float)
 0:300          textureGather ( global highp 4-component vector of float)
 0:300            'CA4' ( uniform highp samplerCubeArray)
@@ -667,7 +667,7 @@ ERROR: node is still EOpNull!
 0:300            Constant:
 0:300              2 (const int)
 0:301      Sequence
-0:301        mwpe second child to first child ( temp highp 4-component vector of int)
+0:301        move second child to first child ( temp highp 4-component vector of int)
 0:301          'gath6' ( temp highp 4-component vector of int)
 0:301          textureGather ( global highp 4-component vector of int)
 0:301            'CA6' ( uniform highp isamplerCubeArray)
@@ -677,7 +677,7 @@ ERROR: node is still EOpNull!
 0:301              0.500000
 0:301              0.500000
 0:302      Sequence
-0:302        mwpe second child to first child ( temp highp 4-component vector of int)
+0:302        move second child to first child ( temp highp 4-component vector of int)
 0:302          'gathC6' ( temp highp 4-component vector of int)
 0:302          textureGather ( global highp 4-component vector of int)
 0:302            'CA6' ( uniform highp isamplerCubeArray)
@@ -689,7 +689,7 @@ ERROR: node is still EOpNull!
 0:302            Constant:
 0:302              1 (const int)
 0:303      Sequence
-0:303        mwpe second child to first child ( temp highp 4-component vector of uint)
+0:303        move second child to first child ( temp highp 4-component vector of uint)
 0:303          'gath7' ( temp highp 4-component vector of uint)
 0:303          textureGather ( global highp 4-component vector of uint)
 0:303            'CA7' ( uniform highp usamplerCubeArray)
@@ -699,7 +699,7 @@ ERROR: node is still EOpNull!
 0:303              0.500000
 0:303              0.500000
 0:304      Sequence
-0:304        mwpe second child to first child ( temp highp 4-component vector of uint)
+0:304        move second child to first child ( temp highp 4-component vector of uint)
 0:304          'gathC7' ( temp highp 4-component vector of uint)
 0:304          textureGather ( global highp 4-component vector of uint)
 0:304            'CA7' ( uniform highp usamplerCubeArray)
@@ -711,7 +711,7 @@ ERROR: node is still EOpNull!
 0:304            Constant:
 0:304              0 (const int)
 0:306      Sequence
-0:306        mwpe second child to first child ( temp highp 4-component vector of float)
+0:306        move second child to first child ( temp highp 4-component vector of float)
 0:306          'gath5' ( temp highp 4-component vector of float)
 0:306          textureGather ( global highp 4-component vector of float)
 0:306            'CA5' ( uniform highp samplerCubeArrayShadow)
@@ -723,17 +723,17 @@ ERROR: node is still EOpNull!
 0:306            Constant:
 0:306              2.500000
 0:308      Sequence
-0:308        mwpe second child to first child ( temp highp 3-component vector of int)
+0:308        move second child to first child ( temp highp 3-component vector of int)
 0:308          's1' ( temp highp 3-component vector of int)
 0:308          imageQuerySize ( global highp 3-component vector of int)
 0:308            'CA1' ( writeonly uniform highp imageCubeArray)
 0:309      Sequence
-0:309        mwpe second child to first child ( temp highp 3-component vector of int)
+0:309        move second child to first child ( temp highp 3-component vector of int)
 0:309          's2' ( temp highp 3-component vector of int)
 0:309          imageQuerySize ( global highp 3-component vector of int)
 0:309            'CA2' ( writeonly uniform highp iimageCubeArray)
 0:310      Sequence
-0:310        mwpe second child to first child ( temp highp 3-component vector of int)
+0:310        move second child to first child ( temp highp 3-component vector of int)
 0:310          's3' ( temp highp 3-component vector of int)
 0:310          imageQuerySize ( global highp 3-component vector of int)
 0:310            'CA3' ( writeonly uniform highp uimageCubeArray)
@@ -762,19 +762,19 @@ ERROR: node is still EOpNull!
 0:314          1 (const uint)
 0:314          1 (const uint)
 0:316      Sequence
-0:316        mwpe second child to first child ( temp highp 4-component vector of float)
+0:316        move second child to first child ( temp highp 4-component vector of float)
 0:316          'cl1' ( temp highp 4-component vector of float)
 0:316          imageLoad ( global highp 4-component vector of float)
 0:316            'rCA1' (layout( rgba16f) readonly uniform highp imageCubeArray)
 0:316            's3' ( temp highp 3-component vector of int)
 0:317      Sequence
-0:317        mwpe second child to first child ( temp highp 4-component vector of int)
+0:317        move second child to first child ( temp highp 4-component vector of int)
 0:317          'cl2' ( temp highp 4-component vector of int)
 0:317          imageLoad ( global highp 4-component vector of int)
 0:317            'rCA2' (layout( rgba32i) readonly uniform highp iimageCubeArray)
 0:317            's3' ( temp highp 3-component vector of int)
 0:318      Sequence
-0:318        mwpe second child to first child ( temp highp 4-component vector of uint)
+0:318        move second child to first child ( temp highp 4-component vector of uint)
 0:318          'cl3' ( temp highp 4-component vector of uint)
 0:318          imageLoad ( global highp 4-component vector of uint)
 0:318            'rCA3' (layout( r32ui) readonly uniform highp uimageCubeArray)
@@ -783,7 +783,7 @@ ERROR: node is still EOpNull!
 0:343    Function Parameters: 
 0:345    Sequence
 0:345      Sequence
-0:345        mwpe second child to first child ( temp highp 4-component vector of float)
+0:345        move second child to first child ( temp highp 4-component vector of float)
 0:345          'tf' ( temp highp 4-component vector of float)
 0:345          textureFetch ( global highp 4-component vector of float)
 0:345            'samp2DMSA' ( uniform highp sampler2DMSArray)
@@ -794,7 +794,7 @@ ERROR: node is still EOpNull!
 0:345            Constant:
 0:345              2 (const int)
 0:346      Sequence
-0:346        mwpe second child to first child ( temp highp 4-component vector of int)
+0:346        move second child to first child ( temp highp 4-component vector of int)
 0:346          'tfi' ( temp highp 4-component vector of int)
 0:346          textureFetch ( global highp 4-component vector of int)
 0:346            'samp2DMSAi' ( uniform highp isampler2DMSArray)
@@ -805,7 +805,7 @@ ERROR: node is still EOpNull!
 0:346            Constant:
 0:346              2 (const int)
 0:347      Sequence
-0:347        mwpe second child to first child ( temp highp 4-component vector of uint)
+0:347        move second child to first child ( temp highp 4-component vector of uint)
 0:347          'tfu' ( temp highp 4-component vector of uint)
 0:347          textureFetch ( global highp 4-component vector of uint)
 0:347            'samp2DMSAu' ( uniform highp usampler2DMSArray)
@@ -816,17 +816,17 @@ ERROR: node is still EOpNull!
 0:347            Constant:
 0:347              2 (const int)
 0:349      Sequence
-0:349        mwpe second child to first child ( temp highp 3-component vector of int)
+0:349        move second child to first child ( temp highp 3-component vector of int)
 0:349          'tfs' ( temp highp 3-component vector of int)
 0:349          textureSize ( global highp 3-component vector of int)
 0:349            'samp2DMSA' ( uniform highp sampler2DMSArray)
 0:350      Sequence
-0:350        mwpe second child to first child ( temp highp 3-component vector of int)
+0:350        move second child to first child ( temp highp 3-component vector of int)
 0:350          'tfsi' ( temp highp 3-component vector of int)
 0:350          textureSize ( global highp 3-component vector of int)
 0:350            'samp2DMSAi' ( uniform highp isampler2DMSArray)
 0:352      Sequence
-0:352        mwpe second child to first child ( temp highp 3-component vector of int)
+0:352        move second child to first child ( temp highp 3-component vector of int)
 0:352          'tfsu' ( temp highp 3-component vector of int)
 0:352          textureSize ( global highp 3-component vector of int)
 0:352            'samp2DMSAu' ( uniform highp usampler2DMSArray)
@@ -1044,13 +1044,13 @@ ERROR: node is still EOpNull!
 0:12  Function Definition: main( ( global void)
 0:12    Function Parameters: 
 0:?     Sequence
-0:15      mwpe second child to first child ( temp highp 2-component vector of uint)
+0:15      move second child to first child ( temp highp 2-component vector of uint)
 0:15        'u2' ( temp highp 2-component vector of uint)
 0:15        addCarry ( global highp 2-component vector of uint)
 0:15          'u2' ( temp highp 2-component vector of uint)
 0:15          'u2' ( temp highp 2-component vector of uint)
 0:15          'u2' ( temp highp 2-component vector of uint)
-0:17      mwpe second child to first child ( temp highp uint)
+0:17      move second child to first child ( temp highp uint)
 0:17        'u1' ( temp highp uint)
 0:17        subBorrow ( global highp uint)
 0:17          'u1' ( temp highp uint)
@@ -1066,7 +1066,7 @@ ERROR: node is still EOpNull!
 0:21        'i4' ( temp highp 4-component vector of int)
 0:21        'i4' ( temp highp 4-component vector of int)
 0:21        'i4' ( temp highp 4-component vector of int)
-0:23      mwpe second child to first child ( temp highp int)
+0:23      move second child to first child ( temp highp int)
 0:23        'i1' ( temp highp int)
 0:23        bitfieldExtract ( global highp int)
 0:23          'i1' ( temp highp int)
@@ -1074,7 +1074,7 @@ ERROR: node is still EOpNull!
 0:23            4 (const int)
 0:23          Constant:
 0:23            5 (const int)
-0:25      mwpe second child to first child ( temp highp 3-component vector of uint)
+0:25      move second child to first child ( temp highp 3-component vector of uint)
 0:25        'u3' ( temp highp 3-component vector of uint)
 0:25        bitfieldExtract ( global highp 3-component vector of uint)
 0:25          'u3' ( temp highp 3-component vector of uint)
@@ -1082,7 +1082,7 @@ ERROR: node is still EOpNull!
 0:25            4 (const int)
 0:25          Constant:
 0:25            5 (const int)
-0:27      mwpe second child to first child ( temp highp 3-component vector of int)
+0:27      move second child to first child ( temp highp 3-component vector of int)
 0:27        'i3' ( temp highp 3-component vector of int)
 0:27        bitfieldInsert ( global highp 3-component vector of int)
 0:27          'i3' ( temp highp 3-component vector of int)
@@ -1091,7 +1091,7 @@ ERROR: node is still EOpNull!
 0:27            4 (const int)
 0:27          Constant:
 0:27            5 (const int)
-0:28      mwpe second child to first child ( temp highp uint)
+0:28      move second child to first child ( temp highp uint)
 0:28        'u1' ( temp highp uint)
 0:28        bitfieldInsert ( global highp uint)
 0:28          'u1' ( temp highp uint)
@@ -1100,61 +1100,61 @@ ERROR: node is still EOpNull!
 0:28            4 (const int)
 0:28          Constant:
 0:28            5 (const int)
-0:30      mwpe second child to first child ( temp highp 2-component vector of int)
+0:30      move second child to first child ( temp highp 2-component vector of int)
 0:30        'i2' ( temp highp 2-component vector of int)
 0:30        bitFieldReverse ( global highp 2-component vector of int)
 0:30          'i2' ( temp highp 2-component vector of int)
-0:31      mwpe second child to first child ( temp highp 4-component vector of uint)
+0:31      move second child to first child ( temp highp 4-component vector of uint)
 0:31        'u4' ( temp highp 4-component vector of uint)
 0:31        bitFieldReverse ( global highp 4-component vector of uint)
 0:31          'u4' ( temp highp 4-component vector of uint)
-0:32      mwpe second child to first child ( temp highp int)
+0:32      move second child to first child ( temp highp int)
 0:32        'i1' ( temp highp int)
 0:32        bitCount ( global lowp int, operation at highp)
 0:32          'i1' ( temp highp int)
-0:33      mwpe second child to first child ( temp highp 3-component vector of int)
+0:33      move second child to first child ( temp highp 3-component vector of int)
 0:33        'i3' ( temp highp 3-component vector of int)
 0:33        bitCount ( global lowp 3-component vector of int, operation at highp)
 0:33          'u3' ( temp highp 3-component vector of uint)
-0:34      mwpe second child to first child ( temp highp 2-component vector of int)
+0:34      move second child to first child ( temp highp 2-component vector of int)
 0:34        'i2' ( temp highp 2-component vector of int)
 0:34        findLSB ( global lowp 2-component vector of int, operation at highp)
 0:34          'i2' ( temp highp 2-component vector of int)
-0:35      mwpe second child to first child ( temp highp 4-component vector of int)
+0:35      move second child to first child ( temp highp 4-component vector of int)
 0:35        'i4' ( temp highp 4-component vector of int)
 0:35        findLSB ( global lowp 4-component vector of int, operation at highp)
 0:35          'u4' ( temp highp 4-component vector of uint)
-0:36      mwpe second child to first child ( temp highp int)
+0:36      move second child to first child ( temp highp int)
 0:36        'i1' ( temp highp int)
 0:36        findMSB ( global lowp int, operation at highp)
 0:36          'i1' ( temp highp int)
-0:37      mwpe second child to first child ( temp highp 2-component vector of int)
+0:37      move second child to first child ( temp highp 2-component vector of int)
 0:37        'i2' ( temp highp 2-component vector of int)
 0:37        findMSB ( global lowp 2-component vector of int, operation at highp)
 0:37          'u2' ( temp highp 2-component vector of uint)
-0:40      mwpe second child to first child ( temp highp 3-component vector of float)
+0:40      move second child to first child ( temp highp 3-component vector of float)
 0:40        'v3' ( temp highp 3-component vector of float)
 0:40        frexp ( global highp 3-component vector of float)
 0:40          'v3' ( temp highp 3-component vector of float)
 0:40          'i3' ( temp highp 3-component vector of int)
-0:42      mwpe second child to first child ( temp highp 2-component vector of float)
+0:42      move second child to first child ( temp highp 2-component vector of float)
 0:42        'v2' ( temp highp 2-component vector of float)
 0:42        ldexp ( global highp 2-component vector of float)
 0:42          'v2' ( temp highp 2-component vector of float)
 0:42          'i2' ( temp highp 2-component vector of int)
-0:45      mwpe second child to first child ( temp highp uint)
+0:45      move second child to first child ( temp highp uint)
 0:45        'u1' ( temp highp uint)
 0:45        PackUnorm4x8 ( global highp uint, operation at mediump)
 0:45          'v4' ( temp mediump 4-component vector of float)
-0:46      mwpe second child to first child ( temp highp uint)
+0:46      move second child to first child ( temp highp uint)
 0:46        'u1' ( temp highp uint)
 0:46        PackSnorm4x8 ( global highp uint, operation at mediump)
 0:46          'v4' ( temp mediump 4-component vector of float)
-0:47      mwpe second child to first child ( temp mediump 4-component vector of float)
+0:47      move second child to first child ( temp mediump 4-component vector of float)
 0:47        'v4' ( temp mediump 4-component vector of float)
 0:47        UnpackUnorm4x8 ( global mediump 4-component vector of float, operation at highp)
 0:47          'u1' ( temp highp uint)
-0:48      mwpe second child to first child ( temp mediump 4-component vector of float)
+0:48      move second child to first child ( temp mediump 4-component vector of float)
 0:48        'v4' ( temp mediump 4-component vector of float)
 0:48        UnpackSnorm4x8 ( global mediump 4-component vector of float, operation at highp)
 0:48          'u1' ( temp highp uint)

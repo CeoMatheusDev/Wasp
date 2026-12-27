@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -43,8 +43,8 @@ namespace WpRendering::Resources
 
 		/**
 		* Returns the associated shader program for a given feature set
-		* @param p_pass (optional) The pass to use. If not prwpided, the default pass will be selected.
-		* @param p_featureSet (optional) The feature set to use. If not prwpided, the default program will be used.
+		* @param p_pass (optional) The pass to use. If not provided, the default pass will be selected.
+		* @param p_featureSet (optional) The feature set to use. If not provided, the default program will be used.
 		*/
 		Graphics::ShaderProgram& GetVariant(
 			std::optional<const std::string_view> p_pass = std::nullopt,

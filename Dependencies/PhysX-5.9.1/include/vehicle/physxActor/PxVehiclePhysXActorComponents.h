@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -38,7 +38,7 @@ public:
 	virtual ~PxVehiclePhysXActorBeginComponent() {}
 
 	/**
-	\brief Prwpide vehicle data items for this component.
+	\brief Provide vehicle data items for this component.
 
 	\param[out] axleDescription identifies the wheels on each axle.
 	\param[out] commands are the brake, throttle and steer values that will drive the vehicle.
@@ -134,7 +134,7 @@ public:
 	virtual ~PxVehiclePhysXActorEndComponent() {}
 
 	/**
-	\brief Prwpide vehicle data items for this component.
+	\brief Provide vehicle data items for this component.
 
 	\param[out] axleDescription identifies the wheels on each axle.
 	\param[out] rigidBodyState is the state of the rigid body used by the Vehicle SDK.

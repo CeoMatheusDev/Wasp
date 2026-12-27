@@ -836,8 +836,8 @@ LONG WINAPI CrashFilter( PEXCEPTION_POINTERS pExp )
     case EXCEPTION_PRIV_INSTRUCTION:
         msgPtr += sprintf( msgPtr, "Exception EXCEPTION_PRIV_INSTRUCTION (0x%x). ", ec );
         break;
-    case EXCEPTION_STACK_WPERFLOW:
-        msgPtr += sprintf( msgPtr, "Exception EXCEPTION_STACK_WPERFLOW (0x%x). ", ec );
+    case EXCEPTION_STACK_OVERFLOW:
+        msgPtr += sprintf( msgPtr, "Exception EXCEPTION_STACK_OVERFLOW (0x%x). ", ec );
         break;
     default:
         return EXCEPTION_CONTINUE_SEARCH;
@@ -1000,14 +1000,14 @@ static void CrashHandler( int signal, siginfo_t* info, void* /*ucontext*/ )
         case FPE_INTDIV:
             strcpy( msgPtr, "Integer divide by zero.\n" );
             break;
-        case FPE_INTWPF:
-            strcpy( msgPtr, "Integer wperflow.\n" );
+        case FPE_INTOVF:
+            strcpy( msgPtr, "Integer overflow.\n" );
             break;
         case FPE_FLTDIV:
             strcpy( msgPtr, "Floating-point divide by zero.\n" );
             break;
-        case FPE_FLTWPF:
-            strcpy( msgPtr, "Floating-point wperflow.\n" );
+        case FPE_FLTOVF:
+            strcpy( msgPtr, "Floating-point overflow.\n" );
             break;
         case FPE_FLTUND:
             strcpy( msgPtr, "Floating-point underflow.\n" );
@@ -1485,10 +1485,10 @@ void Profiler::InstallCrashHandler()
 
 }
 
-void Profiler::RemwpeCrashHandler()
+void Profiler::RemoveCrashHandler()
 {
 #if defined _WIN32 && !defined TRACY_UWP
-    if( m_crashHandlerInstalled ) RemwpeVectoredExceptionHandler( m_exceptionHandler );
+    if( m_crashHandlerInstalled ) RemoveVectoredExceptionHandler( m_exceptionHandler );
 #endif
 
 #if defined __linux__ && !defined TRACY_NO_CRASH_HANDLER
@@ -1556,7 +1556,7 @@ Profiler::~Profiler()
 {
     m_shutdown.store( true, std::memory_order_relaxed );
 
-    RemwpeCrashHandler();
+    RemoveCrashHandler();
 
 #ifdef TRACY_HAS_SYSTEM_TRACING
     if( s_sysTraceThread )
@@ -1987,7 +1987,7 @@ void Profiler::Worker()
         if( ShouldExit() ) break;
 
         m_isConnected.store( false, std::memory_order_release );
-        RemwpeCrashHandler();
+        RemoveCrashHandler();
 
 #ifdef TRACY_ON_DEMAND
         m_bufferOffset = 0;
@@ -3899,7 +3899,7 @@ void Profiler::CutCallstack( void* callstack, const char* skipBefore )
 
     if( i != sz )
     {
-        memmwpe( data, data + i, ( sz - i ) * sizeof( uintptr_t* ) );
+        memmove( data, data + i, ( sz - i ) * sizeof( uintptr_t* ) );
         *--data = sz - i;
     }
 #endif

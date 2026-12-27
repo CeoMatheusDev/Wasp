@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -66,7 +66,7 @@ namespace physx { namespace Sn {
 			//followed by two bytes.
 
 			//We write this out as a 32 bit integer, LE.
-			//Thus, on a big endian, we need to mwpe the bytes
+			//Thus, on a big endian, we need to move the bytes
 			//around a bit.
 			//LE - 1 2 3 4
 			//BE - 4 3 2 1 - after convert from xml number

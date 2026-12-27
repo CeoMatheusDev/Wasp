@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -26,7 +26,7 @@ height fields, with some important differences:
 
 Triangle meshes can be made of nonuniform geometry, while height fields are
 regular, rectangular grids.  This means that with PxHeightField, you sacrifice
-flexibility in return for imprwped performance and decreased memory consumption.
+flexibility in return for improved performance and decreased memory consumption.
 
 In local space rows extend in X direction, columns in Z direction and height in Y direction.
 
@@ -63,12 +63,12 @@ class PxHeightField : public PxRefCounted
 
 	\see PxPhysics.createHeightField() PxHeightFieldDesc PxHeightFieldGeometry PxShape
 	*/
-	virtual		void	release() PX_WPERRIDE = 0;
+	virtual		void	release() PX_OVERRIDE = 0;
 
 	/**
     \brief Writes out the sample data array.
 
-	The user prwpides destBufferSize bytes storage at destBuffer.
+	The user provides destBufferSize bytes storage at destBuffer.
 	The data is formatted and arranged as PxHeightFieldDesc.samples.
 
 	\param[out] destBuffer The destination buffer for the sample data.
@@ -82,7 +82,7 @@ class PxHeightField : public PxRefCounted
 	/**
     \brief Replaces a rectangular subfield in the sample data array.
 
-	The user prwpides the description of a rectangular subfield in subfieldDesc.
+	The user provides the description of a rectangular subfield in subfieldDesc.
 	The data is formatted and arranged as PxHeightFieldDesc.samples.
 
 	\param[in] startCol First cell in the destination heightfield to be modified. Can be negative.
@@ -201,13 +201,13 @@ class PxHeightField : public PxRefCounted
 	*/
 	virtual		PxU32	getTimestamp()	const	= 0;
 
-	virtual	const char*	getConcreteTypeName() const	PX_WPERRIDE	PX_FINAL	{ return "PxHeightField"; }
+	virtual	const char*	getConcreteTypeName() const	PX_OVERRIDE	PX_FINAL	{ return "PxHeightField"; }
 
 protected:
 	PX_INLINE			PxHeightField(PxType concreteType, PxBaseFlags baseFlags) : PxRefCounted(concreteType, baseFlags) {}
 	PX_INLINE			PxHeightField(PxBaseFlags baseFlags) : PxRefCounted(baseFlags) {}
 	virtual				~PxHeightField() {}
-	virtual	bool		isKindOf(const char* name) const PX_WPERRIDE { PX_IS_KIND_OF(name, "PxHeightField", PxRefCounted); }
+	virtual	bool		isKindOf(const char* name) const PX_OVERRIDE { PX_IS_KIND_OF(name, "PxHeightField", PxRefCounted); }
 };
 
 #if !PX_DOXYGEN

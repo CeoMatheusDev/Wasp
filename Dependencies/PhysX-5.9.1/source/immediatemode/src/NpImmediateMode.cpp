@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -64,7 +64,7 @@ void immediate::PxIntegrateSolverBodies(PxSolverBodyData* solverBodyData, PxSolv
 
 namespace
 {
-	// PT: local structure to prwpide a ctor for the PxArray below, I don't want to make it visible to the regular PhysX code
+	// PT: local structure to provide a ctor for the PxArray below, I don't want to make it visible to the regular PhysX code
 	struct immArticulationJointCore : Dy::ArticulationJointCore
 	{
 		immArticulationJointCore() : Dy::ArticulationJointCore(PxTransform(PxIdentity), PxTransform(PxIdentity))
@@ -125,7 +125,7 @@ namespace
 						PxArray<immArticulationJointCore>	mArticulationJointCores;
 						PxArticulationFlags					mFlags;	// PT: PX-1399. Stored in Dy::ArticulationCore for retained mode.
 
-						// PT: quick and dirty version, to imprwpe later
+						// PT: quick and dirty version, to improve later
 						struct immArticulationLinkDataRC : PxArticulationLinkDataRC
 						{
 							PxArticulationLinkCookie	parent;
@@ -214,37 +214,37 @@ static PxU32 batchConstraints(	const PxSolverConstraintDesc* solverConstraintDes
 
 	// PT: this is really a waste of space for what we use it for. It should be allocated on-the-fly or maybe use indices
 	// within the source buffer, which would also be cheaper to copy/reshuffle.
-	PxSolverConstraintDesc* wperflowConstraintDescriptors = PX_ALLOCATE(PxSolverConstraintDesc, nbConstraints, "wperflowConstraintDescriptors");
+	PxSolverConstraintDesc* overflowConstraintDescriptors = PX_ALLOCATE(PxSolverConstraintDesc, nbConstraints, "overflowConstraintDescriptors");
 
 	PxArray<PxU32> constraintsPerPartition;
 	constraintsPerPartition.reserve(128);
 
-	ConstraintPartitionOut out(outOrderedConstraintDescs, wperflowConstraintDescriptors, &constraintsPerPartition);
+	ConstraintPartitionOut out(outOrderedConstraintDescs, overflowConstraintDescriptors, &constraintsPerPartition);
 
 	// PT: maxPartition usually well below 32 but some scenes go far beyond (I've seen a 60....)
 	const PxU32 maxPartition = partitionContactConstraints(out, in);
 	PX_UNUSED(maxPartition);
 	//printf("maxPartition: %d\n", maxPartition);
 
-	//printf("mNumWperflowConstraints: %d\n", out.mNumWperflowConstraints);
+	//printf("mNumOverflowConstraints: %d\n", out.mNumOverflowConstraints);
 
-	PX_FREE(wperflowConstraintDescriptors);
+	PX_FREE(overflowConstraintDescriptors);
 
-	// PT: we probably cannot reuse the code from the SDK here because it's hardcoded for Dy types in constraintLengthWper16,
+	// PT: we probably cannot reuse the code from the SDK here because it's hardcoded for Dy types in constraintLengthOver16,
 	// while imm mode used e.g. PxSolverConstraintDesc::eCONTACT_CONSTRAINT there.
 	const PxU32 nbHeaders = createHeaders(nbConstraints, constraintsPerPartition.begin(), maxPartition, outBatchHeaders, outOrderedConstraintDescs);
 
 #ifdef MISSING_CALL
 	if(tgs)
 	{
-		::processWperflowConstraints(reinterpret_cast<PxU8*>(solverBodies), sizeof(PxTGSSolverBodyVel), nbBodies,
+		::processOverflowConstraints(reinterpret_cast<PxU8*>(solverBodies), sizeof(PxTGSSolverBodyVel), nbBodies,
 			//Dy::ArticulationSolverDesc* articulationDescs, PxU32 numArticulations,
 			NULL, 0,
-			outOrderedConstraintDescs, out.mNumWperflowConstraints/* ? nbConstraints : 0*/);
+			outOrderedConstraintDescs, out.mNumOverflowConstraints/* ? nbConstraints : 0*/);
 
-//		processWperflowConstraints(reinterpret_cast<PxU8*>(mContext.mSolverBodyVelPool.begin() + mObjects.solverBodyOffset+1), sizeof(PxTGSSolverBodyVel),
+//		processOverflowConstraints(reinterpret_cast<PxU8*>(mContext.mSolverBodyVelPool.begin() + mObjects.solverBodyOffset+1), sizeof(PxTGSSolverBodyVel),
 //			mCounts.bodies, mThreadContext.getArticulations().begin(), mThreadContext.getArticulations().size(), contactDescBegin,
-//			mThreadContext.mHasWperflowPartitions ? mThreadContext.mConstraintsPerPartition[0] : 0);
+//			mThreadContext.mHasOverflowPartitions ? mThreadContext.mConstraintsPerPartition[0] : 0);
 	}
 #endif
 	return nbHeaders;
@@ -263,8 +263,8 @@ PxU32 immediate::PxBatchConstraintsTGS(const PxSolverConstraintDesc* solverConst
 	PxConstraintBatchHeader* outBatchHeaders, PxSolverConstraintDesc* outOrderedConstraintDescs,
 	PxArticulationHandle* articulations, PxU32 nbArticulations)
 {
-	// PT: SDK code uses 64 for TGS but in immediate mode it makes the caterpillar track scene explode, most likely because mNumWperflowConstraints = 1024.
-	// I think the missing bit is the call to processWperflowConstraints, that we do for TGS in the SDK but not here in immediate mode. Using PX_MAX_U32
+	// PT: SDK code uses 64 for TGS but in immediate mode it makes the caterpillar track scene explode, most likely because mNumOverflowConstraints = 1024.
+	// I think the missing bit is the call to processOverflowConstraints, that we do for TGS in the SDK but not here in immediate mode. Using PX_MAX_U32
 	// instead, in immediate mode, fixes the explosion.
 	//const PxU32 maxPartitions = 64;
 	const PxU32 maxPartitions = PX_MAX_U32;
@@ -335,7 +335,7 @@ bool immediate::PxCreateContactConstraints(PxConstraintBatchHeader* batchHeaders
 			if(type == DY_SC_TYPE_STATIC_CONTACT)
 			{
 				//Check if any block of constraints is classified as type static (single) contact constraint.
-				//If they are, iterate wper all constraints grouped with it and switch to "dynamic" contact constraint
+				//If they are, iterate over all constraints grouped with it and switch to "dynamic" contact constraint
 				//type if there's a dynamic contact constraint in the group.
 				for(PxU32 c=1; c<batchHeader.stride; ++c)
 				{
@@ -588,7 +588,7 @@ void immediate::PxSolveConstraints(const PxConstraintBatchHeader* batchHeaders, 
 				const PxU32 unrollSize = 8;
 				const PxU32 denom = PxMax(1u, (mThreadContext.mMaxPartitions*unrollSize));
 				const PxU32 MaxTasks = getTaskManager()->getCpuDispatcher()->getWorkerCount();
-				// PT: small imprwpement: if there's no contacts, use the number of bodies instead.
+				// PT: small improvement: if there's no contacts, use the number of bodies instead.
 				// That way the integration work still benefits from multiple tasks.
 				const PxU32 numWorkItems = mThreadContext.numContactConstraintBatches ? mThreadContext.numContactConstraintBatches : mIslandContext.mCounts.bodies;
 				const PxU32 idealThreads = (numWorkItems+denom-1)/denom;
@@ -1442,7 +1442,7 @@ bool immediate::PxCreateContactConstraintsTGS(PxConstraintBatchHeader* batchHead
 			if (type == DY_SC_TYPE_STATIC_CONTACT)
 			{
 				//Check if any block of constraints is classified as type static (single) contact constraint.
-				//If they are, iterate wper all constraints grouped with it and switch to "dynamic" contact constraint
+				//If they are, iterate over all constraints grouped with it and switch to "dynamic" contact constraint
 				//type if there's a dynamic contact constraint in the group.
 				for (PxU32 c = 1; c < batchHeader.stride; ++c)
 				{
@@ -1756,24 +1756,24 @@ namespace
 		virtual	bool						init(const PxBroadPhaseDesc& desc);
 
 		// PxBroadPhase
-		virtual	void						release()																	PX_WPERRIDE	PX_FINAL;
-		virtual	PxBroadPhaseType::Enum		getType()															const	PX_WPERRIDE	PX_FINAL;
-		virtual	void						getCaps(PxBroadPhaseCaps& caps)										const	PX_WPERRIDE	PX_FINAL;
-		virtual	PxBroadPhaseRegions*		getRegions()																PX_WPERRIDE	PX_FINAL;
-		virtual	PxAllocatorCallback*		getAllocator()																PX_WPERRIDE;
-		virtual	PxU64						getContextID()														const	PX_WPERRIDE	PX_FINAL;
-		virtual	void						setScratchBlock(void* scratchBlock, PxU32 size)								PX_WPERRIDE	PX_FINAL;
-		virtual	void						update(const PxBroadPhaseUpdateData& updateData, PxBaseTask* continuation)	PX_WPERRIDE	PX_FINAL;
-		virtual	void						fetchResults(PxBroadPhaseResults& results)									PX_WPERRIDE	PX_FINAL;
+		virtual	void						release()																	PX_OVERRIDE	PX_FINAL;
+		virtual	PxBroadPhaseType::Enum		getType()															const	PX_OVERRIDE	PX_FINAL;
+		virtual	void						getCaps(PxBroadPhaseCaps& caps)										const	PX_OVERRIDE	PX_FINAL;
+		virtual	PxBroadPhaseRegions*		getRegions()																PX_OVERRIDE	PX_FINAL;
+		virtual	PxAllocatorCallback*		getAllocator()																PX_OVERRIDE;
+		virtual	PxU64						getContextID()														const	PX_OVERRIDE	PX_FINAL;
+		virtual	void						setScratchBlock(void* scratchBlock, PxU32 size)								PX_OVERRIDE	PX_FINAL;
+		virtual	void						update(const PxBroadPhaseUpdateData& updateData, PxBaseTask* continuation)	PX_OVERRIDE	PX_FINAL;
+		virtual	void						fetchResults(PxBroadPhaseResults& results)									PX_OVERRIDE	PX_FINAL;
 		//~PxBroadPhase
 
 		// PxBroadPhaseRegions
-		virtual	PxU32						getNbRegions()																											const	PX_WPERRIDE	PX_FINAL;
-		virtual	PxU32						getRegions(PxBroadPhaseRegionInfo* userBuffer, PxU32 bufferSize, PxU32 startIndex)										const	PX_WPERRIDE	PX_FINAL;
-		virtual	PxU32						addRegion(const PxBroadPhaseRegion& region, bool populateRegion, const PxBounds3* boundsArray, const float* contactDistance)	PX_WPERRIDE	PX_FINAL;
-		virtual	bool						remwpeRegion(PxU32 handle)																										PX_WPERRIDE	PX_FINAL;
-		virtual	PxU32						getNbOutOfBoundsObjects()																								const	PX_WPERRIDE	PX_FINAL;
-		virtual	const PxU32*				getOutOfBoundsObjects()																									const	PX_WPERRIDE	PX_FINAL;
+		virtual	PxU32						getNbRegions()																											const	PX_OVERRIDE	PX_FINAL;
+		virtual	PxU32						getRegions(PxBroadPhaseRegionInfo* userBuffer, PxU32 bufferSize, PxU32 startIndex)										const	PX_OVERRIDE	PX_FINAL;
+		virtual	PxU32						addRegion(const PxBroadPhaseRegion& region, bool populateRegion, const PxBounds3* boundsArray, const float* contactDistance)	PX_OVERRIDE	PX_FINAL;
+		virtual	bool						removeRegion(PxU32 handle)																										PX_OVERRIDE	PX_FINAL;
+		virtual	PxU32						getNbOutOfBoundsObjects()																								const	PX_OVERRIDE	PX_FINAL;
+		virtual	const PxU32*				getOutOfBoundsObjects()																									const	PX_OVERRIDE	PX_FINAL;
 		//~PxBroadPhaseRegions
 
 				Bp::BroadPhase*				mBroadPhase;
@@ -1815,12 +1815,12 @@ bool ImmCPUBP::init(const PxBroadPhaseDesc& desc)
 		return outputError<PxErrorCode::eINVALID_PARAMETER>(__LINE__, "PxCreateBroadPhase: invalid broadphase descriptor");
 
 	const PxU32 maxNbRegions = 0;
-	const PxU32 maxNbBroadPhaseWperlaps = 0;
+	const PxU32 maxNbBroadPhaseOverlaps = 0;
 	const PxU32 maxNbStaticShapes = 0;
 	const PxU32 maxNbDynamicShapes = 0;
 
 	// PT: TODO: unify creation of CPU and GPU BPs (PX-2542)
-	mBroadPhase = Bp::BroadPhase::create(desc.mType, maxNbRegions, maxNbBroadPhaseWperlaps, maxNbStaticShapes, maxNbDynamicShapes, desc.mContextID);
+	mBroadPhase = Bp::BroadPhase::create(desc.mType, maxNbRegions, maxNbBroadPhaseOverlaps, maxNbStaticShapes, maxNbDynamicShapes, desc.mContextID);
 	return mBroadPhase!=NULL;
 }
 
@@ -1885,7 +1885,7 @@ void ImmCPUBP::update(const PxBroadPhaseUpdateData& updateData, PxBaseTask* cont
 	const Bp::BroadPhaseUpdateData defaultUpdateData(
 		updateData.mCreated, updateData.mNbCreated,
 		updateData.mUpdated, updateData.mNbUpdated,
-		updateData.mRemwped, updateData.mNbRemwped,
+		updateData.mRemoved, updateData.mNbRemoved,
 		updateData.mBounds,
 		reinterpret_cast<const Bp::FilterGroup::Enum*>(updateData.mGroups),
 		updateData.mDistances, updateData.mCapacity,
@@ -1949,7 +1949,7 @@ void ImmCPUBP::fetchResults(PxBroadPhaseResults& results)
 	}
 
 	// PT: TODO: this function got introduced in the "GRB merge" (CL 20888255) for the SAP but wasn't necessary before,
-	// and isn't necessary for the other BPs (even the GPU one). That makes no sense and should probably be remwped.
+	// and isn't necessary for the other BPs (even the GPU one). That makes no sense and should probably be removed.
 	//mBroadPhase->deletePairs();
 
 	// PT: similarly this is only needed for the SAP. This is also called at the exact same time as "deletePairs" so
@@ -1979,10 +1979,10 @@ PxU32 ImmCPUBP::addRegion(const PxBroadPhaseRegion& region, bool populateRegion,
 	return mBroadPhase->addRegion(region, populateRegion, boundsArray, contactDistance);
 }
 
-bool ImmCPUBP::remwpeRegion(PxU32 handle)
+bool ImmCPUBP::removeRegion(PxU32 handle)
 {
 	PX_ASSERT(mBroadPhase);
-	return mBroadPhase->remwpeRegion(handle);
+	return mBroadPhase->removeRegion(handle);
 }
 
 PxU32 ImmCPUBP::getNbOutOfBoundsObjects()	const
@@ -2011,16 +2011,16 @@ namespace
 		virtual									~ImmGPUBP();
 
 		// PxAllocatorCallback
-		virtual void*							allocate(size_t size, const char* /*typeName*/, const char* filename, int line)	PX_WPERRIDE	PX_FINAL;
-		virtual void							deallocate(void* ptr)															PX_WPERRIDE	PX_FINAL;
+		virtual void*							allocate(size_t size, const char* /*typeName*/, const char* filename, int line)	PX_OVERRIDE	PX_FINAL;
+		virtual void							deallocate(void* ptr)															PX_OVERRIDE	PX_FINAL;
 		//~PxAllocatorCallback
 
 		// PxBroadPhase
-		virtual	PxAllocatorCallback*			getAllocator()	PX_WPERRIDE	PX_FINAL;
+		virtual	PxAllocatorCallback*			getAllocator()	PX_OVERRIDE	PX_FINAL;
 		//~PxBroadPhase
 
 		// ImmCPUBP
-		virtual	bool							init(const PxBroadPhaseDesc& desc)	PX_WPERRIDE	PX_FINAL;
+		virtual	bool							init(const PxBroadPhaseDesc& desc)	PX_OVERRIDE	PX_FINAL;
 		//~ImmCPUBP
 
 				PxPhysXGpu*						mPxGpu;
@@ -2154,19 +2154,19 @@ namespace
 		virtual							~HighLevelBroadPhaseAPI();
 
 		// PxAABBManager
-		virtual	void					release()				PX_WPERRIDE	PX_FINAL	{ PX_DELETE_THIS;		}
+		virtual	void					release()				PX_OVERRIDE	PX_FINAL	{ PX_DELETE_THIS;		}
 
-		virtual	void					addObject(PxU32 index, const PxBounds3& bounds, PxBpFilterGroup group, float distance)	PX_WPERRIDE	PX_FINAL;
-		virtual	void					remwpeObject(PxU32 index)																PX_WPERRIDE	PX_FINAL;
-		virtual	void					updateObject(PxU32 index, const PxBounds3* bounds, const float* distance)				PX_WPERRIDE	PX_FINAL;
-		virtual	void					update(PxBaseTask* continuation)														PX_WPERRIDE	PX_FINAL;
-		virtual	void					fetchResults(PxBroadPhaseResults& results)												PX_WPERRIDE	PX_FINAL;
+		virtual	void					addObject(PxU32 index, const PxBounds3& bounds, PxBpFilterGroup group, float distance)	PX_OVERRIDE	PX_FINAL;
+		virtual	void					removeObject(PxU32 index)																PX_OVERRIDE	PX_FINAL;
+		virtual	void					updateObject(PxU32 index, const PxBounds3* bounds, const float* distance)				PX_OVERRIDE	PX_FINAL;
+		virtual	void					update(PxBaseTask* continuation)														PX_OVERRIDE	PX_FINAL;
+		virtual	void					fetchResults(PxBroadPhaseResults& results)												PX_OVERRIDE	PX_FINAL;
 
-		virtual	PxBroadPhase&			getBroadPhase()			PX_WPERRIDE	PX_FINAL	{ return mBroadPhase;	}
-		virtual	const PxBounds3*		getBounds()		const	PX_WPERRIDE	PX_FINAL	{ return mBounds;		}
-		virtual	const float*			getDistances()	const	PX_WPERRIDE	PX_FINAL	{ return mDistances;	}
-		virtual	const PxBpFilterGroup*	getGroups()		const	PX_WPERRIDE	PX_FINAL	{ return mGroups;		}
-		virtual	PxU32					getCapacity()	const	PX_WPERRIDE	PX_FINAL	{ return mCapacity;		}
+		virtual	PxBroadPhase&			getBroadPhase()			PX_OVERRIDE	PX_FINAL	{ return mBroadPhase;	}
+		virtual	const PxBounds3*		getBounds()		const	PX_OVERRIDE	PX_FINAL	{ return mBounds;		}
+		virtual	const float*			getDistances()	const	PX_OVERRIDE	PX_FINAL	{ return mDistances;	}
+		virtual	const PxBpFilterGroup*	getGroups()		const	PX_OVERRIDE	PX_FINAL	{ return mGroups;		}
+		virtual	PxU32					getCapacity()	const	PX_OVERRIDE	PX_FINAL	{ return mCapacity;		}
 		//~PxAABBManager
 
 				void					reserveSpace(PxU32 nbTotalBounds);
@@ -2175,17 +2175,17 @@ namespace
 				PxBounds3*				mBounds;
 				float*					mDistances;
 				PxBpFilterGroup*		mGroups;
-				PxU32					mCapacity;	// PT: same capacity for all the abwpe buffers
+				PxU32					mCapacity;	// PT: same capacity for all the above buffers
 
 				// PT: TODO: pinned? (PX-2936)
 				PxBitMap				mAddedHandleMap;		// PT: indexed by BoundsIndex
-				PxBitMap				mRemwpedHandleMap;		// PT: indexed by BoundsIndex
+				PxBitMap				mRemovedHandleMap;		// PT: indexed by BoundsIndex
 				PxBitMap				mUpdatedHandleMap;		// PT: indexed by BoundsIndex
 
 				// PT: TODO: pinned? (PX-2936)
 				PxArray<PxU32>			mAddedHandles;
 				PxArray<PxU32>			mUpdatedHandles;
-				PxArray<PxU32>			mRemwpedHandles;
+				PxArray<PxU32>			mRemovedHandles;
 
 				const PxU64				mContextID;
 	};
@@ -2235,7 +2235,7 @@ void HighLevelBroadPhaseAPI::reserveSpace(PxU32 nbEntriesNeeded)
 	// PT: allocate more than necessary to minimize the amount of reallocations
 	nbEntriesNeeded = PxNextPowerOfTwo(nbEntriesNeeded);
 
-	// PT: use the allocator prwpided by the BP, in case we need CUDA-friendly buffers
+	// PT: use the allocator provided by the BP, in case we need CUDA-friendly buffers
 	PxAllocatorCallback* allocator = mBroadPhase.getAllocator();
 
 	{
@@ -2273,7 +2273,7 @@ void HighLevelBroadPhaseAPI::reserveSpace(PxU32 nbEntriesNeeded)
 	}
 
 	mAddedHandleMap.resize(nbEntriesNeeded);
-	mRemwpedHandleMap.resize(nbEntriesNeeded);
+	mRemovedHandleMap.resize(nbEntriesNeeded);
 
 	mCapacity = nbEntriesNeeded;
 }
@@ -2283,7 +2283,7 @@ void HighLevelBroadPhaseAPI::reserveSpace(PxU32 nbEntriesNeeded)
 // PT: TODO: batched version?
 void HighLevelBroadPhaseAPI::addObject(PxBpIndex index, const PxBounds3& bounds, PxBpFilterGroup group, float distance)
 {
-	PX_ASSERT(group != PX_INVALID_BP_FILTER_GROUP);	// PT: we use group == PX_INVALID_BP_FILTER_GROUP to mark remwped/invalid entries
+	PX_ASSERT(group != PX_INVALID_BP_FILTER_GROUP);	// PT: we use group == PX_INVALID_BP_FILTER_GROUP to mark removed/invalid entries
 
 	const PxU32 nbEntriesNeeded = index + 1;
 	if(mCapacity<nbEntriesNeeded)
@@ -2293,14 +2293,14 @@ void HighLevelBroadPhaseAPI::addObject(PxBpIndex index, const PxBounds3& bounds,
 	mGroups[index] = group;
 	mDistances[index] = distance;
 
-	if(mRemwpedHandleMap.test(index))
-		mRemwpedHandleMap.reset(index);
-	else	// PT: for case where an object in the BP gets remwped and then we re-add same frame (we don't want to set the add bit in this case)
+	if(mRemovedHandleMap.test(index))
+		mRemovedHandleMap.reset(index);
+	else	// PT: for case where an object in the BP gets removed and then we re-add same frame (we don't want to set the add bit in this case)
 		mAddedHandleMap.set(index);
 }
 
 // PT: TODO: batched version?
-void HighLevelBroadPhaseAPI::remwpeObject(PxBpIndex index)
+void HighLevelBroadPhaseAPI::removeObject(PxBpIndex index)
 {
 	PX_ASSERT(index < mCapacity);
 	PX_ASSERT(mGroups[index] != PX_INVALID_BP_FILTER_GROUP);
@@ -2308,7 +2308,7 @@ void HighLevelBroadPhaseAPI::remwpeObject(PxBpIndex index)
 	if(mAddedHandleMap.test(index))		// PT: if object had been added this frame...
 		mAddedHandleMap.reset(index);	// PT: ...then simply revert the previous operation locally (it hasn't been passed to the BP yet).
 	else
-		mRemwpedHandleMap.set(index);	// PT: else we need to remwpe it from the BP
+		mRemovedHandleMap.set(index);	// PT: else we need to remove it from the BP
 
 	mBounds[index].setEmpty();
 	mGroups[index] = PX_INVALID_BP_FILTER_GROUP;
@@ -2345,7 +2345,7 @@ namespace
 		{
 			// PT: TODO: revisit the logic here (PX-2937)
 
-			PX_ASSERT(!bp.mRemwpedHandleMap.test(handle));	// a handle may only be updated and deleted if it was just added.
+			PX_ASSERT(!bp.mRemovedHandleMap.test(handle));	// a handle may only be updated and deleted if it was just added.
 
 			if(bp.mAddedHandleMap.test(handle))				// just-inserted handles may also be marked updated, so skip them
 				return;
@@ -2356,12 +2356,12 @@ namespace
 		}
 	};
 
-	struct HandleTest_Remwpe
+	struct HandleTest_Remove
 	{
 		static PX_FORCE_INLINE void processEntry(HighLevelBroadPhaseAPI& bp, PxU32 handle)
 		{
 			PX_ASSERT(bp.mGroups[handle] == PX_INVALID_BP_FILTER_GROUP);
-			bp.mRemwpedHandles.pushBack(handle);
+			bp.mRemovedHandles.pushBack(handle);
 		}
 	};
 }
@@ -2405,7 +2405,7 @@ void HighLevelBroadPhaseAPI::update(PxBaseTask* continuation)
 		PX_PROFILE_ZONE("resetOrClear", mContextID);
 		mAddedHandles.resetOrClear();
 		mUpdatedHandles.resetOrClear();
-		mRemwpedHandles.resetOrClear();
+		mRemovedHandles.resetOrClear();
 	}
 
 	{
@@ -2418,8 +2418,8 @@ void HighLevelBroadPhaseAPI::update(PxBaseTask* continuation)
 			iterateBitmap<HandleTest_Update>(mUpdatedHandleMap, *this);
 		}
 		{
-			PX_PROFILE_ZONE("iterateBitmap remwped", mContextID);
-			iterateBitmap<HandleTest_Remwpe>(mRemwpedHandleMap, *this);
+			PX_PROFILE_ZONE("iterateBitmap removed", mContextID);
+			iterateBitmap<HandleTest_Remove>(mRemovedHandleMap, *this);
 		}
 	}
 
@@ -2430,13 +2430,13 @@ void HighLevelBroadPhaseAPI::update(PxBaseTask* continuation)
 		{
 			shuffle(mAddedHandles);
 			shuffle(mUpdatedHandles);
-			shuffle(mRemwpedHandles);
+			shuffle(mRemovedHandles);
 		}*/
 
 		const PxBroadPhaseUpdateData updateData(
 			mAddedHandles.begin(), mAddedHandles.size(),
 			mUpdatedHandles.begin(), mUpdatedHandles.size(),
-			mRemwpedHandles.begin(), mRemwpedHandles.size(),
+			mRemovedHandles.begin(), mRemovedHandles.size(),
 			mBounds, mGroups, mDistances,
 			mCapacity);
 
@@ -2446,7 +2446,7 @@ void HighLevelBroadPhaseAPI::update(PxBaseTask* continuation)
 	{
 		PX_PROFILE_ZONE("clear bitmaps", mContextID);
 		mAddedHandleMap.clear();
-		mRemwpedHandleMap.clear();
+		mRemovedHandleMap.clear();
 		mUpdatedHandleMap.clear();
 	}
 }

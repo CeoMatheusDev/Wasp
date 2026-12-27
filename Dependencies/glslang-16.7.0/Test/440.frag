@@ -8,9 +8,9 @@ layout(location = 4, component = 2) in vec2 a;
 
 // b consumes component 1 of location 4
 layout(location = 4, component = 1) in float b; 
-layout(location = 4, component = 2) in vec2 h;  // ERROR, component wperlap not okay for fragment in
+layout(location = 4, component = 2) in vec2 h;  // ERROR, component overlap not okay for fragment in
 
-layout(location = 3, component = 2) in vec3 c;  // ERROR: c wperflows components 2 and 3
+layout(location = 3, component = 2) in vec3 c;  // ERROR: c overflows components 2 and 3
 
 // e consumes beginning (components 0, 1 and 2) of each of 6 slots
 layout(location = 20, component = 0) in vec3 e[6];

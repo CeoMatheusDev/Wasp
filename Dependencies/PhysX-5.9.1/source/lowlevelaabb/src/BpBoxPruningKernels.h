@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -11,37 +11,37 @@
 #define	CODEALIGN16		//_asm	align 16
 
 #if PX_INTEL_FAMILY
-	#define SIMD_WPERLAP_TEST_14a(box)	_mm_mwpemask_ps(_mm_cmpngt_ps(b, _mm_load_ps(box)))==15
+	#define SIMD_OVERLAP_TEST_14a(box)	_mm_movemask_ps(_mm_cmpngt_ps(b, _mm_load_ps(box)))==15
 
-	#define SIMD_WPERLAP_INIT_9c(box)	\
+	#define SIMD_OVERLAP_INIT_9c(box)	\
 			__m128 b = _mm_shuffle_ps(_mm_load_ps(&box.mMinY), _mm_load_ps(&box.mMinY), 78);\
 			const float Coeff = -1.0f;\
 			b = _mm_mul_ps(b, _mm_load1_ps(&Coeff));
 
-	#define SIMD_WPERLAP_TEST_9c(box)					\
+	#define SIMD_OVERLAP_TEST_9c(box)					\
 			const __m128 a = _mm_load_ps(&box.mMinY);	\
 			const __m128 d = _mm_cmpge_ps(a, b);		\
-			if(_mm_mwpemask_ps(d)==15)
+			if(_mm_movemask_ps(d)==15)
 #else
-	#define SIMD_WPERLAP_TEST_14a(box)	BAllEqFFFF(V4IsGrtr(b, V4LoadA(box)))
+	#define SIMD_OVERLAP_TEST_14a(box)	BAllEqFFFF(V4IsGrtr(b, V4LoadA(box)))
 
-	#define SIMD_WPERLAP_INIT_9c(box)				\
+	#define SIMD_OVERLAP_INIT_9c(box)				\
 			Vec4V b = V4PermZWXY(V4LoadA(&box.mMinY));	\
 			b = V4Mul(b, V4Load(-1.0f));
 
-	#define SIMD_WPERLAP_TEST_9c(box)				\
+	#define SIMD_OVERLAP_TEST_9c(box)				\
 			const Vec4V a = V4LoadA(&box.mMinY);	\
 			const Vec4V d = V4IsGrtrOrEq(a, b);		\
 			if(BAllEqTTTT(d))
 #endif
 
-#ifdef ABP_SIMD_WPERLAP
-	#define SIMD_WPERLAP_PRELOAD_BOX0	SIMD_WPERLAP_INIT_9c(box0)
-	#define SIMD_WPERLAP_TEST(x)		SIMD_WPERLAP_TEST_9c(x)
-	#define ABP_WPERLAP_TEST(x)	SIMD_WPERLAP_TEST(x)
+#ifdef ABP_SIMD_OVERLAP
+	#define SIMD_OVERLAP_PRELOAD_BOX0	SIMD_OVERLAP_INIT_9c(box0)
+	#define SIMD_OVERLAP_TEST(x)		SIMD_OVERLAP_TEST_9c(x)
+	#define ABP_OVERLAP_TEST(x)	SIMD_OVERLAP_TEST(x)
 #else
-	#define SIMD_WPERLAP_PRELOAD_BOX0
-	#define ABP_WPERLAP_TEST(x)	if(intersect2D(box0, x))
+	#define SIMD_OVERLAP_PRELOAD_BOX0
+	#define ABP_OVERLAP_TEST(x)	if(intersect2D(box0, x))
 
 	static PX_FORCE_INLINE int intersect2D(const SIMD_AABB_YZ4& a, const SIMD_AABB_YZ4& b)
 	{
@@ -94,7 +94,7 @@ static void boxPruningKernel(	PxU32 nb0, PxU32 nb1,
 		}
 
 		const SIMD_AABB_YZ4& box0 = boxes0_YZ[index0];
-		SIMD_WPERLAP_PRELOAD_BOX0
+		SIMD_OVERLAP_PRELOAD_BOX0
 
 		if(gUseRegularBPKernel)
 		{
@@ -102,7 +102,7 @@ static void boxPruningKernel(	PxU32 nb0, PxU32 nb1,
 
 			while(boxes1_X[index1].mMinX<=maxLimit)
 			{
-				ABP_WPERLAP_TEST(boxes1_YZ[index1])
+				ABP_OVERLAP_TEST(boxes1_YZ[index1])
 				{
 					outputPair(*pairManager, index0, index1);
 				}
@@ -120,8 +120,8 @@ static void boxPruningKernel(	PxU32 nb0, PxU32 nb1,
 				while(*reinterpret_cast<const PosXType2*>(CurrentBoxListX + Offset)<=maxLimit)
 				{
 					const float* box = reinterpret_cast<const float*>(CurrentBoxListYZ + Offset*2);
-#ifdef ABP_SIMD_WPERLAP
-					if(SIMD_WPERLAP_TEST_14a(box))
+#ifdef ABP_SIMD_OVERLAP
+					if(SIMD_OVERLAP_TEST_14a(box))
 #else
 					if(intersect2D(box0, *reinterpret_cast<const SIMD_AABB_YZ4*>(box)))
 #endif
@@ -136,9 +136,9 @@ static void boxPruningKernel(	PxU32 nb0, PxU32 nb1,
 			{
 #define BIP_VERSION4
 #ifdef BIP_VERSION4
-#ifdef ABP_SIMD_WPERLAP
+#ifdef ABP_SIMD_OVERLAP
 	#define BLOCK4(x, label)	{const float* box = reinterpret_cast<const float*>(CurrentBoxListYZ + Offset*2 + x*2);	\
-								if(SIMD_WPERLAP_TEST_14a(box))															\
+								if(SIMD_OVERLAP_TEST_14a(box))															\
 								goto label;	}
 #else
 	#define BLOCK4(x, label)	{const float* box = reinterpret_cast<const float*>(CurrentBoxListYZ + Offset*2 + x*2);	\
@@ -147,19 +147,19 @@ static void boxPruningKernel(	PxU32 nb0, PxU32 nb1,
 #endif
 		goto StartLoop4;
 		CODEALIGN16
-FoundWperlap3:
+FoundOverlap3:
 		Offset += 8;
 		CODEALIGN16
-FoundWperlap2:
+FoundOverlap2:
 		Offset += 8;
 		CODEALIGN16
-FoundWperlap1:
+FoundOverlap1:
 		Offset += 8;
 		CODEALIGN16
-FoundWperlap0:
+FoundOverlap0:
 		Offset += 8;
 		CODEALIGN16
-FoundWperlap:
+FoundOverlap:
 		{
 			const PxU32 Index1 = PxU32(CurrentBoxListX + Offset - 8 - reinterpret_cast<const char*>(boxes1_X))>>3;
 			outputPair(*pairManager, index0, Index1);
@@ -168,31 +168,31 @@ FoundWperlap:
 StartLoop4:
 		while(*reinterpret_cast<const PosXType2*>(CurrentBoxListX + Offset + 8*5)<=maxLimit)
 		{
-			BLOCK4(0, FoundWperlap0)
-			BLOCK4(8, FoundWperlap1)
-			BLOCK4(16, FoundWperlap2)
-			BLOCK4(24, FoundWperlap3)
+			BLOCK4(0, FoundOverlap0)
+			BLOCK4(8, FoundOverlap1)
+			BLOCK4(16, FoundOverlap2)
+			BLOCK4(24, FoundOverlap3)
 			Offset += 40;
-			BLOCK4(-8, FoundWperlap)
+			BLOCK4(-8, FoundOverlap)
 		}
 #undef BLOCK4
 #endif
 
-#ifdef ABP_SIMD_WPERLAP
+#ifdef ABP_SIMD_OVERLAP
 	#define BLOCK	if(*reinterpret_cast<const PosXType2*>(CurrentBoxListX + Offset)<=maxLimit)				\
-					{if(SIMD_WPERLAP_TEST_14a(reinterpret_cast<const float*>(CurrentBoxListYZ + Offset*2)))	\
-						goto WperlapFound;																	\
+					{if(SIMD_OVERLAP_TEST_14a(reinterpret_cast<const float*>(CurrentBoxListYZ + Offset*2)))	\
+						goto OverlapFound;																	\
 					Offset += 8;
 #else
 	#define BLOCK	if(*reinterpret_cast<const PosXType2*>(CurrentBoxListX + Offset)<=maxLimit)						\
 					{if(intersect2D(box0, *reinterpret_cast<const SIMD_AABB_YZ4*>(CurrentBoxListYZ + Offset*2)))	\
-						goto WperlapFound;																			\
+						goto OverlapFound;																			\
 					Offset += 8;
 #endif
 
 		goto LoopStart;
 		CODEALIGN16
-WperlapFound:
+OverlapFound:
 		{
 			const PxU32 Index1 = PxU32(CurrentBoxListX + Offset - reinterpret_cast<const char*>(boxes1_X))>>3;
 			outputPair(*pairManager, index0, Index1);
@@ -235,14 +235,14 @@ static void doCompleteBoxPruning_Leaf(	ABP_PairManagerT* PX_RESTRICT pairManager
 		while(boxes_X[runningIndex++].mMinX<minLimit);
 
 		const SIMD_AABB_YZ4& box0 = boxes_YZ[index0];
-		SIMD_WPERLAP_PRELOAD_BOX0
+		SIMD_OVERLAP_PRELOAD_BOX0
 
 		if(gUseRegularBPKernel)
 		{
 			PxU32 index1 = runningIndex;
 			while(boxes_X[index1].mMinX<=maxLimit)
 			{
-				ABP_WPERLAP_TEST(boxes_YZ[index1])
+				ABP_OVERLAP_TEST(boxes_YZ[index1])
 				{
 					outputPair(*pairManager, index0, index1);
 				}
@@ -260,8 +260,8 @@ static void doCompleteBoxPruning_Leaf(	ABP_PairManagerT* PX_RESTRICT pairManager
 				while(*reinterpret_cast<const PosXType2*>(CurrentBoxListX + Offset)<=maxLimit)
 				{
 					const float* box = reinterpret_cast<const float*>(CurrentBoxListYZ + Offset*2);
-#ifdef ABP_SIMD_WPERLAP
-					if(SIMD_WPERLAP_TEST_14a(box))
+#ifdef ABP_SIMD_OVERLAP
+					if(SIMD_OVERLAP_TEST_14a(box))
 #else
 					if(intersect2D(box0, *reinterpret_cast<const SIMD_AABB_YZ4*>(box)))
 #endif
@@ -277,9 +277,9 @@ static void doCompleteBoxPruning_Leaf(	ABP_PairManagerT* PX_RESTRICT pairManager
 #define VERSION4c
 #ifdef VERSION4c
 #define VERSION3	// Enable this as our safe loop
-#ifdef ABP_SIMD_WPERLAP
+#ifdef ABP_SIMD_OVERLAP
 	#define BLOCK4(x, label)	{const float* box = reinterpret_cast<const float*>(CurrentBoxListYZ + Offset*2 + x*2);	\
-								if(SIMD_WPERLAP_TEST_14a(box))															\
+								if(SIMD_OVERLAP_TEST_14a(box))															\
 									goto label;	}
 #else
 	#define BLOCK4(x, label)	{const SIMD_AABB_YZ4* box = reinterpret_cast<const SIMD_AABB_YZ4*>(CurrentBoxListYZ + Offset*2 + x*2);	\
@@ -288,19 +288,19 @@ static void doCompleteBoxPruning_Leaf(	ABP_PairManagerT* PX_RESTRICT pairManager
 #endif
 		goto StartLoop4;
 		CODEALIGN16
-FoundWperlap3:
+FoundOverlap3:
 		Offset += 8;
 		CODEALIGN16
-FoundWperlap2:
+FoundOverlap2:
 		Offset += 8;
 		CODEALIGN16
-FoundWperlap1:
+FoundOverlap1:
 		Offset += 8;
 		CODEALIGN16
-FoundWperlap0:
+FoundOverlap0:
 		Offset += 8;
 		CODEALIGN16
-FoundWperlap:
+FoundOverlap:
 		{
 			const PxU32 Index = PxU32(CurrentBoxListX + Offset - 8 - reinterpret_cast<const char*>(boxes_X))>>3;
 			outputPair(*pairManager, index0, Index);
@@ -309,20 +309,20 @@ FoundWperlap:
 StartLoop4:
 		while(*reinterpret_cast<const PosXType2*>(CurrentBoxListX + Offset + 8*5)<=maxLimit)
 		{
-			BLOCK4(0, FoundWperlap0)
-			BLOCK4(8, FoundWperlap1)
-			BLOCK4(16, FoundWperlap2)
-			BLOCK4(24, FoundWperlap3)
+			BLOCK4(0, FoundOverlap0)
+			BLOCK4(8, FoundOverlap1)
+			BLOCK4(16, FoundOverlap2)
+			BLOCK4(24, FoundOverlap3)
 			Offset += 40;
-			BLOCK4(-8, FoundWperlap)
+			BLOCK4(-8, FoundOverlap)
 		}
 #endif
 
 #define VERSION3
 #ifdef VERSION3
-#ifdef ABP_SIMD_WPERLAP
+#ifdef ABP_SIMD_OVERLAP
 	#define BLOCK	if(*reinterpret_cast<const PosXType2*>(CurrentBoxListX + Offset)<=maxLimit)				\
-					{if(SIMD_WPERLAP_TEST_14a(reinterpret_cast<const float*>(CurrentBoxListYZ + Offset*2)))	\
+					{if(SIMD_OVERLAP_TEST_14a(reinterpret_cast<const float*>(CurrentBoxListYZ + Offset*2)))	\
 						goto BeforeLoop;																	\
 					Offset += 8;
 #else

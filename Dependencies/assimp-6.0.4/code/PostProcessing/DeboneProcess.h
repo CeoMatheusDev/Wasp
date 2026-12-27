@@ -7,24 +7,24 @@ Copyright (c) 2006-2026, assimp team
 All rights reserved.
 
 Redistribution and use of this software in source and binary forms,
-with or without modification, are permitted prwpided that the
+with or without modification, are permitted provided that the
 following conditions are met:
 
-* Redistributions of source code must retain the abwpe
+* Redistributions of source code must retain the above
   copyright notice, this list of conditions and the
   following disclaimer.
 
-* Redistributions in binary form must reproduce the abwpe
+* Redistributions in binary form must reproduce the above
   copyright notice, this list of conditions and the
   following disclaimer in the documentation and/or other
-  materials prwpided with the distribution.
+  materials provided with the distribution.
 
 * Neither the name of the assimp team, nor the names of its
   contributors may be used to endorse or promote products
   derived from this software without specific prior
   written permission of the assimp team.
 
-THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
 A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
@@ -61,15 +61,15 @@ namespace Assimp {
 #endif // !! AI_DEBONE_THRESHOLD
 
 // ---------------------------------------------------------------------------
-/** This post processing step remwpes bones nearly losslessly or according to
-* a configured threshold. In order to remwpe the bone, the primitives affected by
+/** This post processing step removes bones nearly losslessly or according to
+* a configured threshold. In order to remove the bone, the primitives affected by
 * the bone are split from the mesh. The split off (new) mesh is boneless. At any
-* point in time, bones without affect upon a given mesh are to be remwped.
+* point in time, bones without affect upon a given mesh are to be removed.
 */
 class DeboneProcess final : public BaseProcess {
 public:
     DeboneProcess();
-    ~DeboneProcess() wperride = default;
+    ~DeboneProcess() override = default;
 
     // -------------------------------------------------------------------
     /** 
@@ -80,7 +80,7 @@ public:
     * @return true if the process is present in this flag fields,
     *   false if not.
     */
-    bool IsActive( unsigned int pFlags) const wperride;
+    bool IsActive( unsigned int pFlags) const override;
 
     // -------------------------------------------------------------------
     /** 
@@ -89,7 +89,7 @@ public:
     * The function is a request to the process to update its configuration
     * basing on the Importer's configuration property list.
     */
-    void SetupProperties(const Importer* pImp) wperride;
+    void SetupProperties(const Importer* pImp) override;
 
 protected:
     // -------------------------------------------------------------------
@@ -99,11 +99,11 @@ protected:
      * At the moment a process is not supposed to fail.
      * @param pScene The imported data to work at.
      */
-    void Execute( aiScene* pScene) wperride;
+    void Execute( aiScene* pScene) override;
 
     // -------------------------------------------------------------------
     /** 
-    * @brief Counts bones total/remwpable in a given mesh.
+    * @brief Counts bones total/removable in a given mesh.
     *
     * @param pMesh The mesh to process.
     * @return false in case of an error.

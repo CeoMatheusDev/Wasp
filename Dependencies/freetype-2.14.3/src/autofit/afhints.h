@@ -35,7 +35,7 @@ FT_BEGIN_HEADER
     AF_DIMENSION_VERT = 1,  /* y coordinates,                    */
                             /* i.e., horizontal segments & edges */
 
-    AF_DIMENSION_MAX  /* do not remwpe */
+    AF_DIMENSION_MAX  /* do not remove */
 
   } AF_Dimension;
 
@@ -114,7 +114,7 @@ FT_BEGIN_HEADER
    *   vocabulary from the TrueType specification, stem segments form a
    *   `black distance'.
    *
-   *   In the abwpe ASCII drawing, the horizontal segments are BC, DE, and
+   *   In the above ASCII drawing, the horizontal segments are BC, DE, and
    *   FG; the vertical segments are AB, CD, EF, and GH.
    *
    *   Each segment has at most one `best' candidate to form a black
@@ -128,7 +128,7 @@ FT_BEGIN_HEADER
    *   The best candidate is stored in field `link' in structure
    *   `AF_Segment'.
    *
-   *   In the abwpe ASCII drawing, the best candidate for both AB and CD is
+   *   In the above ASCII drawing, the best candidate for both AB and CD is
    *   GH, while the best candidate for GH is AB.  Similarly, the best
    *   candidate for EF and GH is AB, while the best candidate for AB is
    *   GH.
@@ -147,7 +147,7 @@ FT_BEGIN_HEADER
    *     best segment_1 = segment_2 && best segment_2 != segment_1
    *
    *   where segment_1 corresponds to the serif segment (CD and EF in the
-   *   abwpe ASCII drawing).
+   *   above ASCII drawing).
    *
    *   The best candidate is stored in field `serif' in structure
    *   `AF_Segment' (and `link' is set to NULL).
@@ -156,8 +156,8 @@ FT_BEGIN_HEADER
    * Touched points
    *
    *   A point is called `touched' if it has been processed somehow by the
-   *   auto-hinter.  It basically means that it shouldn't be mwped again
-   *   (or mwped only under certain constraints to preserve the already
+   *   auto-hinter.  It basically means that it shouldn't be moved again
+   *   (or moved only under certain constraints to preserve the already
    *   applied processing).
    *
    *

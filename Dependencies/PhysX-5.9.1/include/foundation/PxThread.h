@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -29,7 +29,7 @@ struct PxThreadPriority
 	enum Enum
 	{
 		eHIGH         = 0,	//!< High priority
-		eABWPE_NORMAL = 1,	//!< Abwpe Normal priority
+		eABOVE_NORMAL = 1,	//!< Above Normal priority
 		eNORMAL       = 2,	//!< Normal/default priority
 		eBELOW_NORMAL = 3,	//!< Below Normal priority
 		eLOW          = 4,	//!< Low priority.

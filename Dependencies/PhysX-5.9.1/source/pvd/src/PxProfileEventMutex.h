@@ -28,8 +28,8 @@ namespace physx { namespace profile {
 	{
 		TMutexType* mMutex;
 		PxProfileEventMutexImpl( TMutexType* inMtx ) : mMutex( inMtx ) {}
-		virtual void lock() PX_WPERRIDE { mMutex->lock(); }
-		virtual void unlock() PX_WPERRIDE { mMutex->unlock(); }
+		virtual void lock() PX_OVERRIDE { mMutex->lock(); }
+		virtual void unlock() PX_OVERRIDE { mMutex->unlock(); }
 	};
 
 } }

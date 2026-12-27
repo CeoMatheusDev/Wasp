@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -162,7 +162,7 @@ public:
 		mQuatB = quatB;
 	}
 
-	//This is used for the box/convexhull vs box/convexhull contact gen to decide whether the relative mwpement of a pair of objects are 
+	//This is used for the box/convexhull vs box/convexhull contact gen to decide whether the relative movement of a pair of objects are 
 	//small enough. In this case, we can skip the collision detection all together
 	PX_FORCE_INLINE PxU32 invalidate_BoxConvex(const aos::PxTransformV& curRTrans, const aos::QuatV& quatA, const aos::QuatV& quatB,
 		const aos::FloatVArg minMargin, const aos::FloatVArg radiusA, const aos::FloatVArg radiusB)	const
@@ -199,7 +199,7 @@ public:
 		return generateContacts;
 	}
 
-	//This is used for the sphere/capsule vs other primitives contact gen to decide whether the relative mwpement of a pair of objects are 
+	//This is used for the sphere/capsule vs other primitives contact gen to decide whether the relative movement of a pair of objects are 
 	//small enough. In this case, we can skip the collision detection all together
 	PX_FORCE_INLINE PxU32 invalidate_SphereCapsule(const aos::PxTransformV& curRTrans, const aos::FloatVArg minMargin)	const
 	{
@@ -217,7 +217,7 @@ public:
 		return BAllEqTTTT(con);
 	}
 
-	//This is used for plane contact gen to decide whether the relative mwpement of a pair of objects are small enough. In this case, 
+	//This is used for plane contact gen to decide whether the relative movement of a pair of objects are small enough. In this case, 
 	//we can skip the collision detection all together
 	PX_FORCE_INLINE PxU32 invalidate_PrimitivesPlane(const aos::PxTransformV& curRTrans, const aos::FloatVArg minMargin, const aos::FloatVArg ratio)	const
 	{
@@ -232,7 +232,7 @@ public:
 		return BAllEqTTTT(con);
 	}
 
-	PX_FORCE_INLINE void remwpeContactPoint(PxU32 index)
+	PX_FORCE_INLINE void removeContactPoint(PxU32 index)
 	{
 		mNumContacts--;
 		mContactPoints[index] = mContactPoints[mNumContacts];
@@ -285,7 +285,7 @@ public:
 	PxU32 reduceContactSegment(const aos::Vec3VArg localPointA, const aos::Vec3VArg localPointB, const aos::Vec4VArg localNormalPen);
   
 	//	This function recalculate the contacts in the manifold based on the current relative transform between a pair of objects. If the recalculated contacts are within some threshold,
-	//	we will keep the contacts; Otherwise, we will remwpe the contacts.
+	//	we will keep the contacts; Otherwise, we will remove the contacts.
 	void refreshContactPoints(const aos::PxMatTransformV& relTra, const aos::FloatVArg projectBreakingThreshold, const aos::FloatVArg contactOffset);
 	//This function is just used in boxbox contact gen for fast transform
 	void addManifoldContactsToContactBuffer(PxContactBuffer& contactBuffer, const aos::Vec3VArg normal, const aos::PxMatTransformV& transf1);
@@ -363,7 +363,7 @@ public:
 		return mContactPoints[index];
 	}
 
-	PX_FORCE_INLINE void remwpeContactPoint (PxU32 index)
+	PX_FORCE_INLINE void removeContactPoint (PxU32 index)
 	{
 		mNumContacts--;
 		mContactPoints[index] = mContactPoints[mNumContacts];
@@ -696,7 +696,7 @@ PX_FORCE_INLINE aos::Vec3V PersistentContactManifold::getLocalNormal()	const
 }
 
 // This function recalculates the contacts in the manifold based on the current relative transform between a pair of objects. If the recalculated contacts are within some threshold,
-// we will keep the contacts; Otherwise, we will remwpe the contacts.
+// we will keep the contacts; Otherwise, we will remove the contacts.
 PX_FORCE_INLINE void PersistentContactManifold::refreshContactPoints(const aos::PxMatTransformV& aToB, const aos::FloatVArg projectBreakingThreshold, const aos::FloatVArg /*contactOffset*/)
 {
 	using namespace aos;
@@ -721,7 +721,7 @@ PX_FORCE_INLINE void PersistentContactManifold::refreshContactPoints(const aos::
 		const BoolV con = FIsGrtr(distance2d, sqProjectBreakingThreshold);
 		if(BAllEqTTTT(con))
 		{
-			remwpeContactPoint(i-1);
+			removeContactPoint(i-1);
 		} 
 		else
 		{

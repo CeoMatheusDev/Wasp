@@ -105,7 +105,7 @@ GENERATED += $(OBJDIR)/soloud_core_setters.o
 GENERATED += $(OBJDIR)/soloud_core_voicegroup.o
 GENERATED += $(OBJDIR)/soloud_core_voiceops.o
 GENERATED += $(OBJDIR)/soloud_coreaudio.o
-GENERATED += $(OBJDIR)/soloud_dcremwpalfilter.o
+GENERATED += $(OBJDIR)/soloud_dcremovalfilter.o
 GENERATED += $(OBJDIR)/soloud_duckfilter.o
 GENERATED += $(OBJDIR)/soloud_echofilter.o
 GENERATED += $(OBJDIR)/soloud_eqfilter.o
@@ -183,7 +183,7 @@ OBJECTS += $(OBJDIR)/soloud_core_setters.o
 OBJECTS += $(OBJDIR)/soloud_core_voicegroup.o
 OBJECTS += $(OBJDIR)/soloud_core_voiceops.o
 OBJECTS += $(OBJDIR)/soloud_coreaudio.o
-OBJECTS += $(OBJDIR)/soloud_dcremwpalfilter.o
+OBJECTS += $(OBJDIR)/soloud_dcremovalfilter.o
 OBJECTS += $(OBJDIR)/soloud_duckfilter.o
 OBJECTS += $(OBJDIR)/soloud_echofilter.o
 OBJECTS += $(OBJDIR)/soloud_eqfilter.o
@@ -253,7 +253,7 @@ $(TARGETDIR):
 ifeq (posix,$(SHELLTYPE))
 	$(SILENT) mkdir -p $(TARGETDIR)
 else
-	$(SILENT) mkdir $(subst /,\\,$(TARGETDIR))
+	$(SILENT) mkdir $(subst /,\\,$(TARGETDIR)) 2>nul || if exist $(subst /,\\,$(TARGETDIR))\\NUL (exit /b 0) else (exit /b 1)
 endif
 
 $(OBJDIR):
@@ -261,7 +261,7 @@ $(OBJDIR):
 ifeq (posix,$(SHELLTYPE))
 	$(SILENT) mkdir -p $(OBJDIR)
 else
-	$(SILENT) mkdir $(subst /,\\,$(OBJDIR))
+	$(SILENT) mkdir $(subst /,\\,$(OBJDIR)) 2>nul || if exist $(subst /,\\,$(OBJDIR))\\NUL (exit /b 0) else (exit /b 1)
 endif
 
 clean:
@@ -272,7 +272,7 @@ ifeq (posix,$(SHELLTYPE))
 	$(SILENT) rm -rf $(OBJDIR)
 else
 	$(SILENT) if exist $(subst /,\\,$(TARGET)) del $(subst /,\\,$(TARGET))
-	$(SILENT) if exist $(subst /,\\,$(GENERATED)) del /s /q $(subst /,\\,$(GENERATED))
+	$(SILENT) $(foreach f,$(subst /,\\,$(GENERATED)),if exist $(f) del /s /q $(f) >nul &)
 	$(SILENT) if exist $(subst /,\\,$(OBJDIR)) rmdir /s /q $(subst /,\\,$(OBJDIR))
 endif
 
@@ -502,7 +502,7 @@ $(OBJDIR)/soloud_bassboostfilter.o: src/filter/soloud_bassboostfilter.cpp
 $(OBJDIR)/soloud_biquadresonantfilter.o: src/filter/soloud_biquadresonantfilter.cpp
 	@echo "$(notdir $<)"
 	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
-$(OBJDIR)/soloud_dcremwpalfilter.o: src/filter/soloud_dcremwpalfilter.cpp
+$(OBJDIR)/soloud_dcremovalfilter.o: src/filter/soloud_dcremovalfilter.cpp
 	@echo "$(notdir $<)"
 	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
 $(OBJDIR)/soloud_duckfilter.o: src/filter/soloud_duckfilter.cpp

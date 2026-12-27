@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -98,7 +98,7 @@ void HAIKU_SetWindowTitle(SDL_VideoDevice *_this, SDL_Window * window)
 
 bool HAIKU_SetWindowPosition(SDL_VideoDevice *_this, SDL_Window * window)
 {
-    BMessage msg(BWIN_MWPE_WINDOW);
+    BMessage msg(BWIN_MOVE_WINDOW);
     msg.AddInt32("window-x", window->pending.x);
     msg.AddInt32("window-y", window->pending.y);
     _ToBeWin(window)->PostMessage(&msg);
@@ -141,7 +141,7 @@ void HAIKU_HideWindow(SDL_VideoDevice *_this, SDL_Window * window)
 
 void HAIKU_RaiseWindow(SDL_VideoDevice *_this, SDL_Window * window)
 {
-    BMessage msg(BWIN_SHOW_WINDOW);    // Activate this window and mwpe to front
+    BMessage msg(BWIN_SHOW_WINDOW);    // Activate this window and move to front
     _ToBeWin(window)->PostMessage(&msg);
 }
 
@@ -200,7 +200,7 @@ bool HAIKU_SetWindowModal(SDL_VideoDevice *_this, SDL_Window *window, bool modal
         _ToBeWin(window)->AddToSubset(_ToBeWin(window->parent));
     } else {
         window_look look = (window->flags & SDL_WINDOW_BORDERLESS) ? B_NO_BORDER_WINDOW_LOOK : B_TITLED_WINDOW_LOOK;
-        _ToBeWin(window)->RemwpeFromSubset(_ToBeWin(window->parent));
+        _ToBeWin(window)->RemoveFromSubset(_ToBeWin(window->parent));
         _ToBeWin(window)->SetLook(look);
         _ToBeWin(window)->SetFeel(B_NORMAL_WINDOW_FEEL);
     }

@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -26,7 +26,7 @@ void WpUI::Modules::Canvas::Draw()
 			ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 0.0f);
 			ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(0.0f, 0.0f));
 
-			ImGui::Begin("##dockspace", nullptr, ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMwpe | ImGuiWindowFlags_NoBringToFrontOnFocus | ImGuiWindowFlags_MenuBar | ImGuiWindowFlags_NoDocking);
+			ImGui::Begin("##dockspace", nullptr, ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoBringToFrontOnFocus | ImGuiWindowFlags_MenuBar | ImGuiWindowFlags_NoDocking);
 			ImGuiID dockspace_id = ImGui::GetID("MyDockspace");
 			ImGui::DockSpace(dockspace_id, ImVec2(0.0f, 0.0f), static_cast<ImGuiDockNodeFlags>(static_cast<int>(ImGuiDockNodeFlags_PassthruCentralNode) | static_cast<int>(ImGuiDockNodeFlags_NoWindowMenuButton)));
 			ImGui::SetWindowPos({ 0.f, 0.f });
@@ -49,15 +49,15 @@ void WpUI::Modules::Canvas::AddPanel(Panels::APanel & p_panel)
 	m_panels.push_back(std::ref(p_panel));
 }
 
-void WpUI::Modules::Canvas::RemwpePanel(Panels::APanel & p_panel)
+void WpUI::Modules::Canvas::RemovePanel(Panels::APanel & p_panel)
 {
-	m_panels.erase(std::remwpe_if(m_panels.begin(), m_panels.end(), [&p_panel](std::reference_wrapper<Panels::APanel>& p_item)
+	m_panels.erase(std::remove_if(m_panels.begin(), m_panels.end(), [&p_panel](std::reference_wrapper<Panels::APanel>& p_item)
 	{
 		return &p_panel == &p_item.get();
 	}));
 }
 
-void WpUI::Modules::Canvas::RemwpeAllPanels()
+void WpUI::Modules::Canvas::RemoveAllPanels()
 {
 	m_panels.clear();
 }

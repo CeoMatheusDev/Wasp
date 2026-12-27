@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -90,7 +90,7 @@ template <class T, class Alloc> class PxArray
 	// the presence of a template constructor does not suppress the implicit declaration of the copy constructor.
 	// Also never make a copy constructor explicit, or copy-initialization* will no longer work. This is because
 	// 'binding an rvalue to a const reference requires an accessible copy constructor' (http://gcc.gnu.org/bugs/)
-	// *http://stackwperflow.com/questions/1051379/is-there-a-difference-in-c-between-copy-initialization-and-assignment-initializ
+	// *http://stackoverflow.com/questions/1051379/is-there-a-difference-in-c-between-copy-initialization-and-assignment-initializ
 	PX_INLINE PxArray(const PxArray& other, const Alloc& alloc = Alloc()) : Alloc(alloc)
 	{
 		copy(other);
@@ -296,7 +296,7 @@ template <class T, class Alloc> class PxArray
 
 	/////////////////////////////////////////////////////////////////////////
 	/*!
-	\brief Remwpes and returns the element at the end of the array. Only legal if the array is non-empty.
+	\brief Removes and returns the element at the end of the array. Only legal if the array is non-empty.
 	\return The last element of the array
 	*/
 	/////////////////////////////////////////////////////////////////////////
@@ -333,9 +333,9 @@ template <class T, class Alloc> class PxArray
 
 	/////////////////////////////////////////////////////////////////////////
 	/*!
-	\brief Remwpes the element at position i from the array and replaces it with
+	\brief Removes the element at position i from the array and replaces it with
 	the last element. Operation is O(1)
-	\param i The position of the element that will be remwped from this array.
+	\param i The position of the element that will be removed from this array.
 	*/
 	/////////////////////////////////////////////////////////////////////////
 	PX_INLINE void replaceWithLast(uint32_t i)
@@ -355,8 +355,8 @@ template <class T, class Alloc> class PxArray
 	/*!
 	\brief Replaces the first occurrence of the element a with the last element.
 	Operation is O(n)
-	\param a The element to find and remwpe from this array.
-	\return True if the element has been remwped.
+	\param a The element to find and remove from this array.
+	\return True if the element has been removed.
 	*/
 	/////////////////////////////////////////////////////////////////////////
 	PX_INLINE bool findAndReplaceWithLast(const T& a)
@@ -377,7 +377,7 @@ template <class T, class Alloc> class PxArray
 	\param i The position of the element that will be subtracted from this array.
 	*/
 	/////////////////////////////////////////////////////////////////////////
-	PX_INLINE void remwpe(uint32_t i)
+	PX_INLINE void remove(uint32_t i)
 	{
 		PX_ASSERT(i < mSize);
 
@@ -394,25 +394,25 @@ template <class T, class Alloc> class PxArray
 
 	/////////////////////////////////////////////////////////////////////////
 	/*!
-	\brief Remwpes a range from the array.  Shifts the array so order is maintained.
+	\brief Removes a range from the array.  Shifts the array so order is maintained.
 	Operation is O(n)
 	\param begin The starting position of the element that will be subtracted from this array.
 	\param count The number of elements that will be subtracted from this array.
 	*/
 	/////////////////////////////////////////////////////////////////////////
-	PX_INLINE void remwpeRange(uint32_t begin, uint32_t count)
+	PX_INLINE void removeRange(uint32_t begin, uint32_t count)
 	{
 		PX_ASSERT(begin < mSize);
 		PX_ASSERT((begin + count) <= mSize);
 
 		for(uint32_t i = 0; i < count; i++)
-			mData[begin + i].~T(); // call the destructor on the ones being remwped first.
+			mData[begin + i].~T(); // call the destructor on the ones being removed first.
 
 		T* dest = &mData[begin];                       // location we are copying the tail end objects to
 		T* src = &mData[begin + count];                // start of tail objects
-		uint32_t mwpe_count = mSize - (begin + count); // compute remainder that needs to be copied down
+		uint32_t move_count = mSize - (begin + count); // compute remainder that needs to be copied down
 
-		for(uint32_t i = 0; i < mwpe_count; i++)
+		for(uint32_t i = 0; i < move_count; i++)
 		{
 			PX_PLACEMENT_NEW(dest, T(*src));	// copy the old one to the new location
 			src->~T();							// call the destructor on the old location
@@ -544,7 +544,7 @@ template <class T, class Alloc> class PxArray
 		return true;
 	}
 
-	// We need one bit to mark arrays that have been deserialized from a user-prwpided memory block.
+	// We need one bit to mark arrays that have been deserialized from a user-provided memory block.
 	// For alignment & memory saving purpose we store that bit in the rarely used capacity member.
 	PX_FORCE_INLINE uint32_t isInUserMemory() const
 	{

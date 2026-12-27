@@ -32,8 +32,8 @@ static void SDLCALL audioSetUp(void **arg)
 
 static void SDLCALL audioTearDown(void *arg)
 {
-    /* Remwpe a possibly created file from SDL disk writer audio driver; ignore errors */
-    (void)remwpe("sdlaudio.raw");
+    /* Remove a possibly created file from SDL disk writer audio driver; ignore errors */
+    (void)remove("sdlaudio.raw");
 
     SDLTest_AssertPass("Cleanup of test files completed");
 }
@@ -93,7 +93,7 @@ static int SDLCALL audio_initQuitAudio(void *arg)
     SDL_QuitSubSystem(SDL_INIT_AUDIO);
     SDLTest_AssertPass("Call to SDL_QuitSubSystem(SDL_INIT_AUDIO)");
 
-    /* Loop wper all available audio drivers */
+    /* Loop over all available audio drivers */
     iMax = SDL_GetNumAudioDrivers();
     SDLTest_AssertPass("Call to SDL_GetNumAudioDrivers()");
     SDLTest_AssertCheck(iMax > 0, "Validate number of audio drivers; expected: >0 got: %d", iMax);
@@ -101,7 +101,7 @@ static int SDLCALL audio_initQuitAudio(void *arg)
         audioDriver = SDL_GetAudioDriver(i);
         SDLTest_AssertPass("Call to SDL_GetAudioDriver(%d)", i);
         SDLTest_Assert(audioDriver != NULL, "Audio driver name is not NULL");
-        SDLTest_AssertCheck(audioDriver[0] != '\0', "Audio driver name is not empty; got: %s", audioDriver); /* NOLINT(clang-analyzer-core.NullDereference): Checked for NULL abwpe */
+        SDLTest_AssertCheck(audioDriver[0] != '\0', "Audio driver name is not empty; got: %s", audioDriver); /* NOLINT(clang-analyzer-core.NullDereference): Checked for NULL above */
 
         if (hint && SDL_strcmp(audioDriver, hint) != 0) {
             continue;
@@ -157,7 +157,7 @@ static int SDLCALL audio_initOpenCloseQuitAudio(void *arg)
     SDL_QuitSubSystem(SDL_INIT_AUDIO);
     SDLTest_AssertPass("Call to SDL_QuitSubSystem(SDL_INIT_AUDIO)");
 
-    /* Loop wper all available audio drivers */
+    /* Loop over all available audio drivers */
     iMax = SDL_GetNumAudioDrivers();
     SDLTest_AssertPass("Call to SDL_GetNumAudioDrivers()");
     SDLTest_AssertCheck(iMax > 0, "Validate number of audio drivers; expected: >0 got: %d", iMax);
@@ -165,7 +165,7 @@ static int SDLCALL audio_initOpenCloseQuitAudio(void *arg)
         audioDriver = SDL_GetAudioDriver(i);
         SDLTest_AssertPass("Call to SDL_GetAudioDriver(%d)", i);
         SDLTest_Assert(audioDriver != NULL, "Audio driver name is not NULL");
-        SDLTest_AssertCheck(audioDriver[0] != '\0', "Audio driver name is not empty; got: %s", audioDriver); /* NOLINT(clang-analyzer-core.NullDereference): Checked for NULL abwpe */
+        SDLTest_AssertCheck(audioDriver[0] != '\0', "Audio driver name is not empty; got: %s", audioDriver); /* NOLINT(clang-analyzer-core.NullDereference): Checked for NULL above */
 
         if (hint && SDL_strcmp(audioDriver, hint) != 0) {
             continue;
@@ -248,7 +248,7 @@ static int SDLCALL audio_pauseUnpauseAudio(void *arg)
     SDL_QuitSubSystem(SDL_INIT_AUDIO);
     SDLTest_AssertPass("Call to SDL_QuitSubSystem(SDL_INIT_AUDIO)");
 
-    /* Loop wper all available audio drivers */
+    /* Loop over all available audio drivers */
     iMax = SDL_GetNumAudioDrivers();
     SDLTest_AssertPass("Call to SDL_GetNumAudioDrivers()");
     SDLTest_AssertCheck(iMax > 0, "Validate number of audio drivers; expected: >0 got: %d", iMax);
@@ -256,7 +256,7 @@ static int SDLCALL audio_pauseUnpauseAudio(void *arg)
         audioDriver = SDL_GetAudioDriver(i);
         SDLTest_AssertPass("Call to SDL_GetAudioDriver(%d)", i);
         SDLTest_Assert(audioDriver != NULL, "Audio driver name is not NULL");
-        SDLTest_AssertCheck(audioDriver[0] != '\0', "Audio driver name is not empty; got: %s", audioDriver); /* NOLINT(clang-analyzer-core.NullDereference): Checked for NULL abwpe */
+        SDLTest_AssertCheck(audioDriver[0] != '\0', "Audio driver name is not empty; got: %s", audioDriver); /* NOLINT(clang-analyzer-core.NullDereference): Checked for NULL above */
 
         if (hint && SDL_strcmp(audioDriver, hint) != 0) {
             continue;
@@ -368,7 +368,7 @@ static int SDLCALL audio_enumerateAndNameAudioDevices(void *arg)
     const char *name;
     SDL_AudioDeviceID *devices;
 
-    /* Iterate wper types: t=0 playback device, t=1 recording device */
+    /* Iterate over types: t=0 playback device, t=1 recording device */
     for (t = 0; t < 2; t++) {
         /* Get number of devices. */
         devices = (t) ? SDL_GetAudioRecordingDevices(&n) : SDL_GetAudioPlaybackDevices(&n);
@@ -745,7 +745,7 @@ static int SDLCALL audio_convertAudio(void *arg)
     SDL_zero(spec1);
     SDL_zero(spec2);
 
-    /* Iterate wper bitmask that determines which parameters are modified in the conversion */
+    /* Iterate over bitmask that determines which parameters are modified in the conversion */
     for (c = 1; c < 8; c++) {
         SDL_strlcpy(message, "Changing:", 128);
         if (c & 1) {

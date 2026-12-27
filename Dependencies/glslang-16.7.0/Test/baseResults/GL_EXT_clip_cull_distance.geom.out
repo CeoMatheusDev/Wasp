@@ -11,7 +11,7 @@ output primitive = triangle_strip
 0:23    Sequence
 0:23      Sequence
 0:23        Sequence
-0:23          mwpe second child to first child ( temp highp int)
+0:23          move second child to first child ( temp highp int)
 0:23            'i' ( temp highp int)
 0:23            Constant:
 0:23              0 (const int)
@@ -23,7 +23,7 @@ output primitive = triangle_strip
 0:23              3 (const int)
 0:23          Loop Body
 0:24          Sequence
-0:24            mwpe second child to first child ( temp highp 4-component vector of float)
+0:24            move second child to first child ( temp highp 4-component vector of float)
 0:24              gl_Position: direct index for structure (layout( stream=0) gl_Position highp 4-component vector of float Position)
 0:24                'anon@0' (layout( stream=0) out block{layout( stream=0) gl_Position highp 4-component vector of float Position gl_Position, layout( stream=0) out 4-element array of highp float ClipDistance gl_ClipDistance, layout( stream=0) out 2-element array of highp float CullDistance gl_CullDistance})
 0:24                Constant:
@@ -34,7 +34,7 @@ output primitive = triangle_strip
 0:24                  'i' ( temp highp int)
 0:24                Constant:
 0:24                  0 (const int)
-0:25            mwpe second child to first child ( temp highp float)
+0:25            move second child to first child ( temp highp float)
 0:25              direct index (layout( stream=0) temp highp float ClipDistance)
 0:25                gl_ClipDistance: direct index for structure (layout( stream=0) out 4-element array of highp float ClipDistance)
 0:25                  'anon@0' (layout( stream=0) out block{layout( stream=0) gl_Position highp 4-component vector of float Position gl_Position, layout( stream=0) out 4-element array of highp float ClipDistance gl_ClipDistance, layout( stream=0) out 2-element array of highp float CullDistance gl_CullDistance})
@@ -51,7 +51,7 @@ output primitive = triangle_strip
 0:25                    1 (const int)
 0:25                Constant:
 0:25                  0 (const int)
-0:26            mwpe second child to first child ( temp highp float)
+0:26            move second child to first child ( temp highp float)
 0:26              direct index (layout( stream=0) temp highp float CullDistance)
 0:26                gl_CullDistance: direct index for structure (layout( stream=0) out 2-element array of highp float CullDistance)
 0:26                  'anon@0' (layout( stream=0) out block{layout( stream=0) gl_Position highp 4-component vector of float Position gl_Position, layout( stream=0) out 4-element array of highp float ClipDistance gl_ClipDistance, layout( stream=0) out 2-element array of highp float CullDistance gl_CullDistance})
@@ -93,7 +93,7 @@ output primitive = triangle_strip
 0:23    Sequence
 0:23      Sequence
 0:23        Sequence
-0:23          mwpe second child to first child ( temp highp int)
+0:23          move second child to first child ( temp highp int)
 0:23            'i' ( temp highp int)
 0:23            Constant:
 0:23              0 (const int)
@@ -105,7 +105,7 @@ output primitive = triangle_strip
 0:23              3 (const int)
 0:23          Loop Body
 0:24          Sequence
-0:24            mwpe second child to first child ( temp highp 4-component vector of float)
+0:24            move second child to first child ( temp highp 4-component vector of float)
 0:24              gl_Position: direct index for structure (layout( stream=0) gl_Position highp 4-component vector of float Position)
 0:24                'anon@0' (layout( stream=0) out block{layout( stream=0) gl_Position highp 4-component vector of float Position gl_Position, layout( stream=0) out 4-element array of highp float ClipDistance gl_ClipDistance, layout( stream=0) out 2-element array of highp float CullDistance gl_CullDistance})
 0:24                Constant:
@@ -116,7 +116,7 @@ output primitive = triangle_strip
 0:24                  'i' ( temp highp int)
 0:24                Constant:
 0:24                  0 (const int)
-0:25            mwpe second child to first child ( temp highp float)
+0:25            move second child to first child ( temp highp float)
 0:25              direct index (layout( stream=0) temp highp float ClipDistance)
 0:25                gl_ClipDistance: direct index for structure (layout( stream=0) out 4-element array of highp float ClipDistance)
 0:25                  'anon@0' (layout( stream=0) out block{layout( stream=0) gl_Position highp 4-component vector of float Position gl_Position, layout( stream=0) out 4-element array of highp float ClipDistance gl_ClipDistance, layout( stream=0) out 2-element array of highp float CullDistance gl_CullDistance})
@@ -133,7 +133,7 @@ output primitive = triangle_strip
 0:25                    1 (const int)
 0:25                Constant:
 0:25                  0 (const int)
-0:26            mwpe second child to first child ( temp highp float)
+0:26            move second child to first child ( temp highp float)
 0:26              direct index (layout( stream=0) temp highp float CullDistance)
 0:26                gl_CullDistance: direct index for structure (layout( stream=0) out 2-element array of highp float CullDistance)
 0:26                  'anon@0' (layout( stream=0) out block{layout( stream=0) gl_Position highp 4-component vector of float Position gl_Position, layout( stream=0) out 4-element array of highp float ClipDistance gl_ClipDistance, layout( stream=0) out 2-element array of highp float CullDistance gl_CullDistance})

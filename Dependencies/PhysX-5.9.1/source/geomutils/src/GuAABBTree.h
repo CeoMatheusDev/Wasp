@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -234,7 +234,7 @@ namespace Gu
 
 		PX_PHYSX_COMMON_API		void			fullRefit(const PxBounds3* boxes);
 
-		// PT: I'm leaving the abwpe accessors here to avoid refactoring the SQ code using them, but members became public.
+		// PT: I'm leaving the above accessors here to avoid refactoring the SQ code using them, but members became public.
 								PxU32			mNbIndices;	//!< Nb indices
 								PxU32			mNbNodes;	//!< Number of nodes in the tree.
 								BVHNode*		mNodes;		//!< Linear pool of nodes.

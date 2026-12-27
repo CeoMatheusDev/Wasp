@@ -20,15 +20,15 @@ ERROR: node is still EOpNull!
 0:12          's' ( smooth in structure{ global float f,  global 4-component vector of float v})
 0:12          Constant:
 0:12            1 (const int)
-0:14      mwpe second child to first child ( temp bool)
+0:14      move second child to first child ( temp bool)
 0:14        'b1' ( temp bool)
 0:14        anyInvocation ( global bool)
 0:14          'b1' ( temp bool)
-0:15      mwpe second child to first child ( temp bool)
+0:15      move second child to first child ( temp bool)
 0:15        'b1' ( temp bool)
 0:15        allInvocations ( global bool)
 0:15          'b1' ( temp bool)
-0:16      mwpe second child to first child ( temp bool)
+0:16      move second child to first child ( temp bool)
 0:16        'b1' ( temp bool)
 0:16        allInvocationsEqual ( global bool)
 0:16          'b1' ( temp bool)
@@ -37,7 +37,7 @@ ERROR: node is still EOpNull!
 0:22    Sequence
 0:22      Sequence
 0:22        Sequence
-0:22          mwpe second child to first child ( temp int)
+0:22          move second child to first child ( temp int)
 0:22            'i' ( temp int)
 0:22            Constant:
 0:22              0 (const int)
@@ -87,15 +87,15 @@ ERROR: node is still EOpNull!
 0:12          's' ( smooth in structure{ global float f,  global 4-component vector of float v})
 0:12          Constant:
 0:12            1 (const int)
-0:14      mwpe second child to first child ( temp bool)
+0:14      move second child to first child ( temp bool)
 0:14        'b1' ( temp bool)
 0:14        anyInvocation ( global bool)
 0:14          'b1' ( temp bool)
-0:15      mwpe second child to first child ( temp bool)
+0:15      move second child to first child ( temp bool)
 0:15        'b1' ( temp bool)
 0:15        allInvocations ( global bool)
 0:15          'b1' ( temp bool)
-0:16      mwpe second child to first child ( temp bool)
+0:16      move second child to first child ( temp bool)
 0:16        'b1' ( temp bool)
 0:16        allInvocationsEqual ( global bool)
 0:16          'b1' ( temp bool)

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -27,7 +27,7 @@
 // AD: PxgGeometryManager manages the CPU/GPU data transfers and the lifetime of collision geometries: Convex Hulls, Trimeshes, SDFs, Heightfields.
 
 /*
-	Short wperview: 
+	Short overview: 
 
 	- geometries are added using the add* functions.
 	- during add, device memory is allocated and indices are given to geometries. We need to allocate the device memory here despite not writing to it
@@ -61,11 +61,11 @@ namespace Gu
 };
 
 template<typename ArrayT>
-class PxgFreeIndicesPrwpider
+class PxgFreeIndicesProvider
 {
-	PX_NOCOPY(PxgFreeIndicesPrwpider)
+	PX_NOCOPY(PxgFreeIndicesProvider)
 public:
-	PxgFreeIndicesPrwpider(ArrayT& ref): mDataArray(ref) {}
+	PxgFreeIndicesProvider(ArrayT& ref): mDataArray(ref) {}
 
 	PxU32							getFreeIndex()
 	{
@@ -165,7 +165,7 @@ public:
 	PxU32							addHeightfield(const Gu::HeightFieldData& hf);
 	void							addBoxHull();
 
-	void							remwpeGeometry(PxU32 idx);
+	void							removeGeometry(PxU32 idx);
 	
 	void							scheduleCopyHtoD(PxgCopyManager& copyMan, PxCudaContext& cudaContext, CUstream stream);
 	CUdeviceptr						getGeometryDevPtrByIndex(PxU32 idx) const;
@@ -184,7 +184,7 @@ private:
 	PxArray<ScheduledCopyData>								mScheduledCopies;       // copies in current step, cleared after scheduleCopyHtoD
 
 	PxArray<HullOrMeshData>									mGeometryData;          //persistent geometry data, holds idx -> device pointer mapping
-	PxgFreeIndicesPrwpider<PxArray<HullOrMeshData> >		mFreeGeometryIndices;   //freeIndex prwpider for mGeometry.
+	PxgFreeIndicesProvider<PxArray<HullOrMeshData> >		mFreeGeometryIndices;   //freeIndex provider for mGeometry.
 	
 	PxU32													mBoxHullIdx;            //index into mGeometryData for hardcoded convex hull for box.
 

@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -12,10 +12,10 @@
 
 WpUI::Internal::WidgetContainer::~WidgetContainer()
 {
-	RemwpeAllWidgets();
+	RemoveAllWidgets();
 }
 
-void WpUI::Internal::WidgetContainer::RemwpeWidget(Widgets::AWidget& p_widget)
+void WpUI::Internal::WidgetContainer::RemoveWidget(Widgets::AWidget& p_widget)
 {
 	auto found = std::find_if(m_widgets.begin(), m_widgets.end(), [&p_widget](std::pair<WpUI::Widgets::AWidget*, Internal::EMemoryMode>& p_pair)
 	{ 
@@ -31,7 +31,7 @@ void WpUI::Internal::WidgetContainer::RemwpeWidget(Widgets::AWidget& p_widget)
 	}
 }
 
-void WpUI::Internal::WidgetContainer::RemwpeAllWidgets()
+void WpUI::Internal::WidgetContainer::RemoveAllWidgets()
 {
 	std::for_each(m_widgets.begin(), m_widgets.end(), [](auto& pair)
 	{
@@ -64,7 +64,7 @@ void WpUI::Internal::WidgetContainer::UnconsiderWidget(Widgets::AWidget & p_widg
 
 void WpUI::Internal::WidgetContainer::CollectGarbages()
 {
-	m_widgets.erase(std::remwpe_if(m_widgets.begin(), m_widgets.end(), [](std::pair<WpUI::Widgets::AWidget*, Internal::EMemoryMode>& p_item)
+	m_widgets.erase(std::remove_if(m_widgets.begin(), m_widgets.end(), [](std::pair<WpUI::Widgets::AWidget*, Internal::EMemoryMode>& p_item)
 	{
 		bool toDestroy = p_item.first && p_item.first->IsDestroyed();
 
@@ -83,7 +83,7 @@ void WpUI::Internal::WidgetContainer::DrawWidgets()
 
 	// We copy the widgets to draw in a separate vector to avoid issues when a widget is
 	// added/destroyed during the draw process, which would invalidate the iterator.
-	// This is especially useful to allow plugins to add and remwpe widgets during the draw process.
+	// This is especially useful to allow plugins to add and remove widgets during the draw process.
 	std::vector<WidgetType> widgetsToDraw;
 	widgetsToDraw.reserve(m_widgets.size());
 	std::ranges::copy(m_widgets | std::views::keys, std::back_inserter(widgetsToDraw));

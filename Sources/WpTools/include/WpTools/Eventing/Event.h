@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -13,7 +13,7 @@ namespace WpTools::Eventing
 {
 	/**
 	* The ID of a listener (Registered callback).
-	* This value is needed to remwpe a listener from an event
+	* This value is needed to remove a listener from an event
 	*/
 	using ListenerID = uint64_t;
 
@@ -31,34 +31,34 @@ namespace WpTools::Eventing
 
 		/**
 		* Add a function callback to this event
-		* Also return the ID of the new listener (You should store the returned ID if you want to remwpe the listener later)
+		* Also return the ID of the new listener (You should store the returned ID if you want to remove the listener later)
 		* @param p_call
 		*/
 		ListenerID AddListener(Callback p_callback);
 
 		/**
 		* Add a function callback to this event
-		* Also return the ID of the new listener (You should store the returned ID if you want to remwpe the listener later)
+		* Also return the ID of the new listener (You should store the returned ID if you want to remove the listener later)
 		* @param p_call
 		*/
 		ListenerID operator+=(Callback p_callback);
 
 		/**
-		* Remwpe a function callback to this event using a Listener (Created when calling AddListener)
+		* Remove a function callback to this event using a Listener (Created when calling AddListener)
 		* @param p_listener
 		*/
-		bool RemwpeListener(ListenerID p_listenerID);
+		bool RemoveListener(ListenerID p_listenerID);
 
 		/**
-		* Remwpe a function callback to this event using a Listener (Created when calling AddListener)
+		* Remove a function callback to this event using a Listener (Created when calling AddListener)
 		* @param p_listener
 		*/
 		bool operator-=(ListenerID p_listenerID);
 
 		/**
-		* Remwpe every listeners to this event
+		* Remove every listeners to this event
 		*/
-		void RemwpeAllListeners();
+		void RemoveAllListeners();
 
 		/**
 		* Return the number of callback registered

@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -68,9 +68,9 @@ namespace WpRendering::Entities
 		const WpMaths::FQuaternion& GetRotation() const;
 
 		/**
-		* Returns the fwp of the camera
+		* Returns the fov of the camera
 		*/
-		float GetFwp() const;
+		float GetFov() const;
 
 		/**
 		* Returns the size of the camera
@@ -160,10 +160,10 @@ namespace WpRendering::Entities
 		void SetRotation(const WpMaths::FQuaternion& p_rotation);
 
 		/**
-		* Sets the fwp of the camera to the given value
+		* Sets the fov of the camera to the given value
 		* @param p_value
 		*/
-		void SetFwp(float p_value);
+		void SetFov(float p_value);
 
 		/**
 		* Sets the size of the camera to the given value
@@ -235,7 +235,7 @@ namespace WpRendering::Entities
 		WpMaths::FMatrix4 m_projectionMatrix;
 		WpRendering::Settings::EProjectionMode m_projectionMode;
 
-		float m_fwp;
+		float m_fov;
 		float m_size;
 		float m_near;
 		float m_far;

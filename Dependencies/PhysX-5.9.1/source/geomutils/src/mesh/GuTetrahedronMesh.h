@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -34,13 +34,13 @@ namespace physx
 
 			virtual ~DeformableVolumeAuxData();
 
-			virtual const char*				getConcreteTypeName()	const PX_WPERRIDE { return "PxDeformableVolumeAuxData"; }
+			virtual const char*				getConcreteTypeName()	const PX_OVERRIDE { return "PxDeformableVolumeAuxData"; }
 
-			virtual	void					acquireReference() PX_WPERRIDE { Cm::RefCountable_incRefCount(*this);			}
-			virtual	PxU32					getReferenceCount()		const PX_WPERRIDE { return Cm::RefCountable_getRefCount(*this);	}
-			virtual	void					release() PX_WPERRIDE { Cm::RefCountable_decRefCount(*this);			}
-			virtual	void					onRefCountZero() PX_WPERRIDE { PX_DELETE_THIS; }
-			virtual PxReal*					getGridModelInvMass() PX_WPERRIDE { return mGridModelInvMass; }
+			virtual	void					acquireReference() PX_OVERRIDE { Cm::RefCountable_incRefCount(*this);			}
+			virtual	PxU32					getReferenceCount()		const PX_OVERRIDE { return Cm::RefCountable_getRefCount(*this);	}
+			virtual	void					release() PX_OVERRIDE { Cm::RefCountable_decRefCount(*this);			}
+			virtual	void					onRefCountZero() PX_OVERRIDE { PX_DELETE_THIS; }
+			virtual PxReal*					getGridModelInvMass() PX_OVERRIDE { return mGridModelInvMass; }
 
 			PX_FORCE_INLINE				PxU32					getNbTetRemapSizeFast()					const { return mTetsRemapSize; }
 			PX_FORCE_INLINE				PxReal*					getGridModelInvMassFast()				{ return mGridModelInvMass; }
@@ -102,19 +102,19 @@ namespace physx
 											TetrahedronMesh(MeshFactory* meshFactory, TetrahedronMeshData& mesh);
 			virtual							~TetrahedronMesh();
 
-			virtual const char*				getConcreteTypeName()	const PX_WPERRIDE { return "PxTetrahedronMesh"; }
+			virtual const char*				getConcreteTypeName()	const PX_OVERRIDE { return "PxTetrahedronMesh"; }
 
-			virtual	void					acquireReference() PX_WPERRIDE { Cm::RefCountable_incRefCount(*this);			}
-			virtual	PxU32					getReferenceCount()		const PX_WPERRIDE { return Cm::RefCountable_getRefCount(*this);	}
-			virtual	void					release() PX_WPERRIDE { Cm::RefCountable_decRefCount(*this);			}
-			virtual	void					onRefCountZero() PX_WPERRIDE;
+			virtual	void					acquireReference() PX_OVERRIDE { Cm::RefCountable_incRefCount(*this);			}
+			virtual	PxU32					getReferenceCount()		const PX_OVERRIDE { return Cm::RefCountable_getRefCount(*this);	}
+			virtual	void					release() PX_OVERRIDE { Cm::RefCountable_decRefCount(*this);			}
+			virtual	void					onRefCountZero() PX_OVERRIDE;
 
-			virtual	PxU32						getNbVertices()						const PX_WPERRIDE { return mNbVertices; }
-			virtual const PxVec3*				getVertices()						const PX_WPERRIDE { return mVertices; }
-			virtual	PxU32						getNbTetrahedrons()					const PX_WPERRIDE { return mNbTetrahedrons; }
-			virtual	const void*					getTetrahedrons()					const PX_WPERRIDE { return mTetrahedrons; }
-			virtual	PxTetrahedronMeshFlags		getTetrahedronMeshFlags()			const PX_WPERRIDE { return PxTetrahedronMeshFlags(mFlags); }
-			virtual	const PxU32*				getTetrahedraRemap()				const PX_WPERRIDE { return NULL; }
+			virtual	PxU32						getNbVertices()						const PX_OVERRIDE { return mNbVertices; }
+			virtual const PxVec3*				getVertices()						const PX_OVERRIDE { return mVertices; }
+			virtual	PxU32						getNbTetrahedrons()					const PX_OVERRIDE { return mNbTetrahedrons; }
+			virtual	const void*					getTetrahedrons()					const PX_OVERRIDE { return mTetrahedrons; }
+			virtual	PxTetrahedronMeshFlags		getTetrahedronMeshFlags()			const PX_OVERRIDE { return PxTetrahedronMeshFlags(mFlags); }
+			virtual	const PxU32*				getTetrahedraRemap()				const PX_OVERRIDE { return NULL; }
 
 			PX_FORCE_INLINE				PxU32					getNbVerticesFast()						const { return mNbVertices; }
 			PX_FORCE_INLINE				PxVec3*					getVerticesFast()						const { return mVertices; }
@@ -132,7 +132,7 @@ namespace physx
 				return static_cast<const CenterExtentsPadded&>(mAABB);
 			}
 
-			virtual	PxBounds3 getLocalBounds() const PX_WPERRIDE
+			virtual	PxBounds3 getLocalBounds() const PX_OVERRIDE
 			{
 				PX_ASSERT(mAABB.isValid());
 				return PxBounds3::centerExtents(mAABB.mCenter, mAABB.mExtents);
@@ -184,7 +184,7 @@ namespace physx
 
 			PX_FORCE_INLINE				void*					getGRBTetraFaceRemapInverse()		{ return mGRB_faceRemapInverse; }
 
-			virtual						const PxU32*			getTetrahedraRemap()				const PX_WPERRIDE { return mFaceRemap; }
+			virtual						const PxU32*			getTetrahedraRemap()				const PX_OVERRIDE { return mFaceRemap; }
 
 			PX_FORCE_INLINE bool isTetMeshGPUCompatible() const
 			{
@@ -211,20 +211,20 @@ namespace physx
 		{
 		public:
 
-			virtual const char*				getConcreteTypeName()	const PX_WPERRIDE { return "PxDeformableVolumeMesh"; }
+			virtual const char*				getConcreteTypeName()	const PX_OVERRIDE { return "PxDeformableVolumeMesh"; }
 
 			// PX_SERIALIZATION
 			virtual void								exportExtraData(PxSerializationContext& ctx);
 			void										importExtraData(PxDeserializationContext&);
-			virtual	void								release() PX_WPERRIDE;
+			virtual	void								release() PX_OVERRIDE;
 
 			void										resolveReferences(PxDeserializationContext&) {}
 			virtual	void								requiresObjects(PxProcessPxBaseCallback&) {}
 			//~PX_SERIALIZATION
 
-			virtual	void								acquireReference() PX_WPERRIDE { Cm::RefCountable_incRefCount(*this);			}
-			virtual	PxU32								getReferenceCount()	const PX_WPERRIDE { return Cm::RefCountable_getRefCount(*this);	}
-			virtual	void								onRefCountZero() PX_WPERRIDE;
+			virtual	void								acquireReference() PX_OVERRIDE { Cm::RefCountable_incRefCount(*this);			}
+			virtual	PxU32								getReferenceCount()	const PX_OVERRIDE { return Cm::RefCountable_getRefCount(*this);	}
+			virtual	void								onRefCountZero() PX_OVERRIDE;
 
 			//virtual	PxMeshMidPhase::Enum	getMidphaseID()			const { return PxMeshMidPhase::eBVH34; }
 
@@ -234,20 +234,20 @@ namespace physx
 
 			void										setMeshFactory(MeshFactory* factory) { mMeshFactory = factory; }
 			
-			virtual const PxTetrahedronMesh*			getCollisionMesh() const PX_WPERRIDE { return mCollisionMesh; }
-			virtual PxTetrahedronMesh*					getCollisionMesh() PX_WPERRIDE { return mCollisionMesh; }
+			virtual const PxTetrahedronMesh*			getCollisionMesh() const PX_OVERRIDE { return mCollisionMesh; }
+			virtual PxTetrahedronMesh*					getCollisionMesh() PX_OVERRIDE { return mCollisionMesh; }
 			
 			PX_FORCE_INLINE const BVTetrahedronMesh*	getCollisionMeshFast() const { return mCollisionMesh; }
 			PX_FORCE_INLINE BVTetrahedronMesh*			getCollisionMeshFast() { return mCollisionMesh; }
 
-			virtual const PxTetrahedronMesh*			getSimulationMesh() const PX_WPERRIDE { return mSimulationMesh; }
-			virtual PxTetrahedronMesh*					getSimulationMesh() PX_WPERRIDE { return mSimulationMesh; }
+			virtual const PxTetrahedronMesh*			getSimulationMesh() const PX_OVERRIDE { return mSimulationMesh; }
+			virtual PxTetrahedronMesh*					getSimulationMesh() PX_OVERRIDE { return mSimulationMesh; }
 
 			PX_FORCE_INLINE const TetrahedronMesh*		getSimulationMeshFast() const { return mSimulationMesh; }
 			PX_FORCE_INLINE TetrahedronMesh*			getSimulationMeshFast() { return mSimulationMesh; }
 
-			virtual const PxDeformableVolumeAuxData*	getDeformableVolumeAuxData() const PX_WPERRIDE { return mDeformableVolumeAuxData; }
-			virtual PxDeformableVolumeAuxData*			getDeformableVolumeAuxData() PX_WPERRIDE { return mDeformableVolumeAuxData; }
+			virtual const PxDeformableVolumeAuxData*	getDeformableVolumeAuxData() const PX_OVERRIDE { return mDeformableVolumeAuxData; }
+			virtual PxDeformableVolumeAuxData*			getDeformableVolumeAuxData() PX_OVERRIDE { return mDeformableVolumeAuxData; }
 
 			PX_FORCE_INLINE const DeformableVolumeAuxData*	getDeformableVolumeAuxDataFast() const { return mDeformableVolumeAuxData; }
 			PX_FORCE_INLINE DeformableVolumeAuxData*		getDeformableVolumeAuxDataFast() { return mDeformableVolumeAuxData; }

@@ -268,7 +268,7 @@ int main(int argc, char* argv[])
 	}
 
 	// Read requested state. hid_read() has been set to be
-	// non-blocking by the call to hid_set_nonblocking() abwpe.
+	// non-blocking by the call to hid_set_nonblocking() above.
 	// This loop demonstrates the non-blocking nature of hid_read().
 	res = 0;
 	i = 0;

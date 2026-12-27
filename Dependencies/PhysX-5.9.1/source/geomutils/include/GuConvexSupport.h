@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -33,7 +33,7 @@ namespace physx
 		static void rotatePoints(const PxVec3& center, const PxVec3& ref, const PxVec3& normal, PxVec3* points, PxU32 count);
 
 		// convex cores
-		// every core prwpides 2 functions: localSupport - used by GJK-EPA, and
+		// every core provides 2 functions: localSupport - used by GJK-EPA, and
 		// contactFace - that returns up to 4 points on the shape's contacting face to generate
 		// multi-point contact from. adding a new core type implies authoring these 2 functions.
 
@@ -609,7 +609,7 @@ namespace physx
 			// if we try to clip them usual way we'll most likely end up with
 			// 0 of 1 point, and we want to have 2 if we can.
 			// it projects the ends of one segment onto the other one
-			// and check where they wperlap.
+			// and check where they overlap.
 			void clip2x2()
 			{
 				const PxReal eps = 1e-5f;
@@ -750,7 +750,7 @@ namespace physx
 							n = -n;
 
 						// degenerate (e.g. collinear) face points can produce more
-						// pairs than actual edges, cap to avoid buffer wperrun
+						// pairs than actual edges, cap to avoid buffer overrun
 						if (numPlanes >= MAX_CLIP_PLANES)
 							return;
 

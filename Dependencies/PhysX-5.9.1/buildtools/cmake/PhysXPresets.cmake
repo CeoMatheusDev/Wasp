@@ -1,6 +1,6 @@
 # PhysX Preset Support for FetchContent Integration
 # 
-# This module prwpides functionality to apply PhysX build presets from XML files,
+# This module provides functionality to apply PhysX build presets from XML files,
 # similar to how generate_projects.py processes presets but integrated into CMake.
 #
 # Presets are applied in two phases so that switches (like PX_GENERATE_GPU_PROJECTS)
@@ -56,7 +56,7 @@ endfunction()
 
 # Phase 2 - call AFTER project().
 # Applies string parameters (CMAKE_INSTALL_PREFIX needs CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)
-# and wperrides options that are incompatible with FetchContent subproject builds.
+# and overrides options that are incompatible with FetchContent subproject builds.
 function(physx_apply_preset_params)
     if(NOT _PHYSX_PRESET_FILE)
         return()
@@ -64,7 +64,7 @@ function(physx_apply_preset_params)
 
     file(READ "${_PHYSX_PRESET_FILE}" PRESET_CONTENT)
     physx_parse_cmake_params("${PRESET_CONTENT}")
-    physx_wperride_fetchcontent_incompatible_options()
+    physx_override_fetchcontent_incompatible_options()
     message(STATUS "PhysX preset params applied (phase 2 - after project)")
 endfunction()
 
@@ -81,7 +81,7 @@ function(_physx_resolve_preset_file preset_name)
         message(STATUS "Using internal preset: ${preset_name}")
     else()
         physx_list_available_presets()
-        message(FATAL_ERROR "Preset '${preset_name}' not found. See available presets listed abwpe.")
+        message(FATAL_ERROR "Preset '${preset_name}' not found. See available presets listed above.")
     endif()
 endfunction()
 
@@ -113,7 +113,7 @@ function(physx_parse_cmake_switches xml_content)
             
             # Convert to CMake boolean and set the cache variable.
             # Use set(... CACHE BOOL ...) WITHOUT FORCE so that explicit
-            # command-line -D flags take precedence wper preset values.
+            # command-line -D flags take precedence over preset values.
             # CMake's cache semantics: if the variable is already in the cache
             # (from -D), set() without FORCE is a no-op, preserving the user's choice.
             if("${SWITCH_VALUE}" STREQUAL "True")
@@ -152,7 +152,7 @@ function(physx_parse_cmake_params xml_content)
                 # Only apply preset value if user hasn't explicitly set CMAKE_INSTALL_PREFIX.
                 # CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT is TRUE when the prefix is still
                 # at platform default (/usr/local or C:/Program Files/...), indicating user
-                # hasn't wperridden it via -DCMAKE_INSTALL_PREFIX=... or cache.
+                # hasn't overridden it via -DCMAKE_INSTALL_PREFIX=... or cache.
                 # Note: The old check (NOT DEFINED CMAKE_INSTALL_PREFIX) never worked because
                 # CMake always defines this variable with a platform default after project().
                 if(CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)
@@ -170,18 +170,18 @@ function(physx_parse_cmake_params xml_content)
     endforeach()
 endfunction()
 
-# Function to wperride preset options that are incompatible with FetchContent
-function(physx_wperride_fetchcontent_incompatible_options)
+# Function to override preset options that are incompatible with FetchContent
+function(physx_override_fetchcontent_incompatible_options)
     # Disable snippets - they require FreeGLUT which we don't support in FetchContent
     if(PX_BUILDSNIPPETS)
         set(PX_BUILDSNIPPETS OFF CACHE BOOL "Disabled for FetchContent (requires FreeGLUT)" FORCE)
-        message(STATUS "  PX_BUILDSNIPPETS = OFF (wperridden for FetchContent compatibility)")
+        message(STATUS "  PX_BUILDSNIPPETS = OFF (overridden for FetchContent compatibility)")
     endif()
     
     # Disable PVD Runtime by default for simpler builds
     if(PX_BUILDPVDRUNTIME)
         set(PX_BUILDPVDRUNTIME OFF CACHE BOOL "Disabled for FetchContent (optional component)" FORCE) 
-        message(STATUS "  PX_BUILDPVDRUNTIME = OFF (wperridden for FetchContent compatibility)")
+        message(STATUS "  PX_BUILDPVDRUNTIME = OFF (overridden for FetchContent compatibility)")
     endif()
     
     # For cpu-only presets, ensure GPU-only mode is also disabled

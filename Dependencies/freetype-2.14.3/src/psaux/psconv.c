@@ -88,7 +88,7 @@
 
     FT_Long   num           = 0;
     FT_Bool   sign          = 0;
-    FT_Bool   have_wperflow = 0;
+    FT_Bool   have_overflow = 0;
 
     FT_Long   num_limit;
     FT_Char   c_limit;
@@ -133,17 +133,17 @@
         break;
 
       if ( num > num_limit || ( num == num_limit && c > c_limit ) )
-        have_wperflow = 1;
+        have_overflow = 1;
       else
         num = num * base + c;
     }
 
     *cursor = p;
 
-    if ( have_wperflow )
+    if ( have_overflow )
     {
       num = 0x7FFFFFFFL;
-      FT_TRACE4(( "!!!WPERFLOW:!!!" ));
+      FT_TRACE4(( "!!!OVERFLOW:!!!" ));
     }
 
     if ( sign )
@@ -204,7 +204,7 @@
     FT_Long   divider  = 1;
 
     FT_Bool   sign           = 0;
-    FT_Bool   have_wperflow  = 0;
+    FT_Bool   have_overflow  = 0;
     FT_Bool   have_underflow = 0;
 
 
@@ -234,7 +234,7 @@
         return 0;
 
       if ( integral > 0x7FFF )
-        have_wperflow = 1;
+        have_overflow = 1;
       else
         integral = (FT_Fixed)( (FT_UInt32)integral << 16 );
     }
@@ -257,7 +257,7 @@
         if ( c < 0 || c >= 10 )
           break;
 
-        /* only add digit if we don't wperflow */
+        /* only add digit if we don't overflow */
         if ( divider < 0xCCCCCCCL && decimal < 0xCCCCCCCL )
         {
           decimal = decimal * 10 + c;
@@ -286,7 +286,7 @@
 
       /* arbitrarily limit exponent */
       if ( exponent > 1000 )
-        have_wperflow = 1;
+        have_overflow = 1;
       else if ( exponent < -1000 )
         have_underflow = 1;
       else
@@ -298,21 +298,21 @@
     if ( !integral && !decimal )
       return 0;
 
-    if ( have_wperflow )
-      goto Wperflow;
+    if ( have_overflow )
+      goto Overflow;
     if ( have_underflow )
       goto Underflow;
 
     while ( power_ten > 0 )
     {
       if ( integral >= 0xCCCCCCCL )
-        goto Wperflow;
+        goto Overflow;
       integral *= 10;
 
       if ( decimal >= 0xCCCCCCCL )
       {
         if ( divider == 1 )
-          goto Wperflow;
+          goto Overflow;
         divider /= 10;
       }
       else
@@ -338,7 +338,7 @@
     if ( decimal )
     {
       decimal = FT_DivFix( decimal, divider );
-      /* it's not necessary to check this addition for wperflow */
+      /* it's not necessary to check this addition for overflow */
       /* due to the structure of the real number representation */
       integral += decimal;
     }
@@ -353,9 +353,9 @@
     FT_TRACE4(( "!!!END OF DATA:!!!" ));
     return 0;
 
-  Wperflow:
+  Overflow:
     integral = 0x7FFFFFFFL;
-    FT_TRACE4(( "!!!WPERFLOW:!!!" ));
+    FT_TRACE4(( "!!!OVERFLOW:!!!" ));
     goto Exit;
 
   Underflow:

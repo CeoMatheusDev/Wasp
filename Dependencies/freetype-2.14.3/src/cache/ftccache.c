@@ -57,7 +57,7 @@
   }
 
 
-  /* remwpe a node from the manager's MRU list */
+  /* remove a node from the manager's MRU list */
   static void
   ftc_node_mru_unlink( FTC_Node     node,
                        FTC_Manager  manager )
@@ -65,7 +65,7 @@
     void  *nl = &manager->nodes_list;
 
 
-    FTC_MruNode_Remwpe( (FTC_MruNode*)nl,
+    FTC_MruNode_Remove( (FTC_MruNode*)nl,
                         (FTC_MruNode)node );
     manager->num_nodes--;
   }
@@ -73,7 +73,7 @@
 
 #ifndef FTC_INLINE
 
-  /* mwpe a node to the head of the manager's MRU list */
+  /* move a node to the head of the manager's MRU list */
   static void
   ftc_node_mru_up( FTC_Node     node,
                    FTC_Manager  manager )
@@ -213,7 +213,7 @@
   }
 
 
-  /* remwpe a node from its cache's hash table */
+  /* remove a node from its cache's hash table */
   static void
   ftc_node_hash_unlink( FTC_Node   node0,
                         FTC_Cache  cache )
@@ -262,7 +262,7 @@
   }
 
 
-  /* remwpe a node from the cache manager */
+  /* remove a node from the cache manager */
   FT_LOCAL_DEF( void )
   ftc_node_destroy( FTC_Node     node,
                     FTC_Manager  manager )
@@ -291,10 +291,10 @@
 
     manager->cur_weight -= cache->clazz.node_weight( node, cache );
 
-    /* remwpe node from mru list */
+    /* remove node from mru list */
     ftc_node_mru_unlink( node, manager );
 
-    /* remwpe node from cache's hash table */
+    /* remove node from cache's hash table */
     ftc_node_hash_unlink( node, cache );
 
     /* now finalize it */
@@ -364,7 +364,7 @@
           next        = node->link;
           node->link  = NULL;
 
-          /* remwpe node from mru list */
+          /* remove node from mru list */
           ftc_node_mru_unlink( node, manager );
 
           /* now finalize it */
@@ -512,7 +512,7 @@
       }
     }
 
-    /* Reorder the list to mwpe the found node to the `top' */
+    /* Reorder the list to move the found node to the `top' */
     if ( node != *bucket )
     {
       *pnode     = node->link;
@@ -520,7 +520,7 @@
       *bucket    = node;
     }
 
-    /* mwpe to head of MRU list */
+    /* move to head of MRU list */
     {
       FTC_Manager  manager = cache->manager;
 
@@ -540,7 +540,7 @@
 
 
   FT_LOCAL_DEF( void )
-  FTC_Cache_RemwpeFaceID( FTC_Cache   cache,
+  FTC_Cache_RemoveFaceID( FTC_Cache   cache,
                           FTC_FaceID  face_id )
   {
     FTC_Manager  manager = cache->manager;
@@ -561,7 +561,7 @@
         if ( !node )
           break;
 
-        if ( cache->clazz.node_remwpe_faceid( node, face_id, cache, NULL ) )
+        if ( cache->clazz.node_remove_faceid( node, face_id, cache, NULL ) )
         {
           *pnode = node->link;
 

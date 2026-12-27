@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -171,13 +171,13 @@ void NpShape::resolveReferences(PxDeserializationContext& context)
 	}
 
 	//we don't resolve mExclusiveShapeActor because it's set to NULL on export.
-	//it's recwpered when the actors resolveReferences attaches to the shape
+	//it's recovered when the actors resolveReferences attaches to the shape
 
 	mCore.resolveReferences(context);	
 
 	incMeshRefCount();
 
-	// Increment materials' refcounts in a second pass. Works better in case of failure abwpe.
+	// Increment materials' refcounts in a second pass. Works better in case of failure above.
 	const PxU32 nbMaterials = scGetNbMaterials();
 	for (PxU32 i=0; i < nbMaterials; i++)
 		RefCountable_incRefCount(*scGetMaterial<NpMaterial>(i));

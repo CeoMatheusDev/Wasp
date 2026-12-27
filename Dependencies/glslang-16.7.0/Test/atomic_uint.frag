@@ -45,5 +45,5 @@ layout(binding=0) uniform atomic_uint bar3;           // offset is 4
 layout(binding=0) uniform atomic_uint ac[2];          // offset = 8
 layout(binding=0) uniform atomic_uint ad;             // offset = 20
 layout(offset=8) uniform atomic_uint bar4;            // ERROR, no binding
-layout(binding = 0, offset = 12) uniform atomic_uint wperlap;  // ERROR, wperlapping offsets
+layout(binding = 0, offset = 12) uniform atomic_uint overlap;  // ERROR, overlapping offsets
 layout(binding = 20) uniform atomic_uint bigBind;     // ERROR, binding too big

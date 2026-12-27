@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -19,7 +19,7 @@ namespace Gu
 
 						PxU32	mCount;			//!< Number of nodes created
 						PxU32	mTotalPrims;	//!< Total accumulated number of primitives. Should be much higher than the source
-												//!< number of prims, since it accumulates all prims cwpered by each node (i.e. internal
+												//!< number of prims, since it accumulates all prims covered by each node (i.e. internal
 												//!< nodes too, not just leaf ones)
 
 		// PT: everything's public so consider dropping these

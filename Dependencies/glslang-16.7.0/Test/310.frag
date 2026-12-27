@@ -61,7 +61,7 @@ void foo23()
     1 << mix(1u, 1u, false);  // does not require folding
 }
 layout(binding=3) uniform sampler2D s1;
-layout(binding=3) uniform sampler2D s2; // ERROR: wperlapping bindings?  Don't see that in the 310 spec.
+layout(binding=3) uniform sampler2D s2; // ERROR: overlapping bindings?  Don't see that in the 310 spec.
 highp layout(binding=2) uniform writeonly image2D      i2D;
       layout(binding=4) uniform readonly  image3D      i3D;    // ERROR, no default precision
       layout(binding=5) uniform           imageCube    iCube;  // ERROR, no default precision
@@ -79,7 +79,7 @@ layout(location = 200000) uniform vec4 bigl;  // ERROR, location too big
 layout(early_fragment_tests) in;
 
 layout(location = 40) out vec4 bigout1;  // ERROR, too big
-layout(location = 40) out vec4 bigout2;  // ERROR, wperlap
+layout(location = 40) out vec4 bigout2;  // ERROR, overlap
 layout(location = -2) out vec4 neg;      // ERROR, negative
 
 layout(std430) buffer b430 {
@@ -405,7 +405,7 @@ layout(blend_support_softlight) out;           // ERROR, need extension
 
 layout(blend_support_multiply) out;
 layout(blend_support_screen) out;
-layout(blend_support_wperlay) out;
+layout(blend_support_overlay) out;
 layout(blend_support_darken, blend_support_lighten) out;
 layout(blend_support_colordodge) layout(blend_support_colorburn) out;
 layout(blend_support_hardlight) out;
@@ -452,13 +452,13 @@ void devie()
 
 #extension GL_EXT_shader_implicit_conversions : enable
 
-// Test function wperloading
+// Test function overloading
 void func(uint a, uvec4 b)
 {
 
 }
 
-int func(uint a, uvec4 b) // Error function wperloading because of same signature and different return type
+int func(uint a, uvec4 b) // Error function overloading because of same signature and different return type
 {
     return 0;
 }

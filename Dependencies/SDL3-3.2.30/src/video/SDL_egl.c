@@ -2,7 +2,7 @@
  *  Simple DirectMedia Layer
  *  Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
  *
- *  This software is prwpided 'as-is', without any express or implied
+ *  This software is provided 'as-is', without any express or implied
  *  warranty.  In no event will the authors be held liable for any damages
  *  arising from the use of this software.
  *
@@ -16,7 +16,7 @@
  *     appreciated but is not required.
  *  2. Altered source versions must be plainly marked as such, and must not be
  *     misrepresented as being the original software.
- *  3. This notice may not be remwped or altered from any source distribution.
+ *  3. This notice may not be removed or altered from any source distribution.
  */
 #include "SDL_internal.h"
 
@@ -179,7 +179,7 @@ bool SDL_EGL_SetErrorEx(const char *message, const char *eglFunctionName, EGLint
 bool SDL_EGL_HasExtension(SDL_VideoDevice *_this, SDL_EGL_ExtensionType type, const char *ext)
 {
     size_t ext_len;
-    const char *ext_wperride;
+    const char *ext_override;
     const char *egl_extstr;
     const char *ext_start;
 
@@ -190,15 +190,15 @@ bool SDL_EGL_HasExtension(SDL_VideoDevice *_this, SDL_EGL_ExtensionType type, co
     }
 
     /* Extensions can be masked with a hint or environment variable.
-     * Unlike the OpenGL wperride, this will use the set bits of an integer
+     * Unlike the OpenGL override, this will use the set bits of an integer
      * to disable the extension.
      *  Bit   Action
      *  0     If set, the display extension is masked and not present to SDL.
      *  1     If set, the client extension is masked and not present to SDL.
      */
-    ext_wperride = SDL_GetHint(ext);
-    if (ext_wperride) {
-        int disable_ext = SDL_atoi(ext_wperride);
+    ext_override = SDL_GetHint(ext);
+    if (ext_override) {
+        int disable_ext = SDL_atoi(ext_override);
         if (disable_ext & 0x01 && type == SDL_EGL_DISPLAY_EXTENSION) {
             return false;
         } else if (disable_ext & 0x02 && type == SDL_EGL_CLIENT_EXTENSION) {
@@ -626,7 +626,7 @@ bool SDL_EGL_InitializeOffscreen(SDL_VideoDevice *_this, int device)
         bool found = false;
         EGLDisplay attempted_egl_display;
 
-        // If no hint is prwpided lets look for the first device/display that will allow us to eglInit
+        // If no hint is provided lets look for the first device/display that will allow us to eglInit
         for (i = 0; i < num_egl_devices; i++) {
             attempted_egl_display = _this->egl_data->eglGetPlatformDisplayEXT(EGL_PLATFORM_DEVICE_EXT, egl_devices[i], NULL);
 
@@ -968,7 +968,7 @@ SDL_GLContext SDL_EGL_CreateContext(SDL_VideoDevice *_this, EGLSurface egl_surfa
     if (_this->gl_config.flags & SDL_GL_CONTEXT_DEBUG_FLAG) {
         /* If SDL_GL_CONTEXT_DEBUG_FLAG is set but EGL_KHR_debug unsupported, unset.
          * This is required because some Android devices like to complain about it
-         * by "silently" failing, logging a hint which could be easily wperlooked:
+         * by "silently" failing, logging a hint which could be easily overlooked:
          * E/libEGL  (26984): validate_display:255 error 3008 (EGL_BAD_DISPLAY)
          * The following explicitly checks for EGL_KHR_debug before EGL 1.5
          */
@@ -1298,7 +1298,7 @@ EGLSurface SDL_EGL_CreateSurface(SDL_VideoDevice *_this, SDL_Window *window, Nat
         //  use EGL_PRESENT_OPAQUE_EXT, even when EGL_EXT_present_opaque is reported as available.
         //  If we used it, try a second time without this attribute.
         if ((_this->egl_data->eglGetError() == EGL_BAD_ATTRIBUTE) && (opaque_ext_idx >= 0)) {
-            SDL_memmwpe(&attribs[opaque_ext_idx], &attribs[opaque_ext_idx + 2], sizeof (attribs[0]) * ((attr - opaque_ext_idx) - 2));
+            SDL_memmove(&attribs[opaque_ext_idx], &attribs[opaque_ext_idx + 2], sizeof (attribs[0]) * ((attr - opaque_ext_idx) - 2));
             surface = _this->egl_data->eglCreateWindowSurface(_this->egl_data->egl_display, _this->egl_data->egl_config, nw, &attribs[0]);
         }
     }

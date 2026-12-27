@@ -673,7 +673,7 @@
       glyph->root.linearHoriAdvance = advance;
 
       /* compute default advance, i.e., scaled advance; this can be */
-      /* wperridden in the bitmap header of certain glyphs          */
+      /* overridden in the bitmap header of certain glyphs          */
       advance = FT_MulDiv( (FT_Fixed)size->root.metrics.x_ppem << 8,
                            character->advance,
                            (FT_Long)phys->metrics_resolution );
@@ -750,7 +750,7 @@
            ypos + (FT_Long)ysize < FT_INT_MIN )
       {
         FT_TRACE1(( "pfr_slot_load_bitmap:"
-                    " huge bitmap glyph %ldx%ld wper FT_GlyphSlot\n",
+                    " huge bitmap glyph %ldx%ld over FT_GlyphSlot\n",
                      xpos, ypos ));
         error = FT_THROW( Invalid_Pixel_Size );
       }

@@ -21,8 +21,8 @@ SOURCE_GROUP(include FILES ${PHYSXPVDSDK_HEADERS})
 SET(PHYSXPVDSDK_SOURCE
 	${LL_SOURCE_DIR}/src/PsFileBuffer.h
 	${LL_SOURCE_DIR}/src/PxFileBuf.h
-	${LL_SOURCE_DIR}/src/PxProfileContextPrwpider.h
-	${LL_SOURCE_DIR}/src/PxProfileContextPrwpiderImpl.h
+	${LL_SOURCE_DIR}/src/PxProfileContextProvider.h
+	${LL_SOURCE_DIR}/src/PxProfileContextProviderImpl.h
 	${LL_SOURCE_DIR}/src/PxProfileDataBuffer.h
 	${LL_SOURCE_DIR}/src/PxProfileDataParsing.h
 	${LL_SOURCE_DIR}/src/PxProfileEventBuffer.h

@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 /* Original hybrid wrapper for Linux by Valve Software. Their original notes:
@@ -118,7 +118,7 @@ static struct
     struct udev_monitor *m_pUdevMonitor;
     int m_nUdevFd;
 #endif
-} SDL_HIDAPI_discwpery;
+} SDL_HIDAPI_discovery;
 
 #if defined(SDL_PLATFORM_WIN32) || defined(SDL_PLATFORM_WINGDK)
 struct _DEV_BROADCAST_HDR
@@ -139,7 +139,7 @@ typedef struct _DEV_BROADCAST_DEVICEINTERFACE_A
 
 typedef struct _DEV_BROADCAST_HDR DEV_BROADCAST_HDR;
 #define DBT_DEVICEARRIVAL          0x8000     // system detected a new device
-#define DBT_DEVICEREMWPECOMPLETE   0x8004     // device was remwped from the system
+#define DBT_DEVICEREMOVECOMPLETE   0x8004     // device was removed from the system
 #define DBT_DEVTYP_DEVICEINTERFACE 0x00000005 // device interface class
 #define DBT_DEVNODES_CHANGED       0x0007
 #define DBT_CONFIGCHANGED          0x0018
@@ -155,9 +155,9 @@ static LRESULT CALLBACK ControllerWndProc(HWND hwnd, UINT message, WPARAM wParam
     case WM_DEVICECHANGE:
         switch (wParam) {
         case DBT_DEVICEARRIVAL:
-        case DBT_DEVICEREMWPECOMPLETE:
+        case DBT_DEVICEREMOVECOMPLETE:
             if (((DEV_BROADCAST_HDR *)lParam)->dbch_devicetype == DBT_DEVTYP_DEVICEINTERFACE) {
-                ++SDL_HIDAPI_discwpery.m_unDeviceChangeCounter;
+                ++SDL_HIDAPI_discovery.m_unDeviceChangeCounter;
             }
             break;
         }
@@ -175,7 +175,7 @@ static void CallbackIOServiceFunc(void *context, io_iterator_t portIterator)
     io_object_t entry;
     while ((entry = IOIteratorNext(portIterator)) != 0) {
         IOObjectRelease(entry);
-        ++SDL_HIDAPI_discwpery.m_unDeviceChangeCounter;
+        ++SDL_HIDAPI_discovery.m_unDeviceChangeCounter;
     }
 }
 #endif // SDL_PLATFORM_MACOS
@@ -222,24 +222,24 @@ static int StrIsInteger(const char *string)
 }
 #endif // HAVE_INOTIFY
 
-static void HIDAPI_InitializeDiscwpery(void)
+static void HIDAPI_InitializeDiscovery(void)
 {
-    SDL_HIDAPI_discwpery.m_bInitialized = true;
-    SDL_HIDAPI_discwpery.m_unDeviceChangeCounter = 1;
-    SDL_HIDAPI_discwpery.m_bCanGetNotifications = false;
-    SDL_HIDAPI_discwpery.m_unLastDetect = 0;
+    SDL_HIDAPI_discovery.m_bInitialized = true;
+    SDL_HIDAPI_discovery.m_unDeviceChangeCounter = 1;
+    SDL_HIDAPI_discovery.m_bCanGetNotifications = false;
+    SDL_HIDAPI_discovery.m_unLastDetect = 0;
 
 #if defined(SDL_PLATFORM_WIN32) || defined(SDL_PLATFORM_WINGDK)
-    SDL_HIDAPI_discwpery.m_nThreadID = SDL_GetCurrentThreadID();
+    SDL_HIDAPI_discovery.m_nThreadID = SDL_GetCurrentThreadID();
 
-    SDL_zero(SDL_HIDAPI_discwpery.m_wndClass);
-    SDL_HIDAPI_discwpery.m_wndClass.hInstance = GetModuleHandle(NULL);
-    SDL_HIDAPI_discwpery.m_wndClass.lpszClassName = "SDL_HIDAPI_DEVICE_DETECTION";
-    SDL_HIDAPI_discwpery.m_wndClass.lpfnWndProc = ControllerWndProc; // This function is called by windows
-    SDL_HIDAPI_discwpery.m_wndClass.cbSize = sizeof(WNDCLASSEX);
+    SDL_zero(SDL_HIDAPI_discovery.m_wndClass);
+    SDL_HIDAPI_discovery.m_wndClass.hInstance = GetModuleHandle(NULL);
+    SDL_HIDAPI_discovery.m_wndClass.lpszClassName = "SDL_HIDAPI_DEVICE_DETECTION";
+    SDL_HIDAPI_discovery.m_wndClass.lpfnWndProc = ControllerWndProc; // This function is called by windows
+    SDL_HIDAPI_discovery.m_wndClass.cbSize = sizeof(WNDCLASSEX);
 
-    RegisterClassExA(&SDL_HIDAPI_discwpery.m_wndClass);
-    SDL_HIDAPI_discwpery.m_hwndMsg = CreateWindowExA(0, "SDL_HIDAPI_DEVICE_DETECTION", NULL, 0, 0, 0, 0, 0, HWND_MESSAGE, NULL, NULL, NULL);
+    RegisterClassExA(&SDL_HIDAPI_discovery.m_wndClass);
+    SDL_HIDAPI_discovery.m_hwndMsg = CreateWindowExA(0, "SDL_HIDAPI_DEVICE_DETECTION", NULL, 0, 0, 0, 0, 0, HWND_MESSAGE, NULL, NULL, NULL);
 
     {
         DEV_BROADCAST_DEVICEINTERFACE_A devBroadcast;
@@ -253,19 +253,19 @@ static void HIDAPI_InitializeDiscwpery(void)
          * but that seems to be necessary to get a notice after each individual usb input device actually
          * installs, rather than just as the composite device is seen.
          */
-        SDL_HIDAPI_discwpery.m_hNotify = RegisterDeviceNotification(SDL_HIDAPI_discwpery.m_hwndMsg, &devBroadcast, DEVICE_NOTIFY_WINDOW_HANDLE | DEVICE_NOTIFY_ALL_INTERFACE_CLASSES);
-        SDL_HIDAPI_discwpery.m_bCanGetNotifications = (SDL_HIDAPI_discwpery.m_hNotify != 0);
+        SDL_HIDAPI_discovery.m_hNotify = RegisterDeviceNotification(SDL_HIDAPI_discovery.m_hwndMsg, &devBroadcast, DEVICE_NOTIFY_WINDOW_HANDLE | DEVICE_NOTIFY_ALL_INTERFACE_CLASSES);
+        SDL_HIDAPI_discovery.m_bCanGetNotifications = (SDL_HIDAPI_discovery.m_hNotify != 0);
     }
 #endif // defined(SDL_PLATFORM_WIN32) || defined(SDL_PLATFORM_WINGDK)
 
 #ifdef SDL_PLATFORM_MACOS
-    SDL_HIDAPI_discwpery.m_notificationPort = IONotificationPortCreate(kIOMainPortDefault);
-    if (SDL_HIDAPI_discwpery.m_notificationPort) {
+    SDL_HIDAPI_discovery.m_notificationPort = IONotificationPortCreate(kIOMainPortDefault);
+    if (SDL_HIDAPI_discovery.m_notificationPort) {
         {
             io_iterator_t portIterator = 0;
             io_object_t entry;
             IOReturn result = IOServiceAddMatchingNotification(
-                SDL_HIDAPI_discwpery.m_notificationPort,
+                SDL_HIDAPI_discovery.m_notificationPort,
                 kIOFirstMatchNotification,
                 IOServiceMatching(kIOHIDDeviceKey),
                 CallbackIOServiceFunc, NULL, &portIterator);
@@ -276,15 +276,15 @@ static void HIDAPI_InitializeDiscwpery(void)
                     IOObjectRelease(entry);
                 }
             } else {
-                IONotificationPortDestroy(SDL_HIDAPI_discwpery.m_notificationPort);
-                SDL_HIDAPI_discwpery.m_notificationPort = nil;
+                IONotificationPortDestroy(SDL_HIDAPI_discovery.m_notificationPort);
+                SDL_HIDAPI_discovery.m_notificationPort = nil;
             }
         }
         {
             io_iterator_t portIterator = 0;
             io_object_t entry;
             IOReturn result = IOServiceAddMatchingNotification(
-                SDL_HIDAPI_discwpery.m_notificationPort,
+                SDL_HIDAPI_discovery.m_notificationPort,
                 kIOTerminatedNotification,
                 IOServiceMatching(kIOHIDDeviceKey),
                 CallbackIOServiceFunc, NULL, &portIterator);
@@ -295,36 +295,36 @@ static void HIDAPI_InitializeDiscwpery(void)
                     IOObjectRelease(entry);
                 }
             } else {
-                IONotificationPortDestroy(SDL_HIDAPI_discwpery.m_notificationPort);
-                SDL_HIDAPI_discwpery.m_notificationPort = nil;
+                IONotificationPortDestroy(SDL_HIDAPI_discovery.m_notificationPort);
+                SDL_HIDAPI_discovery.m_notificationPort = nil;
             }
         }
     }
 
-    SDL_HIDAPI_discwpery.m_notificationMach = MACH_PORT_NULL;
-    if (SDL_HIDAPI_discwpery.m_notificationPort) {
-        SDL_HIDAPI_discwpery.m_notificationMach = IONotificationPortGetMachPort(SDL_HIDAPI_discwpery.m_notificationPort);
+    SDL_HIDAPI_discovery.m_notificationMach = MACH_PORT_NULL;
+    if (SDL_HIDAPI_discovery.m_notificationPort) {
+        SDL_HIDAPI_discovery.m_notificationMach = IONotificationPortGetMachPort(SDL_HIDAPI_discovery.m_notificationPort);
     }
 
-    SDL_HIDAPI_discwpery.m_bCanGetNotifications = (SDL_HIDAPI_discwpery.m_notificationMach != MACH_PORT_NULL);
+    SDL_HIDAPI_discovery.m_bCanGetNotifications = (SDL_HIDAPI_discovery.m_notificationMach != MACH_PORT_NULL);
 
 #endif // SDL_PLATFORM_MACOS
 
 #ifdef SDL_USE_LIBUDEV
     if (linux_enumeration_method == ENUMERATION_LIBUDEV) {
-        SDL_HIDAPI_discwpery.m_pUdev = NULL;
-        SDL_HIDAPI_discwpery.m_pUdevMonitor = NULL;
-        SDL_HIDAPI_discwpery.m_nUdevFd = -1;
+        SDL_HIDAPI_discovery.m_pUdev = NULL;
+        SDL_HIDAPI_discovery.m_pUdevMonitor = NULL;
+        SDL_HIDAPI_discovery.m_nUdevFd = -1;
 
         usyms = SDL_UDEV_GetUdevSyms();
         if (usyms != NULL) {
-            SDL_HIDAPI_discwpery.m_pUdev = usyms->udev_new();
-            if (SDL_HIDAPI_discwpery.m_pUdev != NULL) {
-                SDL_HIDAPI_discwpery.m_pUdevMonitor = usyms->udev_monitor_new_from_netlink(SDL_HIDAPI_discwpery.m_pUdev, "udev");
-                if (SDL_HIDAPI_discwpery.m_pUdevMonitor != NULL) {
-                    usyms->udev_monitor_enable_receiving(SDL_HIDAPI_discwpery.m_pUdevMonitor);
-                    SDL_HIDAPI_discwpery.m_nUdevFd = usyms->udev_monitor_get_fd(SDL_HIDAPI_discwpery.m_pUdevMonitor);
-                    SDL_HIDAPI_discwpery.m_bCanGetNotifications = true;
+            SDL_HIDAPI_discovery.m_pUdev = usyms->udev_new();
+            if (SDL_HIDAPI_discovery.m_pUdev != NULL) {
+                SDL_HIDAPI_discovery.m_pUdevMonitor = usyms->udev_monitor_new_from_netlink(SDL_HIDAPI_discovery.m_pUdev, "udev");
+                if (SDL_HIDAPI_discovery.m_pUdevMonitor != NULL) {
+                    usyms->udev_monitor_enable_receiving(SDL_HIDAPI_discovery.m_pUdevMonitor);
+                    SDL_HIDAPI_discovery.m_nUdevFd = usyms->udev_monitor_get_fd(SDL_HIDAPI_discovery.m_pUdevMonitor);
+                    SDL_HIDAPI_discovery.m_bCanGetNotifications = true;
                 }
             }
         }
@@ -347,7 +347,7 @@ static void HIDAPI_InitializeDiscwpery(void)
          * something that we maybe *can* read, we'll get an
          * IN_ATTRIB event to tell us. */
         if (inotify_add_watch(inotify_fd, "/dev",
-                              IN_CREATE | IN_DELETE | IN_MWPE | IN_ATTRIB) < 0) {
+                              IN_CREATE | IN_DELETE | IN_MOVE | IN_ATTRIB) < 0) {
             close(inotify_fd);
             inotify_fd = -1;
             SDL_LogWarn(SDL_LOG_CATEGORY_INPUT,
@@ -356,23 +356,23 @@ static void HIDAPI_InitializeDiscwpery(void)
             return;
         }
 
-        SDL_HIDAPI_discwpery.m_bCanGetNotifications = true;
+        SDL_HIDAPI_discovery.m_bCanGetNotifications = true;
 #endif // HAVE_INOTIFY
     }
 }
 
-static void HIDAPI_UpdateDiscwpery(void)
+static void HIDAPI_UpdateDiscovery(void)
 {
-    if (!SDL_HIDAPI_discwpery.m_bInitialized) {
-        HIDAPI_InitializeDiscwpery();
+    if (!SDL_HIDAPI_discovery.m_bInitialized) {
+        HIDAPI_InitializeDiscovery();
     }
 
-    if (!SDL_HIDAPI_discwpery.m_bCanGetNotifications) {
+    if (!SDL_HIDAPI_discovery.m_bCanGetNotifications) {
         const Uint32 SDL_HIDAPI_DETECT_INTERVAL_MS = 3000; // Update every 3 seconds
         Uint64 now = SDL_GetTicks();
-        if (!SDL_HIDAPI_discwpery.m_unLastDetect || now >= (SDL_HIDAPI_discwpery.m_unLastDetect + SDL_HIDAPI_DETECT_INTERVAL_MS)) {
-            ++SDL_HIDAPI_discwpery.m_unDeviceChangeCounter;
-            SDL_HIDAPI_discwpery.m_unLastDetect = now;
+        if (!SDL_HIDAPI_discovery.m_unLastDetect || now >= (SDL_HIDAPI_discovery.m_unLastDetect + SDL_HIDAPI_DETECT_INTERVAL_MS)) {
+            ++SDL_HIDAPI_discovery.m_unDeviceChangeCounter;
+            SDL_HIDAPI_discovery.m_unLastDetect = now;
         }
         return;
     }
@@ -380,10 +380,10 @@ static void HIDAPI_UpdateDiscwpery(void)
 #if defined(SDL_PLATFORM_WIN32) || defined(SDL_PLATFORM_WINGDK)
 #if 0 // just let the usual SDL_PumpEvents loop dispatch these, fixing bug 4286. --ryan.
     // We'll only get messages on the same thread that created the window
-    if (SDL_GetCurrentThreadID() == SDL_HIDAPI_discwpery.m_nThreadID) {
+    if (SDL_GetCurrentThreadID() == SDL_HIDAPI_discovery.m_nThreadID) {
         MSG msg;
-        while (PeekMessage(&msg, SDL_HIDAPI_discwpery.m_hwndMsg, 0, 0, PM_NOREMWPE)) {
-            if (GetMessageA(&msg, SDL_HIDAPI_discwpery.m_hwndMsg, 0, 0) != 0) {
+        while (PeekMessage(&msg, SDL_HIDAPI_discovery.m_hwndMsg, 0, 0, PM_NOREMOVE)) {
+            if (GetMessageA(&msg, SDL_HIDAPI_discovery.m_hwndMsg, 0, 0) != 0) {
                 TranslateMessage(&msg);
                 DispatchMessage(&msg);
             }
@@ -393,42 +393,42 @@ static void HIDAPI_UpdateDiscwpery(void)
 #endif // defined(SDL_PLATFORM_WIN32) || defined(SDL_PLATFORM_WINGDK)
 
 #ifdef SDL_PLATFORM_MACOS
-    if (SDL_HIDAPI_discwpery.m_notificationPort) {
+    if (SDL_HIDAPI_discovery.m_notificationPort) {
         struct
         {
             mach_msg_header_t hdr;
             char payload[4096];
         } msg;
-        while (mach_msg(&msg.hdr, MACH_RCV_MSG | MACH_RCV_TIMEOUT, 0, sizeof(msg), SDL_HIDAPI_discwpery.m_notificationMach, 0, MACH_PORT_NULL) == KERN_SUCCESS) {
-            IODispatchCalloutFromMessage(NULL, &msg.hdr, SDL_HIDAPI_discwpery.m_notificationPort);
+        while (mach_msg(&msg.hdr, MACH_RCV_MSG | MACH_RCV_TIMEOUT, 0, sizeof(msg), SDL_HIDAPI_discovery.m_notificationMach, 0, MACH_PORT_NULL) == KERN_SUCCESS) {
+            IODispatchCalloutFromMessage(NULL, &msg.hdr, SDL_HIDAPI_discovery.m_notificationPort);
         }
     }
 #endif
 
 #ifdef SDL_USE_LIBUDEV
     if (linux_enumeration_method == ENUMERATION_LIBUDEV) {
-        if (SDL_HIDAPI_discwpery.m_nUdevFd >= 0) {
+        if (SDL_HIDAPI_discovery.m_nUdevFd >= 0) {
             /* Drain all notification events.
              * We don't expect a lot of device notifications so just
-             * do a new discwpery on any kind or number of notifications.
+             * do a new discovery on any kind or number of notifications.
              * This could be made more restrictive if necessary.
              */
             for (;;) {
                 struct pollfd PollUdev;
                 struct udev_device *pUdevDevice;
 
-                PollUdev.fd = SDL_HIDAPI_discwpery.m_nUdevFd;
+                PollUdev.fd = SDL_HIDAPI_discovery.m_nUdevFd;
                 PollUdev.events = POLLIN;
                 if (poll(&PollUdev, 1, 0) != 1) {
                     break;
                 }
 
-                pUdevDevice = usyms->udev_monitor_receive_device(SDL_HIDAPI_discwpery.m_pUdevMonitor);
+                pUdevDevice = usyms->udev_monitor_receive_device(SDL_HIDAPI_discovery.m_pUdevMonitor);
                 if (pUdevDevice) {
                     const char *action = NULL;
                     action = usyms->udev_device_get_action(pUdevDevice);
-                    if (action == NULL || SDL_strcmp(action, "add") == 0 || SDL_strcmp(action, "remwpe") == 0) {
-                        ++SDL_HIDAPI_discwpery.m_unDeviceChangeCounter;
+                    if (action == NULL || SDL_strcmp(action, "add") == 0 || SDL_strcmp(action, "remove") == 0) {
+                        ++SDL_HIDAPI_discovery.m_unDeviceChangeCounter;
                     }
                     usyms->udev_device_unref(pUdevDevice);
                 }
@@ -459,7 +459,7 @@ static void HIDAPI_UpdateDiscwpery(void)
                 if (buf.event.len > 0) {
                     if (StrHasPrefix(buf.event.name, "hidraw") &&
                         StrIsInteger(buf.event.name + SDL_strlen("hidraw"))) {
-                        ++SDL_HIDAPI_discwpery.m_unDeviceChangeCounter;
+                        ++SDL_HIDAPI_discovery.m_unDeviceChangeCounter;
                         /* We found an hidraw change. We still continue to
                          * drain the inotify fd to avoid leaving old
                          * notifications in the queue. */
@@ -470,7 +470,7 @@ static void HIDAPI_UpdateDiscwpery(void)
                 remain -= len;
 
                 if (remain != 0) {
-                    SDL_memmwpe(&buf.storage[0], &buf.storage[len], remain);
+                    SDL_memmove(&buf.storage[0], &buf.storage[len], remain);
                 }
             }
         }
@@ -478,38 +478,38 @@ static void HIDAPI_UpdateDiscwpery(void)
     }
 }
 
-static void HIDAPI_ShutdownDiscwpery(void)
+static void HIDAPI_ShutdownDiscovery(void)
 {
-    if (!SDL_HIDAPI_discwpery.m_bInitialized) {
+    if (!SDL_HIDAPI_discovery.m_bInitialized) {
         return;
     }
 
 #if defined(SDL_PLATFORM_WIN32) || defined(SDL_PLATFORM_WINGDK)
-    if (SDL_HIDAPI_discwpery.m_hNotify) {
-        UnregisterDeviceNotification(SDL_HIDAPI_discwpery.m_hNotify);
+    if (SDL_HIDAPI_discovery.m_hNotify) {
+        UnregisterDeviceNotification(SDL_HIDAPI_discovery.m_hNotify);
     }
 
-    if (SDL_HIDAPI_discwpery.m_hwndMsg) {
-        DestroyWindow(SDL_HIDAPI_discwpery.m_hwndMsg);
+    if (SDL_HIDAPI_discovery.m_hwndMsg) {
+        DestroyWindow(SDL_HIDAPI_discovery.m_hwndMsg);
     }
 
-    UnregisterClassA(SDL_HIDAPI_discwpery.m_wndClass.lpszClassName, SDL_HIDAPI_discwpery.m_wndClass.hInstance);
+    UnregisterClassA(SDL_HIDAPI_discovery.m_wndClass.lpszClassName, SDL_HIDAPI_discovery.m_wndClass.hInstance);
 #endif
 
 #ifdef SDL_PLATFORM_MACOS
-    if (SDL_HIDAPI_discwpery.m_notificationPort) {
-        IONotificationPortDestroy(SDL_HIDAPI_discwpery.m_notificationPort);
+    if (SDL_HIDAPI_discovery.m_notificationPort) {
+        IONotificationPortDestroy(SDL_HIDAPI_discovery.m_notificationPort);
     }
 #endif
 
 #ifdef SDL_USE_LIBUDEV
     if (linux_enumeration_method == ENUMERATION_LIBUDEV) {
         if (usyms) {
-            if (SDL_HIDAPI_discwpery.m_pUdevMonitor) {
-                usyms->udev_monitor_unref(SDL_HIDAPI_discwpery.m_pUdevMonitor);
+            if (SDL_HIDAPI_discovery.m_pUdevMonitor) {
+                usyms->udev_monitor_unref(SDL_HIDAPI_discovery.m_pUdevMonitor);
             }
-            if (SDL_HIDAPI_discwpery.m_pUdev) {
-                usyms->udev_unref(SDL_HIDAPI_discwpery.m_pUdev);
+            if (SDL_HIDAPI_discovery.m_pUdev) {
+                usyms->udev_unref(SDL_HIDAPI_discovery.m_pUdev);
             }
             SDL_UDEV_ReleaseUdevSyms();
             usyms = NULL;
@@ -525,7 +525,7 @@ static void HIDAPI_ShutdownDiscwpery(void)
 #endif
     }
 
-    SDL_HIDAPI_discwpery.m_bInitialized = false;
+    SDL_HIDAPI_discovery.m_bInitialized = false;
 }
 
 // Platform HIDAPI Implementation
@@ -1151,7 +1151,7 @@ int SDL_hid_init(void)
         linux_enumeration_method = ENUMERATION_FALLBACK;
     } else {
         SDL_LogDebug(SDL_LOG_CATEGORY_INPUT,
-                     "Using udev for HIDAPI joystick device discwpery");
+                     "Using udev for HIDAPI joystick device discovery");
         linux_enumeration_method = ENUMERATION_LIBUDEV;
     }
 #endif
@@ -1266,7 +1266,7 @@ int SDL_hid_exit(void)
     SDL_hidapi_refcount = 0;
 
 #ifndef SDL_HIDAPI_DISABLED
-    HIDAPI_ShutdownDiscwpery();
+    HIDAPI_ShutdownDiscovery();
 #endif
 
 #ifdef HAVE_PLATFORM_BACKEND
@@ -1288,8 +1288,8 @@ int SDL_hid_exit(void)
     }
 #endif // HAVE_LIBUSB
 
-    SDL_RemwpeHintCallback(SDL_HINT_HIDAPI_ENUMERATE_ONLY_CONTROLLERS, OnlyControllersChanged, NULL);
-    SDL_RemwpeHintCallback(SDL_HINT_HIDAPI_IGNORE_DEVICES, IgnoredDevicesChanged, NULL);
+    SDL_RemoveHintCallback(SDL_HINT_HIDAPI_ENUMERATE_ONLY_CONTROLLERS, OnlyControllersChanged, NULL);
+    SDL_RemoveHintCallback(SDL_HINT_HIDAPI_IGNORE_DEVICES, IgnoredDevicesChanged, NULL);
 
     if (SDL_hidapi_ignored_devices) {
         SDL_free(SDL_hidapi_ignored_devices);
@@ -1308,13 +1308,13 @@ Uint32 SDL_hid_device_change_count(void)
         return 0;
     }
 
-    HIDAPI_UpdateDiscwpery();
+    HIDAPI_UpdateDiscovery();
 
-    if (SDL_HIDAPI_discwpery.m_unDeviceChangeCounter == 0) {
+    if (SDL_HIDAPI_discovery.m_unDeviceChangeCounter == 0) {
         // Counter wrapped!
-        ++SDL_HIDAPI_discwpery.m_unDeviceChangeCounter;
+        ++SDL_HIDAPI_discovery.m_unDeviceChangeCounter;
     }
-    counter = SDL_HIDAPI_discwpery.m_unDeviceChangeCounter;
+    counter = SDL_HIDAPI_discovery.m_unDeviceChangeCounter;
 
 #endif // !SDL_HIDAPI_DISABLED
 
@@ -1348,7 +1348,7 @@ static void AddDeviceToEnumeration(const char *driver_name, struct hid_device_in
 }
 
 #if defined(HAVE_LIBUSB) || defined(HAVE_PLATFORM_BACKEND)
-static void RemwpeDeviceFromEnumeration(const char *driver_name, struct hid_device_info *dev, struct hid_device_info **devs, void (*free_device_info)(struct hid_device_info *))
+static void RemoveDeviceFromEnumeration(const char *driver_name, struct hid_device_info *dev, struct hid_device_info **devs, void (*free_device_info)(struct hid_device_info *))
 {
     struct hid_device_info *last = NULL, *curr, *next;
 
@@ -1380,7 +1380,7 @@ static void RemwpeDeviceFromEnumeration(const char *driver_name, struct hid_devi
 #endif // HAVE_LIBUSB || HAVE_PLATFORM_BACKEND
 
 #ifdef HAVE_LIBUSB
-static void RemwpeNonWhitelistedDevicesFromEnumeration(struct hid_device_info **devs, void (*free_device_info)(struct hid_device_info *))
+static void RemoveNonWhitelistedDevicesFromEnumeration(struct hid_device_info **devs, void (*free_device_info)(struct hid_device_info *))
 {
     struct hid_device_info *last = NULL, *curr, *next;
 
@@ -1429,7 +1429,7 @@ struct SDL_hid_device_info *SDL_hid_enumerate(unsigned short vendor_id, unsigned
         usb_devs = LIBUSB_hid_enumerate(vendor_id, product_id);
 
         if (use_libusb_whitelist) {
-            RemwpeNonWhitelistedDevicesFromEnumeration(&usb_devs,  LIBUSB_hid_free_enumeration);
+            RemoveNonWhitelistedDevicesFromEnumeration(&usb_devs,  LIBUSB_hid_free_enumeration);
         }
     }
 #endif // HAVE_LIBUSB
@@ -1444,10 +1444,10 @@ struct SDL_hid_device_info *SDL_hid_enumerate(unsigned short vendor_id, unsigned
     for (dev = driver_devs; dev; dev = dev->next) {
         AddDeviceToEnumeration("driver", dev, &devs, &last);
 #ifdef HAVE_LIBUSB
-        RemwpeDeviceFromEnumeration("libusb", dev, &usb_devs, LIBUSB_hid_free_enumeration);
+        RemoveDeviceFromEnumeration("libusb", dev, &usb_devs, LIBUSB_hid_free_enumeration);
 #endif
 #ifdef HAVE_PLATFORM_BACKEND
-        RemwpeDeviceFromEnumeration("raw", dev, &raw_devs, PLATFORM_hid_free_enumeration);
+        RemoveDeviceFromEnumeration("raw", dev, &raw_devs, PLATFORM_hid_free_enumeration);
 #endif
     }
 
@@ -1456,7 +1456,7 @@ struct SDL_hid_device_info *SDL_hid_enumerate(unsigned short vendor_id, unsigned
         for (dev = usb_devs; dev; dev = dev->next) {
             AddDeviceToEnumeration("libusb", dev, &devs, &last);
 #ifdef HAVE_PLATFORM_BACKEND
-            RemwpeDeviceFromEnumeration("raw", dev, &raw_devs, PLATFORM_hid_free_enumeration);
+            RemoveDeviceFromEnumeration("raw", dev, &raw_devs, PLATFORM_hid_free_enumeration);
 #endif
         }
         for (dev = raw_devs; dev; dev = dev->next) {
@@ -1466,7 +1466,7 @@ struct SDL_hid_device_info *SDL_hid_enumerate(unsigned short vendor_id, unsigned
         for (dev = raw_devs; dev; dev = dev->next) {
             AddDeviceToEnumeration("raw", dev, &devs, &last);
 #ifdef HAVE_LIBUSB
-            RemwpeDeviceFromEnumeration("libusb", dev, &usb_devs, LIBUSB_hid_free_enumeration);
+            RemoveDeviceFromEnumeration("libusb", dev, &usb_devs, LIBUSB_hid_free_enumeration);
 #endif
         }
         for (dev = usb_devs; dev; dev = dev->next) {

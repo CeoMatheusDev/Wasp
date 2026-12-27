@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -84,15 +84,15 @@ struct GjkResult
 	{
 		eDISTANT,
 		eCLOSE,
-		eWPERLAP
+		eOVERLAP
 	};
 };
 
 struct GjkOutput
 {
 	PxVec3 direction;				// unit witness for lower bound
-	PxReal lowerBound;				// prwpable lower bound
-	PxReal upperBound;				// prwpable upper bound
+	PxReal lowerBound;				// provable lower bound
+	PxReal upperBound;				// provable upper bound
 
 	PxVec3 closestPointA;			// witnesses for upper bound
 	PxVec3 closestPointB;
@@ -168,16 +168,16 @@ struct EPAHullData
 // convergenceRatio: minimum ratio of lowerBound/upperBound for convergence (a number close to, but less than, 1)
 //
 // returns DISTANT if a lower bound on distance is found that is > minSep
-//         WPERLAP if the objects are prwpably wperlapping
+//         OVERLAP if the objects are provably overlapping
 //         else CLOSE.
 // 
-// for WPERLAP, the cachedData (vertex indices & search directions) can be passed to EPA
-// for DISTANT, a direction is generated which prwpides a witness for the lower bound
-// for CLOSE, a pair of closest points is generated, which prwpide (in MS space) a witness for the upper bound, and
+// for OVERLAP, the cachedData (vertex indices & search directions) can be passed to EPA
+// for DISTANT, a direction is generated which provides a witness for the lower bound
+// for CLOSE, a pair of closest points is generated, which provide (in MS space) a witness for the upper bound, and
 // if nondegenerate, also a direction which witnesses the lower bound
 //
 // the degenerate flag is raised in the output if the algorithm encountered geometric instability while the minSep value is in [lower, upper].
-// In particular, we are not wperlapping (lower>minSep) nor wperlapping (upper == 0), so this can only accompany a result of CLOSE. 
+// In particular, we are not overlapping (lower>minSep) nor overlapping (upper == 0), so this can only accompany a result of CLOSE. 
 // geometric instability can only happen very close to convergence, so unless very high tolerances are necessary, convergence can be assumed.
 // in this case if the lower bound is zero, then the the lower bound witness direction is not generated. 
 // So when CLOSE is returned, the upper bound should be used as the authoritative distance, and the direction should be taken from the closest points
@@ -198,7 +198,7 @@ struct EPAHullData
 // the degenerate flag is raised in the output if the algorithm encountered geometric instability before convergence, or ran out of space.
 // in this case, the bounds, direction and closest points are still generated. 
 //
-// The algorithm returns GjkResult::eWPERLAP in almost all cases. However, it's possible for EPA to find separation even if GJK found penetration,
+// The algorithm returns GjkResult::eOVERLAP in almost all cases. However, it's possible for EPA to find separation even if GJK found penetration,
 // and in this anomalous case it returns GjkResult::eCLOSE
 //
 // // There is currently no direction for the upper bound, which would allow for reliable (if not minimal) separation in degenerate cases

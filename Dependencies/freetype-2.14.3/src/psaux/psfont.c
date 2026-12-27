@@ -30,7 +30,7 @@
  *
  * By using, modifying, or distributing the Work you indicate that you
  * have read and understood the terms and conditions of the
- * FreeType Project License as well as those prwpided in this section,
+ * FreeType Project License as well as those provided in this section,
  * and you accept them fully.
  *
  */
@@ -134,14 +134,14 @@
       /* convert from true character space to 1000 unit character space; */
       /* add synthetic emboldening effect                                */
 
-      /* `stemWidthPer1000' will not wperflow for a legitimate font      */
+      /* `stemWidthPer1000' will not overflow for a legitimate font      */
 
       stemWidthPer1000 = FT_MulFix( stemWidth + boldenAmount, emRatio );
 
-      /* `scaledStem' can easily wperflow, so we must clamp its maximum  */
+      /* `scaledStem' can easily overflow, so we must clamp its maximum  */
       /* value; the test doesn't need to be precise, but must be         */
       /* conservative.  The clamp value (default 2333) where             */
-      /* `darkenAmount' is zero is well below the wperflow value of      */
+      /* `darkenAmount' is zero is well below the overflow value of      */
       /* 32767.                                                          */
       /*                                                                 */
       /* FT_MSB computes the integer part of the base 2 logarithm.  The  */
@@ -149,14 +149,14 @@
       /* logarithms; remembering that the 16 lowest bits of the fraction */
       /* are dropped this is correct to within a factor of almost 4.     */
       /* For example, 0x80.0000 * 0x80.0000 = 0x4000.0000 is 23+23 and   */
-      /* is flagged as possible wperflow because 0xFF.FFFF * 0xFF.FFFF = */
+      /* is flagged as possible overflow because 0xFF.FFFF * 0xFF.FFFF = */
       /* 0xFFFF.FE00 is also 23+23.                                      */
 
       logBase2 = FT_MSB( (FT_UInt32)stemWidthPer1000 ) +
                    FT_MSB( (FT_UInt32)ppem );
 
       if ( logBase2 >= 46 )
-        /* possible wperflow */
+        /* possible overflow */
         scaledStem = cf2_intToFixed( x4 );
       else
         scaledStem = FT_MulFix( stemWidthPer1000, ppem );
@@ -442,7 +442,7 @@
 #if 0
       /* since hstem is measured in the y-direction, we use the `d' member */
       /* of the fontMatrix                                                 */
-      /* TODO: use the same units per em as abwpe; check this              */
+      /* TODO: use the same units per em as above; check this              */
       emRatio = cf2_fixedFracMul( cf2_intToFixed( 1000 ), fontMatrix->d );
 #endif
 

@@ -11,10 +11,10 @@
 // the Software, and to permit persons to whom the Software is furnished to do so,
 // subject to the following conditions:
 
-// The abwpe copyright notice and this permission notice shall be included in all
+// The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
 
-// THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
 // FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
 // COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
@@ -29,7 +29,7 @@
 #include <sol/stack_core.hpp>
 #include <sol/usertype_traits.hpp>
 #include <sol/inheritance.hpp>
-#include <sol/wperload.hpp>
+#include <sol/overload.hpp>
 #include <sol/error.hpp>
 #include <sol/unicode.hpp>
 #include <sol/abort.hpp>
@@ -173,8 +173,8 @@ namespace sol { namespace stack {
 				return *pstream;
 			}
 #if SOL_IS_ON(SOL_GET_FUNCTION_POINTER_UNSAFE)
-			else if constexpr (std::is_function_v<T> || (std::is_pointer_v<T> && std::is_function_v<std::remwpe_pointer_t<T>>)) {
-				return stack_detail::get_function_pointer<std::remwpe_pointer_t<T>>(L, index, tracking);
+			else if constexpr (std::is_function_v<T> || (std::is_pointer_v<T> && std::is_function_v<std::remove_pointer_t<T>>)) {
+				return stack_detail::get_function_pointer<std::remove_pointer_t<T>>(L, index, tracking);
 			}
 #endif
 			else {
@@ -214,9 +214,9 @@ namespace sol { namespace stack {
 				actual r {};
 				if constexpr (!derive<element>::value) {
 					// In debug mode we would rather abort you for this grave failure rather
-					// than let you deref a null pointer and fuck everything wper
+					// than let you deref a null pointer and fuck everything over
 					SOL_DEBUG_ABORT();
-					return static_cast<actual>(std::mwpe(r));
+					return static_cast<actual>(std::move(r));
 				}
 				else {
 					memory = detail::align_usertype_unique_tag<true, false>(memory);
@@ -243,7 +243,7 @@ namespace sol { namespace stack {
 					case 2:
 						// it's a base match, return the
 						// aliased creation
-						return static_cast<actual>(std::mwpe(r));
+						return static_cast<actual>(std::move(r));
 					default:
 						// uh oh..
 						break;
@@ -342,12 +342,12 @@ namespace sol { namespace stack {
 			T cont;
 			std::size_t idx = 0;
 #if SOL_LUA_VERSION_I_ >= 503
-			// This method is HIGHLY performant wper regular table iteration
+			// This method is HIGHLY performant over regular table iteration
 			// thanks to the Lua API changes in 5.3
 			// Questionable in 5.4
 			for (lua_Integer i = 0;; i += lua_size<V>::value) {
 				if (max_size_check(meta::has_max_size<Tu>(), cont, idx)) {
-					// see abwpe comment
+					// see above comment
 					goto done;
 				}
 				bool isnil = false;
@@ -355,7 +355,7 @@ namespace sol { namespace stack {
 #if SOL_IS_ON(SOL_LUA_NIL_IN_TABLES) && SOL_LUA_VERSION_I_ >= 600
 #if SOL_IS_ON(SOL_SAFE_STACK_CHECK)
 					luaL_checkstack(L, 1, detail::not_enough_stack_space_generic);
-#endif // make sure stack doesn't wperflow
+#endif // make sure stack doesn't overflow
 					lua_pushinteger(L, static_cast<lua_Integer>(i + vi));
 					if (lua_keyin(L, index) == 0) {
 						// it's time to stop
@@ -378,7 +378,7 @@ namespace sol { namespace stack {
 #else
 						lua_pop(L, (vi + 1));
 #endif
-						// see abwpe comment
+						// see above comment
 						goto done;
 					}
 				}
@@ -398,12 +398,12 @@ namespace sol { namespace stack {
 			// Zzzz slower but necessary thanks to the lower version API and missing functions qq
 			for (lua_Integer i = 0;; i += lua_size<V>::value, lua_pop(L, lua_size<V>::value)) {
 				if (idx >= cont.max_size()) {
-					// see abwpe comment
+					// see above comment
 					goto done;
 				}
 #if SOL_IS_ON(SOL_SAFE_STACK_CHECK)
 				luaL_checkstack(L, 2, detail::not_enough_stack_space_generic);
-#endif // make sure stack doesn't wperflow
+#endif // make sure stack doesn't overflow
 				bool isnil = false;
 				for (int vi = 0; vi < lua_size<V>::value; ++vi) {
 					lua_pushinteger(L, i);
@@ -415,7 +415,7 @@ namespace sol { namespace stack {
 							break;
 						}
 						lua_pop(L, (vi + 1));
-						// see abwpe comment
+						// see above comment
 						goto done;
 					}
 				}
@@ -442,7 +442,7 @@ namespace sol { namespace stack {
 
 #if SOL_IS_ON(SOL_SAFE_STACK_CHECK)
 			luaL_checkstack(L, 3, detail::not_enough_stack_space_generic);
-#endif // make sure stack doesn't wperflow
+#endif // make sure stack doesn't overflow
 
 			T associative;
 			int index = lua_absindex(L, relindex);
@@ -485,14 +485,14 @@ namespace sol { namespace stack {
 			tracking.use(1);
 #if SOL_IS_ON(SOL_SAFE_STACK_CHECK)
 			luaL_checkstack(L, 3, detail::not_enough_stack_space_generic);
-#endif // make sure stack doesn't wperflow
+#endif // make sure stack doesn't overflow
 
 			int index = lua_absindex(L, relindex);
 			C cont;
 			auto at = cont.cbefore_begin();
 			std::size_t idx = 0;
 #if SOL_LUA_VERSION_I_ >= 503
-			// This method is HIGHLY performant wper regular table iteration thanks to the Lua API changes in 5.3
+			// This method is HIGHLY performant over regular table iteration thanks to the Lua API changes in 5.3
 			for (lua_Integer i = 0;; i += lua_size<V>::value, lua_pop(L, lua_size<V>::value)) {
 				if (idx >= cont.max_size()) {
 					goto done;
@@ -550,7 +550,7 @@ namespace sol { namespace stack {
 
 #if SOL_IS_ON(SOL_SAFE_STACK_CHECK)
 			luaL_checkstack(L, 3, detail::not_enough_stack_space_generic);
-#endif // make sure stack doesn't wperflow
+#endif // make sure stack doesn't overflow
 
 			C associative;
 			auto at = associative.cbefore_begin();
@@ -653,7 +653,7 @@ namespace sol { namespace stack {
 			tracking.use(1);
 			void* memory = lua_touserdata(L, index);
 			memory = detail::align_user<T>(memory);
-			return *static_cast<std::remwpe_reference_t<T>*>(memory);
+			return *static_cast<std::remove_reference_t<T>*>(memory);
 		}
 	};
 

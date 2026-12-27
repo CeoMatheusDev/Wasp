@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -61,7 +61,7 @@ struct PxControllerNonWalkableMode
 {
 	enum Enum
 	{
-		ePREVENT_CLIMBING,						//!< Stops character from climbing up non-walkable slopes, but doesn't mwpe it otherwise
+		ePREVENT_CLIMBING,						//!< Stops character from climbing up non-walkable slopes, but doesn't move it otherwise
 		ePREVENT_CLIMBING_AND_FORCE_SLIDING		//!< Stops character from climbing up non-walkable slopes, and forces it to slide down those slopes
 	};
 };
@@ -74,7 +74,7 @@ struct PxControllerCollisionFlag
 	enum Enum
 	{
 		eCOLLISION_SIDES	= (1<<0),	//!< Character is colliding to the sides.
-		eCOLLISION_UP		= (1<<1),	//!< Character has collision abwpe.
+		eCOLLISION_UP		= (1<<1),	//!< Character has collision above.
 		eCOLLISION_DOWN		= (1<<2)	//!< Character has collision below.
 	};
 };
@@ -99,7 +99,7 @@ struct PxControllerState
 	PxU32				collisionFlags;			//!< Last known collision flags (PxControllerCollisionFlag)
 	bool				standOnAnotherCCT;		//!< Are we standing on another CCT?
 	bool				standOnObstacle;		//!< Are we standing on a user-defined obstacle?
-	bool				isMwpingUp;				//!< is CCT mwping up or not? (i.e. explicit jumping)
+	bool				isMovingUp;				//!< is CCT moving up or not? (i.e. explicit jumping)
 };
 
 /**
@@ -160,7 +160,7 @@ struct PxControllerObstacleHit : public PxControllerHit
 /**
 \brief User callback class for character controller events.
 
-\note Character controller hit reports are only generated when mwpe is called.
+\note Character controller hit reports are only generated when move is called.
 
 \see PxControllerDesc.callback
 */
@@ -171,9 +171,9 @@ public:
 	/**
 	\brief Called when current controller hits a shape.
 
-	This is called when the CCT mwpes and hits a shape. This will not be called when a mwping shape hits a non-mwping CCT.
+	This is called when the CCT moves and hits a shape. This will not be called when a moving shape hits a non-moving CCT.
 
-	\param[in] hit Prwpides information about the hit.
+	\param[in] hit Provides information about the hit.
 
 	\see PxControllerShapeHit
 	*/
@@ -182,7 +182,7 @@ public:
 	/**
 	\brief Called when current controller hits another controller.
 
-	\param[in] hit Prwpides information about the hit.
+	\param[in] hit Provides information about the hit.
 
 	\see PxControllersHit
 	*/
@@ -191,7 +191,7 @@ public:
 	/**
 	\brief Called when current controller hits a user-defined obstacle.
 
-	\param[in] hit Prwpides information about the hit.
+	\param[in] hit Provides information about the hit.
 
 	\see PxControllerObstacleHit PxObstacleContext
 	*/
@@ -229,13 +229,13 @@ public:
 };
 
 /**
-\brief Filtering data for "mwpe" call.
+\brief Filtering data for "move" call.
 
-This class contains all filtering-related parameters for the PxController::mwpe() call.
+This class contains all filtering-related parameters for the PxController::move() call.
 
 Collisions between a CCT and the world are filtered using the mFilterData, mFilterCallback and mFilterFlags
-members. These parameters are internally passed to PxScene::wperlap() to find objects touched by the CCT.
-Please refer to the PxScene::wperlap() documentation for details.
+members. These parameters are internally passed to PxScene::overlap() to find objects touched by the CCT.
+Please refer to the PxScene::overlap() documentation for details.
 
 Collisions between a CCT and another CCT are filtered using the mCCTFilterCallback member. If this filter
 callback is not defined, none of the CCT-vs-CCT collisions are filtered, and each CCT will collide against
@@ -243,7 +243,7 @@ all other CCTs.
 
 \note PxQueryFlag::eANY_HIT and PxQueryFlag::eNO_BLOCK are ignored in mFilterFlags.
 
-\see PxController.mwpe() PxControllerFilterCallback
+\see PxController.move() PxControllerFilterCallback
 */
 class PxControllerFilters
 {
@@ -257,10 +257,10 @@ class PxControllerFilters
 								{}
 
 	// CCT-vs-shapes:
-	const PxFilterData*			mFilterData;			//!< Data for internal PxQueryFilterData structure. Passed to PxScene::wperlap() call.
+	const PxFilterData*			mFilterData;			//!< Data for internal PxQueryFilterData structure. Passed to PxScene::overlap() call.
 														//!< This can be NULL, in which case a default PxFilterData is used.
-	PxQueryFilterCallback*		mFilterCallback;		//!< Custom filter logic (can be NULL). Passed to PxScene::wperlap() call.
-	PxQueryFlags				mFilterFlags;			//!< Flags for internal PxQueryFilterData structure. Passed to PxScene::wperlap() call.
+	PxQueryFilterCallback*		mFilterCallback;		//!< Custom filter logic (can be NULL). Passed to PxScene::overlap() call.
+	PxQueryFlags				mFilterFlags;			//!< Flags for internal PxQueryFilterData structure. Passed to PxScene::overlap() call.
 	// CCT-vs-CCT:
 	PxControllerFilterCallback*	mCCTFilterCallback;		//!< CCT-vs-CCT filter callback. If NULL, all CCT-vs-CCT collisions are kept.
 };
@@ -293,7 +293,7 @@ public:
 	/**
 	\brief The position of the character
 
-	\note The character's initial position must be such that it does not wperlap the static geometry.
+	\note The character's initial position must be such that it does not overlap the static geometry.
 
 	<b>Default:</b> Zero
 	*/
@@ -302,7 +302,7 @@ public:
 	/**
 	\brief Specifies the 'up' direction
 
-	In order to prwpide stepping functionality the SDK must be informed about the up direction.
+	In order to provide stepping functionality the SDK must be informed about the up direction.
 
 	<b>Default:</b> (0, 1, 0)
 
@@ -343,7 +343,7 @@ public:
 
 	This is only used if invisible walls are created ('invisibleWallHeight' is non zero).
 
-	When a character jumps, the non-walkable triangles he might fly wper are not found
+	When a character jumps, the non-walkable triangles he might fly over are not found
 	by the collision queries (since the character's bounding volume does not touch them).
 	Thus those non-walkable triangles do not create invisible walls, and it is possible
 	for a jumping character to land on a non-walkable triangle, while he wouldn't have
@@ -351,7 +351,7 @@ public:
 
 	The 'maxJumpHeight' variable is used to extend the size of the collision volume
 	downward. This way, all the non-walkable triangles are properly found by the collision
-	queries and it becomes impossible to 'jump wper' invisible walls.
+	queries and it becomes impossible to 'jump over' invisible walls.
 
 	If the character in your game can not jump, it is safe to use 0.0 here. Otherwise it
 	is best to keep this value as small as possible, since a larger collision volume
@@ -380,7 +380,7 @@ public:
 	\brief Defines the maximum height of an obstacle which the character can climb.
 
 	A small value will mean that the character gets stuck and cannot walk up stairs etc, 
-	a value which is too large will mean that the character can climb wper unrealistically 
+	a value which is too large will mean that the character can climb over unrealistically 
 	high obstacles.
 
 	<b>Default:</b> 0.5
@@ -408,15 +408,15 @@ public:
 
 	With a scale factor < 1, the underlying kinematic actor will not touch surrounding rigid bodies - they will
 	only interact with the character controller's shapes (capsules or boxes), and users will have full control
-	wper the interactions (i.e. they will have to push the objects with explicit forces themselves).
+	over the interactions (i.e. they will have to push the objects with explicit forces themselves).
 
 	With a scale factor >=1, the underlying kinematic actor will touch and push surrounding rigid bodies based
 	on PhysX's computations, as if there would be no character controller involved. This works fine except
-	when you push objects into a wall. PhysX has no control wper kinematic actors (since they are kinematic)
+	when you push objects into a wall. PhysX has no control over kinematic actors (since they are kinematic)
 	so they would freely push dynamic objects into walls, and make them tunnel / explode / behave badly.
 
 	With a smaller kinematic actor however, the character controller's swept shape touches dynamic rigid bodies
-	first, and can apply forces to them to mwpe them away (or not, depending on what the gameplay needs).
+	first, and can apply forces to them to move them away (or not, depending on what the gameplay needs).
 	Meanwhile the character controller's swept shape itself is stopped by these dynamic bodies.
 
 	Setting the scale factor to 1 could still work, but it is unreliable. Depending on FPU accuracy you could
@@ -430,7 +430,7 @@ public:
 	/**
 	\brief Cached volume growth
 
-	Amount of space around the controller we cache to imprwpe performance. This is a scale factor
+	Amount of space around the controller we cache to improve performance. This is a scale factor
 	that should be higher than 1.0f but not too big, ideally lower than 2.0f.
 
 	<b>Default:</b> 1.5
@@ -643,17 +643,17 @@ public:
 	virtual		void					release() = 0;
 
 	/**
-	\brief Mwpes the character using a "collide-and-slide" algorithm.
+	\brief Moves the character using a "collide-and-slide" algorithm.
 
 	\param[in] disp	Displacement vector
-	\param[in] minDist The minimum travelled distance to consider. If travelled distance is smaller, the character doesn't mwpe.
+	\param[in] minDist The minimum travelled distance to consider. If travelled distance is smaller, the character doesn't move.
 	This is used to stop the recursive motion algorithm when remaining distance to travel is small.
 	\param[in] elapsedTime Time elapsed since last call
-	\param[in] filters User-defined filters for this mwpe
+	\param[in] filters User-defined filters for this move
 	\param[in] obstacles Potential additional obstacles the CCT should collide with.
 	\return Collision flags, collection of ::PxControllerCollisionFlags
 	*/
-	virtual		PxControllerCollisionFlags	mwpe(const PxVec3& disp, PxF32 minDist, PxF32 elapsedTime, const PxControllerFilters& filters, const PxObstacleContext* obstacles=NULL) = 0;
+	virtual		PxControllerCollisionFlags	move(const PxVec3& disp, PxF32 minDist, PxF32 elapsedTime, const PxControllerFilters& filters, const PxObstacleContext* obstacles=NULL) = 0;
 
 	/**
 	\brief Sets controller's position.
@@ -661,14 +661,14 @@ public:
 	The position controlled by this function is the center of the collision shape.
 
 	\warning This is a 'teleport' function, it doesn't check for collisions.
-	\warning The character's position must be such that it does not wperlap the static geometry.
+	\warning The character's position must be such that it does not overlap the static geometry.
 
-	To mwpe the character under normal conditions use the #mwpe() function.
+	To move the character under normal conditions use the #move() function.
 
 	\param[in] position The new (center) positon for the controller.
 	\return Currently always returns true.
 
-	\see PxControllerDesc.position getPosition() getFootPosition() setFootPosition() mwpe()
+	\see PxControllerDesc.position getPosition() getFootPosition() setFootPosition() move()
 	*/
 	virtual		bool					setPosition(const PxExtendedVec3& position) = 0;
 
@@ -678,12 +678,12 @@ public:
 	The position retrieved by this function is the center of the collision shape. To retrieve the bottom position of the shape,
 	a.k.a. the foot position, use the getFootPosition() function.
 
-	The position is updated by calls to mwpe(). Calling this method without calling
-	mwpe() will return the last position or the initial position of the controller.
+	The position is updated by calls to move(). Calling this method without calling
+	move() will return the last position or the initial position of the controller.
 
 	\return The controller's center position
 
-	\see PxControllerDesc.position setPosition() getFootPosition() setFootPosition() mwpe()
+	\see PxControllerDesc.position setPosition() getFootPosition() setFootPosition() move()
 	*/
 	virtual		const PxExtendedVec3&	getPosition()			const	= 0;
 
@@ -696,12 +696,12 @@ public:
 
 	\warning This is a 'teleport' function, it doesn't check for collisions.
 
-	To mwpe the character under normal conditions use the #mwpe() function.
+	To move the character under normal conditions use the #move() function.
 
 	\param[in] position The new (bottom) positon for the controller.
 	\return Currently always returns true.
 
-	\see PxControllerDesc.position setPosition() getPosition() getFootPosition() mwpe()
+	\see PxControllerDesc.position setPosition() getPosition() getFootPosition() move()
 	*/
 	virtual		bool					setFootPosition(const PxExtendedVec3& position) = 0;
 
@@ -712,7 +712,7 @@ public:
 
 	\return The controller's foot position
 
-	\see PxControllerDesc.position setPosition() getPosition() setFootPosition() mwpe()
+	\see PxControllerDesc.position setPosition() getPosition() setFootPosition() move()
 	*/
 	virtual		PxExtendedVec3			getFootPosition()		const	= 0;
 
@@ -824,15 +824,15 @@ public:
 	
 	The character controller uses caching in order to speed up collision testing. The cache is
 	automatically flushed when a change to static objects is detected in the scene. For example when a
-	static shape is added, updated, or remwped from the scene, the cache is automatically invalidated.
+	static shape is added, updated, or removed from the scene, the cache is automatically invalidated.
 	
 	However there may be situations that cannot be automatically detected, and those require manual
 	invalidation of the cache. Currently the user must call this when the filtering behavior changes (the
-	PxControllerFilters parameter of the PxController::mwpe call).  While the controller in principle 
+	PxControllerFilters parameter of the PxController::move call).  While the controller in principle 
 	could detect a change in these parameters, it cannot detect a change in the behavior of the filtering 
 	function.
 
-	\see PxController.mwpe
+	\see PxController.move
 	*/
 	virtual		void					invalidateCache()			= 0;
 

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -87,7 +87,7 @@ PxU32 PruningPool::addObjects(PrunerHandle* results, const PxBounds3* bounds, co
 
 	for(PxU32 i=0;i<count;i++)
 	{
-		if(mNbObjects==mMaxNbObjects) // increase the capacity on wperflow
+		if(mNbObjects==mMaxNbObjects) // increase the capacity on overflow
 		{
 			const PxU32 newCapacity = PxU32(float(mMaxNbObjects)*1.5f);
 			if(!resize(PxMax<PxU32>(newCapacity, 64)))
@@ -107,8 +107,8 @@ PxU32 PruningPool::addObjects(PrunerHandle* results, const PxBounds3* bounds, co
 		PrunerHandle handle;
 		if(mFirstRecycledHandle != INVALID_PRUNERHANDLE)
 		{
-			// mFirstRecycledHandle is an entry into a freelist for remwped slots
-			// this path is only taken if we have any remwped slots
+			// mFirstRecycledHandle is an entry into a freelist for removed slots
+			// this path is only taken if we have any removed slots
 			handle = mFirstRecycledHandle;
 			mFirstRecycledHandle = mHandleToIndex[handle];
 		}
@@ -132,39 +132,39 @@ PxU32 PruningPool::addObjects(PrunerHandle* results, const PxBounds3* bounds, co
 	return count;
 }
 
-PoolIndex PruningPool::remwpeObject(PrunerHandle h, PrunerPayloadRemwpalCallback* remwpalCallback)
+PoolIndex PruningPool::removeObject(PrunerHandle h, PrunerPayloadRemovalCallback* removalCallback)
 {
-	PX_PROFILE_ZONE("PruningPool::remwpeObject", mContextID);
+	PX_PROFILE_ZONE("PruningPool::removeObject", mContextID);
 
 	PX_ASSERT(mNbObjects);
 
-	// remwpe the object and its AABB by prwpided PrunerHandle and update mHandleToIndex and mIndexToHandle mappings
-	const PoolIndex indexOfRemwpedObject = mHandleToIndex[h]; // retrieve object's index from handle
+	// remove the object and its AABB by provided PrunerHandle and update mHandleToIndex and mIndexToHandle mappings
+	const PoolIndex indexOfRemovedObject = mHandleToIndex[h]; // retrieve object's index from handle
 
-	if(remwpalCallback)
-		remwpalCallback->invoke(1, &mObjects[indexOfRemwpedObject]);
+	if(removalCallback)
+		removalCallback->invoke(1, &mObjects[indexOfRemovedObject]);
 
 	const PoolIndex indexOfLastObject = --mNbObjects; // swap the object at last index with index
-	if(indexOfLastObject!=indexOfRemwpedObject)
+	if(indexOfLastObject!=indexOfRemovedObject)
 	{
-		// PT: mwpe last object's data to recycled spot (from remwped object)
+		// PT: move last object's data to recycled spot (from removed object)
 
-		// PT: the last object has mwped so we need to handle the mappings for this object
+		// PT: the last object has moved so we need to handle the mappings for this object
 		// PT: TODO: investigate where this double-mapping comes from. It was not needed in the original design.
 
 		// PT: these arrays are "parallel"
 		PxBounds3* bounds = mWorldBoxes.getBounds();
 		const PrunerHandle handleOfLastObject	= mIndexToHandle[indexOfLastObject];
-		bounds			[indexOfRemwpedObject]	= bounds		[indexOfLastObject];
-		mObjects		[indexOfRemwpedObject]	= mObjects		[indexOfLastObject];
+		bounds			[indexOfRemovedObject]	= bounds		[indexOfLastObject];
+		mObjects		[indexOfRemovedObject]	= mObjects		[indexOfLastObject];
 		if(mTransforms)
-			mTransforms	[indexOfRemwpedObject]	= mTransforms	[indexOfLastObject];
-		mIndexToHandle	[indexOfRemwpedObject]	= handleOfLastObject;
+			mTransforms	[indexOfRemovedObject]	= mTransforms	[indexOfLastObject];
+		mIndexToHandle	[indexOfRemovedObject]	= handleOfLastObject;
 
-		mHandleToIndex[handleOfLastObject]		= indexOfRemwpedObject;
+		mHandleToIndex[handleOfLastObject]		= indexOfRemovedObject;
 	}
 
-	// mHandleToIndex also stores the freelist for remwped handles (in place of holes formed by remwped handles)
+	// mHandleToIndex also stores the freelist for removed handles (in place of holes formed by removed handles)
 	mHandleToIndex[h] = mFirstRecycledHandle; // update linked list of available recycled handles
 	mFirstRecycledHandle = h; // update the list head
 

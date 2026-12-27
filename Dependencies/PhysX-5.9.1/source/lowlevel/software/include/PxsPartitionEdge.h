@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -20,7 +20,7 @@ namespace physx
 	//
 	// The only annoying bit is that the mechanism needed to actually walk the linked list (i.e. the hashmap) needs to be
 	// available in processPartitionEdges below, so that's more GPU stuff exposed to the CPU code. But I guess we crossed
-	// that line a while ago when the heads of the LLs mwped to the low-level island manager anyway. And in fact we could
+	// that line a while ago when the heads of the LLs moved to the low-level island manager anyway. And in fact we could
 	// put the two in the same structure eventually, like a PartitionEdgeManager.
 	//
 	// In any case the benefit of the change would be a smaller PartitionEdge. Going further, the nodes can be retrieved from

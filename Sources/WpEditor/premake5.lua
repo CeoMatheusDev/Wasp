@@ -17,15 +17,15 @@ project "WpEditor"
 
 	includedirs {
 		-- Dependencies
-		dependdir .. "Vulkan-Headers/include",
-		dependdir .. "SDL3/include",
-		dependdir .. "glslang",
+		dependdir .. "Vulkan-Headers-1.4.372/include",
+		dependdir .. "SDL3-3.2.30/include",
+		dependdir .. "glslang-16.7.0",
 		premakedir .. "glslang/include",
-		dependdir .. "ImGui/include",
-		dependdir .. "tinyxml2/include",
-		dependdir .. "PhysX/physx/include",
-		dependdir .. "PhysX/physx/source/common/include",
-		dependdir .. "tracy",
+		dependdir .. "ImGui-1.92.7/include",
+		dependdir .. "tinyxml2-7.0.1/include",
+		dependdir .. "PhysX-5.9.1/include",
+		dependdir .. "PhysX-5.9.1/source/common/include",
+		dependdir .. "tracy-0.11.1",
 
 		-- WaspEngine SDK
 		"%{wks.location}/Sources/WpAudio/include",
@@ -103,6 +103,7 @@ project "WpEditor"
 
 		postbuildcommands {
 			"for /f \"delims=|\" %%i in ('dir /B /S \"%{dependdir}\\*.dll\"') do xcopy /Q /Y \"%%i\" \"%{outputdir}%{cfg.buildcfg}\\%{prj.name}\"",
+			"xcopy /Y /I /Q \"%{outputdir}%{cfg.buildcfg}\\VulkanLoader\\vulkan-1.dll\" \"%{outputdir}%{cfg.buildcfg}\\%{prj.name}\\\"",
 
 			"rmdir /s /q \"%{builddir}%{cfg.buildcfg}\\Data\"",
 
@@ -135,7 +136,6 @@ project "WpEditor"
 		linkoptions {
 			"-Wl,--whole-archive",
 			outputdir .. "%{cfg.buildcfg}/SDL3/libSDL3.a",
-			outputdir .. "%{cfg.buildcfg}/VulkanLoader/libVulkanLoader.a",
 			outputdir .. "%{cfg.buildcfg}/glslang/libglslang.a",
 			outputdir .. "%{cfg.buildcfg}/ImGui/libImGui.a",
 			outputdir .. "%{cfg.buildcfg}/PhysX/libPhysX.a",
@@ -146,6 +146,7 @@ project "WpEditor"
 			outputdir .. "%{cfg.buildcfg}/tinyxml2/libtinyxml2.a",
 			"-Wl,--no-whole-archive",
 			"-Wl,--allow-multiple-definition",  -- Tracy and PhysX have some duplicate symbols
+			"-Wl,-rpath,'$$ORIGIN'",
 		}
 
 		postbuildcommands {
@@ -160,11 +161,12 @@ project "WpEditor"
 			"cp -r %{resdir}Editor %{builddir}%{cfg.buildcfg}/Data/Editor",
 			"cp %{prj.location}/layout.ini %{builddir}%{cfg.buildcfg}/Config/ 2>/dev/null || true",
 
+			"cp %{outputdir}%{cfg.buildcfg}/VulkanLoader/libvulkan.so.1 %{outputdir}%{cfg.buildcfg}/%{prj.name}/",
 			"cp %{outputdir}%{cfg.buildcfg}/%{prj.name}/Wasp %{builddir}%{cfg.buildcfg}/",
+			"cp %{outputdir}%{cfg.buildcfg}/VulkanLoader/libvulkan.so.1 %{builddir}%{cfg.buildcfg}/",
 
-			"cp %{outputdir}Debug/WpGame/WpGame %{builddir}%{cfg.buildcfg}/Builder/Debug/WpGame 2>/dev/null || true",
-			"cp %{outputdir}Release/WpGame/WpGame %{builddir}%{cfg.buildcfg}/Builder/Release/WpGame 2>/dev/null || true",
-			"cp %{outputdir}Publish/WpGame/WpGame %{builddir}%{cfg.buildcfg}/Builder/Publish/WpGame 2>/dev/null || true",
+			"cp %{outputdir}%{cfg.buildcfg}/WpGame/WpGame %{builddir}%{cfg.buildcfg}/Builder/%{cfg.buildcfg}/WpGame",
+			"cp %{outputdir}%{cfg.buildcfg}/VulkanLoader/libvulkan.so.1 %{builddir}%{cfg.buildcfg}/Builder/%{cfg.buildcfg}/",
 
 			"true"
 		}

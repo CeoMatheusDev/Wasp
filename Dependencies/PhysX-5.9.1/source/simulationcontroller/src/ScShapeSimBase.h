@@ -69,7 +69,7 @@ namespace physx
 							void					onContactOffsetChange();
 							void					markBoundsForUpdate();
 							void					reinsertBroadPhase();
-							void					remwpeFromBroadPhase(bool wakeOnLostTouch);
+							void					removeFromBroadPhase(bool wakeOnLostTouch);
 							void					getAbsPoseAligned(PxTransform* PX_RESTRICT globalPose)	const;
 							PxNodeIndex				getActorNodeIndex()		const;
 
@@ -110,7 +110,7 @@ namespace physx
 		protected:
 
 			PX_FORCE_INLINE	void					internalAddToBroadPhase();
-			PX_FORCE_INLINE	bool					internalRemwpeFromBroadPhase(bool wakeOnLostTouch = true);
+			PX_FORCE_INLINE	bool					internalRemoveFromBroadPhase(bool wakeOnLostTouch = true);
 							void					initSubsystemsDependingOnElementID(PxU32 indexFrom);
 							
 							ShapeCore*				mShapeCore;

@@ -18,15 +18,15 @@ extern "C" {
 #include "unzip.h"
 
 /* Repair a ZIP file (missing central directory)
-   file: file to recwper
-   fileOut: output file after recwpery
-   fileOutTmp: temporary file name used for recwpery
+   file: file to recover
+   fileOut: output file after recovery
+   fileOutTmp: temporary file name used for recovery
 */
 extern int ZEXPORT unzRepair(const char* file,
                              const char* fileOut,
                              const char* fileOutTmp,
-                             uLong* nRecwpered,
-                             uLong* bytesRecwpered);
+                             uLong* nRecovered,
+                             uLong* bytesRecovered);
 
 
 #ifdef __cplusplus

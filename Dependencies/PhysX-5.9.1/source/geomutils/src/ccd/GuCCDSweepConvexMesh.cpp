@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -73,7 +73,7 @@ struct AccumCallback: public MeshHitCallback<PxGeomRaycastHit>
 	}
 
 	virtual PxAgain processHit( // all reported coords are in mesh local space including hit.position
-		const PxGeomRaycastHit& hit, const PxVec3&, const PxVec3&, const PxVec3&, PxReal&, const PxU32*)	PX_WPERRIDE PX_FINAL
+		const PxGeomRaycastHit& hit, const PxVec3&, const PxVec3&, const PxVec3&, PxReal&, const PxU32*)	PX_OVERRIDE PX_FINAL
 	{
 		mResult.pushBack(hit.faceIndex);
 		return true;
@@ -81,7 +81,7 @@ struct AccumCallback: public MeshHitCallback<PxGeomRaycastHit>
 };
 
 // PT: TODO: refactor with MidPhaseQueryLocalReport
-struct EntityReportContainerCallback : public WperlapReport
+struct EntityReportContainerCallback : public OverlapReport
 {
 	PxInlineArray<PxU32, 64>& container;
 	EntityReportContainerCallback(PxInlineArray<PxU32,64>& container_) : container(container_)
@@ -90,7 +90,7 @@ struct EntityReportContainerCallback : public WperlapReport
 	}
 	virtual ~EntityReportContainerCallback() {}
 
-	virtual bool reportTouchedTris(PxU32 nb, const PxU32* indices)	PX_WPERRIDE PX_FINAL
+	virtual bool reportTouchedTris(PxU32 nb, const PxU32* indices)	PX_OVERRIDE PX_FINAL
 	{
 		for(PxU32 i=0; i<nb; i++)
 			container.pushBack(indices[i]);
@@ -176,7 +176,7 @@ PxReal SweepAnyShapeHeightfield(GU_SWEEP_METHOD_ARGS)
 
 	const PxBounds3 bounds0(cent - ext, cent + ext);
 
-	hfUtil.wperlapAABBTriangles(transform1, bounds0, callback);
+	hfUtil.overlapAABBTriangles(transform1, bounds0, callback);
 
 	PxArray<PxU32> orderedContainer(tempContainer.size());
 	
@@ -202,7 +202,7 @@ PxReal SweepAnyShapeHeightfield(GU_SWEEP_METHOD_ARGS)
 		PxVec3 resultNormal = -(tri.verts[1]-tri.verts[0]).cross(tri.verts[2]-tri.verts[0]);
 		resultNormal.normalize();
 
-		if(relTr.dot(resultNormal) >= fastMwpingThreshold)
+		if(relTr.dot(resultNormal) >= fastMovingThreshold)
 		{
 			PxBounds3 bounds;
 			bounds.setEmpty();
@@ -242,7 +242,7 @@ PxReal SweepAnyShapeHeightfield(GU_SWEEP_METHOD_ARGS)
 	PxU32 ccdFaceIndex = PXC_CONTACT_NO_FACE_INDEX;
 
 	const PxVec3 sphereCenter(shape0.mPrevTransform.p);
-	const PxF32 inSphereRadius = shape0.mFastMwpingThreshold;
+	const PxF32 inSphereRadius = shape0.mFastMovingThreshold;
 	const PxF32 inRadSq = inSphereRadius * inSphereRadius;
 
 	const PxVec3 sphereCenterInTr1 = transform1.transformInv(sphereCenter);
@@ -342,7 +342,7 @@ PxReal SweepEstimateAnyShapeHeightfield(GU_SWEEP_ESTIMATE_ARGS)
 
 	const PxBounds3 bounds0(center - extents, center + extents);
 
-	hfUtil.wperlapAABBTriangles(transform1, bounds0, callback);
+	hfUtil.overlapAABBTriangles(transform1, bounds0, callback);
 	
 	PxVec3 origin = shape0.mCenter;
 	PxVec3 extent = shape0.mExtents;
@@ -360,7 +360,7 @@ PxReal SweepEstimateAnyShapeHeightfield(GU_SWEEP_ESTIMATE_ARGS)
 		PxVec3 resultNormal = -(tri.verts[1]-tri.verts[0]).cross(tri.verts[2]-tri.verts[0]);
 		resultNormal.normalize();
 
-		if(relTr.dot(resultNormal) >= fastMwpingThreshold)
+		if(relTr.dot(resultNormal) >= fastMovingThreshold)
 		{
 			PxBounds3 bounds;
 			bounds.setEmpty();
@@ -390,7 +390,7 @@ PxReal SweepAnyShapeMesh(GU_SWEEP_METHOD_ARGS)
 	const PxReal length = unitDir.normalize();
 
 	PX_UNUSED(restDistance);
-	PX_UNUSED(fastMwpingThreshold);
+	PX_UNUSED(fastMovingThreshold);
 
 	if(gUseGeometryQuery)
 	{
@@ -462,7 +462,7 @@ PxReal SweepAnyShapeMesh(GU_SWEEP_METHOD_ARGS)
 
 			const PxVec3 resultNormal = -transform1.rotate(convexPartOfMesh1.getPolygonNormal());
 
-			if(relTr.dot(resultNormal) >= fastMwpingThreshold)
+			if(relTr.dot(resultNormal) >= fastMovingThreshold)
 			{
 				PxBounds3 bounds;
 				convexPartOfMesh1.getBounds(bounds, lastTm1);
@@ -500,7 +500,7 @@ PxReal SweepAnyShapeMesh(GU_SWEEP_METHOD_ARGS)
 		PxU32 ccdFaceIndex = PXC_CONTACT_NO_FACE_INDEX;
 
 		const PxVec3 sphereCenter(lastTm1.p);
-		const PxF32 inSphereRadius = shape0.mFastMwpingThreshold;
+		const PxF32 inSphereRadius = shape0.mFastMovingThreshold;
 		//PxF32 inRadSq = inSphereRadius * inSphereRadius;
 
 		const PxVec3 sphereCenterInTransform1 = transform1.transformInv(sphereCenter);
@@ -605,7 +605,7 @@ PxReal SweepEstimateAnyShapeMesh(GU_SWEEP_ESTIMATE_ARGS)
 	if(gUseGeometryQueryEst)
 	{
 		PX_UNUSED(restDistance);
-		PX_UNUSED(fastMwpingThreshold);
+		PX_UNUSED(fastMovingThreshold);
 		PX_UNUSED(shapeMesh);
 		{
 			PxGeomSweepHit sweepHit;
@@ -638,7 +638,7 @@ PxReal SweepEstimateAnyShapeMesh(GU_SWEEP_ESTIMATE_ARGS)
 		struct CB : MeshHitCallback<PxGeomRaycastHit>
 		{
 			PxReal minTOI;
-			PxReal sumFastMwpingThresh;
+			PxReal sumFastMovingThresh;
 			const PxTriangleMeshGeometry& shapeMesh;
 			const Cm::FastVertex2ShapeScaling& meshScaling;
 			const PxVec3& relTr;
@@ -651,18 +651,18 @@ PxReal SweepEstimateAnyShapeMesh(GU_SWEEP_ESTIMATE_ARGS)
 			CB(PxReal aSumFast, const PxTriangleMeshGeometry& aShapeMesh, const Cm::FastVertex2ShapeScaling& aMeshScaling,
 				const PxVec3& aRelTr, const PxVec3& atrA, const PxVec3& atrB, const PxTransform& aTransform1, const PxVec3& aOrigin, const PxVec3& aExtent)
 				:	MeshHitCallback<PxGeomRaycastHit>(CallbackMode::eMULTIPLE),
-					sumFastMwpingThresh(aSumFast), shapeMesh(aShapeMesh), meshScaling(aMeshScaling), relTr(aRelTr), trA(atrA), trB(atrB),
+					sumFastMovingThresh(aSumFast), shapeMesh(aShapeMesh), meshScaling(aMeshScaling), relTr(aRelTr), trA(atrA), trB(atrB),
 					transform1(aTransform1), origin(aOrigin), extent(aExtent)
 			{
 				minTOI = PX_MAX_REAL;
 			}
 
 			virtual PxAgain processHit( // all reported coords are in mesh local space including hit.position
-				const PxGeomRaycastHit& hit, const PxVec3&, const PxVec3&, const PxVec3&, PxReal& shrunkMaxT, const PxU32*)	PX_WPERRIDE PX_FINAL
+				const PxGeomRaycastHit& hit, const PxVec3&, const PxVec3&, const PxVec3&, PxReal& shrunkMaxT, const PxU32*)	PX_OVERRIDE PX_FINAL
 			{
 				const TriangleHelper convexPartOfMesh1(shapeMesh, meshScaling, hit.faceIndex);
 				const PxVec3 resultNormal = -transform1.rotate(convexPartOfMesh1.getPolygonNormal());
-				if(relTr.dot(resultNormal) >= sumFastMwpingThresh)
+				if(relTr.dot(resultNormal) >= sumFastMovingThresh)
 				{
 					PxBounds3 bounds;
 					convexPartOfMesh1.getBounds(bounds, transform1);
@@ -684,7 +684,7 @@ PxReal SweepEstimateAnyShapeMesh(GU_SWEEP_ESTIMATE_ARGS)
 		const PxVec3& origin = shape0.mCenter;
 		const PxVec3 extent = shape0.mExtents + PxVec3(restDistance);
 
-		CB callback(fastMwpingThreshold, shapeMesh, meshScaling, relTr, trA, trB, transform1, origin, extent);
+		CB callback(fastMovingThreshold, shapeMesh, meshScaling, relTr, trA, trB, transform1, origin, extent);
 		Midphase::intersectOBB(_getMeshData(shapeMesh), vertexSpaceBox, callback, true);
 
 #ifdef CCD_BASIC_PROFILING

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -65,7 +65,7 @@ namespace Cct
 					PxRigidDynamic*					mKineActor;			// Associated kinematic actor
 					PxExtendedVec3					mPosition;			// Current position
 					PxVec3							mDeltaXP;
-					PxVec3							mWperlapRecwper;
+					PxVec3							mOverlapRecover;
 					PxScene*						mScene;				// Handy scene owner
 					PxU32							mPreviousSceneTimestamp;					
 					PxF64							mGlobalTime;
@@ -73,9 +73,9 @@ namespace Cct
 					PxF32							mProxyDensity;		// Density for proxy actor
 					PxF32							mProxyScaleCoeff;	// Scale coeff for proxy actor
 					PxControllerCollisionFlags		mCollisionFlags;	// Last known collision flags (PxControllerCollisionFlag)
-					bool							mCachedStandingOnMwping;
+					bool							mCachedStandingOnMoving;
 					bool							mRegisterDeletionListener;
-		mutable		PxMutex							mWriteLock;			// Lock used for guarding touched pointers and cache data from wperwriting 
+		mutable		PxMutex							mWriteLock;			// Lock used for guarding touched pointers and cache data from overwriting 
 																			// during onRelease call.
 	protected:
 		// Internal methods
@@ -85,7 +85,7 @@ namespace Cct
 					bool							setPos(const PxExtendedVec3& pos);
 					void							findTouchedObject(const PxControllerFilters& filters, const PxObstacleContext* obstacleContext, const PxVec3& upDirection);
 					bool							rideOnTouchedObject(SweptVolume& volume, const PxVec3& upDirection, PxVec3& disp, const PxObstacleContext* obstacleContext);
-					PxControllerCollisionFlags		mwpe(SweptVolume& volume, const PxVec3& disp, PxF32 minDist, PxF32 elapsedTime, const PxControllerFilters& filters, const PxObstacleContext* obstacles, bool constrainedClimbingMode);
+					PxControllerCollisionFlags		move(SweptVolume& volume, const PxVec3& disp, PxF32 minDist, PxF32 elapsedTime, const PxControllerFilters& filters, const PxObstacleContext* obstacles, bool constrainedClimbingMode);
 					bool							filterTouchedShape(const PxControllerFilters& filters);
 
 	PX_FORCE_INLINE	float							computeTimeCoeff()

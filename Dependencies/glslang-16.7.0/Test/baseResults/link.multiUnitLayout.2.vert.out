@@ -28,7 +28,7 @@ in xfb mode
 0:9  Function Definition: main( ( global void)
 0:9    Function Parameters: 
 0:11    Sequence
-0:11      mwpe second child to first child ( temp 4-component vector of float)
+0:11      move second child to first child ( temp 4-component vector of float)
 0:11        gl_Position: direct index for structure ( gl_Position 4-component vector of float Position)
 0:11          'anon@0' ( out block{ gl_Position 4-component vector of float Position gl_Position,  gl_PointSize float PointSize gl_PointSize,  out unsized 1-element array of float ClipDistance gl_ClipDistance,  out unsized 1-element array of float CullDistance gl_CullDistance})
 0:11          Constant:
@@ -67,7 +67,7 @@ in xfb mode
 0:9  Function Definition: main( ( global void)
 0:9    Function Parameters: 
 0:11    Sequence
-0:11      mwpe second child to first child ( temp 4-component vector of float)
+0:11      move second child to first child ( temp 4-component vector of float)
 0:11        gl_Position: direct index for structure ( gl_Position 4-component vector of float Position)
 0:11          'anon@0' ( out block{ gl_Position 4-component vector of float Position gl_Position,  gl_PointSize float PointSize gl_PointSize,  out unsized 1-element array of float ClipDistance gl_ClipDistance,  out unsized 1-element array of float CullDistance gl_CullDistance})
 0:11          Constant:

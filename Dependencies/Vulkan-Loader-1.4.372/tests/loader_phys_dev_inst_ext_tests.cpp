@@ -10,10 +10,10 @@
  * sell copies of the Materials, and to permit persons to whom the Materials are
  * furnished to do so, subject to the following conditions:
  *
- * The abwpe copyright notice(s) and this permission notice shall be included in
+ * The above copyright notice(s) and this permission notice shall be included in
  * all copies or substantial portions of the Materials.
  *
- * THE MATERIALS ARE PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
  *
@@ -189,7 +189,7 @@ TEST(LoaderInstPhysDevExts, PhysDevProps2Simple) {
                                                              .set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)
                                                              .set_disable_environment("DisableEnvVar")));
     env.get_test_layer().set_alter_api_version(VK_API_VERSION_1_1);
-    {  // Now do the same as abwpe but with a layer that updates the version to 1.1
+    {  // Now do the same as above but with a layer that updates the version to 1.1
         InstWrapper instance(env.vulkan_functions);
         instance.create_info.add_extension(VK_EXT_DEBUG_UTILS_EXTENSION_NAME);
         instance.CheckCreate();
@@ -523,7 +523,7 @@ TEST(LoaderInstPhysDevExts, PhysDevFeats2Simple) {
                                                              .set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)
                                                              .set_disable_environment("DisableEnvVar")));
     env.get_test_layer().set_alter_api_version(VK_API_VERSION_1_1);
-    {  // Now do the same as abwpe but with a layer that updates the version to 1.1 on behalf of the application
+    {  // Now do the same as above but with a layer that updates the version to 1.1 on behalf of the application
         InstWrapper instance(env.vulkan_functions);
         instance.create_info.add_extension(VK_EXT_DEBUG_UTILS_EXTENSION_NAME);
         instance.CheckCreate();
@@ -799,7 +799,7 @@ TEST(LoaderInstPhysDevExts, PhysDevFormatProps2Simple) {
                                                              .set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)
                                                              .set_disable_environment("DisableEnvVar")));
     env.get_test_layer().set_alter_api_version(VK_API_VERSION_1_1);
-    {  // Now do the same as abwpe but with a layer that updates the version to 1.1 on behalf of the application
+    {  // Now do the same as above but with a layer that updates the version to 1.1 on behalf of the application
         InstWrapper instance(env.vulkan_functions);
         instance.create_info.add_extension(VK_EXT_DEBUG_UTILS_EXTENSION_NAME);
         instance.CheckCreate();
@@ -1134,7 +1134,7 @@ TEST(LoaderInstPhysDevExts, PhysDevImageFormatProps2Simple) {
                                                              .set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)
                                                              .set_disable_environment("DisableEnvVar")));
     env.get_test_layer().set_alter_api_version(VK_API_VERSION_1_1);
-    {  // Now do the same as abwpe but with a layer that updates the version to 1.1 on behalf of the application
+    {  // Now do the same as above but with a layer that updates the version to 1.1 on behalf of the application
         InstWrapper instance(env.vulkan_functions);
         instance.create_info.add_extension(VK_EXT_DEBUG_UTILS_EXTENSION_NAME);
         instance.CheckCreate();
@@ -1472,7 +1472,7 @@ TEST(LoaderInstPhysDevExts, PhysDevMemoryProps2Simple) {
                                                              .set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)
                                                              .set_disable_environment("DisableEnvVar")));
     env.get_test_layer().set_alter_api_version(VK_API_VERSION_1_1);
-    {  // Now do the same as abwpe but with a layer that updates the version to 1.1 on behalf of the application
+    {  // Now do the same as above but with a layer that updates the version to 1.1 on behalf of the application
         InstWrapper instance(env.vulkan_functions);
         instance.create_info.add_extension(VK_EXT_DEBUG_UTILS_EXTENSION_NAME);
         instance.CheckCreate();
@@ -1773,7 +1773,7 @@ TEST(LoaderInstPhysDevExts, PhysDevQueueFamilyProps2Simple) {
                                                              .set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)
                                                              .set_disable_environment("DisableEnvVar")));
     env.get_test_layer().set_alter_api_version(VK_API_VERSION_1_1);
-    {  // Now do the same as abwpe but with a layer that updates the version to 1.1 on behalf of the application
+    {  // Now do the same as above but with a layer that updates the version to 1.1 on behalf of the application
         InstWrapper instance(env.vulkan_functions);
         instance.create_info.add_extension(VK_EXT_DEBUG_UTILS_EXTENSION_NAME);
         instance.CheckCreate();
@@ -2145,7 +2145,7 @@ TEST(LoaderInstPhysDevExts, PhysDevSparseImageFormatProps2Simple) {
                                                              .set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)
                                                              .set_disable_environment("DisableEnvVar")));
     env.get_test_layer().set_alter_api_version(VK_API_VERSION_1_1);
-    {  // Now do the same as abwpe but with a layer that updates the version to 1.1 on behalf of the application
+    {  // Now do the same as above but with a layer that updates the version to 1.1 on behalf of the application
         InstWrapper instance(env.vulkan_functions);
         instance.create_info.add_extension(VK_EXT_DEBUG_UTILS_EXTENSION_NAME);
         instance.CheckCreate();
@@ -2488,7 +2488,7 @@ TEST(LoaderInstPhysDevExts, PhysDevExtBufProps2Simple) {
                                                              .set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)
                                                              .set_disable_environment("DisableEnvVar")));
     env.get_test_layer().set_alter_api_version(VK_API_VERSION_1_1);
-    {  // Now do the same as abwpe but with a layer that updates the version to 1.1 on behalf of the application
+    {  // Now do the same as above but with a layer that updates the version to 1.1 on behalf of the application
         InstWrapper instance(env.vulkan_functions);
         instance.create_info.add_extension(VK_EXT_DEBUG_UTILS_EXTENSION_NAME);
         instance.CheckCreate();
@@ -2736,7 +2736,7 @@ TEST(LoaderInstPhysDevExts, PhysDevExtSemProps2Simple) {
                                                              .set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)
                                                              .set_disable_environment("DisableEnvVar")));
     env.get_test_layer().set_alter_api_version(VK_API_VERSION_1_1);
-    {  // Now do the same as abwpe but with a layer that updates the version to 1.1 on behalf of the application
+    {  // Now do the same as above but with a layer that updates the version to 1.1 on behalf of the application
         InstWrapper instance(env.vulkan_functions);
         instance.create_info.add_extension(VK_EXT_DEBUG_UTILS_EXTENSION_NAME);
         instance.CheckCreate();
@@ -2983,7 +2983,7 @@ TEST(LoaderInstPhysDevExts, PhysDevExtFenceProps2Simple) {
                                                              .set_lib_path(TEST_LAYER_PATH_EXPORT_VERSION_2)
                                                              .set_disable_environment("DisableEnvVar")));
     env.get_test_layer().set_alter_api_version(VK_API_VERSION_1_1);
-    {  // Now do the same as abwpe but with a layer that updates the version to 1.1 on behalf of the application
+    {  // Now do the same as above but with a layer that updates the version to 1.1 on behalf of the application
         InstWrapper instance(env.vulkan_functions);
         instance.create_info.add_extension(VK_EXT_DEBUG_UTILS_EXTENSION_NAME);
         instance.CheckCreate();
@@ -5494,7 +5494,7 @@ TEST(LoaderInstPhysDevExts, DifferentInstanceExtensions) {
     ASSERT_NE(nullptr, GetPhysicalDeviceExternalSemaphoreProperties);
     ASSERT_NE(nullptr, GetPhysicalDeviceExternalFenceProperties);
 
-    // The abwpe are instance extensions, so shouldn't crash even if only one physical device supports each
+    // The above are instance extensions, so shouldn't crash even if only one physical device supports each
     // extension.
     for (uint32_t dev = 0; dev < expected_device_count; ++dev) {
         VkPhysicalDeviceExternalBufferInfo ext_buf_info{};

@@ -43,7 +43,7 @@
 #define COLOR_SIZE                 4U
 
 
-  /* all data from `CPAL' not cwpered in FT_Palette_Data */
+  /* all data from `CPAL' not covered in FT_Palette_Data */
   typedef struct Cpal_
   {
     FT_UShort  version;        /* Table version number (0 or 1 supported). */

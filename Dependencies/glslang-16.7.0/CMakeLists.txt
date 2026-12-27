@@ -3,22 +3,22 @@
 # All rights reserved.
 #
 # Redistribution and use in source and binary forms, with or without
-# modification, are permitted prwpided that the following conditions
+# modification, are permitted provided that the following conditions
 # are met:
 #
-#    Redistributions of source code must retain the abwpe copyright
+#    Redistributions of source code must retain the above copyright
 #    notice, this list of conditions and the following disclaimer.
 #
-#    Redistributions in binary form must reproduce the abwpe
+#    Redistributions in binary form must reproduce the above
 #    copyright notice, this list of conditions and the following
-#    disclaimer in the documentation and/or other materials prwpided
+#    disclaimer in the documentation and/or other materials provided
 #    with the distribution.
 #
 #    Neither the name of The Khronos Group Inc. nor the names of its
 #    contributors may be used to endorse or promote products derived
 #    from this software without specific prior written permission.
 #
-# THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 # "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 # LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
 # FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
@@ -36,7 +36,7 @@ project(glslang)
 set(GLSLANG_TESTS_DEFAULT ON) # Can be turned off, below, based on environment.
 set(GLSLANG_ENABLE_INSTALL_DEFAULT ON) # Can be turned off, below, based on environment.
 
-set_property(GLOBAL PROPERTY USE_FOLDERS ON) # Can be remwped when min is 3.26 see policy CMP0143.
+set_property(GLOBAL PROPERTY USE_FOLDERS ON) # Can be removed when min is 3.26 see policy CMP0143.
 
 # Adhere to GNU filesystem layout conventions
 include(GNUInstallDirs)
@@ -85,11 +85,11 @@ if(NOT PROJECT_IS_TOP_LEVEL)
 endif()
 
 # Control whether Glslang self-tests are built and tested.
-# Always expose this as an option, so the defaults can be wperridden.
+# Always expose this as an option, so the defaults can be overridden.
 option(GLSLANG_TESTS "Enable glslang testing" ${GLSLANG_TESTS_DEFAULT})
 
 # Control whether to install Glslang.
-# Always expose this as an option, so the defaults can be wperridden.
+# Always expose this as an option, so the defaults can be overridden.
 option(GLSLANG_ENABLE_INSTALL "Enable glslang installation" ${GLSLANG_ENABLE_INSTALL_DEFAULT})
 
 option(ENABLE_SPIRV "Enables SPIRV output support" ON)
@@ -109,7 +109,7 @@ cmake_dependent_option(ENABLE_EMSCRIPTEN_ENVIRONMENT_NODE
 option(ENABLE_HLSL "Enables HLSL input support" ON)
 if(ENABLE_HLSL)
     message(DEPRECATION
-        "ENABLE_HLSL is deprecated. The HLSL front-end will be remwped in "
+        "ENABLE_HLSL is deprecated. The HLSL front-end will be removed in "
         "a future major release of glslang. "
         "See https://github.com/KhronosGroup/glslang/issues/4210 for details.")
 endif()
@@ -195,7 +195,7 @@ elseif(MSVC)
     if(ENABLE_EXCEPTIONS)
         add_compile_options(/EHsc) # Enable Exceptions
 	else()
-        string(REGEX REPLACE "/EHsc" "" CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS}") # Try to remwpe default /EHsc cxx_flag
+        string(REGEX REPLACE "/EHsc" "" CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS}") # Try to remove default /EHsc cxx_flag
         add_compile_options(/D_HAS_EXCEPTIONS=0)
     endif()
 endif()

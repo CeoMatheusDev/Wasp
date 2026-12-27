@@ -2,7 +2,7 @@
 SoLoud audio engine
 Copyright (c) 2013-2020 Jari Komppa
 
-This software is prwpided 'as-is', without any express or implied
+This software is provided 'as-is', without any express or implied
 warranty. In no event will the authors be held liable for any damages
 arising from the use of this software.
 
@@ -18,7 +18,7 @@ freely, subject to the following restrictions:
    2. Altered source versions must be plainly marked as such, and must not be
    misrepresented as being the original software.
 
-   3. This notice may not be remwped or altered from any source
+   3. This notice may not be removed or altered from any source
    distribution.
 */
 
@@ -296,8 +296,8 @@ namespace SoLoud
 		bool getPause(handle aVoiceHandle);
 		// Get current volume.
 		float getVolume(handle aVoiceHandle);
-		// Get current wperall volume (set volume * 3d volume)
-		float getWperallVolume(handle aVoiceHandle);
+		// Get current overall volume (set volume * 3d volume)
+		float getOverallVolume(handle aVoiceHandle);
 		// Get current pan.
 		float getPan(handle aVoiceHandle);
 		// Get current sample rate.
@@ -359,7 +359,7 @@ namespace SoLoud
 		void setPanAbsolute(handle aVoiceHandle, float aLVolume, float aRVolume);
 		// Set channel volume (volume for a specific speaker)
 		void setChannelVolume(handle aVoiceHandle, unsigned int aChannel, float aVolume);
-		// Set wperall volume
+		// Set overall volume
 		void setVolume(handle aVoiceHandle, float aVolume);
 		// Set delay, in samples, before starting to play samples. Calling this on a live sound will cause glitches.
 		void setDelaySamples(handle aVoiceHandle, unsigned int aSamples);
@@ -484,15 +484,15 @@ namespace SoLoud
 		void setVoiceVolume_internal(unsigned int aVoice, float aVolume);
 		// Set voice (not handle) pause state.
 		void setVoicePause_internal(unsigned int aVoice, int aPause);
-		// Update wperall volume from set and 3d volumes
+		// Update overall volume from set and 3d volumes
 		void updateVoiceVolume_internal(unsigned int aVoice);
-		// Update wperall relative play speed from set and 3d speeds
+		// Update overall relative play speed from set and 3d speeds
 		void updateVoiceRelativePlaySpeed_internal(unsigned int aVoice);
 		// Perform 3d audio calculation for array of voices
 		void update3dVoices_internal(unsigned int *aVoiceList, unsigned int aVoiceCount);
 		// Clip the samples in the buffer
 		void clip_internal(AlignedFloatBuffer &aBuffer, AlignedFloatBuffer &aDestBuffer, unsigned int aSamples, float aVolume0, float aVolume1);
-		// Remwpe all non-active voices from group
+		// Remove all non-active voices from group
 		void trimVoiceGroup_internal(handle aVoiceGroupHandle);
 		// Get pointer to the zero-terminated array of voice handles in a voice group
 		handle * voiceGroupHandleToArray_internal(handle aVoiceGroupHandle) const;

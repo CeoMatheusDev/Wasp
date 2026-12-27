@@ -162,12 +162,12 @@ TString *luaS_createlngstrobj (lua_State *L, size_t l) {
 }
 
 
-void luaS_remwpe (lua_State *L, TString *ts) {
+void luaS_remove (lua_State *L, TString *ts) {
   stringtable *tb = &G(L)->strt;
   TString **p = &tb->hash[lmod(ts->hash, tb->size)];
   while (*p != ts)  /* find previous element */
     p = &(*p)->u.hnext;
-  *p = (*p)->u.hnext;  /* remwpe element from its list */
+  *p = (*p)->u.hnext;  /* remove element from its list */
   tb->nuse--;
 }
 
@@ -249,7 +249,7 @@ TString *luaS_new (lua_State *L, const char *str) {
   }
   /* normal route */
   for (j = STRCACHE_M - 1; j > 0; j--)
-    p[j] = p[j - 1];  /* mwpe out last element */
+    p[j] = p[j - 1];  /* move out last element */
   /* new element is first in the list */
   p[0] = luaS_newlstr(L, str, strlen(str));
   return p[0];

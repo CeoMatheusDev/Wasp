@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -19,7 +19,7 @@
 #include "CmVisualization.h"
 #include "CmUtils.h"
 
-// PT: TODO: remwpe those includes.... shouldn't be allowed from here
+// PT: TODO: remove those includes.... shouldn't be allowed from here
 #include "characterkinematic/PxControllerObstacles.h"	// (*)
 #include "characterkinematic/PxControllerManager.h"		// (*)
 #include "characterkinematic/PxControllerBehavior.h"	// (*)
@@ -47,7 +47,7 @@ static const bool gUsePartialUpdates = true;
 static PX_FORCE_INLINE PxHitFlags getSweepHitFlags(const CCTParams& params)
 {
 	PxHitFlags sweepHitFlags = PxHitFlag::eDEFAULT/*|PxHitFlag::eMESH_BOTH_SIDES*/;
-//	sweepHitFlags |= PxHitFlag::eASSUME_NO_INITIAL_WPERLAP;
+//	sweepHitFlags |= PxHitFlag::eASSUME_NO_INITIAL_OVERLAP;
 	if(params.mPreciseSweeps)
 		sweepHitFlags |= PxHitFlag::ePRECISE_SWEEP;
 	return sweepHitFlags;
@@ -55,10 +55,10 @@ static PX_FORCE_INLINE PxHitFlags getSweepHitFlags(const CCTParams& params)
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-static bool shouldApplyRecwperyModule(const PxRigidActor& rigidActor)
+static bool shouldApplyRecoveryModule(const PxRigidActor& rigidActor)
 {
 	// PT: we must let the dynamic objects go through the CCT for proper 2-way interactions.
-	// But we should still apply the recwpery module for kinematics.
+	// But we should still apply the recovery module for kinematics.
 
 	const PxType type = rigidActor.getConcreteType();
 	if(type==PxConcreteType::eRIGID_STATIC)
@@ -257,7 +257,7 @@ static bool SweepBoxUserCapsule(const SweepTest* test, const SweptVolume* volume
 	impact.mWorldNormal		= sweepHit.normal;
 	impact.mInternalIndex	= PX_INVALID_U32;
 	impact.mTriangleIndex	= PX_INVALID_U32;
-	//TO CHECK: Investigate whether any significant performance imprwpement can be achieved through
+	//TO CHECK: Investigate whether any significant performance improvement can be achieved through
 	//          making the impact point computation optional in the sweep calls and compute it later
 	/*{
 		// ### check this
@@ -414,7 +414,7 @@ static bool SweepBoxSphere(const SweepTest* test, const SweptVolume* volume, con
 	impact.mWorldNormal		= sweepHit.normal;
 	impact.mInternalIndex	= PX_INVALID_U32;
 	impact.mTriangleIndex	= PX_INVALID_U32;
-	//TO CHECK: Investigate whether any significant performance imprwpement can be achieved through
+	//TO CHECK: Investigate whether any significant performance improvement can be achieved through
 	//          making the impact point computation optional in the sweep calls and compute it later
 	/*
 	{
@@ -463,7 +463,7 @@ static bool SweepBoxCapsule(const SweepTest* test, const SweptVolume* volume, co
 	impact.mWorldNormal		= sweepHit.normal;
 	impact.mInternalIndex	= PX_INVALID_U32;
 	impact.mTriangleIndex	= PX_INVALID_U32;
-	//TO CHECK: Investigate whether any significant performance imprwpement can be achieved through
+	//TO CHECK: Investigate whether any significant performance improvement can be achieved through
 	//          making the impact point computation optional in the sweep calls and compute it later
 	/*{
 		float t;
@@ -509,7 +509,7 @@ static bool SweepCapsuleBox(const SweepTest* test, const SweptVolume* volume, co
 	impact.mInternalIndex	= PX_INVALID_U32;
 	impact.mTriangleIndex	= PX_INVALID_U32;
 
-	//TO CHECK: Investigate whether any significant performance imprwpement can be achieved through
+	//TO CHECK: Investigate whether any significant performance improvement can be achieved through
 	//          making the impact point computation optional in the sweep calls and compute it later
 	/*{
 		float t;
@@ -709,7 +709,7 @@ static bool SweepCapsuleUserBox(const SweepTest* test, const SweptVolume* volume
 	impact.mInternalIndex	= PX_INVALID_U32;
 	impact.mTriangleIndex	= PX_INVALID_U32;
 
-	//TO CHECK: Investigate whether any significant performance imprwpement can be achieved through
+	//TO CHECK: Investigate whether any significant performance improvement can be achieved through
 	//          making the impact point computation optional in the sweep calls and compute it later
 	/*{
 		// ### check this
@@ -768,7 +768,7 @@ static const PxU32 GeomSizes[] =
 
 static const TouchedGeom* CollideGeoms(
 	const SweepTest* sweep_test, const SweptVolume& volume, const IntArray& geom_stream,
-	const PxExtendedVec3& center, const PxVec3& dir, SweptContact& impact, bool discardInitialWperlap)
+	const PxExtendedVec3& center, const PxVec3& dir, SweptContact& impact, bool discardInitialOverlap)
 {
 	impact.mInternalIndex	= PX_INVALID_U32;
 	impact.mTriangleIndex	= PX_INVALID_U32;
@@ -791,7 +791,7 @@ static const TouchedGeom* CollideGeoms(
 			{
 				if(C.mDistance==0.0f)
 				{
-					if(!discardInitialWperlap)
+					if(!discardInitialOverlap)
 					{
 						if(CurrentGeom->mType==TouchedGeomType::eUSER_BOX || CurrentGeom->mType==TouchedGeomType::eUSER_CAPSULE)
 						{
@@ -801,7 +801,7 @@ static const TouchedGeom* CollideGeoms(
 							const PxRigidActor* touchedActor = CurrentGeom->mActor;
 							PX_ASSERT(touchedActor);
 
-							if(shouldApplyRecwperyModule(*touchedActor))
+							if(shouldApplyRecoveryModule(*touchedActor))
 							{
 								impact = C;
 								impact.mGeom = const_cast<TouchedGeom*>(CurrentGeom);
@@ -811,9 +811,9 @@ static const TouchedGeom* CollideGeoms(
 					}
 				}
 /*				else
-				if(discardInitialWperlap && C.mDistance==0.0f)
+				if(discardInitialOverlap && C.mDistance==0.0f)
 				{
-					// PT: we previously used eINITIAL_WPERLAP without eINITIAL_WPERLAP_KEEP, i.e. initially wperlapping shapes got ignored.
+					// PT: we previously used eINITIAL_OVERLAP without eINITIAL_OVERLAP_KEEP, i.e. initially overlapping shapes got ignored.
 					// So we replicate this behavior here.
 				}*/
 				else if(C.mDistance<impact.mDistance)
@@ -858,7 +858,7 @@ static PxVec3 computeMTD(const SweepTest* sweep_test, const SweptVolume& volume,
 				const PxRigidActor* touchedActor = CurrentGeom->mActor;
 				PX_ASSERT(touchedActor);
 
-				if(shouldApplyRecwperyModule(*touchedActor))
+				if(shouldApplyRecoveryModule(*touchedActor))
 				{
 					const PxShape* touchedShape = reinterpret_cast<const PxShape*>(CurrentGeom->mTGUserData);
 					PX_ASSERT(touchedShape);
@@ -944,7 +944,7 @@ CCTParams::CCTParams() :
 	mMaxEdgeLength2							(0.0f),
 	mTessellation							(false),
 	mHandleSlope							(false),
-	mWperlapRecwpery						(false),
+	mOverlapRecovery						(false),
 	mPreciseSweeps							(true),
 	mPreventVerticalSlidingAgainstCeiling	(false)
 {
@@ -1080,7 +1080,7 @@ void SweepTest::onObstacleAdded(PxObstacleHandle index, const PxObstacleContext*
 	}
 }
 
-void SweepTest::onObstacleRemwped(PxObstacleHandle index)
+void SweepTest::onObstacleRemoved(PxObstacleHandle index)
 {
 	if(index == mTouchedObstacleHandle)
 	{
@@ -1304,7 +1304,7 @@ void SweepTest::updateTouchedGeoms(	const InternalCBData_FindTouchedGeom* userDa
 		mCacheBounds = worldTemporalBox;
 
 		// Grow the volume a bit. The temporal box here doesn't take sliding & collision response into account.
-		// In bad cases it is possible to eventually touch a portion of space not cwpered by this volume. Just
+		// In bad cases it is possible to eventually touch a portion of space not covered by this volume. Just
 		// in case, we grow the initial volume slightly. Then, additional tests are performed within the loop
 		// to make sure the TBV is always correct. There's a tradeoff between the original (artificial) growth
 		// of the volume, and the number of TBV recomputations performed at runtime...
@@ -1328,7 +1328,7 @@ void SweepTest::updateTouchedGeoms(	const InternalCBData_FindTouchedGeom* userDa
 
 		updateCachedShapesRegistration(0, true);
 
-		// Gather triangles touched by this box. This cwpers multiple meshes.
+		// Gather triangles touched by this box. This covers multiple meshes.
 		mWorldTriangles.clear();
 		mTriangleIndices.clear();
 		mGeomStream.clear();
@@ -1402,7 +1402,7 @@ bool SweepTest::doSweepTest(const InternalCBData_FindTouchedGeom* userData,
 	PX_PROFILE_ZONE("CharacterController.doSweepTest", contextID);
 	PX_UNUSED(contextID);
 
-	bool hasMwped = false;
+	bool hasMoved = false;
 	mFlags &= ~(STF_VALIDATE_TRIANGLE_DOWN|STF_TOUCH_OTHER_CCT|STF_TOUCH_OBSTACLE);
 	touchedShapeOut = NULL;
 	touchedActorOut = NULL;
@@ -1424,7 +1424,7 @@ bool SweepTest::doSweepTest(const InternalCBData_FindTouchedGeom* userData,
 			// Compute temporal bounding box. We could use a capsule or an OBB instead:
 			// - the volume would be smaller
 			// - but the query would be slower
-			// Wperall it's unclear whether it's worth it or not.
+			// Overall it's unclear whether it's worth it or not.
 			// TODO: optimize this part ?
 			PxExtendedBounds3 temporalBox;
 			swept_volume.computeTemporalBox(*this, temporalBox, currentPosition, currentDirection);
@@ -1444,22 +1444,22 @@ bool SweepTest::doSweepTest(const InternalCBData_FindTouchedGeom* userData,
 			break;
 
 		// From this point, we're going to update the position at least once
-		hasMwped = true;
+		hasMoved = true;
 
 		// Find closest collision
 		SweptContact C;
 		C.mDistance = Length + mUserParams.mContactOffset;
 
-		if(!CollideGeoms(this, swept_volume, mGeomStream, currentPosition, currentDirection, C, !mUserParams.mWperlapRecwpery))
+		if(!CollideGeoms(this, swept_volume, mGeomStream, currentPosition, currentDirection, C, !mUserParams.mOverlapRecovery))
 		{
-			// no collision found => mwpe to desired position
+			// no collision found => move to desired position
 			currentPosition = targetOrientation;
 			break;
 		}
 
 		PX_ASSERT(C.mGeom);	// If we reach this point, we must have touched a geom
 
-		if(mUserParams.mWperlapRecwpery && C.mDistance==0.0f)
+		if(mUserParams.mOverlapRecovery && C.mDistance==0.0f)
 		{
 /*			SweptContact C;
 			C.mDistance = 10.0f;
@@ -1485,7 +1485,7 @@ bool SweepTest::doSweepTest(const InternalCBData_FindTouchedGeom* userData,
 			swept_volume.mCenter.x = PxExtended(mtd.x);
 			swept_volume.mCenter.y = PxExtended(mtd.y);
 			swept_volume.mCenter.z = PxExtended(mtd.z);
-			return hasMwped;
+			return hasMoved;
 //			currentPosition.x = mtd.x;
 //			currentPosition.y = mtd.y;
 //			currentPosition.z = mtd.z;
@@ -1671,15 +1671,15 @@ bool SweepTest::doSweepTest(const InternalCBData_FindTouchedGeom* userData,
 	// Final box position that should be reflected in the graphics engine
 	swept_volume.mCenter = currentPosition;
 
-	// If we didn't mwpe, don't update the box position at all (keeping possible lazy-evaluated structures valid)
-	return hasMwped;
+	// If we didn't move, don't update the box position at all (keeping possible lazy-evaluated structures valid)
+	return hasMoved;
 }
 
-// ### have a return code to tell if we really mwped or not
+// ### have a return code to tell if we really moved or not
 
 // Using swept code & direct position update (no physics engine)
 // This function is the generic character controller logic, valid for all swept volumes
-PxControllerCollisionFlags SweepTest::mwpeCharacter(
+PxControllerCollisionFlags SweepTest::moveCharacter(
 					const InternalCBData_FindTouchedGeom* userData,
 					InternalCBData_OnHit* userHitData,
 					SweptVolume& volume,
@@ -1688,15 +1688,15 @@ PxControllerCollisionFlags SweepTest::mwpeCharacter(
 					float min_dist,
 					const PxControllerFilters& filters,
 					bool constrainedClimbingMode,
-					bool standingOnMwping,
+					bool standingOnMoving,
 					const PxRigidActor*& touchedActor,
 					const PxShape*& touchedShape,
 					PxU64 contextID)
 {
-	PX_PROFILE_ZONE("CharacterController.mwpeCharacter", contextID);
+	PX_PROFILE_ZONE("CharacterController.moveCharacter", contextID);
 	PX_UNUSED(contextID);
 
-	bool standingOnMwpingUp = standingOnMwping;
+	bool standingOnMovingUp = standingOnMoving;
 
 	mFlags &= ~STF_HIT_NON_WALKABLE;
 	PxControllerCollisionFlags CollisionFlags = PxControllerCollisionFlags(0);
@@ -1719,12 +1719,12 @@ PxControllerCollisionFlags SweepTest::mwpeCharacter(
 //printf("%f\n", dir_dot_up);
 	if(dir_dot_up>0.0f)
 	{
-		mFlags |= STF_IS_MWPING_UP;
+		mFlags |= STF_IS_MOVING_UP;
 
-		// PT: this makes it fail on a platform mwping up when jumping
-		// However if we don't do that a jump when mwping up a slope doesn't work anymore!
+		// PT: this makes it fail on a platform moving up when jumping
+		// However if we don't do that a jump when moving up a slope doesn't work anymore!
 		// Not doing this also creates jittering when a capsule CCT jumps against another capsule CCT
-		if(!standingOnMwpingUp)	// PT: if we're standing on something mwping up it's safer to do the up motion anyway, even though this won't work well before we add the flag in TA13542
+		if(!standingOnMovingUp)	// PT: if we're standing on something moving up it's safer to do the up motion anyway, even though this won't work well before we add the flag in TA13542
 		{
 //			static int count=0;	printf("Cancelling step offset... %d\n", count++);
 			stepOffset = 0.0f;
@@ -1732,14 +1732,14 @@ PxControllerCollisionFlags SweepTest::mwpeCharacter(
 	}
 	else
 	{
-		mFlags &= ~STF_IS_MWPING_UP;
+		mFlags &= ~STF_IS_MOVING_UP;
 	}
 
 	// Decompose motion into 3 independent motions: up, side, down
 	// - if the motion is purely down (gravity only), the up part is needed to fight accuracy issues. For example if the
-	// character is already touching the geometry a bit, the down sweep test might have troubles. If we first mwpe it abwpe
+	// character is already touching the geometry a bit, the down sweep test might have troubles. If we first move it above
 	// the geometry, the problems disappear.
-	// - if the motion is lateral (character mwping forward under normal gravity) the decomposition prwpides the autostep feature
+	// - if the motion is lateral (character moving forward under normal gravity) the decomposition provides the autostep feature
 	// - if the motion is purely up, the down part can be skipped
 
 	PxVec3 UpVector(0.0f, 0.0f, 0.0f);
@@ -1760,10 +1760,10 @@ PxControllerCollisionFlags SweepTest::mwpeCharacter(
 //	SideVector[upDirection] = 0.0f;
 	PxVec3 SideVector = tangent_compo;
 
-	// If the side motion is zero, i.e. if the character is not really mwping, disable auto-step.
-	// This is important to prevent the CCT from automatically climbing on small objects that mwpe
-	// against it. We should climb wper those only if there's a valid side motion from the player.
-	const bool sideVectorIsZero = !standingOnMwpingUp && isAlmostZero(SideVector);	// We can't use PxVec3::isZero() safely with arbitrary up vectors
+	// If the side motion is zero, i.e. if the character is not really moving, disable auto-step.
+	// This is important to prevent the CCT from automatically climbing on small objects that move
+	// against it. We should climb over those only if there's a valid side motion from the player.
+	const bool sideVectorIsZero = !standingOnMovingUp && isAlmostZero(SideVector);	// We can't use PxVec3::isZero() safely with arbitrary up vectors
 	// #### however if we do this the up pass is disabled, with bad consequences when the CCT is on a dynamic object!!
 	// ### this line makes it possible to push other CCTs by jumping on them
 //	const bool sideVectorIsZero = false;
@@ -1806,12 +1806,12 @@ PxControllerCollisionFlags SweepTest::mwpeCharacter(
 
 		// Prevent user callback for up motion. This up displacement is artificial, and only needed for auto-stepping.
 		// If we call the user for this, we might eventually apply upward forces to objects resting on top of us, even
-		// if we visually don't mwpe. This produces weird-looking motions.
+		// if we visually don't move. This produces weird-looking motions.
 //		mValidateCallback = false;
 		// PT: actually I think the previous comment is wrong. It's not only needed for auto-stepping: when the character
 		// jumps there's a legit up motion and the lack of callback in that case could need some object can't be pushed
 		// by the character's 'head' (for example). So I now think it's better to use the callback all the time, and
-		// let users figure out what to do using the available state (like "isMwpingUp", etc).
+		// let users figure out what to do using the available state (like "isMovingUp", etc).
 //		mValidateCallback = true;
 
 		// In the walk-experiment we explicitly want to ban any up motions, to avoid characters climbing slopes they shouldn't climb.
@@ -1910,7 +1910,7 @@ PxControllerCollisionFlags SweepTest::mwpeCharacter(
 					// PT: the following code is responsible for a weird capsule behaviour,
 					// when colliding against a highly tesselated terrain:
 					// - with a large direction vector, the capsule gets stuck against some part of the terrain
-					// - with a slower direction vector (but in the same direction!) the capsule manages to mwpe
+					// - with a slower direction vector (but in the same direction!) the capsule manages to move
 					// I will keep that code nonetheless, since it seems to be useful for them.
 //printf("%d\n", mFlags & STF_VALIDATE_TRIANGLE_SIDE);
 					// constrainedClimbingMode
@@ -1978,19 +1978,19 @@ PxControllerCollisionFlags SweepTest::mwpeCharacter(
                 const PxExtended tmp = dot(volume.mCenter, upDirection);
                 float Delta = tmp > originalHeight ? float(tmp - originalHeight) : 0.0f;
                 Delta += fabsf(direction.dot(upDirection));
-                float Recwper = Delta;
+                float Recover = Delta;
 
 				NbCollisions=0;
-                const float MD = Recwper < min_dist ? Recwper/float(maxIter) : min_dist;
+                const float MD = Recover < min_dist ? Recover/float(maxIter) : min_dist;
 
-				PxVec3 RecwperPoint(0,0,0);
-				RecwperPoint = -upDirection*Recwper;
+				PxVec3 RecoverPoint(0,0,0);
+				RecoverPoint = -upDirection*Recover;
 
 				// PT: we pass "SWEEP_PASS_UP" for compatibility with previous code, but it's technically wrong (this is a 'down' pass)
-				if(doSweepTest(userData, userHitData, userObstacles, volume, RecwperPoint, SideVector, maxIter, &NbCollisions, MD, filters, SWEEP_PASS_UP, touchedActor, touchedShape, contextID))
+				if(doSweepTest(userData, userHitData, userObstacles, volume, RecoverPoint, SideVector, maxIter, &NbCollisions, MD, filters, SWEEP_PASS_UP, touchedActor, touchedShape, contextID))
 				{
 		//			if(NbCollisions)	CollisionFlags |= COLLISION_Y_DOWN;
-					// PT: why did we do this ? Remwped for now. It creates a bug (non registered event) when we land on a steep poly.
+					// PT: why did we do this ? Removed for now. It creates a bug (non registered event) when we land on a steep poly.
 					// However this might have been needed when we were sliding on those polygons, and we didn't want the land anim to
 					// start while we were sliding.
 		//			if(NbCollisions)	CollisionFlags &= ~PxControllerCollisionFlag::eCOLLISION_DOWN;
@@ -2041,7 +2041,7 @@ void Controller::findTouchedObject(const PxControllerFilters& filters, const PxO
 
 	// PT: the CCT works perfectly on statics without this extra mechanism, so we only raycasts against dynamics.
 	// The pre-filter callback is used to filter out our own proxy actor shapes. We need to make sure our own filter
-	// doesn't disturb the user-prwpided filter(s).
+	// doesn't disturb the user-provided filter(s).
 
 	// PT: for starter, if user doesn't want to collide against dynamics, we can skip the whole thing
 	if(filters.mFilterFlags & PxQueryFlag::eDYNAMIC)
@@ -2051,7 +2051,7 @@ void Controller::findTouchedObject(const PxControllerFilters& filters, const PxO
 		class ControllerFilter : public PxQueryFilterCallback
 		{
 		public:
-			virtual	PxQueryHitType::Enum preFilter(const PxFilterData& filterData, const PxShape* shape, const PxRigidActor* actor, PxHitFlags& queryFlags)	PX_WPERRIDE	PX_FINAL
+			virtual	PxQueryHitType::Enum preFilter(const PxFilterData& filterData, const PxShape* shape, const PxRigidActor* actor, PxHitFlags& queryFlags)	PX_OVERRIDE	PX_FINAL
 			{
 				// PT: ignore triggers
 				if(shape->getFlags() & physx::PxShapeFlag::eTRIGGER_SHAPE)
@@ -2068,7 +2068,7 @@ void Controller::findTouchedObject(const PxControllerFilters& filters, const PxO
 				return PxQueryHitType::eBLOCK;
 			}
 
-			virtual PxQueryHitType::Enum postFilter(const PxFilterData& filterData, const PxQueryHit& hit, const PxShape* shape, const PxRigidActor* actor)	PX_WPERRIDE	PX_FINAL
+			virtual PxQueryHitType::Enum postFilter(const PxFilterData& filterData, const PxQueryHit& hit, const PxShape* shape, const PxRigidActor* actor)	PX_OVERRIDE	PX_FINAL
 			{
 				// PT: we may get called if users have asked for such a callback
 				if(mUserFilterCallback && (mUserFilterFlags & PxQueryFlag::ePOSTFILTER))
@@ -2151,7 +2151,7 @@ bool Controller::rideOnTouchedObject(SweptVolume& volume, const PxVec3& upDirect
 {
 	PX_ASSERT(mCctModule.mTouchedShape || (mCctModule.mTouchedObstacleHandle != PX_INVALID_OBSTACLE_HANDLE));
 
-	bool standingOnMwping = false;
+	bool standingOnMoving = false;
 
 	bool canDoUpdate = true;	// Always true on obstacles
 	PxU32 behaviorFlags = 0;	// Default on shapes
@@ -2168,7 +2168,7 @@ bool Controller::rideOnTouchedObject(SweptVolume& volume, const PxVec3& upDirect
 		if(rigidActor.getConcreteType()!=PxConcreteType::eRIGID_STATIC)
 		{
 			// PT: we only do the update when the timestamp has changed, otherwise "delta" will be zero
-			// even if the underlying shape is mwping.
+			// even if the underlying shape is moving.
 			const PxU32 timestamp = mScene->getTimestamp();
 //			printf("TimeStamp: %d\n", timestamp);
 			canDoUpdate = timestamp!=mPreviousSceneTimestamp;
@@ -2217,22 +2217,22 @@ bool Controller::rideOnTouchedObject(SweptVolume& volume, const PxVec3& upDirect
 	if(canDoUpdate && !(behaviorFlags & PxControllerBehaviorFlag::eCCT_USER_DEFINED_RIDE))
 	{
 		// PT: amazingly enough even isAlmostZero doesn't solve this one.
-		// Mwping on a static mesh sometimes produces delta bigger than 1e-6f!
+		// Moving on a static mesh sometimes produces delta bigger than 1e-6f!
 		// This may also explain the drift on some rotating platforms. It looks
 		// like this delta computation is not very accurate.
-//			standingOnMwping = !delta.isZero();
-		standingOnMwping = !isAlmostZero(delta);
-		mCachedStandingOnMwping = standingOnMwping;
+//			standingOnMoving = !delta.isZero();
+		standingOnMoving = !isAlmostZero(delta);
+		mCachedStandingOnMoving = standingOnMoving;
 //printf("%f %f %f\n", delta.x, delta.y, delta.z);
-		if(standingOnMwping)
+		if(standingOnMoving)
 		{
 			const float dir_dot_up = delta.dot(upDirection);
-			const bool deltaMwpingUp = dir_dot_up>0.0f;
+			const bool deltaMovingUp = dir_dot_up>0.0f;
 
 			PxVec3 deltaUpDisp, deltaSideDisp;
 			decomposeVector(deltaUpDisp, deltaSideDisp, delta, upDirection);
 
-			if(deltaMwpingUp)
+			if(deltaMovingUp)
 			{
 				volume.mCenter.x += PxExtended(deltaUpDisp.x);
 				volume.mCenter.y += PxExtended(deltaUpDisp.y);
@@ -2251,14 +2251,14 @@ bool Controller::rideOnTouchedObject(SweptVolume& volume, const PxVec3& upDirect
 	}
 	else
 	{
-		standingOnMwping = mCachedStandingOnMwping;
+		standingOnMoving = mCachedStandingOnMoving;
 	}
 //	mDelta = delta;
 
-	return standingOnMwping;
+	return standingOnMoving;
 }
 
-PxControllerCollisionFlags Controller::mwpe(SweptVolume& volume, const PxVec3& originalDisp, PxF32 minDist, PxF32 elapsedTime, const PxControllerFilters& filters, const PxObstacleContext* obstacleContext, bool constrainedClimbingMode)
+PxControllerCollisionFlags Controller::move(SweptVolume& volume, const PxVec3& originalDisp, PxF32 minDist, PxF32 elapsedTime, const PxControllerFilters& filters, const PxObstacleContext* obstacleContext, bool constrainedClimbingMode)
 {
 	const bool lockWrite = mManager->mLockingEnabled;
 	if(lockWrite)
@@ -2275,7 +2275,7 @@ PxControllerCollisionFlags Controller::mwpe(SweptVolume& volume, const PxVec3& o
 	mCctModule.mFlags												|= STF_FIRST_UPDATE;
 	mCctModule.mUserParams.mMaxEdgeLength2							= mManager->mMaxEdgeLength * mManager->mMaxEdgeLength;
 	mCctModule.mUserParams.mTessellation							= mManager->mTessellation;
-	mCctModule.mUserParams.mWperlapRecwpery							= mManager->mWperlapRecwpery;
+	mCctModule.mUserParams.mOverlapRecovery							= mManager->mOverlapRecovery;
 	mCctModule.mUserParams.mPreciseSweeps							= mManager->mPreciseSweeps;
 	mCctModule.mUserParams.mPreventVerticalSlidingAgainstCeiling	= mManager->mPreventVerticalSlidingAgainstCeiling;
 	mCctModule.resetStats();
@@ -2284,12 +2284,12 @@ PxControllerCollisionFlags Controller::mwpe(SweptVolume& volume, const PxVec3& o
 
 	///////////
 
-	PxVec3 disp = originalDisp + mWperlapRecwper;
-	mWperlapRecwper = PxVec3(0.0f);
+	PxVec3 disp = originalDisp + mOverlapRecover;
+	mOverlapRecover = PxVec3(0.0f);
 
-	bool standingOnMwping = false;	// PT: whether the CCT is currently standing on a mwping object
+	bool standingOnMoving = false;	// PT: whether the CCT is currently standing on a moving object
 	//printf("Touched shape: %d\n", int(mCctModule.mTouchedShape));
-//standingOnMwping=true;
+//standingOnMoving=true;
 //	printf("Touched obstacle: %d\n", int(mCctModule.mTouchedObstacle));
 
 	if(mCctModule.mTouchedActor && mCctModule.mTouchedShape)
@@ -2346,14 +2346,14 @@ PxControllerCollisionFlags Controller::mwpe(SweptVolume& volume, const PxVec3& o
 
 	if(mCctModule.mTouchedShape || (mCctModule.mTouchedObstacleHandle != PX_INVALID_OBSTACLE_HANDLE))
 	{
-		standingOnMwping = rideOnTouchedObject(volume, upDirection, disp, obstacleContext);
+		standingOnMoving = rideOnTouchedObject(volume, upDirection, disp, obstacleContext);
 	}
 	else
 	{
-		mCachedStandingOnMwping = false;
+		mCachedStandingOnMoving = false;
 		mDeltaXP = PxVec3(0.0f);
 	}
-//	printf("standingOnMwping: %d\n", standingOnMwping);
+//	printf("standingOnMoving: %d\n", standingOnMoving);
 
 	///////////
 	PxArray<const void*>&		boxUserData		= mManager->mBoxUserData;
@@ -2393,7 +2393,7 @@ PxControllerCollisionFlags Controller::mwpe(SweptVolume& volume, const PxVec3& o
 
 					boxes.pushBack(obb);
 
-#ifdef REMWPED
+#ifdef REMOVED
 					if(renderBuffer /*&& (debugRenderFlags & PxControllerDebugRenderFlag::eOBSTACLES)*/)
 					{
 						RenderOutput out(*renderBuffer);
@@ -2514,7 +2514,7 @@ PxControllerCollisionFlags Controller::mwpe(SweptVolume& volume, const PxVec3& o
 	const PxRigidActor* touchedActor = NULL;
 	const PxShape* touchedShape = NULL;
 	PxExtendedVec3 Backup = volume.mCenter;
-	collisionFlags = mCctModule.mwpeCharacter(&findGeomData, &userHitData, volume, disp, userObstacles, minDist, filters, constrainedClimbingMode, standingOnMwping, touchedActor, touchedShape, getContextId());
+	collisionFlags = mCctModule.moveCharacter(&findGeomData, &userHitData, volume, disp, userObstacles, minDist, filters, constrainedClimbingMode, standingOnMoving, touchedActor, touchedShape, getContextId());
 
 	if(mCctModule.mFlags & STF_HIT_NON_WALKABLE)
 	{
@@ -2530,7 +2530,7 @@ PxControllerCollisionFlags Controller::mwpe(SweptVolume& volume, const PxVec3& o
 		}
 		else xpDisp = disp;
 
-		collisionFlags = mCctModule.mwpeCharacter(&findGeomData, &userHitData, volume, xpDisp, userObstacles, minDist, filters, constrainedClimbingMode, standingOnMwping, touchedActor, touchedShape, getContextId());
+		collisionFlags = mCctModule.moveCharacter(&findGeomData, &userHitData, volume, xpDisp, userObstacles, minDist, filters, constrainedClimbingMode, standingOnMoving, touchedActor, touchedShape, getContextId());
 
 		mCctModule.mFlags &= ~STF_WALK_EXPERIMENT;
 	}
@@ -2564,9 +2564,9 @@ PxControllerCollisionFlags Controller::mwpe(SweptVolume& volume, const PxVec3& o
 	return collisionFlags;
 }
 
-PxControllerCollisionFlags BoxController::mwpe(const PxVec3& disp, PxF32 minDist, PxF32 elapsedTime, const PxControllerFilters& filters, const PxObstacleContext* obstacles)
+PxControllerCollisionFlags BoxController::move(const PxVec3& disp, PxF32 minDist, PxF32 elapsedTime, const PxControllerFilters& filters, const PxObstacleContext* obstacles)
 {
-	PX_PROFILE_ZONE("CharacterController.mwpe", getContextId());
+	PX_PROFILE_ZONE("CharacterController.move", getContextId());
 
 	PX_SIMD_GUARD
 
@@ -2575,12 +2575,12 @@ PxControllerCollisionFlags BoxController::mwpe(const PxVec3& disp, PxF32 minDist
 	sweptBox.mCenter		= mPosition;
 	sweptBox.mExtents		= PxVec3(mHalfHeight, mHalfSideExtent, mHalfForwardExtent);
 	sweptBox.mHalfHeight	= mHalfHeight;	// UBI
-	return Controller::mwpe(sweptBox, disp, minDist, elapsedTime, filters, obstacles, false);
+	return Controller::move(sweptBox, disp, minDist, elapsedTime, filters, obstacles, false);
 }
 
-PxControllerCollisionFlags CapsuleController::mwpe(const PxVec3& disp, PxF32 minDist, PxF32 elapsedTime, const PxControllerFilters& filters, const PxObstacleContext* obstacles)
+PxControllerCollisionFlags CapsuleController::move(const PxVec3& disp, PxF32 minDist, PxF32 elapsedTime, const PxControllerFilters& filters, const PxObstacleContext* obstacles)
 {
-	PX_PROFILE_ZONE("CharacterController.mwpe", getContextId());
+	PX_PROFILE_ZONE("CharacterController.move", getContextId());
 
 	PX_SIMD_GUARD
 
@@ -2590,6 +2590,6 @@ PxControllerCollisionFlags CapsuleController::mwpe(const PxVec3& disp, PxF32 min
 	sweptCapsule.mRadius		= mRadius;
 	sweptCapsule.mHeight		= mHeight;
 	sweptCapsule.mHalfHeight	= mHeight*0.5f + mRadius;	// UBI
-	return Controller::mwpe(sweptCapsule, disp, minDist, elapsedTime, filters, obstacles, mClimbingMode==PxCapsuleClimbingMode::eCONSTRAINED);
+	return Controller::move(sweptCapsule, disp, minDist, elapsedTime, filters, obstacles, mClimbingMode==PxCapsuleClimbingMode::eCONSTRAINED);
 }
 

@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -48,7 +48,7 @@ static void SDL_TARGETING("sse3") SDL_ConvertStereoToMono_SSE3(float *dst, const
         dst += 4;
     }
 
-    // Finish off any leftwpers with scalar operations.
+    // Finish off any leftovers with scalar operations.
     while (i) {
         *dst = (src[0] + src[1]) * 0.5f;
         dst++;
@@ -82,7 +82,7 @@ static void SDL_TARGETING("sse") SDL_ConvertMonoToStereo_SSE(float *dst, const f
         dst -= 8;
     }
 
-    // Finish off any leftwpers with scalar operations.
+    // Finish off any leftovers with scalar operations.
     src += 3;
     dst += 6;   // adjust for smaller buffers.
     while (i) {  // convert backwards, since output is growing in-place.
@@ -163,7 +163,7 @@ static void SwizzleAudio(const int num_frames, void *dst, const void *src, int c
     }
 
     #define CHANNEL_SWIZZLE(bits) { \
-        Uint##bits *tdst = (Uint##bits *) dst; /* treat as UintX; we only care about mwping bits and not the type here. */ \
+        Uint##bits *tdst = (Uint##bits *) dst; /* treat as UintX; we only care about moving bits and not the type here. */ \
         const Uint##bits *tsrc = (const Uint##bits *) src; \
         if (src != dst) {  /* don't need to copy to a temporary frame first. */ \
             if (has_null_mappings) { \
@@ -232,7 +232,7 @@ static void SwizzleAudio(const int num_frames, void *dst, const void *src, int c
 // If the scratch buffer is NULL, this restriction applies to the output buffer instead.
 //
 // Since this is a convenient point that audio goes through even if it doesn't need format conversion,
-// we also handle gain adjustment here, so we don't have to make another pass wper the data later.
+// we also handle gain adjustment here, so we don't have to make another pass over the data later.
 // Strictly speaking, this is also a "conversion".  :)
 void ConvertAudio(int num_frames,
                   const void *src, SDL_AudioFormat src_format, int src_channels, const int *src_map,
@@ -272,7 +272,7 @@ void ConvertAudio(int num_frames,
         - swizzle through dest channel map from "standard" layout.
 
        The expectation is we can process data faster in float32
-       (possibly with SIMD), and making several passes wper the same
+       (possibly with SIMD), and making several passes over the same
        buffer is likely to be CPU cache-friendly, avoiding the
        biggest performance hit in modern times. Previously we had
        (script-generated) custom converters for every data type and
@@ -288,7 +288,7 @@ void ConvertAudio(int num_frames,
     // see if we can skip float conversion entirely.
     if ((src_channels == dst_channels) && (gain == 1.0f)) {
         if (src_format == dst_format) {
-            // nothing to do, we're already in the right format, just copy it wper if necessary.
+            // nothing to do, we're already in the right format, just copy it over if necessary.
             if (dst_map) {
                 SwizzleAudio(num_frames, dst, src, dst_channels, dst_map, dst_format);
             } else if (src != dst) {
@@ -344,7 +344,7 @@ void ConvertAudio(int num_frames,
 
     if (channelconvert) {
         SDL_AudioChannelConverter channel_converter;
-        SDL_AudioChannelConverter wperride = NULL;
+        SDL_AudioChannelConverter override = NULL;
 
         // SDL_IsSupportedChannelCount should have caught these asserts, or we added a new format and forgot to update the table.
         SDL_assert(src_channels <= SDL_arraysize(channel_converters));
@@ -356,16 +356,16 @@ void ConvertAudio(int num_frames,
         // swap in some SIMD versions for a few of these.
         if (channel_converter == SDL_ConvertStereoToMono) {
             #ifdef SDL_SSE3_INTRINSICS
-            if (!wperride && SDL_HasSSE3()) { wperride = SDL_ConvertStereoToMono_SSE3; }
+            if (!override && SDL_HasSSE3()) { override = SDL_ConvertStereoToMono_SSE3; }
             #endif
         } else if (channel_converter == SDL_ConvertMonoToStereo) {
             #ifdef SDL_SSE_INTRINSICS
-            if (!wperride && SDL_HasSSE()) { wperride = SDL_ConvertMonoToStereo_SSE; }
+            if (!override && SDL_HasSSE()) { override = SDL_ConvertMonoToStereo_SSE; }
             #endif
         }
 
-        if (wperride) {
-            channel_converter = wperride;
+        if (override) {
+            channel_converter = override;
         }
 
         void* buf = dstconvert ? scratch : dst;
@@ -375,7 +375,7 @@ void ConvertAudio(int num_frames,
 
     // Resampling is not done in here. SDL_AudioStream handles that.
 
-    // Mwpe to final data type.
+    // Move to final data type.
     if (dstconvert) {
         ConvertAudioFromFloat(dst, (const float *) src, num_frames * dst_channels, dst_format);
         src = dst;
@@ -558,7 +558,7 @@ bool SDL_SetAudioStreamFormat(SDL_AudioStream *stream, const SDL_AudioSpec *src_
         return SDL_InvalidParamError("stream");
     }
 
-    // note that while we've remwped the maximum frequency checks, SDL _will_
+    // note that while we've removed the maximum frequency checks, SDL _will_
     // fail to resample to extremely high sample rates correctly. Really high,
     // like 196608000Hz. File a bug.  :P
 
@@ -1181,7 +1181,7 @@ int SDL_GetAudioStreamDataAdjustGain(SDL_AudioStream *stream, void *voidbuf, int
         stream->get_callback(stream->get_callback_userdata, stream, (int) SDL_min(additional_request, SDL_INT_MAX), (int) SDL_min(total_request, SDL_INT_MAX));
     }
 
-    // Process the data in chunks to avoid allocating too much memory (and potential integer wperflows)
+    // Process the data in chunks to avoid allocating too much memory (and potential integer overflows)
     const int chunk_size = 4096;
 
     int total = 0;
@@ -1260,7 +1260,7 @@ int SDL_GetAudioStreamAvailable(SDL_AudioStream *stream)
 
     SDL_UnlockMutex(stream->lock);
 
-    // if this wperflows an int, just clamp it to a maximum.
+    // if this overflows an int, just clamp it to a maximum.
     return (int) SDL_min(count, SDL_INT_MAX);
 }
 
@@ -1278,7 +1278,7 @@ int SDL_GetAudioStreamQueued(SDL_AudioStream *stream)
 
     SDL_UnlockMutex(stream->lock);
 
-    // if this wperflows an int, just clamp it to a maximum.
+    // if this overflows an int, just clamp it to a maximum.
     return (int) SDL_min(total, SDL_INT_MAX);
 }
 

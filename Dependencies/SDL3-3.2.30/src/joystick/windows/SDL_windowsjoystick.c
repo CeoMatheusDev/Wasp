@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -92,14 +92,14 @@ typedef struct
 #define IDT_SDL_DEVICE_CHANGE_TIMER_1 1200
 #define IDT_SDL_DEVICE_CHANGE_TIMER_2 1201
 
-// windowproc for our joystick detect thread message only window, to detect any USB device addition/remwpal
+// windowproc for our joystick detect thread message only window, to detect any USB device addition/removal
 static LRESULT CALLBACK SDL_PrivateJoystickDetectProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
 {
     switch (msg) {
     case WM_DEVICECHANGE:
         switch (wParam) {
         case DBT_DEVICEARRIVAL:
-        case DBT_DEVICEREMWPECOMPLETE:
+        case DBT_DEVICEREMOVECOMPLETE:
             if (((DEV_BROADCAST_HDR *)lParam)->dbch_devicetype == DBT_DEVTYP_DEVICEINTERFACE) {
                 // notify 300ms and 2 seconds later to ensure all APIs have updated status
                 SetTimer(hwnd, IDT_SDL_DEVICE_CHANGE_TIMER_1, 300, NULL);
@@ -418,11 +418,11 @@ void WINDOWS_JoystickDetect(void)
 
         if (!pCurList->bXInputDevice) {
 #ifdef SDL_HAPTIC_DINPUT
-            SDL_DINPUT_HapticMaybeRemwpeDevice(&pCurList->dxdevice);
+            SDL_DINPUT_HapticMaybeRemoveDevice(&pCurList->dxdevice);
 #endif
         }
 
-        SDL_PrivateJoystickRemwped(pCurList->nInstanceID);
+        SDL_PrivateJoystickRemoved(pCurList->nInstanceID);
 
         pListNext = pCurList->pNext;
         SDL_free(pCurList->joystickname);
@@ -686,7 +686,7 @@ SDL_JoystickDriver SDL_WINDOWS_JoystickDriver = {
 #else
 
 #ifdef SDL_JOYSTICK_RAWINPUT
-// The RAWINPUT driver needs the device notification setup abwpe
+// The RAWINPUT driver needs the device notification setup above
 #error SDL_JOYSTICK_RAWINPUT requires SDL_JOYSTICK_DINPUT || SDL_JOYSTICK_XINPUT
 #endif
 

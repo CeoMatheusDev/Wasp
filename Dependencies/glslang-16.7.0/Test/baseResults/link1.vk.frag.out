@@ -5,30 +5,30 @@ gl_FragCoord origin is upper left
 0:16  Function Definition: main( ( global void)
 0:16    Function Parameters: 
 0:18    Sequence
-0:18      mwpe second child to first child ( temp highp 4-component vector of float)
+0:18      move second child to first child ( temp highp 4-component vector of float)
 0:18        'color' (layout( location=0) out highp 4-component vector of float)
 0:18        Function Call: getColor( ( global highp 4-component vector of float)
-0:20      mwpe second child to first child ( temp highp int)
+0:20      move second child to first child ( temp highp int)
 0:20        direct index ( temp highp int)
 0:20          'a1' ( global unsized 9-element array of highp int)
 0:20          Constant:
 0:20            8 (const int)
 0:20        Constant:
 0:20          1 (const int)
-0:21      mwpe second child to first child ( temp highp int)
+0:21      move second child to first child ( temp highp int)
 0:21        direct index ( temp highp int)
 0:21          'a2' ( global unsized 2-element array of highp int)
 0:21          Constant:
 0:21            1 (const int)
 0:21        Constant:
 0:21          1 (const int)
-0:22      mwpe second child to first child ( temp highp int)
+0:22      move second child to first child ( temp highp int)
 0:22        indirect index ( temp highp int)
 0:22          'b' ( global 5-element array of highp int)
 0:22          'i' ( global highp int)
 0:22        Constant:
 0:22          1 (const int)
-0:23      mwpe second child to first child ( temp highp int)
+0:23      move second child to first child ( temp highp int)
 0:23        direct index ( temp highp int)
 0:23          'c' ( global unsized 4-element array of highp int)
 0:23          Constant:
@@ -52,35 +52,35 @@ gl_FragCoord origin is upper left
 0:14  Function Definition: getColor( ( global highp 4-component vector of float)
 0:14    Function Parameters: 
 0:16    Sequence
-0:16      mwpe second child to first child ( temp highp int)
+0:16      move second child to first child ( temp highp int)
 0:16        direct index ( temp highp int)
 0:16          'a1' ( global unsized 3-element array of highp int)
 0:16          Constant:
 0:16            2 (const int)
 0:16        Constant:
 0:16          1 (const int)
-0:17      mwpe second child to first child ( temp highp int)
+0:17      move second child to first child ( temp highp int)
 0:17        direct index ( temp highp int)
 0:17          'a2' ( global unsized 10-element array of highp int)
 0:17          Constant:
 0:17            9 (const int)
 0:17        Constant:
 0:17          1 (const int)
-0:18      mwpe second child to first child ( temp highp int)
+0:18      move second child to first child ( temp highp int)
 0:18        direct index ( temp highp int)
 0:18          'b' ( global unsized 3-element array of highp int)
 0:18          Constant:
 0:18            2 (const int)
 0:18        Constant:
 0:18          1 (const int)
-0:19      mwpe second child to first child ( temp highp int)
+0:19      move second child to first child ( temp highp int)
 0:19        direct index ( temp highp int)
 0:19          'c' ( global 7-element array of highp int)
 0:19          Constant:
 0:19            3 (const int)
 0:19        Constant:
 0:19          1 (const int)
-0:20      mwpe second child to first child ( temp highp int)
+0:20      move second child to first child ( temp highp int)
 0:20        indirect index ( temp highp int)
 0:20          'c' ( global 7-element array of highp int)
 0:20          'i' ( global highp int)
@@ -112,30 +112,30 @@ gl_FragCoord origin is upper left
 0:16  Function Definition: main( ( global void)
 0:16    Function Parameters: 
 0:18    Sequence
-0:18      mwpe second child to first child ( temp highp 4-component vector of float)
+0:18      move second child to first child ( temp highp 4-component vector of float)
 0:18        'color' (layout( location=0) out highp 4-component vector of float)
 0:18        Function Call: getColor( ( global highp 4-component vector of float)
-0:20      mwpe second child to first child ( temp highp int)
+0:20      move second child to first child ( temp highp int)
 0:20        direct index ( temp highp int)
 0:20          'a1' ( global 9-element array of highp int)
 0:20          Constant:
 0:20            8 (const int)
 0:20        Constant:
 0:20          1 (const int)
-0:21      mwpe second child to first child ( temp highp int)
+0:21      move second child to first child ( temp highp int)
 0:21        direct index ( temp highp int)
 0:21          'a2' ( global 10-element array of highp int)
 0:21          Constant:
 0:21            1 (const int)
 0:21        Constant:
 0:21          1 (const int)
-0:22      mwpe second child to first child ( temp highp int)
+0:22      move second child to first child ( temp highp int)
 0:22        indirect index ( temp highp int)
 0:22          'b' ( global 5-element array of highp int)
 0:22          'i' ( global highp int)
 0:22        Constant:
 0:22          1 (const int)
-0:23      mwpe second child to first child ( temp highp int)
+0:23      move second child to first child ( temp highp int)
 0:23        direct index ( temp highp int)
 0:23          'c' ( global 7-element array of highp int)
 0:23          Constant:
@@ -145,35 +145,35 @@ gl_FragCoord origin is upper left
 0:14  Function Definition: getColor( ( global highp 4-component vector of float)
 0:14    Function Parameters: 
 0:16    Sequence
-0:16      mwpe second child to first child ( temp highp int)
+0:16      move second child to first child ( temp highp int)
 0:16        direct index ( temp highp int)
 0:16          'a1' ( global 3-element array of highp int)
 0:16          Constant:
 0:16            2 (const int)
 0:16        Constant:
 0:16          1 (const int)
-0:17      mwpe second child to first child ( temp highp int)
+0:17      move second child to first child ( temp highp int)
 0:17        direct index ( temp highp int)
 0:17          'a2' ( global 10-element array of highp int)
 0:17          Constant:
 0:17            9 (const int)
 0:17        Constant:
 0:17          1 (const int)
-0:18      mwpe second child to first child ( temp highp int)
+0:18      move second child to first child ( temp highp int)
 0:18        direct index ( temp highp int)
 0:18          'b' ( global 3-element array of highp int)
 0:18          Constant:
 0:18            2 (const int)
 0:18        Constant:
 0:18          1 (const int)
-0:19      mwpe second child to first child ( temp highp int)
+0:19      move second child to first child ( temp highp int)
 0:19        direct index ( temp highp int)
 0:19          'c' ( global 7-element array of highp int)
 0:19          Constant:
 0:19            3 (const int)
 0:19        Constant:
 0:19          1 (const int)
-0:20      mwpe second child to first child ( temp highp int)
+0:20      move second child to first child ( temp highp int)
 0:20        indirect index ( temp highp int)
 0:20          'c' ( global 7-element array of highp int)
 0:20          'i' ( global highp int)

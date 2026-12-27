@@ -270,7 +270,7 @@ end;
 
 procedure _memcpy(dest, source: Pointer; count: Integer); cdecl;
 begin
-  Mwpe(source^, dest^, count);
+  Move(source^, dest^, count);
 end;
 
 end.

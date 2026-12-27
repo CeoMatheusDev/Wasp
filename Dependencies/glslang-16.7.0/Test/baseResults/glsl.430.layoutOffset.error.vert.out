@@ -8,7 +8,7 @@ ERROR: node is still EOpNull!
 0:11  Function Definition: main( ( global void)
 0:11    Function Parameters: 
 0:13    Sequence
-0:13      mwpe second child to first child ( temp 4-component vector of float)
+0:13      move second child to first child ( temp 4-component vector of float)
 0:13        'out_vs' ( smooth out 4-component vector of float)
 0:13        add ( temp 4-component vector of float)
 0:13          'in_vs' ( in 4-component vector of float)
@@ -32,7 +32,7 @@ ERROR: node is still EOpNull!
 0:11  Function Definition: main( ( global void)
 0:11    Function Parameters: 
 0:13    Sequence
-0:13      mwpe second child to first child ( temp 4-component vector of float)
+0:13      move second child to first child ( temp 4-component vector of float)
 0:13        'out_vs' ( smooth out 4-component vector of float)
 0:13        add ( temp 4-component vector of float)
 0:13          'in_vs' ( in 4-component vector of float)

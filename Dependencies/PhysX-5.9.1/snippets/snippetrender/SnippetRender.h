@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -51,7 +51,7 @@ namespace Snippets
 
 	void	enableVSync(bool vsync);
 
-	void	startRender(const Camera* camera, float nearClip = 1.0f, float farClip = 10000.0f, float fwp=60.0f, bool setupLighting=true);
+	void	startRender(const Camera* camera, float nearClip = 1.0f, float farClip = 10000.0f, float fov=60.0f, bool setupLighting=true);
 	void	finishRender();
 	void	print(const char* text);
 

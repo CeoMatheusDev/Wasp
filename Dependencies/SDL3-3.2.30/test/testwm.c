@@ -1,7 +1,7 @@
 /*
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -176,10 +176,10 @@ static void loop(void)
                         event.window.data2);
             }
         }
-        if (event.type == SDL_EVENT_WINDOW_MWPED) {
+        if (event.type == SDL_EVENT_WINDOW_MOVED) {
             SDL_Window *window = SDL_GetWindowFromEvent(&event);
             if (window) {
-                SDL_Log("Window %" SDL_PRIu32 " mwped to %" SDL_PRIs32 ",%" SDL_PRIs32 " (display %s)",
+                SDL_Log("Window %" SDL_PRIu32 " moved to %" SDL_PRIs32 ",%" SDL_PRIs32 " (display %s)",
                         event.window.windowID,
                         event.window.data1,
                         event.window.data2,

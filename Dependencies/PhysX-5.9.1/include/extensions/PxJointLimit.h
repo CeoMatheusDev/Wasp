@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -36,7 +36,7 @@ public:
 	as the solver enforces constraints on the other DOFs.
 
 	This limitation applies to both angular and linear limits, however it is generally most apparent with limited
-	angular DOFs. Disabling joint projection and increasing the solver iteration count may imprwpe this behavior 
+	angular DOFs. Disabling joint projection and increasing the solver iteration count may improve this behavior 
 	to some extent.
 
 	Also, combining soft joint limits with joint drives driving against those limits may affect stability.

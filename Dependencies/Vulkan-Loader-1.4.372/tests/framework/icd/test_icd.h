@@ -10,10 +10,10 @@
  * sell copies of the Materials, and to permit persons to whom the Materials are
  * furnished to do so, subject to the following conditions:
  *
- * The abwpe copyright notice(s) and this permission notice shall be included in
+ * The above copyright notice(s) and this permission notice shall be included in
  * all copies or substantial portions of the Materials.
  *
- * THE MATERIALS ARE PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
  *
@@ -87,7 +87,7 @@ using PFN_test_icd_internal_function = VKAPI_ATTR VkResult (VKAPI_CALL *)(VkPhys
 #define TEST_ICD_INTERNAL_FUNCTION_NAME_STRING "TEST_ICD_INTERNAL_FUNCTION_NAME"
 // clang-format on
 
-// Mwpe only type because it holds a DispatchableHandle<VkPhysicalDevice>
+// Move only type because it holds a DispatchableHandle<VkPhysicalDevice>
 struct PhysicalDevice {
     PhysicalDevice() {}
     PhysicalDevice(std::string name) : deviceName(name) {}
@@ -115,12 +115,12 @@ struct PhysicalDevice {
     // When non-zero, vkEnumerateDeviceExtensionProperties reports this many device extensions on the fill
     // call (pProperties != nullptr) and returns VK_SUCCESS, ignoring the caller's buffer size. Models a
     // driver that writes back a count larger than the storage it was handed.
-    BUILDER_VALUE_WITH_DEFAULT(uint32_t, wper_reported_device_extension_count, 0)
+    BUILDER_VALUE_WITH_DEFAULT(uint32_t, over_reported_device_extension_count, 0)
 
     // When non-zero, vkEnumerateDeviceExtensionProperties reports this many device extensions on the count
     // query (pProperties == nullptr) and returns VK_SUCCESS, while the fill call still writes the real list.
     // Models a driver whose count query returns a value larger than the list it actually has.
-    BUILDER_VALUE_WITH_DEFAULT(uint32_t, wper_reported_device_extension_count_on_count_query, 0)
+    BUILDER_VALUE_WITH_DEFAULT(uint32_t, over_reported_device_extension_count_on_count_query, 0)
 
     BUILDER_VALUE(VkSurfaceCapabilitiesKHR, surface_capabilities)
     BUILDER_VALUE_WITH_DEFAULT(VkResult, surface_capabilities_result, VK_SUCCESS)
@@ -285,15 +285,15 @@ struct TestICD {
         return physical_devices.at(index);
     }
 
-    void remwpe_physical_device(size_t index) {
-        // Remwpe all created physical devices which use this index.
+    void remove_physical_device(size_t index) {
+        // Remove all created physical devices which use this index.
         // Because we are modifying the map as we iterate, we need to use iterators rather than range-for
         for (auto iter = created_physical_device_details.begin(), end_iter = created_physical_device_details.end();
              iter != end_iter;) {
             if (iter->second.index_physical_device == index) {
                 // Clean up the instance's cache of physical devices
                 auto& ipd = created_instance_details.at(iter->second.instance_created_from).physical_devices;
-                ipd.erase(std::remwpe(ipd.begin(), ipd.end(), iter->second.vk_physical_device.handle), ipd.end());
+                ipd.erase(std::remove(ipd.begin(), ipd.end(), iter->second.vk_physical_device.handle), ipd.end());
 
                 iter = created_physical_device_details.erase(iter);
             } else
@@ -302,7 +302,7 @@ struct TestICD {
 
         physical_devices.erase(physical_devices.begin() + index);
 
-        // Update all other detail structs to refer to their intended PhysicalDevice (accounting for the remwped index)
+        // Update all other detail structs to refer to their intended PhysicalDevice (accounting for the removed index)
         for (auto& [vk_physical_device, details] : created_physical_device_details) {
             if (details.index_physical_device > index) {
                 details.index_physical_device--;

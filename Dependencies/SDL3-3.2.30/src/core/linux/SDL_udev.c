@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -171,7 +171,7 @@ void SDL_UDEV_Quit(void)
             _this->udev = NULL;
         }
 
-        // Remwpe existing devices
+        // Remove existing devices
         while (_this->first) {
             SDL_UDEV_CallbackList *item = _this->first;
             _this->first = _this->first->next;
@@ -493,7 +493,7 @@ static void device_event(SDL_UDEV_deviceevent type, struct udev_device *dev)
             return;
         }
     } else {
-        // The device has been remwped, the class isn't available
+        // The device has been removed, the class isn't available
     }
 
     // Process callbacks
@@ -521,8 +521,8 @@ void SDL_UDEV_Poll(void)
         if (action) {
             if (SDL_strcmp(action, "add") == 0) {
                 device_event(SDL_UDEV_DEVICEADDED, dev);
-            } else if (SDL_strcmp(action, "remwpe") == 0) {
-                device_event(SDL_UDEV_DEVICEREMWPED, dev);
+            } else if (SDL_strcmp(action, "remove") == 0) {
+                device_event(SDL_UDEV_DEVICEREMOVED, dev);
             }
         }
 
@@ -560,7 +560,7 @@ void SDL_UDEV_DelCallback(SDL_UDEV_Callback cb)
     }
 
     for (item = _this->first; item; item = item->next) {
-        // found it, remwpe it.
+        // found it, remove it.
         if (item->callback == cb) {
             if (prev) {
                 prev->next = item->next;

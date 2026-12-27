@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -36,19 +36,19 @@ public:
 	virtual ~PxgParticleBufferBase();
 
 	//PxsParticleBuffer
-	virtual PxVec4* getPositionInvMassesD() const PX_WPERRIDE PX_FINAL { return mPositionInvMassesD; }
-	virtual PxVec4* getVelocitiesD() const PX_WPERRIDE PX_FINAL { return mVelocitiesD; }
-	virtual PxU32* getPhasesD() const PX_WPERRIDE PX_FINAL { return mPhasesD; }
-	virtual PxVec4* getPositionInvMassesH() const PX_WPERRIDE PX_FINAL { return mPositionInvMassesH; }
-	virtual PxVec4* getVelocitiesH() const PX_WPERRIDE PX_FINAL { return mVelocitiesH; }
-	virtual PxU32* getPhasesH() const PX_WPERRIDE PX_FINAL { return mPhasesH; }
-	virtual void setNbActiveParticles(PxU32 nbActiveParticles) PX_WPERRIDE;
-	virtual PxU32 getNbActiveParticles() const PX_WPERRIDE PX_FINAL { return mNumActiveParticles; }
-	virtual PxU32 getMaxParticles() const PX_WPERRIDE PX_FINAL { return mMaxNumParticles; }
-	virtual PxU32 getFlatListStartIndex() const PX_WPERRIDE PX_FINAL { return mFlatListStartIndex; }
-	virtual void raiseFlags(PxParticleBufferFlag::Enum flags) PX_WPERRIDE PX_FINAL { mBufferFlags |= flags; }
-	virtual PxU32 getUniqueId() const PX_WPERRIDE PX_FINAL { return mUniqueId; }
-	virtual void allocHostBuffers() PX_WPERRIDE PX_FINAL;
+	virtual PxVec4* getPositionInvMassesD() const PX_OVERRIDE PX_FINAL { return mPositionInvMassesD; }
+	virtual PxVec4* getVelocitiesD() const PX_OVERRIDE PX_FINAL { return mVelocitiesD; }
+	virtual PxU32* getPhasesD() const PX_OVERRIDE PX_FINAL { return mPhasesD; }
+	virtual PxVec4* getPositionInvMassesH() const PX_OVERRIDE PX_FINAL { return mPositionInvMassesH; }
+	virtual PxVec4* getVelocitiesH() const PX_OVERRIDE PX_FINAL { return mVelocitiesH; }
+	virtual PxU32* getPhasesH() const PX_OVERRIDE PX_FINAL { return mPhasesH; }
+	virtual void setNbActiveParticles(PxU32 nbActiveParticles) PX_OVERRIDE;
+	virtual PxU32 getNbActiveParticles() const PX_OVERRIDE PX_FINAL { return mNumActiveParticles; }
+	virtual PxU32 getMaxParticles() const PX_OVERRIDE PX_FINAL { return mMaxNumParticles; }
+	virtual PxU32 getFlatListStartIndex() const PX_OVERRIDE PX_FINAL { return mFlatListStartIndex; }
+	virtual void raiseFlags(PxParticleBufferFlag::Enum flags) PX_OVERRIDE PX_FINAL { mBufferFlags |= flags; }
+	virtual PxU32 getUniqueId() const PX_OVERRIDE PX_FINAL { return mUniqueId; }
+	virtual void allocHostBuffers() PX_OVERRIDE PX_FINAL;
 	//~PxsParticleBuffer
 
 	void setFlatListStartIndex(PxU32 flatListStartIndex) { mFlatListStartIndex = flatListStartIndex; }
@@ -78,7 +78,7 @@ public:
 	virtual ~PxgParticleBuffer() {}
 
 	//PxsParticleBuffer
-	virtual void release() PX_WPERRIDE PX_FINAL { PX_DELETE_THIS; }
+	virtual void release() PX_OVERRIDE PX_FINAL { PX_DELETE_THIS; }
 	//~PxsParticleBuffer
 
 	void copyToHost(CUstream stream);
@@ -91,17 +91,17 @@ public:
 	virtual ~PxgParticleAndDiffuseBuffer();
 	
 	//PxsParticleAndDiffuseBuffer
-	virtual void release() PX_WPERRIDE PX_FINAL { PX_DELETE_THIS; }
-	virtual PxVec4* getDiffusePositionLifeTimeD() const PX_WPERRIDE PX_FINAL { return mDiffusePositionsLifeTimeD; }
-	virtual PxVec4* getDiffuseVelocitiesD() const PX_WPERRIDE PX_FINAL { return mDiffuseVelocitiesD; }
-	virtual PxU32 getNbActiveDiffuseParticles() const PX_WPERRIDE PX_FINAL
+	virtual void release() PX_OVERRIDE PX_FINAL { PX_DELETE_THIS; }
+	virtual PxVec4* getDiffusePositionLifeTimeD() const PX_OVERRIDE PX_FINAL { return mDiffusePositionsLifeTimeD; }
+	virtual PxVec4* getDiffuseVelocitiesD() const PX_OVERRIDE PX_FINAL { return mDiffuseVelocitiesD; }
+	virtual PxU32 getNbActiveDiffuseParticles() const PX_OVERRIDE PX_FINAL
 	{
 		return mNumActiveDiffuseParticlesH ? *mNumActiveDiffuseParticlesH : 0;
 	}
-	virtual void setMaxActiveDiffuseParticles(PxU32 maxActiveDiffuseParticles) PX_WPERRIDE PX_FINAL;
-	virtual PxU32 getMaxDiffuseParticles() const PX_WPERRIDE PX_FINAL { return mMaxNumDiffuseParticles; }
-	virtual void setDiffuseParticleParams(const PxDiffuseParticleParams& params) PX_WPERRIDE PX_FINAL;
-	virtual const PxDiffuseParticleParams& getDiffuseParticleParams() const PX_WPERRIDE PX_FINAL { return mParams; }
+	virtual void setMaxActiveDiffuseParticles(PxU32 maxActiveDiffuseParticles) PX_OVERRIDE PX_FINAL;
+	virtual PxU32 getMaxDiffuseParticles() const PX_OVERRIDE PX_FINAL { return mMaxNumDiffuseParticles; }
+	virtual void setDiffuseParticleParams(const PxDiffuseParticleParams& params) PX_OVERRIDE PX_FINAL;
+	virtual const PxDiffuseParticleParams& getDiffuseParticleParams() const PX_OVERRIDE PX_FINAL { return mParams; }
 	//~PxsParticleAndDiffuseBuffer
 
 	void copyToHost(CUstream stream);

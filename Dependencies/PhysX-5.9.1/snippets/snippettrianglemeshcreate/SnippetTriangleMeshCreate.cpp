@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -154,7 +154,7 @@ void createBV33TriangleMesh(PxU32 numVertices, const PxVec3* vertices, PxU32 num
 
 #if defined(PX_CHECKED) || defined(PX_DEBUG)
 	// If DISABLE_CLEAN_MESH is set, the mesh is not cleaned during the cooking. 
-	// We should check the validity of prwpided triangles in debug/checked builds though.
+	// We should check the validity of provided triangles in debug/checked builds though.
 	if (skipMeshCleanup)
 	{
 		PX_ASSERT(PxValidateTriangleMesh(params, meshDesc));
@@ -229,7 +229,7 @@ void createBV34TriangleMesh(PxU32 numVertices, const PxVec3* vertices, PxU32 num
 
 #if defined(PX_CHECKED) || defined(PX_DEBUG)
 	// If DISABLE_CLEAN_MESH is set, the mesh is not cleaned during the cooking. 
-	// We should check the validity of prwpided triangles in debug/checked builds though.
+	// We should check the validity of provided triangles in debug/checked builds though.
 	if (skipMeshCleanup)
 	{
 		PX_ASSERT(PxValidateTriangleMesh(params, meshDesc));

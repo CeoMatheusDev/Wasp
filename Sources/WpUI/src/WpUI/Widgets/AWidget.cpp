@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -46,21 +46,21 @@ WpUI::Internal::WidgetContainer * WpUI::Widgets::AWidget::GetParent()
 	return m_parent;
 }
 
-void WpUI::Widgets::AWidget::BeginDisableWperride()
+void WpUI::Widgets::AWidget::BeginDisableOverride()
 {
 	if (GImGui->CurrentItemFlags & ImGuiItemFlags_Disabled && neverDisabled)
 	{
-		ImGui::BeginDisabledWperrideReenable();
-		m_isInDisableWperrideScope = true;
+		ImGui::BeginDisabledOverrideReenable();
+		m_isInDisableOverrideScope = true;
 	}
 }
 
-void WpUI::Widgets::AWidget::EndDisableWperride()
+void WpUI::Widgets::AWidget::EndDisableOverride()
 {
-	if (m_isInDisableWperrideScope)
+	if (m_isInDisableOverrideScope)
 	{
-		ImGui::EndDisabledWperrideReenable();
-		m_isInDisableWperrideScope = false;
+		ImGui::EndDisabledOverrideReenable();
+		m_isInDisableOverrideScope = false;
 	}
 }
 
@@ -73,19 +73,19 @@ void WpUI::Widgets::AWidget::Draw()
 			ImGui::BeginDisabled();
 		}
 
-		BeginDisableWperride();
+		BeginDisableOverride();
 
 		_Draw_Impl();
 
 		if (!tooltip.empty())
 		{
-			if (ImGui::IsItemHwpered(ImGuiHwperedFlags_AllowWhenDisabled))
+			if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
 			{
 				ImGui::SetTooltip("%s", tooltip.c_str());
 			}
 		}
 
-		EndDisableWperride();
+		EndDisableOverride();
 
 		if (disabled)
 		{

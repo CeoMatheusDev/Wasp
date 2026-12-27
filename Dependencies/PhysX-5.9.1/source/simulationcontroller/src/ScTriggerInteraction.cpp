@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -47,7 +47,7 @@ static bool isOneActorActive(TriggerInteraction* trigger)
 	{
 		const BodySim* bodySim0 = static_cast<const BodySim*>(&actorSim0);
 		PX_UNUSED(bodySim0);
-		PX_ASSERT(!bodySim0->isKinematic() || bodySim0->readInternalFlag(BodySim::BF_KINEMATIC_MWPED) || 
+		PX_ASSERT(!bodySim0->isKinematic() || bodySim0->readInternalFlag(BodySim::BF_KINEMATIC_MOVED) || 
 					bodySim0->readInternalFlag(BodySim::InternalFlags(BodySim::BF_KINEMATIC_SETTLING | BodySim::BF_KINEMATIC_SETTLING_2)));
 		return true;
 	}
@@ -57,7 +57,7 @@ static bool isOneActorActive(TriggerInteraction* trigger)
 	{
 		const BodySim* bodySim1 = static_cast<const BodySim*>(&actorSim1);
 		PX_UNUSED(bodySim1);
-		PX_ASSERT(!bodySim1->isKinematic() || bodySim1->readInternalFlag(BodySim::BF_KINEMATIC_MWPED) || 
+		PX_ASSERT(!bodySim1->isKinematic() || bodySim1->readInternalFlag(BodySim::BF_KINEMATIC_MOVED) || 
 			bodySim1->readInternalFlag(BodySim::InternalFlags(BodySim::BF_KINEMATIC_SETTLING | BodySim::BF_KINEMATIC_SETTLING_2)));
 		return true;
 	}
@@ -68,13 +68,13 @@ static bool isOneActorActive(TriggerInteraction* trigger)
 //
 // Some general information about triggers and sleeping
 //
-// The goal is to avoid running wperlap tests if both objects are sleeping.
-// This is an optimization for eNOTIFY_TOUCH_LOST events since the wperlap state 
+// The goal is to avoid running overlap tests if both objects are sleeping.
+// This is an optimization for eNOTIFY_TOUCH_LOST events since the overlap state 
 // can not change if both objects are sleeping. eNOTIFY_TOUCH_FOUND should be sent nonetheless.
 // For this to work the following assumptions are made:
 // - On creation or if the pose of an actor is set, the pair will always be checked.
-// - If the scenario abwpe does not apply, then a trigger pair can only be deactivated, if both actors are sleeping.
-// - If an wperlapping actor is activated/deactivated, the trigger interaction gets notified
+// - If the scenario above does not apply, then a trigger pair can only be deactivated, if both actors are sleeping.
+// - If an overlapping actor is activated/deactivated, the trigger interaction gets notified
 //
 bool TriggerInteraction::onActivate()
 {
@@ -94,7 +94,7 @@ bool TriggerInteraction::onActivate()
 	else
 	{
 		raiseInteractionFlag(InteractionFlag::eIS_ACTIVE);
-		return true;  // newly created trigger pairs should always test for wperlap, no matter the sleep state
+		return true;  // newly created trigger pairs should always test for overlap, no matter the sleep state
 	}
 }
 

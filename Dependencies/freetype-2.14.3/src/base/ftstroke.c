@@ -315,7 +315,7 @@
     FT_UInt     max_points;
     FT_Vector*  points;
     FT_Byte*    tags;
-    FT_Bool     mwpable;  /* TRUE for ends of lineto borders */
+    FT_Bool     movable;  /* TRUE for ends of lineto borders */
     FT_Int      start;    /* index of current sub-path start point */
     FT_Memory   memory;
     FT_Bool     valid;
@@ -416,28 +416,28 @@
     }
 
     border->start   = -1;
-    border->mwpable = FALSE;
+    border->movable = FALSE;
   }
 
 
   static FT_Error
   ft_stroke_border_lineto( FT_StrokeBorder  border,
                            FT_Vector*       to,
-                           FT_Bool          mwpable )
+                           FT_Bool          movable )
   {
     FT_Error  error = FT_Err_Ok;
 
 
     FT_ASSERT( border->start >= 0 );
 
-    if ( border->mwpable )
+    if ( border->movable )
     {
-      /* mwpe last point */
+      /* move last point */
       border->points[border->num_points - 1] = *to;
     }
     else
     {
-      /* don't add zero-length lineto, but always add mwpeto */
+      /* don't add zero-length lineto, but always add moveto */
       if ( border->num_points > (FT_UInt)border->start                     &&
            FT_IS_SMALL( border->points[border->num_points - 1].x - to->x ) &&
            FT_IS_SMALL( border->points[border->num_points - 1].y - to->y ) )
@@ -457,7 +457,7 @@
         border->num_points += 1;
       }
     }
-    border->mwpable = mwpable;
+    border->movable = movable;
     return error;
   }
 
@@ -488,7 +488,7 @@
       border->num_points += 2;
     }
 
-    border->mwpable = FALSE;
+    border->movable = FALSE;
 
     return error;
   }
@@ -523,7 +523,7 @@
       border->num_points += 3;
     }
 
-    border->mwpable = FALSE;
+    border->movable = FALSE;
 
     return error;
   }
@@ -592,7 +592,7 @@
 
 
   static FT_Error
-  ft_stroke_border_mwpeto( FT_StrokeBorder  border,
+  ft_stroke_border_moveto( FT_StrokeBorder  border,
                            FT_Vector*       to )
   {
     /* close current open path if any ? */
@@ -600,7 +600,7 @@
       ft_stroke_border_close( border, FALSE );
 
     border->start = (FT_Int)border->num_points;
-    border->mwpable = FALSE;
+    border->movable = FALSE;
 
     return ft_stroke_border_lineto( border, to, FALSE );
   }
@@ -901,7 +901,7 @@
                                     radius,
                                     stroker->angle_in + rotate,
                                     total );
-    border->mwpable = FALSE;
+    border->movable = FALSE;
     return error;
   }
 
@@ -988,7 +988,7 @@
     /* Only intersect borders if between two lineto's and both */
     /* lines are long enough (line_length is zero for curves). */
     /* Also avoid U-turns of nearly 180 degree.                */
-    if ( !border->mwpable || line_length == 0  ||
+    if ( !border->movable || line_length == 0  ||
          theta > 0x59C000 || theta < -0x59C000 )
       intersect = FALSE;
     else
@@ -1013,7 +1013,7 @@
       delta.x += stroker->center.x;
       delta.y += stroker->center.y;
 
-      border->mwpable = FALSE;
+      border->movable = FALSE;
     }
     else
     {
@@ -1100,7 +1100,7 @@
           delta.x += stroker->center.x;
           delta.y += stroker->center.y;
 
-          border->mwpable = FALSE;
+          border->movable = FALSE;
           error = ft_stroke_border_lineto( border, &delta, FALSE );
         }
         else /* variable bevel or clipped miter */
@@ -1239,7 +1239,7 @@
     point.y = stroker->center.y + delta.y;
 
     border = stroker->borders;
-    error = ft_stroke_border_mwpeto( border, &point );
+    error = ft_stroke_border_moveto( border, &point );
     if ( error )
       goto Exit;
 
@@ -1247,7 +1247,7 @@
     point.y = stroker->center.y - delta.y;
 
     border++;
-    error = ft_stroke_border_mwpeto( border, &point );
+    error = ft_stroke_border_moveto( border, &point );
 
     /* save angle, position, and line length for last join */
     /* (line_length is zero for curves)                    */
@@ -1318,7 +1318,7 @@
       point.x = to->x + delta.x;
       point.y = to->y + delta.y;
 
-      /* the ends of lineto borders are mwpable */
+      /* the ends of lineto borders are movable */
       error = ft_stroke_border_lineto( border, &point, TRUE );
       if ( error )
         goto Exit;
@@ -1497,7 +1497,7 @@
               delta.y += start.y;
 
               /* circumnavigate the negative sector backwards */
-              border->mwpable = FALSE;
+              border->movable = FALSE;
               error = ft_stroke_border_lineto( border, &delta, FALSE );
               if ( error )
                 goto Exit;
@@ -1507,7 +1507,7 @@
               error = ft_stroke_border_conicto( border, &ctrl, &start );
               if ( error )
                 goto Exit;
-              /* and then mwpe to the endpoint */
+              /* and then move to the endpoint */
               error = ft_stroke_border_lineto( border, &end, FALSE );
               if ( error )
                 goto Exit;
@@ -1713,7 +1713,7 @@
               delta.y += start.y;
 
               /* circumnavigate the negative sector backwards */
-              border->mwpable = FALSE;
+              border->movable = FALSE;
               error = ft_stroke_border_lineto( border, &delta, FALSE );
               if ( error )
                 goto Exit;
@@ -1726,7 +1726,7 @@
                                                 &start );
               if ( error )
                 goto Exit;
-              /* and then mwpe to the endpoint */
+              /* and then move to the endpoint */
               error = ft_stroke_border_lineto( border, &end, FALSE );
               if ( error )
                 goto Exit;
@@ -1781,7 +1781,7 @@
     /* than the radius of curvature of a curve, to handle this case       */
     /* specially.  This is only required if bevel joins or butt caps may  */
     /* be created, because round & miter joins and round & square caps    */
-    /* cwper the negative sector created with wide strokes.               */
+    /* cover the negative sector created with wide strokes.               */
     stroker->handle_wide_strokes =
       FT_BOOL( stroker->line_join != FT_STROKER_LINEJOIN_ROUND  ||
                ( stroker->subpath_open                        &&
@@ -1851,8 +1851,8 @@
       left->num_points   = (FT_UInt)left->start;
       right->num_points += (FT_UInt)new_points;
 
-      right->mwpable = FALSE;
-      left->mwpable  = FALSE;
+      right->movable = FALSE;
+      left->movable  = FALSE;
     }
 
   Exit:

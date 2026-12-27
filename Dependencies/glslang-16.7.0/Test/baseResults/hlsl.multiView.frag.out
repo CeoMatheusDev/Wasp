@@ -19,10 +19,10 @@ gl_FragCoord origin is upper left
 0:3  Function Definition: main( ( temp void)
 0:3    Function Parameters: 
 0:?     Sequence
-0:3      mwpe second child to first child ( temp uint)
+0:3      move second child to first child ( temp uint)
 0:?         'ViewIndex' ( temp uint)
 0:?         'ViewIndex' ( flat in uint ViewIndex)
-0:3      mwpe second child to first child ( temp 4-component vector of float)
+0:3      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:3        Function Call: @main(u1; ( temp 4-component vector of float)
 0:?           'ViewIndex' ( temp uint)
@@ -54,10 +54,10 @@ gl_FragCoord origin is upper left
 0:3  Function Definition: main( ( temp void)
 0:3    Function Parameters: 
 0:?     Sequence
-0:3      mwpe second child to first child ( temp uint)
+0:3      move second child to first child ( temp uint)
 0:?         'ViewIndex' ( temp uint)
 0:?         'ViewIndex' ( flat in uint ViewIndex)
-0:3      mwpe second child to first child ( temp 4-component vector of float)
+0:3      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:3        Function Call: @main(u1; ( temp 4-component vector of float)
 0:?           'ViewIndex' ( temp uint)

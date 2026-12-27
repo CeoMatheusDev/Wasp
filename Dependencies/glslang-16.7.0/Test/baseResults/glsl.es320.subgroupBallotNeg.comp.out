@@ -12,7 +12,7 @@ ERROR: node is still EOpNull!
 0:14    Function Parameters: 
 0:16    Sequence
 0:16      Sequence
-0:16        mwpe second child to first child ( temp uint)
+0:16        move second child to first child ( temp uint)
 0:16          'invocation' ( temp uint)
 0:16          mod ( temp uint)
 0:16            add ( temp uint)
@@ -21,7 +21,7 @@ ERROR: node is still EOpNull!
 0:16            Constant:
 0:16              4 (const uint)
 0:18      Sequence
-0:18        mwpe second child to first child ( temp 4-component vector of uint)
+0:18        move second child to first child ( temp 4-component vector of uint)
 0:18          'relMask' ( temp 4-component vector of uint)
 0:21          add ( temp 4-component vector of uint)
 0:20            add ( temp 4-component vector of uint)
@@ -33,12 +33,12 @@ ERROR: node is still EOpNull!
 0:21              'gl_SubgroupLeMask' ( in 4-component vector of uint SubgroupLeMask)
 0:22            'gl_SubgroupLtMask' ( in 4-component vector of uint SubgroupLtMask)
 0:24      Sequence
-0:24        mwpe second child to first child ( temp 4-component vector of uint)
+0:24        move second child to first child ( temp 4-component vector of uint)
 0:24          'result' ( temp 4-component vector of uint)
 0:24          subgroupBallot ( global 4-component vector of uint)
 0:24            Constant:
 0:24              true (const bool)
-0:26      mwpe second child to first child ( temp uint)
+0:26      move second child to first child ( temp uint)
 0:26        direct index ( temp uint)
 0:26          u4: direct index for structure (layout( column_major shared) buffer 4-component vector of uint)
 0:26            direct index (layout( binding=0 column_major shared) temp block{layout( column_major shared) buffer 4-component vector of float f4, layout( column_major shared) buffer 4-component vector of int i4, layout( column_major shared) buffer 4-component vector of uint u4})
@@ -51,7 +51,7 @@ ERROR: node is still EOpNull!
 0:26            0 (const int)
 0:26        subgroupBallotBitCount ( global uint)
 0:26          'result' ( temp 4-component vector of uint)
-0:27      mwpe second child to first child ( temp uint)
+0:27      move second child to first child ( temp uint)
 0:27        direct index ( temp uint)
 0:27          u4: direct index for structure (layout( column_major shared) buffer 4-component vector of uint)
 0:27            direct index (layout( binding=0 column_major shared) temp block{layout( column_major shared) buffer 4-component vector of float f4, layout( column_major shared) buffer 4-component vector of int i4, layout( column_major shared) buffer 4-component vector of uint u4})
@@ -74,7 +74,7 @@ ERROR: node is still EOpNull!
 0:27          false case
 0:27          Constant:
 0:27            0 (const uint)
-0:28      mwpe second child to first child ( temp uint)
+0:28      move second child to first child ( temp uint)
 0:28        direct index ( temp uint)
 0:28          u4: direct index for structure (layout( column_major shared) buffer 4-component vector of uint)
 0:28            direct index (layout( binding=0 column_major shared) temp block{layout( column_major shared) buffer 4-component vector of float f4, layout( column_major shared) buffer 4-component vector of int i4, layout( column_major shared) buffer 4-component vector of uint u4})
@@ -90,7 +90,7 @@ ERROR: node is still EOpNull!
 0:28            'result' ( temp 4-component vector of uint)
 0:28          subgroupBallotExclusiveBitCount ( global uint)
 0:28            'result' ( temp 4-component vector of uint)
-0:29      mwpe second child to first child ( temp uint)
+0:29      move second child to first child ( temp uint)
 0:29        direct index ( temp uint)
 0:29          u4: direct index for structure (layout( column_major shared) buffer 4-component vector of uint)
 0:29            direct index (layout( binding=0 column_major shared) temp block{layout( column_major shared) buffer 4-component vector of float f4, layout( column_major shared) buffer 4-component vector of int i4, layout( column_major shared) buffer 4-component vector of uint u4})
@@ -106,7 +106,7 @@ ERROR: node is still EOpNull!
 0:29            'result' ( temp 4-component vector of uint)
 0:29          subgroupBallotFindMSB ( global uint)
 0:29            'result' ( temp 4-component vector of uint)
-0:31      mwpe second child to first child ( temp float)
+0:31      move second child to first child ( temp float)
 0:31        direct index ( temp float)
 0:31          f4: direct index for structure (layout( column_major shared) buffer 4-component vector of float)
 0:31            direct index (layout( binding=0 column_major shared) temp block{layout( column_major shared) buffer 4-component vector of float f4, layout( column_major shared) buffer 4-component vector of int i4, layout( column_major shared) buffer 4-component vector of uint u4})
@@ -149,7 +149,7 @@ ERROR: node is still EOpNull!
 0:14    Function Parameters: 
 0:16    Sequence
 0:16      Sequence
-0:16        mwpe second child to first child ( temp uint)
+0:16        move second child to first child ( temp uint)
 0:16          'invocation' ( temp uint)
 0:16          mod ( temp uint)
 0:16            add ( temp uint)
@@ -158,7 +158,7 @@ ERROR: node is still EOpNull!
 0:16            Constant:
 0:16              4 (const uint)
 0:18      Sequence
-0:18        mwpe second child to first child ( temp 4-component vector of uint)
+0:18        move second child to first child ( temp 4-component vector of uint)
 0:18          'relMask' ( temp 4-component vector of uint)
 0:21          add ( temp 4-component vector of uint)
 0:20            add ( temp 4-component vector of uint)
@@ -170,12 +170,12 @@ ERROR: node is still EOpNull!
 0:21              'gl_SubgroupLeMask' ( in 4-component vector of uint SubgroupLeMask)
 0:22            'gl_SubgroupLtMask' ( in 4-component vector of uint SubgroupLtMask)
 0:24      Sequence
-0:24        mwpe second child to first child ( temp 4-component vector of uint)
+0:24        move second child to first child ( temp 4-component vector of uint)
 0:24          'result' ( temp 4-component vector of uint)
 0:24          subgroupBallot ( global 4-component vector of uint)
 0:24            Constant:
 0:24              true (const bool)
-0:26      mwpe second child to first child ( temp uint)
+0:26      move second child to first child ( temp uint)
 0:26        direct index ( temp uint)
 0:26          u4: direct index for structure (layout( column_major shared) buffer 4-component vector of uint)
 0:26            direct index (layout( binding=0 column_major shared) temp block{layout( column_major shared) buffer 4-component vector of float f4, layout( column_major shared) buffer 4-component vector of int i4, layout( column_major shared) buffer 4-component vector of uint u4})
@@ -188,7 +188,7 @@ ERROR: node is still EOpNull!
 0:26            0 (const int)
 0:26        subgroupBallotBitCount ( global uint)
 0:26          'result' ( temp 4-component vector of uint)
-0:27      mwpe second child to first child ( temp uint)
+0:27      move second child to first child ( temp uint)
 0:27        direct index ( temp uint)
 0:27          u4: direct index for structure (layout( column_major shared) buffer 4-component vector of uint)
 0:27            direct index (layout( binding=0 column_major shared) temp block{layout( column_major shared) buffer 4-component vector of float f4, layout( column_major shared) buffer 4-component vector of int i4, layout( column_major shared) buffer 4-component vector of uint u4})
@@ -211,7 +211,7 @@ ERROR: node is still EOpNull!
 0:27          false case
 0:27          Constant:
 0:27            0 (const uint)
-0:28      mwpe second child to first child ( temp uint)
+0:28      move second child to first child ( temp uint)
 0:28        direct index ( temp uint)
 0:28          u4: direct index for structure (layout( column_major shared) buffer 4-component vector of uint)
 0:28            direct index (layout( binding=0 column_major shared) temp block{layout( column_major shared) buffer 4-component vector of float f4, layout( column_major shared) buffer 4-component vector of int i4, layout( column_major shared) buffer 4-component vector of uint u4})
@@ -227,7 +227,7 @@ ERROR: node is still EOpNull!
 0:28            'result' ( temp 4-component vector of uint)
 0:28          subgroupBallotExclusiveBitCount ( global uint)
 0:28            'result' ( temp 4-component vector of uint)
-0:29      mwpe second child to first child ( temp uint)
+0:29      move second child to first child ( temp uint)
 0:29        direct index ( temp uint)
 0:29          u4: direct index for structure (layout( column_major shared) buffer 4-component vector of uint)
 0:29            direct index (layout( binding=0 column_major shared) temp block{layout( column_major shared) buffer 4-component vector of float f4, layout( column_major shared) buffer 4-component vector of int i4, layout( column_major shared) buffer 4-component vector of uint u4})
@@ -243,7 +243,7 @@ ERROR: node is still EOpNull!
 0:29            'result' ( temp 4-component vector of uint)
 0:29          subgroupBallotFindMSB ( global uint)
 0:29            'result' ( temp 4-component vector of uint)
-0:31      mwpe second child to first child ( temp float)
+0:31      move second child to first child ( temp float)
 0:31        direct index ( temp float)
 0:31          f4: direct index for structure (layout( column_major shared) buffer 4-component vector of float)
 0:31            direct index (layout( binding=0 column_major shared) temp block{layout( column_major shared) buffer 4-component vector of float f4, layout( column_major shared) buffer 4-component vector of int i4, layout( column_major shared) buffer 4-component vector of uint u4})

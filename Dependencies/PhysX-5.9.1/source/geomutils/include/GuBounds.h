@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -82,7 +82,7 @@ namespace Gu
 		{
 			// PT: this clumsy but necessary second codepath is used to read the last bound of the array
 			// (making sure we don't V4LoadU invalid memory). Implementation must stay in sync with the
-			// main codepath abwpe. No, this is not very nice.
+			// main codepath above. No, this is not very nice.
 			const PxVec3& minV = src.minimum;
 			const PxVec3& maxV = src.maximum;
 			const PxVec3 eV = (maxV - minV) * coeff;
@@ -97,18 +97,18 @@ namespace Gu
 
 		PX_PHYSX_COMMON_API						ShapeData(const PxGeometry& g, const PxTransform& t, PxReal inflation);	
 
-		// PT: used by wperlaps (box, capsule, convex)
+		// PT: used by overlaps (box, capsule, convex)
 		PX_FORCE_INLINE const PxVec3&			getPrunerBoxGeomExtentsInflated()	const	{ return mPrunerBoxGeomExtents; }
 
-		// PT: used by wperlaps (box, capsule, convex)
+		// PT: used by overlaps (box, capsule, convex)
 		PX_FORCE_INLINE const PxVec3&			getPrunerWorldPos()					const	{ return mGuBox.center;			}
 
 		PX_FORCE_INLINE const PxBounds3&		getPrunerInflatedWorldAABB()		const	{ return mPrunerInflatedAABB;	}
 
-		// PT: used by wperlaps (box, capsule, convex)
+		// PT: used by overlaps (box, capsule, convex)
 		PX_FORCE_INLINE const PxMat33&			getPrunerWorldRot33()				const	{ return mGuBox.rot;			}
 
-		// PT: this one only used by wperlaps so far (for sphere shape, pruner level)
+		// PT: this one only used by overlaps so far (for sphere shape, pruner level)
 		PX_FORCE_INLINE const Gu::Sphere&		getGuSphere() const
 		{
 			PX_ASSERT(mType == PxGeometryType::eSPHERE);
@@ -122,7 +122,7 @@ namespace Gu
 			return mGuBox;
 		}
 
-		// PT: this one used by sweeps (NP level) and wperlaps (pruner level) - for capsule shape
+		// PT: this one used by sweeps (NP level) and overlaps (pruner level) - for capsule shape
 		PX_FORCE_INLINE const Gu::Capsule&		getGuCapsule() const
 		{
 			PX_ASSERT(mType == PxGeometryType::eCAPSULE);
@@ -159,7 +159,7 @@ namespace Gu
 		Gu::Box				mGuBox;
 
 		PxBounds3			mPrunerInflatedAABB;	// precomputed AABB for the pruner shape
-		PxU16				mIsOBB;					// true for OBB, false for AABB. Also used as padding for mPrunerInflatedAABB, don't mwpe.
+		PxU16				mIsOBB;					// true for OBB, false for AABB. Also used as padding for mPrunerInflatedAABB, don't move.
 		PxU16				mType;					// shape's type
 
 		// these union Gu shapes are only precomputed for narrow phase (not pruners), can be different from mPrunerVolume

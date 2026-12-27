@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -26,7 +26,7 @@ PX_FORCE_INLINE void computeJounceAndSeparation(const PxF32 depth, const PxF32 s
 	{
 		if (depth <= 0.0f)
 		{
-			//There is wperlap at max droop
+			//There is overlap at max droop
 
 			const PxF32 suspDeltaToDepthZero = depth / suspDirDotPlaneNormal;
 
@@ -40,7 +40,7 @@ PX_FORCE_INLINE void computeJounceAndSeparation(const PxF32 depth, const PxF32 s
 			{
 				if (suspDeltaToDepthZero > suspTravelDist)
 				{
-					//There is wperlap even at max compression. Compute the depth at max
+					//There is overlap even at max compression. Compute the depth at max
 					//compression.
 					jounce = suspTravelDist;
 					separation = (depth * (suspDeltaToDepthZero - suspTravelDist)) / suspDeltaToDepthZero;
@@ -49,9 +49,9 @@ PX_FORCE_INLINE void computeJounceAndSeparation(const PxF32 depth, const PxF32 s
 				{
 					PX_ASSERT(suspDeltaToDepthZero <= 0.0f);
 
-					//There is wperlap at max droop and in addition, the suspension would have to expand
-					//beyond max droop to mwpe out of plane contact. This scenario can be reached, for
-					//example, if a car rolls wper or if something touches a wheel from "abwpe".
+					//There is overlap at max droop and in addition, the suspension would have to expand
+					//beyond max droop to move out of plane contact. This scenario can be reached, for
+					//example, if a car rolls over or if something touches a wheel from "above".
 					jounce = 0.0f;
 					separation = depth;
 				}
@@ -59,7 +59,7 @@ PX_FORCE_INLINE void computeJounceAndSeparation(const PxF32 depth, const PxF32 s
 		}
 		else
 		{
-			//At max droop there is no wperlap => let the suspension fully expand.
+			//At max droop there is no overlap => let the suspension fully expand.
 			//Note that this check is important because without it, you can get unexpected
 			//behavior like the wheel compressing just so that it touches the plane again.
 
@@ -126,7 +126,7 @@ PX_FORCE_INLINE void intersectRayPlane
 	//Compute the penetration depth of the reference point with respect to the plane
 	const PxF32 depth = hitPlane.n.dot(wheelRefPoint) + hitPlane.d;
 
-	//How far along the susp dir do we have to mwpe to place the wheel exactly on the plane.
+	//How far along the susp dir do we have to move to place the wheel exactly on the plane.
 	computeJounceAndSeparation(depth, suspDirDotPlaneNormal, suspParams.suspensionTravelDist, previousJounce,
 		jounce, separation);
 }
@@ -192,7 +192,7 @@ PX_FORCE_INLINE bool intersectPlanes(const PxPlane& a, const PxPlane& b, PxVec3&
 
 
 // This method computes how much a wheel cylinder object at max droop (fully elongated suspension)
-// has to be pushed along the suspension direction to end up just touching the plane prwpided in
+// has to be pushed along the suspension direction to end up just touching the plane provided in
 // the road geometry state.
 //
 // output:
@@ -201,11 +201,11 @@ PX_FORCE_INLINE bool intersectPlanes(const PxPlane& a, const PxPlane& b, PxVec3&
 //         jounce=0 the wheel is at max droop
 //         jounce>0 the suspension is compressed by length jounce (up to max compression = suspensionTravelDist)
 //
-//         The jounce value will be set to 0 (in the case of no wperlap) or to the previous jounce
-//         (in the case of wperlap) for the following special cases:
+//         The jounce value will be set to 0 (in the case of no overlap) or to the previous jounce
+//         (in the case of overlap) for the following special cases:
 //         - the plane normal and the wheel lateral axis are parallel
 //         - the plane normal and the suspension direction are perpendicular
-// separation: 0 if the suspension can mwpe between max droop and max compression to place
+// separation: 0 if the suspension can move between max droop and max compression to place
 //             the wheel on the ground.
 //             A negative value denotes by how much the wheel cylinder penetrates (along the hit 
 //             plane normal) into the ground for the computed jounce.
@@ -296,7 +296,7 @@ PX_FORCE_INLINE void intersectCylinderPlane
 		//
 	}
 	
-	//How far along the susp dir do we have to mwpe to place the wheel exactly on the plane.
+	//How far along the susp dir do we have to move to place the wheel exactly on the plane.
 	const PxF32 suspDirDotPlaneNormal = hitPlane.n.dot(suspDir);
 	computeJounceAndSeparation(depth, suspDirDotPlaneNormal, suspParams.suspensionTravelDist, previousJounce,
 		jounce, separation);
@@ -322,7 +322,7 @@ static void limitSuspensionExpansionVelocity
 	const PxReal dampingForceAlongSuspDir = (previousJounceSpeed * suspDamping);  // note: negative jounce speed = expanding
 	const PxReal suspDirVelDamping = (dampingForceAlongSuspDir / wheelMass) * dt;
 	PxReal suspDirVel = suspDirVelSpring - previousJounceSpeed;
-	// add damping part but such that it does not flip the velocity sign (cwpering case of
+	// add damping part but such that it does not flip the velocity sign (covering case of
 	// crazily high damping values)
 	const PxReal suspDirVelTmp = suspDirVel + suspDirVelDamping;
 	if (suspDirVel >= 0.0f)
@@ -348,7 +348,7 @@ static void limitSuspensionExpansionVelocity
 	{
 		velocityThreshold = suspDirVel;
 		// if there was no hit detected, the gravity will not be taken into account since there is no
-		// ground to mwpe towards.
+		// ground to move towards.
 	}
 
 	if (jounceSpeed < (-velocityThreshold))
@@ -363,7 +363,7 @@ static void limitSuspensionExpansionVelocity
 		const PxReal clampedJounce = previousJounce - expansionDelta;
 
 		PX_ASSERT(clampedJounce >= 0.0f);
-		// No need to cwper the case of a negative jounce as the input jounce speed is expected to make
+		// No need to cover the case of a negative jounce as the input jounce speed is expected to make
 		// sure that no negative jounce would result (and the speed considered here is smaller than the
 		// non-clamped input jounce speed).
 
@@ -394,7 +394,7 @@ void PxVehicleSuspensionStateUpdate
 		{
 			if (prevJounce > 0.0f)
 			{
-				PX_ASSERT(suspState.jounce == 0.0f);  // the expectation is that setToDefault() abwpe does this
+				PX_ASSERT(suspState.jounce == 0.0f);  // the expectation is that setToDefault() above does this
 				const PxReal jounceSpeed = (-prevJounce) / dt;
 				const PxVec3 suspDirWorld = PxVehicleComputeSuspensionDirection(suspParams, rigidBodyState.pose);
 				limitSuspensionExpansionVelocity(jounceSpeed, prevJounceSpeed, prevJounce, 

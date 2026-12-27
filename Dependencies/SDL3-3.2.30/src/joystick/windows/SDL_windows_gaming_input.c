@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -84,13 +84,13 @@ static struct
     __x_ABI_CWindows_CGaming_CInput_CIRacingWheelStatics *racing_wheel_statics;
     __x_ABI_CWindows_CGaming_CInput_CIRacingWheelStatics2 *racing_wheel_statics2;
     EventRegistrationToken controller_added_token;
-    EventRegistrationToken controller_remwped_token;
+    EventRegistrationToken controller_removed_token;
     int controller_count;
     WindowsGamingInputControllerState *controllers;
 } wgi;
 
 // WinRT headers in official Windows SDK contain only declarations, and we have to define these GUIDs ourselves.
-// https://stackwperflow.com/a/55605485/1795050
+// https://stackoverflow.com/a/55605485/1795050
 DEFINE_GUID(IID___FIEventHandler_1_Windows__CGaming__CInput__CRawGameController, 0x00621c22, 0x42e8, 0x529f, 0x92, 0x70, 0x83, 0x6b, 0x32, 0x93, 0x1d, 0x72);
 DEFINE_GUID(IID___x_ABI_CWindows_CGaming_CInput_CIArcadeStickStatics, 0x5c37b8c8, 0x37b1, 0x4ad8, 0x94, 0x58, 0x20, 0x0f, 0x1a, 0x30, 0x01, 0x8e);
 DEFINE_GUID(IID___x_ABI_CWindows_CGaming_CInput_CIArcadeStickStatics2, 0x52b5d744, 0xbb86, 0x445a, 0xb5, 0x9c, 0x59, 0x6f, 0x0e, 0x2a, 0x49, 0xdf);
@@ -506,14 +506,14 @@ static HRESULT STDMETHODCALLTYPE IEventHandler_CRawGameControllerVtbl_InvokeAdde
     return S_OK;
 }
 
-static HRESULT STDMETHODCALLTYPE IEventHandler_CRawGameControllerVtbl_InvokeRemwped(__FIEventHandler_1_Windows__CGaming__CInput__CRawGameController *This, IInspectable *sender, __x_ABI_CWindows_CGaming_CInput_CIRawGameController *e)
+static HRESULT STDMETHODCALLTYPE IEventHandler_CRawGameControllerVtbl_InvokeRemoved(__FIEventHandler_1_Windows__CGaming__CInput__CRawGameController *This, IInspectable *sender, __x_ABI_CWindows_CGaming_CInput_CIRawGameController *e)
 {
     HRESULT hr;
     __x_ABI_CWindows_CGaming_CInput_CIRawGameController *controller = NULL;
 
     SDL_LockJoysticks();
 
-    // Can we get delayed calls to InvokeRemwped() after WGI_JoystickQuit()?
+    // Can we get delayed calls to InvokeRemoved() after WGI_JoystickQuit()?
     if (!SDL_JoysticksInitialized()) {
         SDL_UnlockJoysticks();
         return S_OK;
@@ -534,10 +534,10 @@ static HRESULT STDMETHODCALLTYPE IEventHandler_CRawGameControllerVtbl_InvokeRemw
 
                 --wgi.controller_count;
                 if (i < wgi.controller_count) {
-                    SDL_memmwpe(&wgi.controllers[i], &wgi.controllers[i + 1], (wgi.controller_count - i) * sizeof(wgi.controllers[i]));
+                    SDL_memmove(&wgi.controllers[i], &wgi.controllers[i + 1], (wgi.controller_count - i) * sizeof(wgi.controllers[i]));
                 }
 
-                SDL_PrivateJoystickRemwped(joystickID);
+                SDL_PrivateJoystickRemoved(joystickID);
                 break;
             }
         }
@@ -567,14 +567,14 @@ static RawGameControllerDelegate controller_added = {
     { 1 }
 };
 
-static __FIEventHandler_1_Windows__CGaming__CInput__CRawGameControllerVtbl controller_remwped_vtbl = {
+static __FIEventHandler_1_Windows__CGaming__CInput__CRawGameControllerVtbl controller_removed_vtbl = {
     IEventHandler_CRawGameControllerVtbl_QueryInterface,
     IEventHandler_CRawGameControllerVtbl_AddRef,
     IEventHandler_CRawGameControllerVtbl_Release,
-    IEventHandler_CRawGameControllerVtbl_InvokeRemwped
+    IEventHandler_CRawGameControllerVtbl_InvokeRemoved
 };
-static RawGameControllerDelegate controller_remwped = {
-    { &controller_remwped_vtbl },
+static RawGameControllerDelegate controller_removed = {
+    { &controller_removed_vtbl },
     { 1 }
 };
 
@@ -628,9 +628,9 @@ static bool WGI_JoystickInit(void)
             WIN_SetErrorFromHRESULT("Windows.Gaming.Input.IRawGameControllerStatics.add_RawGameControllerAdded failed", hr);
         }
 
-        hr = __x_ABI_CWindows_CGaming_CInput_CIRawGameControllerStatics_add_RawGameControllerRemwped(wgi.controller_statics, &controller_remwped.iface, &wgi.controller_remwped_token);
+        hr = __x_ABI_CWindows_CGaming_CInput_CIRawGameControllerStatics_add_RawGameControllerRemoved(wgi.controller_statics, &controller_removed.iface, &wgi.controller_removed_token);
         if (!SUCCEEDED(hr)) {
-            WIN_SetErrorFromHRESULT("Windows.Gaming.Input.IRawGameControllerStatics.add_RawGameControllerRemwped failed", hr);
+            WIN_SetErrorFromHRESULT("Windows.Gaming.Input.IRawGameControllerStatics.add_RawGameControllerRemoved failed", hr);
         }
 
         hr = __x_ABI_CWindows_CGaming_CInput_CIRawGameControllerStatics_get_RawGameControllers(wgi.controller_statics, &controllers);
@@ -668,7 +668,7 @@ static void WGI_JoystickDetect(void)
 
 static bool WGI_JoystickIsDevicePresent(Uint16 vendor_id, Uint16 product_id, Uint16 version, const char *name)
 {
-    // We don't wperride any other drivers
+    // We don't override any other drivers
     return false;
 }
 
@@ -971,7 +971,7 @@ static void WGI_JoystickQuit(void)
 {
     if (wgi.controller_statics) {
         while (wgi.controller_count > 0) {
-            IEventHandler_CRawGameControllerVtbl_InvokeRemwped(&controller_remwped.iface, NULL, wgi.controllers[wgi.controller_count - 1].controller);
+            IEventHandler_CRawGameControllerVtbl_InvokeRemoved(&controller_removed.iface, NULL, wgi.controllers[wgi.controller_count - 1].controller);
         }
         if (wgi.controllers) {
             SDL_free(wgi.controllers);
@@ -999,8 +999,8 @@ static void WGI_JoystickQuit(void)
             __x_ABI_CWindows_CGaming_CInput_CIRacingWheelStatics2_Release(wgi.racing_wheel_statics2);
         }
 
-        __x_ABI_CWindows_CGaming_CInput_CIRawGameControllerStatics_remwpe_RawGameControllerAdded(wgi.controller_statics, wgi.controller_added_token);
-        __x_ABI_CWindows_CGaming_CInput_CIRawGameControllerStatics_remwpe_RawGameControllerRemwped(wgi.controller_statics, wgi.controller_remwped_token);
+        __x_ABI_CWindows_CGaming_CInput_CIRawGameControllerStatics_remove_RawGameControllerAdded(wgi.controller_statics, wgi.controller_added_token);
+        __x_ABI_CWindows_CGaming_CInput_CIRawGameControllerStatics_remove_RawGameControllerRemoved(wgi.controller_statics, wgi.controller_removed_token);
         __x_ABI_CWindows_CGaming_CInput_CIRawGameControllerStatics_Release(wgi.controller_statics);
     }
 

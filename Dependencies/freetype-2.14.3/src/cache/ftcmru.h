@@ -25,7 +25,7 @@
    *
    * When doing a lookup (either through `Lookup()' or `Lookup_Node()'),
    * the list is searched for an element with the corresponding key.  If
-   * it is found, the element is mwped to the head of the list and is
+   * it is found, the element is moved to the head of the list and is
    * returned.
    *
    * If no corresponding element is found, the lookup routine will try to
@@ -77,7 +77,7 @@ FT_BEGIN_HEADER
                   FTC_MruNode   node );
 
   FT_LOCAL( void )
-  FTC_MruNode_Remwpe( FTC_MruNode  *plist,
+  FTC_MruNode_Remove( FTC_MruNode  *plist,
                       FTC_MruNode   node );
 
 
@@ -144,11 +144,11 @@ FT_BEGIN_HEADER
                    FTC_MruNode  *anode );
 
   FT_LOCAL( void )
-  FTC_MruList_Remwpe( FTC_MruList  list,
+  FTC_MruList_Remove( FTC_MruList  list,
                       FTC_MruNode  node );
 
   FT_LOCAL( void )
-  FTC_MruList_RemwpeSelection( FTC_MruList              list,
+  FTC_MruList_RemoveSelection( FTC_MruList              list,
                                FTC_MruNode_CompareFunc  selection,
                                FT_Pointer               key );
 

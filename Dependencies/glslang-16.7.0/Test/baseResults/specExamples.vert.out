@@ -69,7 +69,7 @@ ERROR: node is still EOpNull!
 0:146      'h' ( in float)
 0:148    Sequence
 0:148      Sequence
-0:148        mwpe second child to first child ( temp float)
+0:148        move second child to first child ( temp float)
 0:148          'result' ( noContraction temp float)
 0:148          add ( temp float)
 0:148            component-wise multiply ( temp float)
@@ -86,7 +86,7 @@ ERROR: node is still EOpNull!
 0:153      'j' ( in float)
 0:153      'k' ( noContraction out float)
 0:155    Sequence
-0:155      mwpe second child to first child ( temp float)
+0:155      move second child to first child ( temp float)
 0:155        'k' ( noContraction out float)
 0:155        add ( temp float)
 0:155          component-wise multiply ( temp float)
@@ -97,20 +97,20 @@ ERROR: node is still EOpNull!
 0:158    Function Parameters: 
 0:160    Sequence
 0:160      Sequence
-0:160        mwpe second child to first child ( temp 3-component vector of float)
+0:160        move second child to first child ( temp 3-component vector of float)
 0:160          'r' ( temp 3-component vector of float)
 0:160          Construct vec3 ( temp 3-component vector of float)
 0:160            component-wise multiply ( temp 4-component vector of float)
 0:160              'a' ( in 4-component vector of float)
 0:160              'b' ( in 4-component vector of float)
 0:161      Sequence
-0:161        mwpe second child to first child ( temp 3-component vector of float)
+0:161        move second child to first child ( temp 3-component vector of float)
 0:161          's' ( temp 3-component vector of float)
 0:161          Construct vec3 ( temp 3-component vector of float)
 0:161            component-wise multiply ( temp 4-component vector of float)
 0:161              'c' ( in 4-component vector of float)
 0:161              'd' ( in 4-component vector of float)
-0:162      mwpe second child to first child ( temp 3-component vector of float)
+0:162      move second child to first child ( temp 3-component vector of float)
 0:162        vector swizzle ( noContraction temp 3-component vector of float)
 0:162          'v' ( noContraction smooth out 4-component vector of float)
 0:162          Sequence
@@ -123,7 +123,7 @@ ERROR: node is still EOpNull!
 0:162        add ( temp 3-component vector of float)
 0:162          'r' ( temp 3-component vector of float)
 0:162          's' ( temp 3-component vector of float)
-0:163      mwpe second child to first child ( temp float)
+0:163      move second child to first child ( temp float)
 0:163        direct index ( noContraction temp float)
 0:163          'v' ( noContraction smooth out 4-component vector of float)
 0:163          Constant:
@@ -147,7 +147,7 @@ ERROR: node is still EOpNull!
 0:163              'd' ( in 4-component vector of float)
 0:163              Constant:
 0:163                3 (const int)
-0:164      mwpe second child to first child ( temp float)
+0:164      move second child to first child ( temp float)
 0:164        direct index ( noContraction temp float)
 0:164          'v' ( noContraction smooth out 4-component vector of float)
 0:164          Constant:
@@ -169,7 +169,7 @@ ERROR: node is still EOpNull!
 0:164            'd' ( in 4-component vector of float)
 0:164            Constant:
 0:164              0 (const int)
-0:166      mwpe second child to first child ( temp float)
+0:166      move second child to first child ( temp float)
 0:166        direct index ( noContraction temp float)
 0:166          'v' ( noContraction smooth out 4-component vector of float)
 0:166          Constant:
@@ -220,7 +220,7 @@ ERROR: node is still EOpNull!
 0:170        'img2' (layout( rgba32f) coherent uniform image2D)
 0:?       Sequence
 0:178        Sequence
-0:178          mwpe second child to first child ( temp structure{ temp float intensity,  temp 3-component vector of float position})
+0:178          move second child to first child ( temp structure{ temp float intensity,  temp 3-component vector of float position})
 0:178            'lightVar' ( temp structure{ temp float intensity,  temp 3-component vector of float position})
 0:178            Constant:
 0:178              3.000000
@@ -229,7 +229,7 @@ ERROR: node is still EOpNull!
 0:178              3.000000
 0:?       Sequence
 0:185        Sequence
-0:185          mwpe second child to first child ( temp 5-element array of float)
+0:185          move second child to first child ( temp 5-element array of float)
 0:185            'a' ( temp 5-element array of float)
 0:185            Construct float ( temp 5-element array of float)
 0:185              'g' ( temp float)
@@ -239,7 +239,7 @@ ERROR: node is still EOpNull!
 0:185              Constant:
 0:185                2.300000
 0:185              'g' ( temp float)
-0:188        mwpe second child to first child ( temp 3-element array of float)
+0:188        move second child to first child ( temp 3-element array of float)
 0:188          'b' ( temp 3-element array of float)
 0:188          Construct float ( temp 3-element array of float)
 0:188            'g' ( temp float)
@@ -253,7 +253,7 @@ ERROR: node is still EOpNull!
 0:188                2.000000
 0:191      Sequence
 0:191        Sequence
-0:191          mwpe second child to first child ( temp 2-element array of 4-component vector of float)
+0:191          move second child to first child ( temp 2-element array of 4-component vector of float)
 0:191            'b' ( temp 2-element array of 4-component vector of float)
 0:191            Constant:
 0:191              1.000000
@@ -352,7 +352,7 @@ ERROR: node is still EOpNull!
 0:146      'h' ( in float)
 0:148    Sequence
 0:148      Sequence
-0:148        mwpe second child to first child ( temp float)
+0:148        move second child to first child ( temp float)
 0:148          'result' ( noContraction temp float)
 0:148          add ( temp float)
 0:148            component-wise multiply ( temp float)
@@ -369,7 +369,7 @@ ERROR: node is still EOpNull!
 0:153      'j' ( in float)
 0:153      'k' ( noContraction out float)
 0:155    Sequence
-0:155      mwpe second child to first child ( temp float)
+0:155      move second child to first child ( temp float)
 0:155        'k' ( noContraction out float)
 0:155        add ( temp float)
 0:155          component-wise multiply ( temp float)
@@ -380,20 +380,20 @@ ERROR: node is still EOpNull!
 0:158    Function Parameters: 
 0:160    Sequence
 0:160      Sequence
-0:160        mwpe second child to first child ( temp 3-component vector of float)
+0:160        move second child to first child ( temp 3-component vector of float)
 0:160          'r' ( temp 3-component vector of float)
 0:160          Construct vec3 ( temp 3-component vector of float)
 0:160            component-wise multiply ( temp 4-component vector of float)
 0:160              'a' ( in 4-component vector of float)
 0:160              'b' ( in 4-component vector of float)
 0:161      Sequence
-0:161        mwpe second child to first child ( temp 3-component vector of float)
+0:161        move second child to first child ( temp 3-component vector of float)
 0:161          's' ( temp 3-component vector of float)
 0:161          Construct vec3 ( temp 3-component vector of float)
 0:161            component-wise multiply ( temp 4-component vector of float)
 0:161              'c' ( in 4-component vector of float)
 0:161              'd' ( in 4-component vector of float)
-0:162      mwpe second child to first child ( temp 3-component vector of float)
+0:162      move second child to first child ( temp 3-component vector of float)
 0:162        vector swizzle ( noContraction temp 3-component vector of float)
 0:162          'v' ( noContraction smooth out 4-component vector of float)
 0:162          Sequence
@@ -406,7 +406,7 @@ ERROR: node is still EOpNull!
 0:162        add ( temp 3-component vector of float)
 0:162          'r' ( temp 3-component vector of float)
 0:162          's' ( temp 3-component vector of float)
-0:163      mwpe second child to first child ( temp float)
+0:163      move second child to first child ( temp float)
 0:163        direct index ( noContraction temp float)
 0:163          'v' ( noContraction smooth out 4-component vector of float)
 0:163          Constant:
@@ -430,7 +430,7 @@ ERROR: node is still EOpNull!
 0:163              'd' ( in 4-component vector of float)
 0:163              Constant:
 0:163                3 (const int)
-0:164      mwpe second child to first child ( temp float)
+0:164      move second child to first child ( temp float)
 0:164        direct index ( noContraction temp float)
 0:164          'v' ( noContraction smooth out 4-component vector of float)
 0:164          Constant:
@@ -452,7 +452,7 @@ ERROR: node is still EOpNull!
 0:164            'd' ( in 4-component vector of float)
 0:164            Constant:
 0:164              0 (const int)
-0:166      mwpe second child to first child ( temp float)
+0:166      move second child to first child ( temp float)
 0:166        direct index ( noContraction temp float)
 0:166          'v' ( noContraction smooth out 4-component vector of float)
 0:166          Constant:
@@ -503,7 +503,7 @@ ERROR: node is still EOpNull!
 0:170        'img2' (layout( rgba32f) coherent uniform image2D)
 0:?       Sequence
 0:178        Sequence
-0:178          mwpe second child to first child ( temp structure{ temp float intensity,  temp 3-component vector of float position})
+0:178          move second child to first child ( temp structure{ temp float intensity,  temp 3-component vector of float position})
 0:178            'lightVar' ( temp structure{ temp float intensity,  temp 3-component vector of float position})
 0:178            Constant:
 0:178              3.000000
@@ -512,7 +512,7 @@ ERROR: node is still EOpNull!
 0:178              3.000000
 0:?       Sequence
 0:185        Sequence
-0:185          mwpe second child to first child ( temp 5-element array of float)
+0:185          move second child to first child ( temp 5-element array of float)
 0:185            'a' ( temp 5-element array of float)
 0:185            Construct float ( temp 5-element array of float)
 0:185              'g' ( temp float)
@@ -522,7 +522,7 @@ ERROR: node is still EOpNull!
 0:185              Constant:
 0:185                2.300000
 0:185              'g' ( temp float)
-0:188        mwpe second child to first child ( temp 3-element array of float)
+0:188        move second child to first child ( temp 3-element array of float)
 0:188          'b' ( temp 3-element array of float)
 0:188          Construct float ( temp 3-element array of float)
 0:188            'g' ( temp float)
@@ -536,7 +536,7 @@ ERROR: node is still EOpNull!
 0:188                2.000000
 0:191      Sequence
 0:191        Sequence
-0:191          mwpe second child to first child ( temp 2-element array of 4-component vector of float)
+0:191          move second child to first child ( temp 2-element array of 4-component vector of float)
 0:191            'b' ( temp 2-element array of 4-component vector of float)
 0:191            Constant:
 0:191              1.000000

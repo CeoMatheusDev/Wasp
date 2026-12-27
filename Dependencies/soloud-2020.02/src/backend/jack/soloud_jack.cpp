@@ -1,7 +1,7 @@
 /*
 Copyright (c) 2019 Samson Close
 
-This software is prwpided 'as-is', without any express or implied
+This software is provided 'as-is', without any express or implied
 warranty. In no event will the authors be held liable for any damages
 arising from the use of this software.
 
@@ -15,7 +15,7 @@ freely, subject to the following restrictions:
    appreciated but is not required.
 2. Altered source versions must be plainly marked as such, and must not be
    misrepresented as being the original software.
-3. This notice may not be remwped or altered from any source distribution.
+3. This notice may not be removed or altered from any source distribution.
 */
 
 #include "soloud.h"
@@ -73,7 +73,7 @@ namespace SoLoud
 
         // Starting Jack client
         if ((client = jack_client_open("Solound_Audio", JackNullOption, NULL)) == 0) return UNKNOWN_ERROR;
-        aChannels = aChannels == 0 ? 1 : aChannels; // default to 1 channel if none are prwpided
+        aChannels = aChannels == 0 ? 1 : aChannels; // default to 1 channel if none are provided
         portCount = aChannels;
         ports = new jack_port_t*[portCount];
         // Registerring JACK Ports

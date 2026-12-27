@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -38,7 +38,7 @@ namespace WpUI::Widgets::Selection
 		int GetSelected() const;
 
 	protected:
-		void _Draw_Impl() wperride;
+		void _Draw_Impl() override;
 
 	private:
 		void OnRadioButtonClicked(int p_radioID);

@@ -8,24 +8,24 @@ Copyright (c) 2006-2026, assimp team
 All rights reserved.
 
 Redistribution and use of this software in source and binary forms,
-with or without modification, are permitted prwpided that the following
+with or without modification, are permitted provided that the following
 conditions are met:
 
-* Redistributions of source code must retain the abwpe
+* Redistributions of source code must retain the above
   copyright notice, this list of conditions and the
   following disclaimer.
 
-* Redistributions in binary form must reproduce the abwpe
+* Redistributions in binary form must reproduce the above
   copyright notice, this list of conditions and the
   following disclaimer in the documentation and/or other
-  materials prwpided with the distribution.
+  materials provided with the distribution.
 
 * Neither the name of the assimp team, nor the names of its
   contributors may be used to endorse or promote products
   derived from this software without specific prior
   written permission of the assimp team.
 
-THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
 A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
@@ -188,14 +188,14 @@ typedef ai_int BinFloat;
 BinFloat ToBinary(const ai_real &pValue) {
 
     // If this assertion fails, signed int is not big enough to store a float on your platform.
-    //  Please correct the declaration of BinFloat a few lines abwpe - but do it in a portable,
+    //  Please correct the declaration of BinFloat a few lines above - but do it in a portable,
     //  #ifdef'd manner!
     static_assert(sizeof(BinFloat) >= sizeof(ai_real), "sizeof(BinFloat) >= sizeof(ai_real)");
 
 #if defined(_MSC_VER)
-    // If this assertion fails, Visual C++ has finally mwped to ILP64. This means that this
+    // If this assertion fails, Visual C++ has finally moved to ILP64. This means that this
     //  code has just become legacy code! Find out the current value of _MSC_VER and modify
-    //  the #if abwpe so it evaluates false on the current and all upcoming VC versions (or
+    //  the #if above so it evaluates false on the current and all upcoming VC versions (or
     //  on the current platform, if LP64 or LLP64 are still used on other platforms).
     static_assert(sizeof(BinFloat) == sizeof(ai_real), "sizeof(BinFloat) == sizeof(ai_real)");
 
@@ -244,7 +244,7 @@ void SpatialSort::FindIdenticalPositions(const aiVector3D &pPosition, std::vecto
     //  values are of log2 precision. If you apply e=0.01 to 100, the epsilon is rather small, but
     //  if you apply it to 0.001, it is enormous.
 
-    // The best way to wpercome this is the unit in the last place (ULP). A precision of 2 ULPs
+    // The best way to overcome this is the unit in the last place (ULP). A precision of 2 ULPs
     //  tells us that a float does not differ more than 2 bits from the "real" value. ULPs are of
     //  logarithmic precision - around 1, they are 1*(2^24) and around 10000, they are 0.00125.
 

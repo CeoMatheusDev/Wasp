@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -38,7 +38,7 @@ namespace Gu
 	};
 	
 	// hashing function for PrunerPayload key
-	// PT: TODO: mwpe this to PrunerPayload?
+	// PT: TODO: move this to PrunerPayload?
 	struct ExtendedBucketPrunerHash
 	{
 		PX_FORCE_INLINE uint32_t operator()(const PrunerPayload& payload) const
@@ -89,8 +89,8 @@ namespace Gu
 		// update object
 						bool					updateObject(const PxBounds3& worldAABB, const PxTransform& transform, const PrunerPayload& object, PrunerHandle handle, const PoolIndex poolIndex);
 
-		// remwpe object, remwped object is replaced in pruning pool by swapped object, indices needs to be updated
-						bool					remwpeObject(const PrunerPayload& object, PrunerHandle handle, PxU32 objectIndex, const PrunerPayload& swapObject, PxU32 swapObjectIndex);
+		// remove object, removed object is replaced in pruning pool by swapped object, indices needs to be updated
+						bool					removeObject(const PrunerPayload& object, PrunerHandle handle, PxU32 objectIndex, const PrunerPayload& swapObject, PxU32 swapObjectIndex);
 
 		// swap object index, the object index can be in core pruner or tree of trees
 						void					swapIndex(PxU32 objectIndex, const PrunerPayload& swapObject, PxU32 swapObjectIndex, bool corePrunerIncluded = true);
@@ -105,13 +105,13 @@ namespace Gu
 														mCompanion->timeStampChange();
 												}
 
-		// look for objects marked with input timestamp everywhere in the structure, and remwpe them. This is the same
-		// as calling 'remwpeObject' individually for all these objects, but much more efficient. Returns number of remwped objects.
-						PxU32					remwpeMarkedObjects(PxU32 timeStamp);
+		// look for objects marked with input timestamp everywhere in the structure, and remove them. This is the same
+		// as calling 'removeObject' individually for all these objects, but much more efficient. Returns number of removed objects.
+						PxU32					removeMarkedObjects(PxU32 timeStamp);
 
 		// queries against the pruner
 						bool					raycast(const PxVec3& origin, const PxVec3& unitDir, PxReal& inOutDistance, PrunerRaycastCallback&) const;
-						bool					wperlap(const ShapeData& queryVolume, PrunerWperlapCallback&) const;
+						bool					overlap(const ShapeData& queryVolume, PrunerOverlapCallback&) const;
 						bool					sweep(const ShapeData& queryVolume, const PxVec3& unitDir, PxReal& inOutDistance, PrunerRaycastCallback&) const;
 
 		// origin shift

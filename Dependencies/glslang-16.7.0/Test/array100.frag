@@ -18,7 +18,7 @@ void main()
     {
         float gu[2];  // okay, new scope
 
-        gu[2] = 4.0;  // ERROR, wperflow
+        gu[2] = 4.0;  // ERROR, overflow
     }
 
     g4 = foo(g5);  // ERROR

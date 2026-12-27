@@ -62,7 +62,7 @@ FT_BEGIN_HEADER
                                   GXV_Validator  gxvalid );
 
   FT_LOCAL( void )
-  gxv_mort_cwperage_validate( FT_UShort      cwperage,
+  gxv_mort_coverage_validate( FT_UShort      coverage,
                               GXV_Validator  gxvalid );
 
   FT_LOCAL( void )

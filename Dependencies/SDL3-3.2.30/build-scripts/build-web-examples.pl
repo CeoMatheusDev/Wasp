@@ -3,7 +3,7 @@
 # Simple DirectMedia Layer
 # Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 #
-# This software is prwpided 'as-is', without any express or implied
+# This software is provided 'as-is', without any express or implied
 # warranty.  In no event will the authors be held liable for any damages
 # arising from the use of this software.
 #
@@ -17,7 +17,7 @@
 #    appreciated but is not required.
 # 2. Altered source versions must be plainly marked as such, and must not be
 #    misrepresented as being the original software.
-# 3. This notice may not be remwped or altered from any source distribution.
+# 3. This notice may not be removed or altered from any source distribution.
 
 use warnings;
 use strict;
@@ -156,15 +156,15 @@ sub handle_example_dir {
     my $jsfname = "$basefname.js";
     my $wasmfname = "$basefname.wasm";
     my $thumbnailfname = 'thumbnail.png';
-    my $onmousewperfname = 'onmousewper.webp';
+    my $onmouseoverfname = 'onmouseover.webp';
     my $jssrc = "$compile_dir/examples/$jsfname";
     my $wasmsrc = "$compile_dir/examples/$wasmfname";
     my $thumbnailsrc = "$examples_dir/$category/$example/$thumbnailfname";
-    my $onmousewpersrc = "$examples_dir/$category/$example/$onmousewperfname";
+    my $onmouseoversrc = "$examples_dir/$category/$example/$onmouseoverfname";
     my $jsdst = "$dst/$jsfname";
     my $wasmdst = "$dst/$wasmfname";
     my $thumbnaildst = "$dst/$thumbnailfname";
-    my $onmousewperdst = "$dst/$onmousewperfname";
+    my $onmouseoverdst = "$dst/$onmouseoverfname";
 
     my $description = '';
     my $has_paragraph = 0;
@@ -191,7 +191,7 @@ sub handle_example_dir {
     do_copy($jssrc, $jsdst);
     do_copy($wasmsrc, $wasmdst);
     do_copy($thumbnailsrc, $thumbnaildst) if ( -f $thumbnailsrc );
-    do_copy($onmousewpersrc, $onmousewperdst) if ( -f $onmousewpersrc );
+    do_copy($onmouseoversrc, $onmouseoverdst) if ( -f $onmouseoversrc );
 
     my $highlight_cmd = "highlight '--outdir=$dst' --style-outfile=highlight.css --fragment --enclose-pre --stdout --syntax=c '--plug-in=$examples_dir/highlight-plugin.lua'";
     print("$highlight_cmd\n");
@@ -274,17 +274,17 @@ sub generate_example_thumbnail {
 
     my $example_image_url = get_example_thumbnail($project, $category, $example);
 
-    my $example_mousewper_html = '';
-    if ( -f "$examples_dir/$category/$example/onmousewper.webp" ) {
-        $example_mousewper_html = "onmousewper=\"this.src='/$project/$category/$example/onmousewper.webp'\" onmouseout=\"this.src='$example_image_url';\"";
-    } elsif ( -f "$examples_dir/$category/onmousewper.webp" ) {
-        $example_mousewper_html = "onmousewper=\"this.src='/$project/$category/onmousewper.webp'\" onmouseout=\"this.src='$example_image_url';\"";
+    my $example_mouseover_html = '';
+    if ( -f "$examples_dir/$category/$example/onmouseover.webp" ) {
+        $example_mouseover_html = "onmouseover=\"this.src='/$project/$category/$example/onmouseover.webp'\" onmouseout=\"this.src='$example_image_url';\"";
+    } elsif ( -f "$examples_dir/$category/onmouseover.webp" ) {
+        $example_mouseover_html = "onmouseover=\"this.src='/$project/$category/onmouseover.webp'\" onmouseout=\"this.src='$example_image_url';\"";
     }
 
     return "
         <a href='/$project/$category/$example'>
           <div>
-            <img src='$example_image_url' $example_mousewper_html />
+            <img src='$example_image_url' $example_mouseover_html />
             <div>$example_no_num</div>
           </div>
         </a>"
@@ -324,7 +324,7 @@ sub handle_category_dir {
     my $dst = "$output_dir/$category";
 
     do_copy("$examples_dir/$category/thumbnail.png", "$dst/thumbnail.png") if ( -f "$examples_dir/$category/thumbnail.png" );
-    do_copy("$examples_dir/$category/onmousewper.webp", "$dst/onmousewper.webp") if ( -f "$examples_dir/$category/onmousewper.webp" );
+    do_copy("$examples_dir/$category/onmouseover.webp", "$dst/onmouseover.webp") if ( -f "$examples_dir/$category/onmouseover.webp" );
 
     my $category_description = get_category_description($category);
     my $preview_image = "/$project/thumbnail.png";

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -24,7 +24,7 @@ namespace Bp
 {
 	class BoundsArray;
 }
-	struct PxsExternalAccelerationPrwpider;
+	struct PxsExternalAccelerationProvider;
 	class PxsTransformCache;
 namespace Sc
 {
@@ -71,7 +71,7 @@ namespace Sc
 		// hooks for actions in body core when it's attached to a sim object. Generally
 		// we get called after the attribute changed.
 			
-		virtual			void					postActorFlagChange(PxU32 oldFlags, PxU32 newFlags)	PX_WPERRIDE;
+		virtual			void					postActorFlagChange(PxU32 oldFlags, PxU32 newFlags)	PX_OVERRIDE;
 						void					postBody2WorldChange();
 						void					postSetWakeCounter(PxReal t, bool forceWakeUp);
 						void					postPosePreviewChange(PxU32 posePreviewFlag);  // called when PxRigidBodyFlag::eENABLE_POSE_INTEGRATION_PREVIEW changes
@@ -99,11 +99,11 @@ namespace Sc
 												{
 													return getBodyCore().getFlags() & (PxRigidBodyFlag::eFORCE_KINE_KINE_NOTIFICATIONS|PxRigidBodyFlag::eFORCE_STATIC_KINE_NOTIFICATIONS);
 												}
-						void					calculateKinematicVelocity(PxReal oneWperDt);
+						void					calculateKinematicVelocity(PxReal oneOverDt);
 						void					updateKinematicPose();
 						bool					deactivateKinematic();
 		// Sleeping
-		virtual			void					internalWakeUp(PxReal wakeCounterValue)	PX_WPERRIDE;		// PT: TODO: does it need to be virtual?
+		virtual			void					internalWakeUp(PxReal wakeCounterValue)	PX_OVERRIDE;		// PT: TODO: does it need to be virtual?
 						void					internalWakeUpArticulationLink(PxReal wakeCounterValue);	// called by ArticulationSim to wake up this link
 
 						PxReal					updateWakeCounter(PxReal dt, PxReal energyThreshold, const Cm::SpatialVector& motionVelocity);
@@ -113,16 +113,16 @@ namespace Sc
 						bool					checkSleepReadinessBesidesWakeCounter();  // for API triggered changes to test sleep readiness
 
 		// PT: TODO: this is only used for the rigid bodies' sleep check, the implementations in derived classes look useless
-		virtual			void					registerCountedInteraction()		PX_WPERRIDE	{ mLLBody.getCore().numCountedInteractions++; PX_ASSERT(mLLBody.getCore().numCountedInteractions);	}
-		virtual			void					unregisterCountedInteraction()		PX_WPERRIDE	{ PX_ASSERT(mLLBody.getCore().numCountedInteractions); mLLBody.getCore().numCountedInteractions--;	}
+		virtual			void					registerCountedInteraction()		PX_OVERRIDE	{ mLLBody.getCore().numCountedInteractions++; PX_ASSERT(mLLBody.getCore().numCountedInteractions);	}
+		virtual			void					unregisterCountedInteraction()		PX_OVERRIDE	{ PX_ASSERT(mLLBody.getCore().numCountedInteractions); mLLBody.getCore().numCountedInteractions--;	}
 		// PT: TODO: this is only used for the rigid bodies' sleep check called from the articulation sim code
-		virtual			PxU32					getNumCountedInteractions()	const	PX_WPERRIDE	{ return mLLBody.getCore().numCountedInteractions;													}
+		virtual			PxU32					getNumCountedInteractions()	const	PX_OVERRIDE	{ return mLLBody.getCore().numCountedInteractions;													}
 
 		PX_FORCE_INLINE PxIntBool				isFrozen()					const	{ return PxIntBool(mLLBody.mInternalFlags & PxsRigidBody::eFROZEN);									}
 
 		// External velocity changes - returns true if any forces were applied to this body
 						bool					updateForces(PxReal dt, PxsRigidBody** updatedBodySims, PxU32* updatedBodyNodeIndices, PxU32& index, Cm::SpatialVector* acceleration, 
-													PxsExternalAccelerationPrwpider* externalAccelerations = NULL, PxU32 maxNumExternalAccelerations = 0);
+													PxsExternalAccelerationProvider* externalAccelerations = NULL, PxU32 maxNumExternalAccelerations = 0);
 
 		// PT: TODO: PxIntBool
 		PX_FORCE_INLINE bool					readVelocityModFlag(VelocityModFlags f) { return (mLLBody.mInternalFlags & f) != 0; }
@@ -159,7 +159,7 @@ namespace Sc
 						void					freezeTransforms(PxsTransformCache& transformCache);
 
 						void					addToSpeculativeCCDMap();
-						void					remwpeFromSpeculativeCCDMap();
+						void					removeFromSpeculativeCCDMap();
 	private:
 		// Base body
 						PxsRigidBody			mLLBody;

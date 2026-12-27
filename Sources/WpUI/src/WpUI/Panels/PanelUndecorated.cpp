@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -28,7 +28,7 @@ int WpUI::Panels::PanelUndecorated::CollectFlags()
 {
 	ImGuiWindowFlags flags =
 		ImGuiWindowFlags_NoResize |
-		ImGuiWindowFlags_NoMwpe |
+		ImGuiWindowFlags_NoMove |
 		ImGuiWindowFlags_NoScrollbar |
 		ImGuiWindowFlags_NoScrollWithMouse |
 		ImGuiWindowFlags_NoCollapse |

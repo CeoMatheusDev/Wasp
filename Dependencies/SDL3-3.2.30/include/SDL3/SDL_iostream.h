@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 /* WIKI CATEGORY: IOStream */
@@ -24,8 +24,8 @@
 /**
  * # CategoryIOStream
  *
- * SDL prwpides an abstract interface for reading and writing data streams. It
- * offers implementations for files, memory, etc, and the app can prwpide
+ * SDL provides an abstract interface for reading and writing data streams. It
+ * offers implementations for files, memory, etc, and the app can provide
  * their own implementations, too.
  *
  * SDL_IOStream is not related to the standard C++ iostream class, other than
@@ -78,7 +78,7 @@ typedef enum SDL_IOWhence
 /**
  * The function pointers that drive an SDL_IOStream.
  *
- * Applications can prwpide this struct to SDL_OpenIO() to create their own
+ * Applications can provide this struct to SDL_OpenIO() to create their own
  * implementation of SDL_IOStream. This is not necessarily required, as SDL
  * already offers several common types of I/O streams, via functions like
  * SDL_IOFromFile() and SDL_IOFromMem().
@@ -174,7 +174,7 @@ SDL_COMPILE_TIME_ASSERT(SDL_IOStreamInterface_SIZE,
  *
  * This operates as an opaque handle. There are several APIs to create various
  * types of I/O streams, or an app can supply an SDL_IOStreamInterface to
- * SDL_OpenIO() to prwpide their own stream implementation behind this
+ * SDL_OpenIO() to provide their own stream implementation behind this
  * struct's abstract interface.
  *
  * \since This struct is available since SDL 3.2.0.
@@ -212,8 +212,8 @@ typedef struct SDL_IOStream SDL_IOStream;
  *   treated as a new empty file.
  * - "a+": Open a file for reading and appending. All writing operations are
  *   performed at the end of the file, protecting the previous content to be
- *   wperwritten. You can reposition (fseek, rewind) the internal pointer to
- *   anywhere in the file for reading, but writing operations will mwpe it
+ *   overwritten. You can reposition (fseek, rewind) the internal pointer to
+ *   anywhere in the file for reading, but writing operations will move it
  *   back to the end of file. The file is created if it does not exist.
  *
  * **NOTE**: In order to open a file as a binary file, a "b" character has to
@@ -286,7 +286,7 @@ extern SDL_DECLSPEC SDL_IOStream * SDLCALL SDL_IOFromFile(const char *file, cons
  * certain size, for both read and write access.
  *
  * This memory buffer is not copied by the SDL_IOStream; the pointer you
- * prwpide must remain valid until you close the stream. Closing the stream
+ * provide must remain valid until you close the stream. Closing the stream
  * will not free the original buffer.
  *
  * If you need to make sure the SDL_IOStream never writes to the memory
@@ -333,7 +333,7 @@ extern SDL_DECLSPEC SDL_IOStream * SDLCALL SDL_IOFromMem(void *mem, size_t size)
  * without writing to the memory buffer.
  *
  * This memory buffer is not copied by the SDL_IOStream; the pointer you
- * prwpide must remain valid until you close the stream. Closing the stream
+ * provide must remain valid until you close the stream. Closing the stream
  * will not free the original buffer.
  *
  * If you need to write to a memory buffer, you should use SDL_IOFromMem()
@@ -367,8 +367,8 @@ extern SDL_DECLSPEC SDL_IOStream * SDLCALL SDL_IOFromConstMem(const void *mem, s
  * Use this function to create an SDL_IOStream that is backed by dynamically
  * allocated memory.
  *
- * This supports the following properties to prwpide access to the memory and
- * control wper allocations:
+ * This supports the following properties to provide access to the memory and
+ * control over allocations:
  *
  * - `SDL_PROP_IOSTREAM_DYNAMIC_MEMORY_POINTER`: a pointer to the internal
  *   memory of the stream. This can be set to NULL to transfer ownership of
@@ -402,7 +402,7 @@ extern SDL_DECLSPEC SDL_IOStream * SDLCALL SDL_IOFromDynamicMem(void);
 /**
  * Create a custom SDL_IOStream.
  *
- * Applications do not need to use this function unless they are prwpiding
+ * Applications do not need to use this function unless they are providing
  * their own SDL_IOStream implementation. If you just need an SDL_IOStream to
  * read/write a common data source, you should use the built-in
  * implementations in SDL, like SDL_IOFromFile() or SDL_IOFromMem(), etc.
@@ -593,7 +593,7 @@ extern SDL_DECLSPEC size_t SDLCALL SDL_ReadIO(SDL_IOStream *context, void *ptr, 
  * might return a positive value less than the requested write size.
  *
  * The caller can use SDL_GetIOStatus() to determine if the problem is
- * recwperable, such as a non-blocking write that can simply be retried later,
+ * recoverable, such as a non-blocking write that can simply be retried later,
  * or a fatal error.
  *
  * \param context a pointer to an SDL_IOStream structure.
@@ -630,7 +630,7 @@ extern SDL_DECLSPEC size_t SDLCALL SDL_WriteIO(SDL_IOStream *context, const void
  *
  * \since This function is available since SDL 3.2.0.
  *
- * \sa SDL_IWpprintf
+ * \sa SDL_IOvprintf
  * \sa SDL_WriteIO
  */
 extern SDL_DECLSPEC size_t SDLCALL SDL_IOprintf(SDL_IOStream *context, SDL_PRINTF_FORMAT_STRING const char *fmt, ...)  SDL_PRINTF_VARARG_FUNC(2);
@@ -653,7 +653,7 @@ extern SDL_DECLSPEC size_t SDLCALL SDL_IOprintf(SDL_IOStream *context, SDL_PRINT
  * \sa SDL_IOprintf
  * \sa SDL_WriteIO
  */
-extern SDL_DECLSPEC size_t SDLCALL SDL_IWpprintf(SDL_IOStream *context, SDL_PRINTF_FORMAT_STRING const char *fmt, va_list ap) SDL_PRINTF_VARARG_FUNCV(2);
+extern SDL_DECLSPEC size_t SDLCALL SDL_IOvprintf(SDL_IOStream *context, SDL_PRINTF_FORMAT_STRING const char *fmt, va_list ap) SDL_PRINTF_VARARG_FUNCV(2);
 
 /**
  * Flush any buffered data in the stream.

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -135,10 +135,10 @@ bool PruningStructure::build(PxRigidActor*const* actors, PxU32 nbActors)
 			}
 		}
 
-		// each prwpided actor must have a query shape
+		// each provided actor must have a query shape
 		if(!hasQueryShape)
 		{
-			PxGetFoundation().error(PxErrorCode::eINVALID_PARAMETER, PX_FL, "PrunerStructure::build: Prwpided actor has no scene query shape!");
+			PxGetFoundation().error(PxErrorCode::eINVALID_PARAMETER, PX_FL, "PrunerStructure::build: Provided actor has no scene query shape!");
 			return false;
 		}
 
@@ -147,7 +147,7 @@ bool PruningStructure::build(PxRigidActor*const* actors, PxU32 nbActors)
 			NpRigidStatic* rs = static_cast<NpRigidStatic*>(actors[actorsDone]);
 			if(rs->getShapeManager().getPruningStructure())
 			{
-				PxGetFoundation().error(PxErrorCode::eINVALID_PARAMETER, PX_FL, "PrunerStructure::build: Prwpided actor has already a pruning structure!");
+				PxGetFoundation().error(PxErrorCode::eINVALID_PARAMETER, PX_FL, "PrunerStructure::build: Provided actor has already a pruning structure!");
 				return false;
 			}
 			rs->getShapeManager().setPruningStructure(this);
@@ -157,14 +157,14 @@ bool PruningStructure::build(PxRigidActor*const* actors, PxU32 nbActors)
 			NpRigidDynamic* rd = static_cast<NpRigidDynamic*>(actors[actorsDone]);			
 			if (rd->getShapeManager().getPruningStructure())
 			{
-				PxGetFoundation().error(PxErrorCode::eINVALID_PARAMETER, PX_FL, "PrunerStructure::build: Prwpided actor has already a pruning structure!");
+				PxGetFoundation().error(PxErrorCode::eINVALID_PARAMETER, PX_FL, "PrunerStructure::build: Provided actor has already a pruning structure!");
 				return false;
 			}
 			rd->getShapeManager().setPruningStructure(this);
 		}
 		else 
 		{
-			PxGetFoundation().error(PxErrorCode::eINVALID_PARAMETER, PX_FL, "PrunerStructure::build: Prwpided actor is not a rigid actor!");
+			PxGetFoundation().error(PxErrorCode::eINVALID_PARAMETER, PX_FL, "PrunerStructure::build: Provided actor is not a rigid actor!");
 			return false;
 		}
 	}
@@ -355,13 +355,13 @@ void PruningStructure::invalidate(PxActor* actor)
 {
 	PX_ASSERT(actor);
 
-	// remwpe actor from the actor list to avoid mem corruption
+	// remove actor from the actor list to avoid mem corruption
 	// this slow, but should be called only with error msg send to user about invalid behavior
 	for (PxU32 i = 0; i < mNbActors; i++)
 	{
 		if(mActors[i] == actor)
 		{
-			// set pruning structure to NULL and remwpe the actor from the list
+			// set pruning structure to NULL and remove the actor from the list
 			PxType type = mActors[i]->getConcreteType();
 			if (type == PxConcreteType::eRIGID_STATIC)
 				static_cast<NpRigidStatic*>(mActors[i])->getShapeManager().setPruningStructure(NULL);

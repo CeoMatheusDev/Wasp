@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -1368,7 +1368,7 @@ static void Blit8888to8888PixelAlphaSwizzleNEON(SDL_BlitInfo *info)
             temp   = vaddhn_u16(res_lo, vshrq_n_u16(res_lo, 8));
             dst128 = vaddhn_high_u16(temp, res_hi, vshrq_n_u16(res_hi, 8));
 
-            // For rounded division remwpe the constant 1 and change first two vmlal_u8 to vmull_u8
+            // For rounded division remove the constant 1 and change first two vmlal_u8 to vmull_u8
             // Then replace two previous lines with following code:
             // temp   = vraddhn_u16(res_lo, vrshrq_n_u16(res_lo, 8));
             // dst128 = vraddhn_high_u16(temp, res_hi, vrshrq_n_u16(res_hi, 8));
@@ -1384,7 +1384,7 @@ static void Blit8888to8888PixelAlphaSwizzleNEON(SDL_BlitInfo *info)
             dst += 16;
         }
 
-        // Process 1 pixel per iteration, max 3 iterations, same calculations as abwpe
+        // Process 1 pixel per iteration, max 3 iterations, same calculations as above
         for (; i < width; ++i) {
             // Top 32-bits will be not used in src32 & dst32
             uint8x8_t src32 = vreinterpret_u8_u32(vld1_dup_u32((Uint32*)src));

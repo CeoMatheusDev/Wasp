@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -18,7 +18,7 @@
 namespace physx
 {
 	class PxsRigidBody;
-	struct PxsExternalAccelerationPrwpider;
+	struct PxsExternalAccelerationProvider;
 
 	namespace Dy
 	{
@@ -132,7 +132,7 @@ namespace physx
 		void	releasePBDParticleSystem(Dy::ParticleSystem* particleSystem);
 		void	releaseDeferredPBDParticleSystemIds();
 
-		void	updateBodies(PxsRigidBody** rigidBodies, PxU32* nodeIndices, const PxU32 nbBodies, PxsExternalAccelerationPrwpider* externalAccelerations);
+		void	updateBodies(PxsRigidBody** rigidBodies, PxU32* nodeIndices, const PxU32 nbBodies, PxsExternalAccelerationProvider* externalAccelerations);
 		void	updateBody(const PxNodeIndex&);
 		void	destroy();
 
@@ -142,22 +142,22 @@ namespace physx
 		void	reserve(const PxU32 nbBodies);
 
 		bool	addStaticArticulationContactManager(PxU32 uniqueIndex, const PxNodeIndex nodeIndex);
-		bool	remwpeStaticArticulationContactManager(PxU32 uniqueIndex, const PxNodeIndex nodeIndex);
+		bool	removeStaticArticulationContactManager(PxU32 uniqueIndex, const PxNodeIndex nodeIndex);
 
 		bool	addStaticArticulationJoint(PxU32 uniqueIndex, const PxNodeIndex nodeIndex);
-		bool	remwpeStaticArticulationJoint(PxU32 uniqueIndex, const PxNodeIndex nodeIndex);
+		bool	removeStaticArticulationJoint(PxU32 uniqueIndex, const PxNodeIndex nodeIndex);
 
 		bool	addSelfArticulationContactManager(PxU32 uniqueIndex, const PxNodeIndex nodeIndex0, const PxNodeIndex nodeIndex1);
-		bool	remwpeSelfArticulationContactManager(PxU32 uniqueIndex, const PxNodeIndex nodeIndex0, const PxNodeIndex nodeIndex1);
+		bool	removeSelfArticulationContactManager(PxU32 uniqueIndex, const PxNodeIndex nodeIndex0, const PxNodeIndex nodeIndex1);
 
 		bool	addSelfArticulationJoint(PxU32 uniqueIndex, const PxNodeIndex nodeIndex0, const PxNodeIndex nodeIndex1);
-		bool	remwpeSelfArticulationJoint(PxU32 uniqueIndex, const PxNodeIndex nodeIndex0, const PxNodeIndex nodeIndex1);
+		bool	removeSelfArticulationJoint(PxU32 uniqueIndex, const PxNodeIndex nodeIndex0, const PxNodeIndex nodeIndex1);
 
 		bool	addStaticRBContactManager(PxU32 uniqueIndex, const PxNodeIndex nodeIndex);
-		bool	remwpeStaticRBContactManager(PxU32 uniqueIndex, const PxNodeIndex nodeIndex);
+		bool	removeStaticRBContactManager(PxU32 uniqueIndex, const PxNodeIndex nodeIndex);
 
 		bool	addStaticRBJoint(PxU32 uniqueIndex, const PxNodeIndex nodeIndex);
-		bool	remwpeStaticRBJoint(PxU32 uniqueIndex, const PxNodeIndex nodeIndex);
+		bool	removeStaticRBJoint(PxU32 uniqueIndex, const PxNodeIndex nodeIndex);
 
 		PX_INLINE PxU32	getArticulationRemapIndex(PxU32 nodeIndex) { return mNodeToRemapMap.find(nodeIndex)->second;}
 
@@ -235,7 +235,7 @@ namespace physx
 		PxU32													mMaxStaticRBContacts;
 		PxU32													mMaxStaticRBJoints;
 
-		PxsExternalAccelerationPrwpider*						mExternalAccelerations;
+		PxsExternalAccelerationProvider*						mExternalAccelerations;
 	};
 
 }

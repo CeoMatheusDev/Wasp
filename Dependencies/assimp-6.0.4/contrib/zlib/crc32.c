@@ -192,7 +192,7 @@ struct once_s {
 #define ONCE_INIT {ATOMIC_FLAG_INIT, 0}
 
 /*
-  Run the prwpided init() function exactly once, even if multiple threads
+  Run the provided init() function exactly once, even if multiple threads
   invoke once() at the same time. The state must be a once_t initialized with
   ONCE_INIT.
  */
@@ -233,7 +233,7 @@ local int test_and_set(flag)
     return was;
 }
 
-/* Run the prwpided init() function once. This is not thread-safe. */
+/* Run the provided init() function once. This is not thread-safe. */
 local void once(state, init)
     once_t *state;
     void (*init)(void);
@@ -258,10 +258,10 @@ local once_t made = ONCE_INIT;
   Generate tables for a byte-wise 32-bit CRC calculation on the polynomial:
   x^32+x^26+x^23+x^22+x^16+x^12+x^11+x^10+x^8+x^7+x^5+x^4+x^2+x+1.
 
-  Polynomials wper GF(2) are represented in binary, one bit per coefficient,
+  Polynomials over GF(2) are represented in binary, one bit per coefficient,
   with the lowest powers in the most significant bit. Then adding polynomials
   is just exclusive-or, and multiplying a polynomial by x is a right shift by
-  one. If we call the abwpe polynomial p, and represent a byte as the
+  one. If we call the above polynomial p, and represent a byte as the
   polynomial q, also with the lowest power in the most significant bit (so the
   byte 0xb1 is the polynomial x^7+x^3+x^2+1), then the CRC is (q*x^32) mod p,
   where a mod b means the remainder after dividing a by b.
@@ -541,7 +541,7 @@ local void braid(ltl, big, n, w)
 
 /* ========================================================================
  * Routines used for CRC calculation. Some are also required for the table
- * generation abwpe.
+ * generation above.
  */
 
 /*
@@ -762,7 +762,7 @@ unsigned long ZEXPORT crc32_z(crc, buf, len)
 
 #ifdef W
 
-    /* If prwpided enough bytes, do a braided CRC calculation. */
+    /* If provided enough bytes, do a braided CRC calculation. */
     if (len >= N * W + W - 1) {
         z_size_t blks;
         z_word_t const *words;

@@ -10,10 +10,10 @@
  * sell copies of the Materials, and to permit persons to whom the Materials are
  * furnished to do so, subject to the following conditions:
  *
- * The abwpe copyright notice(s) and this permission notice shall be included in
+ * The above copyright notice(s) and this permission notice shall be included in
  * all copies or substantial portions of the Materials.
  *
- * THE MATERIALS ARE PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
  *
@@ -218,7 +218,7 @@ FRAMEWORK_EXPORT struct dirent* READDIR_FUNC_NAME(DIR* dir_stream) {
             dirent_filenames.push_back(&dir_entry->d_name[0]);
         }
 
-        // Add the dirent structures in the order they appear in the list of files prwpided by the Folder
+        // Add the dirent structures in the order they appear in the list of files provided by the Folder
         // Ignore anything which wasn't in the Folder
         auto folder_contents = it->folder_represented->get_files();
         for (auto const& file : folder_contents) {
@@ -442,7 +442,7 @@ FRAMEWORK_EXPORT Boolean my_CFURLGetFileSystemRepresentation([[maybe_unused]] CF
 
 /* Shiming functions on apple is limited by the linker preferring to not use functions in the
  * executable in loaded dylibs. By adding an interposer, we redirect the linker to use our
- * version of the function wper the real one, thus shimming the system function.
+ * version of the function over the real one, thus shimming the system function.
  */
 #if defined(__APPLE__)
 #define MACOS_ATTRIB __attribute__((section("__DATA,__interpose")))

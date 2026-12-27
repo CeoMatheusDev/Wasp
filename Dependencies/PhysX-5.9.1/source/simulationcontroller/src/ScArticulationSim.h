@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -53,13 +53,13 @@ namespace Sc
 	PX_FORCE_INLINE	PxU32					getNbBodies()		const	{ return mBodies.size();	}
 	PX_FORCE_INLINE	BodySim**				getBodies()					{ return mBodies.begin();	}
 
-					//we don't need remwpeBody method anymore because when the articulation is remwped from the scene, the articulation sim will
+					//we don't need removeBody method anymore because when the articulation is removed from the scene, the articulation sim will
 					//get completely destroyed and when we re-add the articulation to the scene, all the data will get recomputed
 					void					addBody(BodySim& body, BodySim* parent, ArticulationJointSim* joint);
-					void					remwpeBody(BodySim& body);
+					void					removeBody(BodySim& body);
 
-					//we don't need complementary remwpeTendon/remwpeMimicJoint functions because 
-					//the articulation sim will be completely destroyed when the articulation is remwped from the scene. 
+					//we don't need complementary removeTendon/removeMimicJoint functions because 
+					//the articulation sim will be completely destroyed when the articulation is removed from the scene. 
 					//When we re-add the articulation to the scene all the data will be recomputed.
 	
 					void					addTendon(ArticulationSpatialTendonSim* const);
@@ -119,7 +119,7 @@ namespace Sc
 					void					setJointDirty(Dy::ArticulationJointCore& jointCore);
 
 					void					addLoopConstraint(ConstraintSim* constraint);
-					void					remwpeLoopConstraint(ConstraintSim* constraint);
+					void					removeLoopConstraint(ConstraintSim* constraint);
 
 					void					setArticulationDirty(PxU32 flag);
 
@@ -136,7 +136,7 @@ namespace Sc
 
 	PX_FORCE_INLINE	bool					isLLArticulationInitialized()	const	{ return mIsLLArticulationInitialized; }
 
-	// PT: the following pass-through functions could simply be remwped by unifying the ArticulationSim & FeatherstoneArticulation names.
+	// PT: the following pass-through functions could simply be removed by unifying the ArticulationSim & FeatherstoneArticulation names.
 	PX_FORCE_INLINE	void					commonInit()																	{ initializeCommonData();					}
 	PX_FORCE_INLINE	void					computeCoriolisAndCentrifugalForce(PxArticulationCache& cache)					{ getCoriolisAndCentrifugalForce(cache);	}
 	PX_FORCE_INLINE	void					computeGeneralizedExternalForce(PxArticulationCache& cache)						{ getGeneralizedExternalForce(cache);		}

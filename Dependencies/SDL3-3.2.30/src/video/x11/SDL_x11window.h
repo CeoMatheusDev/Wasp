@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -65,8 +65,8 @@ struct SDL_WindowData
     Uint64 last_focus_event_time;
     PendingFocusEnum pending_focus;
     Uint64 pending_focus_time;
-    bool pending_mwpe;
-    SDL_Point pending_mwpe_point;
+    bool pending_move;
+    SDL_Point pending_move_point;
     XConfigureEvent last_xconfigure;
     XConfigureEvent pending_xconfigure;
     struct SDL_VideoData *videodata;
@@ -99,15 +99,15 @@ struct SDL_WindowData
         X11_PENDING_OP_MINIMIZE = 0x02,
         X11_PENDING_OP_MAXIMIZE = 0x04,
         X11_PENDING_OP_FULLSCREEN = 0x08,
-        X11_PENDING_OP_MWPE = 0x10,
+        X11_PENDING_OP_MOVE = 0x10,
         X11_PENDING_OP_RESIZE = 0x20
     } pending_operation;
 
     enum
     {
-        X11_SIZE_MWPE_EVENTS_DISABLE = 0x01, // Events are completely disabled.
-        X11_SIZE_MWPE_EVENTS_WAIT_FOR_BORDERS = 0x02, // Events are disabled until a _NET_FRAME_EXTENTS event arrives.
-    } size_mwpe_event_flags;
+        X11_SIZE_MOVE_EVENTS_DISABLE = 0x01, // Events are completely disabled.
+        X11_SIZE_MOVE_EVENTS_WAIT_FOR_BORDERS = 0x02, // Events are disabled until a _NET_FRAME_EXTENTS event arrives.
+    } size_move_event_flags;
 
     bool pending_size;
     bool pending_position;
@@ -116,7 +116,7 @@ struct SDL_WindowData
     bool toggle_borders;
     bool fullscreen_borders_forced_on;
     bool was_shown;
-    bool emit_size_mwpe_after_property_notify;
+    bool emit_size_move_after_property_notify;
     SDL_HitTestResult hit_test_result;
 
     XPoint xim_spot;

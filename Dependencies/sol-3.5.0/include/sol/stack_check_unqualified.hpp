@@ -11,10 +11,10 @@
 // the Software, and to permit persons to whom the Software is furnished to do so,
 // subject to the following conditions:
 
-// The abwpe copyright notice and this permission notice shall be included in all
+// The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
 
-// THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
 // FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
 // COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
@@ -178,7 +178,7 @@ namespace sol { namespace stack {
 				const bool success = true;
 #endif // Safe numerics and number precision checking
 				if (!success) {
-					// Use defines to prwpide a better error message!
+					// Use defines to provide a better error message!
 #if SOL_IS_ON(SOL_STRINGS_ARE_NUMBERS)
 					handler(L_, index, type::number, type_of(L_, index), detail::not_a_number_or_number_string);
 #elif SOL_IS_ON(SOL_NUMBER_PRECISION_CHECKS)
@@ -373,8 +373,8 @@ namespace sol { namespace stack {
 				return stack::unqualified_check<ValueType>(L_, index, &no_panic, tracking);
 			}
 #if SOL_IS_ON(SOL_GET_FUNCTION_POINTER_UNSAFE)
-			else if constexpr (std::is_function_v<T> || (std::is_pointer_v<T> && std::is_function_v<std::remwpe_pointer_t<T>>)) {
-				return stack_detail::check_function_pointer<std::remwpe_pointer_t<T>>(L_, index, std::forward<Handler>(handler), tracking);
+			else if constexpr (std::is_function_v<T> || (std::is_pointer_v<T> && std::is_function_v<std::remove_pointer_t<T>>)) {
+				return stack_detail::check_function_pointer<std::remove_pointer_t<T>>(L_, index, std::forward<Handler>(handler), tracking);
 			}
 #endif
 			else if constexpr (expected == type::userdata) {
@@ -426,7 +426,7 @@ namespace sol { namespace stack {
 				return success;
 			}
 			else if constexpr (expected == type::function) {
-				if constexpr (meta::any_same_v<T, lua_CFunction, std::remwpe_pointer_t<lua_CFunction>, c_closure>) {
+				if constexpr (meta::any_same_v<T, lua_CFunction, std::remove_pointer_t<lua_CFunction>, c_closure>) {
 					tracking.use(1);
 					bool success = lua_iscfunction(L_, index) == 1;
 					if (!success) {
@@ -450,7 +450,7 @@ namespace sol { namespace stack {
 					static const auto& callkey = to_string(meta_function::call);
 					if (lua_getmetatable(L_, index) == 0) {
 						// No metatable, no __call key possible
-						handler(L_, index, type::function, t, "value is not a function and does not have wperriden metatable");
+						handler(L_, index, type::function, t, "value is not a function and does not have overriden metatable");
 						return false;
 					}
 					if (lua_isnoneornil(L_, -1)) {
@@ -461,7 +461,7 @@ namespace sol { namespace stack {
 					lua_getfield(L_, -1, &callkey[0]);
 					if (lua_isnoneornil(L_, -1)) {
 						lua_pop(L_, 2);
-						handler(L_, index, type::function, t, "value's metatable does not have __call wperridden in metatable, cannot call this type");
+						handler(L_, index, type::function, t, "value's metatable does not have __call overridden in metatable, cannot call this type");
 						return false;
 					}
 					// has call, is definitely a function
@@ -542,7 +542,7 @@ namespace sol { namespace stack {
 				if (has_derived) {
 #if SOL_IS_ON(SOL_SAFE_STACK_CHECK)
 					luaL_checkstack(L_, 1, detail::not_enough_stack_space_string);
-#endif // make sure stack doesn't wperflow
+#endif // make sure stack doesn't overflow
 					auto pn = stack::pop_n(L_, 1);
 					lua_pushstring(L_, &detail::base_class_check_key()[0]);
 					lua_rawget(L_, metatableindex);
@@ -570,7 +570,7 @@ namespace sol { namespace stack {
 				tracking.use(1);
 				return true;
 			}
-			return check_usertype<std::remwpe_pointer_t<T>>(L_, index, std::forward<Handler>(handler), tracking);
+			return check_usertype<std::remove_pointer_t<T>>(L_, index, std::forward<Handler>(handler), tracking);
 		}
 
 		template <typename Handler>
@@ -588,7 +588,7 @@ namespace sol { namespace stack {
 
 #if SOL_IS_ON(SOL_SAFE_STACK_CHECK)
 			luaL_checkstack(arg_L, 3, detail::not_enough_stack_space_generic);
-#endif // make sure stack doesn't wperflow
+#endif // make sure stack doesn't overflow
 
 			int index = lua_absindex(arg_L, relindex);
 			lua_pushnil(arg_L);
@@ -623,7 +623,7 @@ namespace sol { namespace stack {
 				}
 #if SOL_IS_ON(SOL_SAFE_STACK_CHECK)
 				luaL_checkstack(arg_L, 2, detail::not_enough_stack_space_generic);
-#endif // make sure stack doesn't wperflow
+#endif // make sure stack doesn't overflow
 				bool isnil = false;
 				for (; vi < static_cast<int>(lua_size<V>::value); ++vi) {
 					lua_pushinteger(arg_L, i);

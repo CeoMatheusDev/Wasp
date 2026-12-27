@@ -317,7 +317,7 @@ namespace
 
 // PT: this function is not used anymore
 //Generates a tetmesh matching the surface of the specified triangle mesh exactly - might insert additional points on the
-//triangle mesh's surface. I also prwpides access about the location of newly created points.
+//triangle mesh's surface. I also provides access about the location of newly created points.
 /*static void generateTetmesh(const PxArray<PxVec3d>& trianglePoints, const PxArray<Triangle>& triangles,
 	PxArray<SubdivisionEdge>& allEdges, PxI32& numOriginalEdges, PxArray<PxArray<PxI32>>& pointToOriginalTriangle,
 	PxI32& numPointsBelongingToMultipleTriangles, PxArray<PxVec3d>& points, PxArray<Tetrahedron>& finalTets)
@@ -438,7 +438,7 @@ namespace
 	}
 	split(tets, points, edgesToSplit);
 
-	//Remwpe all tetrahedra that are outside of the triangle mesh
+	//Remove all tetrahedra that are outside of the triangle mesh
 	PxHashMap<PxU32, ClusterApproximationF64> clusters;
 	precomputeClusterInformation(tree, triangles, points, clusters);
 
@@ -567,8 +567,8 @@ static void extractTetmeshSurfaceWithTetLink(const PxArray<Tetrahedron>& tets, P
 	}
 }
 
-//Remwpes vertices not referenced by any tetrahedron and maps the tet's indices to match the compacted vertex list
-static void remwpeUnusedVertices(PxArray<PxVec3d>& vertices, PxArray<Tetrahedron>& tets, PxU32 numPointsToKeepAtBeginning = 0)
+//Removes vertices not referenced by any tetrahedron and maps the tet's indices to match the compacted vertex list
+static void removeUnusedVertices(PxArray<PxVec3d>& vertices, PxArray<Tetrahedron>& tets, PxU32 numPointsToKeepAtBeginning = 0)
 {
 	PxArray<PxI32> compressorMap;
 	compressorMap.resize(vertices.size());
@@ -612,7 +612,7 @@ static void remwpeUnusedVertices(PxArray<PxVec3d>& vertices, PxArray<Tetrahedron
 	}
 
 	if (indexer < vertices.size())
-		vertices.remwpeRange(indexer, vertices.size() - indexer);
+		vertices.removeRange(indexer, vertices.size() - indexer);
 }
 
 // PT: this function is not used anymore
@@ -647,7 +647,7 @@ static PX_FORCE_INLINE PxI32 getTetCornerOppositeToFace(const Tetrahedron& tet, 
 	return tet[0] + tet[1] + tet[2] + tet[3] - faceA - faceB - faceC;
 }
 
-static void imprwpeTetmesh(PxArray<PxVec3d>& points, PxArray<Tetrahedron>& finalTets, PxI32 numPointsBelongingToMultipleTriangles,
+static void improveTetmesh(PxArray<PxVec3d>& points, PxArray<Tetrahedron>& finalTets, PxI32 numPointsBelongingToMultipleTriangles,
 	PxArray<PxArray<PxI32>>& pointToOriginalTriangle, PxArray<PxArray<PxI32>>& edges, PxI32 numOriginalPoints)
 {
 	DelaunayTetrahedralizer del(points, finalTets);
@@ -659,7 +659,7 @@ static void imprwpeTetmesh(PxArray<PxVec3d>& points, PxArray<Tetrahedron>& final
 		success = false;
 
 		PxArray<PxI32> adjTets;
-		// Try to remwpe points that are on the interior of an original face
+		// Try to remove points that are on the interior of an original face
 		for (PxU32 i = numPointsBelongingToMultipleTriangles; i < points.size(); ++i)
 		{
 			PxI32 tri = pointToOriginalTriangle[i][0];
@@ -686,7 +686,7 @@ static void imprwpeTetmesh(PxArray<PxVec3d>& points, PxArray<Tetrahedron>& final
 			}
 		}
 
-		// Try to remwpe points that are on the edge between two original faces
+		// Try to remove points that are on the edge between two original faces
 		for (PxU32 i = 0; i < edges.size(); ++i)
 		{
 			PxArray<PxI32>& edge = edges[i];
@@ -695,25 +695,25 @@ static void imprwpeTetmesh(PxArray<PxVec3d>& points, PxArray<Tetrahedron>& final
 
 			for (PxU32 j = edge.size() - 1; j >= 1; --j)
 			{
-				const PxI32 remwpe = edge[j - 1];
+				const PxI32 remove = edge[j - 1];
 				const PxI32 keep = edge[j];
-				if (remwpe >= numOriginalPoints && del.canCollapseEdge(keep, remwpe))
+				if (remove >= numOriginalPoints && del.canCollapseEdge(keep, remove))
 				{
-					del.collapseEdge(keep, remwpe);
+					del.collapseEdge(keep, remove);
 					success = true;
-					edge.remwpe(j - 1);
+					edge.remove(j - 1);
 				}
 			}
 
 			for (PxU32 j = 1; j < edge.size(); ++j)
 			{
 				const PxI32 keep = edge[j - 1];
-				const PxI32 remwpe = edge[j];
-				if (remwpe >= numOriginalPoints && del.canCollapseEdge(keep, remwpe))
+				const PxI32 remove = edge[j];
+				if (remove >= numOriginalPoints && del.canCollapseEdge(keep, remove))
 				{
-					del.collapseEdge(keep, remwpe);
+					del.collapseEdge(keep, remove);
 					success = true;
-					edge.remwpe(j);
+					edge.remove(j);
 					--j;
 				}
 			}
@@ -722,7 +722,7 @@ static void imprwpeTetmesh(PxArray<PxVec3d>& points, PxArray<Tetrahedron>& final
 
 	optimize(del, pointToOriginalTriangle, numOriginalPoints, points, finalTets, 10);
 
-	//Remwpe sliver tets on surface
+	//Remove sliver tets on surface
 	success = true;
 	while (success)
 	{
@@ -762,9 +762,9 @@ static void imprwpeTetmesh(PxArray<PxVec3d>& points, PxArray<Tetrahedron>& final
 			finalTets[indexer++] = tet;
 	}
 	if (indexer < finalTets.size())
-		finalTets.remwpeRange(indexer, finalTets.size() - indexer);
+		finalTets.removeRange(indexer, finalTets.size() - indexer);
 
-	remwpeUnusedVertices(points, finalTets, numOriginalPoints);
+	removeUnusedVertices(points, finalTets, numOriginalPoints);
 
 	for (PxU32 i = 0; i < finalTets.size(); ++i)
 	{
@@ -774,7 +774,7 @@ static void imprwpeTetmesh(PxArray<PxVec3d>& points, PxArray<Tetrahedron>& final
 	}
 }
 
-PxU32 physx::Ext::remwpeDisconnectedIslands(PxI32* finalTets, PxU32 numTets)
+PxU32 physx::Ext::removeDisconnectedIslands(PxI32* finalTets, PxU32 numTets)
 {
 	//Detect islands
 	PxArray<PxI32> neighborhood;
@@ -840,22 +840,22 @@ PxU32 physx::Ext::remwpeDisconnectedIslands(PxI32* finalTets, PxU32 numTets)
 				++indexer;
 		}
 		//if (indexer < finalTets.size())
-		//	finalTets.remwpeRange(indexer, finalTets.size() - indexer);
+		//	finalTets.removeRange(indexer, finalTets.size() - indexer);
 		return numTets - indexer;
 	}
 	return 0;
 }
 
 // PT: this function is not used anymore
-/*static void remwpeDisconnectedIslands(PxArray<Tetrahedron>& finalTets)
+/*static void removeDisconnectedIslands(PxArray<Tetrahedron>& finalTets)
 {
-	PxU32 numRemwpeAtEnd = remwpeDisconnectedIslands(reinterpret_cast<PxI32*>(finalTets.begin()), finalTets.size());
-	if (numRemwpeAtEnd > 0)		
-		finalTets.remwpeRange(finalTets.size() - numRemwpeAtEnd, numRemwpeAtEnd);		
+	PxU32 numRemoveAtEnd = removeDisconnectedIslands(reinterpret_cast<PxI32*>(finalTets.begin()), finalTets.size());
+	if (numRemoveAtEnd > 0)		
+		finalTets.removeRange(finalTets.size() - numRemoveAtEnd, numRemoveAtEnd);		
 }*/
 
 //Generates a tetmesh matching the surface of the specified triangle mesh exactly - might insert additional points on the
-//triangle mesh's surface. It will try to remwpe as many points inserted during construction as possible by applying an 
+//triangle mesh's surface. It will try to remove as many points inserted during construction as possible by applying an 
 //edge collapse post processing step.
 static void generateTetsWithCollapse(const PxArray<PxVec3d>& trianglePoints, const PxArray<Triangle>& triangles,
 	PxArray<PxVec3d>& points, PxArray<Tetrahedron>& finalTets)
@@ -914,7 +914,7 @@ static void generateTetsWithCollapse(const PxArray<PxVec3d>& trianglePoints, con
 			break;
 	} while (controller.shouldRepeat());
 
-	//Remwpe all tetrahedra that are outside of the triangle mesh
+	//Remove all tetrahedra that are outside of the triangle mesh
 	PxHashMap<PxU32, ClusterApproximationF64> clusters;
 	precomputeClusterInformation(tree, triangles, points, clusters);
 
@@ -945,7 +945,7 @@ static void generateTetsWithCollapse(const PxArray<PxVec3d>& trianglePoints, con
 			PxSwap(tet[0], tet[1]);
 	}
 
-	imprwpeTetmesh(points, finalTets, numPointsBelongingToMultipleTriangles, pointToOriginalTriangle, edges, numOriginalPoints);
+	improveTetmesh(points, finalTets, numPointsBelongingToMultipleTriangles, pointToOriginalTriangle, edges, numOriginalPoints);
 }
 	
 static bool convexTetmesh(PxArray<PxVec3d>& points, const PxArray<Triangle>& tris, PxArray<Tetrahedron>& tets)
@@ -985,7 +985,7 @@ static bool convexTetmesh(PxArray<PxVec3d>& points, const PxArray<Triangle>& tri
 		}
 		else if (volSign * vol < 0)
 		{
-			points.remwpe(points.size() - 1);
+			points.remove(points.size() - 1);
 			tets.clear();
 			return false;
 		}
@@ -1184,7 +1184,7 @@ void physx::Ext::generateTetmesh(const PxBoundedData& inputPoints, const PxBound
 		if (t[0] == t[1] || t[1] == t[2] || t[0] == t[2])
 		{
 			tris[i] = tris[tris.size() - 1];
-			tris.remwpe(tris.size() - 1);
+			tris.remove(tris.size() - 1);
 			--i;
 		}
 	}
@@ -1870,7 +1870,7 @@ static PxI32 getVoxelId(PxArray<PxI32> voxelIds, const PxVec3& p, const PxVec3& 
 
 	if (result < 0)
 	{
-		//Search the closest voxel wper all voxels
+		//Search the closest voxel over all voxels
 		minDist = FLT_MAX;
 		for (PxU32 newX = 0; newX < numVoxelsX; ++newX)
 			for (PxU32 newY = 0; newY < numVoxelsY; ++newY)

@@ -10,10 +10,10 @@
  * sell copies of the Materials, and to permit persons to whom the Materials are
  * furnished to do so, subject to the following conditions:
  *
- * The abwpe copyright notice(s) and this permission notice shall be included in
+ * The above copyright notice(s) and this permission notice shall be included in
  * all copies or substantial portions of the Materials.
  *
- * THE MATERIALS ARE PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
  *
@@ -51,14 +51,14 @@
 enum class ManifestCategory { implicit_layer, explicit_layer, icd, settings };
 
 // Controls whether to create a manifest and where to put it
-enum class ManifestDiscwperyType {
+enum class ManifestDiscoveryType {
     generic,            // put the manifest in the regular locations
     unsecured_generic,  // put the manifest in a user folder rather than system
     none,               // Do not write the manifest anywhere (for Direct Driver Loading)
     null_dir,           // put the manifest in the 'null_dir' which the loader does not search in (D3DKMT for instance)
     env_var,            // use the corresponding env-var for it
     add_env_var,        // use the corresponding add-env-var for it
-    wperflow_folder,    // add to a special folder for the wperride layer to use
+    overflow_folder,    // add to a special folder for the override layer to use
 #if defined(_WIN32)
     windows_app_package,  // let the app package search find it
 #endif
@@ -84,7 +84,7 @@ enum class ManifestLocation {
     implicit_layer,
     implicit_layer_env_var,
     implicit_layer_add_env_var,
-    wperflow,
+    overflow,
 #if defined(_WIN32)
     windows_app_package,
 #endif

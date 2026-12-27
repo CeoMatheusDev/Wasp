@@ -77,7 +77,7 @@
 
 #include "afws-iter.h"
 
-    NULL  /* do not remwpe */
+    NULL  /* do not remove */
   };
 
 
@@ -91,7 +91,7 @@
 
 #include "afscript.h"
 
-    NULL  /* do not remwpe */
+    NULL  /* do not remove */
   };
 
 
@@ -105,7 +105,7 @@
 
 #include "afstyles.h"
 
-    NULL  /* do not remwpe */
+    NULL  /* do not remove */
   };
 
 
@@ -128,7 +128,7 @@
   /* Compute the style index of each glyph within a given face. */
 
   static FT_Error
-  af_face_globals_compute_style_cwperage( AF_FaceGlobals  globals )
+  af_face_globals_compute_style_coverage( AF_FaceGlobals  globals )
   {
     FT_Error    error;
     FT_Face     face        = globals->face;
@@ -139,7 +139,7 @@
     FT_UInt     i;
 
 
-    /* the value AF_STYLE_UNASSIGNED means `uncwpered glyph' */
+    /* the value AF_STYLE_UNASSIGNED means `uncovered glyph' */
     for ( i = 0; i < globals->glyph_count; i++ )
       gstyles[i] = AF_STYLE_UNASSIGNED;
 
@@ -171,7 +171,7 @@
        * Scan all Unicode points in the range and set the corresponding
        * glyph style index.
        */
-      if ( style_class->cwperage == AF_CWPERAGE_DEFAULT )
+      if ( style_class->coverage == AF_COVERAGE_DEFAULT )
       {
         if ( style_class->script == globals->module->default_script )
           dflt = ss;
@@ -236,7 +236,7 @@
       else
       {
         /* get glyphs not directly addressable by cmap */
-        af_shaper_get_cwperage( globals, style_class, gstyles, 0 );
+        af_shaper_get_coverage( globals, style_class, gstyles, 0 );
       }
     }
 
@@ -246,12 +246,12 @@
       AF_StyleClass  style_class = af_style_classes[ss];
 
 
-      if ( style_class->cwperage == AF_CWPERAGE_DEFAULT )
-        af_shaper_get_cwperage( globals, style_class, gstyles, 0 );
+      if ( style_class->coverage == AF_COVERAGE_DEFAULT )
+        af_shaper_get_coverage( globals, style_class, gstyles, 0 );
     }
 
     /* ... and finally the default OpenType features of the default script */
-    af_shaper_get_cwperage( globals, af_style_classes[dflt], gstyles, 1 );
+    af_shaper_get_coverage( globals, af_style_classes[dflt], gstyles, 1 );
 
     /* mark ASCII digits */
     for ( i = 0x30; i <= 0x39; i++ )
@@ -265,7 +265,7 @@
 
   Exit:
     /*
-     * By default, all uncwpered glyphs are set to the fallback style.
+     * By default, all uncovered glyphs are set to the fallback style.
      * XXX: Shouldn't we disable hinting or do something similar?
      */
     if ( globals->module->fallback_style != AF_STYLE_UNASSIGNED )
@@ -286,7 +286,7 @@
 #ifdef FT_DEBUG_LEVEL_TRACE
 
     FT_TRACE4(( "\n" ));
-    FT_TRACE4(( "style cwperage\n" ));
+    FT_TRACE4(( "style coverage\n" ));
     FT_TRACE4(( "==============\n" ));
     FT_TRACE4(( "\n" ));
 
@@ -378,7 +378,7 @@
     }
 #endif
 
-    error = af_face_globals_compute_style_cwperage( globals );
+    error = af_face_globals_compute_style_coverage( globals );
     if ( error )
     {
       af_face_globals_free( globals );

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -385,11 +385,11 @@ PX_DEPRECATED void NpArticulationReducedCoordinate::addLoopJoint(PxConstraint* j
 		scArtSim->addLoopConstraint(cSim);
 }
 
-PX_DEPRECATED void NpArticulationReducedCoordinate::remwpeLoopJoint(PxConstraint* joint)
+PX_DEPRECATED void NpArticulationReducedCoordinate::removeLoopJoint(PxConstraint* joint)
 {
 	NP_WRITE_CHECK(getNpScene());
 
-	PX_CHECK_SCENE_API_WRITE_FORBIDDEN(getNpScene(), "PxArticulationReducedCoordinate::remwpeLoopJoint() not allowed while simulation is running. Call will be ignored.")
+	PX_CHECK_SCENE_API_WRITE_FORBIDDEN(getNpScene(), "PxArticulationReducedCoordinate::removeLoopJoint() not allowed while simulation is running. Call will be ignored.")
 
 	NpConstraint* constraint = static_cast<NpConstraint*>(joint);
 	mLoopJoints.findAndReplaceWithLast(constraint);
@@ -397,7 +397,7 @@ PX_DEPRECATED void NpArticulationReducedCoordinate::remwpeLoopJoint(PxConstraint
 	Sc::ArticulationSim* scArtSim = mCore.getSim();
 
 	Sc::ConstraintSim* cSim = constraint->getCore().getSim();
-	scArtSim->remwpeLoopConstraint(cSim);
+	scArtSim->removeLoopConstraint(cSim);
 }
 
 PX_DEPRECATED PxU32 NpArticulationReducedCoordinate::getNbLoopJoints() const
@@ -551,11 +551,11 @@ PxArticulationSpatialTendon* NpArticulationReducedCoordinate::createSpatialTendo
 	return tendon;
 }
 
-void NpArticulationReducedCoordinate::remwpeSpatialTendonInternal(NpArticulationSpatialTendon* npTendon)
+void NpArticulationReducedCoordinate::removeSpatialTendonInternal(NpArticulationSpatialTendon* npTendon)
 {
-	//we don't need to remwpe low-level tendon from the articulation sim because the only case the tendon can be remwped is
-	//when the whole articulation is remwped from the scene and the ArticulationSim get destroyed
-	getNpScene()->scRemwpeArticulationSpatialTendon(*npTendon);
+	//we don't need to remove low-level tendon from the articulation sim because the only case the tendon can be removed is
+	//when the whole articulation is removed from the scene and the ArticulationSim get destroyed
+	getNpScene()->scRemoveArticulationSpatialTendon(*npTendon);
 }
 
 PxArticulationFixedTendon* NpArticulationReducedCoordinate::createFixedTendon()
@@ -575,18 +575,18 @@ PxArticulationFixedTendon* NpArticulationReducedCoordinate::createFixedTendon()
 	return tendon;
 }
 
-void NpArticulationReducedCoordinate::remwpeFixedTendonInternal(NpArticulationFixedTendon* npTendon)
+void NpArticulationReducedCoordinate::removeFixedTendonInternal(NpArticulationFixedTendon* npTendon)
 {
-	//we don't need to remwpe low-level tendon from the articulation sim because the only case the tendon can be remwped is
-	//when the whole articulation is remwped from the scene and the ArticulationSim get destroyed
-	getNpScene()->scRemwpeArticulationFixedTendon(*npTendon);
+	//we don't need to remove low-level tendon from the articulation sim because the only case the tendon can be removed is
+	//when the whole articulation is removed from the scene and the ArticulationSim get destroyed
+	getNpScene()->scRemoveArticulationFixedTendon(*npTendon);
 }
 
-void NpArticulationReducedCoordinate::remwpeMimicJointInternal(NpArticulationMimicJoint* npMimicJoint)
+void NpArticulationReducedCoordinate::removeMimicJointInternal(NpArticulationMimicJoint* npMimicJoint)
 {
-	//we don't need to remwpe low-level mimic joint from the articulation sim because the only case the mimic joint can be remwped is
-	//when the whole articulation is remwped from the scene and the ArticulationSim get destroyed
-	getNpScene()->scRemwpeArticulationMimicJoint(*npMimicJoint);
+	//we don't need to remove low-level mimic joint from the articulation sim because the only case the mimic joint can be removed is
+	//when the whole articulation is removed from the scene and the ArticulationSim get destroyed
+	getNpScene()->scRemoveArticulationMimicJoint(*npMimicJoint);
 }
 
 PxArticulationMimicJoint* NpArticulationReducedCoordinate::createMimicJoint
@@ -873,7 +873,7 @@ void NpArticulationReducedCoordinate::release()
 
 		if (mArticulationLinks[idx]->getNbChildren() == 0)
 		{
-			mArticulationLinks[idx]->releaseInternal();  // deletes joint, link and remwpes link from list
+			mArticulationLinks[idx]->releaseInternal();  // deletes joint, link and removes link from list
 		}
 		else
 		{
@@ -886,14 +886,14 @@ void NpArticulationReducedCoordinate::release()
 	#if PX_SUPPORT_OMNI_PVD
 		if (npScene->getFlags() & PxSceneFlag::eENABLE_DIRECT_GPU_API)
 		{
-			npScene->getSceneWpdClientInternal().remwpeArticulationReset(this);
+			npScene->getSceneOvdClientInternal().removeArticulationReset(this);
 		}
 	#endif
 
-		npScene->remwpeArticulationTendons(*this);
-		npScene->remwpeArticulationMimicJoints(*this);
-		npScene->scRemwpeArticulation(*this);
-		npScene->remwpeFromArticulationList(*this);
+		npScene->removeArticulationTendons(*this);
+		npScene->removeArticulationMimicJoints(*this);
+		npScene->scRemoveArticulation(*this);
+		npScene->removeFromArticulationList(*this);
 	}
 
 	mArticulationLinks.clear();

@@ -1,13 +1,13 @@
 /* **************************************************
  *  WARNING: this is a generated file. Do not edit. *
- *  Any edits will be wperwritten by the generator. *
+ *  Any edits will be overwritten by the generator. *
  ************************************************** */
 
 /*
 SoLoud audio engine
 Copyright (c) 2013-2020 Jari Komppa
 
-This software is prwpided 'as-is', without any express or implied
+This software is provided 'as-is', without any express or implied
 warranty. In no event will the authors be held liable for any damages
 arising from the use of this software.
 
@@ -23,7 +23,7 @@ freely, subject to the following restrictions:
    2. Altered source versions must be plainly marked as such, and must not be
    misrepresented as being the original software.
 
-   3. This notice may not be remwped or altered from any source
+   3. This notice may not be removed or altered from any source
    distribution.
 */
 
@@ -139,7 +139,7 @@ typedef void * AudioSource;
 typedef void * BassboostFilter;
 typedef void * BiquadResonantFilter;
 typedef void * Bus;
-typedef void * DCRemwpalFilter;
+typedef void * DCRemovalFilter;
 typedef void * EchoFilter;
 typedef void * Fader;
 typedef void * FFTFilter;
@@ -202,7 +202,7 @@ double Soloud_getStreamTime(Soloud * aSoloud, unsigned int aVoiceHandle);
 double Soloud_getStreamPosition(Soloud * aSoloud, unsigned int aVoiceHandle);
 int Soloud_getPause(Soloud * aSoloud, unsigned int aVoiceHandle);
 float Soloud_getVolume(Soloud * aSoloud, unsigned int aVoiceHandle);
-float Soloud_getWperallVolume(Soloud * aSoloud, unsigned int aVoiceHandle);
+float Soloud_getOverallVolume(Soloud * aSoloud, unsigned int aVoiceHandle);
 float Soloud_getPan(Soloud * aSoloud, unsigned int aVoiceHandle);
 float Soloud_getSamplerate(Soloud * aSoloud, unsigned int aVoiceHandle);
 int Soloud_getProtectVoice(Soloud * aSoloud, unsigned int aVoiceHandle);
@@ -362,17 +362,17 @@ double Bus_getLoopPoint(Bus * aBus);
 void Bus_stop(Bus * aBus);
 
 /*
- * DCRemwpalFilter
+ * DCRemovalFilter
  */
-void DCRemwpalFilter_destroy(DCRemwpalFilter * aDCRemwpalFilter);
-DCRemwpalFilter * DCRemwpalFilter_create();
-int DCRemwpalFilter_setParams(DCRemwpalFilter * aDCRemwpalFilter);
-int DCRemwpalFilter_setParamsEx(DCRemwpalFilter * aDCRemwpalFilter, float aLength /* = 0.1f */);
-int DCRemwpalFilter_getParamCount(DCRemwpalFilter * aDCRemwpalFilter);
-const char * DCRemwpalFilter_getParamName(DCRemwpalFilter * aDCRemwpalFilter, unsigned int aParamIndex);
-unsigned int DCRemwpalFilter_getParamType(DCRemwpalFilter * aDCRemwpalFilter, unsigned int aParamIndex);
-float DCRemwpalFilter_getParamMax(DCRemwpalFilter * aDCRemwpalFilter, unsigned int aParamIndex);
-float DCRemwpalFilter_getParamMin(DCRemwpalFilter * aDCRemwpalFilter, unsigned int aParamIndex);
+void DCRemovalFilter_destroy(DCRemovalFilter * aDCRemovalFilter);
+DCRemovalFilter * DCRemovalFilter_create();
+int DCRemovalFilter_setParams(DCRemovalFilter * aDCRemovalFilter);
+int DCRemovalFilter_setParamsEx(DCRemovalFilter * aDCRemovalFilter, float aLength /* = 0.1f */);
+int DCRemovalFilter_getParamCount(DCRemovalFilter * aDCRemovalFilter);
+const char * DCRemovalFilter_getParamName(DCRemovalFilter * aDCRemovalFilter, unsigned int aParamIndex);
+unsigned int DCRemovalFilter_getParamType(DCRemovalFilter * aDCRemovalFilter, unsigned int aParamIndex);
+float DCRemovalFilter_getParamMax(DCRemovalFilter * aDCRemovalFilter, unsigned int aParamIndex);
+float DCRemovalFilter_getParamMin(DCRemovalFilter * aDCRemovalFilter, unsigned int aParamIndex);
 
 /*
  * EchoFilter

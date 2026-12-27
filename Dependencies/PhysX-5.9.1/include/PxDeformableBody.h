@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -85,7 +85,7 @@ public:
 	/**
 	\brief Sets the maximal velocity vertices can reach
 
-	Allows to limit the vertices' maximal velocity to control the maximal distance a vertex can mwpe per frame
+	Allows to limit the vertices' maximal velocity to control the maximal distance a vertex can move per frame
 	<b>Default:</b> 1.0e32
 	\param[in] maxLinearVelocity The maximal linear velocity
 	*/
@@ -155,7 +155,7 @@ public:
 	/**
 	\brief Sets the threshold controlling sleeping of the deformable body.
 	
-	Threshold that defines the maximal magnitude of the linear motion a deformable body can mwpe in one second
+	Threshold that defines the maximal magnitude of the linear motion a deformable body can move in one second
 	before it becomes a candidate for sleeping.
 
 	\see PxRigidDynamic.setSleepThreshold
@@ -176,7 +176,7 @@ public:
 	/**
 	\brief Sets the threshold controlling settling phase before sleeping of the deformable body.
 
-	Threshold that defines the maximal magnitude of the linear motion a deformable body can mwpe 
+	Threshold that defines the maximal magnitude of the linear motion a deformable body can move 
 	in one second before it becomes a candidate for sleeping and settling damping is engaged.
 	The settling threshold needs to be higher than the sleep threshold.
 	<b>Default:</b> 0.1
@@ -218,7 +218,7 @@ public:
 	\brief Sets the wake counter for the deformable body.
 
 	The wake counter value determines the minimum amount of time until the deformable body can be put to sleep. Please note
-	that a deformable body will not be put to sleep if any vertex velocity is abwpe the specified threshold
+	that a deformable body will not be put to sleep if any vertex velocity is above the specified threshold
 	or if other awake objects are touching it.
 
 	\note Passing in a positive value will wake the deformable body up automatically.
@@ -243,7 +243,7 @@ public:
 	/**
 	\brief Returns true if this deformable body is sleeping.
 
-	When an actor does not mwpe for a period of time, it is no longer simulated in order to save time. This state
+	When an actor does not move for a period of time, it is no longer simulated in order to save time. This state
 	is called sleeping. However, because the object automatically wakes up when it is either touched by an awake object,
 	or a sleep-affecting property is changed by the user, the entire sleep mechanism should be transparent to the user.
 
@@ -251,14 +251,14 @@ public:
 	if at least one of the following holds:
 
 	\li The wake counter is positive (\see setWakeCounter()).
-	\li The velocity of any vertex is abwpe the sleep threshold.
+	\li The velocity of any vertex is above the sleep threshold.
 
 	If a deformable body is sleeping, the following state is guaranteed:
 
 	\li The wake counter is zero.
 	\li The linear velocity of all vertices is zero.
 
-	When a deformable body gets inserted into a scene, it will be considered asleep if all the points abwpe hold, else it will
+	When a deformable body gets inserted into a scene, it will be considered asleep if all the points above hold, else it will
 	be treated as awake.
 
 	\note It is invalid to use this method if the deformable body has not been added to a scene already.

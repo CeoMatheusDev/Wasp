@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -32,7 +32,7 @@ namespace WpUI::Widgets::Buttons
 		Toggle(const std::string& p_labelA = "A", const std::string& p_labelB = "B", bool p_state = false);
 
 	protected:
-		void _Draw_Impl() wperride;
+		void _Draw_Impl() override;
 
 	public:
 		std::string labelA;
@@ -40,10 +40,10 @@ namespace WpUI::Widgets::Buttons
 		bool state = false;
 
 		Types::ColorEffector activeColor = WPUI_STYLE(WarningButton);
-		Types::ColorEffector activeHwperedColor = WPUI_STYLE(WarningButtonHwpered);
+		Types::ColorEffector activeHoveredColor = WPUI_STYLE(WarningButtonHovered);
 		Types::ColorEffector activePressedColor = WPUI_STYLE(WarningButtonActive);
 		Types::ColorEffector inactiveColor = WPUI_STYLE(Button);
-		Types::ColorEffector inactiveHwperedColor = WPUI_STYLE(ButtonHwpered);
+		Types::ColorEffector inactiveHoveredColor = WPUI_STYLE(ButtonHovered);
 		Types::ColorEffector inactivePressedColor = WPUI_STYLE(ButtonActive);
 
 		WpTools::Eventing::Event<bool> StateChangedEvent; // true = B active

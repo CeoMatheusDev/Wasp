@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -351,7 +351,7 @@ size_t SDL_iconv(SDL_iconv_t cd,
         {
             Uint8 *p = (Uint8 *)src;
             size_t left = 0;
-            bool wperlong = false;
+            bool overlong = false;
             if (p[0] >= 0xF0) {
                 if ((p[0] & 0xF8) != 0xF0) {
                     /* Skip illegal sequences
@@ -360,7 +360,7 @@ size_t SDL_iconv(SDL_iconv_t cd,
                     ch = UNKNOWN_UNICODE;
                 } else {
                     if (p[0] == 0xF0 && srclen > 1 && (p[1] & 0xF0) == 0x80) {
-                        wperlong = true;
+                        overlong = true;
                     }
                     ch = (Uint32)(p[0] & 0x07);
                     left = 3;
@@ -373,7 +373,7 @@ size_t SDL_iconv(SDL_iconv_t cd,
                     ch = UNKNOWN_UNICODE;
                 } else {
                     if (p[0] == 0xE0 && srclen > 1 && (p[1] & 0xE0) == 0x80) {
-                        wperlong = true;
+                        overlong = true;
                     }
                     ch = (Uint32)(p[0] & 0x0F);
                     left = 2;
@@ -386,7 +386,7 @@ size_t SDL_iconv(SDL_iconv_t cd,
                     ch = UNKNOWN_UNICODE;
                 } else {
                     if ((p[0] & 0xDE) == 0xC0) {
-                        wperlong = true;
+                        overlong = true;
                     }
                     ch = (Uint32)(p[0] & 0x1F);
                     left = 1;
@@ -420,7 +420,7 @@ size_t SDL_iconv(SDL_iconv_t cd,
                 ++src;
                 --srclen;
             }
-            if (wperlong) {
+            if (overlong) {
                 /* Potential security risk
                    return SDL_ICONV_EILSEQ;
                  */

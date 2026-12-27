@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -71,7 +71,7 @@ SDL_EventCategory SDL_GetEventCategory(Uint32 type)
         return SDL_EVENTCATEGORY_TEXT;
 
     case SDL_EVENT_KEYBOARD_ADDED:
-    case SDL_EVENT_KEYBOARD_REMWPED:
+    case SDL_EVENT_KEYBOARD_REMOVED:
         return SDL_EVENTCATEGORY_KDEVICE;
 
     case SDL_EVENT_TEXT_EDITING_CANDIDATES:
@@ -88,7 +88,7 @@ SDL_EventCategory SDL_GetEventCategory(Uint32 type)
         return SDL_EVENTCATEGORY_WHEEL;
 
     case SDL_EVENT_MOUSE_ADDED:
-    case SDL_EVENT_MOUSE_REMWPED:
+    case SDL_EVENT_MOUSE_REMOVED:
         return SDL_EVENTCATEGORY_MDEVICE;
 
     case SDL_EVENT_JOYSTICK_AXIS_MOTION:
@@ -105,7 +105,7 @@ SDL_EventCategory SDL_GetEventCategory(Uint32 type)
         return SDL_EVENTCATEGORY_JBUTTON;
 
     case SDL_EVENT_JOYSTICK_ADDED:
-    case SDL_EVENT_JOYSTICK_REMWPED:
+    case SDL_EVENT_JOYSTICK_REMOVED:
     case SDL_EVENT_JOYSTICK_UPDATE_COMPLETE:
         return SDL_EVENTCATEGORY_JDEVICE;
 
@@ -120,7 +120,7 @@ SDL_EventCategory SDL_GetEventCategory(Uint32 type)
         return SDL_EVENTCATEGORY_GBUTTON;
 
     case SDL_EVENT_GAMEPAD_ADDED:
-    case SDL_EVENT_GAMEPAD_REMWPED:
+    case SDL_EVENT_GAMEPAD_REMOVED:
     case SDL_EVENT_GAMEPAD_REMAPPED:
     case SDL_EVENT_GAMEPAD_UPDATE_COMPLETE:
     case SDL_EVENT_GAMEPAD_STEAM_HANDLE_UPDATED:
@@ -151,7 +151,7 @@ SDL_EventCategory SDL_GetEventCategory(Uint32 type)
         return SDL_EVENTCATEGORY_DROP;
 
     case SDL_EVENT_AUDIO_DEVICE_ADDED:
-    case SDL_EVENT_AUDIO_DEVICE_REMWPED:
+    case SDL_EVENT_AUDIO_DEVICE_REMOVED:
     case SDL_EVENT_AUDIO_DEVICE_FORMAT_CHANGED:
         return SDL_EVENTCATEGORY_ADEVICE;
 
@@ -177,8 +177,8 @@ SDL_EventCategory SDL_GetEventCategory(Uint32 type)
         return SDL_EVENTCATEGORY_PAXIS;
 
     case SDL_EVENT_CAMERA_DEVICE_ADDED:
-    case SDL_EVENT_CAMERA_DEVICE_REMWPED:
-    case SDL_EVENT_CAMERA_DEVICE_APPRWPED:
+    case SDL_EVENT_CAMERA_DEVICE_REMOVED:
+    case SDL_EVENT_CAMERA_DEVICE_APPROVED:
     case SDL_EVENT_CAMERA_DEVICE_DENIED:
         return SDL_EVENTCATEGORY_CDEVICE;
     }

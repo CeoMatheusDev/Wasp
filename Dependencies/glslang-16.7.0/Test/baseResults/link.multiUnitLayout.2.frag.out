@@ -6,7 +6,7 @@ using depth_less
 0:8    Function Parameters: 
 0:8      'color' ( in 4-component vector of float)
 0:10    Sequence
-0:10      mwpe second child to first child ( temp 4-component vector of float)
+0:10      move second child to first child ( temp 4-component vector of float)
 0:10        'FragColor' (layout( location=0) out 4-component vector of float)
 0:10        'color' ( in 4-component vector of float)
 0:?   Linker Objects
@@ -26,7 +26,7 @@ using depth_greater
 0:9          0.000000
 0:9          0.000000
 0:9          1.000000
-0:10      mwpe second child to first child ( temp float)
+0:10      move second child to first child ( temp float)
 0:10        'gl_FragDepth' ( gl_FragDepth float FragDepth)
 0:10        Constant:
 0:10          0.500000
@@ -45,7 +45,7 @@ using depth_less
 0:8    Function Parameters: 
 0:8      'color' ( in 4-component vector of float)
 0:10    Sequence
-0:10      mwpe second child to first child ( temp 4-component vector of float)
+0:10      move second child to first child ( temp 4-component vector of float)
 0:10        'FragColor' (layout( location=0) out 4-component vector of float)
 0:10        'color' ( in 4-component vector of float)
 0:7  Function Definition: main( ( global void)
@@ -57,7 +57,7 @@ using depth_less
 0:9          0.000000
 0:9          0.000000
 0:9          1.000000
-0:10      mwpe second child to first child ( temp float)
+0:10      move second child to first child ( temp float)
 0:10        'gl_FragDepth' ( gl_FragDepth float FragDepth)
 0:10        Constant:
 0:10          0.500000

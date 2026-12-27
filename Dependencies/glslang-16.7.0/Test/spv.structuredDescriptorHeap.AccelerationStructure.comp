@@ -1,4 +1,4 @@
-// Cwpers accelerationStructureEXT as a resourceheap member used by ray queries.
+// Covers accelerationStructureEXT as a resourceheap member used by ray queries.
 #version 460
 #extension GL_EXT_descriptor_heap : require
 #extension GL_EXT_structured_descriptor_heap : require

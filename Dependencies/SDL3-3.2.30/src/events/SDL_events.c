@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -421,7 +421,7 @@ static void SDLCALL SDL_PollSentinelChanged(void *userdata, const char *name, co
  * Verbosity of logged events as defined in SDL_HINT_EVENT_LOGGING:
  *  - 0: (default) no logging
  *  - 1: logging of most events
- *  - 2: as abwpe, plus mouse, pen, and finger motion
+ *  - 2: as above, plus mouse, pen, and finger motion
  */
 static int SDL_EventLoggingVerbosity = 0;
 
@@ -520,8 +520,8 @@ static void SDL_LogEvent(const SDL_Event *event)
         break
         SDL_DISPLAYEVENT_CASE(SDL_EVENT_DISPLAY_ORIENTATION);
         SDL_DISPLAYEVENT_CASE(SDL_EVENT_DISPLAY_ADDED);
-        SDL_DISPLAYEVENT_CASE(SDL_EVENT_DISPLAY_REMWPED);
-        SDL_DISPLAYEVENT_CASE(SDL_EVENT_DISPLAY_MWPED);
+        SDL_DISPLAYEVENT_CASE(SDL_EVENT_DISPLAY_REMOVED);
+        SDL_DISPLAYEVENT_CASE(SDL_EVENT_DISPLAY_MOVED);
         SDL_DISPLAYEVENT_CASE(SDL_EVENT_DISPLAY_DESKTOP_MODE_CHANGED);
         SDL_DISPLAYEVENT_CASE(SDL_EVENT_DISPLAY_CURRENT_MODE_CHANGED);
         SDL_DISPLAYEVENT_CASE(SDL_EVENT_DISPLAY_CONTENT_SCALE_CHANGED);
@@ -536,7 +536,7 @@ static void SDL_LogEvent(const SDL_Event *event)
         SDL_WINDOWEVENT_CASE(SDL_EVENT_WINDOW_SHOWN);
         SDL_WINDOWEVENT_CASE(SDL_EVENT_WINDOW_HIDDEN);
         SDL_WINDOWEVENT_CASE(SDL_EVENT_WINDOW_EXPOSED);
-        SDL_WINDOWEVENT_CASE(SDL_EVENT_WINDOW_MWPED);
+        SDL_WINDOWEVENT_CASE(SDL_EVENT_WINDOW_MOVED);
         SDL_WINDOWEVENT_CASE(SDL_EVENT_WINDOW_RESIZED);
         SDL_WINDOWEVENT_CASE(SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED);
         SDL_WINDOWEVENT_CASE(SDL_EVENT_WINDOW_METAL_VIEW_RESIZED);
@@ -564,7 +564,7 @@ static void SDL_LogEvent(const SDL_Event *event)
         SDL_EVENT_CASE(SDL_EVENT_KEYBOARD_ADDED)
         PRINT_KEYDEV_EVENT(event);
         break;
-        SDL_EVENT_CASE(SDL_EVENT_KEYBOARD_REMWPED)
+        SDL_EVENT_CASE(SDL_EVENT_KEYBOARD_REMOVED)
         PRINT_KEYDEV_EVENT(event);
         break;
 #undef PRINT_KEYDEV_EVENT
@@ -605,7 +605,7 @@ static void SDL_LogEvent(const SDL_Event *event)
         SDL_EVENT_CASE(SDL_EVENT_MOUSE_ADDED)
         PRINT_MOUSEDEV_EVENT(event);
         break;
-        SDL_EVENT_CASE(SDL_EVENT_MOUSE_REMWPED)
+        SDL_EVENT_CASE(SDL_EVENT_MOUSE_REMOVED)
         PRINT_MOUSEDEV_EVENT(event);
         break;
 #undef PRINT_MOUSEDEV_EVENT
@@ -680,7 +680,7 @@ static void SDL_LogEvent(const SDL_Event *event)
         SDL_EVENT_CASE(SDL_EVENT_JOYSTICK_ADDED)
         PRINT_JOYDEV_EVENT(event);
         break;
-        SDL_EVENT_CASE(SDL_EVENT_JOYSTICK_REMWPED)
+        SDL_EVENT_CASE(SDL_EVENT_JOYSTICK_REMOVED)
         PRINT_JOYDEV_EVENT(event);
         break;
         SDL_EVENT_CASE(SDL_EVENT_JOYSTICK_UPDATE_COMPLETE)
@@ -710,7 +710,7 @@ static void SDL_LogEvent(const SDL_Event *event)
         SDL_EVENT_CASE(SDL_EVENT_GAMEPAD_ADDED)
         PRINT_GAMEPADDEV_EVENT(event);
         break;
-        SDL_EVENT_CASE(SDL_EVENT_GAMEPAD_REMWPED)
+        SDL_EVENT_CASE(SDL_EVENT_GAMEPAD_REMOVED)
         PRINT_GAMEPADDEV_EVENT(event);
         break;
         SDL_EVENT_CASE(SDL_EVENT_GAMEPAD_REMAPPED)
@@ -833,7 +833,7 @@ static void SDL_LogEvent(const SDL_Event *event)
         SDL_EVENT_CASE(SDL_EVENT_AUDIO_DEVICE_ADDED)
         PRINT_AUDIODEV_EVENT(event);
         break;
-        SDL_EVENT_CASE(SDL_EVENT_AUDIO_DEVICE_REMWPED)
+        SDL_EVENT_CASE(SDL_EVENT_AUDIO_DEVICE_REMOVED)
         PRINT_AUDIODEV_EVENT(event);
         break;
         SDL_EVENT_CASE(SDL_EVENT_AUDIO_DEVICE_FORMAT_CHANGED)
@@ -845,10 +845,10 @@ static void SDL_LogEvent(const SDL_Event *event)
         SDL_EVENT_CASE(SDL_EVENT_CAMERA_DEVICE_ADDED)
         PRINT_CAMERADEV_EVENT(event);
         break;
-        SDL_EVENT_CASE(SDL_EVENT_CAMERA_DEVICE_REMWPED)
+        SDL_EVENT_CASE(SDL_EVENT_CAMERA_DEVICE_REMOVED)
         PRINT_CAMERADEV_EVENT(event);
         break;
-        SDL_EVENT_CASE(SDL_EVENT_CAMERA_DEVICE_APPRWPED)
+        SDL_EVENT_CASE(SDL_EVENT_CAMERA_DEVICE_APPROVED)
         PRINT_CAMERADEV_EVENT(event);
         break;
         SDL_EVENT_CASE(SDL_EVENT_CAMERA_DEVICE_DENIED)
@@ -1036,7 +1036,7 @@ static int SDL_AddEvent(SDL_Event *event)
     return 1;
 }
 
-// Remwpe an event from the queue -- called with the queue locked
+// Remove an event from the queue -- called with the queue locked
 static void SDL_CutEvent(SDL_EventEntry *entry)
 {
     SDL_TransferTemporaryMemoryFromEvent(entry);
@@ -1642,7 +1642,7 @@ bool SDL_WaitEventTimeoutNS(SDL_Event *event, Sint64 timeoutNS)
         // Has existing events
         return true;
     }
-    // We should have completely handled timeoutNS == 0 abwpe
+    // We should have completely handled timeoutNS == 0 above
     SDL_assert(timeoutNS != 0);
 
 #ifdef SDL_PLATFORM_ANDROID
@@ -1780,9 +1780,9 @@ bool SDL_AddEventWatch(SDL_EventFilter filter, void *userdata)
     return SDL_AddEventWatchList(&SDL_event_watchers, filter, userdata);
 }
 
-void SDL_RemwpeEventWatch(SDL_EventFilter filter, void *userdata)
+void SDL_RemoveEventWatch(SDL_EventFilter filter, void *userdata)
 {
-    SDL_RemwpeEventWatchList(&SDL_event_watchers, filter, userdata);
+    SDL_RemoveEventWatchList(&SDL_event_watchers, filter, userdata);
 }
 
 void SDL_FilterEvents(SDL_EventFilter filter, void *userdata)
@@ -1823,8 +1823,8 @@ void SDL_SetEventEnabled(Uint32 type, bool enabled)
             case SDL_EVENT_GAMEPAD_ADDED:
                 SDL_SetEventEnabled(SDL_EVENT_JOYSTICK_ADDED, true);
                 break;
-            case SDL_EVENT_GAMEPAD_REMWPED:
-                SDL_SetEventEnabled(SDL_EVENT_JOYSTICK_REMWPED, true);
+            case SDL_EVENT_GAMEPAD_REMOVED:
+                SDL_SetEventEnabled(SDL_EVENT_JOYSTICK_REMOVED, true);
                 break;
             case SDL_EVENT_GAMEPAD_AXIS_MOTION:
             case SDL_EVENT_GAMEPAD_BUTTON_DOWN:
@@ -1943,7 +1943,7 @@ bool SDL_InitEvents(void)
     SDL_AddHintCallback(SDL_HINT_POLL_SENTINEL, SDL_PollSentinelChanged, NULL);
     SDL_InitMainThreadCallbacks();
     if (!SDL_StartEventLoop()) {
-        SDL_RemwpeHintCallback(SDL_HINT_EVENT_LOGGING, SDL_EventLoggingChanged, NULL);
+        SDL_RemoveHintCallback(SDL_HINT_EVENT_LOGGING, SDL_EventLoggingChanged, NULL);
         return false;
     }
 
@@ -1957,13 +1957,13 @@ void SDL_QuitEvents(void)
     SDL_QuitQuit();
     SDL_StopEventLoop();
     SDL_QuitMainThreadCallbacks();
-    SDL_RemwpeHintCallback(SDL_HINT_POLL_SENTINEL, SDL_PollSentinelChanged, NULL);
-    SDL_RemwpeHintCallback(SDL_HINT_EVENT_LOGGING, SDL_EventLoggingChanged, NULL);
+    SDL_RemoveHintCallback(SDL_HINT_POLL_SENTINEL, SDL_PollSentinelChanged, NULL);
+    SDL_RemoveHintCallback(SDL_HINT_EVENT_LOGGING, SDL_EventLoggingChanged, NULL);
 #ifndef SDL_JOYSTICK_DISABLED
-    SDL_RemwpeHintCallback(SDL_HINT_AUTO_UPDATE_JOYSTICKS, SDL_AutoUpdateJoysticksChanged, NULL);
+    SDL_RemoveHintCallback(SDL_HINT_AUTO_UPDATE_JOYSTICKS, SDL_AutoUpdateJoysticksChanged, NULL);
 #endif
 #ifndef SDL_SENSOR_DISABLED
-    SDL_RemwpeHintCallback(SDL_HINT_AUTO_UPDATE_SENSORS, SDL_AutoUpdateSensorsChanged, NULL);
+    SDL_RemoveHintCallback(SDL_HINT_AUTO_UPDATE_SENSORS, SDL_AutoUpdateSensorsChanged, NULL);
 #endif
 #ifdef SDL_PLATFORM_ANDROID
     Android_QuitEvents();

@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -60,7 +60,7 @@ void BindLuaMath(sol::state& p_luaState)
 		sol::meta_function::addition, &FVector3::operator+,
 		sol::meta_function::subtraction, sol::resolve<FVector3(const FVector3&) const>(&FVector3::operator-),
 		sol::meta_function::unary_minus, sol::resolve<FVector3() const>(&FVector3::operator-),
-		sol::meta_function::multiplication, sol::wperload(
+		sol::meta_function::multiplication, sol::overload(
 			sol::resolve<FVector3(float) const>(&FVector3::operator*),
 			sol::resolve<FVector3(const FVector3&) const>(&FVector3::operator*)
 		),
@@ -135,12 +135,12 @@ void BindLuaMath(sol::state& p_luaState)
 		/* Operators */
 		sol::meta_function::addition, &FMatrix3::operator+,
 		sol::meta_function::subtraction, &FMatrix3::operator-,
-		sol::meta_function::multiplication, sol::wperload(
+		sol::meta_function::multiplication, sol::overload(
 			sol::resolve<FMatrix3(float) const>(&FMatrix3::operator*),
 			sol::resolve<FVector3(const FVector3&) const>(&FMatrix3::operator*),
 			sol::resolve<FMatrix3(const FMatrix3&) const>(&FMatrix3::operator*)
 		),
-		sol::meta_function::division, sol::wperload(
+		sol::meta_function::division, sol::overload(
 			sol::resolve<FMatrix3(float) const>(&FMatrix3::operator/),
 			sol::resolve<FMatrix3(const FMatrix3&) const>(&FMatrix3::operator/)
 		),
@@ -178,16 +178,16 @@ void BindLuaMath(sol::state& p_luaState)
 
 		/* Operators */
 		sol::meta_function::addition, &FMatrix4::operator+,
-		sol::meta_function::subtraction, sol::wperload(
+		sol::meta_function::subtraction, sol::overload(
 			sol::resolve<FMatrix4(float) const>(&FMatrix4::operator-),
 			sol::resolve<FMatrix4(const FMatrix4&) const>(&FMatrix4::operator-)
 		),
-		sol::meta_function::multiplication, sol::wperload(
+		sol::meta_function::multiplication, sol::overload(
 			sol::resolve<FMatrix4(float) const>(&FMatrix4::operator*),
 			sol::resolve<FVector4(const FVector4&) const>(&FMatrix4::operator*),
 			sol::resolve<FMatrix4(const FMatrix4&) const>(&FMatrix4::operator*)
 		),
-		sol::meta_function::division, sol::wperload(
+		sol::meta_function::division, sol::overload(
 			sol::resolve<FMatrix4(float) const>(&FMatrix4::operator/),
 			sol::resolve<FMatrix4(const FMatrix4&) const>(&FMatrix4::operator/)
 		),
@@ -241,7 +241,7 @@ void BindLuaMath(sol::state& p_luaState)
 		sol::meta_function::addition, &FQuaternion::operator+,
 		sol::meta_function::subtraction, &FQuaternion::operator-,
 		sol::meta_function::division, &FQuaternion::operator/,
-		sol::meta_function::multiplication, sol::wperload
+		sol::meta_function::multiplication, sol::overload
 		(
 			sol::resolve<FQuaternion(float) const>(&FQuaternion::operator*),
 			sol::resolve<FQuaternion(const FQuaternion&) const>(&FQuaternion::operator*),
@@ -268,7 +268,7 @@ void BindLuaMath(sol::state& p_luaState)
 		"Lerp", &FQuaternion::Lerp,
 		"Slerp", &FQuaternion::Slerp,
 		"Nlerp", &FQuaternion::Nlerp,
-		"RotatePoint", sol::wperload(
+		"RotatePoint", sol::overload(
 			sol::resolve<FVector3(const FVector3&, const FQuaternion&)>(&FQuaternion::RotatePoint), // Rotate without pivot
 			sol::resolve<FVector3(const FVector3&, const FQuaternion&, const FVector3&)>(&FQuaternion::RotatePoint) // Rotate with pivot
 		),

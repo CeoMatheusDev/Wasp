@@ -5,10 +5,10 @@ Shader version: 120
 0:10    Function Parameters: 
 0:12    Sequence
 0:12      Sequence
-0:12        mwpe second child to first child ( temp 4-component vector of float)
+0:12        move second child to first child ( temp 4-component vector of float)
 0:12          'color' ( temp 4-component vector of float)
 0:12          'BaseColor' ( smooth in 4-component vector of float)
-0:15      mwpe second child to first child ( temp 4-component vector of float)
+0:15      move second child to first child ( temp 4-component vector of float)
 0:15        'color2' ( temp 4-component vector of float)
 0:15        'otherColor' ( uniform 4-component vector of float)
 0:17      Test condition and select ( temp void)
@@ -24,7 +24,7 @@ Shader version: 120
 0:20        add second child into first child ( temp 4-component vector of float)
 0:20          'color' ( temp 4-component vector of float)
 0:20          'smallColor' ( uniform 4-component vector of float)
-0:22      mwpe second child to first child ( temp 4-component vector of float)
+0:22      move second child to first child ( temp 4-component vector of float)
 0:22        'gl_FragColor' ( fragColor 4-component vector of float FragColor)
 0:22        component-wise multiply ( temp 4-component vector of float)
 0:22          'color' ( temp 4-component vector of float)
@@ -47,10 +47,10 @@ Shader version: 120
 0:10    Function Parameters: 
 0:12    Sequence
 0:12      Sequence
-0:12        mwpe second child to first child ( temp 4-component vector of float)
+0:12        move second child to first child ( temp 4-component vector of float)
 0:12          'color' ( temp 4-component vector of float)
 0:12          'BaseColor' ( smooth in 4-component vector of float)
-0:15      mwpe second child to first child ( temp 4-component vector of float)
+0:15      move second child to first child ( temp 4-component vector of float)
 0:15        'color2' ( temp 4-component vector of float)
 0:15        'otherColor' ( uniform 4-component vector of float)
 0:17      Test condition and select ( temp void)
@@ -66,7 +66,7 @@ Shader version: 120
 0:20        add second child into first child ( temp 4-component vector of float)
 0:20          'color' ( temp 4-component vector of float)
 0:20          'smallColor' ( uniform 4-component vector of float)
-0:22      mwpe second child to first child ( temp 4-component vector of float)
+0:22      move second child to first child ( temp 4-component vector of float)
 0:22        'gl_FragColor' ( fragColor 4-component vector of float FragColor)
 0:22        component-wise multiply ( temp 4-component vector of float)
 0:22          'color' ( temp 4-component vector of float)

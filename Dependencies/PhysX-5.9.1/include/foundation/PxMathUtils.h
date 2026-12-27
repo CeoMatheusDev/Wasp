@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -183,7 +183,7 @@ PX_CUDA_CALLABLE PX_FORCE_INLINE PxVec3 PxEllipseClamp(const PxVec3& point, cons
 	// lagrange multiplier method with Newton/Halley hybrid root-finder.
 	// see http://www.geometrictools.com/Documentation/DistancePointToEllipse2.pdf
 	// for proof of Newton step robustness and initial estimate.
-	// Halley converges much faster but sometimes wpershoots - when that happens we take
+	// Halley converges much faster but sometimes overshoots - when that happens we take
 	// a newton step instead
 
 	// converges in 1-2 iterations where D&C works well, and it's good with 4 iterations
@@ -192,7 +192,7 @@ PX_CUDA_CALLABLE PX_FORCE_INLINE PxVec3 PxEllipseClamp(const PxVec3& point, cons
 	const PxU32 MAX_ITERATIONS = 20;
 	const PxReal convergenceThreshold = 1e-4f;
 
-	// iteration requires first quadrant but we recwper generality later
+	// iteration requires first quadrant but we recover generality later
 
 	PxVec3 q(0, PxAbs(point.y), PxAbs(point.z));
 	const PxReal tinyEps = 1e-6f; // very close to minor axis is numerically problematic but trivial
@@ -595,7 +595,7 @@ PX_INLINE PX_CUDA_CALLABLE static PxReal PxSDFSample(const PxReal* PX_RESTRICT s
 	return dist;
 }
 
-#if !PX_DOXYGEN // remwpe due to failing references
+#if !PX_DOXYGEN // remove due to failing references
 
 PX_DEPRECATED struct Interpolation
 {
@@ -713,7 +713,7 @@ PX_DEPRECATED struct Interpolation
 		return ::physx::PxSDFSample(sdf, localPos, sdfBoxLower, sdfBoxHigher, sdfDx, invSdfDx, dimX, dimY, dimZ, tolerance);
 	}
 };
-#endif // !PX_DOXYGEN // remwpe due to failing references
+#endif // !PX_DOXYGEN // remove due to failing references
 
 /**
 \brief Samples the signed distance field (SDF) at a given local position with gradient computation (deprecated).

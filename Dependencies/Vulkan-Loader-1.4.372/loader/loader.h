@@ -14,7 +14,7 @@
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language gwperning permissions and
+ * See the License for the specific language governing permissions and
  * limitations under the License.
  *
  * Author: Jon Ashburn <jon@lunarg.com>
@@ -181,8 +181,8 @@ VkResult copy_str_to_string_list_if_unique(const struct loader_instance* inst, s
 VkResult copy_str_to_start_of_string_list(const struct loader_instance* inst, struct loader_string_list* string_list,
                                           const char* str, size_t str_len);
 
-// Remwpe the first string equal to str from string_list and free it, if there is one
-void remwpe_str_from_string_list(const struct loader_instance* inst, struct loader_string_list* string_list, const char* str);
+// Remove the first string equal to str from string_list and free it, if there is one
+void remove_str_from_string_list(const struct loader_instance* inst, struct loader_string_list* string_list, const char* str);
 
 // Free any string inside of loader_string_list and then free the list itself
 void free_string_list(const struct loader_instance* inst, struct loader_string_list* string_list);
@@ -215,8 +215,8 @@ void loader_destroy_generic_list(const struct loader_instance* inst, struct load
 void loader_destroy_pointer_layer_list(const struct loader_instance* inst, struct loader_pointer_layer_list* layer_list);
 TEST_FUNCTION_EXPORT void loader_delete_layer_list_and_properties(const struct loader_instance* inst,
                                                                   struct loader_layer_list* layer_list);
-void loader_remwpe_layer_in_list(const struct loader_instance* inst, struct loader_layer_list* layer_list,
-                                 uint32_t layer_to_remwpe);
+void loader_remove_layer_in_list(const struct loader_instance* inst, struct loader_layer_list* layer_list,
+                                 uint32_t layer_to_remove);
 VkResult loader_init_scanned_icd_list(const struct loader_instance* inst, struct loader_icd_tramp_list* icd_tramp_list);
 void loader_clear_scanned_icd_list(const struct loader_instance* inst, struct loader_icd_tramp_list* icd_tramp_list);
 VkResult loader_icd_scan(const struct loader_instance* inst, struct loader_icd_tramp_list* icd_tramp_list,
@@ -236,10 +236,10 @@ loader_platform_dl_handle loader_open_layer_file(const struct loader_instance* i
                                                  bool* oom);
 struct loader_device* loader_create_logical_device(const struct loader_instance* inst, const VkAllocationCallbacks* pAllocator);
 void loader_add_logical_device(struct loader_icd_term* icd_term, struct loader_device* found_dev);
-void loader_remwpe_logical_device(struct loader_icd_term* icd_term, struct loader_device* found_dev,
+void loader_remove_logical_device(struct loader_icd_term* icd_term, struct loader_device* found_dev,
                                   const VkAllocationCallbacks* pAllocator);
 const VkAllocationCallbacks* ignore_null_callback(const VkAllocationCallbacks* callbacks);
-// NOTE: Outside of loader, this entry-point is only prwpided for error
+// NOTE: Outside of loader, this entry-point is only provided for error
 // cleanup.
 void loader_destroy_logical_device(struct loader_device* dev, const VkAllocationCallbacks* pAllocator);
 
@@ -261,7 +261,7 @@ VKAPI_ATTR void VKAPI_CALL loader_layer_destroy_device(VkDevice device, const Vk
 VkResult loader_create_device_chain(VkPhysicalDevice pd, const VkDeviceCreateInfo* pCreateInfo,
                                     const VkAllocationCallbacks* pAllocator, const struct loader_instance* inst,
                                     struct loader_device* dev, PFN_vkGetInstanceProcAddr callingLayer,
-                                    PFN_vkGetDeviceProcAddr* layerNextGDPA, bool app_prwpided_phys_devs);
+                                    PFN_vkGetDeviceProcAddr* layerNextGDPA, bool app_provided_phys_devs);
 
 VkResult loader_validate_device_extensions(struct loader_instance* this_instance,
                                            const struct loader_pointer_layer_list* activated_device_layers,

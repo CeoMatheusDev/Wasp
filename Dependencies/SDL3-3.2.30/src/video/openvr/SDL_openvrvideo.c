@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 2022 Charles Lohr <charlesl@valvesoftware.com>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -69,37 +69,37 @@ struct SDL_CursorData
 };
 
 // GL Extensions for functions we will be using.
-static void (APIENTRY *wp_glGenFramebuffers)(GLsizei n, GLuint *framebuffers);
-static void (APIENTRY *wp_glGenRenderbuffers)(GLsizei n, GLuint *renderbuffers);
-static void (APIENTRY *wp_glBindFramebuffer)(GLenum target, GLuint framebuffer);
-static void (APIENTRY *wp_glBindRenderbuffer)(GLenum target, GLuint renderbuffer);
-static void (APIENTRY *wp_glRenderbufferStorage)(GLenum target, GLenum internalformat, GLsizei width, GLsizei height);
-static void (APIENTRY *wp_glFramebufferRenderbuffer)(GLenum target, GLenum attachment, GLenum renderbuffertarget, GLuint renderbuffer);
-static void (APIENTRY *wp_glFramebufferTexture2D)(GLenum target, GLenum attachment, GLenum textarget, GLuint texture, GLint level);
-static GLenum (APIENTRY *wp_glCheckNamedFramebufferStatus)(GLuint framebuffer, GLenum target);
-static GLenum (APIENTRY *wp_glGetError)();
-static void (APIENTRY *wp_glFlush)();
-static void (APIENTRY *wp_glFinish)();
-static void (APIENTRY *wp_glGenTextures)(GLsizei n, GLuint *textures);
-static void (APIENTRY *wp_glDeleteTextures)(GLsizei n, GLuint *textures);
-static void (APIENTRY *wp_glTexParameterf)(GLenum target, GLenum pname, GLfloat param);
-static void (APIENTRY *wp_glTexParameteri)(GLenum target, GLenum pname, GLenum param);
-static void (APIENTRY *wp_glTexImage2D)(GLenum target, GLint level, GLint internalformat, GLsizei width, GLsizei height, GLint border, GLenum format, GLenum type, const void *data);
-static void (APIENTRY *wp_glBindTexture)(GLenum target, GLuint texture);
-static void (APIENTRY *wp_glDrawBuffers)(GLsizei n, const GLenum *bufs);
-static void (APIENTRY *wp_glGetIntegerv)(GLenum pname, GLint * data);
-static const GLubyte *(APIENTRY *wp_glGetStringi)(GLenum name, GLuint index);
-static void (APIENTRY *wp_glClear)(GLbitfield mask);
-static void (APIENTRY *wp_glClearColor)(GLclampf red, GLclampf green, GLclampf blue, GLclampf alpha);
-static void (APIENTRY *wp_glColorMask)(GLboolean red, GLboolean green, GLboolean blue, GLboolean alpha);
-static void (APIENTRY *wp_glDebugMessageInsert)(GLenum source, GLenum type, GLuint id, GLenum severity, GLsizei length, const char *message);
+static void (APIENTRY *ov_glGenFramebuffers)(GLsizei n, GLuint *framebuffers);
+static void (APIENTRY *ov_glGenRenderbuffers)(GLsizei n, GLuint *renderbuffers);
+static void (APIENTRY *ov_glBindFramebuffer)(GLenum target, GLuint framebuffer);
+static void (APIENTRY *ov_glBindRenderbuffer)(GLenum target, GLuint renderbuffer);
+static void (APIENTRY *ov_glRenderbufferStorage)(GLenum target, GLenum internalformat, GLsizei width, GLsizei height);
+static void (APIENTRY *ov_glFramebufferRenderbuffer)(GLenum target, GLenum attachment, GLenum renderbuffertarget, GLuint renderbuffer);
+static void (APIENTRY *ov_glFramebufferTexture2D)(GLenum target, GLenum attachment, GLenum textarget, GLuint texture, GLint level);
+static GLenum (APIENTRY *ov_glCheckNamedFramebufferStatus)(GLuint framebuffer, GLenum target);
+static GLenum (APIENTRY *ov_glGetError)();
+static void (APIENTRY *ov_glFlush)();
+static void (APIENTRY *ov_glFinish)();
+static void (APIENTRY *ov_glGenTextures)(GLsizei n, GLuint *textures);
+static void (APIENTRY *ov_glDeleteTextures)(GLsizei n, GLuint *textures);
+static void (APIENTRY *ov_glTexParameterf)(GLenum target, GLenum pname, GLfloat param);
+static void (APIENTRY *ov_glTexParameteri)(GLenum target, GLenum pname, GLenum param);
+static void (APIENTRY *ov_glTexImage2D)(GLenum target, GLint level, GLint internalformat, GLsizei width, GLsizei height, GLint border, GLenum format, GLenum type, const void *data);
+static void (APIENTRY *ov_glBindTexture)(GLenum target, GLuint texture);
+static void (APIENTRY *ov_glDrawBuffers)(GLsizei n, const GLenum *bufs);
+static void (APIENTRY *ov_glGetIntegerv)(GLenum pname, GLint * data);
+static const GLubyte *(APIENTRY *ov_glGetStringi)(GLenum name, GLuint index);
+static void (APIENTRY *ov_glClear)(GLbitfield mask);
+static void (APIENTRY *ov_glClearColor)(GLclampf red, GLclampf green, GLclampf blue, GLclampf alpha);
+static void (APIENTRY *ov_glColorMask)(GLboolean red, GLboolean green, GLboolean blue, GLboolean alpha);
+static void (APIENTRY *ov_glDebugMessageInsert)(GLenum source, GLenum type, GLuint id, GLenum severity, GLsizei length, const char *message);
 
 #ifdef SDL_VIDEO_DRIVER_WINDOWS
-static PROC (*wp_wglGetProcAddress)(LPCSTR);
-static HGLRC (*wp_wglCreateContext)(HDC);
-static BOOL (*wp_wglDeleteContext)(HGLRC);
-static BOOL (*wp_wglMakeCurrent)(HDC, HGLRC);
-//static HGLRC (*wp_wglGetCurrentContext)(void);
+static PROC (*ov_wglGetProcAddress)(LPCSTR);
+static HGLRC (*ov_wglCreateContext)(HDC);
+static BOOL (*ov_wglDeleteContext)(HGLRC);
+static BOOL (*ov_wglMakeCurrent)(HDC, HGLRC);
+//static HGLRC (*ov_wglGetCurrentContext)(void);
 #endif
 
 
@@ -110,32 +110,32 @@ static BOOL (*wp_wglMakeCurrent)(HDC, HGLRC);
 
 static bool OPENVR_InitExtensions(SDL_VideoDevice *_this)
 {
-    if (!wp_glGetError) {
+    if (!ov_glGetError) {
         const char * failed_extension = 0;
-        OPENVR_SetupProc(wp_glGenFramebuffers);
-        OPENVR_SetupProc(wp_glGenRenderbuffers);
-        OPENVR_SetupProc(wp_glBindFramebuffer);
-        OPENVR_SetupProc(wp_glBindRenderbuffer);
-        OPENVR_SetupProc(wp_glRenderbufferStorage);
-        OPENVR_SetupProc(wp_glFramebufferRenderbuffer);
-        OPENVR_SetupProc(wp_glFramebufferTexture2D);
-        OPENVR_SetupProc(wp_glCheckNamedFramebufferStatus);
-        OPENVR_SetupProc(wp_glGetError);
-        OPENVR_SetupProc(wp_glFlush);
-        OPENVR_SetupProc(wp_glFinish);
-        OPENVR_SetupProc(wp_glGenTextures);
-        OPENVR_SetupProc(wp_glDeleteTextures);
-        OPENVR_SetupProc(wp_glTexParameterf);
-        OPENVR_SetupProc(wp_glTexParameteri);
-        OPENVR_SetupProc(wp_glTexImage2D);
-        OPENVR_SetupProc(wp_glBindTexture);
-        OPENVR_SetupProc(wp_glDrawBuffers);
-        OPENVR_SetupProc(wp_glClear);
-        OPENVR_SetupProc(wp_glClearColor);
-        OPENVR_SetupProc(wp_glColorMask);
-        OPENVR_SetupProc(wp_glGetStringi);
-        OPENVR_SetupProc(wp_glGetIntegerv);
-        OPENVR_SetupProc(wp_glDebugMessageInsert);
+        OPENVR_SetupProc(ov_glGenFramebuffers);
+        OPENVR_SetupProc(ov_glGenRenderbuffers);
+        OPENVR_SetupProc(ov_glBindFramebuffer);
+        OPENVR_SetupProc(ov_glBindRenderbuffer);
+        OPENVR_SetupProc(ov_glRenderbufferStorage);
+        OPENVR_SetupProc(ov_glFramebufferRenderbuffer);
+        OPENVR_SetupProc(ov_glFramebufferTexture2D);
+        OPENVR_SetupProc(ov_glCheckNamedFramebufferStatus);
+        OPENVR_SetupProc(ov_glGetError);
+        OPENVR_SetupProc(ov_glFlush);
+        OPENVR_SetupProc(ov_glFinish);
+        OPENVR_SetupProc(ov_glGenTextures);
+        OPENVR_SetupProc(ov_glDeleteTextures);
+        OPENVR_SetupProc(ov_glTexParameterf);
+        OPENVR_SetupProc(ov_glTexParameteri);
+        OPENVR_SetupProc(ov_glTexImage2D);
+        OPENVR_SetupProc(ov_glBindTexture);
+        OPENVR_SetupProc(ov_glDrawBuffers);
+        OPENVR_SetupProc(ov_glClear);
+        OPENVR_SetupProc(ov_glClearColor);
+        OPENVR_SetupProc(ov_glColorMask);
+        OPENVR_SetupProc(ov_glGetStringi);
+        OPENVR_SetupProc(ov_glGetIntegerv);
+        OPENVR_SetupProc(ov_glDebugMessageInsert);
         if (failed_extension) {
             return SDL_SetError("Error loading GL extension for %s", failed_extension);
         }
@@ -143,14 +143,14 @@ static bool OPENVR_InitExtensions(SDL_VideoDevice *_this)
     return true;
 }
 
-static bool OPENVR_SetWperlayError(EVRWperlayError e)
+static bool OPENVR_SetOverlayError(EVROverlayError e)
 {
     switch (e) {
-#define CASE(X) case EVRWperlayError_VRWperlayError_##X: return SDL_SetError("VRWperlayError %s", #X)
-    CASE(UnknownWperlay);
+#define CASE(X) case EVROverlayError_VROverlayError_##X: return SDL_SetError("VROverlayError %s", #X)
+    CASE(UnknownOverlay);
     CASE(InvalidHandle);
     CASE(PermissionDenied);
-    CASE(WperlayLimitExceeded);
+    CASE(OverlayLimitExceeded);
     CASE(WrongVisibilityType);
     CASE(KeyTooLong);
     CASE(NameTooLong);
@@ -173,11 +173,11 @@ static bool OPENVR_SetWperlayError(EVRWperlayError e)
     CASE(TimedOut);
 #undef CASE
     default:
-        return SDL_SetError("Unknown VRWperlayError %d", e);
+        return SDL_SetError("Unknown VROverlayError %d", e);
     }
 }
 
-static bool OPENVR_InitializeWperlay(SDL_VideoDevice *_this, SDL_Window *window);
+static bool OPENVR_InitializeOverlay(SDL_VideoDevice *_this, SDL_Window *window);
 
 static bool OPENVR_VideoInit(SDL_VideoDevice *_this)
 {
@@ -218,8 +218,8 @@ static bool OPENVR_VideoInit(SDL_VideoDevice *_this)
 static void OPENVR_VideoQuit(SDL_VideoDevice *_this)
 {
     SDL_VideoData *videodata = (SDL_VideoData *)_this->internal;
-    if (videodata->bDidCreateWperlay && videodata->wperlayID != 0) {
-        videodata->oWperlay->DestroyWperlay(videodata->wperlayID);
+    if (videodata->bDidCreateOverlay && videodata->overlayID != 0) {
+        videodata->oOverlay->DestroyOverlay(videodata->overlayID);
     }
 }
 
@@ -275,30 +275,30 @@ static bool OPENVR_CheckRenderbuffer(SDL_VideoDevice *_this)
         int status;
 
         if (videodata->fbo <= 0) {
-            wp_glGenFramebuffers(1, &videodata->fbo);
-            wp_glGenRenderbuffers(1, &videodata->rbo);
-            wp_glGenTextures(1, &videodata->wperlaytexture);
+            ov_glGenFramebuffers(1, &videodata->fbo);
+            ov_glGenRenderbuffers(1, &videodata->rbo);
+            ov_glGenTextures(1, &videodata->overlaytexture);
         }
 
         // Generate the OpenGL Backing buffers/etc.
-        wp_glBindFramebuffer(GL_FRAMEBUFFER, videodata->fbo);
-        wp_glBindRenderbuffer(GL_RENDERBUFFER, videodata->rbo);
-        wp_glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT, videodata->targw, videodata->targh);
-        wp_glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, videodata->rbo);
-        wp_glBindTexture(GL_TEXTURE_2D, videodata->wperlaytexture);
-        wp_glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
-        wp_glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
-        wp_glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, videodata->targw, videodata->targh, 0, GL_RGBA, GL_UNSIGNED_BYTE, 0);
-        wp_glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, videodata->wperlaytexture, 0);
-        status = wp_glCheckNamedFramebufferStatus(videodata->fbo, GL_FRAMEBUFFER);
+        ov_glBindFramebuffer(GL_FRAMEBUFFER, videodata->fbo);
+        ov_glBindRenderbuffer(GL_RENDERBUFFER, videodata->rbo);
+        ov_glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT, videodata->targw, videodata->targh);
+        ov_glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, videodata->rbo);
+        ov_glBindTexture(GL_TEXTURE_2D, videodata->overlaytexture);
+        ov_glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+        ov_glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+        ov_glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, videodata->targw, videodata->targh, 0, GL_RGBA, GL_UNSIGNED_BYTE, 0);
+        ov_glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, videodata->overlaytexture, 0);
+        status = ov_glCheckNamedFramebufferStatus(videodata->fbo, GL_FRAMEBUFFER);
         if (status != GL_FRAMEBUFFER_COMPLETE) {
-            return SDL_SetError("OPENVR: Can't generate wperlay buffer");
+            return SDL_SetError("OPENVR: Can't generate overlay buffer");
         }
-        wp_glBindFramebuffer(GL_FRAMEBUFFER, 0);
+        ov_glBindFramebuffer(GL_FRAMEBUFFER, 0);
 
         ms.v[0] = (float)videodata->targw;
         ms.v[1] = (float)videodata->targh;
-        videodata->oWperlay->SetWperlayMouseScale(videodata->wperlayID, &ms);
+        videodata->oOverlay->SetOverlayMouseScale(videodata->overlayID, &ms);
 
         videodata->last_targh = videodata->targh;
         videodata->last_targw = videodata->targw;
@@ -555,7 +555,7 @@ static bool OPENVR_SetupJoystickBasedOnLoadedActionManifest(SDL_VideoData * vide
     return false;
 }
 
-static bool OPENVR_InitializeWperlay(SDL_VideoDevice *_this,SDL_Window *window)
+static bool OPENVR_InitializeOverlay(SDL_VideoDevice *_this,SDL_Window *window)
 {
     SDL_VideoData *videodata = (SDL_VideoData *)_this->internal;
 
@@ -564,16 +564,16 @@ static bool OPENVR_InitializeWperlay(SDL_VideoDevice *_this,SDL_Window *window)
         return false;
     }
 
-    // Generate the wperlay.
+    // Generate the overlay.
     {
-        const char * hint = SDL_GetHint("SDL_OPENVR_WPERLAY_NAME");
+        const char * hint = SDL_GetHint("SDL_OPENVR_OVERLAY_NAME");
         char * cursorname = 0;
         if (!hint) {
             hint = "sdl";
         }
 
-        SDL_asprintf(&videodata->sWperlayName, "%s-wperlay",hint);
-        if (!videodata->sWperlayName) {
+        SDL_asprintf(&videodata->sOverlayName, "%s-overlay",hint);
+        if (!videodata->sOverlayName) {
             return false;
         }
         SDL_asprintf(&cursorname, "%s-cursor",hint);
@@ -581,42 +581,42 @@ static bool OPENVR_InitializeWperlay(SDL_VideoDevice *_this,SDL_Window *window)
             return false;
         }
 
-        EVRWperlayError result = videodata->oWperlay->CreateDashboardWperlay(videodata->sWperlayName,
-            window->title, &videodata->wperlayID, &videodata->thumbID);
-        if (result != EVRWperlayError_VRWperlayError_None) {
+        EVROverlayError result = videodata->oOverlay->CreateDashboardOverlay(videodata->sOverlayName,
+            window->title, &videodata->overlayID, &videodata->thumbID);
+        if (result != EVROverlayError_VROverlayError_None) {
             SDL_free(cursorname);
-            return SDL_SetError("Could not create dashboard wperlay (%d)", result );
+            return SDL_SetError("Could not create dashboard overlay (%d)", result );
         }
-        result = videodata->oWperlay->CreateWperlay(cursorname, window->title, &videodata->cursorID);
-        if (result != EVRWperlayError_VRWperlayError_None) {
+        result = videodata->oOverlay->CreateOverlay(cursorname, window->title, &videodata->cursorID);
+        if (result != EVROverlayError_VROverlayError_None) {
             SDL_free(cursorname);
-            return SDL_SetError("Could not create cursor wperlay (%d)", result );
+            return SDL_SetError("Could not create cursor overlay (%d)", result );
         }
         SDL_PropertiesID props = SDL_GetWindowProperties(window);
-        SDL_SetNumberProperty(props, SDL_PROP_WINDOW_OPENVR_WPERLAY_ID, videodata->wperlayID);
+        SDL_SetNumberProperty(props, SDL_PROP_WINDOW_OPENVR_OVERLAY_ID, videodata->overlayID);
         SDL_free(cursorname);
-        videodata->bHasShownWperlay = false;
+        videodata->bHasShownOverlay = false;
     }
     {
-        const char * hint = SDL_GetHint("SDL_OPENVR_WPERLAY_PANEL_WIDTH");
+        const char * hint = SDL_GetHint("SDL_OPENVR_OVERLAY_PANEL_WIDTH");
         float fWidth = hint ? (float)SDL_atof(hint) : 1.0f;
-        videodata->oWperlay->SetWperlayWidthInMeters(videodata->wperlayID, fWidth);
+        videodata->oOverlay->SetOverlayWidthInMeters(videodata->overlayID, fWidth);
     }
     {
         const char * hint = SDL_GetHint("SDL_OPENVR_CURSOR_WIDTH");
         // Default is what SteamVR Does
         float fCursorWidth = hint ? (float)SDL_atof(hint) : 0.06f;
-        videodata->oWperlay->SetWperlayWidthInMeters(videodata->cursorID, fCursorWidth * 0.5f);
+        videodata->oOverlay->SetOverlayWidthInMeters(videodata->cursorID, fCursorWidth * 0.5f);
     }
     {
         const char * hint = SDL_GetHint("SDL_OPENVR_WINDOW_ICON_FILE");
-        videodata->bIconWperridden = false;
+        videodata->bIconOverridden = false;
         if (hint) {
             char * tmpcopy = SDL_strdup(hint);
-            EVRWperlayError err = videodata->oWperlay->SetWperlayFromFile(videodata->thumbID, tmpcopy);
+            EVROverlayError err = videodata->oOverlay->SetOverlayFromFile(videodata->thumbID, tmpcopy);
             SDL_free(tmpcopy);
-            if (err == EVRWperlayError_VRWperlayError_None) {
-                videodata->bIconWperridden = SDL_GetHintBoolean("SDL_OPENVR_WINDOW_ICON_WPERRIDE",false);
+            if (err == EVROverlayError_VROverlayError_None) {
+                videodata->bIconOverridden = SDL_GetHintBoolean("SDL_OPENVR_WINDOW_ICON_OVERRIDE",false);
             }
         }
     }
@@ -626,7 +626,7 @@ static bool OPENVR_InitializeWperlay(SDL_VideoDevice *_this,SDL_Window *window)
         bounds.uMax = 1;
         bounds.vMin = 0;
         bounds.vMax = 1;
-        videodata->oWperlay->SetWperlayTextureBounds(videodata->wperlayID, &bounds);
+        videodata->oOverlay->SetOverlayTextureBounds(videodata->overlayID, &bounds);
     }
 
     if (!OPENVR_CheckRenderbuffer(_this)) {
@@ -637,13 +637,13 @@ static bool OPENVR_InitializeWperlay(SDL_VideoDevice *_this,SDL_Window *window)
     global_openvr_driver = videodata;
     InitializeMouseFunctions();
 
-    // Actually show the wperlay.
-    videodata->oWperlay->SetWperlayFlag(videodata->wperlayID, 1<<23, true); //vr::VRWperlayFlags_EnableControlBar
-    videodata->oWperlay->SetWperlayFlag(videodata->wperlayID, 1<<24, true); //vr::VRWperlayFlags_EnableControlBarKeyboard
-    videodata->oWperlay->SetWperlayFlag(videodata->wperlayID, 1<<25, true); //vr::VRWperlayFlags_EnableControlBarClose
-    videodata->oWperlay->SetWperlayName(videodata->wperlayID, window->title);
+    // Actually show the overlay.
+    videodata->oOverlay->SetOverlayFlag(videodata->overlayID, 1<<23, true); //vr::VROverlayFlags_EnableControlBar
+    videodata->oOverlay->SetOverlayFlag(videodata->overlayID, 1<<24, true); //vr::VROverlayFlags_EnableControlBarKeyboard
+    videodata->oOverlay->SetOverlayFlag(videodata->overlayID, 1<<25, true); //vr::VROverlayFlags_EnableControlBarClose
+    videodata->oOverlay->SetOverlayName(videodata->overlayID, window->title);
 
-    videodata->bDidCreateWperlay = true;
+    videodata->bDidCreateOverlay = true;
     videodata->window = window;
 
     return true;
@@ -659,24 +659,24 @@ static bool OPENVR_SetupFrame(SDL_VideoDevice *_this, SDL_Window *window)
 
 #ifdef DEBUG_OPENVR
     {
-        int error = wp_glGetError();
+        int error = ov_glGetError();
         if (error)
-            SDL_Log("Found GL Error before beginning frame: %d / (Framebuffer:%d)", error, wp_glCheckNamedFramebufferStatus(videodata->fbo, GL_FRAMEBUFFER));
+            SDL_Log("Found GL Error before beginning frame: %d / (Framebuffer:%d)", error, ov_glCheckNamedFramebufferStatus(videodata->fbo, GL_FRAMEBUFFER));
     }
 #endif
 
-    wp_glBindFramebuffer(GL_FRAMEBUFFER, videodata->fbo);
-    wp_glDrawBuffers(1, buffers);
+    ov_glBindFramebuffer(GL_FRAMEBUFFER, videodata->fbo);
+    ov_glDrawBuffers(1, buffers);
 
     // Set the alpha channel for non-transparent windows
     if (!(window->flags & SDL_WINDOW_TRANSPARENT)) {
-        wp_glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
-        wp_glColorMask(false, false, false, true);
-        wp_glClear(GL_COLOR_BUFFER_BIT);
-        wp_glColorMask(true, true, true, true);
+        ov_glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+        ov_glColorMask(false, false, false, true);
+        ov_glClear(GL_COLOR_BUFFER_BIT);
+        ov_glColorMask(true, true, true, true);
     }
 
-    wp_glBindTexture( GL_TEXTURE_2D, videodata->saved_texture_state );
+    ov_glBindTexture( GL_TEXTURE_2D, videodata->saved_texture_state );
 
     return true;
 }
@@ -684,9 +684,9 @@ static bool OPENVR_SetupFrame(SDL_VideoDevice *_this, SDL_Window *window)
 static bool OPENVR_ReleaseFrame(SDL_VideoDevice *_this)
 {
     SDL_VideoData *videodata = (SDL_VideoData *)_this->internal;
-    wp_glGetIntegerv(GL_TEXTURE_BINDING_2D, &videodata->saved_texture_state);
+    ov_glGetIntegerv(GL_TEXTURE_BINDING_2D, &videodata->saved_texture_state);
 
-    if (!wp_glGetError) {
+    if (!ov_glGetError) {
         return true;
     }
 
@@ -696,18 +696,18 @@ static bool OPENVR_ReleaseFrame(SDL_VideoDevice *_this)
 
 #ifdef DEBUG_OPENVR
     {
-        int error = wp_glGetError();
+        int error = ov_glGetError();
         if (error) {
-            SDL_Log("Found GL Error before release frame: %d / (Framebuffer:%d)", error, wp_glCheckNamedFramebufferStatus(videodata->fbo, GL_FRAMEBUFFER));
+            SDL_Log("Found GL Error before release frame: %d / (Framebuffer:%d)", error, ov_glCheckNamedFramebufferStatus(videodata->fbo, GL_FRAMEBUFFER));
         }
     }
 #endif
 
     videodata->is_buffer_rendering = false;
 
-    wp_glBindFramebuffer(GL_FRAMEBUFFER, 0);
+    ov_glBindFramebuffer(GL_FRAMEBUFFER, 0);
 
-    if (videodata->wperlaytexture != 0 &&
+    if (videodata->overlaytexture != 0 &&
         videodata->targh == videodata->last_targh &&
         videodata->targw == videodata->last_targw) {
         // Only submit frames to OpenVR if the textu re exists.
@@ -716,19 +716,19 @@ static bool OPENVR_ReleaseFrame(SDL_VideoDevice *_this)
         // Setup a Texture_t object to send in the texture.
         tex.eColorSpace = EColorSpace_ColorSpace_Auto;
         tex.eType = ETextureType_TextureType_OpenGL;
-        tex.handle = (void *)(intptr_t)videodata->wperlaytexture;
+        tex.handle = (void *)(intptr_t)videodata->overlaytexture;
 
-        // Send texture into OpenVR as the wperlay.
-        videodata->oWperlay->SetWperlayTexture(videodata->wperlayID, &tex);
+        // Send texture into OpenVR as the overlay.
+        videodata->oOverlay->SetOverlayTexture(videodata->overlayID, &tex);
     }
 
-    if (!videodata->bHasShownWperlay && videodata->bDidCreateWperlay) {
-        videodata->oWperlay->ShowDashboard(videodata->sWperlayName);
-        videodata->bHasShownWperlay = true;
+    if (!videodata->bHasShownOverlay && videodata->bDidCreateOverlay) {
+        videodata->oOverlay->ShowDashboard(videodata->sOverlayName);
+        videodata->bHasShownOverlay = true;
     }
 
     if (videodata->renderdoc_debugmarker_frame_end) {
-        wp_glDebugMessageInsert(GL_DEBUG_SOURCE_APPLICATION,
+        ov_glDebugMessageInsert(GL_DEBUG_SOURCE_APPLICATION,
             GL_DEBUG_TYPE_MARKER, MARKER_ID, GL_DEBUG_SEVERITY_NOTIFICATION, -1,
             MARKER_STR);
     }
@@ -788,8 +788,8 @@ static bool OPENVR_GL_LoadLibrary(SDL_VideoDevice *_this, const char *path)
 static SDL_FunctionPointer OPENVR_GL_GetProcAddress(SDL_VideoDevice *_this, const char *proc)
 {
     SDL_FunctionPointer result = NULL;
-    if (wp_wglGetProcAddress) {
-        result = (SDL_FunctionPointer)wp_wglGetProcAddress(proc);
+    if (ov_wglGetProcAddress) {
+        result = (SDL_FunctionPointer)ov_wglGetProcAddress(proc);
         if (result) {
             return result;
         }
@@ -824,11 +824,11 @@ static SDL_GLContext OPENVR_GL_CreateContext(SDL_VideoDevice *_this, SDL_Window 
         wnd.lpszMenuName = NULL;
         wnd.lpszClassName = "SDL_openvrvideo_classname";
         RegisterClassA(&wnd);
-        hwnd = CreateWindowA("SDL_openvrvideo_classname", "SDL_openvrvideo_windowname", (WS_WPERLAPPEDWINDOW), 0, 0,
+        hwnd = CreateWindowA("SDL_openvrvideo_classname", "SDL_openvrvideo_windowname", (WS_OVERLAPPEDWINDOW), 0, 0,
                               100, 100, NULL, NULL, GetModuleHandle(NULL), NULL);
 
         MSG msg;
-        while (PeekMessage(&msg, NULL, 0, 0, PM_REMWPE)) {
+        while (PeekMessage(&msg, NULL, 0, 0, PM_REMOVE)) {
             TranslateMessage(&msg);
             DispatchMessage(&msg);
         }
@@ -867,17 +867,17 @@ static SDL_GLContext OPENVR_GL_CreateContext(SDL_VideoDevice *_this, SDL_Window 
             return NULL;
         }
 
-        wp_wglMakeCurrent = (BOOL(*)(HDC, HGLRC))GetProcAddress(opengl, "wglMakeCurrent");
-        wp_wglCreateContext = (HGLRC(*)(HDC))GetProcAddress(opengl, "wglCreateContext");
-        wp_wglGetProcAddress = (PROC(*)(LPCSTR))GetProcAddress(opengl, "wglGetProcAddress");
-        wp_wglDeleteContext = (BOOL(*)(HGLRC))GetProcAddress(opengl, "wglDeleteContext");
-        if (!wp_wglMakeCurrent || !wp_wglCreateContext) {
-            SDL_SetError("Cannot get wgl context procs(%p, %p)", wp_wglMakeCurrent, wp_wglCreateContext);
+        ov_wglMakeCurrent = (BOOL(*)(HDC, HGLRC))GetProcAddress(opengl, "wglMakeCurrent");
+        ov_wglCreateContext = (HGLRC(*)(HDC))GetProcAddress(opengl, "wglCreateContext");
+        ov_wglGetProcAddress = (PROC(*)(LPCSTR))GetProcAddress(opengl, "wglGetProcAddress");
+        ov_wglDeleteContext = (BOOL(*)(HGLRC))GetProcAddress(opengl, "wglDeleteContext");
+        if (!ov_wglMakeCurrent || !ov_wglCreateContext) {
+            SDL_SetError("Cannot get wgl context procs(%p, %p)", ov_wglMakeCurrent, ov_wglCreateContext);
             return NULL;
         }
 
-        videodata->hglrc = wp_wglCreateContext(videodata->hdc);
-        if (!videodata->hglrc || !wp_wglMakeCurrent(videodata->hdc, videodata->hglrc)) {
+        videodata->hglrc = ov_wglCreateContext(videodata->hdc);
+        if (!videodata->hglrc || !ov_wglMakeCurrent(videodata->hdc, videodata->hglrc)) {
             SDL_SetError("Could not make current OpenGL context.");
             return NULL;
         }
@@ -890,9 +890,9 @@ static SDL_GLContext OPENVR_GL_CreateContext(SDL_VideoDevice *_this, SDL_Window 
 
     videodata->renderdoc_debugmarker_frame_end = false;
 
-    wp_glGetIntegerv(GL_NUM_EXTENSIONS, &numExtensions);
+    ov_glGetIntegerv(GL_NUM_EXTENSIONS, &numExtensions);
     for (i = 0; i < numExtensions; i++) {
-        const char *ccc = (const char *)wp_glGetStringi(GL_EXTENSIONS, i);
+        const char *ccc = (const char *)ov_glGetStringi(GL_EXTENSIONS, i);
         if (SDL_strcmp(ccc, "GL_KHR_debug") == 0) {
 #ifdef DEBUG_OPENVR
             SDL_Log("Found renderdoc debug extension.");
@@ -901,8 +901,8 @@ static SDL_GLContext OPENVR_GL_CreateContext(SDL_VideoDevice *_this, SDL_Window 
         }
     }
 
-    if (!videodata->bDidCreateWperlay) {
-        if (!OPENVR_InitializeWperlay(_this, window)) {
+    if (!videodata->bDidCreateOverlay) {
+        if (!OPENVR_InitializeOverlay(_this, window)) {
             return NULL;
         }
     }
@@ -922,7 +922,7 @@ static SDL_GLContext OPENVR_GL_CreateContext(SDL_VideoDevice *_this, SDL_Window 
 static bool OPENVR_GL_MakeCurrent(SDL_VideoDevice *_this, SDL_Window *wnd, SDL_GLContext context)
 {
     SDL_VideoData *videodata = (SDL_VideoData *)_this->internal;
-    wp_wglMakeCurrent(videodata->hdc, videodata->hglrc);
+    ov_wglMakeCurrent(videodata->hdc, videodata->hglrc);
     return true;
 }
 
@@ -946,8 +946,8 @@ static bool OPENVR_GL_GetSwapInterval(SDL_VideoDevice *_this, int *swapInterval)
 static bool OPENVR_GL_DestroyContext(SDL_VideoDevice *_this, SDL_GLContext context)
 {
     SDL_VideoData *videodata = (SDL_VideoData *)_this->internal;
-    wp_wglMakeCurrent(videodata->hdc, NULL);
-    wp_wglDeleteContext(videodata->hglrc);
+    ov_wglMakeCurrent(videodata->hdc, NULL);
+    ov_wglDeleteContext(videodata->hglrc);
     return true;
 }
 
@@ -1006,20 +1006,20 @@ static bool SDL_EGL_InitInternal(SDL_VideoData * vd)
 }
 
 // Linux, EGL, etc.
-static bool WPR_EGL_LoadLibrary(SDL_VideoDevice *_this, const char *path)
+static bool OVR_EGL_LoadLibrary(SDL_VideoDevice *_this, const char *path)
 {
     return SDL_EGL_LoadLibrary(_this, path, /*displaydata->native_display*/0, 0);
 }
 
-static SDL_FunctionPointer WPR_EGL_GetProcAddress(SDL_VideoDevice *_this, const char *proc)
+static SDL_FunctionPointer OVR_EGL_GetProcAddress(SDL_VideoDevice *_this, const char *proc)
 {
     return SDL_EGL_GetProcAddress(proc);
 }
-static void WPR_EGL_UnloadLibrary(SDL_VideoDevice *_this)
+static void OVR_EGL_UnloadLibrary(SDL_VideoDevice *_this)
 {
     return SDL_EGL_UnloadLibrary(_this);
 }
-static SDL_GLContext WPR_EGL_CreateContext(SDL_VideoDevice *_this, SDL_Window * window)
+static SDL_GLContext OVR_EGL_CreateContext(SDL_VideoDevice *_this, SDL_Window * window)
 {
     GLint numExtensions;
     SDL_VideoData *videodata = (SDL_VideoData *)_this->internal;
@@ -1035,9 +1035,9 @@ static SDL_GLContext WPR_EGL_CreateContext(SDL_VideoDevice *_this, SDL_Window * 
 
     videodata->renderdoc_debugmarker_frame_end = false;
 
-    wp_glGetIntegerv(GL_NUM_EXTENSIONS, &numExtensions);
+    ov_glGetIntegerv(GL_NUM_EXTENSIONS, &numExtensions);
     for(int i = 0; i < numExtensions; i++) {
-        const char * ccc = (const char*)wp_glGetStringi(GL_EXTENSIONS, i);
+        const char * ccc = (const char*)ov_glGetStringi(GL_EXTENSIONS, i);
         if (SDL_strcmp(ccc, "GL_KHR_debug") == 0) {
 #ifdef DEBUG_OPENVR
            SDL_Log("Found renderdoc debug extension.");
@@ -1046,8 +1046,8 @@ static SDL_GLContext WPR_EGL_CreateContext(SDL_VideoDevice *_this, SDL_Window * 
         }
     }
 
-    if (!videodata->bDidCreateWperlay) {
-        if (!OPENVR_InitializeWperlay(_this, window)) {
+    if (!videodata->bDidCreateOverlay) {
+        if (!OPENVR_InitializeOverlay(_this, window)) {
             return NULL;
         }
     }
@@ -1059,21 +1059,21 @@ static SDL_GLContext WPR_EGL_CreateContext(SDL_VideoDevice *_this, SDL_Window * 
     return videodata->eglCtx;
 }
 
-static bool WPR_EGL_MakeCurrent(SDL_VideoDevice *_this, SDL_Window * wnd, SDL_GLContext context)
+static bool OVR_EGL_MakeCurrent(SDL_VideoDevice *_this, SDL_Window * wnd, SDL_GLContext context)
 {
     SDL_VideoData *videodata = (SDL_VideoData *)_this->internal;
     eglMakeCurrent(videodata->eglDpy, EGL_NO_SURFACE, EGL_NO_SURFACE, videodata->eglCtx);
     return true;
 }
 
-static bool WPR_EGL_SetSwapInterval(SDL_VideoDevice *_this, int interval)
+static bool OVR_EGL_SetSwapInterval(SDL_VideoDevice *_this, int interval)
 {
     SDL_VideoData *videodata = (SDL_VideoData *)_this->internal;
     videodata->swap_interval = interval;
     return true;
 }
 
-static bool WPR_EGL_GetSwapInterval(SDL_VideoDevice *_this, int * swapInterval)
+static bool OVR_EGL_GetSwapInterval(SDL_VideoDevice *_this, int * swapInterval)
 {
     SDL_VideoData *videodata = (SDL_VideoData *)_this->internal;
     if (swapInterval)
@@ -1083,7 +1083,7 @@ static bool WPR_EGL_GetSwapInterval(SDL_VideoDevice *_this, int * swapInterval)
     return true;
 }
 
-static bool WPR_EGL_DestroyContext(SDL_VideoDevice *_this, SDL_GLContext context)
+static bool OVR_EGL_DestroyContext(SDL_VideoDevice *_this, SDL_GLContext context)
 {
     SDL_VideoData *videodata = (SDL_VideoData *)_this->internal;
     if (videodata->eglDpy) {
@@ -1129,8 +1129,8 @@ static void OPENVR_DestroyWindow(SDL_VideoDevice *_this, SDL_Window *window)
 static void OPENVR_SetWindowTitle(SDL_VideoDevice *_this, SDL_Window *window)
 {
     SDL_VideoData * data = (SDL_VideoData *)_this->internal;
-    if (data->bDidCreateWperlay) {
-        data->oWperlay->SetWperlayName(data->wperlayID, window->title);
+    if (data->bDidCreateOverlay) {
+        data->oOverlay->SetOverlayName(data->overlayID, window->title);
     }
 }
 
@@ -1167,7 +1167,7 @@ static void OPENVR_ShowWindow(SDL_VideoDevice *_this, SDL_Window *window)
         OPENVR_HandleResize(_this, window->w, window->h);
     }
 
-    data->oWperlay->ShowDashboard(data->sWperlayName);
+    data->oOverlay->ShowDashboard(data->sOverlayName);
 
     window->flags |= (SDL_WINDOW_INPUT_FOCUS | SDL_WINDOW_MOUSE_FOCUS);
     SDL_SetKeyboardFocus(window);
@@ -1185,8 +1185,8 @@ static bool OPENVR_GL_SwapWindow(SDL_VideoDevice *_this, SDL_Window *window)
     // This is a little weird.   On Windows, we don't necessarily call the normal
     // context creation function, and we might get here without having our buffers
     // initialized.
-    if (!videodata->bDidCreateWperlay) {
-        if (!OPENVR_InitializeWperlay(_this, window)) {
+    if (!videodata->bDidCreateOverlay) {
+        if (!OPENVR_InitializeOverlay(_this, window)) {
             return false;
         }
     }
@@ -1197,7 +1197,7 @@ static bool OPENVR_GL_SwapWindow(SDL_VideoDevice *_this, SDL_Window *window)
 
     // If swap_interval is nonzero (i.e. -1 or 1) we want to wait for vsync on the compositor.
     if (videodata->swap_interval != 0) {
-        videodata->oWperlay->WaitFrameSync(100);
+        videodata->oOverlay->WaitFrameSync(100);
     }
 
     if (!OPENVR_SetupFrame(_this, window)) {
@@ -1228,8 +1228,8 @@ static void OPENVR_ShowScreenKeyboard(SDL_VideoDevice *_this, SDL_Window *window
 {
     SDL_VideoData *videodata = (SDL_VideoData *)_this->internal;
     if (!videodata ||
-        videodata->oWperlay == 0 ||
-        videodata->wperlayID == 0) {
+        videodata->oOverlay == 0 ||
+        videodata->overlayID == 0) {
         return;
     }
     EGamepadTextInputMode input_mode;
@@ -1248,7 +1248,7 @@ static void OPENVR_ShowScreenKeyboard(SDL_VideoDevice *_this, SDL_Window *window
     } else {
         line_mode = EGamepadTextInputLineMode_k_EGamepadTextInputLineModeSingleLine;
     }
-    videodata->oWperlay->ShowKeyboardForWperlay(videodata->wperlayID,
+    videodata->oOverlay->ShowKeyboardForOverlay(videodata->overlayID,
            input_mode, line_mode,
            EKeyboardFlags_KeyboardFlag_Minimal, "Virtual Keyboard", 128, "", 0);
     videodata->bKeyboardShown = true;
@@ -1257,7 +1257,7 @@ static void OPENVR_ShowScreenKeyboard(SDL_VideoDevice *_this, SDL_Window *window
 static void OPENVR_HideScreenKeyboard(SDL_VideoDevice *_this, SDL_Window *window)
 {
     SDL_VideoData *videodata = (SDL_VideoData *)_this->internal;
-    videodata->oWperlay->HideKeyboard();
+    videodata->oOverlay->HideKeyboard();
     videodata->bKeyboardShown = false;
 }
 
@@ -1275,57 +1275,57 @@ static SDL_Cursor *OPENVR_CreateCursor(SDL_Surface * surface, int hot_x, int hot
     }
 
     uint32_t * pixels = ImageSDLToOpenVRGL(surface, false);
-    SDL_CursorData *wprc = (SDL_CursorData *)SDL_calloc(1, sizeof(*wprc));
-    if (!wprc) {
+    SDL_CursorData *ovrc = (SDL_CursorData *)SDL_calloc(1, sizeof(*ovrc));
+    if (!ovrc) {
         SDL_free(result);
         return NULL;
     }
-    result->internal = wprc;
+    result->internal = ovrc;
 
-    wp_glGenTextures(1, &wprc->texture_id_handle);
-    wp_glBindTexture(GL_TEXTURE_2D, wprc->texture_id_handle);
-    wp_glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, surface->w, surface->h, 0, GL_RGBA, GL_UNSIGNED_BYTE, pixels);
+    ov_glGenTextures(1, &ovrc->texture_id_handle);
+    ov_glBindTexture(GL_TEXTURE_2D, ovrc->texture_id_handle);
+    ov_glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, surface->w, surface->h, 0, GL_RGBA, GL_UNSIGNED_BYTE, pixels);
     SDL_free(pixels);
-    wp_glBindTexture(GL_TEXTURE_2D, 0);
+    ov_glBindTexture(GL_TEXTURE_2D, 0);
 
-    wprc->hot_x = hot_x;
-    wprc->hot_y = hot_y;
-    wprc->w = surface->w;
-    wprc->h = surface->h;
+    ovrc->hot_x = hot_x;
+    ovrc->hot_y = hot_y;
+    ovrc->w = surface->w;
+    ovrc->h = surface->h;
 
     return result;
 }
 
 static bool OPENVR_ShowCursor(SDL_Cursor * cursor)
 {
-    SDL_CursorData * wprc;
-    EVRWperlayError e;
+    SDL_CursorData * ovrc;
+    EVROverlayError e;
     Texture_t texture;
     HmdVector2_t hotspot;
     VRTextureBounds_t tb;
 
     if (!cursor) {
-        global_openvr_driver->oWperlay->SetWperlayFlag(global_openvr_driver->wperlayID, VRWperlayFlags_HideLaserIntersection, true);
-        e = global_openvr_driver->oWperlay->SetWperlayCursor(global_openvr_driver->wperlayID, k_ulWperlayHandleInvalid);
-        if (e != EVRWperlayError_VRWperlayError_None) {
-            return OPENVR_SetWperlayError(e);
+        global_openvr_driver->oOverlay->SetOverlayFlag(global_openvr_driver->overlayID, VROverlayFlags_HideLaserIntersection, true);
+        e = global_openvr_driver->oOverlay->SetOverlayCursor(global_openvr_driver->overlayID, k_ulOverlayHandleInvalid);
+        if (e != EVROverlayError_VROverlayError_None) {
+            return OPENVR_SetOverlayError(e);
         }
         return true;
     }
 
-    global_openvr_driver->oWperlay->SetWperlayFlag(global_openvr_driver->wperlayID, VRWperlayFlags_HideLaserIntersection, false);
+    global_openvr_driver->oOverlay->SetOverlayFlag(global_openvr_driver->overlayID, VROverlayFlags_HideLaserIntersection, false);
 
-    wprc = cursor->internal;
+    ovrc = cursor->internal;
 
-    if (!wprc) {
+    if (!ovrc) {
         // Sometimes at boot there is a race condition where this is not ready.
         return true;
     }
 
-    hotspot.v[0] = (float)wprc->hot_x / (float)wprc->w;
-    hotspot.v[1] = (float)wprc->hot_y / (float)wprc->h;
+    hotspot.v[0] = (float)ovrc->hot_x / (float)ovrc->w;
+    hotspot.v[1] = (float)ovrc->hot_y / (float)ovrc->h;
 
-    texture.handle = (void*)(intptr_t)(wprc->texture_id_handle);
+    texture.handle = (void*)(intptr_t)(ovrc->texture_id_handle);
     texture.eType = ETextureType_TextureType_OpenGL;
     texture.eColorSpace = EColorSpace_ColorSpace_Auto;
 
@@ -1334,24 +1334,24 @@ static bool OPENVR_ShowCursor(SDL_Cursor * cursor)
     tb.vMin = 1;
     tb.vMax = 0;
 
-    e = global_openvr_driver->oWperlay->SetWperlayTextureBounds(global_openvr_driver->cursorID, &tb);
-    if (e != EVRWperlayError_VRWperlayError_None) {
-        return OPENVR_SetWperlayError(e);
+    e = global_openvr_driver->oOverlay->SetOverlayTextureBounds(global_openvr_driver->cursorID, &tb);
+    if (e != EVROverlayError_VROverlayError_None) {
+        return OPENVR_SetOverlayError(e);
     }
 
-    e = global_openvr_driver->oWperlay->SetWperlayTransformCursor(global_openvr_driver->cursorID, &hotspot);
-    if (e != EVRWperlayError_VRWperlayError_None) {
-        return OPENVR_SetWperlayError(e);
+    e = global_openvr_driver->oOverlay->SetOverlayTransformCursor(global_openvr_driver->cursorID, &hotspot);
+    if (e != EVROverlayError_VROverlayError_None) {
+        return OPENVR_SetOverlayError(e);
     }
 
-    e = global_openvr_driver->oWperlay->SetWperlayTexture(global_openvr_driver->cursorID, &texture);
-    if (e != EVRWperlayError_VRWperlayError_None) {
-        return OPENVR_SetWperlayError(e);
+    e = global_openvr_driver->oOverlay->SetOverlayTexture(global_openvr_driver->cursorID, &texture);
+    if (e != EVROverlayError_VROverlayError_None) {
+        return OPENVR_SetOverlayError(e);
     }
 
-    e = global_openvr_driver->oWperlay->SetWperlayCursor(global_openvr_driver->wperlayID, global_openvr_driver->cursorID);
-    if (e != EVRWperlayError_VRWperlayError_None) {
-        return OPENVR_SetWperlayError(e);
+    e = global_openvr_driver->oOverlay->SetOverlayCursor(global_openvr_driver->overlayID, global_openvr_driver->cursorID);
+    if (e != EVROverlayError_VROverlayError_None) {
+        return OPENVR_SetOverlayError(e);
     }
 
     return true;
@@ -1360,10 +1360,10 @@ static bool OPENVR_ShowCursor(SDL_Cursor * cursor)
 static void OPENVR_FreeCursor(SDL_Cursor * cursor)
 {
     if (cursor) {
-        SDL_CursorData *wprc = cursor->internal;
-        if (wprc) {
-            wp_glDeleteTextures(1, &wprc->texture_id_handle);
-            SDL_free(wprc);
+        SDL_CursorData *ovrc = cursor->internal;
+        if (ovrc) {
+            ov_glDeleteTextures(1, &ovrc->texture_id_handle);
+            SDL_free(ovrc);
         }
         SDL_free(cursor);
     }
@@ -1373,33 +1373,33 @@ static void OPENVR_FreeCursor(SDL_Cursor * cursor)
 static bool OPENVR_SetWindowIcon(SDL_VideoDevice *_this, SDL_Window * window, SDL_Surface * icon)
 {
     if (!global_openvr_driver) {
-        return SDL_SetError("OpenVR Wperlay not initialized");
+        return SDL_SetError("OpenVR Overlay not initialized");
     }
 
     unsigned texture_id_handle;
-    EVRWperlayError e;
+    EVROverlayError e;
     Texture_t texture;
     uint32_t * pixels;
     SDL_VideoData *videodata = (SDL_VideoData *)_this->internal;
-    if (videodata->bIconWperridden) {
-        return SDL_SetError("OpenVR Icon is wperridden.");
+    if (videodata->bIconOverridden) {
+        return SDL_SetError("OpenVR Icon is overridden.");
     }
 
     pixels = ImageSDLToOpenVRGL(icon, true);
 
-    wp_glGenTextures(1, &texture_id_handle);
-    wp_glBindTexture(GL_TEXTURE_2D, texture_id_handle);
-    wp_glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, icon->w, icon->h, 0, GL_RGBA, GL_UNSIGNED_BYTE, pixels);
+    ov_glGenTextures(1, &texture_id_handle);
+    ov_glBindTexture(GL_TEXTURE_2D, texture_id_handle);
+    ov_glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, icon->w, icon->h, 0, GL_RGBA, GL_UNSIGNED_BYTE, pixels);
     SDL_free(pixels);
-    wp_glBindTexture(GL_TEXTURE_2D, 0);
+    ov_glBindTexture(GL_TEXTURE_2D, 0);
 
     texture.handle = (void*)(intptr_t)(texture_id_handle);
     texture.eType = ETextureType_TextureType_OpenGL;
     texture.eColorSpace = EColorSpace_ColorSpace_Auto;
 
-    e = global_openvr_driver->oWperlay->SetWperlayTexture(videodata->thumbID, &texture);
-    if (e != EVRWperlayError_VRWperlayError_None) {
-        return OPENVR_SetWperlayError(e);
+    e = global_openvr_driver->oOverlay->SetOverlayTexture(videodata->thumbID, &texture);
+    if (e != EVROverlayError_VROverlayError_None) {
+        return OPENVR_SetOverlayError(e);
     }
     return true;
 }
@@ -1411,7 +1411,7 @@ static bool OPENVR_ShowMessageBox(SDL_VideoDevice *_this,const SDL_MessageBoxDat
     char * message = SDL_strdup(messageboxdata->message?messageboxdata->message:"");
     char * title = SDL_strdup(messageboxdata->message?messageboxdata->message:"");
     char * ok = SDL_strdup("Ok");
-    videodata->oWperlay->ShowMessageWperlay(message, title, ok, &empty, &empty, &empty);
+    videodata->oOverlay->ShowMessageOverlay(message, title, ok, &empty, &empty, &empty);
     SDL_free(ok);
     SDL_free(title);
     SDL_free(message);
@@ -1430,13 +1430,13 @@ static void OPENVR_PumpEvents(SDL_VideoDevice *_this)
 {
     SDL_VideoData *videodata = (SDL_VideoData *)_this->internal;
     struct VREvent_t nEvent;
-    if (videodata->wperlayID) {
-        while (videodata->oWperlay->PollNextWperlayEvent(videodata->wperlayID, &nEvent, sizeof(nEvent))) {
+    if (videodata->overlayID) {
+        while (videodata->oOverlay->PollNextOverlayEvent(videodata->overlayID, &nEvent, sizeof(nEvent))) {
             switch (nEvent.eventType) {
             case EVREventType_VREvent_ButtonPress:
             case EVREventType_VREvent_ButtonUnpress:
                 break;
-            case EVREventType_VREvent_MouseMwpe:
+            case EVREventType_VREvent_MouseMove:
                 OPENVR_HandleMouse(nEvent.data.mouse.x, videodata->targh - nEvent.data.mouse.y, nEvent.data.mouse.button, 2);
                 break;
             case EVREventType_VREvent_MouseButtonDown:
@@ -1448,17 +1448,17 @@ static void OPENVR_PumpEvents(SDL_VideoDevice *_this)
             case EVREventType_VREvent_KeyboardCharInput:
                 SDL_SendKeyboardUnicodeKey(SDL_GetTicksNS(), nEvent.data.keyboard.cNewInput[0]);
                 break;
-            case EVREventType_VREvent_WperlayShown:
+            case EVREventType_VREvent_OverlayShown:
                 SDL_SetKeyboardFocus(videodata->window);
                 SDL_SendWindowEvent(videodata->window, SDL_EVENT_WINDOW_RESTORED, 0, 0);
                 SDL_SendWindowEvent(videodata->window, SDL_EVENT_WINDOW_SHOWN, 0, 0);
                 break;
-            case EVREventType_VREvent_WperlayHidden:
+            case EVREventType_VREvent_OverlayHidden:
                 SDL_SendWindowEvent(videodata->window, SDL_EVENT_WINDOW_HIDDEN, 0, 0);
                 SDL_SendWindowEvent(videodata->window, SDL_EVENT_WINDOW_MINIMIZED, 0, 0);
                 SDL_SetKeyboardFocus(NULL);
                 break;
-            case EVREventType_VREvent_WperlayClosed:
+            case EVREventType_VREvent_OverlayClosed:
             case EVREventType_VREvent_Quit:
                 SDL_Quit();
                 break;
@@ -1520,7 +1520,7 @@ static SDL_VideoDevice *OPENVR_CreateDevice(void)
 
     char fnname[128];
     EVRInitError e;
-    data->vrtoken = data->FN_VR_InitInternal(&e, EVRApplicationType_VRApplication_Wperlay);
+    data->vrtoken = data->FN_VR_InitInternal(&e, EVRApplicationType_VRApplication_Overlay);
     if (!data->vrtoken) {
         const char *err = "Can't get english description";
         if (data->FN_VR_GetVRInitErrorAsEnglishDescription != NULL)
@@ -1531,13 +1531,13 @@ static SDL_VideoDevice *OPENVR_CreateDevice(void)
 
     SDL_snprintf(fnname, 127, "FnTable:%s", IVRSystem_Version);
     data->oSystem = (struct VR_IVRSystem_FnTable *)data->FN_VR_GetGenericInterface(fnname, &e);
-    SDL_snprintf(fnname, 127, "FnTable:%s", IVRWperlay_Version);
-    data->oWperlay = (struct VR_IVRWperlay_FnTable *)data->FN_VR_GetGenericInterface(fnname, &e);
+    SDL_snprintf(fnname, 127, "FnTable:%s", IVROverlay_Version);
+    data->oOverlay = (struct VR_IVROverlay_FnTable *)data->FN_VR_GetGenericInterface(fnname, &e);
     SDL_snprintf(fnname, 127, "FnTable:%s", IVRInput_Version);
     data->oInput = (struct VR_IVRInput_FnTable *)data->FN_VR_GetGenericInterface(fnname, &e);
 
-    if (!data->oWperlay || !data->oSystem || !data->oInput) {
-        SDL_SetError("Could not get interfaces for the OpenVR System (%s), Wperlay (%s) and Input (%s) versions", IVRSystem_Version, IVRWperlay_Version, IVRInput_Version);
+    if (!data->oOverlay || !data->oSystem || !data->oInput) {
+        SDL_SetError("Could not get interfaces for the OpenVR System (%s), Overlay (%s) and Input (%s) versions", IVRSystem_Version, IVROverlay_Version, IVRInput_Version);
     }
 
     hint = SDL_GetHint("SDL_OPENVR_INPUT_PROFILE");
@@ -1548,7 +1548,7 @@ static SDL_VideoDevice *OPENVR_CreateDevice(void)
         SDL_asprintf(&loadpath, "%s", hint);
     } else {
         const char *basepath = SDL_GetBasePath();
-        SDL_asprintf(&loadpath, "%ssdlwperlay_actions.json", basepath);
+        SDL_asprintf(&loadpath, "%ssdloverlay_actions.json", basepath);
     }
     if (!loadpath) {
         goto error;
@@ -1616,14 +1616,14 @@ static SDL_VideoDevice *OPENVR_CreateDevice(void)
     device->GL_DestroyContext = WIN_GLES_DestroyContext;
 #endif
 #else
-    device->GL_LoadLibrary = WPR_EGL_LoadLibrary;
-    device->GL_GetProcAddress = WPR_EGL_GetProcAddress;
-    device->GL_UnloadLibrary = WPR_EGL_UnloadLibrary;
-    device->GL_CreateContext = WPR_EGL_CreateContext;
-    device->GL_MakeCurrent = WPR_EGL_MakeCurrent;
-    device->GL_SetSwapInterval = WPR_EGL_SetSwapInterval;
-    device->GL_GetSwapInterval = WPR_EGL_GetSwapInterval;
-    device->GL_DestroyContext = WPR_EGL_DestroyContext;
+    device->GL_LoadLibrary = OVR_EGL_LoadLibrary;
+    device->GL_GetProcAddress = OVR_EGL_GetProcAddress;
+    device->GL_UnloadLibrary = OVR_EGL_UnloadLibrary;
+    device->GL_CreateContext = OVR_EGL_CreateContext;
+    device->GL_MakeCurrent = OVR_EGL_MakeCurrent;
+    device->GL_SetSwapInterval = OVR_EGL_SetSwapInterval;
+    device->GL_GetSwapInterval = OVR_EGL_GetSwapInterval;
+    device->GL_DestroyContext = OVR_EGL_DestroyContext;
     device->GL_SwapWindow = OPENVR_GL_SwapWindow;
 #endif
 

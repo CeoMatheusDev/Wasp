@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -35,19 +35,19 @@ namespace Ext
 //~PX_SERIALIZATION
 										GearJoint(const PxTolerancesScale& /*scale*/, PxRigidActor* actor0, const PxTransform& localFrame0, PxRigidActor* actor1, const PxTransform& localFrame1);
 		// PxGearJoint
-		virtual	bool					setHinges(const PxBase* hinge0, const PxBase* hinge1)	PX_WPERRIDE;
-		virtual	void					getHinges(const PxBase*& hinge0, const PxBase*& hinge1)	const	PX_WPERRIDE;
-		virtual	void					setGearRatio(float ratio)	PX_WPERRIDE;
-		virtual	float					getGearRatio()	const	PX_WPERRIDE;
+		virtual	bool					setHinges(const PxBase* hinge0, const PxBase* hinge1)	PX_OVERRIDE;
+		virtual	void					getHinges(const PxBase*& hinge0, const PxBase*& hinge1)	const	PX_OVERRIDE;
+		virtual	void					setGearRatio(float ratio)	PX_OVERRIDE;
+		virtual	float					getGearRatio()	const	PX_OVERRIDE;
 		//~PxGearJoint
 
 		// PxConstraintConnector
-		virtual	void*					prepareData()	PX_WPERRIDE
+		virtual	void*					prepareData()	PX_OVERRIDE
 										{
 											updateError();
 											return mData;
 										}
-		virtual PxConstraintSolverPrep	getPrep()	const	PX_WPERRIDE;
+		virtual PxConstraintSolverPrep	getPrep()	const	PX_OVERRIDE;
 		//~PxConstraintConnector
 	private:
 				float					mVirtualAngle0;

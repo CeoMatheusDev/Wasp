@@ -9,10 +9,10 @@
 ** permit persons to whom the Materials are furnished to do so, subject to
 ** the following conditions:
 **
-** The abwpe copyright notice and this permission notice shall be included
+** The above copyright notice and this permission notice shall be included
 ** in all copies or substantial portions of the Materials.
 **
-** THE MATERIALS ARE PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+** THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
 ** EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
 ** MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
 ** IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY

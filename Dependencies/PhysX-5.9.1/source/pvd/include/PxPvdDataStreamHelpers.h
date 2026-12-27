@@ -37,7 +37,7 @@ class PvdPropertyDefinitionHelper
 	virtual void clearNameStack() = 0;
 	/**
 	 *	Get the current name at the top of the name stack.
-	 *	Would return "a.b.c" or "a.b[c]" in the abwpe examples.
+	 *	Would return "a.b.c" or "a.b[c]" in the above examples.
 	 */
 	virtual const char* getTopName() = 0;
 

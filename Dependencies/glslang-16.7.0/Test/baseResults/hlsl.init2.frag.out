@@ -6,24 +6,24 @@ gl_FragCoord origin is upper left
 0:3    Function Parameters: 
 0:?     Sequence
 0:5      Sequence
-0:5        mwpe second child to first child ( temp structure{ temp 2-component vector of float a})
+0:5        move second child to first child ( temp structure{ temp 2-component vector of float a})
 0:5          'test1' ( temp structure{ temp 2-component vector of float a})
 0:5          Constant:
 0:5            1.000000
 0:5            2.000000
 0:9      Sequence
-0:9        mwpe second child to first child ( temp structure{ temp 2-component vector of float a})
+0:9        move second child to first child ( temp structure{ temp 2-component vector of float a})
 0:9          'test2' ( temp structure{ temp 2-component vector of float a})
 0:9          Constant:
 0:9            3.000000
 0:9            4.000000
 0:17      Sequence
-0:17        mwpe second child to first child ( temp float)
+0:17        move second child to first child ( temp float)
 0:17          'test4' ( temp float)
 0:17          Constant:
 0:17            7.000000
 0:20      Sequence
-0:20        mwpe second child to first child ( temp structure{ temp float a,  temp float b,  temp float c})
+0:20        move second child to first child ( temp structure{ temp float a,  temp float b,  temp float c})
 0:20          'test5' ( temp structure{ temp float a,  temp float b,  temp float c})
 0:20          Constant:
 0:20            8.000000
@@ -32,12 +32,12 @@ gl_FragCoord origin is upper left
 0:22      Constant:
 0:22        10.000000
 0:26      Sequence
-0:26        mwpe second child to first child ( temp float)
+0:26        move second child to first child ( temp float)
 0:26          'n' ( temp float)
 0:26          Constant:
 0:26            0.000000
 0:27      Sequence
-0:27        mwpe second child to first child ( temp 8-element array of 3-component vector of float)
+0:27        move second child to first child ( temp 8-element array of 3-component vector of float)
 0:27          'a' ( const (read only) 8-element array of 3-component vector of float)
 0:27          Construct vec3 ( temp 8-element array of 3-component vector of float)
 0:28            vector-scale ( temp 3-component vector of float)
@@ -113,7 +113,7 @@ gl_FragCoord origin is upper left
 0:35                Constant:
 0:35                  1.000000
 0:37      Sequence
-0:37        mwpe second child to first child ( temp structure{ temp 3-component vector of float a})
+0:37        move second child to first child ( temp structure{ temp 3-component vector of float a})
 0:37          'oneNonConst' ( const (read only) structure{ temp 3-component vector of float a})
 0:37          Construct structure ( temp structure{ temp 3-component vector of float a})
 0:37            vector-scale ( temp 3-component vector of float)
@@ -126,7 +126,7 @@ gl_FragCoord origin is upper left
 0:37                Constant:
 0:37                  1.000000
 0:39      Sequence
-0:39        mwpe second child to first child ( temp structure{ temp 3-component vector of float a,  temp 3-component vector of float b})
+0:39        move second child to first child ( temp structure{ temp 3-component vector of float a,  temp 3-component vector of float b})
 0:39          'twoNonConst' ( const (read only) structure{ temp 3-component vector of float a,  temp 3-component vector of float b})
 0:39          Construct structure ( temp structure{ temp 3-component vector of float a,  temp 3-component vector of float b})
 0:39            vector-scale ( temp 3-component vector of float)
@@ -151,7 +151,7 @@ gl_FragCoord origin is upper left
 0:46    Function Parameters: 
 0:?     Sequence
 0:47      Function Call: Test1( ( temp void)
-0:50      mwpe second child to first child ( temp 4-component vector of float)
+0:50      move second child to first child ( temp 4-component vector of float)
 0:50        color: direct index for structure ( temp 4-component vector of float)
 0:50          'ps_output' ( temp structure{ temp 4-component vector of float color})
 0:50          Constant:
@@ -167,7 +167,7 @@ gl_FragCoord origin is upper left
 0:46    Function Parameters: 
 0:?     Sequence
 0:46      Sequence
-0:46        mwpe second child to first child ( temp 4-component vector of float)
+0:46        move second child to first child ( temp 4-component vector of float)
 0:?           '@entryPointOutput.color' (layout( location=0) out 4-component vector of float)
 0:46          color: direct index for structure ( temp 4-component vector of float)
 0:46            Function Call: @main( ( temp structure{ temp 4-component vector of float color})
@@ -187,24 +187,24 @@ gl_FragCoord origin is upper left
 0:3    Function Parameters: 
 0:?     Sequence
 0:5      Sequence
-0:5        mwpe second child to first child ( temp structure{ temp 2-component vector of float a})
+0:5        move second child to first child ( temp structure{ temp 2-component vector of float a})
 0:5          'test1' ( temp structure{ temp 2-component vector of float a})
 0:5          Constant:
 0:5            1.000000
 0:5            2.000000
 0:9      Sequence
-0:9        mwpe second child to first child ( temp structure{ temp 2-component vector of float a})
+0:9        move second child to first child ( temp structure{ temp 2-component vector of float a})
 0:9          'test2' ( temp structure{ temp 2-component vector of float a})
 0:9          Constant:
 0:9            3.000000
 0:9            4.000000
 0:17      Sequence
-0:17        mwpe second child to first child ( temp float)
+0:17        move second child to first child ( temp float)
 0:17          'test4' ( temp float)
 0:17          Constant:
 0:17            7.000000
 0:20      Sequence
-0:20        mwpe second child to first child ( temp structure{ temp float a,  temp float b,  temp float c})
+0:20        move second child to first child ( temp structure{ temp float a,  temp float b,  temp float c})
 0:20          'test5' ( temp structure{ temp float a,  temp float b,  temp float c})
 0:20          Constant:
 0:20            8.000000
@@ -213,12 +213,12 @@ gl_FragCoord origin is upper left
 0:22      Constant:
 0:22        10.000000
 0:26      Sequence
-0:26        mwpe second child to first child ( temp float)
+0:26        move second child to first child ( temp float)
 0:26          'n' ( temp float)
 0:26          Constant:
 0:26            0.000000
 0:27      Sequence
-0:27        mwpe second child to first child ( temp 8-element array of 3-component vector of float)
+0:27        move second child to first child ( temp 8-element array of 3-component vector of float)
 0:27          'a' ( const (read only) 8-element array of 3-component vector of float)
 0:27          Construct vec3 ( temp 8-element array of 3-component vector of float)
 0:28            vector-scale ( temp 3-component vector of float)
@@ -294,7 +294,7 @@ gl_FragCoord origin is upper left
 0:35                Constant:
 0:35                  1.000000
 0:37      Sequence
-0:37        mwpe second child to first child ( temp structure{ temp 3-component vector of float a})
+0:37        move second child to first child ( temp structure{ temp 3-component vector of float a})
 0:37          'oneNonConst' ( const (read only) structure{ temp 3-component vector of float a})
 0:37          Construct structure ( temp structure{ temp 3-component vector of float a})
 0:37            vector-scale ( temp 3-component vector of float)
@@ -307,7 +307,7 @@ gl_FragCoord origin is upper left
 0:37                Constant:
 0:37                  1.000000
 0:39      Sequence
-0:39        mwpe second child to first child ( temp structure{ temp 3-component vector of float a,  temp 3-component vector of float b})
+0:39        move second child to first child ( temp structure{ temp 3-component vector of float a,  temp 3-component vector of float b})
 0:39          'twoNonConst' ( const (read only) structure{ temp 3-component vector of float a,  temp 3-component vector of float b})
 0:39          Construct structure ( temp structure{ temp 3-component vector of float a,  temp 3-component vector of float b})
 0:39            vector-scale ( temp 3-component vector of float)
@@ -332,7 +332,7 @@ gl_FragCoord origin is upper left
 0:46    Function Parameters: 
 0:?     Sequence
 0:47      Function Call: Test1( ( temp void)
-0:50      mwpe second child to first child ( temp 4-component vector of float)
+0:50      move second child to first child ( temp 4-component vector of float)
 0:50        color: direct index for structure ( temp 4-component vector of float)
 0:50          'ps_output' ( temp structure{ temp 4-component vector of float color})
 0:50          Constant:
@@ -348,7 +348,7 @@ gl_FragCoord origin is upper left
 0:46    Function Parameters: 
 0:?     Sequence
 0:46      Sequence
-0:46        mwpe second child to first child ( temp 4-component vector of float)
+0:46        move second child to first child ( temp 4-component vector of float)
 0:?           '@entryPointOutput.color' (layout( location=0) out 4-component vector of float)
 0:46          color: direct index for structure ( temp 4-component vector of float)
 0:46            Function Call: @main( ( temp structure{ temp 4-component vector of float color})

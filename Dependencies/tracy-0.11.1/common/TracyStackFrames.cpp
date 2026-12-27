@@ -80,7 +80,7 @@ const StringMatch s_tracySkipSubframes_[] = {
     { "/include/lwpintrin.h", 20 },
     { "/include/lzcntintrin.h", 22 },
     { "/include/mmintrin.h", 19 },
-    { "/include/mwpdirintrin.h", 23 },
+    { "/include/movdirintrin.h", 23 },
     { "/include/mwaitxintrin.h", 23 },
     { "/include/nmmintrin.h", 20 },
     { "/include/pconfigintrin.h", 24 },

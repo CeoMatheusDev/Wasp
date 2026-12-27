@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -18,7 +18,7 @@ using namespace aos;
 
 static bool fullContactsGenerationCapsuleBox(const CapsuleV& capsule, const BoxV& box, const PxVec3& halfExtents, const PxMatTransformV& aToB, const PxTransformV& transf0, const PxTransformV& transf1,
 											PersistentContact* manifoldContacts, PxU32& numContacts, PxContactBuffer& contactBuffer, PersistentContactManifold& manifold, Vec3V& normal, const Vec3VArg closest,
-											PxReal boxMargin, const FloatVArg contactDist, bool doWperlapTest, PxReal toleranceScale, PxRenderOutput* renderOutput)
+											PxReal boxMargin, const FloatVArg contactDist, bool doOverlapTest, PxReal toleranceScale, PxRenderOutput* renderOutput)
 {
 	PolygonalData polyData;
 	PCMPolygonalBox polyBox(halfExtents);
@@ -28,7 +28,7 @@ static bool fullContactsGenerationCapsuleBox(const CapsuleV& capsule, const BoxV
 	SupportLocalImpl<BoxV> map(box, transf1, identity, identity);
 
 	PxU32 origContacts = numContacts;
-	if(!generateCapsuleBoxFullContactManifold(capsule, polyData, &map, aToB, manifoldContacts, numContacts, contactDist, normal, closest, boxMargin, doWperlapTest, toleranceScale, renderOutput))
+	if(!generateCapsuleBoxFullContactManifold(capsule, polyData, &map, aToB, manifoldContacts, numContacts, contactDist, normal, closest, boxMargin, doOverlapTest, toleranceScale, renderOutput))
 		return false;
 
 	//EPA has contacts and we have new contacts, we discard the EPA contacts
@@ -82,7 +82,7 @@ bool Gu::pcmContactCapsuleBox(GU_CONTACT_METHOD_ARGS)
 	const FloatV projectBreakingThreshold = FMul(minMargin, FLoad(0.8f));
 	
 	const FloatV refreshDist = FAdd(contactDist, capsuleRadius);
-	//refreshContactPoints remwpe invalid contacts from the manifold and update the number correspondingly
+	//refreshContactPoints remove invalid contacts from the manifold and update the number correspondingly
 	manifold.refreshContactPoints(aToB_, projectBreakingThreshold, refreshDist);
 
 	const bool bLostContacts = (manifold.mNumContacts != initialContacts);
@@ -107,7 +107,7 @@ bool Gu::pcmContactCapsuleBox(GU_CONTACT_METHOD_ARGS)
 
 		PersistentContact* manifoldContacts = PX_CP_TO_PCP(contactBuffer.contacts);
 		PxU32 numContacts = 0;
-		bool doWperlapTest = false;
+		bool doOverlapTest = false;
 		if(status == GJK_NON_INTERSECT)
 		{
 			return false;
@@ -145,14 +145,14 @@ bool Gu::pcmContactCapsuleBox(GU_CONTACT_METHOD_ARGS)
 				}
 				else
 				{
-					doWperlapTest = true;
+					doOverlapTest = true;
 				}
 			}
 			
-			if(initialContacts == 0 || bLostContacts || doWperlapTest)
+			if(initialContacts == 0 || bLostContacts || doOverlapTest)
 			{
 				return fullContactsGenerationCapsuleBox(capsule, box, shapeBox.halfExtents, aToB, transf0, transf1, manifoldContacts, numContacts, contactBuffer, manifold, output.normal, 
-					output.closestB, box.getMarginF(), contactDist, doWperlapTest, params.mToleranceLength, renderOutput);
+					output.closestB, box.getMarginF(), contactDist, doOverlapTest, params.mToleranceLength, renderOutput);
 			}
 			else
 			{

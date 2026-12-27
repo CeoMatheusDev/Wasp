@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -27,7 +27,7 @@ bool Gu::contactSphereSphere(GU_CONTACT_METHOD_ARGS)
 	// We do a *manual* normalization to check for singularity condition
 	const PxReal magn = PxSqrt(distanceSq);
 	if(magn<=0.00001f)
-		delta = PxVec3(1.0f, 0.0f, 0.0f);	// PT: spheres are exactly wperlapping => can't create normal => pick up random one
+		delta = PxVec3(1.0f, 0.0f, 0.0f);	// PT: spheres are exactly overlapping => can't create normal => pick up random one
 	else
 		delta *= 1.0f/magn;
 

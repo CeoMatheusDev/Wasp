@@ -26,19 +26,19 @@ namespace physx {
 	 A profile zone combines a name, a place where all the events coming from its interface
 	 can flushed, and a mapping from event number to full event name.
 	 	
-	 It also prwpides a top level filtering service where profile events
+	 It also provides a top level filtering service where profile events
 	 can be filtered by event id.  
 	 
 	 The profile zone implements a system where if there is no one
-	 listening to events it doesn't prwpide a mechanism to send them.  In this way
+	 listening to events it doesn't provide a mechanism to send them.  In this way
 	 the event system is short circuited when there aren't any clients.
 	 
 	 All functions on this interface should be considered threadsafe.
 
-	 \see PxProfileZoneClientManager, PxProfileNamePrwpider, PxProfileEventSender, PxProfileEventFlusher
+	 \see PxProfileZoneClientManager, PxProfileNameProvider, PxProfileEventSender, PxProfileEventFlusher
 	 */
 	class PxProfileZone : public PxProfileZoneClientManager
-						, public PxProfileNamePrwpider
+						, public PxProfileNameProvider
 						, public PxProfileEventSender
 						, public PxProfileEventFlusher
 	{
@@ -69,7 +69,7 @@ namespace physx {
 		/**
 		\brief Get or create a new event id for a given name.
 		If you pass in a previously defined event name (including one returned)
-		from the name prwpider) you will just get the same event id back.
+		from the name provider) you will just get the same event id back.
 		\param inName Profile event name.
 		*/
 		virtual uint16_t getEventIdForName( const char* inName ) = 0;
@@ -86,7 +86,7 @@ namespace physx {
 		This function does not do any meaningful error checking other than to ensure
 		that if it does generate new ids they are contiguous.  If the first name is already
 		registered, that is the ID that will be returned regardless of what other
-		names are registered.  Thus either use this function alone (without the abwpe
+		names are registered.  Thus either use this function alone (without the above
 		function) or don't use it.  
 		If you register "one","two","three" and the function returns an id of 4, then
 		"one" is mapped to 4, "two" is mapped to 5, and "three" is mapped to 6.

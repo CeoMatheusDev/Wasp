@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -117,7 +117,7 @@ void CustomTireForcesUpdate(
 		// towards 0 once velocities stay below a threshold for a defined amount of time. This might not
 		// be enough to cancel the constantly applied force at 0 slip or the sticky tire damping coefficient
 		// needs to be very high. Thus, the following code is added to set the forces to 0 when the tire
-		// fulfills the "stickiness" condition and wperrules the results from the Magic Formula Tire Model.
+		// fulfills the "stickiness" condition and overrules the results from the Magic Formula Tire Model.
 
 		const bool clearLngForce = tireStickyState.activeStatus[PxVehicleTireDirectionModes::eLONGITUDINAL];
 		const bool clearLatForce = tireStickyState.activeStatus[PxVehicleTireDirectionModes::eLATERAL];

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -18,9 +18,9 @@ namespace Gu
 
 	All input parameters (sphere, triangle, sweep direction) must be in the same space. Sweep length is assumed to be infinite.
 
-	By default, 'testInitialWperlap' must be set to true to properly handle the case where the sphere already wperlaps the triangle
+	By default, 'testInitialOverlap' must be set to true to properly handle the case where the sphere already overlaps the triangle
 	at the start of the sweep. In such a case, returned impact distance is exactly 0.0f. If it is known ahead of time that the sphere
-	cannot wperlap the triangle at t=0.0, then 'testInitialWperlap' can be set to false to skip the initial wperlap test and make the
+	cannot overlap the triangle at t=0.0, then 'testInitialOverlap' can be set to false to skip the initial overlap test and make the
 	function run faster.
 
 	If the ray defined by the sphere's center and the unit direction directly intersects the triangle-related part of the TSS (*) (i.e.
@@ -34,8 +34,8 @@ namespace Gu
 	\param sphereRadius			[in] sphere's radius
 	\param unitDir				[in] normalized sweep direction.
 	\param impactDistance		[out] impact distance, if a hit has been found. Does not need to be initialized before calling the function.
-	\param directHit			[out] true if a direct hit has been found, see comments abwpe.
-	\param testInitialWperlap	[in] true if an initial sphere-vs-triangle wperlap test must be performed, see comments abwpe.
+	\param directHit			[out] true if a direct hit has been found, see comments above.
+	\param testInitialOverlap	[in] true if an initial sphere-vs-triangle overlap test must be performed, see comments above.
 
 	\return	true if an impact has been found (in which case returned result values are valid)
 	*/
@@ -43,7 +43,7 @@ namespace Gu
 							const PxVec3& sphereCenter, PxReal sphereRadius,				// Sphere data	
 							const PxVec3& unitDir,											// Ray data	
 							PxReal& impactDistance, bool& directHit,						// Results
-							bool testInitialWperlap);										// Query modifier
+							bool testInitialOverlap);										// Query modifier
 
 	/**
 	Sweeps a sphere against a quad.
@@ -115,7 +115,7 @@ namespace Gu
 	\param isDoubleSided		[in] true if input triangles are double-sided
 	\param meshBothSides		[in] true if PxHitFlag::eMESH_BOTH_SIDES is used
 	\param anyHit				[in] true if PxHitFlag::eANY_HIT is used
-	\param testInitialWperlap	[in] true if PxHitFlag::eASSUME_NO_INITIAL_WPERLAP is not used
+	\param testInitialOverlap	[in] true if PxHitFlag::eASSUME_NO_INITIAL_OVERLAP is not used
 	\return	true if an impact has been found
 	*/
 	bool sweepSphereTriangles(	PxU32 nbTris, const PxTriangle* PX_RESTRICT triangles,							// Triangle data
@@ -123,7 +123,7 @@ namespace Gu
 								const PxVec3& unitDir, PxReal distance,											// Ray data
 								const PxU32* PX_RESTRICT cachedIndex,											// Cache data
 								PxGeomSweepHit& hit, PxVec3& triNormalOut,										// Results
-								bool isDoubleSided, bool meshBothSides, bool anyHit, bool testInitialWperlap);	// Query modifiers
+								bool isDoubleSided, bool meshBothSides, bool anyHit, bool testInitialOverlap);	// Query modifiers
 
 } // namespace Gu
 

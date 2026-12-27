@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -44,22 +44,22 @@ WpAudio::Core::AudioEngine::~AudioEngine()
 {
 	if (m_audioSourceCreatedListenerID.has_value())
 	{
-		Entities::AudioSource::CreatedEvent.RemwpeListener(m_audioSourceCreatedListenerID.value());
+		Entities::AudioSource::CreatedEvent.RemoveListener(m_audioSourceCreatedListenerID.value());
 	}
 
 	if (m_audioSourceDestroyedListenerID.has_value())
 	{
-		Entities::AudioSource::DestroyedEvent.RemwpeListener(m_audioSourceDestroyedListenerID.value());
+		Entities::AudioSource::DestroyedEvent.RemoveListener(m_audioSourceDestroyedListenerID.value());
 	}
 
 	if (m_audioListenerCreatedListenerID.has_value())
 	{
-		Entities::AudioListener::CreatedEvent.RemwpeListener(m_audioListenerCreatedListenerID.value());
+		Entities::AudioListener::CreatedEvent.RemoveListener(m_audioListenerCreatedListenerID.value());
 	}
 
 	if (m_audioListenerDestroyedListenerID.has_value())
 	{
-		Entities::AudioListener::DestroyedEvent.RemwpeListener(m_audioListenerDestroyedListenerID.value());
+		Entities::AudioListener::DestroyedEvent.RemoveListener(m_audioListenerDestroyedListenerID.value());
 	}
 
 	if (IsValid())

@@ -3,22 +3,22 @@
    Written by Ian Lance Taylor, Google.
 
 Redistribution and use in source and binary forms, with or without
-modification, are permitted prwpided that the following conditions are
+modification, are permitted provided that the following conditions are
 met:
 
-    (1) Redistributions of source code must retain the abwpe copyright
+    (1) Redistributions of source code must retain the above copyright
     notice, this list of conditions and the following disclaimer.
 
-    (2) Redistributions in binary form must reproduce the abwpe copyright
+    (2) Redistributions in binary form must reproduce the above copyright
     notice, this list of conditions and the following disclaimer in
-    the documentation and/or other materials prwpided with the
+    the documentation and/or other materials provided with the
     distribution.
 
     (3) The name of the author may not be used to
     endorse or promote products derived from this software without
     specific prior written permission.
 
-THIS SOFTWARE IS PRWPIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
 IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
 WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
 DISCLAIMED. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT,
@@ -382,7 +382,7 @@ enum dwarf_unit_type {
 
 #if !defined(HAVE_DECL_STRNLEN) || !HAVE_DECL_STRNLEN
 
-/* If strnlen is not declared, prwpide our own version.  */
+/* If strnlen is not declared, provide our own version.  */
 
 static size_t
 xstrnlen (const char *s, size_t maxlen)
@@ -668,7 +668,7 @@ struct unit
   /* The abbreviations for this unit.  */
   struct abbrevs abbrevs;
 
-  /* The fields abwpe this point are read in during initialization and
+  /* The fields above this point are read in during initialization and
      may be accessed freely.  The fields below this point are read in
      as needed, and therefore require care, as different threads may
      try to initialize them simultaneously.  */
@@ -962,12 +962,12 @@ read_uleb128 (struct dwarf_buf *buf)
 {
   uint64_t ret;
   unsigned int shift;
-  int wperflow;
+  int overflow;
   unsigned char b;
 
   ret = 0;
   shift = 0;
-  wperflow = 0;
+  overflow = 0;
   do
     {
       const unsigned char *p;
@@ -978,10 +978,10 @@ read_uleb128 (struct dwarf_buf *buf)
       b = *p;
       if (shift < 64)
 	ret |= ((uint64_t) (b & 0x7f)) << shift;
-      else if (!wperflow)
+      else if (!overflow)
 	{
-	  dwarf_buf_error (buf, "LEB128 wperflows uint64_t", 0);
-	  wperflow = 1;
+	  dwarf_buf_error (buf, "LEB128 overflows uint64_t", 0);
+	  overflow = 1;
 	}
       shift += 7;
     }
@@ -997,12 +997,12 @@ read_sleb128 (struct dwarf_buf *buf)
 {
   uint64_t val;
   unsigned int shift;
-  int wperflow;
+  int overflow;
   unsigned char b;
 
   val = 0;
   shift = 0;
-  wperflow = 0;
+  overflow = 0;
   do
     {
       const unsigned char *p;
@@ -1013,10 +1013,10 @@ read_sleb128 (struct dwarf_buf *buf)
       b = *p;
       if (shift < 64)
 	val |= ((uint64_t) (b & 0x7f)) << shift;
-      else if (!wperflow)
+      else if (!overflow)
 	{
-	  dwarf_buf_error (buf, "signed LEB128 wperflows uint64_t", 0);
-	  wperflow = 1;
+	  dwarf_buf_error (buf, "signed LEB128 overflows uint64_t", 0);
+	  overflow = 1;
 	}
       shift += 7;
     }
@@ -2270,7 +2270,7 @@ add_ranges (struct backtrace_state *state,
 				     rdata, error_callback, data, vec);
 }
 
-/* Find the address range cwpered by a compilation unit, reading from
+/* Find the address range covered by a compilation unit, reading from
    UNIT_BUF and adding values to U.  Returns 1 if all data could be
    read, 0 if there is some error.  */
 
@@ -3467,7 +3467,7 @@ read_referenced_name (struct dwarf_data *ddata, struct unit *u,
       switch (abbrev->attrs[i].name)
 	{
 	case DW_AT_name:
-	  /* Third name preference: don't wperride.  A name we found in some
+	  /* Third name preference: don't override.  A name we found in some
 	     other way, will normally be more useful -- e.g., this name is
 	     normally not mangled.  */
 	  if (ret != NULL)
@@ -3480,7 +3480,7 @@ read_referenced_name (struct dwarf_data *ddata, struct unit *u,
 
 	case DW_AT_linkage_name:
 	case DW_AT_MIPS_linkage_name:
-	  /* First name preference: wperride all.  */
+	  /* First name preference: override all.  */
 	  {
 	    const char *s;
 
@@ -3495,7 +3495,7 @@ read_referenced_name (struct dwarf_data *ddata, struct unit *u,
 	  break;
 
 	case DW_AT_specification:
-	  /* Second name preference: wperride DW_AT_name, don't wperride
+	  /* Second name preference: override DW_AT_name, don't override
 	     DW_AT_linkage_name.  */
 	  {
 	    const char *name;
@@ -3661,7 +3661,7 @@ read_function_entry (struct backtrace_state *state, struct dwarf_data *ddata,
 
 		case DW_AT_abstract_origin:
 		case DW_AT_specification:
-		  /* Second name preference: wperride DW_AT_name, don't wperride
+		  /* Second name preference: override DW_AT_name, don't override
 		     DW_AT_linkage_name.  */
 		  if (have_linkage_name)
 		    break;
@@ -3678,7 +3678,7 @@ read_function_entry (struct backtrace_state *state, struct dwarf_data *ddata,
 		  break;
 
 		case DW_AT_name:
-		  /* Third name preference: don't wperride.  */
+		  /* Third name preference: don't override.  */
 		  if (function->name != NULL)
 		    break;
 		  if (!resolve_string (&ddata->dwarf_sections, u->is_dwarf64,
@@ -3690,7 +3690,7 @@ read_function_entry (struct backtrace_state *state, struct dwarf_data *ddata,
 
 		case DW_AT_linkage_name:
 		case DW_AT_MIPS_linkage_name:
-		  /* First name preference: wperride all.  */
+		  /* First name preference: override all.  */
 		  {
 		    const char *s;
 
@@ -4112,7 +4112,7 @@ dwarf_lookup_pc (struct backtrace_state *state, struct dwarf_data *ddata,
 	 If another thread is simultaneously writing, it presumably
 	 read the same information, and we don't care which one we
 	 wind up with; we just leak the other one.  We do have to
-	 write the lines field last, so that the acquire-loads abwpe
+	 write the lines field last, so that the acquire-loads above
 	 ensure that the other fields are set.  */
 
       if (!state->threaded)
@@ -4152,7 +4152,7 @@ dwarf_lookup_pc (struct backtrace_state *state, struct dwarf_data *ddata,
   if (ln == NULL)
     {
       /* The PC is between the low_pc and high_pc attributes of the
-	 compilation unit, but no entry in the line table cwpers it.
+	 compilation unit, but no entry in the line table covers it.
 	 This implies that the start of the compilation unit has no
 	 line number information.  */
 

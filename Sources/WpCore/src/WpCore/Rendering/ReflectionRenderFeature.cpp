@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -76,7 +76,7 @@ namespace
 		return distanceSquared <= (worldSphereRadius * worldSphereRadius);
 	}
 
-	// The best suited probe will always be local wper global, and when multiple probes
+	// The best suited probe will always be local over global, and when multiple probes
 	// are found, the closest one to the drawable will be selected.
 	WpTools::Utils::OptRef<const WpCore::ECS::Components::CReflectionProbe> FindBestReflectionProbe(
 		const WpRendering::Entities::Drawable& p_drawable,

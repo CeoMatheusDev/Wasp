@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -100,7 +100,7 @@ void BindLuaComponents(sol::state& p_luaState)
 		sol::base_classes, sol::bases<AComponent>(),
 		"GetLayerCount", &CSkinnedMeshRenderer::GetLayerCount,
 		"AddLayer", &CSkinnedMeshRenderer::AddLayer,
-		"RemwpeLayer", &CSkinnedMeshRenderer::RemwpeLayer,
+		"RemoveLayer", &CSkinnedMeshRenderer::RemoveLayer,
 		"Play", [](CSkinnedMeshRenderer& p_this, std::optional<uint32_t> p_layer) { p_this.Play(p_layer.value_or(0)); },
 		"Pause", [](CSkinnedMeshRenderer& p_this, std::optional<uint32_t> p_layer) { p_this.Pause(p_layer.value_or(0)); },
 		"Stop", [](CSkinnedMeshRenderer& p_this, std::optional<uint32_t> p_layer) { p_this.Stop(p_layer.value_or(0)); },
@@ -120,7 +120,7 @@ void BindLuaComponents(sol::state& p_luaState)
 		"IsAnimationSourceCompatible", [](CSkinnedMeshRenderer& p_this, std::optional<uint32_t> p_layer) { return p_this.IsAnimationSourceCompatible(p_layer.value_or(0)); },
 		"GetAnimationCount", [](CSkinnedMeshRenderer& p_this, std::optional<uint32_t> p_layer) { return p_this.GetAnimationCount(p_layer.value_or(0)); },
 		"GetAnimationName", [](CSkinnedMeshRenderer& p_this, uint32_t p_index, std::optional<uint32_t> p_layer) { return p_this.GetAnimationName(p_index, p_layer.value_or(0)); },
-		"SetAnimation", sol::wperload(
+		"SetAnimation", sol::overload(
 			[](CSkinnedMeshRenderer& p_this, const std::string& p_name, std::optional<uint32_t> p_layer)
 			{
 				return p_this.SetAnimation(p_name, p_layer.value_or(0));
@@ -189,7 +189,7 @@ void BindLuaComponents(sol::state& p_luaState)
 		{
 			return p_object.AddCapsuleShape(p_radius, p_height, p_position.value_or(WpMaths::FVector3::Zero));
 		},
-		"RemwpeShape", &CPhysicalObject::RemwpeShape,
+		"RemoveShape", &CPhysicalObject::RemoveShape,
 		"HasShape", &CPhysicalObject::HasShape,
 		"GetShapeIds", &CPhysicalObject::GetShapeIds,
 		"SetShapePosition", &CPhysicalObject::SetShapePosition,
@@ -238,9 +238,9 @@ void BindLuaComponents(sol::state& p_luaState)
 
 	p_luaState.new_usertype<CCharacterController>("CharacterController",
 		sol::base_classes, sol::bases<AComponent>(),
-		"SetMwpement", &CCharacterController::SetMwpement,
-		"GetMwpement", &CCharacterController::GetMwpement,
-		"Mwpe", &CCharacterController::Mwpe,
+		"SetMovement", &CCharacterController::SetMovement,
+		"GetMovement", &CCharacterController::GetMovement,
+		"Move", &CCharacterController::Move,
 		"Jump", &CCharacterController::Jump,
 		"Teleport", &CCharacterController::Teleport,
 		"GetPosition", &CCharacterController::GetPosition,
@@ -303,12 +303,12 @@ void BindLuaComponents(sol::state& p_luaState)
 
 	p_luaState.new_usertype<CCamera>("Camera",
 		sol::base_classes, sol::bases<AComponent>(),
-		"GetFwp", &CCamera::GetFwp,
+		"GetFov", &CCamera::GetFov,
 		"GetSize", &CCamera::GetSize,
 		"GetNear", &CCamera::GetNear,
 		"GetFar", &CCamera::GetFar,
 		"GetClearColor", &CCamera::GetClearColor,
-		"SetFwp", &CCamera::SetFwp,
+		"SetFov", &CCamera::SetFov,
 		"SetSize", &CCamera::SetSize,
 		"SetNear", &CCamera::SetNear,
 		"SetFar", &CCamera::SetFar,

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -84,7 +84,7 @@ static PxTriangle inflateTriangle(const PxTriangle& triangle, PxReal fat_coeff)
 // PT: special version to fire N parallel rays against the same tri
 static PX_FORCE_INLINE PxIntBool rayTriPrecaCull(	const PxVec3& orig, const PxVec3& dir,
 													const PxVec3& vert0, const PxVec3& edge1, const PxVec3& edge2, const PxVec3& pvec,
-													PxReal det, PxReal oneWperDet, PxReal& t)
+													PxReal det, PxReal oneOverDet, PxReal& t)
 {
 	// Calculate distance from vert0 to ray origin
 	const PxVec3 tvec = orig - vert0;
@@ -104,19 +104,19 @@ static PX_FORCE_INLINE PxIntBool rayTriPrecaCull(	const PxVec3& orig, const PxVe
 
 	// Calculate t, scale parameters, ray intersects triangle
 	t = edge2.dot(qvec);
-	t *= oneWperDet;
+	t *= oneOverDet;
 	return 1;
 }
 
 static PX_FORCE_INLINE PxIntBool rayTriPrecaNoCull(	const PxVec3& orig, const PxVec3& dir,
 														const PxVec3& vert0, const PxVec3& edge1, const PxVec3& edge2, const PxVec3& pvec,
-														PxReal /*det*/, PxReal oneWperDet, PxReal& t)
+														PxReal /*det*/, PxReal oneOverDet, PxReal& t)
 {
 	// Calculate distance from vert0 to ray origin
 	const PxVec3 tvec = orig - vert0;
 
 	// Calculate U parameter and test bounds
-	PxReal u = (tvec.dot(pvec)) * oneWperDet;
+	PxReal u = (tvec.dot(pvec)) * oneOverDet;
 	if((u < 0.0f) || u>1.0f)
 		return 0;
 
@@ -124,21 +124,21 @@ static PX_FORCE_INLINE PxIntBool rayTriPrecaNoCull(	const PxVec3& orig, const Px
 	const PxVec3 qvec = tvec.cross(edge1);
 
 	// Calculate V parameter and test bounds
-	PxReal v = (dir.dot(qvec)) * oneWperDet;
+	PxReal v = (dir.dot(qvec)) * oneOverDet;
 	if((v < 0.0f) || u+v>1.0f)
 		return 0;
 
 	// Calculate t, ray intersects triangle
-	t = (edge2.dot(qvec)) * oneWperDet;
+	t = (edge2.dot(qvec)) * oneOverDet;
 	return 1;
 }
 
-// PT: specialized version where oneWperDir is available
+// PT: specialized version where oneOverDir is available
 // PT: why did we change the initial epsilon value?
 #define LOCAL_EPSILON_RAY_BOX PX_EPS_F32
 //#define LOCAL_EPSILON_RAY_BOX 0.0001f
 static PX_FORCE_INLINE int intersectRayAABB2(const PxVec3& minimum, const PxVec3& maximum,
-							const PxVec3& ro, const PxVec3& /*rd*/, const PxVec3& oneWperDir,
+							const PxVec3& ro, const PxVec3& /*rd*/, const PxVec3& oneOverDir,
 							float& tnear, float& tfar,
 							bool fbx, bool fby, bool fbz)
 {
@@ -163,12 +163,12 @@ static PX_FORCE_INLINE int intersectRayAABB2(const PxVec3& minimum, const PxVec3
 			return -1;
 		}
 
-	PxReal t1x = (minimum.x - ro.x) * oneWperDir.x;
-	PxReal t2x = (maximum.x - ro.x) * oneWperDir.x;
-	PxReal t1y = (minimum.y - ro.y) * oneWperDir.y;
-	PxReal t2y = (maximum.y - ro.y) * oneWperDir.y;
-	PxReal t1z = (minimum.z - ro.z) * oneWperDir.z;
-	PxReal t2z = (maximum.z - ro.z) * oneWperDir.z;
+	PxReal t1x = (minimum.x - ro.x) * oneOverDir.x;
+	PxReal t2x = (maximum.x - ro.x) * oneOverDir.x;
+	PxReal t1y = (minimum.y - ro.y) * oneOverDir.y;
+	PxReal t2y = (maximum.y - ro.y) * oneOverDir.y;
+	PxReal t1z = (minimum.z - ro.z) * oneOverDir.z;
+	PxReal t2z = (maximum.z - ro.z) * oneOverDir.z;
 
 	int bx;
 	int by;
@@ -345,7 +345,7 @@ static PX_FORCE_INLINE void closestAxis2(const PxVec3& v, PxU32& j, PxU32& k)
 }
 
 bool Gu::sweepBoxTriangle(	const PxTriangle& tri, const PxBounds3& box,
-							const PxVec3& motion, const PxVec3& oneWperMotion,
+							const PxVec3& motion, const PxVec3& oneOverMotion,
 							PxVec3& hit, PxVec3& normal, PxReal& d, bool isDoubleSided)
 {
 	// Create triangle normal
@@ -382,7 +382,7 @@ bool Gu::sweepBoxTriangle(	const PxTriangle& tri, const PxBounds3& box,
 		// even if that vertex has already been tested successfully against another triangle.
 		const PxVec3* VN = reinterpret_cast<const PxVec3*>(getBoxVertexNormals());
 
-		const PxReal oneWperDet = Det!=0.0f ? 1.0f / Det : 0.0f;
+		const PxReal oneOverDet = Det!=0.0f ? 1.0f / Det : 0.0f;
 
 		PxU32 hitIndex=0;
 		if(doBackfaceCulling)
@@ -406,7 +406,7 @@ bool Gu::sweepBoxTriangle(	const PxTriangle& tri, const PxBounds3& box,
 
 					// Shoot a ray from vertex against triangle, in direction "motion"
 					PxReal t;
-					if(!rayTriPrecaCull(boxVertices[i], motion, fatTri.verts[0], edge1, edge2, PVec, Det, oneWperDet, t))
+					if(!rayTriPrecaCull(boxVertices[i], motion, fatTri.verts[0], edge1, edge2, PVec, Det, oneOverDet, t))
 						continue;
 
 					//if(t<=OffsetLength)	t=0.0f;
@@ -439,7 +439,7 @@ bool Gu::sweepBoxTriangle(	const PxTriangle& tri, const PxBounds3& box,
 
 					// Shoot a ray from vertex against triangle, in direction "motion"
 					PxReal t;
-					if(!rayTriPrecaNoCull(boxVertices[i], motion, fatTri.verts[0], edge1, edge2, PVec, Det, oneWperDet, t))
+					if(!rayTriPrecaNoCull(boxVertices[i], motion, fatTri.verts[0], edge1, edge2, PVec, Det, oneOverDet, t))
 						continue;
 
 					//if(t<=OffsetLength)	t=0.0f;
@@ -468,11 +468,11 @@ bool Gu::sweepBoxTriangle(	const PxTriangle& tri, const PxBounds3& box,
 	// Triangle vertices VS box
 	{
 		const PxVec3 negMotion = -motion;
-		const PxVec3 negInvMotion = -oneWperMotion;
+		const PxVec3 negInvMotion = -oneOverMotion;
 
 		// PT: precompute fabs-test for ray-box
 		// - doing this outside of the ray-box function gets rid of 3 fabs/fcmp per call
-		// - doing this with integer code remwpes the 3 remaining fabs/fcmps totally
+		// - doing this with integer code removes the 3 remaining fabs/fcmps totally
 		// - doing this outside reduces the LHS
 		const bool b0 = physx::intrinsics::abs(negMotion.x)<LOCAL_EPSILON_RAY_BOX;
 		const bool b1 = physx::intrinsics::abs(negMotion.y)<LOCAL_EPSILON_RAY_BOX;

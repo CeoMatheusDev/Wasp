@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -46,12 +46,12 @@ namespace WpEditor::Core
 	};
 
 	/**
-	* Published when an asset is imported, modified or remwped.
+	* Published when an asset is imported, modified or removed.
 	*/
 	struct AssetEvent
 	{
 		std::string resourcePath;
-		bool remwped = false;
+		bool removed = false;
 	};
 
 	/**

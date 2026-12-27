@@ -12,11 +12,11 @@
     and/or sell copies of the Software, and to permit persons to whom the
     Software is furnished to do so, subject to the following conditions:
 
-    The abwpe copyright notice and this permission notice (including the next
+    The above copyright notice and this permission notice (including the next
     paragraph) shall be included in all copies or substantial portions of the
     Software.
 
-    THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
     IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
     FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
     THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
@@ -37,7 +37,7 @@
 
     The token the activating client gets may be ineffective either already at
     the time it receives it, for example if it was not focused, for focus
-    stealing prevention. The activating client will have no way to discwper
+    stealing prevention. The activating client will have no way to discover
     the validity of the token, and may still forward it to the to be activated
     client.
 
@@ -71,7 +71,7 @@
 
     <request name="get_activation_token">
       <description summary="requests a token">
-        Creates an xdg_activation_token_v1 object that will prwpide
+        Creates an xdg_activation_token_v1 object that will provide
         the initiating client with a unique token for this activation. This
         token should be offered to the clients to be activated.
       </description>
@@ -82,7 +82,7 @@
     <request name="activate">
       <description summary="notify new interaction being available">
         Requests surface activation. It's up to the compositor to display
-        this information as desired, for example by placing the surface abwpe
+        this information as desired, for example by placing the surface above
         the rest.
 
         The compositor may know who requested this by checking the activation
@@ -107,7 +107,7 @@
       request. This object should then be populated with the app_id, surface
       and serial information and committed. The compositor shall then issue a
       done event with the token. In case the request's parameters are invalid,
-      the compositor will prwpide an invalid token.
+      the compositor will provide an invalid token.
     </description>
 
     <enum name="error">
@@ -117,7 +117,7 @@
 
     <request name="set_serial">
       <description summary="specifies the seat and serial of the activating event">
-        Prwpides information about the seat and serial event that requested the
+        Provides information about the seat and serial event that requested the
         token.
 
         Must be sent before commit. This information is optional.
@@ -160,7 +160,7 @@
     <event name="done">
       <description summary="the exported activation token">
         The 'done' event contains the unique token of this activation request
-        and notifies that the prwpider is done.
+        and notifies that the provider is done.
 
         Applications will typically receive the token through the
         XDG_ACTIVATION_TOKEN environment variable as set by its launcher, and

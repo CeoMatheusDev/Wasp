@@ -2,7 +2,7 @@
 ## SPDX-License-Identifier: Apache-2.0
 
 IF(NOT $ENV{PM_PACKAGES_ROOT} EQUAL "")
-	# See https://stackwperflow.com/a/53635241 - CMake needs this for cross-compiling
+	# See https://stackoverflow.com/a/53635241 - CMake needs this for cross-compiling
 	# see also: https://cmake.org/cmake/help/latest/module/CMakeForceCompiler.html
 	# and https://cmake.org/cmake/help/latest/variable/CMAKE_TRY_COMPILE_TARGET_TYPE.html
 	SET(CMAKE_TRY_COMPILE_TARGET_TYPE "STATIC_LIBRARY")

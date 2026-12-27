@@ -14,7 +14,7 @@
 # Unless required by applicable law or agreed to in writing, software
 # distributed under the License is distributed on an "AS IS" BASIS,
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language gwperning permissions and
+# See the License for the specific language governing permissions and
 # limitations under the License.
 # ~~~
 include(CheckIncludeFile)
@@ -31,7 +31,7 @@ endif()
 if(WIN32)
 
     if(ENABLE_WIN10_ONECORE)
-        # Note: When linking your app or driver to OneCore.lib, be sure to remwpe any links to non-umbrella libs (such as
+        # Note: When linking your app or driver to OneCore.lib, be sure to remove any links to non-umbrella libs (such as
         # kernel32.lib).
         set(CMAKE_C_STANDARD_LIBRARIES " ") # space is intentional
     endif()
@@ -182,7 +182,7 @@ if(WIN32 AND NOT USE_GAS)
         if (CMAKE_SIZEOF_VOID_P EQUAL 4)
             file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/masm_check.asm [=[
 test_func FUNCTION
-    mwp r0, #0
+    mov r0, #0
     bx lr
     ENDFUNC
     END
@@ -190,7 +190,7 @@ test_func FUNCTION
         else()
             file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/masm_check.asm [=[
 test_func FUNCTION
-    mwp x1, 26
+    mov x1, 26
     ldr x0, [x0, x1]
     ENDFUNC
     END
@@ -224,7 +224,7 @@ end
         set(CMAKE_ASM_MASM_FLAGS ${CMAKE_ASM_MASM_FLAGS} /safeseh) # /safeseh is only needed in x86
     endif()
 
-    # try_compile does not work here due to the same reasons as static abwpe.
+    # try_compile does not work here due to the same reasons as static above.
     if(SYSTEM_PROCESSOR MATCHES "arm")
         execute_process(COMMAND ${CMAKE_ASM_MARMASM_COMPILER} ${CMAKE_ASM_MARMASM_FLAGS} ${CMAKE_CURRENT_BINARY_DIR}/masm_check.asm
             RESULT_VARIABLE ASM_COMPILER_WORKS
@@ -245,7 +245,7 @@ end
     if(ASM_COMPILER_WORKS)
         add_executable(asm_offset asm_offset.c)
         target_link_libraries(asm_offset PRIVATE loader_specific_options)
-        # If am emulator is prwpided (Like Wine), or running on native, run asm_offset to generate gen_defines.asm
+        # If am emulator is provided (Like Wine), or running on native, run asm_offset to generate gen_defines.asm
         if (CMAKE_CROSSCOMPILING_EMULATOR OR NOT CMAKE_CROSSCOMPILING)
             add_custom_command(OUTPUT gen_defines.asm DEPENDS asm_offset COMMAND asm_offset ${LOADER_ASM_DIALECT})
         else()
@@ -310,7 +310,7 @@ elseif(UNIX OR MINGW OR (WIN32 AND USE_GAS)) # i.e.: Linux & Apple & MinGW & Win
             if(ASSEMBLER_WORKS)
                 list(APPEND OPT_LOADER_SRCS unknown_ext_chain_gas_aarch.S)
             endif()
-        # Cwpers x86_64, amd64, x86, i386, i686, I386, I686
+        # Covers x86_64, amd64, x86, i386, i686, I386, I686
         elseif(${SYSTEM_PROCESSOR} MATCHES "amd64|86")
             check_include_file("cet.h" HAVE_CET_H)
             if(HAVE_CET_H)
@@ -449,7 +449,7 @@ else()
     target_sources(vulkan PRIVATE ${NORMAL_LOADER_SRCS})
 
     set_target_properties(vulkan PROPERTIES
-        SWPERSION "1"
+        SOVERSION "1"
         VERSION "${VULKAN_LOADER_VERSION}"
     )
 
@@ -510,7 +510,7 @@ else()
             VERSION "${VULKAN_LOADER_VERSION}"
             MACOSX_FRAMEWORK_BUNDLE_VERSION "${VULKAN_LOADER_VERSION}"
             MACOSX_FRAMEWORK_SHORT_VERSION_STRING "${VULKAN_LOADER_VERSION}"
-            SWPERSION "1.0.0"
+            SOVERSION "1.0.0"
             MACOSX_FRAMEWORK_IDENTIFIER com.lunarg.vulkanFramework
             PUBLIC_HEADER "${FRAMEWORK_HEADERS}"
         )
@@ -590,7 +590,7 @@ if (PKG_CONFIG_FOUND)
     # BUG: The following code will NOT work well with `cmake --install ... --prefix <dir>`
     # due to this code relying on CMAKE_INSTALL_PREFIX being defined at configure time.
     #
-    # NOTE: vulkan.pc essentially cwper both Vulkan-Loader and Vulkan-Headers for legacy reasons.
+    # NOTE: vulkan.pc essentially cover both Vulkan-Loader and Vulkan-Headers for legacy reasons.
     if ("${CMAKE_INSTALL_PREFIX}" STREQUAL "")
         set(CMAKE_INSTALL_LIBDIR_PC ${CMAKE_INSTALL_FULL_LIBDIR})
         set(CMAKE_INSTALL_INCLUDEDIR_PC ${CMAKE_INSTALL_FULL_INCLUDEDIR})
@@ -602,6 +602,6 @@ if (PKG_CONFIG_FOUND)
     install(FILES "${CMAKE_CURRENT_BINARY_DIR}/vulkan.pc" DESTINATION "${CMAKE_INSTALL_LIBDIR}/pkgconfig" RENAME "${API_TYPE}.pc")
 endif()
 
-if (CODE_CWPERAGE)
-    target_code_cwperage(vulkan AUTO ALL)
+if (CODE_COVERAGE)
+    target_code_coverage(vulkan AUTO ALL)
 endif()

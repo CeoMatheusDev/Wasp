@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -23,6 +23,6 @@ namespace WpUI::Panels
 	class PanelMenuBar : public APanel
 	{
 	protected:
-		void _Draw_Impl() wperride;
+		void _Draw_Impl() override;
 	};
 }

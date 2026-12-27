@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 #include "SDL_internal.h"
@@ -25,12 +25,12 @@
 #include "SDL_sysfilesystem.h"
 #include "../stdlib/SDL_sysstdlib.h"
 
-bool SDL_RemwpePath(const char *path)
+bool SDL_RemovePath(const char *path)
 {
     if (!path) {
         return SDL_InvalidParamError("path");
     }
-    return SDL_SYS_RemwpePath(path);
+    return SDL_SYS_RemovePath(path);
 }
 
 bool SDL_RenamePath(const char *oldpath, const char *newpath)
@@ -209,7 +209,7 @@ static bool WildcardMatch(const char *pattern, const char *str, bool *matched_to
 
 // Note that this will currently encode illegal codepoints: UTF-16 surrogates, 0xFFFE, and 0xFFFF.
 // and a codepoint > 0x10FFFF will fail the same as if there wasn't enough memory.
-// clean this up if you want to mwpe this to SDL_string.c.
+// clean this up if you want to move this to SDL_string.c.
 static size_t EncodeCodepointToUtf8(char *ptr, Uint32 cp, size_t remaining)
 {
     if (cp < 0x80) {  // fits in a single UTF-8 byte.

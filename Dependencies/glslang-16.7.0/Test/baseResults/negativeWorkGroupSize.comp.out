@@ -11,14 +11,14 @@ ERROR: node is still EOpNull!
 0:3    Function Parameters: 
 0:4    Sequence
 0:4      Sequence
-0:4        mwpe second child to first child ( temp 3-component vector of uint)
+0:4        move second child to first child ( temp 3-component vector of uint)
 0:4          'wgs' ( temp 3-component vector of uint)
 0:4          Constant:
 0:4            1 (const uint)
 0:4            1 (const uint)
 0:4            1 (const uint)
 0:5      Sequence
-0:5        mwpe second child to first child ( temp uint)
+0:5        move second child to first child ( temp uint)
 0:5          'foo' ( temp uint)
 0:5          Constant:
 0:5            1 (const uint)
@@ -27,7 +27,7 @@ ERROR: node is still EOpNull!
 0:11    Sequence
 0:11      Function Call: fn( ( global void)
 0:12      Sequence
-0:12        mwpe second child to first child ( temp 3-component vector of uint)
+0:12        move second child to first child ( temp 3-component vector of uint)
 0:12          'wgs' ( temp 3-component vector of uint)
 0:12          Constant:
 0:12            64 (const uint)
@@ -50,14 +50,14 @@ ERROR: node is still EOpNull!
 0:3    Function Parameters: 
 0:4    Sequence
 0:4      Sequence
-0:4        mwpe second child to first child ( temp 3-component vector of uint)
+0:4        move second child to first child ( temp 3-component vector of uint)
 0:4          'wgs' ( temp 3-component vector of uint)
 0:4          Constant:
 0:4            1 (const uint)
 0:4            1 (const uint)
 0:4            1 (const uint)
 0:5      Sequence
-0:5        mwpe second child to first child ( temp uint)
+0:5        move second child to first child ( temp uint)
 0:5          'foo' ( temp uint)
 0:5          Constant:
 0:5            1 (const uint)
@@ -66,7 +66,7 @@ ERROR: node is still EOpNull!
 0:11    Sequence
 0:11      Function Call: fn( ( global void)
 0:12      Sequence
-0:12        mwpe second child to first child ( temp 3-component vector of uint)
+0:12        move second child to first child ( temp 3-component vector of uint)
 0:12          'wgs' ( temp 3-component vector of uint)
 0:12          Constant:
 0:12            64 (const uint)

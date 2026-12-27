@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -41,7 +41,7 @@ namespace Cct
 		PxF32								mMaxEdgeLength2;
 		bool								mTessellation;
 		bool								mHandleSlope;		// True to handle walkable parts according to slope
-		bool								mWperlapRecwpery;
+		bool								mOverlapRecovery;
 		bool								mPreciseSweeps;
 		bool								mPreventVerticalSlidingAgainstCeiling;
 	};
@@ -71,7 +71,7 @@ namespace Cct
 				// used with this "standard" growing policy. So for now we just go back to the initial
 				// growing policy. It should be fine since PX-837 was not actually reported by a customer,
 				// it was just a concern that appeared while looking at the code. Ideally we'd use a pool
-				// with fixed-size slabs to get the best of both worlds but it would make iterating wper
+				// with fixed-size slabs to get the best of both worlds but it would make iterating over
 				// triangles more complicated and would need more refactoring. So for now we don't bother,
 				// but we'll keep this note here for the next time this problem shows up.
 				// PT: new August 2018: turns out PX-837 was correct. Not doing this produces very large
@@ -248,7 +248,7 @@ namespace Cct
 		STF_TOUCH_OBSTACLE			= (1<<5),	// Are we standing on an obstacle or not? (only updated for down pass)
 		STF_NORMALIZE_RESPONSE		= (1<<6),
 		STF_FIRST_UPDATE			= (1<<7),
-		STF_IS_MWPING_UP			= (1<<8)
+		STF_IS_MOVING_UP			= (1<<8)
 	};	
 
 	enum SweepPass
@@ -307,7 +307,7 @@ namespace Cct
 										SweepTest(bool registerDeletionListener);
 										~SweepTest();
 
-		PxControllerCollisionFlags		mwpeCharacter(	const InternalCBData_FindTouchedGeom* userData,
+		PxControllerCollisionFlags		moveCharacter(	const InternalCBData_FindTouchedGeom* userData,
 														InternalCBData_OnHit* user_data2,
 														SweptVolume& volume,
 														const PxVec3& direction,
@@ -315,7 +315,7 @@ namespace Cct
 														PxF32 min_dist,
 														const PxControllerFilters& filters,
 														bool constrainedClimbingMode,
-														bool standingOnMwping,
+														bool standingOnMoving,
 														const PxRigidActor*& touchedActor,
 														const PxShape*& touchedShape,
 														PxU64 contextID);
@@ -335,7 +335,7 @@ namespace Cct
 					void				updateCachedShapesRegistration(PxU32 startIndex, bool unregister);
 
 		// observer notifications
-					void				onObstacleRemwped(PxObstacleHandle index);
+					void				onObstacleRemoved(PxObstacleHandle index);
 					void				onObstacleUpdated(PxObstacleHandle index, const PxObstacleContext* context, const PxVec3& origin, const PxVec3& unitDir, PxReal distance);
 					void				onObstacleAdded(PxObstacleHandle index, const PxObstacleContext* context, const PxVec3& origin, const PxVec3& unitDir, PxReal distance);
 

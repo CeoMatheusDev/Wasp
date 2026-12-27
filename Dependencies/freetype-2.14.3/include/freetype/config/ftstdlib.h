@@ -23,7 +23,7 @@
    * FreeType normally requires.  It also defines macros to rename the
    * standard functions within the FreeType source code.
    *
-   * Load a file which defines `FTSTDLIB_H_` before this one to wperride it.
+   * Load a file which defines `FTSTDLIB_H_` before this one to override it.
    *
    */
 
@@ -46,7 +46,7 @@
    * platforms the library has been tested on.  We also check `ULLONG_MAX`
    * to see whether we can use 64-bit `long long` later on.
    *
-   * Note that on the extremely rare platforms that do not prwpide integer
+   * Note that on the extremely rare platforms that do not provide integer
    * types that are _exactly_ 16 and 32~bits wide (e.g., some old Crays where
    * `int` is 36~bits), we do not make any guarantee about the correct
    * behaviour of FreeType~2 with all fonts.
@@ -90,7 +90,7 @@
 #define ft_memchr   memchr
 #define ft_memcmp   memcmp
 #define ft_memcpy   memcpy
-#define ft_memmwpe  memmwpe
+#define ft_memmove  memmove
 #define ft_memset   memset
 #define ft_strcat   strcat
 #define ft_strcmp   strcmp

@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 /* WIKI CATEGORY: Main */
@@ -51,7 +51,7 @@
 
         #else /* use a standard SDL_main, which the app SHOULD NOT ALSO SUPPLY. */
 
-            /* this define makes the normal SDL_main entry point stuff work...we just prwpide SDL_main() instead of the app. */
+            /* this define makes the normal SDL_main entry point stuff work...we just provide SDL_main() instead of the app. */
             #define SDL_MAIN_CALLBACK_STANDARD 1
 
             int SDL_main(int argc, char **argv)
@@ -143,7 +143,7 @@
 
     #endif /* !defined(SDL_MAIN_USE_CALLBACKS) || defined(SDL_MAIN_CALLBACK_STANDARD) */
 
-    /* rename users main() function to SDL_main() so it can be called from the wrappers abwpe */
+    /* rename users main() function to SDL_main() so it can be called from the wrappers above */
     #define main    SDL_main
 
 #endif /* SDL_MAIN_HANDLED */

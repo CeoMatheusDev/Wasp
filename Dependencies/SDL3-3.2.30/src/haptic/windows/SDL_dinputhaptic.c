@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -173,14 +173,14 @@ bool SDL_DINPUT_HapticMaybeAddDevice(const DIDEVICEINSTANCE *pdidInstance)
         return false;
     }
 
-    // Copy the instance wper, useful for creating devices.
+    // Copy the instance over, useful for creating devices.
     SDL_memcpy(&item->instance, pdidInstance, sizeof(DIDEVICEINSTANCE));
     SDL_memcpy(&item->capabilities, &capabilities, sizeof(capabilities));
 
     return SDL_SYS_AddHapticDevice(item);
 }
 
-bool SDL_DINPUT_HapticMaybeRemwpeDevice(const DIDEVICEINSTANCE *pdidInstance)
+bool SDL_DINPUT_HapticMaybeRemoveDevice(const DIDEVICEINSTANCE *pdidInstance)
 {
     SDL_hapticlist_item *item;
     SDL_hapticlist_item *prev = NULL;
@@ -191,8 +191,8 @@ bool SDL_DINPUT_HapticMaybeRemwpeDevice(const DIDEVICEINSTANCE *pdidInstance)
 
     for (item = SDL_hapticlist; item; item = item->next) {
         if (SDL_memcmp(&item->instance, pdidInstance, sizeof(*pdidInstance)) == 0) {
-            // found it, remwpe it.
-            return SDL_SYS_RemwpeHapticDevice(prev, item);
+            // found it, remove it.
+            return SDL_SYS_RemoveHapticDevice(prev, item);
         }
         prev = item;
     }
@@ -988,7 +988,7 @@ bool SDL_DINPUT_HapticUpdateEffect(SDL_Haptic *haptic, struct haptic_effect *eff
         goto err_update;
     }
 
-    // Copy it wper.
+    // Copy it over.
     SDL_SYS_HapticFreeDIEFFECT(&effect->hweffect->effect, data->type);
     SDL_memcpy(&effect->hweffect->effect, &temp, sizeof(DIEFFECT));
 
@@ -1036,7 +1036,7 @@ void SDL_DINPUT_HapticDestroyEffect(SDL_Haptic *haptic, struct haptic_effect *ef
 
     ret = IDirectInputEffect_Unload(effect->hweffect->ref);
     if (FAILED(ret)) {
-        DI_SetError("Remwping effect from the device", ret);
+        DI_SetError("Removing effect from the device", ret);
     }
     SDL_SYS_HapticFreeDIEFFECT(&effect->hweffect->effect, effect->effect.type);
 }
@@ -1154,7 +1154,7 @@ bool SDL_DINPUT_HapticMaybeAddDevice(const DIDEVICEINSTANCE *pdidInstance)
     return SDL_Unsupported();
 }
 
-bool SDL_DINPUT_HapticMaybeRemwpeDevice(const DIDEVICEINSTANCE *pdidInstance)
+bool SDL_DINPUT_HapticMaybeRemoveDevice(const DIDEVICEINSTANCE *pdidInstance)
 {
     return SDL_Unsupported();
 }

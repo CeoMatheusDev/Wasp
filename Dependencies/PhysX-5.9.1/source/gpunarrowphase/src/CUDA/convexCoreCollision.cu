@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -179,14 +179,14 @@ struct TestOutput
 
 			if ((contactByteOffset + sizeof(PxContact)) > contactBytesLimit)
 			{
-				patchAndContactCounters->setWperflowError(PxgPatchAndContactCounters::CONTACT_BUFFER_WPERFLOW);
-				contactByteOffset = 0xFFFFFFFF; //wperflow
+				patchAndContactCounters->setOverflowError(PxgPatchAndContactCounters::CONTACT_BUFFER_OVERFLOW);
+				contactByteOffset = 0xFFFFFFFF; //overflow
 			}
 
 			if ((forceAndIndiceByteOffset + sizeof(PxU32)) > forceBytesLimit)
 			{
-				patchAndContactCounters->setWperflowError(PxgPatchAndContactCounters::FORCE_BUFFER_WPERFLOW);
-				forceAndIndiceByteOffset = 0xFFFFFFFF; //wperflow
+				patchAndContactCounters->setOverflowError(PxgPatchAndContactCounters::FORCE_BUFFER_OVERFLOW);
+				forceAndIndiceByteOffset = 0xFFFFFFFF; //overflow
 			}
 		}
 
@@ -245,8 +245,8 @@ struct TestOutput
 
 			if ((patchIndex + sizeof(PxContactPatch)) > patchBytesLimit)
 			{
-				patchAndContactCounters->setWperflowError(PxgPatchAndContactCounters::PATCH_BUFFER_WPERFLOW);
-				patchIndex = 0xFFFFFFFF; //wperflow
+				patchAndContactCounters->setOverflowError(PxgPatchAndContactCounters::PATCH_BUFFER_OVERFLOW);
+				patchIndex = 0xFFFFFFFF; //overflow
 
 				statusFlags &= (~PxsContactManagerStatusFlag::eTOUCH_KNOWN);
 				statusFlags |= PxsContactManagerStatusFlag::eHAS_NO_TOUCH;
@@ -297,14 +297,14 @@ struct TestOutput
 
 			if ((contactByteOffset + sizeof(PxContact)) > contactBytesLimit)
 			{
-				patchAndContactCounters->setWperflowError(PxgPatchAndContactCounters::CONTACT_BUFFER_WPERFLOW);
-				contactByteOffset = 0xFFFFFFFF; //wperflow
+				patchAndContactCounters->setOverflowError(PxgPatchAndContactCounters::CONTACT_BUFFER_OVERFLOW);
+				contactByteOffset = 0xFFFFFFFF; //overflow
 			}
 
 			if ((forceAndIndiceByteOffset + sizeof(PxU32)) > forceBytesLimit)
 			{
-				patchAndContactCounters->setWperflowError(PxgPatchAndContactCounters::FORCE_BUFFER_WPERFLOW);
-				forceAndIndiceByteOffset = 0xFFFFFFFF; //wperflow
+				patchAndContactCounters->setOverflowError(PxgPatchAndContactCounters::FORCE_BUFFER_OVERFLOW);
+				forceAndIndiceByteOffset = 0xFFFFFFFF; //overflow
 			}
 		}
 
@@ -364,8 +364,8 @@ struct TestOutput
 
 			if ((patchIndex + numPatches * sizeof(PxContactPatch)) > patchBytesLimit)
 			{
-				patchAndContactCounters->setWperflowError(PxgPatchAndContactCounters::PATCH_BUFFER_WPERFLOW);
-				patchIndex = 0xFFFFFFFF; //wperflow
+				patchAndContactCounters->setOverflowError(PxgPatchAndContactCounters::PATCH_BUFFER_OVERFLOW);
+				patchIndex = 0xFFFFFFFF; //overflow
 
 				statusFlags &= (~PxsContactManagerStatusFlag::eTOUCH_KNOWN);
 				statusFlags |= PxsContactManagerStatusFlag::eHAS_NO_TOUCH;
@@ -717,7 +717,7 @@ namespace physx
 						if (bestPointsMask & (1 << thread))
 							tmpBuffer[offset] = p.point;
 
-						// remwpe processed points
+						// remove processed points
 						allMask &= ~sameNormalMask;
 
 						// find/create a patch with the fitting normal
@@ -753,7 +753,7 @@ namespace physx
 
 						if (thread == 0)
 						{
-							// mwpe the deepest point to the beginnig
+							// move the deepest point to the beginnig
 							offset = __popc(bestPointsMask & ((1 << deepest) - 1));
 							PxSwap(mPoints[patchIndex * MAX_PATCH_POINTS], mPoints[patchIndex * MAX_PATCH_POINTS + offset]);
 
@@ -1140,7 +1140,7 @@ extern "C" __global__ void convexCoreTetmeshNphase_Kernel32(
 				for (PxU32 i = 0; i < numPoints; ++i)
 				{
 					const PxVec3 point = points[i] + normal * dists[i] * 0.5f;
-					if (dists[i] < 0) dists[i] *= 0.4f; // VR @@@ add fake ERP. it wpershoots otherwise
+					if (dists[i] < 0) dists[i] *= 0.4f; // VR @@@ add fake ERP. it overshoots otherwise
 					const float4 posRest = make_float4(point.x, point.y, point.z, sh.in.restDist);
 					const float4 normDist = make_float4(-normal.x, -normal.y, -normal.z, dists[i]);
 					sh.writer.writeRigidVsDeformableContactNoBarycentric(index + i, posRest, normDist, pairInd0,

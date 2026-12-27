@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -219,7 +219,7 @@ namespace Gu
 			mEvaluator.initialize(indices, vertices, mNodes.begin());
 		}
 
-		virtual PxVec3 projectPoint(const PxVec3& point) PX_WPERRIDE
+		virtual PxVec3 projectPoint(const PxVec3& point) PX_OVERRIDE
 		{
 			mEvaluator.setQueryPoint(point);
 			Gu::traverseBVH(mNodes.begin(), mEvaluator);
@@ -227,7 +227,7 @@ namespace Gu
 			return closestPoint;
 		}
 
-		virtual PxVec3 projectPoint(const PxVec3& point, PxU32& closetTriangleIndex) PX_WPERRIDE
+		virtual PxVec3 projectPoint(const PxVec3& point, PxU32& closetTriangleIndex) PX_OVERRIDE
 		{
 			mEvaluator.setQueryPoint(point);
 			Gu::traverseBVH(mNodes.begin(), mEvaluator);
@@ -236,7 +236,7 @@ namespace Gu
 			return closestPoint;
 		}
 
-		virtual void release() PX_WPERRIDE
+		virtual void release() PX_OVERRIDE
 		{
 			mNodes.reset();
 			PX_FREE_THIS;
@@ -758,7 +758,7 @@ namespace Gu
 								mutations.pushBack(Mutation(PxI32x3(x, y, z), newValue));
 						}
 			}
-			mutations.remwpeRange(0, size);
+			mutations.removeRange(0, size);
 			++counter;
 		}
 
@@ -794,7 +794,7 @@ namespace Gu
 								mutations.pushBack(Mutation(PxI32x3(x, y, z), newValue));
 						}
 			}
-			mutations.remwpeRange(0, size);
+			mutations.removeRange(0, size);
 			++counter;
 		}
 	}
@@ -982,10 +982,10 @@ namespace Gu
 		if (success)
 		{
 			// Normalize triangle winding to consistent + outward (positive signed volume) for any watertight,
-			// single-component mesh, not only when duplicate triangles were remwped. The SDF's inside/outside
+			// single-component mesh, not only when duplicate triangles were removed. The SDF's inside/outside
 			// classification is winding-sensitive, so a clean but inverted-wound mesh would otherwise produce
 			// an inverted SDF. The triangle-mesh cook already normalizes the stored mesh winding (see
-			// TriangleMeshBuilder::normalizeSDFCollisionMeshWinding); this repair cwpers SDFs built from other
+			// TriangleMeshBuilder::normalizeSDFCollisionMeshWinding); this repair covers SDFs built from other
 			// inputs as well (e.g. PxSDFDesc::baseMesh). Feeds both the CPU and GPU SDF construction. OMPE-93218.
 			if (meshIsWatertight && connectedTriangleGroups.size() == 1)
 				MeshAnalyzer::orientTrianglesOutward(triangles, repairedIndices.size() / 3, vertices, flipTriangle);
@@ -993,7 +993,7 @@ namespace Gu
 		else
 		{
 			//Here it is not possible to guarantee that the mesh fixing can succeed
-			PxGetFoundation().error(PxErrorCode::eDEBUG_WARNING, PX_FL, "SDF creation: Mesh is not suitable for SDF (non-manifold, not watertight, duplicated triangles, ...) and automatic repair failed. The computed SDF might not work as expected. If collisions are not good, try to imprwpe the mesh structure e.g., by applying remeshing.");
+			PxGetFoundation().error(PxErrorCode::eDEBUG_WARNING, PX_FL, "SDF creation: Mesh is not suitable for SDF (non-manifold, not watertight, duplicated triangles, ...) and automatic repair failed. The computed SDF might not work as expected. If collisions are not good, try to improve the mesh structure e.g., by applying remeshing.");
 			//connectedTriangleGroups won't have any elements, so return
 			return;
 		}
@@ -1250,7 +1250,7 @@ namespace Gu
 						}
 					}
 
-					subgridRequired = narrowBandInterval.wperlaps(inverval);
+					subgridRequired = narrowBandInterval.overlaps(inverval);
 					if (maxAbsError < errorThreshold)
 						subgridRequired = false; //No need for a subgrid if the coarse SDF is already almost exact
 

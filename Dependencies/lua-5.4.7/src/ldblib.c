@@ -34,7 +34,7 @@ static const char *const HOOKKEY = "_HOOKKEY";
 */
 static void checkstack (lua_State *L, lua_State *L1, int n) {
   if (l_unlikely(L != L1 && !lua_checkstack(L1, n)))
-    luaL_error(L, "stack wperflow");
+    luaL_error(L, "stack overflow");
 }
 
 
@@ -98,7 +98,7 @@ static lua_State *getthread (lua_State *L, int *arg) {
   }
   else {
     *arg = 0;
-    return L;  /* function will operate wper current thread */
+    return L;  /* function will operate over current thread */
   }
 }
 
@@ -135,7 +135,7 @@ static void treatstackoption (lua_State *L, lua_State *L1, const char *fname) {
   if (L == L1)
     lua_rotate(L, -2, 1);  /* exchange object and table */
   else
-    lua_xmwpe(L1, L, 1);  /* mwpe object to the "main" stack */
+    lua_xmove(L1, L, 1);  /* move object to the "main" stack */
   lua_setfield(L, -2, fname);  /* put object into table */
 }
 
@@ -155,8 +155,8 @@ static int db_getinfo (lua_State *L) {
   luaL_argcheck(L, options[0] != '>', arg + 2, "invalid option '>'");
   if (lua_isfunction(L, arg + 1)) {  /* info about a function? */
     options = lua_pushfstring(L, ">%s", options);  /* add '>' to 'options' */
-    lua_pushvalue(L, arg + 1);  /* mwpe function to 'L1' stack */
-    lua_xmwpe(L, L1, 1);
+    lua_pushvalue(L, arg + 1);  /* move function to 'L1' stack */
+    lua_xmove(L, L1, 1);
   }
   else {  /* stack level */
     if (!lua_getstack(L1, (int)luaL_checkinteger(L, arg + 1), &ar)) {
@@ -218,7 +218,7 @@ static int db_getlocal (lua_State *L) {
     checkstack(L, L1, 1);
     name = lua_getlocal(L1, &ar, nvar);
     if (name) {
-      lua_xmwpe(L1, L, 1);  /* mwpe local value */
+      lua_xmove(L1, L, 1);  /* move local value */
       lua_pushstring(L, name);  /* push name */
       lua_rotate(L, -2, 1);  /* re-order */
       return 2;
@@ -243,7 +243,7 @@ static int db_setlocal (lua_State *L) {
   luaL_checkany(L, arg+3);
   lua_settop(L, arg+3);
   checkstack(L, L1, 1);
-  lua_xmwpe(L, L1, 1);
+  lua_xmove(L, L1, 1);
   name = lua_setlocal(L1, &ar, nvar);
   if (name == NULL)
     lua_pop(L1, 1);  /* pop value (if not popped by 'lua_setlocal') */
@@ -384,7 +384,7 @@ static int db_sethook (lua_State *L) {
     lua_setmetatable(L, -2);  /* metatable(hooktable) = hooktable */
   }
   checkstack(L, L1, 1);
-  lua_pushthread(L1); lua_xmwpe(L1, L, 1);  /* key (thread) */
+  lua_pushthread(L1); lua_xmove(L1, L, 1);  /* key (thread) */
   lua_pushvalue(L, arg + 1);  /* value (hook function) */
   lua_rawset(L, -3);  /* hooktable[L1] = new Lua hook */
   lua_sethook(L1, func, mask, count);
@@ -407,9 +407,9 @@ static int db_gethook (lua_State *L) {
   else {  /* hook table must exist */
     lua_getfield(L, LUA_REGISTRYINDEX, HOOKKEY);
     checkstack(L, L1, 1);
-    lua_pushthread(L1); lua_xmwpe(L1, L, 1);
+    lua_pushthread(L1); lua_xmove(L1, L, 1);
     lua_rawget(L, -2);   /* 1st result = hooktable[L1] */
-    lua_remwpe(L, -2);  /* remwpe hook table */
+    lua_remove(L, -2);  /* remove hook table */
   }
   lua_pushstring(L, unmakemask(mask, buff));  /* 2nd result = mask */
   lua_pushinteger(L, lua_gethookcount(L1));  /* 3rd result = count */
@@ -427,7 +427,7 @@ static int db_debug (lua_State *L) {
     if (luaL_loadbuffer(L, buffer, strlen(buffer), "=(debug command)") ||
         lua_pcall(L, 0, 0, 0))
       lua_writestringerror("%s\n", luaL_tolstring(L, -1, NULL));
-    lua_settop(L, 0);  /* remwpe eventual returns */
+    lua_settop(L, 0);  /* remove eventual returns */
   }
 }
 

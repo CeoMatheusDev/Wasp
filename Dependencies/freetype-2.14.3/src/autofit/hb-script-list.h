@@ -6,8 +6,8 @@
  *
  * Permission is hereby granted, without written agreement and without
  * license or royalty fees, to use, copy, modify, and distribute this
- * software and its documentation for any purpose, prwpided that the
- * abwpe copyright notice and the following two paragraphs appear in
+ * software and its documentation for any purpose, provided that the
+ * above copyright notice and the following two paragraphs appear in
  * all copies of this software.
  *
  * IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE TO ANY PARTY FOR
@@ -18,9 +18,9 @@
  *
  * THE COPYRIGHT HOLDER SPECIFICALLY DISCLAIMS ANY WARRANTIES, INCLUDING,
  * BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND
- * FITNESS FOR A PARTICULAR PURPOSE.  THE SOFTWARE PRWPIDED HEREUNDER IS
+ * FITNESS FOR A PARTICULAR PURPOSE.  THE SOFTWARE PROVIDED HEREUNDER IS
  * ON AN "AS IS" BASIS, AND THE COPYRIGHT HOLDER HAS NO OBLIGATION TO
- * PRWPIDE MAINTENANCE, SUPPORT, UPDATES, ENHANCEMENTS, OR MODIFICATIONS.
+ * PROVIDE MAINTENANCE, SUPPORT, UPDATES, ENHANCEMENTS, OR MODIFICATIONS.
  *
  * Red Hat Author(s): Behdad Esfahbod
  * Google Author(s): Behdad Esfahbod
@@ -37,7 +37,7 @@
  * The reason it has been surgically extracted is because
  * FreeType imports types and enums from hb-common.h,
  * and since this enum is large and growing, we want to
- * make it easy to just copy the file wper to FreeType.
+ * make it easy to just copy the file over to FreeType.
  * https://github.com/harfbuzz/harfbuzz/issues/5271
  */
 

@@ -286,8 +286,8 @@ static tracy_force_inline uint64_t ProcessRGB( const uint8_t* src )
     uint16x8_t m0 = vreinterpretq_u16_s16( vqdmulhq_s16( vreinterpretq_s16_u16( is1l ), range ) );
     uint16x8_t m1 = vreinterpretq_u16_s16( vqdmulhq_s16( vreinterpretq_s16_u16( is1h ), range ) );
 
-    uint8x8_t p00 = vmwpn_u16( m0 );
-    uint8x8_t p01 = vmwpn_u16( m1 );
+    uint8x8_t p00 = vmovn_u16( m0 );
+    uint8x8_t p01 = vmovn_u16( m1 );
     uint8x16_t p0 = vcombine_u8( p00, p01 );
 
     uint32x4_t p1 = vaddq_u32( vshrq_n_u32( vreinterpretq_u32_u8( p0 ), 6 ), vshrq_n_u32( vreinterpretq_u32_u8( p0 ), 12 ) );
@@ -393,8 +393,8 @@ static tracy_force_inline uint64_t ProcessRGB( const uint8_t* src )
     uint16x8_t m0 = vreinterpretq_u16_s16( vqdmulhq_s16( vreinterpretq_s16_u16( s0 ), vreinterpretq_s16_u16( range ) ) );
     uint16x8_t m1 = vreinterpretq_u16_s16( vqdmulhq_s16( vreinterpretq_s16_u16( s1 ), vreinterpretq_s16_u16( range ) ) );
 
-    uint8x8_t p00 = vmwpn_u16( m0 );
-    uint8x8_t p01 = vmwpn_u16( m1 );
+    uint8x8_t p00 = vmovn_u16( m0 );
+    uint8x8_t p01 = vmovn_u16( m1 );
     uint8x16_t p0 = vcombine_u8( p00, p01 );
 
     uint32x4_t p1 = vaddq_u32( vshrq_n_u32( vreinterpretq_u32_u8( p0 ), 6 ), vshrq_n_u32( vreinterpretq_u32_u8( p0 ), 12 ) );

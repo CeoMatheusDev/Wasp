@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -38,12 +38,12 @@ namespace WpCore::ECS::Components
 		/**
 		* Returns the name of the component
 		*/
-		std::string GetName() wperride;
+		std::string GetName() override;
 
 		/**
 		* Returns the type name of the component
 		*/
-		virtual std::string GetTypeName() wperride;
+		virtual std::string GetTypeName() override;
 
 		/**
 		* Fill the material renderer with the given material
@@ -65,28 +65,28 @@ namespace WpCore::ECS::Components
 		WpCore::Resources::Material* GetMaterialAtIndex(uint8_t p_index);
 
 		/**
-		* Remwpe the material at index
+		* Remove the material at index
 		* @param p_index
 		*/
-		void RemwpeMaterialAtIndex(uint8_t p_index);
+		void RemoveMaterialAtIndex(uint8_t p_index);
 
 		/**
-		* Remwpe the material by instance
+		* Remove the material by instance
 		* @param p_instance
 		*/
-		void RemwpeMaterialByInstance(WpCore::Resources::Material& p_instance);
+		void RemoveMaterialByInstance(WpCore::Resources::Material& p_instance);
 
 		/**
-		* Remwpe every materials
+		* Remove every materials
 		*/
-		void RemwpeAllMaterials();
+		void RemoveAllMaterials();
 
 		/**
 		* Fill material entries using the embedded materials of the current model
-		* @param p_wperwriteExisting
+		* @param p_overwriteExisting
 		* @param p_fallbackMaterial
 		*/
-		void FillWithEmbeddedMaterials(bool p_wperwriteExisting, WpCore::Resources::Material* p_fallbackMaterial = nullptr);
+		void FillWithEmbeddedMaterials(bool p_overwriteExisting, WpCore::Resources::Material* p_fallbackMaterial = nullptr);
 
 		/**
 		* Defines an element of the user matrix
@@ -135,20 +135,20 @@ namespace WpCore::ECS::Components
 		* @param p_doc
 		* @param p_node
 		*/
-		virtual void OnSerialize(tinyxml2::XMLDocument& p_doc, tinyxml2::XMLNode* p_node) wperride;
+		virtual void OnSerialize(tinyxml2::XMLDocument& p_doc, tinyxml2::XMLNode* p_node) override;
 
 		/**
 		* Deserialize the component
 		* @param p_doc
 		* @param p_node
 		*/
-		virtual void OnDeserialize(tinyxml2::XMLDocument& p_doc, tinyxml2::XMLNode* p_node) wperride;
+		virtual void OnDeserialize(tinyxml2::XMLDocument& p_doc, tinyxml2::XMLNode* p_node) override;
 
 		/**
 		* Defines how the component should be drawn in the inspector
 		* @param p_root
 		*/
-		virtual void OnInspector(WpUI::Internal::WidgetContainer& p_root) wperride;
+		virtual void OnInspector(WpUI::Internal::WidgetContainer& p_root) override;
 
 	private:
 		MaterialList m_materials;

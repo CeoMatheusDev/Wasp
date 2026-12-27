@@ -11,10 +11,10 @@
 // the Software, and to permit persons to whom the Software is furnished to do so,
 // subject to the following conditions:
 
-// The abwpe copyright notice and this permission notice shall be included in all
+// The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
 
-// THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
 // FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
 // COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
@@ -120,7 +120,7 @@ namespace sol {
 				return worst_required_size;
 			}
 			else {
-				// For wper-aligned types let's assume that every Arg in Args starts at the worst aligned address
+				// For over-aligned types let's assume that every Arg in Args starts at the worst aligned address
 				return (aligned_space_for<Args>(0x1) + ...);
 			}
 		}
@@ -472,7 +472,7 @@ namespace sol {
 		template <typename T>
 		int cannot_destroy(lua_State* L) {
 			return luaL_error(L,
-			     "cannot call the destructor for '%s': it is either hidden (protected/private) or remwped with '= "
+			     "cannot call the destructor for '%s': it is either hidden (protected/private) or removed with '= "
 			     "delete' and thusly this type is being destroyed without properly destroying, invoking undefined "
 			     "behavior: please bind a usertype and specify a custom destructor to define the behavior properly",
 			     detail::demangle<T>().data());
@@ -829,7 +829,7 @@ namespace sol {
 		inline void clear(lua_State* L, int table_index) {
 			lua_pushnil(L);
 			while (lua_next(L, table_index) != 0) {
-				// remwpe value
+				// remove value
 				lua_pop(L, 1);
 				// duplicate key to protect form rawset
 				lua_pushvalue(L, -1);
@@ -879,7 +879,7 @@ namespace sol {
 			}
 		}
 
-		// wperload allows to use a pusher of a specific type, but pass in any kind of args
+		// overload allows to use a pusher of a specific type, but pass in any kind of args
 		template <typename T, typename Arg, typename... Args, typename = std::enable_if_t<!std::is_same<T, Arg>::value>>
 		int push(lua_State* L, Arg&& arg, Args&&... args) {
 			using Tu = meta::unqualified_t<T>;
@@ -902,7 +902,7 @@ namespace sol {
 		int push_userdata(lua_State* L, T&& t, Args&&... args) {
 			using U = meta::unqualified_t<T>;
 			using Tr = meta::conditional_t<std::is_pointer_v<U>,
-			     detail::as_pointer_tag<std::remwpe_pointer_t<U>>,
+			     detail::as_pointer_tag<std::remove_pointer_t<U>>,
 			     meta::conditional_t<is_unique_usertype_v<U>, detail::as_unique_tag<U>, detail::as_value_tag<U>>>;
 			return stack::push<Tr>(L, std::forward<T>(t), std::forward<Args>(args)...);
 		}
@@ -911,7 +911,7 @@ namespace sol {
 		int push_userdata(lua_State* L, Arg&& arg, Args&&... args) {
 			using U = meta::unqualified_t<T>;
 			using Tr = meta::conditional_t<std::is_pointer_v<U>,
-			     detail::as_pointer_tag<std::remwpe_pointer_t<U>>,
+			     detail::as_pointer_tag<std::remove_pointer_t<U>>,
 			     meta::conditional_t<is_unique_usertype_v<U>, detail::as_unique_tag<U>, detail::as_value_tag<U>>>;
 			return stack::push<Tr>(L, std::forward<Arg>(arg), std::forward<Args>(args)...);
 		}
@@ -926,7 +926,7 @@ namespace sol {
 					meta::neg<is_value_semantic_for_function<T>>
 #if SOL_IS_OFF(SOL_FUNCTION_CALL_VALUE_SEMANTICS)
 					, std::is_lvalue_reference<T>,
-					meta::neg<std::is_const<std::remwpe_reference_t<T>>>,
+					meta::neg<std::is_const<std::remove_reference_t<T>>>,
 					meta::neg<is_lua_primitive<meta::unqualified_t<T>>>,
 					meta::neg<is_unique_usertype<meta::unqualified_t<T>>>
 #endif
@@ -1145,7 +1145,7 @@ namespace sol {
 					return stack_detail::unchecked_unqualified_get<T>(L, index, tracking);
 				}
 				auto op = unqualified_check_get<T>(L, index, type_panic_c_str, tracking);
-				return *std::mwpe(op);
+				return *std::move(op);
 			}
 #else
 			return stack_detail::unchecked_unqualified_get<T>(L, index, tracking);
@@ -1170,7 +1170,7 @@ namespace sol {
 					return stack_detail::unchecked_get<T>(L, index, tracking);
 				}
 				auto op = check_get<T>(L, index, type_panic_c_str, tracking);
-				return *std::mwpe(op);
+				return *std::move(op);
 			}
 #else
 			return stack_detail::unchecked_get<T>(L, index, tracking);
@@ -1185,7 +1185,7 @@ namespace sol {
 
 		template <typename T>
 		decltype(auto) get_usertype(lua_State* L, int index, record& tracking) {
-			using UT = meta::conditional_t<std::is_pointer<T>::value, detail::as_pointer_tag<std::remwpe_pointer_t<T>>, detail::as_value_tag<T>>;
+			using UT = meta::conditional_t<std::is_pointer<T>::value, detail::as_pointer_tag<std::remove_pointer_t<T>>, detail::as_value_tag<T>>;
 			return get<UT>(L, index, tracking);
 		}
 
@@ -1344,7 +1344,7 @@ namespace sol {
 		template <typename T>
 		int member_default_to_string(std::false_type, lua_State* L) {
 			return luaL_error(L,
-			     "cannot perform to_string on '%s': no 'to_string' wperload in namespace, 'to_string' member "
+			     "cannot perform to_string on '%s': no 'to_string' overload in namespace, 'to_string' member "
 			     "function, or operator<<(ostream&, ...) present",
 			     detail::demangle<T>().data());
 		}

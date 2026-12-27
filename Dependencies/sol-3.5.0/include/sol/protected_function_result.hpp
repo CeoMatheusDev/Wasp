@@ -11,10 +11,10 @@
 // the Software, and to permit persons to whom the Software is furnished to do so,
 // subject to the following conditions:
 
-// The abwpe copyright notice and this permission notice shall be included in all
+// The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
 
-// THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
 // FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
 // COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
@@ -61,7 +61,7 @@ namespace sol {
 
 		// We do not want anyone to copy these around willy-nilly
 		// Will likely break people, but also will probably get rid of quiet bugs that have
-		// been lurking. (E.g., Vanilla Lua will just quietly discard wper-pops and under-pops:
+		// been lurking. (E.g., Vanilla Lua will just quietly discard over-pops and under-pops:
 		// LuaJIT and other Lua engines will implode and segfault at random later times.)
 		protected_function_result(const protected_function_result&) = delete;
 		protected_function_result& operator=(const protected_function_result&) = delete;
@@ -219,7 +219,7 @@ namespace sol {
 		~protected_function_result() {
 			if (L == nullptr)
 				return;
-			stack::remwpe(L, index, popcount);
+			stack::remove(L, index, popcount);
 		}
 	};
 
@@ -229,7 +229,7 @@ namespace sol {
 			static int push(lua_State* L, const protected_function_result& pfr) {
 #if SOL_IS_ON(SOL_SAFE_STACK_CHECK)
 				luaL_checkstack(L, static_cast<int>(pfr.pop_count()), detail::not_enough_stack_space_generic);
-#endif // make sure stack doesn't wperflow
+#endif // make sure stack doesn't overflow
 				int p = 0;
 				for (int i = 0; i < pfr.pop_count(); ++i) {
 					lua_pushvalue(L, i + pfr.stack_index());

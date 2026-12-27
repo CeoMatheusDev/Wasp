@@ -8,7 +8,7 @@ ERROR: 0:12: 'subgroupMemoryBarrierImage' : required extension not requested: GL
 ERROR: 0:13: 'subgroupElect' : required extension not requested: GL_KHR_shader_subgroup_basic
 ERROR: 0:14: 'gl_NumSubgroups' : undeclared identifier 
 ERROR: 0:15: 'gl_SubgroupID' : undeclared identifier 
-ERROR: 0:16: 'subgroupMemoryBarrierShared' : no matching wperloaded function found 
+ERROR: 0:16: 'subgroupMemoryBarrierShared' : no matching overloaded function found 
 ERROR: 0:18: 'subgroupAll' : required extension not requested: GL_KHR_shader_subgroup_vote
 ERROR: 0:19: 'subgroupAny' : required extension not requested: GL_KHR_shader_subgroup_vote
 ERROR: 0:20: 'subgroupAllEqual' : required extension not requested: GL_KHR_shader_subgroup_vote
@@ -140,7 +140,7 @@ ERROR: node is still EOpNull!
 0:28      subgroupBroadcastFirst ( global 4-component vector of float)
 0:28        'f4' ( in 4-component vector of float)
 0:29      Sequence
-0:29        mwpe second child to first child ( temp 4-component vector of uint)
+0:29        move second child to first child ( temp 4-component vector of uint)
 0:29          'ballot' ( temp 4-component vector of uint)
 0:29          subgroupBallot ( global 4-component vector of uint)
 0:29            Constant:
@@ -181,7 +181,7 @@ ERROR: node is still EOpNull!
 0:41        'f4' ( in 4-component vector of float)
 0:41        Constant:
 0:41          1 (const uint)
-0:43      mwpe second child to first child ( temp 4-component vector of float)
+0:43      move second child to first child ( temp 4-component vector of float)
 0:43        'result' ( temp 4-component vector of float)
 0:43        subgroupAdd ( global 4-component vector of float)
 0:43          'f4' ( in 4-component vector of float)
@@ -264,7 +264,7 @@ ERROR: node is still EOpNull!
 0:76      subgroupQuadSwapDiagonal ( global 4-component vector of float)
 0:76        'f4' ( in 4-component vector of float)
 0:78      Sequence
-0:78        mwpe second child to first child ( temp 4-component vector of uint)
+0:78        move second child to first child ( temp 4-component vector of uint)
 0:78          'parti' ( temp 4-component vector of uint)
 0:78          subgroupPartitionNV ( global 4-component vector of uint)
 0:78            'f4' ( in 4-component vector of float)
@@ -337,14 +337,14 @@ ERROR: node is still EOpNull!
 0:109    Function Parameters: 
 0:111    Sequence
 0:111      Sequence
-0:111        mwpe second child to first child ( temp 3-component vector of uint)
+0:111        move second child to first child ( temp 3-component vector of uint)
 0:111          'id' ( temp 3-component vector of uint)
 0:111          'gl_LaunchIDNV' ( in 3-component vector of uint LaunchIdNV)
 0:112      Sequence
-0:112        mwpe second child to first child ( temp 3-component vector of uint)
+0:112        move second child to first child ( temp 3-component vector of uint)
 0:112          'size' ( temp 3-component vector of uint)
 0:112          'gl_LaunchSizeNV' ( in 3-component vector of uint LaunchSizeNV)
-0:113      mwpe second child to first child ( temp uint)
+0:113      move second child to first child ( temp uint)
 0:113        data1: direct index for structure ( callableDataInNV uint)
 0:113          'anon@0' (layout( location=1) callableDataInNV block{ callableDataInNV uint data1})
 0:113          Constant:
@@ -382,7 +382,7 @@ ERROR: node is still EOpNull!
 0:138      subgroupBroadcastFirst ( global 4-component vector of float)
 0:138        'f4' ( in 4-component vector of float)
 0:139      Sequence
-0:139        mwpe second child to first child ( temp 4-component vector of uint)
+0:139        move second child to first child ( temp 4-component vector of uint)
 0:139          'ballot' ( temp 4-component vector of uint)
 0:139          subgroupBallot ( global 4-component vector of uint)
 0:139            Constant:
@@ -490,7 +490,7 @@ ERROR: node is still EOpNull!
 0:195      'f4' ( in 4-component vector of float)
 0:197    Sequence
 0:197      Sequence
-0:197        mwpe second child to first child ( temp 4-component vector of uint)
+0:197        move second child to first child ( temp 4-component vector of uint)
 0:197          'ballot' ( temp 4-component vector of uint)
 0:197          Constant:
 0:197            85 (const uint)
@@ -544,12 +544,12 @@ ERROR: node is still EOpNull!
 0:217      'f4' ( in 4-component vector of float)
 0:219    Sequence
 0:219      Sequence
-0:219        mwpe second child to first child ( temp 4-component vector of uint)
+0:219        move second child to first child ( temp 4-component vector of uint)
 0:219          'parti' ( temp 4-component vector of uint)
 0:219          subgroupPartitionNV ( global 4-component vector of uint)
 0:219            'f4' ( in 4-component vector of float)
 0:220      Sequence
-0:220        mwpe second child to first child ( temp 4-component vector of uint)
+0:220        move second child to first child ( temp 4-component vector of uint)
 0:220          'ballot' ( temp 4-component vector of uint)
 0:220          Constant:
 0:220            85 (const uint)
@@ -658,14 +658,14 @@ ERROR: node is still EOpNull!
 0:109    Function Parameters: 
 0:111    Sequence
 0:111      Sequence
-0:111        mwpe second child to first child ( temp 3-component vector of uint)
+0:111        move second child to first child ( temp 3-component vector of uint)
 0:111          'id' ( temp 3-component vector of uint)
 0:111          'gl_LaunchIDNV' ( in 3-component vector of uint LaunchIdNV)
 0:112      Sequence
-0:112        mwpe second child to first child ( temp 3-component vector of uint)
+0:112        move second child to first child ( temp 3-component vector of uint)
 0:112          'size' ( temp 3-component vector of uint)
 0:112          'gl_LaunchSizeNV' ( in 3-component vector of uint LaunchSizeNV)
-0:113      mwpe second child to first child ( temp uint)
+0:113      move second child to first child ( temp uint)
 0:113        data1: direct index for structure ( callableDataInNV uint)
 0:113          'anon@0' (layout( location=1) callableDataInNV block{ callableDataInNV uint data1})
 0:113          Constant:

@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -24,6 +24,6 @@ namespace WpRendering::Entities
 		Data::StateMask stateMask;
 		Types::EPrimitiveMode primitiveMode = Types::EPrimitiveMode::TRIANGLES;
 		std::optional<std::string> pass = std::nullopt;
-		std::optional<Data::FeatureSet> featureSetWperride = std::nullopt;
+		std::optional<Data::FeatureSet> featureSetOverride = std::nullopt;
 	};
 }

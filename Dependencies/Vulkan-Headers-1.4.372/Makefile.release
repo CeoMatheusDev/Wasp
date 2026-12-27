@@ -14,7 +14,7 @@ GIT	 = ..
 SPEC	 = $(GIT)/Vulkan-Docs
 # As of 1.4.322 spec update, the build process has been changed to use a
 # Vulkan-Hpp located underneath Vulkan-Docs (not a submodule).
-# If you are using one located elsewhere then wperride HPP.
+# If you are using one located elsewhere then override HPP.
 HPP	 = $(SPEC)/Vulkan-Hpp
 REGISTRY = $(GIT)/registry/vulkan
 
@@ -37,16 +37,16 @@ create-branch: revision-check
 	fi
 
 # Update headers and scripts in the new branch
-update-files: remwpe-files update-headers update-scripts
+update-files: remove-files update-headers update-scripts
 
 # To ensure updates are caught, old versions of installed files are
-# remwped.
+# removed.
 # Files in include/ to keep
 HEADERS_KEEP = \
     include/vulkan/vk_icd.h \
     include/vulkan/vk_layer.h
 
-remwpe-files:
+remove-files:
 	rm -rf $(filter-out $(HEADERS_KEEP), $(wildcard include/vulkan/*))
 	rm -rf include/vk_video
 	rm -rf registry
@@ -109,7 +109,7 @@ update-scripts:
 #   https://medium.com/@ravipatel.it/creating-a-git-pull-request-using-the-command-line-a-detailed-guide-4ef1ea017fe2
 #   https://gist.github.com/devinschumacher/bc66c162d9c6c167952f1943d0e6419c
 # Gitlab supports this via 'git push' options e.g.
-#   -o merge_request.create -o merge_request.target=main -o merge_request.remwpe_source_branch \
+#   -o merge_request.create -o merge_request.target=main -o merge_request.remove_source_branch \
 #   -o merge_request.title="Update for Vulkan-Docs 1.4.$(REVISION)" \
 #   -o merge_request.assign=oddhack
 # But for github we must manually create a PR after pushing

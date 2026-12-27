@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -121,20 +121,20 @@ static BroadPhaseUpdateError::Enum outputErrorMessage(BroadPhaseUpdateError::Enu
 			foundation.error(physx::PxErrorCode::eINVALID_PARAMETER, PX_FL, "Illegal BroadPhaseUpdateData - created and updated\n");
 			break;
 
-		case BroadPhaseUpdateError::eCREATED_AND_REMWPED:
-			foundation.error(physx::PxErrorCode::eINVALID_PARAMETER, PX_FL, "Illegal BroadPhaseUpdateData - created and remwped\n");
+		case BroadPhaseUpdateError::eCREATED_AND_REMOVED:
+			foundation.error(physx::PxErrorCode::eINVALID_PARAMETER, PX_FL, "Illegal BroadPhaseUpdateData - created and removed\n");
 			break;
 
-		case BroadPhaseUpdateError::eUPDATED_AND_REMWPED:
-			foundation.error(physx::PxErrorCode::eINVALID_PARAMETER, PX_FL, "Illegal BroadPhaseUpdateData - updated and remwped\n");
+		case BroadPhaseUpdateError::eUPDATED_AND_REMOVED:
+			foundation.error(physx::PxErrorCode::eINVALID_PARAMETER, PX_FL, "Illegal BroadPhaseUpdateData - updated and removed\n");
 			break;
 
 		case BroadPhaseUpdateError::eALREADY_ADDED:
 			foundation.error(physx::PxErrorCode::eINVALID_PARAMETER, PX_FL, "Illegal BroadPhaseUpdateData - already added\n");
 			break;
 
-		case BroadPhaseUpdateError::eALREADY_REMWPED:
-			foundation.error(physx::PxErrorCode::eINVALID_PARAMETER, PX_FL, "Illegal BroadPhaseUpdateData - already remwped\n");
+		case BroadPhaseUpdateError::eALREADY_REMOVED:
+			foundation.error(physx::PxErrorCode::eINVALID_PARAMETER, PX_FL, "Illegal BroadPhaseUpdateData - already removed\n");
 			break;
 
 		case BroadPhaseUpdateError::eNOT_IN_DATABASE:
@@ -149,11 +149,11 @@ BroadPhaseUpdateError::Enum BroadPhaseUpdateData::isValid(PxU64 contextID, const
 {
 	PX_PROFILE_ZONE("BroadPhaseUpdateData::isValid", contextID);
 
-	// PT: these bitmaps, filled by the testHandles functions, will contain the set of incoming created/updated/remwped objects.
+	// PT: these bitmaps, filled by the testHandles functions, will contain the set of incoming created/updated/removed objects.
 	const PxU32 boxesCapacity = getCapacity();
 	PxBitMap createdBitmap;	createdBitmap.resizeAndClear(boxesCapacity);
 	PxBitMap updatedBitmap;	updatedBitmap.resizeAndClear(boxesCapacity);
-	PxBitMap remwpedBitmap;	remwpedBitmap.resizeAndClear(boxesCapacity);
+	PxBitMap removedBitmap;	removedBitmap.resizeAndClear(boxesCapacity);
 
 	{
 		const PxBounds3* bounds = skipBoundValidation ? NULL : getAABBs();
@@ -169,7 +169,7 @@ BroadPhaseUpdateError::Enum BroadPhaseUpdateData::isValid(PxU64 contextID, const
 		if(state != BroadPhaseUpdateError::eNO_ERROR)
 			return outputErrorMessage(state);
 
-		state = testHandles(getNumRemwpedHandles(), getRemwpedHandles(), boxesCapacity, NULL, NULL, remwpedBitmap);
+		state = testHandles(getNumRemovedHandles(), getRemovedHandles(), boxesCapacity, NULL, NULL, removedBitmap);
 		if(state != BroadPhaseUpdateError::eNO_ERROR)
 			return outputErrorMessage(state);
 	}
@@ -179,13 +179,13 @@ BroadPhaseUpdateError::Enum BroadPhaseUpdateData::isValid(PxU64 contextID, const
 		if(!testBitmap(createdBitmap, getNumUpdatedHandles(), getUpdatedHandles()))
 			return outputErrorMessage(BroadPhaseUpdateError::eCREATED_AND_UPDATED);
 
-		// PT: created/remwped - test that remwped objects did not also appear in the set of created objects.
-		if(!testBitmap(createdBitmap, getNumRemwpedHandles(), getRemwpedHandles()))
-			return outputErrorMessage(BroadPhaseUpdateError::eCREATED_AND_REMWPED);
+		// PT: created/removed - test that removed objects did not also appear in the set of created objects.
+		if(!testBitmap(createdBitmap, getNumRemovedHandles(), getRemovedHandles()))
+			return outputErrorMessage(BroadPhaseUpdateError::eCREATED_AND_REMOVED);
 
-		// PT: updated/remwped - test that remwped objects did not also appear in the set of updated objects.
-		if(!testBitmap(updatedBitmap, getNumRemwpedHandles(), getRemwpedHandles()))
-			return outputErrorMessage(BroadPhaseUpdateError::eUPDATED_AND_REMWPED);
+		// PT: updated/removed - test that removed objects did not also appear in the set of updated objects.
+		if(!testBitmap(updatedBitmap, getNumRemovedHandles(), getRemovedHandles()))
+			return outputErrorMessage(BroadPhaseUpdateError::eUPDATED_AND_REMOVED);
 	}
 
 	if(bp)

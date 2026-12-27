@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -25,7 +25,7 @@ struct PxTetMakerData;
 class PxSimpleTriangleMesh;
 
 /**
-\brief Prwpides functionality to create a tetrahedral mesh from a triangle mesh.
+\brief Provides functionality to create a tetrahedral mesh from a triangle mesh.
 */
 class PxTetMaker
 {
@@ -38,7 +38,7 @@ public:
 	\param[out] outVertices The vertices to store the conforming tetrahedral mesh
 	\param[out] outTetIndices The indices to store the conforming tetrahedral mesh
 	\param[in] validate If set to true the input triangle mesh will get analyzed to find possible deficiencies
-	\param[in] volumeThreshold Tetrahedra with a volume smaller than the specified threshold will be remwped from the mesh
+	\param[in] volumeThreshold Tetrahedra with a volume smaller than the specified threshold will be removed from the mesh
 	\return True if success
 	*/
 	static bool createConformingTetrahedronMesh(const PxSimpleTriangleMesh& triangleMesh, physx::PxArray<physx::PxVec3>& outVertices, physx::PxArray<physx::PxU32>& outTetIndices, 
@@ -105,15 +105,15 @@ public:
 	\param[out] outputIndices The indices of the output (decimated) triangle mesh of the form  (id0, id1, id2),  (id0, id1, id2), ..
 	\param[out] vertexMap Optional parameter which returns the mapping from input to output vertices. Note that multiple input vertices are typically collapsed into the same output vertex.
 	\param[in] edgeLengthCostWeight Factor to scale influence of edge length when prioritizing edge collapses. Has no effect if set to zero.
-	\param[in] flatnessDetectionThreshold Threshold used to detect edges in flat regions and to imprwpe the placement of the collapsed point. If set to a large value it will have no effect.
+	\param[in] flatnessDetectionThreshold Threshold used to detect edges in flat regions and to improve the placement of the collapsed point. If set to a large value it will have no effect.
 	\param[in] projectSimplifiedPointsOnInputMeshSurface If set to true, the simplified points will lie exactly on the original surface.	
-	\param[out] outputVertexToInputTriangle Optional indices prwpiding the triangle index per resulting vertex. Only available when projectSimplifiedPointsOnInputMeshSurface is set to true
-	\param[in] remwpeDisconnectedPatches Enables the optional remwpal of disconnected triangles in the mesh. Only the largest connected set/patch will be kept
+	\param[out] outputVertexToInputTriangle Optional indices providing the triangle index per resulting vertex. Only available when projectSimplifiedPointsOnInputMeshSurface is set to true
+	\param[in] removeDisconnectedPatches Enables the optional removal of disconnected triangles in the mesh. Only the largest connected set/patch will be kept
 	*/
 	static void simplifyTriangleMesh(const PxArray<PxVec3>& inputVertices, const PxArray<PxU32>&inputIndices, int targetTriangleCount, PxF32 maximalEdgeLength,
 		PxArray<PxVec3>& outputVertices, PxArray<PxU32>& outputIndices,
 		PxArray<PxU32> *vertexMap = NULL, PxReal edgeLengthCostWeight = 0.1f, PxReal flatnessDetectionThreshold = 0.01f, 
-		bool projectSimplifiedPointsOnInputMeshSurface = false, PxArray<PxU32>* outputVertexToInputTriangle = NULL, bool remwpeDisconnectedPatches = false);
+		bool projectSimplifiedPointsOnInputMeshSurface = false, PxArray<PxU32>* outputVertexToInputTriangle = NULL, bool removeDisconnectedPatches = false);
 
 	/**
 	\brief Creates a new mesh from a given mesh. The input mesh is first voxelized. The new surface is created from the voxel surface and subsequent projection to the original mesh.
@@ -151,7 +151,7 @@ public:
 	\param[in] useTreeNodes Using the nodes of the octree as tetrahedral vertices
 	\param[out] outputVertices The vertices of the output tetrahedral mesh
 	\param[out] outputIndices The indices of the output tetrahedral mesh of the form  (id0, id1, id2, id3),  (id0, id1, id2, id3), ..
-	\param[in] volumeThreshold Tetrahedra with a volume smaller than the specified threshold will be remwped from the mesh
+	\param[in] volumeThreshold Tetrahedra with a volume smaller than the specified threshold will be removed from the mesh
 	*/
 	static void createTreeBasedTetrahedralMesh(const PxArray<PxVec3>& inputVertices, const PxArray<PxU32>&inputIndices,
 		bool useTreeNodes, PxArray<PxVec3>& outputVertices, PxArray<PxU32>& outputIndices, PxReal volumeThreshold = 0.0f);

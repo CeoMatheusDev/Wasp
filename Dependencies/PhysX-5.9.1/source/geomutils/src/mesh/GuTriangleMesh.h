@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -60,32 +60,32 @@ public:
 								void					preExportDataReset() { Cm::RefCountable_preExportDataReset(*this); }
 	virtual						void					exportExtraData(PxSerializationContext& context);
 								void					importExtraData(PxDeserializationContext& context);
-	virtual						void					release() PX_WPERRIDE;
+	virtual						void					release() PX_OVERRIDE;
 	virtual						void					requiresObjects(PxProcessPxBaseCallback&) {}
 //~PX_SERIALIZATION
 														TriangleMesh(MeshFactory* factory, TriangleMeshData& data);
 	virtual												~TriangleMesh();
 	
 	// PxBase
-	virtual						void					onRefCountZero() PX_WPERRIDE;
+	virtual						void					onRefCountZero() PX_OVERRIDE;
 	//~PxBase
 
 	// PxRefCounted
-	virtual						void					acquireReference()					PX_WPERRIDE { Cm::RefCountable_incRefCount(*this);			}
-	virtual						PxU32					getReferenceCount()			const	PX_WPERRIDE { return Cm::RefCountable_getRefCount(*this);	}
+	virtual						void					acquireReference()					PX_OVERRIDE { Cm::RefCountable_incRefCount(*this);			}
+	virtual						PxU32					getReferenceCount()			const	PX_OVERRIDE { return Cm::RefCountable_getRefCount(*this);	}
 	//~PxRefCounted
 	
 	// PxTriangleMesh
-	virtual						PxU32					getNbVertices()				const	PX_WPERRIDE { return mNbVertices;}
-	virtual						const PxVec3*			getVertices()				const	PX_WPERRIDE { return mVertices; }
+	virtual						PxU32					getNbVertices()				const	PX_OVERRIDE { return mNbVertices;}
+	virtual						const PxVec3*			getVertices()				const	PX_OVERRIDE { return mVertices; }
 
-	virtual						PxVec3*					getVerticesForModification()		PX_WPERRIDE;
-	virtual						PxBounds3				refitBVH()							PX_WPERRIDE;
-	virtual						PxU32					getNbTriangles()			const	PX_WPERRIDE { return mNbTriangles;					}
-	virtual						const void*				getTriangles()				const	PX_WPERRIDE { return mTriangles;					}
-	virtual						PxTriangleMeshFlags		getTriangleMeshFlags()		const	PX_WPERRIDE { return PxTriangleMeshFlags(mFlags);	}
-	virtual						const PxU32*			getTrianglesRemap()			const	PX_WPERRIDE { return mFaceRemap;					}
-	virtual						void					setPreferSDFProjection(bool preferProjection) PX_WPERRIDE
+	virtual						PxVec3*					getVerticesForModification()		PX_OVERRIDE;
+	virtual						PxBounds3				refitBVH()							PX_OVERRIDE;
+	virtual						PxU32					getNbTriangles()			const	PX_OVERRIDE { return mNbTriangles;					}
+	virtual						const void*				getTriangles()				const	PX_OVERRIDE { return mTriangles;					}
+	virtual						PxTriangleMeshFlags		getTriangleMeshFlags()		const	PX_OVERRIDE { return PxTriangleMeshFlags(mFlags);	}
+	virtual						const PxU32*			getTrianglesRemap()			const	PX_OVERRIDE { return mFaceRemap;					}
+	virtual						void					setPreferSDFProjection(bool preferProjection) PX_OVERRIDE
 	{
 		if (preferProjection)
 			mFlags &= PxU8(~PxTriangleMeshFlag::ePREFER_NO_SDF_PROJ);
@@ -93,25 +93,25 @@ public:
 			mFlags |= PxTriangleMeshFlag::ePREFER_NO_SDF_PROJ;
 	}
 
-	virtual						bool					getPreferSDFProjection()	const PX_WPERRIDE { return !(mFlags & PxTriangleMeshFlag::ePREFER_NO_SDF_PROJ); }
+	virtual						bool					getPreferSDFProjection()	const PX_OVERRIDE { return !(mFlags & PxTriangleMeshFlag::ePREFER_NO_SDF_PROJ); }
 
-	virtual						PxMaterialTableIndex	getTriangleMaterialIndex(PxTriangleID triangleIndex)	const PX_WPERRIDE
+	virtual						PxMaterialTableIndex	getTriangleMaterialIndex(PxTriangleID triangleIndex)	const PX_OVERRIDE
 														{
 															return hasPerTriangleMaterials() ? getMaterials()[triangleIndex] : PxMaterialTableIndex(0xffff);
 														}
 
-	virtual						PxBounds3				getLocalBounds()	const PX_WPERRIDE
+	virtual						PxBounds3				getLocalBounds()	const PX_OVERRIDE
 														{
 															PX_ASSERT(mAABB.isValid());
 															return PxBounds3::centerExtents(mAABB.mCenter, mAABB.mExtents);
 														}
 
-	virtual						const PxReal*			getSDF()	const PX_WPERRIDE
+	virtual						const PxReal*			getSDF()	const PX_OVERRIDE
 														{
 															return mSdfData.mSdf;
 														}
 
-	virtual						void					getSDFDimensions(PxU32& numX, PxU32& numY, PxU32& numZ) const PX_WPERRIDE
+	virtual						void					getSDFDimensions(PxU32& numX, PxU32& numY, PxU32& numZ) const PX_OVERRIDE
 														{
 															if(mSdfData.mSdf)
 															{
@@ -123,7 +123,7 @@ public:
 																numX = numY = numZ = 0;
 														}
 
-	virtual						void					getMassInformation(PxReal& mass, PxMat33& localInertia, PxVec3& localCenterOfMass)	const PX_WPERRIDE
+	virtual						void					getMassInformation(PxReal& mass, PxMat33& localInertia, PxVec3& localCenterOfMass)	const PX_OVERRIDE
 														{
 															mass = mMass; localInertia = mInertia; localCenterOfMass = mLocalCenterOfMass;
 														}
@@ -210,7 +210,7 @@ public:
 								// GRB data -------------------------
 								void*					mGRB_triIndices;		//!< GRB: GPU-friendly tri indices
 
-								// TODO avoroshilwp: cooking - adjacency info - duplicated, remwpe it and use 'mAdjacencies' and 'mExtraTrigData' see GuTriangleMesh.cpp:325
+								// TODO avoroshilov: cooking - adjacency info - duplicated, remove it and use 'mAdjacencies' and 'mExtraTrigData' see GuTriangleMesh.cpp:325
 								void*					mGRB_triAdjacencies;	//!< GRB: adjacency data, with BOUNDARY and NONCONVEX flags (flags replace adj indices where applicable)
 
 								PxU32*					mGRB_faceRemap;			//!< GRB : gpu to cpu triangle indice remap

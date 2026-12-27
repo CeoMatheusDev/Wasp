@@ -139,7 +139,7 @@ ERROR: node is still EOpNull!
 0:27      subgroupBroadcastFirst ( global 4-component vector of float)
 0:27        'f4' ( in 4-component vector of float)
 0:28      Sequence
-0:28        mwpe second child to first child ( temp 4-component vector of uint)
+0:28        move second child to first child ( temp 4-component vector of uint)
 0:28          'ballot' ( temp 4-component vector of uint)
 0:28          subgroupBallot ( global 4-component vector of uint)
 0:28            Constant:
@@ -180,7 +180,7 @@ ERROR: node is still EOpNull!
 0:40        'f4' ( in 4-component vector of float)
 0:40        Constant:
 0:40          1 (const uint)
-0:42      mwpe second child to first child ( temp 4-component vector of float)
+0:42      move second child to first child ( temp 4-component vector of float)
 0:42        'result' ( temp 4-component vector of float)
 0:42        subgroupAdd ( global 4-component vector of float)
 0:42          'f4' ( in 4-component vector of float)
@@ -263,7 +263,7 @@ ERROR: node is still EOpNull!
 0:75      subgroupQuadSwapDiagonal ( global 4-component vector of float)
 0:75        'f4' ( in 4-component vector of float)
 0:77      Sequence
-0:77        mwpe second child to first child ( temp 4-component vector of uint)
+0:77        move second child to first child ( temp 4-component vector of uint)
 0:77          'parti' ( temp 4-component vector of uint)
 0:77          subgroupPartitionNV ( global 4-component vector of uint)
 0:77            'f4' ( in 4-component vector of float)
@@ -335,7 +335,7 @@ ERROR: node is still EOpNull!
 0:112  Function Definition: main( ( global void)
 0:112    Function Parameters: 
 0:114    Sequence
-0:114      mwpe second child to first child ( temp int)
+0:114      move second child to first child ( temp int)
 0:114        indirect index (layout( column_major shared) temp int)
 0:114          a: direct index for structure (layout( column_major shared) buffer runtime-sized array of int)
 0:114            'data' (layout( binding=0 column_major shared) buffer block{layout( column_major shared) buffer runtime-sized array of int a})
@@ -344,7 +344,7 @@ ERROR: node is still EOpNull!
 0:114          'gl_SubgroupSize' ( in uint SubgroupSize)
 0:114        Constant:
 0:114          1 (const int)
-0:115      mwpe second child to first child ( temp int)
+0:115      move second child to first child ( temp int)
 0:115        indirect index (layout( column_major shared) temp int)
 0:115          a: direct index for structure (layout( column_major shared) buffer runtime-sized array of int)
 0:115            'data' (layout( binding=0 column_major shared) buffer block{layout( column_major shared) buffer runtime-sized array of int a})
@@ -353,7 +353,7 @@ ERROR: node is still EOpNull!
 0:115          'gl_SubgroupInvocationID' ( in uint SubgroupInvocationID)
 0:115        Constant:
 0:115          1 (const int)
-0:116      mwpe second child to first child ( temp int)
+0:116      move second child to first child ( temp int)
 0:116        indirect index (layout( column_major shared) temp int)
 0:116          a: direct index for structure (layout( column_major shared) buffer runtime-sized array of int)
 0:116            'data' (layout( binding=0 column_major shared) buffer block{layout( column_major shared) buffer runtime-sized array of int a})
@@ -362,7 +362,7 @@ ERROR: node is still EOpNull!
 0:116          'gl_NumSubgroups' ( in uint NumSubgroups)
 0:116        Constant:
 0:116          1 (const int)
-0:117      mwpe second child to first child ( temp int)
+0:117      move second child to first child ( temp int)
 0:117        indirect index (layout( column_major shared) temp int)
 0:117          a: direct index for structure (layout( column_major shared) buffer runtime-sized array of int)
 0:117            'data' (layout( binding=0 column_major shared) buffer block{layout( column_major shared) buffer runtime-sized array of int a})
@@ -399,7 +399,7 @@ ERROR: node is still EOpNull!
 0:133      subgroupBroadcastFirst ( global 4-component vector of float)
 0:133        'f4' ( in 4-component vector of float)
 0:134      Sequence
-0:134        mwpe second child to first child ( temp 4-component vector of uint)
+0:134        move second child to first child ( temp 4-component vector of uint)
 0:134          'ballot' ( temp 4-component vector of uint)
 0:134          subgroupBallot ( global 4-component vector of uint)
 0:134            Constant:
@@ -507,7 +507,7 @@ ERROR: node is still EOpNull!
 0:190      'f4' ( in 4-component vector of float)
 0:192    Sequence
 0:192      Sequence
-0:192        mwpe second child to first child ( temp 4-component vector of uint)
+0:192        move second child to first child ( temp 4-component vector of uint)
 0:192          'ballot' ( temp 4-component vector of uint)
 0:192          Constant:
 0:192            85 (const uint)
@@ -561,12 +561,12 @@ ERROR: node is still EOpNull!
 0:212      'f4' ( in 4-component vector of float)
 0:214    Sequence
 0:214      Sequence
-0:214        mwpe second child to first child ( temp 4-component vector of uint)
+0:214        move second child to first child ( temp 4-component vector of uint)
 0:214          'parti' ( temp 4-component vector of uint)
 0:214          subgroupPartitionNV ( global 4-component vector of uint)
 0:214            'f4' ( in 4-component vector of float)
 0:215      Sequence
-0:215        mwpe second child to first child ( temp 4-component vector of uint)
+0:215        move second child to first child ( temp 4-component vector of uint)
 0:215          'ballot' ( temp 4-component vector of uint)
 0:215          Constant:
 0:215            85 (const uint)
@@ -677,7 +677,7 @@ ERROR: node is still EOpNull!
 0:112  Function Definition: main( ( global void)
 0:112    Function Parameters: 
 0:114    Sequence
-0:114      mwpe second child to first child ( temp int)
+0:114      move second child to first child ( temp int)
 0:114        indirect index (layout( column_major shared) temp int)
 0:114          a: direct index for structure (layout( column_major shared) buffer runtime-sized array of int)
 0:114            'data' (layout( binding=0 column_major shared) buffer block{layout( column_major shared) buffer runtime-sized array of int a})
@@ -686,7 +686,7 @@ ERROR: node is still EOpNull!
 0:114          'gl_SubgroupSize' ( in uint SubgroupSize)
 0:114        Constant:
 0:114          1 (const int)
-0:115      mwpe second child to first child ( temp int)
+0:115      move second child to first child ( temp int)
 0:115        indirect index (layout( column_major shared) temp int)
 0:115          a: direct index for structure (layout( column_major shared) buffer runtime-sized array of int)
 0:115            'data' (layout( binding=0 column_major shared) buffer block{layout( column_major shared) buffer runtime-sized array of int a})
@@ -695,7 +695,7 @@ ERROR: node is still EOpNull!
 0:115          'gl_SubgroupInvocationID' ( in uint SubgroupInvocationID)
 0:115        Constant:
 0:115          1 (const int)
-0:116      mwpe second child to first child ( temp int)
+0:116      move second child to first child ( temp int)
 0:116        indirect index (layout( column_major shared) temp int)
 0:116          a: direct index for structure (layout( column_major shared) buffer runtime-sized array of int)
 0:116            'data' (layout( binding=0 column_major shared) buffer block{layout( column_major shared) buffer runtime-sized array of int a})
@@ -704,7 +704,7 @@ ERROR: node is still EOpNull!
 0:116          'gl_NumSubgroups' ( in uint NumSubgroups)
 0:116        Constant:
 0:116          1 (const int)
-0:117      mwpe second child to first child ( temp int)
+0:117      move second child to first child ( temp int)
 0:117        indirect index (layout( column_major shared) temp int)
 0:117          a: direct index for structure (layout( column_major shared) buffer runtime-sized array of int)
 0:117            'data' (layout( binding=0 column_major shared) buffer block{layout( column_major shared) buffer runtime-sized array of int a})

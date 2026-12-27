@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -24,7 +24,7 @@ WpUI::Core::UIManager::UIManager(WpWindowing::Window& p_window, Styling::EStyle 
 {
 	ImGui::CreateContext();
 
-	ImGui::GetIO().ConfigWindowsMwpeFromTitleBarOnly = true; /* Disable mwping windows by dragging another thing than the title bar */
+	ImGui::GetIO().ConfigWindowsMoveFromTitleBarOnly = true; /* Disable moving windows by dragging another thing than the title bar */
 	EnableDocking(false);
 
 	ApplyStyle(p_style);
@@ -58,12 +58,19 @@ WpUI::Core::UIManager::UIManager(WpWindowing::Window& p_window, Styling::EStyle 
 
 	ImGui_ImplVulkan_Init(&initInfo);
 
-	/* Forward every SDL event to ImGui before it reaches the windows, so
-	 * widgets receive mouse/keyboard input while the game/editor input
-	 * keeps working for the events ImGui does not consume */
+	/* Forward every SDL event to ImGui before it reaches the windows.
+	 * The callback deliberately never consumes the event (always returns
+	 * false): ImGui_ImplSDL3_ProcessEvent returns true for virtually every
+	 * mouse/keyboard event, and swallowing them here would starve the
+	 * engine's own Window/InputManager dispatch (IsKeyPressed, cursor
+	 * motion, ...). Following the ImGui backend guidance instead, both
+	 * ImGui and the engine receive every event; application code that must
+	 * not react while the UI is capturing input checks
+	 * ImGui::GetIO().WantCaptureMouse / WantCaptureKeyboard. */
 	m_window.GetDevice().SetEventPreprocessCallback([](const SDL_Event& p_event)
 	{
-		return ImGui_ImplSDL3_ProcessEvent(&p_event);
+		ImGui_ImplSDL3_ProcessEvent(&p_event);
+		return false;
 	});
 
 	m_contentScaleChangedListener = m_window.ContentScaleChangedEvent += [this](float x, float y) {
@@ -248,12 +255,12 @@ bool WpUI::Core::UIManager::IsDockingEnabled() const
 
 void WpUI::Core::UIManager::SetCanvas(Modules::Canvas& p_canvas)
 {
-	RemwpeCanvas();
+	RemoveCanvas();
 
 	m_currentCanvas = &p_canvas;
 }
 
-void WpUI::Core::UIManager::RemwpeCanvas()
+void WpUI::Core::UIManager::RemoveCanvas()
 {
 	m_currentCanvas = nullptr;
 }

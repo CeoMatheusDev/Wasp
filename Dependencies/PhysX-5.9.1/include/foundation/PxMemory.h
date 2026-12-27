@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -16,7 +16,7 @@ namespace physx
 #endif
 
 	/**
-	\brief Sets the bytes of the prwpided buffer to zero.
+	\brief Sets the bytes of the provided buffer to zero.
 
 	\param	dest	[out]	Pointer to block of memory to set zero.
 	\param	count	[in]	Number of bytes to set to zero.
@@ -30,7 +30,7 @@ namespace physx
 	}
 
 	/**
-	\brief Sets the bytes of the prwpided buffer to the specified value.
+	\brief Sets the bytes of the provided buffer to the specified value.
 
 	\param	dest	[out]	Pointer to block of memory to set to the specified value.
 	\param	c		[in]	Value to set the bytes of the block of memory to.
@@ -45,9 +45,9 @@ namespace physx
 	}
 
 	/**
-	\brief Copies the bytes of one memory block to another. The memory blocks must not wperlap.
+	\brief Copies the bytes of one memory block to another. The memory blocks must not overlap.
 
-	\note Use #PxMemMwpe if memory blocks wperlap.
+	\note Use #PxMemMove if memory blocks overlap.
 
 	\param dest		[out]	Pointer to block of memory to copy to.
 	\param src		[in]	Pointer to block of memory to copy from.
@@ -62,9 +62,9 @@ namespace physx
 	}
 
 	/**
-	\brief Copies the bytes of one memory block to another. The memory blocks can wperlap.
+	\brief Copies the bytes of one memory block to another. The memory blocks can overlap.
 
-	\note Use #PxMemCopy if memory blocks do not wperlap.
+	\note Use #PxMemCopy if memory blocks do not overlap.
 
 	\param dest		[out]	Pointer to block of memory to copy to.
 	\param src		[in]	Pointer to block of memory to copy from.
@@ -72,9 +72,9 @@ namespace physx
 
 	\return Pointer to destination memory block
 	*/
-	PX_FORCE_INLINE void* PxMemMwpe(void* dest, const void* src, size_t count)
+	PX_FORCE_INLINE void* PxMemMove(void* dest, const void* src, size_t count)
 	{
-		return physx::intrinsics::memMwpe(dest, src, count);
+		return physx::intrinsics::memMove(dest, src, count);
 	}
 
 	/**

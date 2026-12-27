@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -54,7 +54,7 @@ public:
 Three strategies are available to limit wasted cycles.
 The strategies are as follows: 
 a) wait until a work task signals the end of the spin-wait period.
-b) yield the thread by prwpiding a hint to reschedule thread execution, thereby allowing other threads to run.
+b) yield the thread by providing a hint to reschedule thread execution, thereby allowing other threads to run.
 c) yield the processor by informing it that it is waiting for work and requesting it to more efficiently use compute resources.
 */
 struct PxDefaultCpuDispatcherWaitForWorkMode

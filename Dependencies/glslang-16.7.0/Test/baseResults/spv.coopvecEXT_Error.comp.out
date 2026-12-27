@@ -23,7 +23,7 @@ ERROR: 0:73: 'inputInterpretation' : argument must be a valid cooperative vector
 ERROR: 0:73: '' : input component count must match matrix columns for a non-packed interpretation 
 ERROR: 0:74: 'input' : packed input interpretation requires uint32_t input components 
 ERROR: 0:75: 'input' : input vector does not contain enough packed components for matrix columns 
-ERROR: 0:78: 'coopVecMatMulAddEXT' : no matching wperloaded function found 
+ERROR: 0:78: 'coopVecMatMulAddEXT' : no matching overloaded function found 
 ERROR: 0:80: 'bias' : bias must be a vector with a numerical component type 
 ERROR: 0:82: '' : bias component count must match matrix rows 
 ERROR: 0:86: 'accumulator' : type must have gl_MatrixUseAccumulator 
@@ -60,11 +60,11 @@ ERROR: 0:118: 'coopvecmatEXT' : cooperative-vector matrix types can only be decl
 ERROR: 0:121: 'matrix' : member of block cannot be or contain a cooperative-vector matrix type 
 ERROR: 0:134: '==' :  wrong operand types: no operation '==' exists that takes a left-hand operand of type ' temp structure{ global coopvecmatEXT<0, 4, 4, 0> matrix}' and a right operand of type ' temp structure{ global coopvecmatEXT<0, 4, 4, 0> matrix}' (or there is no acceptable conversion)
 ERROR: 0:135: '!=' :  wrong operand types: no operation '!=' exists that takes a left-hand operand of type ' temp 2-element array of structure{ global coopvecmatEXT<0, 4, 4, 0> matrix}' and a right operand of type ' temp 2-element array of structure{ global coopvecmatEXT<0, 4, 4, 0> matrix}' (or there is no acceptable conversion)
-ERROR: 0:140: 'coopVecMatMulEXT' : no matching wperloaded function found 
-ERROR: 0:141: 'coopVecMatMulEXT' : no matching wperloaded function found 
-ERROR: 0:142: 'coopVecMatMulEXT' : no matching wperloaded function found 
-ERROR: 0:143: 'coopVecMatrixLoadEXT' : no matching wperloaded function found 
-ERROR: 0:144: 'coopVecMatrixLoadEXT' : no matching wperloaded function found 
+ERROR: 0:140: 'coopVecMatMulEXT' : no matching overloaded function found 
+ERROR: 0:141: 'coopVecMatMulEXT' : no matching overloaded function found 
+ERROR: 0:142: 'coopVecMatMulEXT' : no matching overloaded function found 
+ERROR: 0:143: 'coopVecMatrixLoadEXT' : no matching overloaded function found 
+ERROR: 0:144: 'coopVecMatrixLoadEXT' : no matching overloaded function found 
 ERROR: 0:145: 'coopVecMatrixLoadEXT' : cannot read from a writeonly buffer 
 ERROR: 0:146: 'coopVecMatrixAccumulateEXT' : cannot write to a readonly buffer 
 ERROR: 68 compilation errors.  No code generated.

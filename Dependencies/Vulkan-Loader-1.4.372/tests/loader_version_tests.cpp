@@ -10,10 +10,10 @@
  * sell copies of the Materials, and to permit persons to whom the Materials are
  * furnished to do so, subject to the following conditions:
  *
- * The abwpe copyright notice(s) and this permission notice shall be included in
+ * The above copyright notice(s) and this permission notice shall be included in
  * all copies or substantial portions of the Materials.
  *
- * THE MATERIALS ARE PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
  *
@@ -124,14 +124,14 @@ TEST(ICDInterfaceVersion2PlusEnumerateAdapterPhysicalDevices, version_6_in_drive
     ASSERT_EQ(physical_count, returned_physical_count);
     ASSERT_TRUE(driver.called_enumerate_adapter_physical_devices);
 }
-// Make the version_6 driver found through the D3DKMT driver discwpery mechanism of the loader
+// Make the version_6 driver found through the D3DKMT driver discovery mechanism of the loader
 TEST(ICDInterfaceVersion2PlusEnumerateAdapterPhysicalDevices, version_6) {
     FrameworkEnvironment env{};
-    env.add_icd(TEST_ICD_PATH_VERSION_6, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::null_dir),
+    env.add_icd(TEST_ICD_PATH_VERSION_6, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::null_dir),
                 ManifestICD{}.set_api_version(VK_API_VERSION_1_3));
-    // Version 6 prwpides a mechanism to allow the loader to sort physical devices.
+    // Version 6 provides a mechanism to allow the loader to sort physical devices.
     // The loader will only attempt to sort physical devices on an ICD if version 6 of the interface is supported.
-    // This version prwpides the vk_icdEnumerateAdapterPhysicalDevices function.
+    // This version provides the vk_icdEnumerateAdapterPhysicalDevices function.
     auto& driver = env.get_test_icd(0);
     driver.add_and_get_physical_device("physical_device_1");
     driver.add_and_get_physical_device("physical_device_0");
@@ -182,7 +182,7 @@ TEST(ICDInterfaceVersion2PlusEnumerateAdapterPhysicalDevices, version_6) {
 TEST(ICDInterfaceVersion2, EnumAdapters2) {
     FrameworkEnvironment env{};
     auto& driver = env.add_icd(TEST_ICD_PATH_VERSION_2_EXPORT_ICD_GPDPA,
-                               ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::null_dir));
+                               ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::null_dir));
     InstWrapper inst{env.vulkan_functions};
     driver.add_and_get_physical_device("physical_device_1");
     driver.add_and_get_physical_device("physical_device_0");
@@ -207,7 +207,7 @@ TEST(ICDInterfaceVersion2, EnumAdapters2) {
 TEST(ICDInterfaceVersion2PlusEnumerateAdapterPhysicalDevices, VerifyPhysDevResults) {
     FrameworkEnvironment env{};
     auto& driver = env.add_icd(TEST_ICD_PATH_VERSION_2_EXPORT_ICD_ENUMERATE_ADAPTER_PHYSICAL_DEVICES,
-                               ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::null_dir),
+                               ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::null_dir),
                                ManifestICD{}.set_api_version(VK_API_VERSION_1_1))
                        .set_min_icd_interface_version(6)
                        .set_icd_api_version(VK_API_VERSION_1_1);
@@ -252,7 +252,7 @@ TEST(ICDInterfaceVersion2PlusEnumerateAdapterPhysicalDevices, VerifyGroupResults
     FrameworkEnvironment env{};
 
     auto& driver = env.add_icd(TEST_ICD_PATH_VERSION_2_EXPORT_ICD_ENUMERATE_ADAPTER_PHYSICAL_DEVICES,
-                               ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::null_dir),
+                               ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::null_dir),
                                ManifestICD{}.set_api_version(VK_API_VERSION_1_1))
                        .set_min_icd_interface_version(6)
                        .set_icd_api_version(VK_API_VERSION_1_1);
@@ -1013,7 +1013,7 @@ TEST(DirectDriverLoading, Individual) {
     FrameworkEnvironment env{};
     std::vector<DriverInfo> normal_drivers;
     std::vector<DriverInfo> direct_drivers;
-    direct_drivers.emplace_back(TEST_ICD_PATH_VERSION_7, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::none), 10,
+    direct_drivers.emplace_back(TEST_ICD_PATH_VERSION_7, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::none), 10,
                                 true);
 
     ASSERT_NO_FATAL_FAILURE(CheckDirectDriverLoading(env, normal_drivers, direct_drivers, false));
@@ -1024,9 +1024,9 @@ TEST(DirectDriverLoading, MultipleDirectDrivers) {
     FrameworkEnvironment env{};
     std::vector<DriverInfo> normal_drivers;
     std::vector<DriverInfo> direct_drivers;
-    direct_drivers.emplace_back(TEST_ICD_PATH_VERSION_7, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::none), 13,
+    direct_drivers.emplace_back(TEST_ICD_PATH_VERSION_7, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::none), 13,
                                 true);
-    direct_drivers.emplace_back(TEST_ICD_PATH_VERSION_7, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::none), 7,
+    direct_drivers.emplace_back(TEST_ICD_PATH_VERSION_7, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::none), 7,
                                 true);
     ASSERT_NO_FATAL_FAILURE(CheckDirectDriverLoading(env, normal_drivers, direct_drivers, false));
 }
@@ -1037,9 +1037,9 @@ TEST(DirectDriverLoading, MultipleDirectDriversAndNormalDrivers) {
     std::vector<DriverInfo> normal_drivers;
     std::vector<DriverInfo> direct_drivers;
     normal_drivers.emplace_back(TEST_ICD_PATH_VERSION_2_EXPORT_ICD_GPDPA, ManifestOptions{}, 90, true);
-    direct_drivers.emplace_back(TEST_ICD_PATH_VERSION_7, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::none), 80,
+    direct_drivers.emplace_back(TEST_ICD_PATH_VERSION_7, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::none), 80,
                                 true);
-    direct_drivers.emplace_back(TEST_ICD_PATH_VERSION_7, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::none), 70,
+    direct_drivers.emplace_back(TEST_ICD_PATH_VERSION_7, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::none), 70,
                                 true);
     ASSERT_NO_FATAL_FAILURE(CheckDirectDriverLoading(env, normal_drivers, direct_drivers, false));
 }
@@ -1049,7 +1049,7 @@ TEST(DirectDriverLoading, ExclusiveWithNormalDriver) {
     FrameworkEnvironment env{};
     std::vector<DriverInfo> normal_drivers;
     std::vector<DriverInfo> direct_drivers;
-    direct_drivers.emplace_back(TEST_ICD_PATH_VERSION_7, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::none), 33,
+    direct_drivers.emplace_back(TEST_ICD_PATH_VERSION_7, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::none), 33,
                                 true);
     normal_drivers.emplace_back(TEST_ICD_PATH_VERSION_2, ManifestOptions{}, 44, false);
     ASSERT_NO_FATAL_FAILURE(CheckDirectDriverLoading(env, normal_drivers, direct_drivers, true));
@@ -1061,7 +1061,7 @@ TEST(DirectDriverLoading, ExclusiveWithMultipleNormalDriver) {
     std::vector<DriverInfo> direct_drivers;
     normal_drivers.emplace_back(TEST_ICD_PATH_VERSION_2, ManifestOptions{}, 55, true);
     normal_drivers.emplace_back(TEST_ICD_PATH_VERSION_2, ManifestOptions{}, 66, true);
-    direct_drivers.emplace_back(TEST_ICD_PATH_VERSION_7, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::none), 77,
+    direct_drivers.emplace_back(TEST_ICD_PATH_VERSION_7, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::none), 77,
                                 true);
     ASSERT_NO_FATAL_FAILURE(CheckDirectDriverLoading(env, normal_drivers, direct_drivers, true));
 }
@@ -1071,8 +1071,8 @@ TEST(DirectDriverLoading, ExclusiveWithDriverEnvVar) {
     std::vector<DriverInfo> normal_drivers;
     std::vector<DriverInfo> direct_drivers;
     normal_drivers.emplace_back(TEST_ICD_PATH_VERSION_2_EXPORT_ICD_GPDPA,
-                                ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::env_var), 4, false);
-    direct_drivers.emplace_back(TEST_ICD_PATH_VERSION_7, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::none), 5,
+                                ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::env_var), 4, false);
+    direct_drivers.emplace_back(TEST_ICD_PATH_VERSION_7, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::none), 5,
                                 true);
     ASSERT_NO_FATAL_FAILURE(CheckDirectDriverLoading(env, normal_drivers, direct_drivers, true));
 }
@@ -1083,8 +1083,8 @@ TEST(DirectDriverLoading, ExclusiveWithAddDriverEnvVar) {
     std::vector<DriverInfo> direct_drivers;
 
     normal_drivers.emplace_back(TEST_ICD_PATH_VERSION_2_EXPORT_ICD_GPDPA,
-                                ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::add_env_var), 6, false);
-    direct_drivers.emplace_back(TEST_ICD_PATH_VERSION_7, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::none), 7,
+                                ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::add_env_var), 6, false);
+    direct_drivers.emplace_back(TEST_ICD_PATH_VERSION_7, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::none), 7,
                                 true);
     ASSERT_NO_FATAL_FAILURE(CheckDirectDriverLoading(env, normal_drivers, direct_drivers, true));
 }
@@ -1098,7 +1098,7 @@ TEST(DirectDriverLoading, InclusiveWithFilterSelect) {
 
     normal_drivers.emplace_back(TEST_ICD_PATH_VERSION_2_EXPORT_ICD_GPDPA, ManifestOptions{}.set_json_name("normal_driver.json"), 8,
                                 true);
-    direct_drivers.emplace_back(TEST_ICD_PATH_VERSION_7, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::none), 9,
+    direct_drivers.emplace_back(TEST_ICD_PATH_VERSION_7, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::none), 9,
                                 true);
 
     ASSERT_NO_FATAL_FAILURE(CheckDirectDriverLoading(env, normal_drivers, direct_drivers, false));
@@ -1113,7 +1113,7 @@ TEST(DirectDriverLoading, ExclusiveWithFilterSelect) {
 
     normal_drivers.emplace_back(TEST_ICD_PATH_VERSION_2_EXPORT_ICD_GPDPA, ManifestOptions{}.set_json_name("normal_driver.json"), 10,
                                 false);
-    direct_drivers.emplace_back(TEST_ICD_PATH_VERSION_7, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::none), 11,
+    direct_drivers.emplace_back(TEST_ICD_PATH_VERSION_7, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::none), 11,
                                 true);
 
     ASSERT_NO_FATAL_FAILURE(CheckDirectDriverLoading(env, normal_drivers, direct_drivers, true));
@@ -1128,7 +1128,7 @@ TEST(DirectDriverLoading, InclusiveWithFilterDisable) {
 
     normal_drivers.emplace_back(TEST_ICD_PATH_VERSION_2_EXPORT_ICD_GPDPA, ManifestOptions{}.set_json_name("normal_driver.json"), 12,
                                 false);
-    direct_drivers.emplace_back(TEST_ICD_PATH_VERSION_7, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::none), 13,
+    direct_drivers.emplace_back(TEST_ICD_PATH_VERSION_7, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::none), 13,
                                 true);
     ASSERT_NO_FATAL_FAILURE(CheckDirectDriverLoading(env, normal_drivers, direct_drivers, false));
 }
@@ -1142,7 +1142,7 @@ TEST(DirectDriverLoading, ExclusiveWithFilterDisable) {
 
     normal_drivers.emplace_back(TEST_ICD_PATH_VERSION_2_EXPORT_ICD_GPDPA, ManifestOptions{}.set_json_name("normal_driver.json"), 14,
                                 false);
-    direct_drivers.emplace_back(TEST_ICD_PATH_VERSION_7, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::none), 15,
+    direct_drivers.emplace_back(TEST_ICD_PATH_VERSION_7, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::none), 15,
                                 true);
     ASSERT_NO_FATAL_FAILURE(CheckDirectDriverLoading(env, normal_drivers, direct_drivers, true));
 }
@@ -1152,7 +1152,7 @@ TEST(DirectDriverLoading, ExtensionNotEnabled) {
     FrameworkEnvironment env{};
 
     auto& direct_driver_icd =
-        env.add_icd(TEST_ICD_PATH_VERSION_7, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::none));
+        env.add_icd(TEST_ICD_PATH_VERSION_7, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::none));
     direct_driver_icd.add_physical_device({});
 
     VkDirectDriverLoadingInfoLUNARG ddl_info{};
@@ -1182,7 +1182,7 @@ TEST(DirectDriverLoading, ExtensionNotEnabled) {
 TEST(DirectDriverLoading, DriverListNotInPnextChain) {
     FrameworkEnvironment env{};
 
-    env.add_icd(TEST_ICD_PATH_VERSION_7, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::none)).add_physical_device({});
+    env.add_icd(TEST_ICD_PATH_VERSION_7, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::none)).add_physical_device({});
 
     DebugUtilsLogger log;
     InstWrapper inst{env.vulkan_functions};
@@ -1201,7 +1201,7 @@ TEST(DirectDriverLoading, DriverListNotInPnextChain) {
 TEST(DirectDriverLoading, DriverListHasNullDriverPointer) {
     FrameworkEnvironment env{};
 
-    env.add_icd(TEST_ICD_PATH_VERSION_7, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::none)).add_physical_device({});
+    env.add_icd(TEST_ICD_PATH_VERSION_7, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::none)).add_physical_device({});
 
     VkDirectDriverLoadingListLUNARG ddl_list{};
     ddl_list.sType = VK_STRUCTURE_TYPE_DIRECT_DRIVER_LOADING_LIST_LUNARG;
@@ -1226,7 +1226,7 @@ TEST(DirectDriverLoading, DriverListHasNullDriverPointer) {
 TEST(DirectDriverLoading, DriverListHasZeroInfoCount) {
     FrameworkEnvironment env{};
 
-    env.add_icd(TEST_ICD_PATH_VERSION_7, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::none)).add_physical_device({});
+    env.add_icd(TEST_ICD_PATH_VERSION_7, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::none)).add_physical_device({});
 
     VkDirectDriverLoadingInfoLUNARG ddl_info{};
     ddl_info.sType = VK_STRUCTURE_TYPE_DIRECT_DRIVER_LOADING_INFO_LUNARG;
@@ -1256,7 +1256,7 @@ TEST(DirectDriverLoading, DriverListHasZeroInfoCount) {
 TEST(DirectDriverLoading, DriverInfoMissingGetInstanceProcAddr) {
     FrameworkEnvironment env{};
 
-    env.add_icd(TEST_ICD_PATH_VERSION_7, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::none)).add_physical_device({});
+    env.add_icd(TEST_ICD_PATH_VERSION_7, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::none)).add_physical_device({});
 
     std::array<VkDirectDriverLoadingInfoLUNARG, 2> ddl_infos{};
     ddl_infos[0].sType = VK_STRUCTURE_TYPE_DIRECT_DRIVER_LOADING_INFO_LUNARG;
@@ -1291,7 +1291,7 @@ TEST(DirectDriverLoading, DriverInfoMissingGetInstanceProcAddr) {
 TEST(DirectDriverLoading, DriverDoesNotExportNegotiateFunction) {
     FrameworkEnvironment env{};
 
-    auto& direct_driver = env.add_icd(TEST_ICD_PATH_VERSION_7, ManifestOptions{}.set_discwpery_type(ManifestDiscwperyType::none))
+    auto& direct_driver = env.add_icd(TEST_ICD_PATH_VERSION_7, ManifestOptions{}.set_discovery_type(ManifestDiscoveryType::none))
                               .add_physical_device({})
                               .set_exposes_vk_icdNegotiateLoaderICDInterfaceVersion(false)
                               .set_exposes_vkCreateInstance(false)

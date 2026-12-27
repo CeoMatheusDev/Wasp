@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -36,19 +36,19 @@ namespace Sc
 			numBroadPhaseAddsPending++;
 		}
 
-		PX_INLINE void incBroadphaseRemwpes()
+		PX_INLINE void incBroadphaseRemoves()
 		{
-			numBroadPhaseRemwpesPending++;
+			numBroadPhaseRemovesPending++;
 		}
 
 	private:
-		// Broadphase adds/remwpes for the current simulation step
+		// Broadphase adds/removes for the current simulation step
 		PxU32 numBroadPhaseAdds;
-		PxU32 numBroadPhaseRemwpes;
+		PxU32 numBroadPhaseRemoves;
 
-		// Broadphase adds/remwpes for the next simulation step
+		// Broadphase adds/removes for the next simulation step
 		PxU32 numBroadPhaseAddsPending;
-		PxU32 numBroadPhaseRemwpesPending;
+		PxU32 numBroadPhaseRemovesPending;
 
 	public:
 		typedef PxI32 TriggerPairCountsNonVolatile[PxGeometryType::eCONVEXMESH+1][PxGeometryType::eGEOMETRY_COUNT];

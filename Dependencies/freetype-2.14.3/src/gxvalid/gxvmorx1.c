@@ -228,7 +228,7 @@
       gxv_LookupTable_validate( table + offset, limit, gxvalid );
     }
 
-    /* TODO: wperlapping of lookupTables in substitutionTable */
+    /* TODO: overlapping of lookupTables in substitutionTable */
   }
 
 

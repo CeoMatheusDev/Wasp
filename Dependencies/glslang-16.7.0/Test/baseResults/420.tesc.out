@@ -17,7 +17,7 @@ ERROR: node is still EOpNull!
 0:15    Function Parameters: 
 0:17    Sequence
 0:17      Sequence
-0:17        mwpe second child to first child ( temp 4-component vector of float)
+0:17        move second child to first child ( temp 4-component vector of float)
 0:17          'p' ( temp 4-component vector of float)
 0:17          gl_Position: direct index for structure ( in 4-component vector of float Position)
 0:17            direct index ( temp block{ in 4-component vector of float Position gl_Position,  in float PointSize gl_PointSize,  in unsized 3-element array of float ClipDistance gl_ClipDistance,  in unsized 1-element array of float CullDistance gl_CullDistance})
@@ -27,7 +27,7 @@ ERROR: node is still EOpNull!
 0:17            Constant:
 0:17              0 (const int)
 0:18      Sequence
-0:18        mwpe second child to first child ( temp float)
+0:18        move second child to first child ( temp float)
 0:18          'ps' ( temp float)
 0:18          gl_PointSize: direct index for structure ( in float PointSize)
 0:18            direct index ( temp block{ in 4-component vector of float Position gl_Position,  in float PointSize gl_PointSize,  in unsized 3-element array of float ClipDistance gl_ClipDistance,  in unsized 1-element array of float CullDistance gl_CullDistance})
@@ -37,7 +37,7 @@ ERROR: node is still EOpNull!
 0:18            Constant:
 0:18              1 (const int)
 0:19      Sequence
-0:19        mwpe second child to first child ( temp float)
+0:19        move second child to first child ( temp float)
 0:19          'cd' ( temp float)
 0:19          direct index ( temp float ClipDistance)
 0:19            gl_ClipDistance: direct index for structure ( in unsized 3-element array of float ClipDistance)
@@ -50,18 +50,18 @@ ERROR: node is still EOpNull!
 0:19            Constant:
 0:19              2 (const int)
 0:21      Sequence
-0:21        mwpe second child to first child ( temp int)
+0:21        move second child to first child ( temp int)
 0:21          'pvi' ( temp int)
 0:21          'gl_PatchVerticesIn' ( in int PatchVertices)
 0:22      Sequence
-0:22        mwpe second child to first child ( temp int)
+0:22        move second child to first child ( temp int)
 0:22          'pid' ( temp int)
 0:22          'gl_PrimitiveID' ( in int PrimitiveID)
 0:23      Sequence
-0:23        mwpe second child to first child ( temp int)
+0:23        move second child to first child ( temp int)
 0:23          'iid' ( temp int)
 0:23          'gl_InvocationID' ( in int InvocationID)
-0:25      mwpe second child to first child ( temp 4-component vector of float)
+0:25      move second child to first child ( temp 4-component vector of float)
 0:25        gl_Position: direct index for structure ( out 4-component vector of float Position)
 0:25          indirect index ( temp block{ out 4-component vector of float Position gl_Position})
 0:25            'gl_out' ( out 3-element array of block{ out 4-component vector of float Position gl_Position})
@@ -128,7 +128,7 @@ ERROR: node is still EOpNull!
 0:15    Function Parameters: 
 0:17    Sequence
 0:17      Sequence
-0:17        mwpe second child to first child ( temp 4-component vector of float)
+0:17        move second child to first child ( temp 4-component vector of float)
 0:17          'p' ( temp 4-component vector of float)
 0:17          gl_Position: direct index for structure ( in 4-component vector of float Position)
 0:17            direct index ( temp block{ in 4-component vector of float Position gl_Position,  in float PointSize gl_PointSize,  in 3-element array of float ClipDistance gl_ClipDistance,  in 1-element array of float CullDistance gl_CullDistance})
@@ -138,7 +138,7 @@ ERROR: node is still EOpNull!
 0:17            Constant:
 0:17              0 (const int)
 0:18      Sequence
-0:18        mwpe second child to first child ( temp float)
+0:18        move second child to first child ( temp float)
 0:18          'ps' ( temp float)
 0:18          gl_PointSize: direct index for structure ( in float PointSize)
 0:18            direct index ( temp block{ in 4-component vector of float Position gl_Position,  in float PointSize gl_PointSize,  in 3-element array of float ClipDistance gl_ClipDistance,  in 1-element array of float CullDistance gl_CullDistance})
@@ -148,7 +148,7 @@ ERROR: node is still EOpNull!
 0:18            Constant:
 0:18              1 (const int)
 0:19      Sequence
-0:19        mwpe second child to first child ( temp float)
+0:19        move second child to first child ( temp float)
 0:19          'cd' ( temp float)
 0:19          direct index ( temp float ClipDistance)
 0:19            gl_ClipDistance: direct index for structure ( in 3-element array of float ClipDistance)
@@ -161,18 +161,18 @@ ERROR: node is still EOpNull!
 0:19            Constant:
 0:19              2 (const int)
 0:21      Sequence
-0:21        mwpe second child to first child ( temp int)
+0:21        move second child to first child ( temp int)
 0:21          'pvi' ( temp int)
 0:21          'gl_PatchVerticesIn' ( in int PatchVertices)
 0:22      Sequence
-0:22        mwpe second child to first child ( temp int)
+0:22        move second child to first child ( temp int)
 0:22          'pid' ( temp int)
 0:22          'gl_PrimitiveID' ( in int PrimitiveID)
 0:23      Sequence
-0:23        mwpe second child to first child ( temp int)
+0:23        move second child to first child ( temp int)
 0:23          'iid' ( temp int)
 0:23          'gl_InvocationID' ( in int InvocationID)
-0:25      mwpe second child to first child ( temp 4-component vector of float)
+0:25      move second child to first child ( temp 4-component vector of float)
 0:25        gl_Position: direct index for structure ( out 4-component vector of float Position)
 0:25          indirect index ( temp block{ out 4-component vector of float Position gl_Position})
 0:25            'gl_out' ( out 3-element array of block{ out 4-component vector of float Position gl_Position})

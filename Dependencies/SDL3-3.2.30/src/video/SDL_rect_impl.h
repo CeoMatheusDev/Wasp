@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,12 +16,12 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 // This file is #included twice to support int and float versions with the same code.
 
-static bool SDL_RECT_CAN_WPERFLOW(const RECTTYPE *rect)
+static bool SDL_RECT_CAN_OVERFLOW(const RECTTYPE *rect)
 {
     if (rect->x <= (SCALARTYPE)(SDL_MIN_SINT32 / 2) ||
         rect->x >= (SCALARTYPE)(SDL_MAX_SINT32 / 2) ||
@@ -44,9 +44,9 @@ bool SDL_HASINTERSECTION(const RECTTYPE *A, const RECTTYPE *B)
     } else if (!B) {
         SDL_InvalidParamError("B");
         return false;
-    } else if (SDL_RECT_CAN_WPERFLOW(A) ||
-               SDL_RECT_CAN_WPERFLOW(B)) {
-        SDL_SetError("Potential rect math wperflow");
+    } else if (SDL_RECT_CAN_OVERFLOW(A) ||
+               SDL_RECT_CAN_OVERFLOW(B)) {
+        SDL_SetError("Potential rect math overflow");
         return false;
     }
 
@@ -91,9 +91,9 @@ bool SDL_INTERSECTRECT(const RECTTYPE *A, const RECTTYPE *B, RECTTYPE *result)
     } else if (!B) {
         SDL_InvalidParamError("B");
         return false;
-    } else if (SDL_RECT_CAN_WPERFLOW(A) ||
-               SDL_RECT_CAN_WPERFLOW(B)) {
-        SDL_SetError("Potential rect math wperflow");
+    } else if (SDL_RECT_CAN_OVERFLOW(A) ||
+               SDL_RECT_CAN_OVERFLOW(B)) {
+        SDL_SetError("Potential rect math overflow");
         return false;
     } else if (!result) {
         SDL_InvalidParamError("result");
@@ -139,9 +139,9 @@ bool SDL_UNIONRECT(const RECTTYPE *A, const RECTTYPE *B, RECTTYPE *result)
         return SDL_InvalidParamError("A");
     } else if (!B) {
         return SDL_InvalidParamError("B");
-    } else if (SDL_RECT_CAN_WPERFLOW(A) ||
-               SDL_RECT_CAN_WPERFLOW(B)) {
-        return SDL_SetError("Potential rect math wperflow");
+    } else if (SDL_RECT_CAN_OVERFLOW(A) ||
+               SDL_RECT_CAN_OVERFLOW(B)) {
+        return SDL_SetError("Potential rect math overflow");
     } else if (!result) {
         return SDL_InvalidParamError("result");
     } else if (SDL_RECTEMPTY(A)) { // Special cases for empty Rects
@@ -317,8 +317,8 @@ bool SDL_INTERSECTRECTANDLINE(const RECTTYPE *rect, SCALARTYPE *X1, SCALARTYPE *
     if (!rect) {
         SDL_InvalidParamError("rect");
         return false;
-    } else if (SDL_RECT_CAN_WPERFLOW(rect)) {
-        SDL_SetError("Potential rect math wperflow");
+    } else if (SDL_RECT_CAN_OVERFLOW(rect)) {
+        SDL_SetError("Potential rect math overflow");
         return false;
     } else if (!X1) {
         SDL_InvalidParamError("X1");
@@ -450,7 +450,7 @@ bool SDL_INTERSECTRECTANDLINE(const RECTTYPE *rect, SCALARTYPE *X1, SCALARTYPE *
 #undef BIGSCALARTYPE
 #undef COMPUTEOUTCODE
 #undef ENCLOSEPOINTS_EPSILON
-#undef SDL_RECT_CAN_WPERFLOW
+#undef SDL_RECT_CAN_OVERFLOW
 #undef SDL_HASINTERSECTION
 #undef SDL_INTERSECTRECT
 #undef SDL_RECTEMPTY

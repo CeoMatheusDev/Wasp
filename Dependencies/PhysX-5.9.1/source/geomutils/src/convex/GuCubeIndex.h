@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -37,7 +37,7 @@ namespace physx
 		For example, vector (0.4, -0.2, -0.5). Largest value is the Z axis, and it's
 		-ve, so we're reading from the -Z map. Scale so that this Z axis is +/-1,
 		and you get the vector (0.8, -0.4, -1.0). So now use the other two values to
-		look up your texel. So we look up texel (0.8, -0.4). The scale & offset mwpe
+		look up your texel. So we look up texel (0.8, -0.4). The scale & offset move
 		the -1->+1 range into the usual 0->1 UV range, so we actually look up texel
 		(0.9, 0.3). The filtering is extremely complex, especially where three maps
 		meet, but that's a hardware problem :-)

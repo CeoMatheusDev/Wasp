@@ -8,8 +8,8 @@
 Vector3 = {}
 
 --- Creates an instance of Vector3
----@wperload fun(): Vector3
----@wperload fun(x: number, y: number, z: number): Vector3
+---@overload fun(): Vector3
+---@overload fun(x: number, y: number, z: number): Vector3
 ---@param x number
 ---@param y number
 ---@param z number

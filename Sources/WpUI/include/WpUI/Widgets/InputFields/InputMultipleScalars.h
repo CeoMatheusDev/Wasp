@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -49,7 +49,7 @@ namespace WpUI::Widgets::InputFields
 		}
 
 	protected:
-		void _Draw_Impl() wperride
+		void _Draw_Impl() override
 		{
 			std::array<T, _Size> previousValue = values;
 

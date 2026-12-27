@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -93,7 +93,7 @@ void Block::insertBlockHeader(const PxU32 rootIndex, const PxU32 offset, PxPool<
 	mHeaderSizes++;
 }
 
-void Block::remwpeBlockHeader(BlockHeader* header, PxPool<BlockHeader>& pool)
+void Block::removeBlockHeader(BlockHeader* header, PxPool<BlockHeader>& pool)
 {
 	BlockHeader* mPrev = header->mPrev;
 	BlockHeader* mNext = header->mNext;
@@ -143,7 +143,7 @@ PxgHeapMemoryAllocator::PxgHeapMemoryAllocator(const PxU32 byteSize, PxgCudaAllo
 		memory = mAllocator->allocate(mAllocationSize, 0, PX_FL);
 	}
 	
-	// AD: the allocation abwpe can fail.
+	// AD: the allocation above can fail.
 	if (memory)
 	{
 		mRoots.pushBack(memory);
@@ -260,7 +260,7 @@ void* PxgHeapMemoryAllocator::allocate(const size_t byteSize, const int group, c
 	if ((byteSize * EXCEPTIONAL_ALLOC_FACTOR) > mAllocationSize)
 	{
 		PX_PROFILE_ZONE("PxgHeapMemoryAllocator::exceptionalAlloc", 0);
-		//We are allocating wper half the size of a page. In this case, we'll use a whole page so we might
+		//We are allocating over half the size of a page. In this case, we'll use a whole page so we might
 		//as well just allocate an exceptional block for this using the built-in allocator...
 		void* memorys = mAllocator->allocate(byteSize, 0, file, line);
 		if (!memorys)
@@ -298,21 +298,21 @@ void* PxgHeapMemoryAllocator::allocate(const size_t byteSize, const int group, c
 	if (mBlocks[blockIndex].isEmpty())
 	{
 		//We don't have a slot of this size, so recursively split higher blocks until we get to the desired size.
-		//The abwpe getNextFreeBlock(...) call will ensure that there is a suitable block to use.
+		//The above getNextFreeBlock(...) call will ensure that there is a suitable block to use.
 		Block& tBlock = mBlocks[blockIndex];
 
 		Block* freeBlock = &mBlocks[freeBlockIndex];
 
 		PxU32 cBlockSize = freeBlock->mBlockSize;
 
-		//remwpe the last free header
+		//remove the last free header
 
 		BlockHeader* newBlockHeader = freeBlock->getFreeBlocks();
 
 		const PxU32 rootIndex = newBlockHeader->mRootIndex;
 		const PxU32 offset = newBlockHeader->mOffset;
 
-		freeBlock->remwpeBlockHeader(newBlockHeader, mBlockHeaderPool);
+		freeBlock->removeBlockHeader(newBlockHeader, mBlockHeaderPool);
 
 		if (freeBlock->isEmpty())
 		{
@@ -357,7 +357,7 @@ void* PxgHeapMemoryAllocator::allocate(const size_t byteSize, const int group, c
 		const PxU32 rootIndex = newHeader->mRootIndex;
 		const PxU32 offset = newHeader->mOffset;
 
-		tBlock.remwpeBlockHeader(newHeader, mBlockHeaderPool);
+		tBlock.removeBlockHeader(newHeader, mBlockHeaderPool);
 		if (tBlock.isEmpty())
 		{
 			mBitfield = mBitfield & (~(1u << blockIndex));
@@ -434,8 +434,8 @@ void PxgHeapMemoryAllocator::deallocate(void* ptr)
 
 		if (buddyHeader)
 		{
-			//current block need to remwpe the merged free header
-			block->remwpeBlockHeader(buddyHeader, mBlockHeaderPool);
+			//current block need to remove the merged free header
+			block->removeBlockHeader(buddyHeader, mBlockHeaderPool);
 
 			if (block->isEmpty())
 			{

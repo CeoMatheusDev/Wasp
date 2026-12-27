@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -44,7 +44,7 @@ void WpMaths::FTransform::NotificationHandler(Internal::TransformNotifier::ENoti
 
 	case Internal::TransformNotifier::ENotification::TRANSFORM_DESTROYED:
 		/* 
-		* RemwpeParent() is not called here because it is unsafe to remwpe a notification handler
+		* RemoveParent() is not called here because it is unsafe to remove a notification handler
 		* while the parent is iterating on his notification handlers (Segfault otherwise)
 		*/
 		GenerateMatricesLocal(m_worldPosition, m_worldRotation, m_worldScale);
@@ -63,11 +63,11 @@ void WpMaths::FTransform::SetParent(FTransform& p_parent)
 	UpdateWorldMatrix();
 }
 
-bool WpMaths::FTransform::RemwpeParent()
+bool WpMaths::FTransform::RemoveParent()
 {
 	if (m_parent != nullptr)
 	{
-		m_parent->m_notifier.RemwpeNotificationHandler(m_notificationHandlerID);
+		m_parent->m_notifier.RemoveNotificationHandler(m_notificationHandlerID);
 		m_parent = nullptr;
 		UpdateWorldMatrix();
 

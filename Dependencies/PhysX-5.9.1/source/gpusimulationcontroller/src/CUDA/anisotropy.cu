@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -112,7 +112,7 @@ __device__ inline V Clamp(const V& a, const T s, const T t) {
 //	smoothedPositions[origIdx] = make_float4(xi.x, xi.y, xi.z, xi4.w);
 //}
 
-// Smooths particle positions in a fluid by mwping them closer to the weighted
+// Smooths particle positions in a fluid by moving them closer to the weighted
 // average position of their local neighborhood
 extern "C" __global__ void smoothPositionsLaunch(PxGpuParticleSystem* particleSystems, const PxU32 id, PxSmoothedPositionData* smoothingDataPerParticleSystem)
 {
@@ -188,7 +188,7 @@ extern "C" __global__ void smoothPositionsLaunch(PxGpuParticleSystem* particleSy
 	smoothPosOrig[origIdx] = make_float4(xi.x, xi.y, xi.z, xi4.w);
 }
 
-// Calculates Eigen-decomposition of the particle cwpariance matrix according
+// Calculates Eigen-decomposition of the particle covariance matrix according
 // to "Reconstructing Surfaces of Particle-Based Fluids Using Anisotropic Kernels"
 extern "C" __global__ void calculateAnisotropyLaunch(PxGpuParticleSystem* particleSystems, const PxU32 id, PxAnisotropyData* anisotropyDataPerParticleSystem)
 {
@@ -305,7 +305,7 @@ extern "C" __global__ void calculateAnisotropyLaunch(PxGpuParticleSystem* partic
 	float invWs = 1.f / ws;
 	xs *= invWs;
 
-	PxMat33 cwpariance(PxVec3(0.0f), PxVec3(0.0f), PxVec3(0.0f));
+	PxMat33 covariance(PxVec3(0.0f), PxVec3(0.0f), PxVec3(0.0f));
 
 	offset = p;
 
@@ -323,7 +323,7 @@ extern "C" __global__ void calculateAnisotropyLaunch(PxGpuParticleSystem* partic
 		offset += numParticles;
 	}
 
-	// use weighted average position to calculate the cwpariance matrix
+	// use weighted average position to calculate the covariance matrix
 	for (PxU32 i = 0; i < contactCount; ++i, offset += numParticles)
 	{
 		const PxVec4 xj4 = xj4Next;
@@ -351,24 +351,24 @@ extern "C" __global__ void calculateAnisotropyLaunch(PxGpuParticleSystem* partic
 			{
 				const PxReal w = Wa(sqrtf(dsq), particleSystem.mCommonData.mParticleContactDistanceInv);
 				const PxVec3 xjs = xj - xs;
-				cwpariance += PxMat33::outer(w*xjs, xjs);
+				covariance += PxMat33::outer(w*xjs, xjs);
 			}
 		}
 	}
 
-	cwpariance *= invWs;
+	covariance *= invWs;
 
 	//calculate the eigen decomposition
 	PxMat33 r;
-	eigenDecomposition(cwpariance, r);
+	eigenDecomposition(covariance, r);
 
-	//sanitize the eigen values (diagonal of cwpariance matrix)
-	cwpariance[0][0] = max(cwpariance[0][0], 0.f);
-	cwpariance[1][1] = max(cwpariance[1][1], 0.f);
-	cwpariance[2][2] = max(cwpariance[2][2], 0.f);
+	//sanitize the eigen values (diagonal of covariance matrix)
+	covariance[0][0] = max(covariance[0][0], 0.f);
+	covariance[1][1] = max(covariance[1][1], 0.f);
+	covariance[2][2] = max(covariance[2][2], 0.f);
 
-	PxVec3 lambda(sqrtf(cwpariance[0][0]), sqrtf(cwpariance[1][1]), sqrtf(cwpariance[2][2]));
-	//PxVec3 lambda(cwpariance[0][0], cwpariance[1][1], cwpariance[2][2]);
+	PxVec3 lambda(sqrtf(covariance[0][0]), sqrtf(covariance[1][1]), sqrtf(covariance[2][2]));
+	//PxVec3 lambda(covariance[0][0], covariance[1][1], covariance[2][2]);
 
 	const float ks = anisotropyData.mAnisotropy;
 	const float kmin = anisotropyData.mAnisotropyMin * particleSystem.mCommonData.mParticleContactDistance;
@@ -467,7 +467,7 @@ extern "C" __global__ __launch_bounds__(256, 1)  void anisotropyKernel(const flo
 	float invWs = 1.f / ws;
 	xs *= invWs;
 
-	PxMat33 cwpariance(PxVec3(0.0f), PxVec3(0.0f), PxVec3(0.0f));
+	PxMat33 covariance(PxVec3(0.0f), PxVec3(0.0f), PxVec3(0.0f));
 
 
 	for (int z = -1; z <= 1; z++)
@@ -497,7 +497,7 @@ extern "C" __global__ __launch_bounds__(256, 1)  void anisotropyKernel(const flo
 					{
 						const PxReal w = Wa(sqrtf(dsq), particleContactDistanceInv);
 						const PxVec3 xjs = xj - xs;
-						cwpariance += PxMat33::outer(w*xjs, xjs);
+						covariance += PxMat33::outer(w*xjs, xjs);
 					}
 				}
 			}
@@ -505,19 +505,19 @@ extern "C" __global__ __launch_bounds__(256, 1)  void anisotropyKernel(const flo
 	}
 
 
-	cwpariance *= invWs;
+	covariance *= invWs;
 
 	//calculate the eigen decomposition
 	PxMat33 r;
-	eigenDecomposition(cwpariance, r);
+	eigenDecomposition(covariance, r);
 
-	//sanitize the eigen values (diagonal of cwpariance matrix)
-	cwpariance[0][0] = max(cwpariance[0][0], 0.f);
-	cwpariance[1][1] = max(cwpariance[1][1], 0.f);
-	cwpariance[2][2] = max(cwpariance[2][2], 0.f);
+	//sanitize the eigen values (diagonal of covariance matrix)
+	covariance[0][0] = max(covariance[0][0], 0.f);
+	covariance[1][1] = max(covariance[1][1], 0.f);
+	covariance[2][2] = max(covariance[2][2], 0.f);
 
-	PxVec3 lambda(sqrtf(cwpariance[0][0]), sqrtf(cwpariance[1][1]), sqrtf(cwpariance[2][2]));
-	//PxVec3 lambda(cwpariance[0][0], cwpariance[1][1], cwpariance[2][2]);
+	PxVec3 lambda(sqrtf(covariance[0][0]), sqrtf(covariance[1][1]), sqrtf(covariance[2][2]));
+	//PxVec3 lambda(covariance[0][0], covariance[1][1], covariance[2][2]);
 
 	const float ks = anisotropy;
 	const float kmin = anisotropyMin * particleContactDistance;

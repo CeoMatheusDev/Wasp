@@ -9,8 +9,8 @@
 Vector4 = {}
 
 --- Creates an instance of Vector4
----@wperload fun(): Vector4
----@wperload fun(x: number, y: number, z: number, w: number): Vector4
+---@overload fun(): Vector4
+---@overload fun(x: number, y: number, z: number, w: number): Vector4
 ---@param x number
 ---@param y number
 ---@param z number

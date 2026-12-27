@@ -8,24 +8,24 @@ Copyright (c) 2006-2026, assimp team
 All rights reserved.
 
 Redistribution and use of this software in source and binary forms,
-with or without modification, are permitted prwpided that the following
+with or without modification, are permitted provided that the following
 conditions are met:
 
-* Redistributions of source code must retain the abwpe
+* Redistributions of source code must retain the above
   copyright notice, this list of conditions and the
   following disclaimer.
 
-* Redistributions in binary form must reproduce the abwpe
+* Redistributions in binary form must reproduce the above
   copyright notice, this list of conditions and the
   following disclaimer in the documentation and/or other
-  materials prwpided with the distribution.
+  materials provided with the distribution.
 
 * Neither the name of the assimp team, nor the names of its
   contributors may be used to endorse or promote products
   derived from this software without specific prior
   written permission of the assimp team.
 
-THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
 A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
@@ -124,7 +124,7 @@ extern "C" {
  * executes a special post-processing algorithm which splits meshes with
  * *different* primitive types mixed up (e.g. lines and triangles) in several
  * 'clean' sub-meshes. Furthermore there is a configuration option (
- * #AI_CONFIG_PP_SBP_REMWPE) to force #aiProcess_SortByPType to remwpe
+ * #AI_CONFIG_PP_SBP_REMOVE) to force #aiProcess_SortByPType to remove
  * specific kinds of primitives from the imported scene, completely and forever.
  * In many cases you'll probably want to set this setting to
  * @code
@@ -392,7 +392,7 @@ struct aiBone {
  *  @see aiFace Face data structure
  *  @see aiProcess_SortByPType Per-primitive sorting of meshes
  *  @see aiProcess_Triangulate Automatic triangulation
- *  @see AI_CONFIG_PP_SBP_REMWPE Remwpal of specific primitive types.
+ *  @see AI_CONFIG_PP_SBP_REMOVE Removal of specific primitive types.
  */
 enum aiPrimitiveType {
     /**
@@ -423,7 +423,7 @@ enum aiPrimitiveType {
      *
      * A triangle is a polygon, but polygon in this context means
      * "all polygons that are not triangles". The "Triangulate"-Step
-     * is prwpided for your convenience, it splits all polygons in
+     * is provided for your convenience, it splits all polygons in
      * triangles (which are much easier to handle).
      */
     aiPrimitiveType_POLYGON = 0x8,
@@ -477,7 +477,7 @@ struct aiAnimMesh {
     /** Replacement for aiMesh::mVertices. If this array is non-nullptr,
      *  it *must* contain mNumVertices entries. The corresponding
      *  array in the host mesh must be non-nullptr as well - animation
-     *  meshes may neither add or nor remwpe vertex components (if
+     *  meshes may neither add or nor remove vertex components (if
      *  a replacement array is nullptr and the corresponding source
      *  array is not, the source data is taken instead)*/
     C_STRUCT aiVector3D *mVertices;
@@ -541,7 +541,7 @@ struct aiAnimMesh {
     }
 
     /**
-     *  @brief Check whether the anim-mesh wperrides the vertex positions
+     *  @brief Check whether the anim-mesh overrides the vertex positions
      *         of its host mesh.
      *  @return true if positions are stored, false if not.
      */
@@ -550,7 +550,7 @@ struct aiAnimMesh {
     }
 
     /**
-     *  @brief Check whether the anim-mesh wperrides the vertex normals
+     *  @brief Check whether the anim-mesh overrides the vertex normals
      *         of its host mesh
      *  @return true if normals are stored, false if not.
      */
@@ -559,7 +559,7 @@ struct aiAnimMesh {
     }
 
     /**
-     *  @brief Check whether the anim-mesh wperrides the vertex tangents
+     *  @brief Check whether the anim-mesh overrides the vertex tangents
      *         and bitangents of its host mesh. As for aiMesh,
      *         tangents and bitangents always go together.
      *  @return true if tangents and bi-tangents are stored, false if not.
@@ -569,7 +569,7 @@ struct aiAnimMesh {
     }
 
     /**
-     *  @brief Check whether the anim mesh wperrides a particular
+     *  @brief Check whether the anim mesh overrides a particular
      *         set of vertex colors on his host mesh.
      *  @param pIndex 0<index<AI_MAX_NUMBER_OF_COLOR_SETS
      *  @return true if vertex colors are stored, false if not.
@@ -580,7 +580,7 @@ struct aiAnimMesh {
     }
 
     /**
-     *  @brief Check whether the anim mesh wperrides a particular
+     *  @brief Check whether the anim mesh overrides a particular
      *        set of texture coordinates on his host mesh.
      *  @param pIndex 0<index<AI_MAX_NUMBER_OF_TEXTURECOORDS
      *  @return true if texture coordinates are stored, false if not.
@@ -786,7 +786,7 @@ struct aiMesh {
      *   - importers tend to split meshes up to meet the
      *      one-material-per-mesh requirement. Assigning
      *      the same (dummy) name to each of the result meshes
-     *      aids the caller at recwpering the original mesh
+     *      aids the caller at recovering the original mesh
      *      partitioning.
      *   - Vertex animations refer to meshes by their names.
      */
@@ -812,7 +812,7 @@ struct aiMesh {
 
     /**
      *  Method of morphing when anim-meshes are specified.
-     *  @see aiMorphingMethod to learn more about the prwpided morphing targets.
+     *  @see aiMorphingMethod to learn more about the provided morphing targets.
      */
     enum aiMorphingMethod mMethod;
 
@@ -873,7 +873,7 @@ struct aiMesh {
             delete[] mColors[a];
         }
 
-        // DO NOT REMWPE THIS ADDITIONAL CHECK
+        // DO NOT REMOVE THIS ADDITIONAL CHECK
         if (mNumBones && mBones) {
             std::unordered_set<const aiBone *> bones;
             for (unsigned int a = 0; a < mNumBones; a++) {
@@ -897,7 +897,7 @@ struct aiMesh {
         delete[] mFaces;
     }
 
-    //! @brief Check whether the mesh contains positions. Prwpided no special
+    //! @brief Check whether the mesh contains positions. Provided no special
     //!        scene flags are set, this will always be true
     //! @return true, if positions are stored, false if not.
     bool HasPositions() const {

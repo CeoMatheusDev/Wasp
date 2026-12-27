@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -17,9 +17,9 @@ namespace physx
 	/**
 	\brief Geometry-level query flags.
 
-	\see PxScene::raycast PxScene::wperlap PxScene::sweep PxBVH::raycast PxBVH::wperlap PxBVH::sweep PxGeometryQuery::raycast PxGeometryQuery::wperlap PxGeometryQuery::sweep
+	\see PxScene::raycast PxScene::overlap PxScene::sweep PxBVH::raycast PxBVH::overlap PxBVH::sweep PxGeometryQuery::raycast PxGeometryQuery::overlap PxGeometryQuery::sweep
 	\see PxGeometryQuery::computePenetration PxGeometryQuery::pointDistance PxGeometryQuery::computeGeomBounds
-	\see PxMeshQuery::findWperlapTriangleMesh PxMeshQuery::findWperlapHeightField PxMeshQuery::sweep
+	\see PxMeshQuery::findOverlapTriangleMesh PxMeshQuery::findOverlapHeightField PxMeshQuery::sweep
 	*/
 	struct PxGeometryQueryFlag
 	{

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -43,29 +43,29 @@ class PxgCudaBroadPhaseSap : public Bp::BroadPhase
 
 												~PxgCudaBroadPhaseSap();
 	// Bp::BroadPhase
-	virtual			PxBroadPhaseType::Enum		getType()				const		PX_WPERRIDE	{ return PxBroadPhaseType::eGPU; }
-	virtual			void						release()	PX_WPERRIDE;
-	virtual			void						update(PxcScratchAllocator* scratchAllocator, const Bp::BroadPhaseUpdateData& updateData, PxBaseTask* continuation)	PX_WPERRIDE;
-	virtual			void						preBroadPhase(const Bp::BroadPhaseUpdateData& updateData)	PX_WPERRIDE;
-	virtual			void						fetchBroadPhaseResults()			PX_WPERRIDE;
+	virtual			PxBroadPhaseType::Enum		getType()				const		PX_OVERRIDE	{ return PxBroadPhaseType::eGPU; }
+	virtual			void						release()	PX_OVERRIDE;
+	virtual			void						update(PxcScratchAllocator* scratchAllocator, const Bp::BroadPhaseUpdateData& updateData, PxBaseTask* continuation)	PX_OVERRIDE;
+	virtual			void						preBroadPhase(const Bp::BroadPhaseUpdateData& updateData)	PX_OVERRIDE;
+	virtual			void						fetchBroadPhaseResults()			PX_OVERRIDE;
 
-	virtual			const Bp::BroadPhasePair*	getCreatedPairs(PxU32& nbCreatedPairs)		const 		PX_WPERRIDE
+	virtual			const Bp::BroadPhasePair*	getCreatedPairs(PxU32& nbCreatedPairs)		const 		PX_OVERRIDE
 												{
 													nbCreatedPairs = mFoundActorPairsMapped.size();
 													return reinterpret_cast<const Bp::BroadPhasePair*>(mFoundActorPairsMapped.begin());
 												}
 
-	virtual			const Bp::BroadPhasePair*	getDeletedPairs(PxU32& nbDeletedPairs)		const 		PX_WPERRIDE
+	virtual			const Bp::BroadPhasePair*	getDeletedPairs(PxU32& nbDeletedPairs)		const 		PX_OVERRIDE
 												{
 													nbDeletedPairs = mLostActorPairsMapped.size();
 													return reinterpret_cast<const Bp::BroadPhasePair*>(mLostActorPairsMapped.begin());
 												}
 
-	virtual			void						freeBuffers()						PX_WPERRIDE;
+	virtual			void						freeBuffers()						PX_OVERRIDE;
 	// PT: TODO: shift origin for GPU BP?
-	virtual			void						shiftOrigin(const PxVec3& /*shift*/, const PxBounds3* /*boundsArray*/, const PxReal* /*contactDistances*/) PX_WPERRIDE	{}
+	virtual			void						shiftOrigin(const PxVec3& /*shift*/, const PxBounds3* /*boundsArray*/, const PxReal* /*contactDistances*/) PX_OVERRIDE	{}
 #if PX_CHECKED
-	virtual			Bp::BroadPhaseUpdateError::Enum	isValid(const Bp::BroadPhaseUpdateData&) const PX_WPERRIDE				{ return Bp::BroadPhaseUpdateError::eNO_ERROR; }
+	virtual			Bp::BroadPhaseUpdateError::Enum	isValid(const Bp::BroadPhaseUpdateData&) const PX_OVERRIDE				{ return Bp::BroadPhaseUpdateError::eNO_ERROR; }
 #endif
 	//~Bp::BroadPhase
 
@@ -99,8 +99,8 @@ class PxgCudaBroadPhaseSap : public Bp::BroadPhase
 					void						releaseGpuStreamsAndEvents();
 
 					void						translateAABBsKernel();
-					void						markRemwpedPairsKernel();
-					void						markRemwpedPairsProjectionsKernel();
+					void						markRemovedPairsKernel();
+					void						markRemovedPairsProjectionsKernel();
 					void						markUpdatedPairsKernel();
 					void						markCreatedPairsKernel();
 
@@ -131,7 +131,7 @@ class PxgCudaBroadPhaseSap : public Bp::BroadPhase
 					// PT: from PxgBroadPhaseSap
 					PxU32							mNumOfBoxes;		//total number of boxes in the scene
 					PxU32							mUpdateData_CreatedHandleSize;
-					PxU32							mUpdateData_RemwpedHandleSize;
+					PxU32							mUpdateData_RemovedHandleSize;
 #ifdef SUPPORT_UPDATE_HANDLES_ARRAY_FOR_GPU
 					PxU32							mUpdateData_UpdatedHandleSize;
 #endif
@@ -143,7 +143,7 @@ class PxgCudaBroadPhaseSap : public Bp::BroadPhase
 					PxCudaContext*					mCudaContext;
 
 					PxgTypedCudaBuffer<PxU32>       mCreatedHandlesBuf;
-					PxgTypedCudaBuffer<PxU32>       mRemwpedHandlesBuf;
+					PxgTypedCudaBuffer<PxU32>       mRemovedHandlesBuf;
 #ifdef SUPPORT_UPDATE_HANDLES_ARRAY_FOR_GPU
 					PxgTypedCudaBuffer<PxU32>       mUpdatedHandlesBuf;
 #endif
@@ -183,11 +183,11 @@ class PxgCudaBroadPhaseSap : public Bp::BroadPhase
 					PxgTypedCudaBuffer<int>     mOrderedActiveRegionHandlesTotalBuf;
 					PxgTypedCudaBuffer<int>     mOrderedStartRegionHandlesTotalBuf;
 	
-					PxgTypedCudaBuffer<regionWperlapType>	mWperlapChecksRegionBuf;
-					PxgTypedCudaBuffer<regionWperlapType>	mBlockWperlapChecksRegionBuf;
-					regionWperlapType						mWperlapChecksTotalRegion;
+					PxgTypedCudaBuffer<regionOverlapType>	mOverlapChecksRegionBuf;
+					PxgTypedCudaBuffer<regionOverlapType>	mBlockOverlapChecksRegionBuf;
+					regionOverlapType						mOverlapChecksTotalRegion;
 	
-					PxgTypedCudaBuffer<PxgHandleRegion>  mWperlapChecksHandleRegionBuf;
+					PxgTypedCudaBuffer<PxgHandleRegion>  mOverlapChecksHandleRegionBuf;
 	
 					PxgCudaBufferN<3>           mIncrementalComparisons;
 					PxgCudaBufferN<3>           mIncrementalBlockComparisons;

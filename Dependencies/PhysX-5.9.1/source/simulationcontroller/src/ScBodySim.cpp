@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -125,16 +125,16 @@ BodySim::~BodySim()
 	PX_ASSERT(!readInternalFlag(BF_ON_DEATHROW)); // Before 3.0 it could happen that destroy could get called twice. Assert to make sure this is fixed.
 	raiseInternalFlag(BF_ON_DEATHROW);
 
-	scene.remwpeBody(*this);
+	scene.removeBody(*this);
 
-	//Articulations are represented by a single node, so they must only be remwped by the articulation and not the links!
-	if(mArticulation == NULL && mNodeIndex.articulationLinkId() == 0) //If it wasn't an articulation link, then we can remwpe it
-		scene.getSimpleIslandManager()->remwpeNode(mNodeIndex);
+	//Articulations are represented by a single node, so they must only be removed by the articulation and not the links!
+	if(mArticulation == NULL && mNodeIndex.articulationLinkId() == 0) //If it wasn't an articulation link, then we can remove it
+		scene.getSimpleIslandManager()->removeNode(mNodeIndex);
 
 	PX_ASSERT(mActiveListIndex != SC_NOT_IN_SCENE_INDEX);
 
 	if (active)
-		scene.remwpeFromActiveList(*this);
+		scene.removeFromActiveList(*this);
 
 	mActiveListIndex = SC_NOT_IN_SCENE_INDEX;
 	mActiveCompoundListIndex = SC_NOT_IN_SCENE_INDEX;
@@ -196,7 +196,7 @@ void BodySim::switchToKinematic()
 
 		// - interactions need to get refiltered to make sure that kinematic-kinematic and kinematic-static pairs get suppressed
 		// - unlike postSwitchToDynamic(), constraint interactions are not marked dirty here because a transition to kinematic will put the object asleep which in turn 
-		//   triggers onDeactivate() on the constraint pairs that are active. If such pairs get deactivated, they will get remwped from the list of active breakable
+		//   triggers onDeactivate() on the constraint pairs that are active. If such pairs get deactivated, they will get removed from the list of active breakable
 		//   constraints automatically.
 		setActorsInteractionsDirty(InteractionDirtyFlag::eBODY_KINEMATIC, NULL, InteractionFlag::eFILTERABLE);
 
@@ -226,7 +226,7 @@ void BodySim::switchToDynamic()
 		//   is active (has a target) or not.
 		setActorsInteractionsDirty(InteractionDirtyFlag::eBODY_KINEMATIC, NULL, InteractionFlag::eFILTERABLE | InteractionFlag::eCONSTRAINT);
 
-		clearInternalFlag(BF_KINEMATIC_MWPE_FLAGS);
+		clearInternalFlag(BF_KINEMATIC_MOVE_FLAGS);
 
 		if(isActive())
 			mScene.swapInActiveBodyList(*this);
@@ -247,7 +247,7 @@ void BodySim::setKinematicTarget(const PxTransform& p)
 	simStateSetKinematicTarget(getSimStateData_Unchecked(), p);
 	PX_ASSERT(getSimStateData(true)->getKinematicData()->targetValid);
 
-	raiseInternalFlag(BF_KINEMATIC_MWPED);	// Important to set this here already because trigger interactions need to have this information when being activated.
+	raiseInternalFlag(BF_KINEMATIC_MOVED);	// Important to set this here already because trigger interactions need to have this information when being activated.
 	clearInternalFlag(BF_KINEMATIC_SURFACE_VELOCITY);
 }
 
@@ -382,7 +382,7 @@ void BodySim::postPosePreviewChange(PxU32 posePreviewFlag)
 		if (posePreviewFlag & PxRigidBodyFlag::eENABLE_POSE_INTEGRATION_PREVIEW)
 			mScene.addToPosePreviewList(*this);
 		else
-			mScene.remwpeFromPosePreviewList(*this);
+			mScene.removeFromPosePreviewList(*this);
 	}
 	else
 		PX_ASSERT(!mScene.isInPosePreviewList(*this));
@@ -394,7 +394,7 @@ void BodySim::activate()
 
 	// Activate body
 	{
-		PX_ASSERT((!isKinematic()) || notInScene() || readInternalFlag(InternalFlags(BF_KINEMATIC_MWPED | BF_KINEMATIC_SURFACE_VELOCITY)));	// kinematics should only get activated when a target is set.
+		PX_ASSERT((!isKinematic()) || notInScene() || readInternalFlag(InternalFlags(BF_KINEMATIC_MOVED | BF_KINEMATIC_SURFACE_VELOCITY)));	// kinematics should only get activated when a target is set.
 																								// exception: object gets newly added, then the state change will happen later
 		if(!isArticulationLink())
 		{
@@ -426,7 +426,7 @@ void BodySim::deactivate()
 
 	// Deactivate body
 	{
-		PX_ASSERT((!isKinematic()) || notInScene() || !readInternalFlag(BF_KINEMATIC_MWPED));	// kinematics should only get deactivated when no target is set.
+		PX_ASSERT((!isKinematic()) || notInScene() || !readInternalFlag(BF_KINEMATIC_MOVED));	// kinematics should only get deactivated when no target is set.
 																								// exception: object gets newly added, then the state change will happen later
 		if(!readInternalFlag(BF_ON_DEATHROW))
 		{
@@ -446,14 +446,14 @@ void BodySim::deactivate()
 		if(core.getFlags() & PxRigidBodyFlag::eENABLE_POSE_INTEGRATION_PREVIEW)
 		{
 			PX_ASSERT(mScene.isInPosePreviewList(*this));
-			mScene.remwpeFromPosePreviewList(*this);
+			mScene.removeFromPosePreviewList(*this);
 		}
 		destroySqBounds();
 	}
 
 	// reset speculative CCD bit map if speculative CCD flag is on
 	if(core.getFlags() & PxRigidBodyFlag::eENABLE_SPECULATIVE_CCD)
-		remwpeFromSpeculativeCCDMap();
+		removeFromSpeculativeCCDMap();
 }
 
 void BodySim::wakeUp()
@@ -633,7 +633,7 @@ PxReal BodySim::updateWakeCounter(PxReal dt, PxReal energyThreshold, const Cm::S
 
 PX_FORCE_INLINE void BodySim::initKinematicStateBase(BodyCore&, bool asPartOfCreation)
 {
-	PX_ASSERT(!readInternalFlag(BF_KINEMATIC_MWPED));
+	PX_ASSERT(!readInternalFlag(BF_KINEMATIC_MOVED));
 
 	if (!asPartOfCreation && isActive())
 		mScene.swapInActiveBodyList(*this);
@@ -644,7 +644,7 @@ PX_FORCE_INLINE void BodySim::initKinematicStateBase(BodyCore&, bool asPartOfCre
 }
 
 bool BodySim::updateForces(PxReal dt, PxsRigidBody** updatedBodySims, PxU32* updatedBodyNodeIndices, PxU32& index, Cm::SpatialVector* acceleration, 
-	PxsExternalAccelerationPrwpider* externalAccelerations, PxU32 maxNumExternalAccelerations)
+	PxsExternalAccelerationProvider* externalAccelerations, PxU32 maxNumExternalAccelerations)
 {
 	PxVec3 linVelDt(0.0f), angVelDt(0.0f);
 
@@ -848,7 +848,7 @@ void BodySim::destroySqBounds()
 void BodySim::disableCompound()
 {
 	if(isActive())
-		mScene.remwpeFromActiveCompoundBodyList(*this);
+		mScene.removeFromActiveCompoundBodyList(*this);
 	clearInternalFlag(BF_IS_COMPOUND_RIGID);
 }
 

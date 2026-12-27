@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -97,7 +97,7 @@ static void solve1D(const PxSolverConstraintDesc& desc)
 		//vn is the accumulated change to the normal velocity as of the start of the current solver iteration
 		//deltaV is the change to apply at the current solver iteration.
 		//J*deltaV + vn0 + vni + b - vT = 0	 (1)
-		//We are looking for lambda that prwpides the constraint force Fc = lambda * J^T.
+		//We are looking for lambda that provides the constraint force Fc = lambda * J^T.
 		//In terms of impulse: dt * lambda * J^T
 		//Given the impulse, deltaV = M^-1 * impulse = M^-1 * dt * lambda * J^T
 		//= dt * lambda * M^-1 * J^T
@@ -137,7 +137,7 @@ static void solve1D(const PxSolverConstraintDesc& desc)
 		//deltaAngMomocity1 = I1^(-1/2) * J.angular1 * deltaF = cangVel0 * deltaF
 		//Note that we use I0^(-1/2) to accmumulate deltaAngMomocity0 instead of using I0^(-1) to accumulate deltaAngularVelocity.
 		//This means that deltaAngMomocity = I^(1/2)*deltaAngVelocity
-		//Add deltaLinVelocity0, deltaAngMomocity0 etc to the running total for all passes wper all constraints.
+		//Add deltaLinVelocity0, deltaAngMomocity0 etc to the running total for all passes over all constraints.
 		FStore(clampedForce, &c.appliedForce);
 		linVel0 = V3ScaleAdd(clinVel0, FMul(deltaF, invMass0), linVel0);			
 		linVel1 = V3NegScaleSub(clinVel1, FMul(deltaF, invMass1), linVel1);
@@ -485,7 +485,7 @@ void concludeContact(const PxSolverConstraintDesc& desc)
 			c->biasedErr = c->unbiasedErr;
 		}
 
-		cPtr += sizeof(PxF32) * ((numNormalConstr + 3) & (~3)); //Jump wper force buffers
+		cPtr += sizeof(PxF32) * ((numNormalConstr + 3) & (~3)); //Jump over force buffers
 
 		const PxU32 frictionStride = hdr->type == DY_SC_TYPE_EXT_CONTACT ? sizeof(SolverContactFrictionExt)
 																		  : sizeof(SolverContactFriction);
@@ -954,7 +954,7 @@ FloatV solveExtContacts(const SolverContactPointExt* PX_RESTRICT contacts, PxU32
 		const FloatV biasedErr = c.getBiasedErr();//FNeg(scaledBias);
 
 		// still lots to do here: using loop pipelining we can interweave this code with the
-		// abwpe - the code here has a lot of stalls that we would thereby eliminate
+		// above - the code here has a lot of stalls that we would thereby eliminate
 
 		const FloatV _deltaF = FMax(FNegScaleSub(normalVel, velMultiplier, biasedErr), FNeg(appliedForce));
 		const FloatV newForce = FMin(FAdd(FMul(c.getImpulseMultiplier(), appliedForce), _deltaF), c.getMaxImpulse());
@@ -991,7 +991,7 @@ FloatV solveExtContacts(const SolverContactPointExt* PX_RESTRICT contacts, PxU32
 void solveExtContact(const PxSolverConstraintDesc& desc, Vec3V& linVel0, Vec3V& linVel1, Vec3V& angVel0, Vec3V& angVel1,
 	Vec3V& linImpulse0, Vec3V& linImpulse1, Vec3V& angImpulse0, Vec3V& angImpulse1, bool doFriction)
 {
-	const PxU8* PX_RESTRICT last = desc.constraint + desc.constraintLengthWper16 * 16;
+	const PxU8* PX_RESTRICT last = desc.constraint + desc.constraintLengthOver16 * 16;
 
 	//hopefully pointer aliasing doesn't bite.
 	PxU8* PX_RESTRICT currPtr = desc.constraint;

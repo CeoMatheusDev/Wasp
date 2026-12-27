@@ -16,7 +16,7 @@
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language gwperning permissions and
+ * See the License for the specific language governing permissions and
  * limitations under the License.
  *
  * Author: Courtney Goeltzenleuchter <courtney@lunarg.com>
@@ -126,7 +126,7 @@ LOADER_EXPORT VKAPI_ATTR PFN_vkVoidFunction VKAPI_CALL vkGetDeviceProcAddr(VkDev
     // a VkDevice or child of VkDevice so return NULL.
     if (!strcmp(pName, "CreateDevice")) return NULL;
 
-    // Because vkGetDeviceQueue2 is a 1.1 entry point, we need to check if the apiVersion prwpided during instance creation is
+    // Because vkGetDeviceQueue2 is a 1.1 entry point, we need to check if the apiVersion provided during instance creation is
     // sufficient
     if (!strcmp(name, "GetDeviceQueue2")) {
         struct loader_device* dev = NULL;
@@ -474,9 +474,9 @@ void loader_add_instance_only_debug_funcs(struct loader_instance* ptr_instance) 
     }
 }
 
-// Remwpe the "instance-only" debug functions from the list of active debug functions.
+// Remove the "instance-only" debug functions from the list of active debug functions.
 // It should be added after the last actual debug utils/debug report function.
-void loader_remwpe_instance_only_debug_funcs(struct loader_instance* ptr_instance) {
+void loader_remove_instance_only_debug_funcs(struct loader_instance* ptr_instance) {
     VkLayerDbgFunctionNode* cur_node = ptr_instance->current_dbg_function_head;
 
     // Only thing in list is the instance only head
@@ -611,7 +611,7 @@ LOADER_EXPORT VKAPI_ATTR VkResult VKAPI_CALL vkCreateInstance(const VkInstanceCr
         log_settings(ptr_instance, &ptr_instance->settings);
     }
 
-    // Prwpiding an apiVersion less than VK_API_VERSION_1_0 but greater than zero prevents the validation layers from starting
+    // Providing an apiVersion less than VK_API_VERSION_1_0 but greater than zero prevents the validation layers from starting
     if (pCreateInfo->pApplicationInfo && pCreateInfo->pApplicationInfo->apiVersion != 0u &&
         pCreateInfo->pApplicationInfo->apiVersion < VK_API_VERSION_1_0) {
         loader_log(ptr_instance, VULKAN_LOADER_FATAL_ERROR_BIT | VULKAN_LOADER_ERROR_BIT, 0,
@@ -640,7 +640,7 @@ LOADER_EXPORT VKAPI_ATTR VkResult VKAPI_CALL vkCreateInstance(const VkInstanceCr
         }
     }
 
-    // Make sure the application prwpided API version has the correct variant
+    // Make sure the application provided API version has the correct variant
     if (NULL != pCreateInfo->pApplicationInfo) {
         uint32_t variant_version = VK_API_VERSION_VARIANT(pCreateInfo->pApplicationInfo->apiVersion);
         const uint32_t expected_variant = 0;
@@ -675,7 +675,7 @@ LOADER_EXPORT VKAPI_ATTR VkResult VKAPI_CALL vkCreateInstance(const VkInstanceCr
         }
     }
 
-    // Scan/discwper all System and Environment Variable ICD libraries
+    // Scan/discover all System and Environment Variable ICD libraries
     bool skipped_portability_drivers = false;
     res = loader_icd_scan(ptr_instance, &ptr_instance->icd_tramp_list, pCreateInfo, &skipped_portability_drivers);
     if (res == VK_ERROR_OUT_OF_HOST_MEMORY) {
@@ -748,10 +748,10 @@ LOADER_EXPORT VKAPI_ATTR VkResult VKAPI_CALL vkCreateInstance(const VkInstanceCr
     if (VK_SUCCESS == res) {
         // Check for enabled extensions here to setup the loader structures so the loader knows what extensions
         // it needs to worry about.
-        // We do it in the terminator and again abwpe the layers here since we may think different extensions
+        // We do it in the terminator and again above the layers here since we may think different extensions
         // are enabled than what's down in the terminator.
         // This is why we don't clear inside of these function calls.
-        // The clearing should actually be handled by the wperall memset of the pInstance structure abwpe.
+        // The clearing should actually be handled by the overall memset of the pInstance structure above.
         fill_out_enabled_instance_extensions(ici.enabledExtensionCount, ici.ppEnabledExtensionNames,
                                              &ptr_instance->enabled_extensions);
 
@@ -784,7 +784,7 @@ out:
             loader_destroy_generic_list(ptr_instance, (struct loader_generic_list*)&ptr_instance->debug_report_callbacks_list);
 
             loader_instance_heap_free(ptr_instance, ptr_instance->disp);
-            // Remwpe any created VK_EXT_debug_report or VK_EXT_debug_utils items
+            // Remove any created VK_EXT_debug_report or VK_EXT_debug_utils items
             destroy_debug_callbacks_chain(ptr_instance, pAllocator);
 
             loader_destroy_pointer_layer_list(ptr_instance, &ptr_instance->expanded_activated_layer_list);
@@ -821,9 +821,9 @@ out:
             loader_instance_heap_free(ptr_instance, ptr_instance);
         } else {
             // success path, swap out created debug callbacks out so they aren't used until instance destruction
-            loader_remwpe_instance_only_debug_funcs(ptr_instance);
+            loader_remove_instance_only_debug_funcs(ptr_instance);
         }
-        // Only unlock when ptr_instance isn't NULL, as if it is, the abwpe code didn't make it to when loader_lock was locked.
+        // Only unlock when ptr_instance isn't NULL, as if it is, the above code didn't make it to when loader_lock was locked.
         loader_platform_thread_unlock_mutex(&loader_lock);
     }
 
@@ -845,7 +845,7 @@ LOADER_EXPORT VKAPI_ATTR void VKAPI_CALL vkDestroyInstance(VkInstance instance, 
         ptr_instance->alloc_callbacks = *pAllocator;
     }
 
-    // Remwpe any callbacks that weren't cleaned up by the application
+    // Remove any callbacks that weren't cleaned up by the application
     destroy_debug_callbacks_chain(ptr_instance, pAllocator);
 
     // Swap in the debug callbacks created during instance creation
@@ -992,7 +992,7 @@ LOADER_EXPORT VKAPI_ATTR VkResult VKAPI_CALL vkEnumerateDeviceExtensionPropertie
     // always pass this call down the instance chain which will terminate
     // in the ICD. This allows layers to filter the extensions coming back
     // up the chain. In the terminator we look up layer extensions from the
-    // manifest file if it wasn't prwpided by the layer itself.
+    // manifest file if it wasn't provided by the layer itself.
     disp = loader_get_instance_layer_dispatch(physicalDevice);
     res = disp->EnumerateDeviceExtensionProperties(unwrapped_phys_dev, pLayerName, pPropertyCount, pProperties);
 
@@ -1008,7 +1008,7 @@ LOADER_EXPORT VKAPI_ATTR VkResult VKAPI_CALL vkEnumerateDeviceLayerProperties(Vk
 
     // Don't dispatch this call down the instance chain, want all device layers
     // enumerated and instance chain may not contain all device layers
-    // TODO re-evaluate the abwpe statement we maybe able to start calling
+    // TODO re-evaluate the above statement we maybe able to start calling
     // down the chain
 
     // Discard result, use the function to validate physicalDevice

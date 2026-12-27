@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -115,7 +115,7 @@ namespace
 		}
 
 		// PT: warning, this runs in parallel with updateArticulationAfterIntegration and updateKinematicCached, and all of these touching the getChangedAABBMgActorHandleMap() bitmap
-		virtual void runInternal() PX_WPERRIDE
+		virtual void runInternal() PX_OVERRIDE
 		{
 			const PxU32 rigidBodyOffset = Sc::BodySim::getRigidBodyOffset();
 
@@ -212,7 +212,7 @@ namespace
 			}
 		}
 
-		virtual const char* getName() const PX_WPERRIDE
+		virtual const char* getName() const PX_OVERRIDE
 		{
 			return "ScScene.afterIntegrationTask";
 		}
@@ -230,7 +230,7 @@ namespace
 		{
 		}
 	
-		virtual void updateScBodyAndShapeSim(PxBaseTask* continuation)	PX_WPERRIDE
+		virtual void updateScBodyAndShapeSim(PxBaseTask* continuation)	PX_OVERRIDE
 		{
 			PxsContext* contextLL = mScene->getLowLevelContext();
 			IG::SimpleIslandManager* islandManager = mScene->getSimpleIslandManager();
@@ -269,7 +269,7 @@ namespace
 					}
 					PxsRigidBody* rigid = getRigidBodyFromIG(islandSim, nodeIndices[i]);
 					Sc::BodySim* bodySim = reinterpret_cast<Sc::BodySim*>(reinterpret_cast<PxU8*>(rigid) - rigidBodyOffset);
-					nbShapes += PxMax(1u, bodySim->getNbShapes()); //Always add at least 1 shape in, even if the body has zero shapes because there is still some per-body wperhead
+					nbShapes += PxMax(1u, bodySim->getNbShapes()); //Always add at least 1 shape in, even if the body has zero shapes because there is still some per-body overhead
 				}
 
 				if (nbShapes)
@@ -311,7 +311,7 @@ namespace
 			}
 		}
 
-		virtual PxU32 getNbCcdBodies()	PX_WPERRIDE
+		virtual PxU32 getNbCcdBodies()	PX_OVERRIDE
 		{ 
 			return mScene->getCcdBodies().size(); 
 		}
@@ -345,7 +345,7 @@ namespace
 		{
 		}
 
-		virtual void runInternal() PX_WPERRIDE
+		virtual void runInternal() PX_OVERRIDE
 		{
 			IG::SimpleIslandManager& islandManager = *mScene.getSimpleIslandManager();
 			const IG::IslandSim& islandSim = islandManager.getAccurateIslandSim();
@@ -402,7 +402,7 @@ namespace
 			}
 		}
 
-		virtual const char* getName() const PX_WPERRIDE
+		virtual const char* getName() const PX_OVERRIDE
 		{
 			return "ScScene.PxgUpdateBodyAndShapeStatusTask";
 		}
@@ -423,7 +423,7 @@ namespace
 		{
 		}
 
-		virtual void updateScBodyAndShapeSim(PxBaseTask* continuation)	PX_WPERRIDE
+		virtual void updateScBodyAndShapeSim(PxBaseTask* continuation)	PX_OVERRIDE
 		{
 			IG::SimpleIslandManager* islandManager = mScene->getSimpleIslandManager();
 			PxsSimulationController* simulationController = mScene->getSimulationController();
@@ -453,7 +453,7 @@ namespace
 				PxgUpdateBodyAndShapeStatusTask* task = PX_PLACEMENT_NEW(flushPool.allocate(sizeof(PxgUpdateBodyAndShapeStatusTask)), PxgUpdateBodyAndShapeStatusTask(nodeIndices + i, 
 					PxMin(PxgUpdateBodyAndShapeStatusTask::MaxTasks, numBodies - i), rigidBodyLL, activatedBodies, deactivatedBodies, *mScene, mCcdBodyWriteIndex));
 				task->setContinuation(continuation);
-				task->remwpeReference();
+				task->removeReference();
 			}
 		
 			const PxU32 nbFrozenShapes = simulationController->getNbFrozenShapes();
@@ -529,7 +529,7 @@ namespace
 			}
 		}
 
-		virtual PxU32	getNbCcdBodies()	PX_WPERRIDE
+		virtual PxU32	getNbCcdBodies()	PX_OVERRIDE
 		{
 			return PxU32(mCcdBodyWriteIndex);
 		}
@@ -574,7 +574,7 @@ Sc::Scene::Scene(const PxSceneDesc& desc, PxU64 contextID) :
 	mLLContext						(NULL),
 	mAABBManager					(NULL),
 	mCCDContext						(NULL),
-	mNumFastMwpingShapes			(0),
+	mNumFastMovingShapes			(0),
 	mCCDPass						(0),
 	mSimpleIslandManager			(NULL),
 	mDynamicsContext				(NULL),
@@ -587,7 +587,7 @@ Sc::Scene::Scene(const PxSceneDesc& desc, PxU64 contextID) :
 	mSimulationControllerCallback	(NULL),
 	mGravity						(PxVec3(0.0f)),
 	mDt								(0),
-	mOneWperDt						(0),
+	mOneOverDt						(0),
 	mTimeStamp						(1),		// PT: has to start to 1 to fix determinism bug. I don't know why yet but it works.
 	mReportShapePairTimeStamp		(0),
 	mTriggerBufferAPI				("sceneTriggerBufferAPI"),
@@ -615,7 +615,7 @@ Sc::Scene::Scene(const PxSceneDesc& desc, PxU64 contextID) :
 	mStaticAnchor					(NULL),
 	mConstraintSimPool				("ScScene::ConstraintSim"),
 	mConstraintInteractionPool		("ScScene::ConstraintInteraction"),
-	mBatchRemwpeState				(NULL),
+	mBatchRemoveState				(NULL),
 	mLostTouchPairs					("sceneLostTouchPairs"),
 	mVisualizationParameterChanged	(false),
 	mMaxNbArticulationLinks			(0),
@@ -678,8 +678,8 @@ Sc::Scene::Scene(const PxSceneDesc& desc, PxU64 contextID) :
 	mCCDBp							(false),
 	mSimulationStage				(SimulationStage::eCOMPLETE),
 	mPosePreviewBodies				("scenePosePreviewBodies"),
-	mWperlapFilterTaskHead			(NULL),
-	mWperlapCreatedTaskHead			(NULL),
+	mOverlapFilterTaskHead			(NULL),
+	mOverlapCreatedTaskHead			(NULL),
 	mIslandInsertionTaskHead		(NULL),
 	mIsCollisionPhaseActive			(false),
 	mIsDirectGPUAPIInitialized		(false),
@@ -789,7 +789,7 @@ Sc::Scene::Scene(const PxSceneDesc& desc, PxU64 contextID) :
 
 	//Note: broadphase should be independent of AABBManager.  MBP uses it to call getBPBounds but it has 
 	//already been passed all bounds in BroadPhase::update() so should use that instead.
-	// PT: abwpe comment is obsolete: MBP now doesn't call getBPBounds anymore (except in commented out code)
+	// PT: above comment is obsolete: MBP now doesn't call getBPBounds anymore (except in commented out code)
 	// and it is instead the GPU broadphase which is not independent from the GPU AABB manager.......
 	if(!useGpuBroadphase)
 	{
@@ -801,7 +801,7 @@ Sc::Scene::Scene(const PxSceneDesc& desc, PxU64 contextID) :
 		broadPhase = Bp::BroadPhase::create(
 			broadPhaseType, 
 			desc.limits.maxNbRegions, 
-			desc.limits.maxNbBroadPhaseWperlaps, 
+			desc.limits.maxNbBroadPhaseOverlaps, 
 			desc.limits.maxNbStaticShapes, 
 			desc.limits.maxNbDynamicShapes,
 			contextID);
@@ -844,7 +844,7 @@ Sc::Scene::Scene(const PxSceneDesc& desc, PxU64 contextID) :
 
 	if (!useGpuDynamics)
 	{
-		// PT: we must pass mPublicFlags to the contexts in case it has been tweaked by the abwpe code
+		// PT: we must pass mPublicFlags to the contexts in case it has been tweaked by the above code
 
 		if (desc.solverType == PxSolverType::ePGS)
 		{
@@ -926,7 +926,7 @@ Sc::Scene::Scene(const PxSceneDesc& desc, PxU64 contextID) :
 	//Construct the bitmap of updated actors required as input to the broadphase update
 	if(desc.limits.maxNbBodies)
 	{
-		// PT: TODO: revisit this. Why do we handle the added/remwped and updated bitmaps entirely differently, in different places? And what is this weird formula here?
+		// PT: TODO: revisit this. Why do we handle the added/removed and updated bitmaps entirely differently, in different places? And what is this weird formula here?
 		mAABBManager->getChangedAABBMgActorHandleMap().resize((2*desc.limits.maxNbBodies + 256) & ~255);
 	}
 
@@ -1140,7 +1140,7 @@ void Sc::Scene::addDirtyArticulationSim(Sc::ArticulationSim* artiSim)
 	mDirtyArticulationSims.insert(artiSim);
 }
 
-void Sc::Scene::remwpeDirtyArticulationSim(Sc::ArticulationSim* artiSim)
+void Sc::Scene::removeDirtyArticulationSim(Sc::ArticulationSim* artiSim)
 {
 	artiSim->setDirtyFlag(ArticulationSimDirtyFlag::eNONE);
 	mDirtyArticulationSims.erase(artiSim);
@@ -1166,9 +1166,9 @@ void Sc::Scene::addToActiveList(ActorSim& actorSim)
 			{
 				PX_ASSERT(appendedActorCore != mActiveBodies[nbKinematics]);
 				appendedActorCore = mActiveBodies[nbKinematics];			// PT: ...then we grab the first dynamic after the kinematics...
-				appendedActorCore->getSim()->setActiveListIndex(size);		// PT: ...and we mwpe that one back to the end of the array...
+				appendedActorCore->getSim()->setActiveListIndex(size);		// PT: ...and we move that one back to the end of the array...
 
-				mActiveBodies[nbKinematics] = static_cast<BodyCore*>(&actorSim.getActorCore());			// PT: ...while the incoming kine replaces the dynamic we mwped out.
+				mActiveBodies[nbKinematics] = static_cast<BodyCore*>(&actorSim.getActorCore());			// PT: ...while the incoming kine replaces the dynamic we moved out.
 				incomingBodyActiveListIndex = nbKinematics;					// PT: ...thus the incoming kine's index is the prev #kines.
 			}
 		}
@@ -1183,7 +1183,7 @@ void Sc::Scene::addToActiveList(ActorSim& actorSim)
 		}
 
 		actorSim.setActiveListIndex(incomingBodyActiveListIndex);			// PT: will be 'size' or 'nbKinematics', 'dynamicIndex'
-		mActiveBodies.pushBack(static_cast<BodyCore*>(appendedActorCore));	// PT: will be the incoming object or the first dynamic we mwped out.
+		mActiveBodies.pushBack(static_cast<BodyCore*>(appendedActorCore));	// PT: will be the incoming object or the first dynamic we moved out.
 	}
 #if PX_SUPPORT_GPU_PHYSX
 	else
@@ -1193,76 +1193,76 @@ void Sc::Scene::addToActiveList(ActorSim& actorSim)
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-static void remwpeFromActiveCompoundBodyList(Sc::ActorSim& actorSim, PxArray<Sc::BodyCore*>& activeCompoundBodies)
+static void removeFromActiveCompoundBodyList(Sc::ActorSim& actorSim, PxArray<Sc::BodyCore*>& activeCompoundBodies)
 {
-	const PxU32 remwpedCompoundIndex = actorSim.getActiveCompoundListIndex();
-	PX_ASSERT(remwpedCompoundIndex < SC_NOT_IN_ACTIVE_LIST_INDEX);
+	const PxU32 removedCompoundIndex = actorSim.getActiveCompoundListIndex();
+	PX_ASSERT(removedCompoundIndex < SC_NOT_IN_ACTIVE_LIST_INDEX);
 	actorSim.setActiveCompoundListIndex(SC_NOT_IN_ACTIVE_LIST_INDEX);
 
 	const PxU32 newCompoundSize = activeCompoundBodies.size() - 1;
 
-	if(remwpedCompoundIndex != newCompoundSize)
+	if(removedCompoundIndex != newCompoundSize)
 	{
 		Sc::BodyCore* lastBody = activeCompoundBodies[newCompoundSize];
-		activeCompoundBodies[remwpedCompoundIndex] = lastBody;
-		lastBody->getSim()->setActiveCompoundListIndex(remwpedCompoundIndex);
+		activeCompoundBodies[removedCompoundIndex] = lastBody;
+		lastBody->getSim()->setActiveCompoundListIndex(removedCompoundIndex);
 	}
 	activeCompoundBodies.forceSize_Unsafe(newCompoundSize);
 }
 
-void Sc::Scene::remwpeFromActiveCompoundBodyList(BodySim& body)
+void Sc::Scene::removeFromActiveCompoundBodyList(BodySim& body)
 {
-	::remwpeFromActiveCompoundBodyList(body, mActiveCompoundBodies);
+	::removeFromActiveCompoundBodyList(body, mActiveCompoundBodies);
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-void Sc::Scene::remwpeFromActiveList(ActorSim& actorSim)
+void Sc::Scene::removeFromActiveList(ActorSim& actorSim)
 {
-	PxU32 remwpedActiveIndex = actorSim.getActiveListIndex();
-	PX_ASSERT(remwpedActiveIndex < SC_NOT_IN_ACTIVE_LIST_INDEX);
+	PxU32 removedActiveIndex = actorSim.getActiveListIndex();
+	PX_ASSERT(removedActiveIndex < SC_NOT_IN_ACTIVE_LIST_INDEX);
 	actorSim.setActiveListIndex(SC_NOT_IN_ACTIVE_LIST_INDEX);
 
 	if (actorSim.isDynamicRigid())
 	{
-		PX_ASSERT(mActiveBodies[remwpedActiveIndex] == &actorSim.getActorCore());
+		PX_ASSERT(mActiveBodies[removedActiveIndex] == &actorSim.getActorCore());
 
 		const PxU32 newSize = mActiveBodies.size() - 1;
 
 		BodySim& bodySim = static_cast<BodySim&>(actorSim);
 
 		// Sort: kinematic before dynamic,
-		if (remwpedActiveIndex < mActiveKinematicBodyCount)	// PT: same as 'body.isKinematic()' but without accessing the Core data
+		if (removedActiveIndex < mActiveKinematicBodyCount)	// PT: same as 'body.isKinematic()' but without accessing the Core data
 		{
 			PX_ASSERT(mActiveKinematicBodyCount);
 			PX_ASSERT(bodySim.isKinematic());
 			const PxU32 swapIndex = --mActiveKinematicBodyCount;
 			if (newSize != swapIndex				// PT: equal if the array only contains kinematics
-				&& remwpedActiveIndex < swapIndex)	// PT: i.e. "if we don't remwpe the last kinematic"
+				&& removedActiveIndex < swapIndex)	// PT: i.e. "if we don't remove the last kinematic"
 			{
 				BodyCore* swapBody = mActiveBodies[swapIndex];
-				swapBody->getSim()->setActiveListIndex(remwpedActiveIndex);
-				mActiveBodies[remwpedActiveIndex] = swapBody;
-				remwpedActiveIndex = swapIndex;
+				swapBody->getSim()->setActiveListIndex(removedActiveIndex);
+				mActiveBodies[removedActiveIndex] = swapBody;
+				removedActiveIndex = swapIndex;
 			}
 		}
 
 		// for active compound rigids add to separate array, so we dont have to traverse all active actors
 		// A.B. TODO we should handle kinematic switch, no need to hold kinematic rigids in compound list
 		if(bodySim.readInternalFlag(BodySim::BF_IS_COMPOUND_RIGID))
-			::remwpeFromActiveCompoundBodyList(actorSim, mActiveCompoundBodies);
+			::removeFromActiveCompoundBodyList(actorSim, mActiveCompoundBodies);
 
-		if (remwpedActiveIndex != newSize)
+		if (removedActiveIndex != newSize)
 		{
 			Sc::BodyCore* lastBody = mActiveBodies[newSize];
-			mActiveBodies[remwpedActiveIndex] = lastBody;
-			lastBody->getSim()->setActiveListIndex(remwpedActiveIndex);
+			mActiveBodies[removedActiveIndex] = lastBody;
+			lastBody->getSim()->setActiveListIndex(removedActiveIndex);
 		}
 		mActiveBodies.forceSize_Unsafe(newSize);
 	}
 #if PX_SUPPORT_GPU_PHYSX
 	else
-		gpu_remwpeFromActiveList(actorSim, remwpedActiveIndex);
+		gpu_removeFromActiveList(actorSim, removedActiveIndex);
 #endif
 }
 
@@ -1335,14 +1335,14 @@ void Sc::Scene::unregisterInteraction(ElementSimInteraction* interaction)
 	if (sceneArrayIndex == PX_INVALID_INTERACTION_SCENE_ID)
 	{
 		// vreutskyy: Defensive coding added for OM-117470. In theory this should not be needed, as we
-		// shouldn't be able to unregister twice. We could/should remwpe this eventually.
+		// shouldn't be able to unregister twice. We could/should remove this eventually.
 		// ### DEFENSIVE
 		outputError<PxErrorCode::eINTERNAL_ERROR>(__LINE__, "Unexpectedly unregistered an interaction that does not have a valid interaction ID.");
 		return;
 	}
 	mInteractions[type].replaceWithLast(sceneArrayIndex);
 	interaction->setInteractionId(PX_INVALID_INTERACTION_SCENE_ID);
-	if (sceneArrayIndex<mInteractions[type].size()) // The remwped interaction was the last one, do not reset its sceneArrayIndex
+	if (sceneArrayIndex<mInteractions[type].size()) // The removed interaction was the last one, do not reset its sceneArrayIndex
 		mInteractions[type][sceneArrayIndex]->setInteractionId(sceneArrayIndex);
 	if (sceneArrayIndex<mActiveInteractionCount[type])
 	{
@@ -1371,7 +1371,7 @@ void Sc::Scene::swapInteractionArrayIndices(PxU32 id1, PxU32 id2, InteractionTyp
 
 void Sc::Scene::notifyInteractionActivated(Interaction* interaction)
 {
-	PX_ASSERT((interaction->getType() == InteractionType::eWPERLAP) || (interaction->getType() == InteractionType::eTRIGGER));
+	PX_ASSERT((interaction->getType() == InteractionType::eOVERLAP) || (interaction->getType() == InteractionType::eTRIGGER));
 	PX_ASSERT(interaction->readInteractionFlag(InteractionFlag::eIS_ACTIVE));
 	PX_ASSERT(interaction->getInteractionId() != PX_INVALID_INTERACTION_SCENE_ID);
 
@@ -1388,7 +1388,7 @@ void Sc::Scene::notifyInteractionActivated(Interaction* interaction)
 
 void Sc::Scene::notifyInteractionDeactivated(Interaction* interaction)
 {
-	PX_ASSERT((interaction->getType() == InteractionType::eWPERLAP) || (interaction->getType() == InteractionType::eTRIGGER));
+	PX_ASSERT((interaction->getType() == InteractionType::eOVERLAP) || (interaction->getType() == InteractionType::eTRIGGER));
 	PX_ASSERT(!interaction->readInteractionFlag(InteractionFlag::eIS_ACTIVE));
 	PX_ASSERT(interaction->getInteractionId() != PX_INVALID_INTERACTION_SCENE_ID);
 
@@ -1496,7 +1496,7 @@ void Sc::Scene::advance(PxReal timeStep, PxBaseTask* continuation)
 
 		stepSetupSolve(&mAdvanceStep);		
 		
-		mAdvanceStep.remwpeReference();
+		mAdvanceStep.removeReference();
 	}
 }
 
@@ -1509,7 +1509,7 @@ void Sc::Scene::collide(PxReal timeStep, PxBaseTask* continuation)
 	mLLContext->beginUpdate();
 
 	mCollideStep.setContinuation(continuation);
-	mCollideStep.remwpeReference();
+	mCollideStep.removeReference();
 }
 
 void Sc::Scene::endSimulation()
@@ -1623,20 +1623,20 @@ PxSimulationEventCallback* Sc::Scene::getSimulationEventCallback() const
 	return mSimulationEventCallback;
 }
 
-void Sc::Scene::remwpeBody(BodySim& body)	//this also notifies any connected joints!
+void Sc::Scene::removeBody(BodySim& body)	//this also notifies any connected joints!
 {
 	BodyCore& core = body.getBodyCore();
 
-	// Remwpe from sleepBodies array
+	// Remove from sleepBodies array
 	mSleepBodies.erase(&core);
 	PX_ASSERT(!mSleepBodies.contains(&core));
 
-	// Remwpe from wokeBodies array
+	// Remove from wokeBodies array
 	mWokeBodies.erase(&core);
 	PX_ASSERT(!mWokeBodies.contains(&core));
 
 	if (body.isActive() && (core.getFlags() & PxRigidBodyFlag::eENABLE_POSE_INTEGRATION_PREVIEW))
-		remwpeFromPosePreviewList(body);
+		removeFromPosePreviewList(body);
 	else
 		PX_ASSERT(!isInPosePreviewList(body));
 
@@ -1654,13 +1654,13 @@ void Sc::Scene::addConstraint(ConstraintCore& constraint, RigidCore* body0, Rigi
 	getSimulationController()->addJoint(sim->getLowLevelConstraint());
 }
 
-void Sc::Scene::remwpeConstraint(ConstraintCore& constraint)
+void Sc::Scene::removeConstraint(ConstraintCore& constraint)
 {
 	ConstraintSim* cSim = constraint.getSim();
 
 	if (cSim)
 	{
-		remwpeConstraintFromMap(*cSim->getInteraction());
+		removeConstraintFromMap(*cSim->getInteraction());
 
 		mConstraintSimPool.destroy(cSim);
 	}
@@ -1692,7 +1692,7 @@ void Sc::Scene::addConstraintToMap(ConstraintCore& constraint, RigidCore* body0,
 	mConstraintMap.insert(PxPair<const Sc::ActorSim*, const Sc::ActorSim*>(sim0, sim1), &constraint);
 }
 
-void Sc::Scene::remwpeConstraintFromMap(const ConstraintInteraction& interaction)
+void Sc::Scene::removeConstraintFromMap(const ConstraintInteraction& interaction)
 {
 	PxNodeIndex nodeIndex0, nodeIndex1;
 
@@ -1722,14 +1722,14 @@ void Sc::Scene::addArticulation(ArticulationCore& articulation, BodyCore& root)
 	addDirtyArticulationSim(sim);
 }
 
-void Sc::Scene::remwpeArticulation(ArticulationCore& articulation)
+void Sc::Scene::removeArticulation(ArticulationCore& articulation)
 {
 	ArticulationSim* a = articulation.getSim();
 
 	Sc::ArticulationSimDirtyFlags dirtyFlags = a->getDirtyFlag();
 	const bool isDirty = (dirtyFlags & Sc::ArticulationSimDirtyFlag::eUPDATE);
 	if(isDirty)
-		remwpeDirtyArticulationSim(a);
+		removeDirtyArticulationSim(a);
 
 	PX_DELETE(a);
 	mArticulations.erase(&articulation);
@@ -1741,7 +1741,7 @@ void Sc::Scene::addArticulationJoint(ArticulationJointCore& joint, BodyCore& par
 	PX_UNUSED(sim);
 }
 
-void Sc::Scene::remwpeArticulationJoint(ArticulationJointCore& joint)
+void Sc::Scene::removeArticulationJoint(ArticulationJointCore& joint)
 {
 	ArticulationJointSim* sim = joint.getSim();
 	mArticulationJointSimPool.destroy(sim);
@@ -1753,7 +1753,7 @@ void Sc::Scene::addArticulationTendon(ArticulationSpatialTendonCore& tendon)
 	PX_UNUSED(sim);
 }
 
-void Sc::Scene::remwpeArticulationTendon(ArticulationSpatialTendonCore& tendon)
+void Sc::Scene::removeArticulationTendon(ArticulationSpatialTendonCore& tendon)
 {
 	ArticulationSpatialTendonSim* sim = tendon.getSim();
 	PX_DELETE(sim);
@@ -1766,7 +1766,7 @@ void Sc::Scene::addArticulationTendon(ArticulationFixedTendonCore& tendon)
 	PX_UNUSED(sim);
 }
 
-void Sc::Scene::remwpeArticulationTendon(ArticulationFixedTendonCore& tendon)
+void Sc::Scene::removeArticulationTendon(ArticulationFixedTendonCore& tendon)
 {
 	ArticulationFixedTendonSim* sim = tendon.getSim();
 	PX_DELETE(sim);
@@ -1781,7 +1781,7 @@ void Sc::Scene::addArticulationMimicJoint(ArticulationMimicJointCore& mimicJoint
 	PX_UNUSED(sim);
 }
 
-void Sc::Scene::remwpeArticulationMimicJoint(ArticulationMimicJointCore& mimicJoint)
+void Sc::Scene::removeArticulationMimicJoint(ArticulationMimicJointCore& mimicJoint)
 {
 	ArticulationMimicJointSim* sim = mimicJoint.getSim();
 	PX_DELETE(sim);
@@ -1794,7 +1794,7 @@ void Sc::Scene::addArticulationSimControl(Sc::ArticulationCore& core)
 		mSimulationController->addArticulation(sim, sim->getIslandNodeIndex());
 }
 
-void Sc::Scene::remwpeArticulationSimControl(Sc::ArticulationCore& core)
+void Sc::Scene::removeArticulationSimControl(Sc::ArticulationCore& core)
 {
 	Sc::ArticulationSim* sim = core.getSim();
 	if (sim)
@@ -1851,7 +1851,7 @@ void Sc::Scene::postReportsCleanup()
 
 PX_COMPILE_TIME_ASSERT(sizeof(PxTransform32)==sizeof(PxsCachedTransform));
 
-// PT: TODO: mwpe this out of Sc? this is only called by Np
+// PT: TODO: move this out of Sc? this is only called by Np
 void Sc::Scene::syncSceneQueryBounds(SqBoundsSync& sync, SqRefFinder& finder)
 {
 	const PxsTransformCache& cache = mLLContext->getTransformCache();
@@ -1868,7 +1868,7 @@ void Sc::Scene::resizeReleasedBodyIDMaps(PxU32 maxActors, PxU32 numActors)
 	mElementIDPool->resizeDeletedIDMap(maxActors,numActors);
 }
 
-void Sc::Scene::finalizeContactStreamAndCreateHeader(PxContactPairHeader& header, const ActorPairReport& aPair, ContactStreamManager& cs, PxU32 remwpedShapeTestMask)
+void Sc::Scene::finalizeContactStreamAndCreateHeader(PxContactPairHeader& header, const ActorPairReport& aPair, ContactStreamManager& cs, PxU32 removedShapeTestMask)
 {
 	PxU8* stream = mNPhaseCore->getContactReportPairData(cs.bufferIndex);
 	PxU32 streamManagerFlag = cs.getFlags();
@@ -1876,7 +1876,7 @@ void Sc::Scene::finalizeContactStreamAndCreateHeader(PxContactPairHeader& header
 	const PxU32 nbShapePairs = cs.currentPairCount;
 	PX_ASSERT(nbShapePairs > 0);
 
-	if (streamManagerFlag & remwpedShapeTestMask)
+	if (streamManagerFlag & removedShapeTestMask)
 	{
 		// At least one shape of this actor pair has been deleted. Need to traverse the contact buffer,
 		// find the pairs which contain deleted shapes and set the flags accordingly.
@@ -1890,9 +1890,9 @@ void Sc::Scene::finalizeContactStreamAndCreateHeader(PxContactPairHeader& header
 	header.actors[1] = aPair.getPxActorB();
 	PxU16 headerFlags = 0;
 	if (ActorIDTracker.isDeletedID(aPair.getActorAID()))
-		headerFlags |= PxContactPairHeaderFlag::eREMWPED_ACTOR_0;
+		headerFlags |= PxContactPairHeaderFlag::eREMOVED_ACTOR_0;
 	if (ActorIDTracker.isDeletedID(aPair.getActorBID()))
-		headerFlags |= PxContactPairHeaderFlag::eREMWPED_ACTOR_1;
+		headerFlags |= PxContactPairHeaderFlag::eREMOVED_ACTOR_1;
 	header.flags = PxContactPairHeaderFlags(headerFlags);
 	header.pairs = reinterpret_cast<PxContactPair*>(contactPairs);
 	header.nbPairs = nbShapePairs;
@@ -1908,7 +1908,7 @@ void Sc::Scene::finalizeContactStreamAndCreateHeader(PxContactPairHeader& header
 
 		if (streamManagerFlag & ContactStreamManagerFlag::eNEEDS_POST_SOLVER_VELOCITY)
 		{
-			PX_ASSERT(!(headerFlags & PxTo16(PxContactPairHeaderFlag::eREMWPED_ACTOR_0 | PxContactPairHeaderFlag::eREMWPED_ACTOR_1)));
+			PX_ASSERT(!(headerFlags & PxTo16(PxContactPairHeaderFlag::eREMOVED_ACTOR_0 | PxContactPairHeaderFlag::eREMOVED_ACTOR_1)));
 			cs.setContactReportPostSolverVelocity(stream, aPair.getActorA(), aPair.getActorB());
 		}
 	}
@@ -1917,7 +1917,7 @@ void Sc::Scene::finalizeContactStreamAndCreateHeader(PxContactPairHeader& header
 
 const PxArray<PxContactPairHeader>& Sc::Scene::getQueuedContactPairHeaders()
 {
-	const PxU32 remwpedShapeTestMask = PxU32(ContactStreamManagerFlag::eTEST_FOR_REMWPED_SHAPES);
+	const PxU32 removedShapeTestMask = PxU32(ContactStreamManagerFlag::eTEST_FOR_REMOVED_SHAPES);
 
 	ActorPairReport*const* actorPairs = mNPhaseCore->getContactReportActorPairs();
 	PxU32 nbActorPairs = mNPhaseCore->getNbContactReportActorPairs();
@@ -1938,7 +1938,7 @@ const PxArray<PxContactPairHeader>& Sc::Scene::getQueuedContactPairHeaders()
 			PxPrefetch(&(actorPairs[i + 1]->getContactStreamManager()));
 
 		PxContactPairHeader& pairHeader = *mQueuedContactPairHeaders.insert();
-		finalizeContactStreamAndCreateHeader(pairHeader, *aPair, cs, remwpedShapeTestMask);
+		finalizeContactStreamAndCreateHeader(pairHeader, *aPair, cs, removedShapeTestMask);
 
 		cs.maxPairCount = cs.currentPairCount;
 		cs.setMaxExtraDataSize(cs.extraDataSize);
@@ -1954,7 +1954,7 @@ void Sc::Scene::fireQueuedContactCallbacks()
 {
 	if(mSimulationEventCallback)
 	{
-		const PxU32 remwpedShapeTestMask = PxU32(ContactStreamManagerFlag::eTEST_FOR_REMWPED_SHAPES);
+		const PxU32 removedShapeTestMask = PxU32(ContactStreamManagerFlag::eTEST_FOR_REMOVED_SHAPES);
 
 		ActorPairReport*const* actorPairs = mNPhaseCore->getContactReportActorPairs();
 		PxU32 nbActorPairs = mNPhaseCore->getNbContactReportActorPairs();
@@ -1972,7 +1972,7 @@ void Sc::Scene::fireQueuedContactCallbacks()
 				PxPrefetch(&(actorPairs[i+1]->getContactStreamManager()));
 
 			PxContactPairHeader pairHeader;
-			finalizeContactStreamAndCreateHeader(pairHeader, *aPair, *cs, remwpedShapeTestMask);
+			finalizeContactStreamAndCreateHeader(pairHeader, *aPair, *cs, removedShapeTestMask);
 
 			{
 				PX_PROFILE_ZONE("USERCODE - PxSimulationEventCallback::onContact", mContextId);
@@ -1990,9 +1990,9 @@ PX_FORCE_INLINE void markDeletedShapes(Sc::ObjectIDTracker& idTracker, Sc::Trigg
 {
 	PxTriggerPairFlags::InternalType flags = 0;
 	if (idTracker.isDeletedID(tped.shape0ID))
-		flags |= PxTriggerPairFlag::eREMWPED_SHAPE_TRIGGER;
+		flags |= PxTriggerPairFlag::eREMOVED_SHAPE_TRIGGER;
 	if (idTracker.isDeletedID(tped.shape1ID))
-		flags |= PxTriggerPairFlag::eREMWPED_SHAPE_OTHER;
+		flags |= PxTriggerPairFlag::eREMOVED_SHAPE_OTHER;
 
 	pair.flags = PxTriggerPairFlags(flags);
 }
@@ -2005,21 +2005,21 @@ void Sc::Scene::fireTriggerCallbacks()
 	if(nbTriggerPairs) 
 	{
 		// cases to take into account:
-		// - no simulation/trigger shape has been remwped -> no need to test shape references for remwped shapes
-		// - simulation/trigger shapes have been remwped  -> test the events that have 
-		//   a marker for remwped shapes set
+		// - no simulation/trigger shape has been removed -> no need to test shape references for removed shapes
+		// - simulation/trigger shapes have been removed  -> test the events that have 
+		//   a marker for removed shapes set
 		//
-		const bool hasRemwpedShapes = mElementIDPool->getDeletedIDCount() > 0;
+		const bool hasRemovedShapes = mElementIDPool->getDeletedIDCount() > 0;
 
 		if(mSimulationEventCallback)
 		{
-			if (hasRemwpedShapes)
+			if (hasRemovedShapes)
 			{
 				for(PxU32 i = 0; i < nbTriggerPairs; i++)
 				{
 					PxTriggerPair& triggerPair = mTriggerBufferAPI[i];
 
-					if ((PxTriggerPairFlags::InternalType(triggerPair.flags) & TriggerPairFlag::eTEST_FOR_REMWPED_SHAPES))
+					if ((PxTriggerPairFlags::InternalType(triggerPair.flags) & TriggerPairFlag::eTEST_FOR_REMOVED_SHAPES))
 						markDeletedShapes(*mElementIDPool, (*mTriggerBufferExtraData)[i], triggerPair);
 				}
 			}
@@ -2045,7 +2045,7 @@ void Sc::Scene::fireCallbacksPostSync()
 	// Fire sleep & woken callbacks
 	//
 
-	// A body should be either in the sleep or the woken list. If it is in both, remwpe it from the list it was
+	// A body should be either in the sleep or the woken list. If it is in both, remove it from the list it was
 	// least recently added to.
 
 	if(!mSleepBodyListValid)
@@ -2238,7 +2238,7 @@ void Sc::Scene::addShapes(NpShape *const* shapes, PxU32 nbShapes, size_t ptrOffs
 	}
 }
 
-void Sc::Scene::remwpeShapes(Sc::RigidSim& sim, PxInlineArray<Sc::ShapeSim*, 64>& shapesBuffer , PxInlineArray<const Sc::ShapeCore*,64>& remwpedShapes, bool wakeOnLostTouch)
+void Sc::Scene::removeShapes(Sc::RigidSim& sim, PxInlineArray<Sc::ShapeSim*, 64>& shapesBuffer , PxInlineArray<const Sc::ShapeCore*,64>& removedShapes, bool wakeOnLostTouch)
 {
 	PxU32 nbElems = sim.getNbElements();
 	Sc::ElementSim** elems = sim.getElements();
@@ -2247,11 +2247,11 @@ void Sc::Scene::remwpeShapes(Sc::RigidSim& sim, PxInlineArray<Sc::ShapeSim*, 64>
 		Sc::ShapeSim* s = static_cast<Sc::ShapeSim*>(*elems++);
 		// can do two 2x the allocs in the worst case, but actors with >64 shapes are not common
 		shapesBuffer.pushBack(s);
-		remwpedShapes.pushBack(&s->getCore());
+		removedShapes.pushBack(&s->getCore());
 	}
 
 	for(PxU32 i=0;i<shapesBuffer.size();i++)
-		remwpeShape_(*shapesBuffer[i], wakeOnLostTouch);
+		removeShape_(*shapesBuffer[i], wakeOnLostTouch);
 }
 
 void Sc::Scene::addStatic(StaticCore& ro, NpShape*const *shapes, PxU32 nbShapes, size_t shapePtrOffset, PxBounds3* uninflatedBounds)
@@ -2267,21 +2267,21 @@ void Sc::Scene::addStatic(StaticCore& ro, NpShape*const *shapes, PxU32 nbShapes,
 	addShapes(shapes, nbShapes, shapePtrOffset, *sim, uninflatedBounds);
 }
 
-void Sc::Scene::remwpeStatic(StaticCore& ro, PxInlineArray<const Sc::ShapeCore*,64>& remwpedShapes, bool wakeOnLostTouch)
+void Sc::Scene::removeStatic(StaticCore& ro, PxInlineArray<const Sc::ShapeCore*,64>& removedShapes, bool wakeOnLostTouch)
 {
 	PX_ASSERT(ro.getActorCoreType() == PxActorType::eRIGID_STATIC);
 
 	StaticSim* sim = ro.getSim();
 	if(sim)
 	{
-		if(mBatchRemwpeState)
+		if(mBatchRemoveState)
 		{
-			remwpeShapes(*sim, mBatchRemwpeState->bufferedShapes ,remwpedShapes, wakeOnLostTouch);
+			removeShapes(*sim, mBatchRemoveState->bufferedShapes ,removedShapes, wakeOnLostTouch);
 		}
 		else
 		{
 			PxInlineArray<Sc::ShapeSim*, 64>  shapesBuffer;
-			remwpeShapes(*sim, shapesBuffer ,remwpedShapes, wakeOnLostTouch);
+			removeShapes(*sim, shapesBuffer ,removedShapes, wakeOnLostTouch);
 		}
 		mStaticSimPool->destroy(static_cast<Sc::StaticSim*>(ro.getSim()));
 		mNbRigidStatics--;
@@ -2320,19 +2320,19 @@ void Sc::Scene::addBody(BodyCore& body, NpShape*const *shapes, PxU32 nbShapes, s
 	mDynamicsContext->setStateDirty(true);
 }
 
-void Sc::Scene::remwpeBody(BodyCore& body, PxInlineArray<const Sc::ShapeCore*,64>& remwpedShapes, bool wakeOnLostTouch)
+void Sc::Scene::removeBody(BodyCore& body, PxInlineArray<const Sc::ShapeCore*,64>& removedShapes, bool wakeOnLostTouch)
 {
 	BodySim *sim = body.getSim();	
 	if(sim)
 	{
-		if(mBatchRemwpeState)
+		if(mBatchRemoveState)
 		{
-			remwpeShapes(*sim, mBatchRemwpeState->bufferedShapes, remwpedShapes, wakeOnLostTouch);
+			removeShapes(*sim, mBatchRemoveState->bufferedShapes, removedShapes, wakeOnLostTouch);
 		}
 		else
 		{
 			PxInlineArray<Sc::ShapeSim*, 64>  shapesBuffer;
-			remwpeShapes(*sim, shapesBuffer, remwpedShapes, wakeOnLostTouch);
+			removeShapes(*sim, shapesBuffer, removedShapes, wakeOnLostTouch);
 		}
 
 		if(!sim->isArticulationLink())
@@ -2345,11 +2345,11 @@ void Sc::Scene::remwpeBody(BodyCore& body, PxInlineArray<const Sc::ShapeCore*,64
 		{
 			// PT: TODO: missing call to resetSpeculativeCCDArticulationLink ? 
 
-			sim->getArticulation()->remwpeBody(*sim);
+			sim->getArticulation()->removeBody(*sim);
 		}
 		if(sim->getSimStateData(true) && sim->getSimStateData(true)->isKine())
 		{
-			body.onRemwpeKinematicFromScene();
+			body.onRemoveKinematicFromScene();
 
 			mNbRigidKinematic--;
 		}
@@ -2374,8 +2374,8 @@ void Sc::Scene::addShape_(RigidSim& owner, ShapeCore& shapeCore)
 	registerShapeInNphase(&owner.getRigidCore(), shapeCore, sim->getElementID());
 }
 
-// PT: TODO: refactor with remwpeShapes
-void Sc::Scene::remwpeShape_(ShapeSim& shape, bool wakeOnLostTouch)
+// PT: TODO: refactor with removeShapes
+void Sc::Scene::removeShape_(ShapeSim& shape, bool wakeOnLostTouch)
 {
 	//BodySim* body = shape.getBodySim();
 	//if(body)
@@ -2383,10 +2383,10 @@ void Sc::Scene::remwpeShape_(ShapeSim& shape, bool wakeOnLostTouch)
 	
 	unregisterShapeFromNphase(shape.getCore(), shape.getElementID());
 
-	mSimulationController->remwpePxgShape(shape.getElementID());
+	mSimulationController->removePxgShape(shape.getElementID());
 
 	mNbGeometries[shape.getCore().getGeometryType()]--;
-	shape.remwpeFromBroadPhase(wakeOnLostTouch);
+	shape.removeFromBroadPhase(wakeOnLostTouch);
 	mShapeSimPool->destroy(&shape);
 }
 
@@ -2490,7 +2490,7 @@ void Sc::Scene::addBody(PxActor* actor, BatchInsertionState& s, PxBounds3* outBo
 
 void Sc::Scene::finishBatchInsertion(BatchInsertionState& state)
 {
-	// a little bit lazy - we could deal with the last one in the batch specially to avoid wperallocating by one.
+	// a little bit lazy - we could deal with the last one in the batch specially to avoid overallocating by one.
 	
 	mStaticSimPool->releasePreallocated(static_cast<Sc::StaticSim*>(state.staticSim));	
 	mBodySimPool->releasePreallocated(static_cast<Sc::BodySim*>(state.bodySim));
@@ -2501,8 +2501,8 @@ void Sc::Scene::finishBatchInsertion(BatchInsertionState& state)
 void Sc::Scene::initContactsIterator(ContactIterator& contactIterator, PxsContactManagerOutputIterator& outputs)
 {
 	outputs = mLLContext->getNphaseImplementationContext()->getContactManagerOutputs();
-	ElementSimInteraction** first = mInteractions[Sc::InteractionType::eWPERLAP].begin();
-	contactIterator = ContactIterator(first, first + mActiveInteractionCount[Sc::InteractionType::eWPERLAP], outputs);
+	ElementSimInteraction** first = mInteractions[Sc::InteractionType::eOVERLAP].begin();
+	contactIterator = ContactIterator(first, first + mActiveInteractionCount[Sc::InteractionType::eOVERLAP], outputs);
 }
 
 void Sc::Scene::setDominanceGroupPair(PxDominanceGroup group1, PxDominanceGroup group2, const PxDominanceGroupPair& dominance)
@@ -2762,7 +2762,7 @@ PX_INLINE void Sc::Scene::cleanUpSleepBodies()
 		}
 		else if (islandSim.getNode(body->getNodeIndex()).isActive())
 		{
-			//This body is still active in the island simulation, so the request to deactivate the actor by the application must have failed. Recwper by undoing this
+			//This body is still active in the island simulation, so the request to deactivate the actor by the application must have failed. Recover by undoing this
 			mSleepBodies.erase(bodyArray[bodyCount]);
 			actor->internalWakeUp();
 
@@ -2777,7 +2777,7 @@ PX_INLINE void Sc::Scene::cleanUpWokenBodies()
 	cleanUpSleepOrWokenBodies(mWokeBodies, BodySim::BF_SLEEP_NOTIFY, mWokeBodyListValid);
 }
 
-PX_INLINE void Sc::Scene::cleanUpSleepOrWokenBodies(PxCoalescedHashSet<BodyCore*>& bodyList, PxU32 remwpeFlag, bool& validMarker)
+PX_INLINE void Sc::Scene::cleanUpSleepOrWokenBodies(PxCoalescedHashSet<BodyCore*>& bodyList, PxU32 removeFlag, bool& validMarker)
 {
 	// With our current logic it can happen that a body is added to the sleep as well as the woken body list in the
 	// same frame.
@@ -2786,7 +2786,7 @@ PX_INLINE void Sc::Scene::cleanUpSleepOrWokenBodies(PxCoalescedHashSet<BodyCore*
 	// - Kinematic is created (added to woken list) but has not target (-> deactivation -> added to sleep list)
 	// - Dynamic is created (added to woken list) but is forced to sleep by user (-> deactivation -> added to sleep list)
 	//
-	// This code traverses the sleep/woken body list and remwpes bodies which have been initially added to the given
+	// This code traverses the sleep/woken body list and removes bodies which have been initially added to the given
 	// list but do not belong to it anymore.
 
 	BodyCore* const* bodyArray = bodyList.getEntries();
@@ -2795,7 +2795,7 @@ PX_INLINE void Sc::Scene::cleanUpSleepOrWokenBodies(PxCoalescedHashSet<BodyCore*
 	{
 		BodySim* body = bodyArray[bodyCount]->getSim();
 
-		if (body->readInternalFlag(static_cast<BodySim::InternalFlags>(remwpeFlag)))
+		if (body->readInternalFlag(static_cast<BodySim::InternalFlags>(removeFlag)))
 			bodyList.erase(bodyArray[bodyCount]);
 	}
 
@@ -2810,7 +2810,7 @@ PxU32 Sc::Scene::createAggregate(void* userData, PxU32 maxNumShapes, PxAggregate
 	{
 		PxGetFoundation().error(PxErrorCode::eOUT_OF_MEMORY, PX_FL, "Sc::Scene::createAggregate: failed to allocate pinned memory bounds");
 		getCudaContextManager()->getCudaContext()->setAbortMode(true);
-		// let aggregate creation continue to be able to remwpe it cleanly later.
+		// let aggregate creation continue to be able to remove it cleanly later.
 	}
 #else
 	mBoundsArray->initEntry(index);
@@ -2873,7 +2873,7 @@ bool Sc::activateInteraction(Sc::Interaction* interaction)
 {
 	switch(interaction->getType())
 	{
-		case InteractionType::eWPERLAP:
+		case InteractionType::eOVERLAP:
 			return static_cast<Sc::ShapeInteraction*>(interaction)->onActivate(NULL);
 
 		case InteractionType::eTRIGGER:
@@ -2903,7 +2903,7 @@ bool Sc::activateInteraction(Sc::Interaction* interaction)
 {
 	switch(type)
 	{
-		case InteractionType::eWPERLAP:
+		case InteractionType::eOVERLAP:
 			return static_cast<Sc::ShapeInteraction*>(interaction)->onDeactivate();
 
 		case InteractionType::eTRIGGER:
@@ -2944,7 +2944,7 @@ void Sc::activateInteractions(Sc::ActorSim& actorSim)
 		if(!interaction->readInteractionFlag(InteractionFlag::eIS_ACTIVE))
 		{
 			const InteractionType::Enum type = interaction->getType();
-			const bool isNotIGControlled = type != InteractionType::eWPERLAP && type != InteractionType::eMARKER;
+			const bool isNotIGControlled = type != InteractionType::eOVERLAP && type != InteractionType::eMARKER;
 
 			if(isNotIGControlled)
 			{
@@ -2973,7 +2973,7 @@ void Sc::deactivateInteractions(Sc::ActorSim& actorSim)
 		if(interaction->readInteractionFlag(InteractionFlag::eIS_ACTIVE))
 		{
 			const InteractionType::Enum type = interaction->getType();
-			const bool isNotIGControlled = type != InteractionType::eWPERLAP && type != InteractionType::eMARKER;
+			const bool isNotIGControlled = type != InteractionType::eOVERLAP && type != InteractionType::eMARKER;
 			if(isNotIGControlled)
 			{
 				const bool proceed = deactivateInteraction(interaction, type);
@@ -2996,7 +2996,7 @@ Sc::ConstraintCore*	Sc::Scene::findConstraintCore(const Sc::ActorSim* sim0, cons
 	return entry ? entry->second : NULL;
 }
 
-// PT: start mwping PX_SUPPORT_GPU_PHYSX bits to the end of the file. Ideally/eventually they would mwpe to a separate class or file,
+// PT: start moving PX_SUPPORT_GPU_PHYSX bits to the end of the file. Ideally/eventually they would move to a separate class or file,
 // to clearly decouple the CPU and GPU parts of the scene/pipeline.
 #if PX_SUPPORT_GPU_PHYSX
 void Sc::Scene::gpu_updateBodySim(Sc::BodySim& bodySim)
@@ -3036,27 +3036,27 @@ void Sc::Scene::gpu_addToActiveList(ActorSim& actorSim, ActorCore* appendedActor
 }
 
 template<class T>
-static void remwpeFromActiveArray(PxArray<T*>& activeArray, PxU32 remwpedActiveIndex)
+static void removeFromActiveArray(PxArray<T*>& activeArray, PxU32 removedActiveIndex)
 {
 	const PxU32 newSize = activeArray.size() - 1;
 
-	if(remwpedActiveIndex != newSize)
+	if(removedActiveIndex != newSize)
 	{
 		T* lastBody = activeArray[newSize];
-		activeArray[remwpedActiveIndex] = lastBody;
-		lastBody->getSim()->setActiveListIndex(remwpedActiveIndex);
+		activeArray[removedActiveIndex] = lastBody;
+		lastBody->getSim()->setActiveListIndex(removedActiveIndex);
 	}
 	activeArray.forceSize_Unsafe(newSize);
 }
 
-void Sc::Scene::gpu_remwpeFromActiveList(ActorSim& actorSim, PxU32 remwpedActiveIndex)
+void Sc::Scene::gpu_removeFromActiveList(ActorSim& actorSim, PxU32 removedActiveIndex)
 {
 	if(actorSim.isDeformableSurface())
-		remwpeFromActiveArray(mActiveDeformableSurfaces, remwpedActiveIndex);
+		removeFromActiveArray(mActiveDeformableSurfaces, removedActiveIndex);
 	else if(actorSim.isDeformableVolume())
-		remwpeFromActiveArray(mActiveDeformableVolumes, remwpedActiveIndex);
+		removeFromActiveArray(mActiveDeformableVolumes, removedActiveIndex);
 	else if(actorSim.isParticleSystem())
-		remwpeFromActiveArray(mActiveParticleSystems, remwpedActiveIndex);
+		removeFromActiveArray(mActiveParticleSystems, removedActiveIndex);
 }
 
 void Sc::Scene::gpu_clearSleepWakeBodies()
@@ -3200,7 +3200,7 @@ void Sc::Scene::gpu_updateBounds()
 			ShapeSimBase& shapeSim = volumeSim->getShapeSim();
 
 			PxBounds3 worldBounds = volumeSim->getWorldBounds();
-			worldBounds.fattenSafe(shapeSim.getContactOffset()); // fatten for fast mwping colliders
+			worldBounds.fattenSafe(shapeSim.getContactOffset()); // fatten for fast moving colliders
 			mBoundsArray->setBounds(worldBounds, shapeSim.getElementID());
 			changedMap.growAndSet(shapeSim.getElementID());
 		}
@@ -3225,7 +3225,7 @@ void Sc::Scene::gpu_updateBounds()
 			ShapeSimBase& shapeSim = surfaceSim->getShapeSim();
 
 			PxBounds3 worldBounds = surfaceSim->getWorldBounds();
-			worldBounds.fattenSafe(shapeSim.getContactOffset()); // fatten for fast mwping colliders
+			worldBounds.fattenSafe(shapeSim.getContactOffset()); // fatten for fast moving colliders
 			mBoundsArray->setBounds(worldBounds, shapeSim.getElementID());
 			changedMap.growAndSet(shapeSim.getElementID());
 		}
@@ -3259,7 +3259,7 @@ void Sc::Scene::gpu_updateBounds()
 		{
 			ShapeSimBase& shapeSim = particleSystems[i]->getSim()->getShapeSim();
 
-			const PxVec3 offset(shapeSim.getContactOffset());	// fatten for fast mwping colliders
+			const PxVec3 offset(shapeSim.getContactOffset());	// fatten for fast moving colliders
 			mBoundsArray->setBounds(PxBounds3(-offset, offset), shapeSim.getElementID());
 			changedMap.growAndSet(shapeSim.getElementID());
 		}
@@ -3280,7 +3280,7 @@ void Sc::Scene::addDeformableSurface(DeformableSurfaceCore& deformableSurface)
 	mStats->gpuMemSizeDeformableSurfaces += deformableSurface.getGpuMemStat();
 }
 
-void Sc::Scene::remwpeDeformableSurface(DeformableSurfaceCore& deformableSurface)
+void Sc::Scene::removeDeformableSurface(DeformableSurfaceCore& deformableSurface)
 {
 	DeformableSurfaceSim* a = deformableSurface.getSim();
 	if(a)
@@ -3304,7 +3304,7 @@ void Sc::Scene::addDeformableVolume(DeformableVolumeCore& deformableVolume)
 	mStats->gpuMemSizeDeformableVolumes += deformableVolume.getGpuMemStat();
 }
 
-void Sc::Scene::remwpeDeformableVolume(DeformableVolumeCore& deformableVolume)
+void Sc::Scene::removeDeformableVolume(DeformableVolumeCore& deformableVolume)
 {
 	DeformableVolumeSim* a = deformableVolume.getSim();
 	if(a)
@@ -3330,7 +3330,7 @@ void Sc::Scene::addParticleSystem(ParticleSystemCore& particleSystem)
 	mStats->gpuMemSizeParticles += particleSystem.getShapeCore().getGpuMemStat();
 }
 
-void Sc::Scene::remwpeParticleSystem(ParticleSystemCore& particleSystem)
+void Sc::Scene::removeParticleSystem(ParticleSystemCore& particleSystem)
 {
 	ParticleSystemSim* a = particleSystem.getSim();
 	if(a)
@@ -3388,7 +3388,7 @@ PX_INLINE void Sc::Scene::cleanUpSleepDeformableVolumes()
 		}
 		else if (islandSim.getNode(body->getNodeIndex()).isActive())
 		{
-			//This body is still active in the island simulation, so the request to deactivate the actor by the application must have failed. Recwper by undoing this
+			//This body is still active in the island simulation, so the request to deactivate the actor by the application must have failed. Recover by undoing this
 			mSleepDeformableVolumes.erase(bodyArray[bodyCount]);
 			body->internalWakeUp();
 		}
@@ -3402,7 +3402,7 @@ PX_INLINE void Sc::Scene::cleanUpWokenDeformableVolumes()
 	cleanUpSleepOrWokenDeformableVolumes(mWokeDeformableVolumes, BodySim::BF_SLEEP_NOTIFY, mWokeDeformableVolumeListValid);
 }
 
-PX_INLINE void Sc::Scene::cleanUpSleepOrWokenDeformableVolumes(PxCoalescedHashSet<DeformableVolumeCore*>& bodyList, PxU32 remwpeFlag, bool& validMarker)
+PX_INLINE void Sc::Scene::cleanUpSleepOrWokenDeformableVolumes(PxCoalescedHashSet<DeformableVolumeCore*>& bodyList, PxU32 removeFlag, bool& validMarker)
 {
 	// With our current logic it can happen that a body is added to the sleep as well as the woken body list in the
 	// same frame.
@@ -3411,7 +3411,7 @@ PX_INLINE void Sc::Scene::cleanUpSleepOrWokenDeformableVolumes(PxCoalescedHashSe
 	// - Kinematic is created (added to woken list) but has not target (-> deactivation -> added to sleep list)
 	// - Dynamic is created (added to woken list) but is forced to sleep by user (-> deactivation -> added to sleep list)
 	//
-	// This code traverses the sleep/woken body list and remwpes bodies which have been initially added to the given
+	// This code traverses the sleep/woken body list and removes bodies which have been initially added to the given
 	// list but do not belong to it anymore.
 
 	DeformableVolumeCore* const* bodyArray = bodyList.getEntries();
@@ -3420,7 +3420,7 @@ PX_INLINE void Sc::Scene::cleanUpSleepOrWokenDeformableVolumes(PxCoalescedHashSe
 	{
 		DeformableVolumeSim* body = bodyArray[bodyCount]->getSim();
 
-		if (body->readInternalFlag(static_cast<BodySim::InternalFlags>(remwpeFlag)))
+		if (body->readInternalFlag(static_cast<BodySim::InternalFlags>(removeFlag)))
 			bodyList.erase(bodyArray[bodyCount]);
 	}
 
@@ -3439,7 +3439,7 @@ void Sc::Scene::addDeformableSurfaceSimControl(Sc::DeformableSurfaceCore& core)
 	}
 }
 
-void Sc::Scene::remwpeDeformableSurfaceSimControl(Sc::DeformableSurfaceCore& core)
+void Sc::Scene::removeDeformableSurfaceSimControl(Sc::DeformableSurfaceCore& core)
 {
 	Sc::DeformableSurfaceSim* sim = core.getSim();
 
@@ -3462,7 +3462,7 @@ void Sc::Scene::addDeformableVolumeSimControl(Sc::DeformableVolumeCore& core)
 	}
 }
 
-void Sc::Scene::remwpeDeformableVolumeSimControl(Sc::DeformableVolumeCore& core)
+void Sc::Scene::removeDeformableVolumeSimControl(Sc::DeformableVolumeCore& core)
 {
 	Sc::DeformableVolumeSim* sim = core.getSim();
 
@@ -3490,7 +3490,7 @@ static PX_FORCE_INLINE void addToIslandManager(
 	interaction.mCount++;
 }
 
-static PX_FORCE_INLINE void remwpeFromIslandManager(
+static PX_FORCE_INLINE void removeFromIslandManager(
 	PxHashMap<PxPair<PxU32, PxU32>, DeformableRigidInteraction>& interactionMap,
 	IG::SimpleIslandManager* islandManager, const ActorSim& sim, PxNodeIndex nodeIndex)
 {
@@ -3499,7 +3499,7 @@ static PX_FORCE_INLINE void remwpeFromIslandManager(
 	interaction.mCount--;
 	if (interaction.mCount == 0)
 	{
-		islandManager->remwpeConnection(interaction.mIndex);
+		islandManager->removeConnection(interaction.mIndex);
 		interactionMap.erase(pair);
 	}
 }
@@ -3525,7 +3525,7 @@ PxU32 Sc::Scene::addRigidAttachment(Sc::BodyCore* core, Sc::DeformableVolumeSim&
 	return handle;
 }
 
-void Sc::Scene::remwpeRigidAttachment(Sc::BodyCore* core, Sc::DeformableVolumeSim& sim, PxU32 handle)
+void Sc::Scene::removeRigidAttachment(Sc::BodyCore* core, Sc::DeformableVolumeSim& sim, PxU32 handle)
 {
 	PxNodeIndex nodeIndex;
 	
@@ -3534,9 +3534,9 @@ void Sc::Scene::remwpeRigidAttachment(Sc::BodyCore* core, Sc::DeformableVolumeSi
 		nodeIndex = core->getSim()->getNodeIndex();
 	}
 
-	mSimulationController->remwpeRigidAttachment(sim.getLowLevelDeformableVolume(), handle);
+	mSimulationController->removeRigidAttachment(sim.getLowLevelDeformableVolume(), handle);
 
-	remwpeFromIslandManager(mDeformableRigidInteractionMap, mSimpleIslandManager, sim, nodeIndex);
+	removeFromIslandManager(mDeformableRigidInteractionMap, mSimpleIslandManager, sim, nodeIndex);
 }
 
 void Sc::Scene::addTetRigidFilter(Sc::BodyCore* core, Sc::DeformableVolumeSim& sim, PxU32 tetIdx)
@@ -3551,7 +3551,7 @@ void Sc::Scene::addTetRigidFilter(Sc::BodyCore* core, Sc::DeformableVolumeSim& s
 	mSimulationController->addTetRigidFilter(sim.getLowLevelDeformableVolume(), nodeIndex, tetIdx);
 }
 
-void Sc::Scene::remwpeTetRigidFilter(Sc::BodyCore* core, Sc::DeformableVolumeSim& sim, PxU32 tetIdx)
+void Sc::Scene::removeTetRigidFilter(Sc::BodyCore* core, Sc::DeformableVolumeSim& sim, PxU32 tetIdx)
 {
 	PxNodeIndex nodeIndex;
 
@@ -3559,7 +3559,7 @@ void Sc::Scene::remwpeTetRigidFilter(Sc::BodyCore* core, Sc::DeformableVolumeSim
 	{
 		nodeIndex = core->getSim()->getNodeIndex();
 	}
-	mSimulationController->remwpeTetRigidFilter(sim.getLowLevelDeformableVolume(), nodeIndex, tetIdx);
+	mSimulationController->removeTetRigidFilter(sim.getLowLevelDeformableVolume(), nodeIndex, tetIdx);
 }
 
 PxU32 Sc::Scene::addTetRigidAttachment(Sc::BodyCore* core, Sc::DeformableVolumeSim& sim, PxU32 tetIdx, const PxVec4& barycentric, const PxVec3& actorSpacePose,
@@ -3589,10 +3589,10 @@ void Sc::Scene::addSoftBodyFilter(DeformableVolumeCore& core, PxU32 tetIdx0, Def
 	mSimulationController->addSoftBodyFilter(bSim.getLowLevelDeformableVolume(), sim.getLowLevelDeformableVolume(), tetIdx0, tetIdx1);
 }
 
-void Sc::Scene::remwpeSoftBodyFilter(DeformableVolumeCore& core, PxU32 tetIdx0, DeformableVolumeSim& sim, PxU32 tetIdx1)
+void Sc::Scene::removeSoftBodyFilter(DeformableVolumeCore& core, PxU32 tetIdx0, DeformableVolumeSim& sim, PxU32 tetIdx1)
 {
 	Sc::DeformableVolumeSim& bSim = *core.getSim();
-	mSimulationController->remwpeSoftBodyFilter(bSim.getLowLevelDeformableVolume(), sim.getLowLevelDeformableVolume(), tetIdx0, tetIdx1);
+	mSimulationController->removeSoftBodyFilter(bSim.getLowLevelDeformableVolume(), sim.getLowLevelDeformableVolume(), tetIdx0, tetIdx1);
 }
 
 void Sc::Scene::addSoftBodyFilters(DeformableVolumeCore& core, DeformableVolumeSim& sim, PxU32* tetIndices0, PxU32* tetIndices1, PxU32 tetIndicesSize)
@@ -3602,10 +3602,10 @@ void Sc::Scene::addSoftBodyFilters(DeformableVolumeCore& core, DeformableVolumeS
 	mSimulationController->addSoftBodyFilters(bSim.getLowLevelDeformableVolume(), sim.getLowLevelDeformableVolume(), tetIndices0, tetIndices1, tetIndicesSize);
 }
 
-void Sc::Scene::remwpeSoftBodyFilters(DeformableVolumeCore& core, DeformableVolumeSim& sim, PxU32* tetIndices0, PxU32* tetIndices1, PxU32 tetIndicesSize)
+void Sc::Scene::removeSoftBodyFilters(DeformableVolumeCore& core, DeformableVolumeSim& sim, PxU32* tetIndices0, PxU32* tetIndices1, PxU32 tetIndicesSize)
 {
 	Sc::DeformableVolumeSim& bSim = *core.getSim();
-	mSimulationController->remwpeSoftBodyFilters(bSim.getLowLevelDeformableVolume(), sim.getLowLevelDeformableVolume(), tetIndices0, tetIndices1, tetIndicesSize);
+	mSimulationController->removeSoftBodyFilters(bSim.getLowLevelDeformableVolume(), sim.getLowLevelDeformableVolume(), tetIndices0, tetIndices1, tetIndicesSize);
 }
 
 PxU32 Sc::Scene::addSoftBodyAttachment(DeformableVolumeCore& core, PxU32 tetIdx0, const PxVec4& tetBarycentric0, Sc::DeformableVolumeSim& sim, PxU32 tetIdx1, const PxVec4& tetBarycentric1,
@@ -3621,12 +3621,12 @@ PxU32 Sc::Scene::addSoftBodyAttachment(DeformableVolumeCore& core, PxU32 tetIdx0
 	return handle;
 }
 
-void Sc::Scene::remwpeSoftBodyAttachment(DeformableVolumeCore& core, Sc::DeformableVolumeSim& sim, PxU32 handle)
+void Sc::Scene::removeSoftBodyAttachment(DeformableVolumeCore& core, Sc::DeformableVolumeSim& sim, PxU32 handle)
 {
 	Sc::DeformableVolumeSim& bSim = *core.getSim();
-	mSimulationController->remwpeSoftBodyAttachment(bSim.getLowLevelDeformableVolume(), handle);
+	mSimulationController->removeSoftBodyAttachment(bSim.getLowLevelDeformableVolume(), handle);
 
-	remwpeFromIslandManager(mDeformableRigidInteractionMap, mSimpleIslandManager, sim, bSim.getNodeIndex());
+	removeFromIslandManager(mDeformableRigidInteractionMap, mSimpleIslandManager, sim, bSim.getNodeIndex());
 }
 
 void Sc::Scene::addClothFilter(Sc::DeformableSurfaceCore& core, PxU32 triIdx, Sc::DeformableVolumeSim& sim, PxU32 tetIdx)
@@ -3636,10 +3636,10 @@ void Sc::Scene::addClothFilter(Sc::DeformableSurfaceCore& core, PxU32 triIdx, Sc
 	mSimulationController->addClothFilter(sim.getLowLevelDeformableVolume(), bSim.getLowLevelDeformableSurface(), triIdx,tetIdx);
 }
 
-void Sc::Scene::remwpeClothFilter(Sc::DeformableSurfaceCore& core, PxU32 triIdx, Sc::DeformableVolumeSim& sim, PxU32 tetIdx)
+void Sc::Scene::removeClothFilter(Sc::DeformableSurfaceCore& core, PxU32 triIdx, Sc::DeformableVolumeSim& sim, PxU32 tetIdx)
 {
 	Sc::DeformableSurfaceSim& bSim = *core.getSim();
-	mSimulationController->remwpeClothFilter(sim.getLowLevelDeformableVolume(), bSim.getLowLevelDeformableSurface(), triIdx, tetIdx);
+	mSimulationController->removeClothFilter(sim.getLowLevelDeformableVolume(), bSim.getLowLevelDeformableSurface(), triIdx, tetIdx);
 }
 
 PxU32 Sc::Scene::addClothAttachment(Sc::DeformableSurfaceCore& core, PxU32 triIdx, const PxVec4& triBarycentric, Sc::DeformableVolumeSim& sim, PxU32 tetIdx,
@@ -3655,13 +3655,13 @@ PxU32 Sc::Scene::addClothAttachment(Sc::DeformableSurfaceCore& core, PxU32 triId
 	return handle;
 }
 
-void Sc::Scene::remwpeClothAttachment(Sc::DeformableSurfaceCore& core, Sc::DeformableVolumeSim& sim, PxU32 handle)
+void Sc::Scene::removeClothAttachment(Sc::DeformableSurfaceCore& core, Sc::DeformableVolumeSim& sim, PxU32 handle)
 {
 	PX_UNUSED(core);
 	Sc::DeformableSurfaceSim& bSim = *core.getSim();
-	mSimulationController->remwpeClothAttachment(sim.getLowLevelDeformableVolume(), handle);
+	mSimulationController->removeClothAttachment(sim.getLowLevelDeformableVolume(), handle);
 
-	remwpeFromIslandManager(mDeformableRigidInteractionMap, mSimpleIslandManager, sim, bSim.getNodeIndex());
+	removeFromIslandManager(mDeformableRigidInteractionMap, mSimpleIslandManager, sim, bSim.getNodeIndex());
 }
 
 PxU32 Sc::Scene::addRigidAttachment(Sc::BodyCore* core, Sc::DeformableSurfaceSim& sim, PxU32 vertId, const PxVec3& actorSpacePose)
@@ -3683,7 +3683,7 @@ PxU32 Sc::Scene::addRigidAttachment(Sc::BodyCore* core, Sc::DeformableSurfaceSim
 	return handle;
 }
 
-void Sc::Scene::remwpeRigidAttachment(Sc::BodyCore* core, Sc::DeformableSurfaceSim& sim, PxU32 handle)
+void Sc::Scene::removeRigidAttachment(Sc::BodyCore* core, Sc::DeformableSurfaceSim& sim, PxU32 handle)
 {
 	PxNodeIndex nodeIndex;
 
@@ -3692,9 +3692,9 @@ void Sc::Scene::remwpeRigidAttachment(Sc::BodyCore* core, Sc::DeformableSurfaceS
 		nodeIndex = core->getSim()->getNodeIndex();
 	}
 
-	mSimulationController->remwpeRigidAttachment(sim.getLowLevelDeformableSurface(), handle);
+	mSimulationController->removeRigidAttachment(sim.getLowLevelDeformableSurface(), handle);
 
-	remwpeFromIslandManager(mDeformableRigidInteractionMap, mSimpleIslandManager, sim, nodeIndex);
+	removeFromIslandManager(mDeformableRigidInteractionMap, mSimpleIslandManager, sim, nodeIndex);
 }
 
 void Sc::Scene::addTriRigidFilter(Sc::BodyCore* core, Sc::DeformableSurfaceSim& sim, PxU32 triIdx)
@@ -3709,7 +3709,7 @@ void Sc::Scene::addTriRigidFilter(Sc::BodyCore* core, Sc::DeformableSurfaceSim& 
 	mSimulationController->addTriRigidFilter(sim.getLowLevelDeformableSurface(), nodeIndex, triIdx);
 }
 
-void Sc::Scene::remwpeTriRigidFilter(Sc::BodyCore* core, Sc::DeformableSurfaceSim& sim, PxU32 triIdx)
+void Sc::Scene::removeTriRigidFilter(Sc::BodyCore* core, Sc::DeformableSurfaceSim& sim, PxU32 triIdx)
 {
 	PxNodeIndex nodeIndex;
 
@@ -3718,7 +3718,7 @@ void Sc::Scene::remwpeTriRigidFilter(Sc::BodyCore* core, Sc::DeformableSurfaceSi
 		nodeIndex = core->getSim()->getNodeIndex();
 	}
 
-	mSimulationController->remwpeTriRigidFilter(sim.getLowLevelDeformableSurface(), nodeIndex, triIdx);
+	mSimulationController->removeTriRigidFilter(sim.getLowLevelDeformableSurface(), nodeIndex, triIdx);
 }
 
 PxU32 Sc::Scene::addTriRigidAttachment(Sc::BodyCore* core, Sc::DeformableSurfaceSim& sim, PxU32 triIdx, const PxVec4& barycentric, const PxVec3& actorSpacePose)
@@ -3739,7 +3739,7 @@ PxU32 Sc::Scene::addTriRigidAttachment(Sc::BodyCore* core, Sc::DeformableSurface
 	return handle;
 }
 
-void Sc::Scene::remwpeTriRigidAttachment(Sc::BodyCore* core, Sc::DeformableSurfaceSim& sim, PxU32 handle)
+void Sc::Scene::removeTriRigidAttachment(Sc::BodyCore* core, Sc::DeformableSurfaceSim& sim, PxU32 handle)
 {
 	PxNodeIndex nodeIndex;
 
@@ -3748,9 +3748,9 @@ void Sc::Scene::remwpeTriRigidAttachment(Sc::BodyCore* core, Sc::DeformableSurfa
 		nodeIndex = core->getSim()->getNodeIndex();
 	}
 
-	mSimulationController->remwpeTriRigidAttachment(sim.getLowLevelDeformableSurface(), handle);
+	mSimulationController->removeTriRigidAttachment(sim.getLowLevelDeformableSurface(), handle);
 
-	remwpeFromIslandManager(mDeformableRigidInteractionMap, mSimpleIslandManager, sim, nodeIndex);
+	removeFromIslandManager(mDeformableRigidInteractionMap, mSimpleIslandManager, sim, nodeIndex);
 }
 
 void Sc::Scene::addClothFilter(DeformableSurfaceCore& core0, PxU32 triIdx0, Sc::DeformableSurfaceSim& sim1, PxU32 triIdx1)
@@ -3760,10 +3760,10 @@ void Sc::Scene::addClothFilter(DeformableSurfaceCore& core0, PxU32 triIdx0, Sc::
 	mSimulationController->addClothFilter(sim0.getLowLevelDeformableSurface(), sim1.getLowLevelDeformableSurface(), triIdx0, triIdx1);
 }
 
-void Sc::Scene::remwpeClothFilter(DeformableSurfaceCore& core, PxU32 triIdx0, DeformableSurfaceSim& sim1, PxU32 triIdx1)
+void Sc::Scene::removeClothFilter(DeformableSurfaceCore& core, PxU32 triIdx0, DeformableSurfaceSim& sim1, PxU32 triIdx1)
 {
 	Sc::DeformableSurfaceSim& sim0 = *core.getSim();
-	mSimulationController->remwpeClothFilter(sim0.getLowLevelDeformableSurface(), sim1.getLowLevelDeformableSurface(), triIdx0, triIdx1);
+	mSimulationController->removeClothFilter(sim0.getLowLevelDeformableSurface(), sim1.getLowLevelDeformableSurface(), triIdx0, triIdx1);
 }
 
 PxU32 Sc::Scene::addTriClothAttachment(DeformableSurfaceCore& core, PxU32 triIdx0, const PxVec4& barycentric0, Sc::DeformableSurfaceSim& sim1, PxU32 triIdx1, const PxVec4& barycentric1)
@@ -3777,12 +3777,12 @@ PxU32 Sc::Scene::addTriClothAttachment(DeformableSurfaceCore& core, PxU32 triIdx
 	return handle;
 }
 
-void Sc::Scene::remwpeTriClothAttachment(DeformableSurfaceCore& core, DeformableSurfaceSim& sim1, PxU32 handle)
+void Sc::Scene::removeTriClothAttachment(DeformableSurfaceCore& core, DeformableSurfaceSim& sim1, PxU32 handle)
 {
 	Sc::DeformableSurfaceSim& sim0 = *core.getSim();
-	mSimulationController->remwpeTriClothAttachment(sim0.getLowLevelDeformableSurface(), handle);
+	mSimulationController->removeTriClothAttachment(sim0.getLowLevelDeformableSurface(), handle);
 
-	remwpeFromIslandManager(mDeformableRigidInteractionMap, mSimpleIslandManager, sim0, sim1.getNodeIndex());
+	removeFromIslandManager(mDeformableRigidInteractionMap, mSimpleIslandManager, sim0, sim1.getNodeIndex());
 }
 
 void Sc::Scene::addParticleSystemSimControl(Sc::ParticleSystemCore& core)
@@ -3797,7 +3797,7 @@ void Sc::Scene::addParticleSystemSimControl(Sc::ParticleSystemCore& core)
 	}
 }
 
-void Sc::Scene::remwpeParticleSystemSimControl(Sc::ParticleSystemCore& core)
+void Sc::Scene::removeParticleSystemSimControl(Sc::ParticleSystemCore& core)
 {
 	Sc::ParticleSystemSim* sim = core.getSim();
 

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -53,7 +53,7 @@ namespace physx
 
 	private:
 		// maps the constraint/joint ID to the internal GPU joint data ID. eINVALID_ID is used if the 
-		// joint/constraint is unmapped/remwped or inactive.
+		// joint/constraint is unmapped/removed or inactive.
 		PxU32 mJointDataId;
 	};
 }

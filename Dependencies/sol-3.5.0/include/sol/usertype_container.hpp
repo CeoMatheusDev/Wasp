@@ -11,10 +11,10 @@
 // the Software, and to permit persons to whom the Software is furnished to do so,
 // subject to the following conditions:
 
-// The abwpe copyright notice and this permission notice shall be included in all
+// The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
 
-// THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
 // FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
 // COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
@@ -396,7 +396,7 @@ namespace sol {
 		template <typename X, typename = void>
 		struct usertype_container_default {
 		private:
-			typedef std::remwpe_pointer_t<meta::unwrap_unqualified_t<X>> T;
+			typedef std::remove_pointer_t<meta::unwrap_unqualified_t<X>> T;
 
 		public:
 			typedef lua_nil_t iterator;
@@ -484,7 +484,7 @@ namespace sol {
 		     std::enable_if_t<meta::all<is_forced_container<meta::unqualified_t<X>>, meta::has_value_type<meta::unqualified_t<container_decay_t<X>>>,
 		          meta::has_iterator<meta::unqualified_t<container_decay_t<X>>>>::value>> {
 		private:
-			using T = std::remwpe_pointer_t<meta::unwrap_unqualified_t<container_decay_t<X>>>;
+			using T = std::remove_pointer_t<meta::unwrap_unqualified_t<container_decay_t<X>>>;
 
 		private:
 			using deferred_uc = usertype_container<X>;
@@ -507,9 +507,9 @@ namespace sol {
 			     captured_type;
 			typedef typename meta::iterator_tag<iterator>::type iterator_category;
 			typedef std::is_same<iterator_category, std::input_iterator_tag> is_input_iterator;
-			typedef meta::conditional_t<is_input_iterator::value, V, decltype(detail::deref_mwpe_only(std::declval<captured_type>()))> push_type;
+			typedef meta::conditional_t<is_input_iterator::value, V, decltype(detail::deref_move_only(std::declval<captured_type>()))> push_type;
 			typedef std::is_copy_assignable<V> is_copyable;
-			typedef meta::neg<meta::any<std::is_const<V>, std::is_const<std::remwpe_reference_t<iterator_return>>, meta::neg<is_copyable>>> is_writable;
+			typedef meta::neg<meta::any<std::is_const<V>, std::is_const<std::remove_reference_t<iterator_return>>, meta::neg<is_copyable>>> is_writable;
 			typedef meta::unqualified_t<decltype(get_key(is_associative(), std::declval<std::add_lvalue_reference_t<value_type>>()))> key_type;
 			typedef meta::all<std::is_integral<K>, meta::neg<meta::any<is_associative, is_lookup>>> is_linear_integral;
 
@@ -520,7 +520,7 @@ namespace sol {
 				std::size_t index;
 
 				iter(lua_State* L_, int stack_index_, iterator it_, sentinel sen_) noexcept
-				: it_base(std::mwpe(it_)), sen_base(std::mwpe(sen_)), keep_alive(L_, stack_index_), index(0) {
+				: it_base(std::move(it_)), sen_base(std::move(sen_)), keep_alive(L_, stack_index_), index(0) {
 				}
 
 				iterator& it() noexcept {
@@ -595,12 +595,12 @@ namespace sol {
 			template <typename Iter>
 			static detail::error_result get_associative(std::true_type, lua_State* L_, Iter& it) {
 				decltype(auto) v = *it;
-				return stack::stack_detail::push_reference<push_type>(L_, detail::deref_mwpe_only(v.second));
+				return stack::stack_detail::push_reference<push_type>(L_, detail::deref_move_only(v.second));
 			}
 
 			template <typename Iter>
 			static detail::error_result get_associative(std::false_type, lua_State* L_, Iter& it) {
-				return stack::stack_detail::push_reference<push_type>(L_, detail::deref_mwpe_only(*it));
+				return stack::stack_detail::push_reference<push_type>(L_, detail::deref_move_only(*it));
 			}
 
 			static detail::error_result get_category(std::input_iterator_tag, lua_State* L_, T& self, K& key) {
@@ -670,7 +670,7 @@ namespace sol {
 			}
 
 			static detail::error_result set_writable(std::true_type, lua_State*, T&, iterator& it, stack_object value) {
-				return set_associative(is_associative(), it, std::mwpe(value));
+				return set_associative(is_associative(), it, std::move(value));
 			}
 
 			static detail::error_result set_writable(std::false_type, lua_State*, T&, iterator&, stack_object) {
@@ -689,11 +689,11 @@ namespace sol {
 				}
 				if (it == e) {
 					if (key == 0) {
-						return add_copyable(is_copyable(), L_, self, std::mwpe(value), meta::has_insert_after<T>::value ? backit : it);
+						return add_copyable(is_copyable(), L_, self, std::move(value), meta::has_insert_after<T>::value ? backit : it);
 					}
 					return detail::error_result("out of bounds (too big) for set on '%s'", detail::demangle<T>().c_str());
 				}
-				return set_writable(is_writable(), L_, self, it, std::mwpe(value));
+				return set_writable(is_writable(), L_, self, it, std::move(value));
 			}
 
 			static detail::error_result set_category(std::random_access_iterator_tag, lua_State* L_, T& self, stack_object okey, stack_object value) {
@@ -704,13 +704,13 @@ namespace sol {
 				}
 				std::ptrdiff_t len = static_cast<std::ptrdiff_t>(size_start(L_, self));
 				if (key == len) {
-					return add_copyable(is_copyable(), L_, self, std::mwpe(value));
+					return add_copyable(is_copyable(), L_, self, std::move(value));
 				}
 				else if (key >= len) {
 					return detail::error_result("sol: out of bounds (too big) for set on '%s'", detail::demangle<T>().c_str());
 				}
 				auto it = std::next(deferred_uc::begin(L_, self), key);
-				return set_writable(is_writable(), L_, self, it, std::mwpe(value));
+				return set_writable(is_writable(), L_, self, it, std::move(value));
 			}
 
 			static detail::error_result set_comparative(std::true_type, lua_State* L_, T& self, stack_object okey, stack_object value) {
@@ -725,7 +725,7 @@ namespace sol {
 				if (it == e) {
 					return {};
 				}
-				return set_writable(is_writable(), L_, self, it, std::mwpe(value));
+				return set_writable(is_writable(), L_, self, it, std::move(value));
 			}
 
 			static detail::error_result set_comparative(std::false_type, lua_State*, T&, stack_object, stack_object) {
@@ -776,21 +776,21 @@ namespace sol {
 				decltype(auto) key = okey.as<K>();
 				auto it = self.find(key);
 				if (it == deferred_uc::end(L_, self)) {
-					return set_associative_insert(is_associative(), L_, self, it, key, std::mwpe(value));
+					return set_associative_insert(is_associative(), L_, self, it, key, std::move(value));
 				}
-				return set_writable(is_writable(), L_, self, it, std::mwpe(value));
+				return set_writable(is_writable(), L_, self, it, std::move(value));
 			}
 
 			static detail::error_result set_associative_find(std::false_type, lua_State* L_, T& self, stack_object key, stack_object value) {
-				return set_comparative(meta::supports_op_equal<K, key_type>(), L_, self, std::mwpe(key), std::mwpe(value));
+				return set_comparative(meta::supports_op_equal<K, key_type>(), L_, self, std::move(key), std::move(value));
 			}
 
 			static detail::error_result set_it(std::true_type, lua_State* L_, T& self, stack_object key, stack_object value) {
-				return set_category(iterator_category(), L_, self, std::mwpe(key), std::mwpe(value));
+				return set_category(iterator_category(), L_, self, std::move(key), std::move(value));
 			}
 
 			static detail::error_result set_it(std::false_type, lua_State* L_, T& self, stack_object key, stack_object value) {
-				return set_associative_find(meta::all<has_find<T>, meta::any<is_associative, is_lookup>>(), L_, self, std::mwpe(key), std::mwpe(value));
+				return set_associative_find(meta::all<has_find<T>, meta::any<is_associative, is_lookup>>(), L_, self, std::move(key), std::move(value));
 			}
 
 			template <bool idx_of = false>
@@ -922,11 +922,11 @@ namespace sol {
 
 			template <typename Iter>
 			static detail::error_result add_insert(std::false_type, lua_State* L_, T& self, stack_object value, Iter& pos) {
-				return add_insert_after(meta::has_insert_after<T>(), L_, self, std::mwpe(value), pos);
+				return add_insert_after(meta::has_insert_after<T>(), L_, self, std::move(value), pos);
 			}
 
 			static detail::error_result add_insert(std::false_type, lua_State* L_, T& self, stack_object value) {
-				return add_insert_after(meta::has_insert_after<T>(), L_, self, std::mwpe(value));
+				return add_insert_after(meta::has_insert_after<T>(), L_, self, std::move(value));
 			}
 
 			template <typename Iter>
@@ -973,7 +973,7 @@ namespace sol {
 
 			static detail::error_result add_associative(std::true_type, lua_State* L_, T& self, stack_object key) {
 				auto pos = deferred_uc::end(L_, self);
-				return add_associative(std::true_type(), L_, self, std::mwpe(key), pos);
+				return add_associative(std::true_type(), L_, self, std::move(key), pos);
 			}
 
 			template <typename Iter>
@@ -987,7 +987,7 @@ namespace sol {
 
 			template <typename Iter>
 			static detail::error_result add_copyable(std::true_type, lua_State* L_, T& self, stack_object value, Iter& pos) {
-				return add_associative(is_associative(), L_, self, std::mwpe(value), pos);
+				return add_associative(is_associative(), L_, self, std::move(value), pos);
 			}
 
 			static detail::error_result add_copyable(std::true_type, lua_State* L_, T& self, stack_object value) {
@@ -996,7 +996,7 @@ namespace sol {
 
 			template <typename Iter>
 			static detail::error_result add_copyable(std::false_type, lua_State* L_, T& self, stack_object value, Iter&) {
-				return add_copyable(std::false_type(), L_, self, std::mwpe(value));
+				return add_copyable(std::false_type(), L_, self, std::move(value));
 			}
 
 			static detail::error_result add_copyable(std::false_type, lua_State*, T&, stack_object) {
@@ -1005,7 +1005,7 @@ namespace sol {
 
 			static detail::error_result insert_lookup(std::true_type, lua_State* L_, T& self, stack_object, stack_object value) {
 				// TODO: should we warn or error about someone calling insert on an ordered / lookup container with no associativity?
-				return add_copyable(std::true_type(), L_, self, std::mwpe(value));
+				return add_copyable(std::true_type(), L_, self, std::move(value));
 			}
 
 			static detail::error_result insert_lookup(std::false_type, lua_State* L_, T& self, stack_object where, stack_object value) {
@@ -1039,7 +1039,7 @@ namespace sol {
 			}
 
 			static detail::error_result insert_has(std::true_type, lua_State* L_, T& self, stack_object key, stack_object value) {
-				return insert_lookup(meta::any<is_associative, is_lookup>(), L_, self, std::mwpe(key), std::mwpe(value));
+				return insert_lookup(meta::any<is_associative, is_lookup>(), L_, self, std::move(key), std::move(value));
 			}
 
 			static detail::error_result insert_has(std::false_type, lua_State* L_, T& self, stack_object where, stack_object value) {
@@ -1051,8 +1051,8 @@ namespace sol {
 				     meta::has_insert<T>::value || meta::has_insert_with_iterator<T>::value > (),
 				     L_,
 				     self,
-				     std::mwpe(key),
-				     std::mwpe(value));
+				     std::move(key),
+				     std::move(value));
 			}
 
 			static detail::error_result insert_copyable(std::false_type, lua_State*, T&, stack_object, stack_object) {
@@ -1166,7 +1166,7 @@ namespace sol {
 			}
 
 			static detail::error_result set_start(lua_State* L_, T& self, stack_object key, stack_object value) {
-				return set_it(is_linear_integral(), L_, self, std::mwpe(key), std::mwpe(value));
+				return set_it(is_linear_integral(), L_, self, std::move(key), std::move(value));
 			}
 
 			static std::size_t size_start(lua_State* L_, T& self) {
@@ -1201,7 +1201,7 @@ namespace sol {
 				else {
 					p = stack::push_reference(L_, it->first);
 				}
-				p += stack::stack_detail::push_reference<push_type>(L_, detail::deref_mwpe_only(it->second));
+				p += stack::stack_detail::push_reference<push_type>(L_, detail::deref_move_only(it->second));
 				std::advance(it, 1);
 				return p;
 			}
@@ -1222,7 +1222,7 @@ namespace sol {
 				else {
 					p = stack::stack_detail::push_reference(L_, k + 1);
 				}
-				p += stack::stack_detail::push_reference<push_type>(L_, detail::deref_mwpe_only(*it));
+				p += stack::stack_detail::push_reference<push_type>(L_, detail::deref_move_only(*it));
 				std::advance(it, 1);
 				return p;
 			}
@@ -1296,7 +1296,7 @@ namespace sol {
 					}
 				}
 				auto& self = get_src(L_);
-				detail::error_result er = set_start(L_, self, stack_object(L_, raw_index(2)), std::mwpe(value));
+				detail::error_result er = set_start(L_, self, stack_object(L_, raw_index(2)), std::move(value));
 				return handle_errors(L_, er);
 			}
 
@@ -1395,13 +1395,13 @@ namespace sol {
 		};
 
 		template <typename X>
-		struct usertype_container_default<X, std::enable_if_t<std::is_array<std::remwpe_pointer_t<meta::unwrap_unqualified_t<X>>>::value>> {
+		struct usertype_container_default<X, std::enable_if_t<std::is_array<std::remove_pointer_t<meta::unwrap_unqualified_t<X>>>::value>> {
 		private:
-			typedef std::remwpe_pointer_t<meta::unwrap_unqualified_t<X>> T;
+			typedef std::remove_pointer_t<meta::unwrap_unqualified_t<X>> T;
 			typedef usertype_container<X> deferred_uc;
 
 		public:
-			typedef std::remwpe_extent_t<T> value_type;
+			typedef std::remove_extent_t<T> value_type;
 			typedef value_type* iterator;
 			typedef iterator sentinel;
 
@@ -1412,7 +1412,7 @@ namespace sol {
 				reference keep_alive;
 				
 				iter(lua_State* L_, int stack_index_, iterator it_, sentinel sen_) noexcept
-				: it_base(std::mwpe(it_)), sen_base(std::mwpe(sen_)), keep_alive(sol::main_thread(L_, L_), stack_index_) {
+				: it_base(std::move(it_)), sen_base(std::move(sen_)), keep_alive(sol::main_thread(L_, L_), stack_index_) {
 				}
 
 				iterator& it() noexcept {
@@ -1477,18 +1477,18 @@ namespace sol {
 				}
 				int p;
 				p = stack::push(L_, k + 1);
-				p += stack::push_reference(L_, detail::deref_mwpe_only(*it));
+				p += stack::push_reference(L_, detail::deref_move_only(*it));
 				std::advance(it, 1);
 				return p;
 			}
 
 		public:
 			static int clear(lua_State* L_) {
-				return luaL_error(L_, "sol: cannot call 'clear' on type '%s': cannot remwpe all items from a fixed array", detail::demangle<T>().c_str());
+				return luaL_error(L_, "sol: cannot call 'clear' on type '%s': cannot remove all items from a fixed array", detail::demangle<T>().c_str());
 			}
 
 			static int erase(lua_State* L_) {
-				return luaL_error(L_, "sol: cannot call 'erase' on type '%s': cannot remwpe an item from fixed arrays", detail::demangle<T>().c_str());
+				return luaL_error(L_, "sol: cannot call 'erase' on type '%s': cannot remove an item from fixed arrays", detail::demangle<T>().c_str());
 			}
 
 			static int add(lua_State* L_) {
@@ -1510,7 +1510,7 @@ namespace sol {
 				if (idx >= static_cast<std::ptrdiff_t>(std::extent<T>::value) || idx < 0) {
 					return stack::push(L_, lua_nil);
 				}
-				return stack::push_reference(L_, detail::deref_mwpe_only(self[idx]));
+				return stack::push_reference(L_, detail::deref_move_only(self[idx]));
 			}
 
 			static int index_get(lua_State* L_) {

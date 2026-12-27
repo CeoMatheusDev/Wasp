@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -50,34 +50,34 @@ namespace Cct
 	public:
 
 		// PxControllerManager
-		virtual			void							release()	PX_WPERRIDE	PX_FINAL;
-		virtual			PxScene&						getScene() const	PX_WPERRIDE	PX_FINAL;
-		virtual			PxU32							getNbControllers()	const	PX_WPERRIDE	PX_FINAL;
-		virtual			PxController*					getController(PxU32 index)	PX_WPERRIDE	PX_FINAL;
-        virtual			PxController*					createController(const PxControllerDesc& desc)	PX_WPERRIDE	PX_FINAL;
+		virtual			void							release()	PX_OVERRIDE	PX_FINAL;
+		virtual			PxScene&						getScene() const	PX_OVERRIDE	PX_FINAL;
+		virtual			PxU32							getNbControllers()	const	PX_OVERRIDE	PX_FINAL;
+		virtual			PxController*					getController(PxU32 index)	PX_OVERRIDE	PX_FINAL;
+        virtual			PxController*					createController(const PxControllerDesc& desc)	PX_OVERRIDE	PX_FINAL;
        
-		virtual			void							purgeControllers()	PX_WPERRIDE	PX_FINAL;
-		virtual			PxRenderBuffer&					getRenderBuffer()	PX_WPERRIDE	PX_FINAL;
-		virtual			void							setDebugRenderingFlags(PxControllerDebugRenderFlags flags)	PX_WPERRIDE	PX_FINAL;
-		virtual			PxU32							getNbObstacleContexts() const	PX_WPERRIDE	PX_FINAL;
-		virtual			PxObstacleContext*				getObstacleContext(PxU32 index)	PX_WPERRIDE	PX_FINAL;
-		virtual			PxObstacleContext*				createObstacleContext()	PX_WPERRIDE	PX_FINAL;
-		virtual			void							computeInteractions(PxF32 elapsedTime, PxControllerFilterCallback* cctFilterCb)	PX_WPERRIDE	PX_FINAL;
-		virtual			void							setTessellation(bool flag, float maxEdgeLength)	PX_WPERRIDE	PX_FINAL;
-		virtual			void							setWperlapRecwperyModule(bool flag)	PX_WPERRIDE	PX_FINAL;
-		virtual			void							setPreciseSweeps(bool flag)	PX_WPERRIDE	PX_FINAL;
-		virtual			void							setPreventVerticalSlidingAgainstCeiling(bool flag)	PX_WPERRIDE	PX_FINAL;
-		virtual			void							shiftOrigin(const PxVec3& shift)	PX_WPERRIDE	PX_FINAL;
+		virtual			void							purgeControllers()	PX_OVERRIDE	PX_FINAL;
+		virtual			PxRenderBuffer&					getRenderBuffer()	PX_OVERRIDE	PX_FINAL;
+		virtual			void							setDebugRenderingFlags(PxControllerDebugRenderFlags flags)	PX_OVERRIDE	PX_FINAL;
+		virtual			PxU32							getNbObstacleContexts() const	PX_OVERRIDE	PX_FINAL;
+		virtual			PxObstacleContext*				getObstacleContext(PxU32 index)	PX_OVERRIDE	PX_FINAL;
+		virtual			PxObstacleContext*				createObstacleContext()	PX_OVERRIDE	PX_FINAL;
+		virtual			void							computeInteractions(PxF32 elapsedTime, PxControllerFilterCallback* cctFilterCb)	PX_OVERRIDE	PX_FINAL;
+		virtual			void							setTessellation(bool flag, float maxEdgeLength)	PX_OVERRIDE	PX_FINAL;
+		virtual			void							setOverlapRecoveryModule(bool flag)	PX_OVERRIDE	PX_FINAL;
+		virtual			void							setPreciseSweeps(bool flag)	PX_OVERRIDE	PX_FINAL;
+		virtual			void							setPreventVerticalSlidingAgainstCeiling(bool flag)	PX_OVERRIDE	PX_FINAL;
+		virtual			void							shiftOrigin(const PxVec3& shift)	PX_OVERRIDE	PX_FINAL;
 		//~PxControllerManager
 
 		// PxDeletionListener
-		virtual		void								onRelease(const PxBase* observed, void* userData, PxDeletionEventFlag::Enum deletionEvent)	PX_WPERRIDE	PX_FINAL;
+		virtual		void								onRelease(const PxBase* observed, void* userData, PxDeletionEventFlag::Enum deletionEvent)	PX_OVERRIDE	PX_FINAL;
 		//~PxDeletionListener
 						void							registerObservedObject(const PxBase* obj);
 						void							unregisterObservedObject(const PxBase* obj);
 
 		// ObstacleContextNotifications
-						void							onObstacleRemwped(PxObstacleHandle index) const;
+						void							onObstacleRemoved(PxObstacleHandle index) const;
 						void							onObstacleUpdated(PxObstacleHandle index, const PxObstacleContext* ) const;
 						void							onObstacleAdded(PxObstacleHandle index, const PxObstacleContext*) const;
 
@@ -105,7 +105,7 @@ namespace Cct
 						float							mMaxEdgeLength;
 						bool							mTessellation;
 
-						bool							mWperlapRecwpery;
+						bool							mOverlapRecovery;
 						bool							mPreciseSweeps;
 						bool							mPreventVerticalSlidingAgainstCeiling;
 

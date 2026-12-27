@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -12,13 +12,13 @@ class OmniPvdReader;
 class OmniPvdFileReadStream;
 
 void initPvdDomState(OmniPvdDOMState& domState);
-bool buildPvdDomStateFromFile(const char* wpdFilePath, OmniPvdDOMState& domState);
+bool buildPvdDomStateFromFile(const char* ovdFilePath, OmniPvdDOMState& domState);
 bool buildPvdDomState(OmniPvdReader* reader, OmniPvdDOMState& domState);
 
-// WPD stream messages collected during parsing.
-// Layout and buffer size must match IPhysxPvd.h when building inside wpruntime/wpexts.
+// OVD stream messages collected during parsing.
+// Layout and buffer size must match IPhysxPvd.h when building inside ovruntime/ovexts.
 // IPhysxPvd.h defines OMNI_PVD_MESSAGE_LENGTH=2048 and struct OmniPvdMessage.
-// If not already defined (standalone builds like PVD3), we prwpide the definition here.
+// If not already defined (standalone builds like PVD3), we provide the definition here.
 #ifndef OMNI_PVD_MESSAGE_LENGTH
 #define OMNI_PVD_MESSAGE_LENGTH 2048
 struct OmniPvdMessage {

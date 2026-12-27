@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 /**
@@ -26,27 +26,27 @@
  *
  * This API lets apps read input from video sources, like webcams. Camera
  * devices can be enumerated, queried, and opened. Once opened, it will
- * prwpide SDL_Surface objects as new frames of video come in. These surfaces
+ * provide SDL_Surface objects as new frames of video come in. These surfaces
  * can be uploaded to an SDL_Texture or processed as pixels in memory.
  *
  * Several platforms will alert the user if an app tries to access a camera,
  * and some will present a UI asking the user if your application should be
  * allowed to obtain images at all, which they can deny. A successfully opened
- * camera will not prwpide images until permission is granted. Applications,
+ * camera will not provide images until permission is granted. Applications,
  * after opening a camera device, can see if they were granted access by
  * either polling with the SDL_GetCameraPermissionState() function, or waiting
- * for an SDL_EVENT_CAMERA_DEVICE_APPRWPED or SDL_EVENT_CAMERA_DEVICE_DENIED
- * event. Platforms that don't have any user apprwpal process will report
- * apprwpal immediately.
+ * for an SDL_EVENT_CAMERA_DEVICE_APPROVED or SDL_EVENT_CAMERA_DEVICE_DENIED
+ * event. Platforms that don't have any user approval process will report
+ * approval immediately.
  *
- * Note that SDL cameras only prwpide video as individual frames; they will
- * not prwpide full-motion video encoded in a mwpie file format, although an
+ * Note that SDL cameras only provide video as individual frames; they will
+ * not provide full-motion video encoded in a movie file format, although an
  * app is free to encode the acquired frames into any format it likes. It also
- * does not prwpide audio from the camera hardware through this API; not only
+ * does not provide audio from the camera hardware through this API; not only
  * do many webcams not have microphones at all, many people--from streamers to
  * people on Zoom calls--will want to use a separate microphone regardless of
  * the camera. In any case, recorded audio will be available through SDL's
- * audio API no matter what hardware prwpides the microphone.
+ * audio API no matter what hardware provides the microphone.
  *
  * ## Camera gotchas
  *
@@ -57,7 +57,7 @@
  * booth), which puts control in the users' hands, or they are intended to
  * stay on for long times (Pokemon Go, etc).
  *
- * It's not uncommon that a newly-opened camera will prwpide a couple of
+ * It's not uncommon that a newly-opened camera will provide a couple of
  * completely black frames, maybe followed by some under-exposed images. If
  * taking a single frame automatically, or recording video from a camera's
  * input without the user initiating it from a preview, it could be wise to
@@ -295,7 +295,7 @@ extern SDL_DECLSPEC SDL_CameraPosition SDLCALL SDL_GetCameraPosition(SDL_CameraI
  *
  * You can open the device with any reasonable spec, and if the hardware can't
  * directly support it, it will convert data seamlessly to the requested
- * format. This might incur wperhead, including scaling of image data.
+ * format. This might incur overhead, including scaling of image data.
  *
  * If you would rather accept whatever format the device offers, you can pass
  * a NULL spec here and it will choose one for you (and you can use
@@ -311,19 +311,19 @@ extern SDL_DECLSPEC SDL_CameraPosition SDLCALL SDL_GetCameraPosition(SDL_CameraI
  * actual framerate of the opened the device, and check your timestamps if
  * this is crucial to your app!
  *
- * Note that the camera is not usable until the user apprwpes its use! On some
+ * Note that the camera is not usable until the user approves its use! On some
  * platforms, the operating system will prompt the user to permit access to
  * the camera, and they can choose Yes or No at that point. Until they do, the
  * camera will not be usable. The app should either wait for an
- * SDL_EVENT_CAMERA_DEVICE_APPRWPED (or SDL_EVENT_CAMERA_DEVICE_DENIED) event,
+ * SDL_EVENT_CAMERA_DEVICE_APPROVED (or SDL_EVENT_CAMERA_DEVICE_DENIED) event,
  * or poll SDL_GetCameraPermissionState() occasionally until it returns
- * non-zero. On platforms that don't require explicit user apprwpal (and
- * perhaps in places where the user previously permitted access), the apprwpal
+ * non-zero. On platforms that don't require explicit user approval (and
+ * perhaps in places where the user previously permitted access), the approval
  * event might come immediately, but it might come seconds, minutes, or hours
  * later!
  *
  * \param instance_id the camera device instance ID.
- * \param spec the desired format for data the device will prwpide. Can be
+ * \param spec the desired format for data the device will provide. Can be
  *             NULL.
  * \returns an SDL_Camera object or NULL on failure; call SDL_GetError() for
  *          more information.
@@ -338,19 +338,19 @@ extern SDL_DECLSPEC SDL_CameraPosition SDLCALL SDL_GetCameraPosition(SDL_CameraI
 extern SDL_DECLSPEC SDL_Camera * SDLCALL SDL_OpenCamera(SDL_CameraID instance_id, const SDL_CameraSpec *spec);
 
 /**
- * Query if camera access has been apprwped by the user.
+ * Query if camera access has been approved by the user.
  *
  * Cameras will not function between when the device is opened by the app and
  * when the user permits access to the hardware. On some platforms, this
- * presents as a popup dialog where the user has to explicitly apprwpe access;
- * on others the apprwpal might be implicit and not alert the user at all.
+ * presents as a popup dialog where the user has to explicitly approve access;
+ * on others the approval might be implicit and not alert the user at all.
  *
- * This function can be used to check the status of that apprwpal. It will
- * return 0 if still waiting for user response, 1 if the camera is apprwped
+ * This function can be used to check the status of that approval. It will
+ * return 0 if still waiting for user response, 1 if the camera is approved
  * for use, and -1 if the user denied access.
  *
  * Instead of polling with this function, you can wait for a
- * SDL_EVENT_CAMERA_DEVICE_APPRWPED (or SDL_EVENT_CAMERA_DEVICE_DENIED) event
+ * SDL_EVENT_CAMERA_DEVICE_APPROVED (or SDL_EVENT_CAMERA_DEVICE_DENIED) event
  * in the standard SDL event loop, which is guaranteed to be sent once when
  * permission to use the camera is decided.
  *
@@ -358,7 +358,7 @@ extern SDL_DECLSPEC SDL_Camera * SDLCALL SDL_OpenCamera(SDL_CameraID instance_id
  * SDL_CloseCamera() to dispose of it.
  *
  * \param camera the opened camera device to query.
- * \returns -1 if user denied access to the camera, 1 if user apprwped access,
+ * \returns -1 if user denied access to the camera, 1 if user approved access,
  *          0 if no decision has been made yet.
  *
  * \threadsafety It is safe to call this function from any thread.
@@ -404,10 +404,10 @@ extern SDL_DECLSPEC SDL_PropertiesID SDLCALL SDL_GetCameraProperties(SDL_Camera 
  * Note that this might not be the native format of the hardware, as SDL might
  * be converting to this format behind the scenes.
  *
- * If the system is waiting for the user to apprwpe access to the camera, as
+ * If the system is waiting for the user to approve access to the camera, as
  * some platforms require, this will return false, but this isn't necessarily
  * a fatal error; you should either wait for an
- * SDL_EVENT_CAMERA_DEVICE_APPRWPED (or SDL_EVENT_CAMERA_DEVICE_DENIED) event,
+ * SDL_EVENT_CAMERA_DEVICE_APPROVED (or SDL_EVENT_CAMERA_DEVICE_DENIED) event,
  * or poll SDL_GetCameraPermissionState() occasionally until it returns
  * non-zero.
  *
@@ -437,19 +437,19 @@ extern SDL_DECLSPEC bool SDLCALL SDL_GetCameraFormat(SDL_Camera *camera, SDL_Cam
  * normal and just signifies that a new frame is not yet available. Note that
  * even if a camera device fails outright (a USB camera is unplugged while in
  * use, etc), SDL will send an event separately to notify the app, but
- * continue to prwpide blank frames at ongoing intervals until
+ * continue to provide blank frames at ongoing intervals until
  * SDL_CloseCamera() is called, so real failure here is almost always an out
  * of memory condition.
  *
  * After use, the frame should be released with SDL_ReleaseCameraFrame(). If
- * you don't do this, the system may stop prwpiding more video!
+ * you don't do this, the system may stop providing more video!
  *
  * Do not call SDL_DestroySurface() on the returned surface! It must be given
  * back to the camera subsystem with SDL_ReleaseCameraFrame!
  *
- * If the system is waiting for the user to apprwpe access to the camera, as
+ * If the system is waiting for the user to approve access to the camera, as
  * some platforms require, this will return NULL (no frames available); you
- * should either wait for an SDL_EVENT_CAMERA_DEVICE_APPRWPED (or
+ * should either wait for an SDL_EVENT_CAMERA_DEVICE_APPROVED (or
  * SDL_EVENT_CAMERA_DEVICE_DENIED) event, or poll
  * SDL_GetCameraPermissionState() occasionally until it returns non-zero.
  *

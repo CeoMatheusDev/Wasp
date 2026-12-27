@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -11,7 +11,7 @@
 namespace WpTools::Utils
 {
 	/**
-	* Helper class to iterate wper a circular buffer on size n
+	* Helper class to iterate over a circular buffer on size n
 	*/
 	template<class T, uint8_t Size>
 	class CircularIterator

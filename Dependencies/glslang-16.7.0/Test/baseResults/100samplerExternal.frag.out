@@ -1,16 +1,16 @@
 100samplerExternal.frag
-ERROR: 0:20: 'textureSize' : no matching wperloaded function found 
-ERROR: 0:21: 'texture' : no matching wperloaded function found 
-ERROR: 0:22: 'texture' : no matching wperloaded function found 
-ERROR: 0:23: 'textureProj' : no matching wperloaded function found 
-ERROR: 0:24: 'textureProj' : no matching wperloaded function found 
-ERROR: 0:25: 'textureProj' : no matching wperloaded function found 
-ERROR: 0:26: 'textureProj' : no matching wperloaded function found 
-ERROR: 0:27: 'texelFetch' : no matching wperloaded function found 
-ERROR: 0:29: 'texture3D' : no matching wperloaded function found 
-ERROR: 0:30: 'texture2DProjLod' : no matching wperloaded function found 
-ERROR: 0:31: 'texture' : no matching wperloaded function found 
-ERROR: 0:32: 'textureProjLod' : no matching wperloaded function found 
+ERROR: 0:20: 'textureSize' : no matching overloaded function found 
+ERROR: 0:21: 'texture' : no matching overloaded function found 
+ERROR: 0:22: 'texture' : no matching overloaded function found 
+ERROR: 0:23: 'textureProj' : no matching overloaded function found 
+ERROR: 0:24: 'textureProj' : no matching overloaded function found 
+ERROR: 0:25: 'textureProj' : no matching overloaded function found 
+ERROR: 0:26: 'textureProj' : no matching overloaded function found 
+ERROR: 0:27: 'texelFetch' : no matching overloaded function found 
+ERROR: 0:29: 'texture3D' : no matching overloaded function found 
+ERROR: 0:30: 'texture2DProjLod' : no matching overloaded function found 
+ERROR: 0:31: 'texture' : no matching overloaded function found 
+ERROR: 0:32: 'textureProjLod' : no matching overloaded function found 
 ERROR: 0:38: 'samplerExternalOES' : required extension not requested: GL_OES_EGL_image_external
 ERROR: 0:41: '' :  syntax error, unexpected IDENTIFIER, expecting COMMA or SEMICOLON
 ERROR: 14 compilation errors.  No code generated.
@@ -52,12 +52,12 @@ ERROR: node is still EOpNull!
 0:16          0.300000
 0:16          0.300000
 0:18      Sequence
-0:18        mwpe second child to first child ( temp mediump int)
+0:18        move second child to first child ( temp mediump int)
 0:18          'lod' ( temp mediump int)
 0:18          Constant:
 0:18            0 (const int)
 0:19      Sequence
-0:19        mwpe second child to first child ( temp highp float)
+0:19        move second child to first child ( temp highp float)
 0:19          'bias' ( temp highp float)
 0:19          Constant:
 0:19            0.010000
@@ -131,12 +131,12 @@ ERROR: node is still EOpNull!
 0:16          0.300000
 0:16          0.300000
 0:18      Sequence
-0:18        mwpe second child to first child ( temp mediump int)
+0:18        move second child to first child ( temp mediump int)
 0:18          'lod' ( temp mediump int)
 0:18          Constant:
 0:18            0 (const int)
 0:19      Sequence
-0:19        mwpe second child to first child ( temp highp float)
+0:19        move second child to first child ( temp highp float)
 0:19          'bias' ( temp highp float)
 0:19          Constant:
 0:19            0.010000

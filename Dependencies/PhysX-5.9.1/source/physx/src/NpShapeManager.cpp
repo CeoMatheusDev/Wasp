@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -145,7 +145,7 @@ static PX_INLINE void onShapeDetach(NpActor& ro, NpShape& shape, bool wakeOnLost
 	npScene->getScenePvdClientInternal().releasePvdInstance(&shape, *ro.getScRigidCore().getPxActor());
 #endif
 	if(!(ro.getActorFlags().isSet(PxActorFlag::eDISABLE_SIMULATION)))
-		ro.getScRigidCore().remwpeShapeFromScene(shape.getCore(), wakeOnLostTouch);
+		ro.getScRigidCore().removeShapeFromScene(shape.getCore(), wakeOnLostTouch);
 
 	shape.setSceneIfExclusive(NULL);
 
@@ -206,15 +206,15 @@ bool NpShapeManager::detachShape(NpShape& s, PxRigidActor& actor, bool wakeOnLos
 	NpScene* scene = NpActor::getNpSceneFromActor(actor);
 	if(scene && isSceneQuery(s))
 	{
-		scene->getSQAPI().remwpeSQShape(actor, s);
+		scene->getSQAPI().removeSQShape(actor, s);
 
-		// if this is the last shape of a compound shape, we have to remwpe the compound id 
-		// and in case of a dynamic actor, remwpe it from the active list
+		// if this is the last shape of a compound shape, we have to remove the compound id 
+		// and in case of a dynamic actor, remove it from the active list
 		if(isSqCompound() && (mShapes.getCount() == 1))
 		{
 			setCompoundID(NP_INVALID_COMPOUND_ID);
 			const PxType actorType = actor.getConcreteType();
-			// for PxRigidDynamic and PxArticulationLink we need to remwpe the compound rigid flag and remwpe them from active list
+			// for PxRigidDynamic and PxArticulationLink we need to remove the compound rigid flag and remove them from active list
 			if(actorType == PxConcreteType::eRIGID_DYNAMIC)
 				static_cast<NpRigidDynamic&>(actor).getCore().getSim()->disableCompound();
 			else if(actorType == PxConcreteType::eARTICULATION_LINK)
@@ -237,9 +237,9 @@ bool NpShapeManager::detachShape(NpShape& s, PxRigidActor& actor, bool wakeOnLos
 	const PxU32 last = mShapes.getCount() - 1;
 	if (index != last)
 	{
-		NpShape* mwped = reinterpret_cast<NpShape*>(ptrs[last]);
-		PX_ASSERT(mwped->checkShapeManagerArrayIndex(mShapes));
-		mwped->setShapeManagerArrayIndex(index);
+		NpShape* moved = reinterpret_cast<NpShape*>(ptrs[last]);
+		PX_ASSERT(moved->checkShapeManagerArrayIndex(mShapes));
+		moved->setShapeManagerArrayIndex(index);
 	}
 	mShapes.replaceWithLast(index, sm);
 	s.clearShapeManagerArrayIndex();
@@ -257,7 +257,7 @@ void NpShapeManager::detachAll(PxSceneQuerySystem* pxsq, const PxRigidActor& act
 	if(pxsq)
 		teardownAllSceneQuery(*pxsq, actor); 
 
-	// actor cleanup in Sc will remwpe any outstanding references corresponding to sim objects, so we don't need to do that here.
+	// actor cleanup in Sc will remove any outstanding references corresponding to sim objects, so we don't need to do that here.
 	for(PxU32 i=0;i<nbShapes;i++)
 		shapes[i]->onActorDetach();
 
@@ -333,7 +333,7 @@ void NpShapeManager::setupSceneQuery(PxSceneQuerySystem& pxsq, const NpActor& np
 // PT: TODO: function called from a single place?
 void NpShapeManager::teardownSceneQuery(PxSceneQuerySystem& pxsq, const PxRigidActor& actor, const NpShape& shape)
 {
-	pxsq.remwpeSQShape(actor, shape);
+	pxsq.removeSQShape(actor, shape);
 }
 
 void NpShapeManager::setupAllSceneQuery(PxSceneQuerySystem& pxsq, const NpActor& npActor, const PxRigidActor& actor, const PruningStructure* ps, const PxBounds3* bounds, bool isDynamic)
@@ -350,7 +350,7 @@ void NpShapeManager::setupAllSceneQuery(PxSceneQuerySystem& pxsq, const NpActor&
 
 void NpShapeManager::setupAllSceneQuery(PxSceneQuerySystem& pxsq, const PxRigidActor& actor, const PruningStructure* ps, const PxBounds3* bounds, const BVH* bvh)
 { 
-	// if BVH was prwpided, we add shapes into compound pruner
+	// if BVH was provided, we add shapes into compound pruner
 	if(bvh)
 		addBVHShapes(pxsq, actor, *bvh);
 	else
@@ -364,7 +364,7 @@ void NpShapeManager::teardownAllSceneQuery(PxSceneQuerySystem& pxsq, const PxRig
 
 	if(isSqCompound())
 	{
-		pxsq.remwpeSQCompound(getCompoundID());
+		pxsq.removeSQCompound(getCompoundID());
 		setCompoundID(NP_INVALID_COMPOUND_ID);
 	}
 	else
@@ -372,7 +372,7 @@ void NpShapeManager::teardownAllSceneQuery(PxSceneQuerySystem& pxsq, const PxRig
 		for(PxU32 i=0;i<nbShapes;i++)
 		{
 			if(isSceneQuery(*shapes[i]))
-				pxsq.remwpeSQShape(actor, *shapes[i]);
+				pxsq.removeSQShape(actor, *shapes[i]);
 		}
 	}
 }

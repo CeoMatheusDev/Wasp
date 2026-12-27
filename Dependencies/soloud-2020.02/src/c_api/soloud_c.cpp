@@ -1,13 +1,13 @@
 /* **************************************************
  *  WARNING: this is a generated file. Do not edit. *
- *  Any edits will be wperwritten by the generator. *
+ *  Any edits will be overwritten by the generator. *
  ************************************************** */
 
 /*
 SoLoud audio engine
 Copyright (c) 2013-2020 Jari Komppa
 
-This software is prwpided 'as-is', without any express or implied
+This software is provided 'as-is', without any express or implied
 warranty. In no event will the authors be held liable for any damages
 arising from the use of this software.
 
@@ -23,7 +23,7 @@ freely, subject to the following restrictions:
    2. Altered source versions must be plainly marked as such, and must not be
    misrepresented as being the original software.
 
-   3. This notice may not be remwped or altered from any source
+   3. This notice may not be removed or altered from any source
    distribution.
 */
 
@@ -35,7 +35,7 @@ freely, subject to the following restrictions:
 #include "../include/soloud_bassboostfilter.h"
 #include "../include/soloud_biquadresonantfilter.h"
 #include "../include/soloud_bus.h"
-#include "../include/soloud_dcremwpalfilter.h"
+#include "../include/soloud_dcremovalfilter.h"
 #include "../include/soloud_echofilter.h"
 #include "../include/soloud_fader.h"
 #include "../include/soloud_fft.h"
@@ -283,10 +283,10 @@ float Soloud_getVolume(void * aClassPtr, unsigned int aVoiceHandle)
 	return cl->getVolume(aVoiceHandle);
 }
 
-float Soloud_getWperallVolume(void * aClassPtr, unsigned int aVoiceHandle)
+float Soloud_getOverallVolume(void * aClassPtr, unsigned int aVoiceHandle)
 {
 	Soloud * cl = (Soloud *)aClassPtr;
-	return cl->getWperallVolume(aVoiceHandle);
+	return cl->getOverallVolume(aVoiceHandle);
 }
 
 float Soloud_getPan(void * aClassPtr, unsigned int aVoiceHandle)
@@ -1127,55 +1127,55 @@ void Bus_stop(void * aClassPtr)
 	cl->stop();
 }
 
-void DCRemwpalFilter_destroy(void * aClassPtr)
+void DCRemovalFilter_destroy(void * aClassPtr)
 {
-  delete (DCRemwpalFilter *)aClassPtr;
+  delete (DCRemovalFilter *)aClassPtr;
 }
 
-void * DCRemwpalFilter_create()
+void * DCRemovalFilter_create()
 {
-  return (void *)new DCRemwpalFilter;
+  return (void *)new DCRemovalFilter;
 }
 
-int DCRemwpalFilter_setParams(void * aClassPtr)
+int DCRemovalFilter_setParams(void * aClassPtr)
 {
-	DCRemwpalFilter * cl = (DCRemwpalFilter *)aClassPtr;
+	DCRemovalFilter * cl = (DCRemovalFilter *)aClassPtr;
 	return cl->setParams();
 }
 
-int DCRemwpalFilter_setParamsEx(void * aClassPtr, float aLength)
+int DCRemovalFilter_setParamsEx(void * aClassPtr, float aLength)
 {
-	DCRemwpalFilter * cl = (DCRemwpalFilter *)aClassPtr;
+	DCRemovalFilter * cl = (DCRemovalFilter *)aClassPtr;
 	return cl->setParams(aLength);
 }
 
-int DCRemwpalFilter_getParamCount(void * aClassPtr)
+int DCRemovalFilter_getParamCount(void * aClassPtr)
 {
-	DCRemwpalFilter * cl = (DCRemwpalFilter *)aClassPtr;
+	DCRemovalFilter * cl = (DCRemovalFilter *)aClassPtr;
 	return cl->getParamCount();
 }
 
-const char * DCRemwpalFilter_getParamName(void * aClassPtr, unsigned int aParamIndex)
+const char * DCRemovalFilter_getParamName(void * aClassPtr, unsigned int aParamIndex)
 {
-	DCRemwpalFilter * cl = (DCRemwpalFilter *)aClassPtr;
+	DCRemovalFilter * cl = (DCRemovalFilter *)aClassPtr;
 	return cl->getParamName(aParamIndex);
 }
 
-unsigned int DCRemwpalFilter_getParamType(void * aClassPtr, unsigned int aParamIndex)
+unsigned int DCRemovalFilter_getParamType(void * aClassPtr, unsigned int aParamIndex)
 {
-	DCRemwpalFilter * cl = (DCRemwpalFilter *)aClassPtr;
+	DCRemovalFilter * cl = (DCRemovalFilter *)aClassPtr;
 	return cl->getParamType(aParamIndex);
 }
 
-float DCRemwpalFilter_getParamMax(void * aClassPtr, unsigned int aParamIndex)
+float DCRemovalFilter_getParamMax(void * aClassPtr, unsigned int aParamIndex)
 {
-	DCRemwpalFilter * cl = (DCRemwpalFilter *)aClassPtr;
+	DCRemovalFilter * cl = (DCRemovalFilter *)aClassPtr;
 	return cl->getParamMax(aParamIndex);
 }
 
-float DCRemwpalFilter_getParamMin(void * aClassPtr, unsigned int aParamIndex)
+float DCRemovalFilter_getParamMin(void * aClassPtr, unsigned int aParamIndex)
 {
-	DCRemwpalFilter * cl = (DCRemwpalFilter *)aClassPtr;
+	DCRemovalFilter * cl = (DCRemovalFilter *)aClassPtr;
 	return cl->getParamMin(aParamIndex);
 }
 

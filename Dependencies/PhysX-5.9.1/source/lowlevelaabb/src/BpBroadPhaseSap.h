@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -41,9 +41,9 @@ public:
 	{
 	}
 
-	virtual void runInternal() PX_WPERRIDE;
+	virtual void runInternal() PX_OVERRIDE;
 
-	virtual const char* getName() const PX_WPERRIDE { return "BpBroadphaseSap.batchUpdate"; }
+	virtual const char* getName() const PX_OVERRIDE { return "BpBroadphaseSap.batchUpdate"; }
 
 	void set(class BroadPhaseSap* sap, const PxU32 axis) {mSap = sap; mAxis = axis;}
 
@@ -82,21 +82,21 @@ public:
 	friend class SapUpdateWorkTask;
 	friend class SapPostUpdateWorkTask;
 
-										BroadPhaseSap(const PxU32 maxNbBroadPhaseWperlaps, const PxU32 maxNbStaticShapes, const PxU32 maxNbDynamicShapes, PxU64 contextID);
+										BroadPhaseSap(const PxU32 maxNbBroadPhaseOverlaps, const PxU32 maxNbStaticShapes, const PxU32 maxNbDynamicShapes, PxU64 contextID);
 	virtual								~BroadPhaseSap();
 
 	// BroadPhase
-	virtual	PxBroadPhaseType::Enum		getType()					const	PX_WPERRIDE	PX_FINAL	{ return PxBroadPhaseType::eSAP;	}
-	virtual	void						release()							PX_WPERRIDE	PX_FINAL;
-	virtual	void						update(PxcScratchAllocator* scratchAllocator, const BroadPhaseUpdateData& updateData, physx::PxBaseTask* continuation)	PX_WPERRIDE	PX_FINAL;
-	virtual	void						preBroadPhase(const Bp::BroadPhaseUpdateData&)	PX_WPERRIDE	PX_FINAL	{}
-	virtual void						fetchBroadPhaseResults()	PX_WPERRIDE	PX_FINAL	{}
-	virtual const BroadPhasePair*		getCreatedPairs(PxU32& nbCreatedPairs)	const	PX_WPERRIDE	PX_FINAL	{ nbCreatedPairs = mCreatedPairsSize;	return mCreatedPairsArray;	}
-	virtual const BroadPhasePair*		getDeletedPairs(PxU32& nbDeletedPairs)	const	PX_WPERRIDE	PX_FINAL	{ nbDeletedPairs = mDeletedPairsSize;	return mDeletedPairsArray;	}
-	virtual void						freeBuffers()	PX_WPERRIDE	PX_FINAL;
-	virtual void						shiftOrigin(const PxVec3& shift, const PxBounds3* boundsArray, const PxReal* contactDistances)	PX_WPERRIDE	PX_FINAL;
+	virtual	PxBroadPhaseType::Enum		getType()					const	PX_OVERRIDE	PX_FINAL	{ return PxBroadPhaseType::eSAP;	}
+	virtual	void						release()							PX_OVERRIDE	PX_FINAL;
+	virtual	void						update(PxcScratchAllocator* scratchAllocator, const BroadPhaseUpdateData& updateData, physx::PxBaseTask* continuation)	PX_OVERRIDE	PX_FINAL;
+	virtual	void						preBroadPhase(const Bp::BroadPhaseUpdateData&)	PX_OVERRIDE	PX_FINAL	{}
+	virtual void						fetchBroadPhaseResults()	PX_OVERRIDE	PX_FINAL	{}
+	virtual const BroadPhasePair*		getCreatedPairs(PxU32& nbCreatedPairs)	const	PX_OVERRIDE	PX_FINAL	{ nbCreatedPairs = mCreatedPairsSize;	return mCreatedPairsArray;	}
+	virtual const BroadPhasePair*		getDeletedPairs(PxU32& nbDeletedPairs)	const	PX_OVERRIDE	PX_FINAL	{ nbDeletedPairs = mDeletedPairsSize;	return mDeletedPairsArray;	}
+	virtual void						freeBuffers()	PX_OVERRIDE	PX_FINAL;
+	virtual void						shiftOrigin(const PxVec3& shift, const PxBounds3* boundsArray, const PxReal* contactDistances)	PX_OVERRIDE	PX_FINAL;
 #if PX_CHECKED
-	virtual BroadPhaseUpdateError::Enum	isValid(const BroadPhaseUpdateData& updateData) const	PX_WPERRIDE	PX_FINAL;
+	virtual BroadPhaseUpdateError::Enum	isValid(const BroadPhaseUpdateData& updateData) const	PX_OVERRIDE	PX_FINAL;
 #endif
 	//~BroadPhase
 
@@ -108,8 +108,8 @@ private:
 	//Data passed in from updateV.
 			const BpHandle*				mCreated;				
 			PxU32						mCreatedSize;			
-			const BpHandle*				mRemwped;				
-			PxU32						mRemwpedSize;				
+			const BpHandle*				mRemoved;				
+			PxU32						mRemovedSize;				
 			const BpHandle*				mUpdated;				
 			PxU32						mUpdatedSize;				
 			const PxBounds3*			mBoxBoundsMinMax;			
@@ -135,18 +135,18 @@ private:
 			PxU32						mBoxesSizePrev;			//Number of sorted boxes 
 			PxU32						mEndPointsCapacity;		//Capacity of sorted arrays. 
 
-	//Default maximum number of wperlap pairs 
+	//Default maximum number of overlap pairs 
 			PxU32						mDefaultPairsCapacity;
 
-	//Box-box wperlap pairs created or remwped each update.
+	//Box-box overlap pairs created or removed each update.
 			BpHandle*					mData;
 			PxU32						mDataSize;
 			PxU32						mDataCapacity;
 
-	//All current box-box wperlap pairs.
+	//All current box-box overlap pairs.
 			SapPairManager				mPairs;
 
-	//Created and deleted wperlap pairs reported back through api.
+	//Created and deleted overlap pairs reported back through api.
 			BroadPhasePair*				mCreatedPairsArray;
 			PxU32						mCreatedPairsSize;
 			PxU32						mCreatedPairsCapacity;
@@ -159,9 +159,9 @@ private:
 			void						update();
 			void						postUpdate();
 
-	//Batch create/remwpe/update.
+	//Batch create/remove/update.
 			void						batchCreate();
-			void						batchRemwpe();
+			void						batchRemove();
 			void						batchUpdate();
 
 			void						batchUpdate(const PxU32 Axis, BroadPhasePair*& pairs, PxU32& pairsSize, PxU32& pairsCapacity);

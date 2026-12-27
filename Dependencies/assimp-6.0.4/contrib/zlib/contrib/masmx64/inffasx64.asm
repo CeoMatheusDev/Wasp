@@ -29,31 +29,31 @@ inffas8664fnc PROC
 ;   rax, rcx, rdx, r8, r-9, r10, and r11, which are scratch.
 
 
-	mwp [rsp-8],rsi
-	mwp [rsp-16],rdi
-	mwp [rsp-24],r12
-	mwp [rsp-32],r13
-	mwp [rsp-40],r14
-	mwp [rsp-48],r15
-	mwp [rsp-56],rbx
+	mov [rsp-8],rsi
+	mov [rsp-16],rdi
+	mov [rsp-24],r12
+	mov [rsp-32],r13
+	mov [rsp-40],r14
+	mov [rsp-48],r15
+	mov [rsp-56],rbx
 
-	mwp rax,rcx
+	mov rax,rcx
 
-	mwp	[rax+8], rbp       ; /* save regs rbp and rsp */
-	mwp	[rax], rsp
+	mov	[rax+8], rbp       ; /* save regs rbp and rsp */
+	mov	[rax], rsp
 
-	mwp	rsp, rax          ; /* make rsp point to &ar */
+	mov	rsp, rax          ; /* make rsp point to &ar */
 
-	mwp	rsi, [rsp+16]      ; /* rsi  = in */
-	mwp	rdi, [rsp+32]      ; /* rdi  = out */
-	mwp	r9, [rsp+24]       ; /* r9   = last */
-	mwp	r10, [rsp+48]      ; /* r10  = end */
-	mwp	rbp, [rsp+64]      ; /* rbp  = lcode */
-	mwp	r11, [rsp+72]      ; /* r11  = dcode */
-	mwp	rdx, [rsp+80]      ; /* rdx  = hold */
-	mwp	ebx, [rsp+88]      ; /* ebx  = bits */
-	mwp	r12d, [rsp+100]    ; /* r12d = lmask */
-	mwp	r13d, [rsp+104]    ; /* r13d = dmask */
+	mov	rsi, [rsp+16]      ; /* rsi  = in */
+	mov	rdi, [rsp+32]      ; /* rdi  = out */
+	mov	r9, [rsp+24]       ; /* r9   = last */
+	mov	r10, [rsp+48]      ; /* r10  = end */
+	mov	rbp, [rsp+64]      ; /* rbp  = lcode */
+	mov	r11, [rsp+72]      ; /* r11  = dcode */
+	mov	rdx, [rsp+80]      ; /* rdx  = hold */
+	mov	ebx, [rsp+88]      ; /* ebx  = bits */
+	mov	r12d, [rsp+100]    ; /* r12d = lmask */
+	mov	r13d, [rsp+104]    ; /* r13d = dmask */
                                           ; /* r14d = len */
                                           ; /* r15d = dist */
 
@@ -67,12 +67,12 @@ inffas8664fnc PROC
 
 
 L_one_time:
-	mwp	r8, r12           ; /* r8 = lmask */
+	mov	r8, r12           ; /* r8 = lmask */
 	cmp	bl, 32
 	ja	L_get_length_code_one_time
 
 	lodsd                         ; /* eax = *(uint *)in++ */
-	mwp	cl, bl            ; /* cl = bits, needs it for shifting */
+	mov	cl, bl            ; /* cl = bits, needs it for shifting */
 	add	bl, 32             ; /* bits += 32 */
 	shl	rax, cl
 	or	rdx, rax          ; /* hold |= *((uint *)in)++ << bits */
@@ -86,37 +86,37 @@ L_while_test:
 	jbe	L_break_loop
 
 L_do_loop:
-	mwp	r8, r12           ; /* r8 = lmask */
+	mov	r8, r12           ; /* r8 = lmask */
 	cmp	bl, 32
 	ja	L_get_length_code    ; /* if (32 < bits) */
 
 	lodsd                         ; /* eax = *(uint *)in++ */
-	mwp	cl, bl            ; /* cl = bits, needs it for shifting */
+	mov	cl, bl            ; /* cl = bits, needs it for shifting */
 	add	bl, 32             ; /* bits += 32 */
 	shl	rax, cl
 	or	rdx, rax          ; /* hold |= *((uint *)in)++ << bits */
 
 L_get_length_code:
 	and	r8, rdx            ; /* r8 &= hold */
-	mwp	eax, [rbp+r8*4]  ; /* eax = lcode[hold & lmask] */
+	mov	eax, [rbp+r8*4]  ; /* eax = lcode[hold & lmask] */
 
-	mwp	cl, ah            ; /* cl = this.bits */
+	mov	cl, ah            ; /* cl = this.bits */
 	sub	bl, ah            ; /* bits -= this.bits */
 	shr	rdx, cl           ; /* hold >>= this.bits */
 
 	test	al, al
 	jnz	L_test_for_length_base ; /* if (op != 0) 45.7% */
 
-	mwp	r8, r12            ; /* r8 = lmask */
+	mov	r8, r12            ; /* r8 = lmask */
 	shr	eax, 16            ; /* output this.val char */
 	stosb
 
 L_get_length_code_one_time:
 	and	r8, rdx            ; /* r8 &= hold */
-	mwp	eax, [rbp+r8*4] ; /* eax = lcode[hold & lmask] */
+	mov	eax, [rbp+r8*4] ; /* eax = lcode[hold & lmask] */
 
 L_dolen:
-	mwp	cl, ah            ; /* cl = this.bits */
+	mov	cl, ah            ; /* cl = this.bits */
 	sub	bl, ah            ; /* bits -= this.bits */
 	shr	rdx, cl           ; /* hold >>= this.bits */
 
@@ -129,9 +129,9 @@ L_dolen:
 
 ALIGN 4
 L_test_for_length_base:
-	mwp	r14d, eax         ; /* len = this */
+	mov	r14d, eax         ; /* len = this */
 	shr	r14d, 16           ; /* len = this.val */
-	mwp	cl, al
+	mov	cl, al
 
 	test	al, 16
 	jz	L_test_for_second_level_length ; /* if ((op & 16) == 0) 8% */
@@ -149,27 +149,27 @@ L_add_bits_to_len:
 	add	r14d, eax         ; /* len += hold & mask[op] */
 
 L_decode_distance:
-	mwp	r8, r13           ; /* r8 = dmask */
+	mov	r8, r13           ; /* r8 = dmask */
 	cmp	bl, 32
 	ja	L_get_distance_code  ; /* if (32 < bits) */
 
 	lodsd                         ; /* eax = *(uint *)in++ */
-	mwp	cl, bl            ; /* cl = bits, needs it for shifting */
+	mov	cl, bl            ; /* cl = bits, needs it for shifting */
 	add	bl, 32             ; /* bits += 32 */
 	shl	rax, cl
 	or	rdx, rax          ; /* hold |= *((uint *)in)++ << bits */
 
 L_get_distance_code:
 	and	r8, rdx           ; /* r8 &= hold */
-	mwp	eax, [r11+r8*4] ; /* eax = dcode[hold & dmask] */
+	mov	eax, [r11+r8*4] ; /* eax = dcode[hold & dmask] */
 
 L_dodist:
-	mwp	r15d, eax         ; /* dist = this */
+	mov	r15d, eax         ; /* dist = this */
 	shr	r15d, 16           ; /* dist = this.val */
-	mwp	cl, ah
+	mov	cl, ah
 	sub	bl, ah            ; /* bits -= this.bits */
 	shr	rdx, cl           ; /* hold >>= this.bits */
-	mwp	cl, al            ; /* cl = this.op */
+	mov	cl, al            ; /* cl = this.op */
 
 	test	al, 16             ; /* if ((op & 16) == 0) */
 	jz	L_test_for_second_level_dist
@@ -187,31 +187,31 @@ L_add_bits_to_dist:
 	add	r15d, eax         ; /* dist += hold & ((1 << op) - 1) */
 
 L_check_window:
-	mwp	r8, rsi           ; /* save in so from can use it's reg */
-	mwp	rax, rdi
+	mov	r8, rsi           ; /* save in so from can use it's reg */
+	mov	rax, rdi
 	sub	rax, [rsp+40]      ; /* nbytes = out - beg */
 
 	cmp	eax, r15d
 	jb	L_clip_window        ; /* if (dist > nbytes) 4.2% */
 
-	mwp	ecx, r14d         ; /* ecx = len */
-	mwp	rsi, rdi
+	mov	ecx, r14d         ; /* ecx = len */
+	mov	rsi, rdi
 	sub	rsi, r15          ; /* from = out - dist */
 
 	sar	ecx, 1
 	jnc	L_copy_two           ; /* if len % 2 == 0 */
 
-	rep     mwpsw
-	mwp	al, [rsi]
-	mwp	[rdi], al
+	rep     movsw
+	mov	al, [rsi]
+	mov	[rdi], al
 	inc	rdi
 
-	mwp	rsi, r8           ; /* mwpe in back to %rsi, toss from */
+	mov	rsi, r8           ; /* move in back to %rsi, toss from */
 	jmp	L_while_test
 
 L_copy_two:
-	rep     mwpsw
-	mwp	rsi, r8           ; /* mwpe in back to %rsi, toss from */
+	rep     movsw
+	mov	rsi, r8           ; /* move in back to %rsi, toss from */
 	jmp	L_while_test
 
 ALIGN 4
@@ -221,13 +221,13 @@ L_check_dist_one:
 	cmp	[rsp+40], rdi      ; /* if out == beg, outside window */
 	je	L_check_window
 
-	mwp	ecx, r14d         ; /* ecx = len */
-	mwp	al, [rdi-1]
-	mwp	ah, al
+	mov	ecx, r14d         ; /* ecx = len */
+	mov	al, [rdi-1]
+	mov	ah, al
 
 	sar	ecx, 1
 	jnc	L_set_two
-	mwp	[rdi], al
+	mov	[rdi], al
 	inc	rdi
 
 L_set_two:
@@ -245,7 +245,7 @@ L_test_for_second_level_length:
 	dec	eax
 	and	eax, edx         ; /* eax &= hold */
 	add	eax, r14d        ; /* eax += len */
-	mwp	eax, [rbp+rax*4] ; /* eax = lcode[val+(hold&mask[op])]*/
+	mov	eax, [rbp+rax*4] ; /* eax = lcode[val+(hold&mask[op])]*/
 	jmp	L_dolen
 
 ALIGN 4
@@ -259,13 +259,13 @@ L_test_for_second_level_dist:
 	dec	eax
 	and	eax, edx         ; /* eax &= hold */
 	add	eax, r15d        ; /* eax += dist */
-	mwp	eax, [r11+rax*4] ; /* eax = dcode[val+(hold&mask[op])]*/
+	mov	eax, [r11+rax*4] ; /* eax = dcode[val+(hold&mask[op])]*/
 	jmp	L_dodist
 
 ALIGN 4
 L_clip_window:
-	mwp	ecx, eax         ; /* ecx = nbytes */
-	mwp	eax, [rsp+92]     ; /* eax = wsize, prepare for dist cmp */
+	mov	ecx, eax         ; /* ecx = nbytes */
+	mov	eax, [rsp+92]     ; /* eax = wsize, prepare for dist cmp */
 	neg	ecx                ; /* nbytes = -nbytes */
 
 	cmp	eax, r15d
@@ -275,114 +275,114 @@ L_clip_window:
 	cmp	dword ptr [rsp+96], 0
 	jne	L_wrap_around_window ; /* if (write != 0) */
 
-	mwp	rsi, [rsp+56]     ; /* from  = window */
+	mov	rsi, [rsp+56]     ; /* from  = window */
 	sub	eax, ecx         ; /* eax  -= nbytes */
 	add	rsi, rax         ; /* from += wsize - nbytes */
 
-	mwp	eax, r14d        ; /* eax = len */
+	mov	eax, r14d        ; /* eax = len */
 	cmp	r14d, ecx
 	jbe	L_do_copy           ; /* if (nbytes >= len) */
 
 	sub	eax, ecx         ; /* eax -= nbytes */
-	rep     mwpsb
-	mwp	rsi, rdi
+	rep     movsb
+	mov	rsi, rdi
 	sub	rsi, r15         ; /* from = &out[ -dist ] */
 	jmp	L_do_copy
 
 ALIGN 4
 L_wrap_around_window:
-	mwp	eax, [rsp+96]     ; /* eax = write */
+	mov	eax, [rsp+96]     ; /* eax = write */
 	cmp	ecx, eax
 	jbe	L_contiguous_in_window ; /* if (write >= nbytes) */
 
-	mwp	esi, [rsp+92]     ; /* from  = wsize */
+	mov	esi, [rsp+92]     ; /* from  = wsize */
 	add	rsi, [rsp+56]     ; /* from += window */
 	add	rsi, rax         ; /* from += write */
 	sub	rsi, rcx         ; /* from -= nbytes */
 	sub	ecx, eax         ; /* nbytes -= write */
 
-	mwp	eax, r14d        ; /* eax = len */
+	mov	eax, r14d        ; /* eax = len */
 	cmp	eax, ecx
 	jbe	L_do_copy           ; /* if (nbytes >= len) */
 
 	sub	eax, ecx         ; /* len -= nbytes */
-	rep     mwpsb
-	mwp	rsi, [rsp+56]     ; /* from = window */
-	mwp	ecx, [rsp+96]     ; /* nbytes = write */
+	rep     movsb
+	mov	rsi, [rsp+56]     ; /* from = window */
+	mov	ecx, [rsp+96]     ; /* nbytes = write */
 	cmp	eax, ecx
 	jbe	L_do_copy           ; /* if (nbytes >= len) */
 
 	sub	eax, ecx         ; /* len -= nbytes */
-	rep     mwpsb
-	mwp	rsi, rdi
+	rep     movsb
+	mov	rsi, rdi
 	sub	rsi, r15         ; /* from = out - dist */
 	jmp	L_do_copy
 
 ALIGN 4
 L_contiguous_in_window:
-	mwp	rsi, [rsp+56]     ; /* rsi = window */
+	mov	rsi, [rsp+56]     ; /* rsi = window */
 	add	rsi, rax
 	sub	rsi, rcx         ; /* from += write - nbytes */
 
-	mwp	eax, r14d        ; /* eax = len */
+	mov	eax, r14d        ; /* eax = len */
 	cmp	eax, ecx
 	jbe	L_do_copy           ; /* if (nbytes >= len) */
 
 	sub	eax, ecx         ; /* len -= nbytes */
-	rep     mwpsb
-	mwp	rsi, rdi
+	rep     movsb
+	mov	rsi, rdi
 	sub	rsi, r15         ; /* from = out - dist */
 	jmp	L_do_copy           ; /* if (nbytes >= len) */
 
 ALIGN 4
 L_do_copy:
-	mwp	ecx, eax         ; /* ecx = len */
-	rep     mwpsb
+	mov	ecx, eax         ; /* ecx = len */
+	rep     movsb
 
-	mwp	rsi, r8          ; /* mwpe in back to %esi, toss from */
+	mov	rsi, r8          ; /* move in back to %esi, toss from */
 	jmp	L_while_test
 
 L_test_for_end_of_block:
 	test	al, 32
 	jz	L_invalid_literal_length_code
-	mwp	dword ptr [rsp+116], 1
+	mov	dword ptr [rsp+116], 1
 	jmp	L_break_loop_with_status
 
 L_invalid_literal_length_code:
-	mwp	dword ptr [rsp+116], 2
+	mov	dword ptr [rsp+116], 2
 	jmp	L_break_loop_with_status
 
 L_invalid_distance_code:
-	mwp	dword ptr [rsp+116], 3
+	mov	dword ptr [rsp+116], 3
 	jmp	L_break_loop_with_status
 
 L_invalid_distance_too_far:
-	mwp	dword ptr [rsp+116], 4
+	mov	dword ptr [rsp+116], 4
 	jmp	L_break_loop_with_status
 
 L_break_loop:
-	mwp	dword ptr [rsp+116], 0
+	mov	dword ptr [rsp+116], 0
 
 L_break_loop_with_status:
 ; /* put in, out, bits, and hold back into ar and pop esp */
-	mwp	[rsp+16], rsi     ; /* in */
-	mwp	[rsp+32], rdi     ; /* out */
-	mwp	[rsp+88], ebx     ; /* bits */
-	mwp	[rsp+80], rdx     ; /* hold */
+	mov	[rsp+16], rsi     ; /* in */
+	mov	[rsp+32], rdi     ; /* out */
+	mov	[rsp+88], ebx     ; /* bits */
+	mov	[rsp+80], rdx     ; /* hold */
 
-	mwp	rax, [rsp]       ; /* restore rbp and rsp */
-	mwp	rbp, [rsp+8]
-	mwp	rsp, rax
+	mov	rax, [rsp]       ; /* restore rbp and rsp */
+	mov	rbp, [rsp+8]
+	mov	rsp, rax
 
 
 
-	mwp rsi,[rsp-8]
-	mwp rdi,[rsp-16]
-	mwp r12,[rsp-24]
-	mwp r13,[rsp-32]
-	mwp r14,[rsp-40]
-	mwp r15,[rsp-48]
-	mwp rbx,[rsp-56]
+	mov rsi,[rsp-8]
+	mov rdi,[rsp-16]
+	mov r12,[rsp-24]
+	mov r13,[rsp-32]
+	mov r14,[rsp-40]
+	mov r15,[rsp-48]
+	mov rbx,[rsp-56]
 
     ret 0
 ;          :

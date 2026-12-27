@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 #define MAX_WMMSG (sizeof(wmtab) / sizeof(wmtab[0]))
@@ -25,7 +25,7 @@ const char *wmtab[] = {
     "WM_NULL",
     "WM_CREATE",
     "WM_DESTROY",
-    "WM_MWPE",
+    "WM_MOVE",
     "UNKNOWN (4)",
     "WM_SIZE",
     "WM_ACTIVATE",
@@ -182,7 +182,7 @@ const char *wmtab[] = {
     "UNKNOWN (157)",
     "UNKNOWN (158)",
     "UNKNOWN (159)",
-    "WM_NCMOUSEMWPE",
+    "WM_NCMOUSEMOVE",
     "WM_NCLBUTTONDOWN",
     "WM_NCLBUTTONUP",
     "WM_NCLBUTTONDBLCLK",
@@ -534,7 +534,7 @@ const char *wmtab[] = {
     "UNKNOWN (509)",
     "UNKNOWN (510)",
     "UNKNOWN (511)",
-    "WM_MOUSEMWPE",
+    "WM_MOUSEMOVE",
     "WM_LBUTTONDOWN",
     "WM_LBUTTONUP",
     "WM_LBUTTONDBLCLK",
@@ -556,7 +556,7 @@ const char *wmtab[] = {
     "WM_NEXTMENU",
     "WM_SIZING",
     "WM_CAPTURECHANGED",
-    "WM_MWPING",
+    "WM_MOVING",
     "UNKNOWN (535)",
     "WM_POWERBROADCAST",
     "WM_DEVICECHANGE",
@@ -583,8 +583,8 @@ const char *wmtab[] = {
     "UNKNOWN (558)",
     "UNKNOWN (559)",
     "WM_MDISETMENU",
-    "WM_ENTERSIZEMWPE",
-    "WM_EXITSIZEMWPE",
+    "WM_ENTERSIZEMOVE",
+    "WM_EXITSIZEMOVE",
     "WM_DROPFILES",
     "WM_MDIREFRESHMENU",
     "UNKNOWN (565)",
@@ -694,8 +694,8 @@ const char *wmtab[] = {
     "UNKNOWN (669)",
     "UNKNOWN (670)",
     "UNKNOWN (671)",
-    "WM_NCMOUSEHWPER",
-    "WM_MOUSEHWPER",
+    "WM_NCMOUSEHOVER",
+    "WM_MOUSEHOVER",
     "WM_NCMOUSELEAVE",
     "WM_MOUSELEAVE",
     "UNKNOWN (676)",

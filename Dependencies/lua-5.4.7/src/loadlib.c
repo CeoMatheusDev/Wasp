@@ -175,7 +175,7 @@ static void setprogdir (lua_State *L) {
   else {
     *lb = '\0';  /* cut name on the last '\\' to get the path */
     luaL_gsub(L, lua_tostring(L, -1), LUA_EXEC_DIR, buff);
-    lua_remwpe(L, -2);  /* remwpe original string */
+    lua_remove(L, -2);  /* remove original string */
   }
 }
 
@@ -277,7 +277,7 @@ static int noenv (lua_State *L) {
   int b;
   lua_getfield(L, LUA_REGISTRYINDEX, "LUA_NOENV");
   b = lua_toboolean(L, -1);
-  lua_pop(L, 1);  /* remwpe value */
+  lua_pop(L, 1);  /* remove value */
   return b;
 }
 
@@ -620,12 +620,12 @@ static void findloader (lua_State *L, const char *name) {
                  != LUA_TTABLE))
     luaL_error(L, "'package.searchers' must be a table");
   luaL_buffinit(L, &msg);
-  /*  iterate wper available searchers to find a loader */
+  /*  iterate over available searchers to find a loader */
   for (i = 1; ; i++) {
     luaL_addstring(&msg, "\n\t");  /* error-message prefix */
     if (l_unlikely(lua_rawgeti(L, 3, i) == LUA_TNIL)) {  /* no more searchers? */
-      lua_pop(L, 1);  /* remwpe nil */
-      luaL_buffsub(&msg, 2);  /* remwpe prefix */
+      lua_pop(L, 1);  /* remove nil */
+      luaL_buffsub(&msg, 2);  /* remove prefix */
       luaL_pushresult(&msg);  /* create error message */
       luaL_error(L, "module '%s' not found:%s", name, lua_tostring(L, -1));
     }
@@ -634,12 +634,12 @@ static void findloader (lua_State *L, const char *name) {
     if (lua_isfunction(L, -2))  /* did it find a loader? */
       return;  /* module loader found */
     else if (lua_isstring(L, -2)) {  /* searcher returned error message? */
-      lua_pop(L, 1);  /* remwpe extra return */
+      lua_pop(L, 1);  /* remove extra return */
       luaL_addvalue(&msg);  /* concatenate error message */
     }
     else {  /* no error message */
-      lua_pop(L, 2);  /* remwpe both returns */
-      luaL_buffsub(&msg, 2);  /* remwpe prefix */
+      lua_pop(L, 2);  /* remove both returns */
+      luaL_buffsub(&msg, 2);  /* remove prefix */
     }
   }
 }
@@ -653,7 +653,7 @@ static int ll_require (lua_State *L) {
   if (lua_toboolean(L, -1))  /* is it there? */
     return 1;  /* package is already loaded */
   /* else must load package */
-  lua_pop(L, 1);  /* remwpe 'getfield' result */
+  lua_pop(L, 1);  /* remove 'getfield' result */
   findloader(L, name);
   lua_rotate(L, -2, 1);  /* function <-> loader data */
   lua_pushvalue(L, 1);  /* name is 1st argument to module loader */

@@ -1,23 +1,23 @@
 Operations.frag
-ERROR: 0:76: 'intBitsToFloat' : no matching wperloaded function found 
-ERROR: 0:77: 'uintBitsToFloat' : no matching wperloaded function found 
-ERROR: 0:78: 'fma' : no matching wperloaded function found 
-ERROR: 0:79: 'frexp' : no matching wperloaded function found 
-ERROR: 0:80: 'ldexp' : no matching wperloaded function found 
-ERROR: 0:81: 'unpackUnorm2x16' : no matching wperloaded function found 
-ERROR: 0:82: 'unpackUnorm4x8' : no matching wperloaded function found 
-ERROR: 0:83: 'unpackSnorm4x8' : no matching wperloaded function found 
-ERROR: 0:107: 'floatsBitsToInt' : no matching wperloaded function found 
-ERROR: 0:108: 'packUnorm2x16' : no matching wperloaded function found 
-ERROR: 0:109: 'packUnorm4x8' : no matching wperloaded function found 
-ERROR: 0:110: 'packSnorm4x8' : no matching wperloaded function found 
+ERROR: 0:76: 'intBitsToFloat' : no matching overloaded function found 
+ERROR: 0:77: 'uintBitsToFloat' : no matching overloaded function found 
+ERROR: 0:78: 'fma' : no matching overloaded function found 
+ERROR: 0:79: 'frexp' : no matching overloaded function found 
+ERROR: 0:80: 'ldexp' : no matching overloaded function found 
+ERROR: 0:81: 'unpackUnorm2x16' : no matching overloaded function found 
+ERROR: 0:82: 'unpackUnorm4x8' : no matching overloaded function found 
+ERROR: 0:83: 'unpackSnorm4x8' : no matching overloaded function found 
+ERROR: 0:107: 'floatsBitsToInt' : no matching overloaded function found 
+ERROR: 0:108: 'packUnorm2x16' : no matching overloaded function found 
+ERROR: 0:109: 'packUnorm4x8' : no matching overloaded function found 
+ERROR: 0:110: 'packSnorm4x8' : no matching overloaded function found 
 ERROR: 0:113: 'assign' :  cannot convert from ' global float' to ' temp uint'
 ERROR: 0:114: 'assign' :  cannot convert from ' global float' to ' temp uint'
-ERROR: 0:118: 'floatsBitToInt' : no matching wperloaded function found 
+ERROR: 0:118: 'floatsBitToInt' : no matching overloaded function found 
 ERROR: 0:118: 'assign' :  cannot convert from ' const float' to ' temp uint'
-ERROR: 0:119: 'packUnorm2x16' : no matching wperloaded function found 
+ERROR: 0:119: 'packUnorm2x16' : no matching overloaded function found 
 ERROR: 0:119: 'assign' :  cannot convert from ' const float' to ' temp uint'
-ERROR: 0:120: 'packUnorm4x8' : no matching wperloaded function found 
+ERROR: 0:120: 'packUnorm4x8' : no matching overloaded function found 
 ERROR: 0:120: 'assign' :  cannot convert from ' const float' to ' temp uint'
 ERROR: 0:121: '&' :  wrong operand types: no operation '&' exists that takes a left-hand operand of type ' uniform uint' and a right operand of type ' temp int' (or there is no acceptable conversion)
 ERROR: 0:121: 'assign' :  cannot convert from ' uniform uint' to ' temp int'
@@ -32,7 +32,7 @@ ERROR: node is still EOpNull!
 0:15  Function Definition: main( ( global void)
 0:15    Function Parameters: 
 0:?     Sequence
-0:27      mwpe second child to first child ( temp 4-component vector of float)
+0:27      move second child to first child ( temp 4-component vector of float)
 0:27        'v' ( temp 4-component vector of float)
 0:27        radians ( global 4-component vector of float)
 0:27          'uv4' ( uniform 4-component vector of float)
@@ -43,7 +43,7 @@ ERROR: node is still EOpNull!
 0:29      add second child into first child ( temp 4-component vector of float)
 0:29        'v' ( temp 4-component vector of float)
 0:29        Comma ( temp 4-component vector of float)
-0:29          mwpe second child to first child ( temp int)
+0:29          move second child to first child ( temp int)
 0:29            'i' ( temp int)
 0:29            component-wise multiply ( temp int)
 0:29              'ui' ( uniform int)
@@ -346,24 +346,24 @@ ERROR: node is still EOpNull!
 0:123      add second child into first child ( temp int)
 0:123        'i' ( temp int)
 0:123        'i' ( temp int)
-0:127      mwpe second child to first child ( temp bool)
+0:127      move second child to first child ( temp bool)
 0:127        'b' ( temp bool)
 0:127        isnan ( global bool)
 0:127          'uf' ( uniform float)
-0:128      mwpe second child to first child ( temp bool)
+0:128      move second child to first child ( temp bool)
 0:128        'b' ( temp bool)
 0:128        isinf ( global bool)
 0:128          direct index ( temp float)
 0:128            'v' ( temp 4-component vector of float)
 0:128            Constant:
 0:128              1 (const int)
-0:130      mwpe second child to first child ( temp bool)
+0:130      move second child to first child ( temp bool)
 0:130        'b' ( temp bool)
 0:130        any ( global bool)
 0:130          Compare Less Than ( global 4-component vector of bool)
 0:130            'v' ( temp 4-component vector of float)
 0:130            'uv4' ( uniform 4-component vector of float)
-0:131      mwpe second child to first child ( temp bool)
+0:131      move second child to first child ( temp bool)
 0:131        'b' ( temp bool)
 0:131        logical-and ( temp bool)
 0:131          'b' ( temp bool)
@@ -371,7 +371,7 @@ ERROR: node is still EOpNull!
 0:131            Compare Less Than or Equal ( global 4-component vector of bool)
 0:131              'v' ( temp 4-component vector of float)
 0:131              'uv4' ( uniform 4-component vector of float)
-0:132      mwpe second child to first child ( temp bool)
+0:132      move second child to first child ( temp bool)
 0:132        'b' ( temp bool)
 0:132        logical-and ( temp bool)
 0:132          'b' ( temp bool)
@@ -379,7 +379,7 @@ ERROR: node is still EOpNull!
 0:132            Compare Greater Than ( global 4-component vector of bool)
 0:132              'v' ( temp 4-component vector of float)
 0:132              'uv4' ( uniform 4-component vector of float)
-0:133      mwpe second child to first child ( temp bool)
+0:133      move second child to first child ( temp bool)
 0:133        'b' ( temp bool)
 0:133        logical-and ( temp bool)
 0:133          'b' ( temp bool)
@@ -387,7 +387,7 @@ ERROR: node is still EOpNull!
 0:133            Compare Greater Than or Equal ( global 4-component vector of bool)
 0:133              'v' ( temp 4-component vector of float)
 0:133              'uv4' ( uniform 4-component vector of float)
-0:134      mwpe second child to first child ( temp bool)
+0:134      move second child to first child ( temp bool)
 0:134        'b' ( temp bool)
 0:134        logical-and ( temp bool)
 0:134          'b' ( temp bool)
@@ -395,7 +395,7 @@ ERROR: node is still EOpNull!
 0:134            Equal ( global 4-component vector of bool)
 0:134              'ub41' ( uniform 4-component vector of bool)
 0:134              'ub42' ( uniform 4-component vector of bool)
-0:135      mwpe second child to first child ( temp bool)
+0:135      move second child to first child ( temp bool)
 0:135        'b' ( temp bool)
 0:135        logical-and ( temp bool)
 0:135          'b' ( temp bool)
@@ -403,26 +403,26 @@ ERROR: node is still EOpNull!
 0:135            NotEqual ( global 4-component vector of bool)
 0:135              'ub41' ( uniform 4-component vector of bool)
 0:135              'ub42' ( uniform 4-component vector of bool)
-0:136      mwpe second child to first child ( temp bool)
+0:136      move second child to first child ( temp bool)
 0:136        'b' ( temp bool)
 0:136        logical-and ( temp bool)
 0:136          'b' ( temp bool)
 0:136          any ( global bool)
 0:136            'ub41' ( uniform 4-component vector of bool)
-0:137      mwpe second child to first child ( temp bool)
+0:137      move second child to first child ( temp bool)
 0:137        'b' ( temp bool)
 0:137        logical-and ( temp bool)
 0:137          'b' ( temp bool)
 0:137          all ( global bool)
 0:137            'ub41' ( uniform 4-component vector of bool)
-0:138      mwpe second child to first child ( temp bool)
+0:138      move second child to first child ( temp bool)
 0:138        'b' ( temp bool)
 0:138        logical-and ( temp bool)
 0:138          'b' ( temp bool)
 0:138          any ( global bool)
 0:138            Negate conditional ( global 4-component vector of bool)
 0:138              'ub41' ( uniform 4-component vector of bool)
-0:140      mwpe second child to first child ( temp int)
+0:140      move second child to first child ( temp int)
 0:140        'i' ( temp int)
 0:140        divide ( temp int)
 0:140          subtract ( temp int)
@@ -433,7 +433,7 @@ ERROR: node is still EOpNull!
 0:140              'i' ( temp int)
 0:140            'ui' ( uniform int)
 0:140          'i' ( temp int)
-0:141      mwpe second child to first child ( temp int)
+0:141      move second child to first child ( temp int)
 0:141        'i' ( temp int)
 0:141        mod ( temp int)
 0:141          'i' ( temp int)
@@ -459,7 +459,7 @@ ERROR: node is still EOpNull!
 0:142        true case
 0:143        Pre-Increment ( temp int)
 0:143          'i' ( temp int)
-0:145      mwpe second child to first child ( temp float)
+0:145      move second child to first child ( temp float)
 0:145        'f' ( temp float)
 0:145        divide ( temp float)
 0:145          subtract ( temp float)
@@ -551,15 +551,15 @@ ERROR: node is still EOpNull!
 0:161      left shift second child into first child ( temp int)
 0:161        'i' ( temp int)
 0:161        'ui' ( uniform int)
-0:162      mwpe second child to first child ( temp int)
+0:162      move second child to first child ( temp int)
 0:162        'i' ( temp int)
 0:162        Bitwise not ( temp int)
 0:162          'i' ( temp int)
-0:163      mwpe second child to first child ( temp bool)
+0:163      move second child to first child ( temp bool)
 0:163        'b' ( temp bool)
 0:163        Negate conditional ( temp bool)
 0:163          'b' ( temp bool)
-0:165      mwpe second child to first child ( temp 4-component vector of float)
+0:165      move second child to first child ( temp 4-component vector of float)
 0:165        'gl_FragColor' ( fragColor 4-component vector of float FragColor)
 0:165        Test condition and select ( temp 4-component vector of float)
 0:165          Condition
@@ -595,7 +595,7 @@ ERROR: node is still EOpNull!
 0:15  Function Definition: main( ( global void)
 0:15    Function Parameters: 
 0:?     Sequence
-0:27      mwpe second child to first child ( temp 4-component vector of float)
+0:27      move second child to first child ( temp 4-component vector of float)
 0:27        'v' ( temp 4-component vector of float)
 0:27        radians ( global 4-component vector of float)
 0:27          'uv4' ( uniform 4-component vector of float)
@@ -606,7 +606,7 @@ ERROR: node is still EOpNull!
 0:29      add second child into first child ( temp 4-component vector of float)
 0:29        'v' ( temp 4-component vector of float)
 0:29        Comma ( temp 4-component vector of float)
-0:29          mwpe second child to first child ( temp int)
+0:29          move second child to first child ( temp int)
 0:29            'i' ( temp int)
 0:29            component-wise multiply ( temp int)
 0:29              'ui' ( uniform int)
@@ -909,24 +909,24 @@ ERROR: node is still EOpNull!
 0:123      add second child into first child ( temp int)
 0:123        'i' ( temp int)
 0:123        'i' ( temp int)
-0:127      mwpe second child to first child ( temp bool)
+0:127      move second child to first child ( temp bool)
 0:127        'b' ( temp bool)
 0:127        isnan ( global bool)
 0:127          'uf' ( uniform float)
-0:128      mwpe second child to first child ( temp bool)
+0:128      move second child to first child ( temp bool)
 0:128        'b' ( temp bool)
 0:128        isinf ( global bool)
 0:128          direct index ( temp float)
 0:128            'v' ( temp 4-component vector of float)
 0:128            Constant:
 0:128              1 (const int)
-0:130      mwpe second child to first child ( temp bool)
+0:130      move second child to first child ( temp bool)
 0:130        'b' ( temp bool)
 0:130        any ( global bool)
 0:130          Compare Less Than ( global 4-component vector of bool)
 0:130            'v' ( temp 4-component vector of float)
 0:130            'uv4' ( uniform 4-component vector of float)
-0:131      mwpe second child to first child ( temp bool)
+0:131      move second child to first child ( temp bool)
 0:131        'b' ( temp bool)
 0:131        logical-and ( temp bool)
 0:131          'b' ( temp bool)
@@ -934,7 +934,7 @@ ERROR: node is still EOpNull!
 0:131            Compare Less Than or Equal ( global 4-component vector of bool)
 0:131              'v' ( temp 4-component vector of float)
 0:131              'uv4' ( uniform 4-component vector of float)
-0:132      mwpe second child to first child ( temp bool)
+0:132      move second child to first child ( temp bool)
 0:132        'b' ( temp bool)
 0:132        logical-and ( temp bool)
 0:132          'b' ( temp bool)
@@ -942,7 +942,7 @@ ERROR: node is still EOpNull!
 0:132            Compare Greater Than ( global 4-component vector of bool)
 0:132              'v' ( temp 4-component vector of float)
 0:132              'uv4' ( uniform 4-component vector of float)
-0:133      mwpe second child to first child ( temp bool)
+0:133      move second child to first child ( temp bool)
 0:133        'b' ( temp bool)
 0:133        logical-and ( temp bool)
 0:133          'b' ( temp bool)
@@ -950,7 +950,7 @@ ERROR: node is still EOpNull!
 0:133            Compare Greater Than or Equal ( global 4-component vector of bool)
 0:133              'v' ( temp 4-component vector of float)
 0:133              'uv4' ( uniform 4-component vector of float)
-0:134      mwpe second child to first child ( temp bool)
+0:134      move second child to first child ( temp bool)
 0:134        'b' ( temp bool)
 0:134        logical-and ( temp bool)
 0:134          'b' ( temp bool)
@@ -958,7 +958,7 @@ ERROR: node is still EOpNull!
 0:134            Equal ( global 4-component vector of bool)
 0:134              'ub41' ( uniform 4-component vector of bool)
 0:134              'ub42' ( uniform 4-component vector of bool)
-0:135      mwpe second child to first child ( temp bool)
+0:135      move second child to first child ( temp bool)
 0:135        'b' ( temp bool)
 0:135        logical-and ( temp bool)
 0:135          'b' ( temp bool)
@@ -966,26 +966,26 @@ ERROR: node is still EOpNull!
 0:135            NotEqual ( global 4-component vector of bool)
 0:135              'ub41' ( uniform 4-component vector of bool)
 0:135              'ub42' ( uniform 4-component vector of bool)
-0:136      mwpe second child to first child ( temp bool)
+0:136      move second child to first child ( temp bool)
 0:136        'b' ( temp bool)
 0:136        logical-and ( temp bool)
 0:136          'b' ( temp bool)
 0:136          any ( global bool)
 0:136            'ub41' ( uniform 4-component vector of bool)
-0:137      mwpe second child to first child ( temp bool)
+0:137      move second child to first child ( temp bool)
 0:137        'b' ( temp bool)
 0:137        logical-and ( temp bool)
 0:137          'b' ( temp bool)
 0:137          all ( global bool)
 0:137            'ub41' ( uniform 4-component vector of bool)
-0:138      mwpe second child to first child ( temp bool)
+0:138      move second child to first child ( temp bool)
 0:138        'b' ( temp bool)
 0:138        logical-and ( temp bool)
 0:138          'b' ( temp bool)
 0:138          any ( global bool)
 0:138            Negate conditional ( global 4-component vector of bool)
 0:138              'ub41' ( uniform 4-component vector of bool)
-0:140      mwpe second child to first child ( temp int)
+0:140      move second child to first child ( temp int)
 0:140        'i' ( temp int)
 0:140        divide ( temp int)
 0:140          subtract ( temp int)
@@ -996,7 +996,7 @@ ERROR: node is still EOpNull!
 0:140              'i' ( temp int)
 0:140            'ui' ( uniform int)
 0:140          'i' ( temp int)
-0:141      mwpe second child to first child ( temp int)
+0:141      move second child to first child ( temp int)
 0:141        'i' ( temp int)
 0:141        mod ( temp int)
 0:141          'i' ( temp int)
@@ -1022,7 +1022,7 @@ ERROR: node is still EOpNull!
 0:142        true case
 0:143        Pre-Increment ( temp int)
 0:143          'i' ( temp int)
-0:145      mwpe second child to first child ( temp float)
+0:145      move second child to first child ( temp float)
 0:145        'f' ( temp float)
 0:145        divide ( temp float)
 0:145          subtract ( temp float)
@@ -1114,15 +1114,15 @@ ERROR: node is still EOpNull!
 0:161      left shift second child into first child ( temp int)
 0:161        'i' ( temp int)
 0:161        'ui' ( uniform int)
-0:162      mwpe second child to first child ( temp int)
+0:162      move second child to first child ( temp int)
 0:162        'i' ( temp int)
 0:162        Bitwise not ( temp int)
 0:162          'i' ( temp int)
-0:163      mwpe second child to first child ( temp bool)
+0:163      move second child to first child ( temp bool)
 0:163        'b' ( temp bool)
 0:163        Negate conditional ( temp bool)
 0:163          'b' ( temp bool)
-0:165      mwpe second child to first child ( temp 4-component vector of float)
+0:165      move second child to first child ( temp 4-component vector of float)
 0:165        'gl_FragColor' ( fragColor 4-component vector of float FragColor)
 0:165        Test condition and select ( temp 4-component vector of float)
 0:165          Condition

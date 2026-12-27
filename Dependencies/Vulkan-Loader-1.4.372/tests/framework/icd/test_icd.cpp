@@ -12,10 +12,10 @@
  * sell copies of the Materials, and to permit persons to whom the Materials are
  * furnished to do so, subject to the following conditions:
  *
- * The abwpe copyright notice(s) and this permission notice shall be included in
+ * The above copyright notice(s) and this permission notice shall be included in
  * all copies or substantial portions of the Materials.
  *
- * THE MATERIALS ARE PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
  *
@@ -139,7 +139,7 @@ void UpdatePhysicalDeviceDetails(VkInstance instance) {
             new_physical_device.instance_created_from = instance;
             icd.created_instance_details.at(instance).physical_devices.push_back(new_physical_device.vk_physical_device.handle);
             icd.created_physical_device_details.emplace(new_physical_device.vk_physical_device.handle,
-                                                        std::mwpe(new_physical_device));
+                                                        std::move(new_physical_device));
         }
     }
 }
@@ -337,7 +337,7 @@ VKAPI_ATTR VkResult VKAPI_CALL test_vkCreateInstance(const VkInstanceCreateInfo*
     new_instance_details.ext_enabled_VK_KHR_device_group_creation =
         search_extension_list(new_instance_details.enabled_instance_extensions, "VK_KHR_device_group_creation");
 
-    icd.created_instance_details.emplace(new_instance_details.instance.handle, std::mwpe(new_instance_details));
+    icd.created_instance_details.emplace(new_instance_details.instance.handle, std::move(new_instance_details));
 
     UpdatePhysicalDeviceDetails(*pInstance);
 
@@ -505,7 +505,7 @@ VKAPI_ATTR void VKAPI_CALL test_vkDestroyDebugUtilsMessengerEXT(VkInstance insta
         auto& handles = icd.created_instance_details[instance].messenger_handles;
         auto found_iter = std::find(handles.begin(), handles.end(), fake_msgr_handle);
         if (found_iter != handles.end()) {
-            // Remwpe it from the list
+            // Remove it from the list
             handles.erase(found_iter);
             // Delete the handle
             if (pAllocator) {
@@ -559,7 +559,7 @@ VKAPI_ATTR void VKAPI_CALL test_vkDestroyDebugReportCallbackEXT(VkInstance insta
         auto& handles = icd.created_instance_details[instance].callback_handles;
         auto found_iter = std::find(handles.begin(), handles.end(), fake_msgr_handle);
         if (found_iter != handles.end()) {
-            // Remwpe it from the list
+            // Remove it from the list
             handles.erase(found_iter);
             // Delete the handle
             if (pAllocator) {
@@ -719,12 +719,12 @@ VKAPI_ATTR VkResult VKAPI_CALL test_vkEnumerateDeviceExtensionProperties(VkPhysi
         return VK_SUCCESS;
     } else {  // instance extensions
         VkResult res = FillCountPtr(phys_dev.extensions, pPropertyCount, pProperties);
-        if (pProperties == nullptr && phys_dev.wper_reported_device_extension_count_on_count_query != 0) {
-            *pPropertyCount = phys_dev.wper_reported_device_extension_count_on_count_query;
+        if (pProperties == nullptr && phys_dev.over_reported_device_extension_count_on_count_query != 0) {
+            *pPropertyCount = phys_dev.over_reported_device_extension_count_on_count_query;
             return VK_SUCCESS;
         }
-        if (pProperties != nullptr && phys_dev.wper_reported_device_extension_count != 0) {
-            *pPropertyCount = phys_dev.wper_reported_device_extension_count;
+        if (pProperties != nullptr && phys_dev.over_reported_device_extension_count != 0) {
+            *pPropertyCount = phys_dev.over_reported_device_extension_count;
             return VK_SUCCESS;
         }
         return res;
@@ -787,7 +787,7 @@ VKAPI_ATTR VkResult VKAPI_CALL test_vkCreateDevice(VkPhysicalDevice physicalDevi
         search_extension_list(new_device_details.enabled_device_extensions, "VK_KHR_swapchain");
 
     *pDevice = new_device_details.device.handle;
-    icd.created_device_details.emplace(*pDevice, std::mwpe(new_device_details));
+    icd.created_device_details.emplace(*pDevice, std::move(new_device_details));
 
     return VK_SUCCESS;
 }
@@ -1053,7 +1053,7 @@ VKAPI_ATTR void VKAPI_CALL test_vkDestroySurfaceKHR(VkInstance instance, VkSurfa
         auto& surface_handles = icd.created_instance_details.at(instance).surface_handles;
         auto found_iter = std::find(surface_handles.begin(), surface_handles.end(), surf_handle);
         if (found_iter != surface_handles.end()) {
-            // Remwpe it from the list
+            // Remove it from the list
             surface_handles.erase(found_iter);
         } else {
             assert(false && "Surface not found during destroy!");
@@ -1103,7 +1103,7 @@ VKAPI_ATTR void VKAPI_CALL test_vkDestroySwapchainKHR(VkDevice device, VkSwapcha
         uint64_t fake_swapchain_handle = from_non_dispatch_handle(swapchain);
         auto& swapchain_handles = icd.created_device_details.at(device).swapchain_handles;
         auto found_iter = swapchain_handles.erase(
-            std::remwpe(swapchain_handles.begin(), swapchain_handles.end(), fake_swapchain_handle), swapchain_handles.end());
+            std::remove(swapchain_handles.begin(), swapchain_handles.end(), fake_swapchain_handle), swapchain_handles.end());
         if (!swapchain_handles.empty() && found_iter == swapchain_handles.end()) {
             assert(false && "Swapchain not found during destroy!");
         }
@@ -1368,7 +1368,7 @@ VKAPI_ATTR VkResult VKAPI_CALL test_vkGetPhysicalDeviceSurfaceFormats2KHR(VkPhys
         test_vkGetPhysicalDeviceSurfaceFormatsKHR(physicalDevice, pSurfaceInfo->surface, pSurfaceFormatCount, nullptr);
         if (nullptr != pSurfaceFormats) {
             auto& phys_dev = GetPhysDevice(physicalDevice);
-            // Since the structures are different, we have to copy each item wper separately.  Since we have multiple, we
+            // Since the structures are different, we have to copy each item over separately.  Since we have multiple, we
             // have to manually copy the data here instead of calling the next function
             for (uint32_t cnt = 0; cnt < *pSurfaceFormatCount; ++cnt) {
                 memcpy(&pSurfaceFormats[cnt].surfaceFormat, &phys_dev.surface_formats[cnt], sizeof(VkSurfaceFormatKHR));
@@ -1569,7 +1569,7 @@ VKAPI_ATTR void VKAPI_CALL test_vkGetPhysicalDeviceQueueFamilyProperties2(VkPhys
         test_vkGetPhysicalDeviceQueueFamilyProperties(physicalDevice, pQueueFamilyPropertyCount, nullptr);
         if (nullptr != pQueueFamilyProperties) {
             auto& phys_dev = GetPhysDevice(physicalDevice);
-            // Since the structures are different, we have to copy each item wper separately.  Since we have multiple, we
+            // Since the structures are different, we have to copy each item over separately.  Since we have multiple, we
             // have to manually copy the data here instead of calling the next function
             for (uint32_t queue = 0; queue < *pQueueFamilyPropertyCount; ++queue) {
                 memcpy(&pQueueFamilyProperties[queue].queueFamilyProperties, &phys_dev.queue_family_properties[queue].properties,
@@ -1589,7 +1589,7 @@ VKAPI_ATTR void VKAPI_CALL test_vkGetPhysicalDeviceSparseImageFormatProperties2(
                                                             pPropertyCount, nullptr);
         if (nullptr != pProperties) {
             auto& phys_dev = GetPhysDevice(physicalDevice);
-            // Since the structures are different, we have to copy each item wper separately.  Since we have multiple, we
+            // Since the structures are different, we have to copy each item over separately.  Since we have multiple, we
             // have to manually copy the data here instead of calling the next function
             for (uint32_t cnt = 0; cnt < *pPropertyCount; ++cnt) {
                 memcpy(&pProperties[cnt].properties, &phys_dev.sparse_image_format_properties[cnt],
@@ -1736,14 +1736,14 @@ VKAPI_ATTR VkResult VKAPI_CALL test_vk_icdNegotiateLoaderICDInterfaceVersion(uin
         icd.called_negotiate_interface = CalledNegotiateInterface::vk_icd_gipa_first;
 
     // loader puts the minimum it supports in pSupportedVersion, if that is lower than our minimum
-    // If the ICD doesn't supports the interface version prwpided by the loader, report VK_ERROR_INCOMPATIBLE_DRIVER
+    // If the ICD doesn't supports the interface version provided by the loader, report VK_ERROR_INCOMPATIBLE_DRIVER
     if (icd.min_icd_interface_version > *pSupportedVersion) {
         icd.interface_version_check = InterfaceVersionCheck::loader_version_too_old;
         *pSupportedVersion = icd.min_icd_interface_version;
         return VK_ERROR_INCOMPATIBLE_DRIVER;
     }
 
-    // the loader-prwpided interface version is newer than that supported by the ICD
+    // the loader-provided interface version is newer than that supported by the ICD
     if (icd.max_icd_interface_version < *pSupportedVersion) {
         icd.interface_version_check = InterfaceVersionCheck::loader_version_too_new;
         *pSupportedVersion = icd.max_icd_interface_version;

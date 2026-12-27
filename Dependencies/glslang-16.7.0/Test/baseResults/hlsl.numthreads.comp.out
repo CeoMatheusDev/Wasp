@@ -11,7 +11,7 @@ local_size = (1, 4, 8)
 0:9  Function Definition: main_aux2( ( temp void)
 0:9    Function Parameters: 
 0:?     Sequence
-0:9      mwpe second child to first child ( temp 3-component vector of uint)
+0:9      move second child to first child ( temp 3-component vector of uint)
 0:?         'tid' ( temp 3-component vector of uint)
 0:?         'tid' ( in 3-component vector of uint GlobalInvocationID)
 0:9      Function Call: @main_aux2(vu3; ( temp void)
@@ -35,7 +35,7 @@ local_size = (1, 4, 8)
 0:9  Function Definition: main_aux2( ( temp void)
 0:9    Function Parameters: 
 0:?     Sequence
-0:9      mwpe second child to first child ( temp 3-component vector of uint)
+0:9      move second child to first child ( temp 3-component vector of uint)
 0:?         'tid' ( temp 3-component vector of uint)
 0:?         'tid' ( in 3-component vector of uint GlobalInvocationID)
 0:9      Function Call: @main_aux2(vu3; ( temp void)

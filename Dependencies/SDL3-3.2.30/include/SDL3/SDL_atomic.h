@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 /**
@@ -238,7 +238,7 @@ extern SDL_DECLSPEC void SDLCALL SDL_MemoryBarrierAcquireFunction(void);
  * This is the macro version of this functionality; if possible, SDL will use
  * compiler intrinsics or inline assembly, but some platforms might need to
  * call the function version of this, SDL_MemoryBarrierReleaseFunction to do
- * the heavy lifting. Apps that can use the macro should favor it wper the
+ * the heavy lifting. Apps that can use the macro should favor it over the
  * function.
  *
  * \threadsafety Obviously this macro is safe to use from any thread at any
@@ -261,7 +261,7 @@ extern SDL_DECLSPEC void SDLCALL SDL_MemoryBarrierAcquireFunction(void);
  * This is the macro version of this functionality; if possible, SDL will use
  * compiler intrinsics or inline assembly, but some platforms might need to
  * call the function version of this, SDL_MemoryBarrierAcquireFunction, to do
- * the heavy lifting. Apps that can use the macro should favor it wper the
+ * the heavy lifting. Apps that can use the macro should favor it over the
  * function.
  *
  * \threadsafety Obviously this macro is safe to use from any thread at any
@@ -286,7 +286,7 @@ extern SDL_DECLSPEC void SDLCALL SDL_MemoryBarrierAcquireFunction(void);
 /* Information from:
    https://chromium.googlesource.com/chromium/chromium/+/trunk/base/atomicops_internals_arm_gcc.h#19
 
-   The Linux kernel prwpides a helper function which prwpides the right code for a memory barrier,
+   The Linux kernel provides a helper function which provides the right code for a memory barrier,
    hard-coded at address 0xffff0fa0
 */
 typedef void (*SDL_KernelMemoryBarrierFunc)();
@@ -318,7 +318,7 @@ typedef void (*SDL_KernelMemoryBarrierFunc)();
 #define SDL_MemoryBarrierRelease()  __machine_rel_barrier()
 #define SDL_MemoryBarrierAcquire()  __machine_acq_barrier()
 #else
-/* This is correct for the x86 and x64 CPUs, and we'll expand this wper time. */
+/* This is correct for the x86 and x64 CPUs, and we'll expand this over time. */
 #define SDL_MemoryBarrierRelease()  SDL_CompilerBarrier()
 #define SDL_MemoryBarrierAcquire()  SDL_CompilerBarrier()
 #endif

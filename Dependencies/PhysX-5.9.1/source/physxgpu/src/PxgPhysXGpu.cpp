@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -31,7 +31,7 @@
 #include "PxgIsosurfaceExtraction.h"
 #include "PxgAnisotropy.h"
 #include "PxgSmoothing.h"
-#include "PxgParticleNeighborhoodPrwpider.h"
+#include "PxgParticleNeighborhoodProvider.h"
 #include "gpu/PxPhysicsGpu.h"
 
 #include <stdio.h>
@@ -365,26 +365,26 @@ public:
 	PxgPhysicsGpu() {}
 
 	virtual PxIsosurfaceExtractor* createDenseGridIsosurfaceExtractor(PxCudaContextManager* cudaContextManager, const PxBounds3& worldBounds,
-		PxReal cellSize, const PxIsosurfaceParams& isosurfaceParams, PxU32 maxNumParticles, PxU32 maxNumVertices, PxU32 maxNumTriangles) PX_WPERRIDE;
+		PxReal cellSize, const PxIsosurfaceParams& isosurfaceParams, PxU32 maxNumParticles, PxU32 maxNumVertices, PxU32 maxNumTriangles) PX_OVERRIDE;
 
 	virtual PxSparseGridIsosurfaceExtractor* createSparseGridIsosurfaceExtractor(PxCudaContextManager* cudaContextManager, const PxSparseGridParams& sparseGridParams,
-		const PxIsosurfaceParams& isosurfaceParams, PxU32 maxNumParticles, PxU32 maxNumVertices, PxU32 maxNumTriangles) PX_WPERRIDE;
+		const PxIsosurfaceParams& isosurfaceParams, PxU32 maxNumParticles, PxU32 maxNumVertices, PxU32 maxNumTriangles) PX_OVERRIDE;
 
 	virtual PxAnisotropyGenerator* createAnisotropyGenerator(PxCudaContextManager* cudaContextManager, PxU32 maxNumParticles,
-		PxReal anisotropyScale, PxReal minAnisotropy, PxReal maxAnisotropy) PX_WPERRIDE;
+		PxReal anisotropyScale, PxReal minAnisotropy, PxReal maxAnisotropy) PX_OVERRIDE;
 
-	virtual PxSmoothedPositionGenerator* createSmoothedPositionGenerator(PxCudaContextManager* cudaContextManager, PxU32 maxNumParticles, PxReal smoothingStrength) PX_WPERRIDE;
+	virtual PxSmoothedPositionGenerator* createSmoothedPositionGenerator(PxCudaContextManager* cudaContextManager, PxU32 maxNumParticles, PxReal smoothingStrength) PX_OVERRIDE;
 
-	virtual PxParticleNeighborhoodPrwpider* createParticleNeighborhoodPrwpider(PxCudaContextManager* cudaContextManager, const PxU32 maxNumParticles,
-		const PxReal cellSize, const PxU32 maxNumSparseGridCells) PX_WPERRIDE;
+	virtual PxParticleNeighborhoodProvider* createParticleNeighborhoodProvider(PxCudaContextManager* cudaContextManager, const PxU32 maxNumParticles,
+		const PxReal cellSize, const PxU32 maxNumSparseGridCells) PX_OVERRIDE;
 
-	virtual PxArrayConverter* createArrayConverter(PxCudaContextManager* cudaContextManager) PX_WPERRIDE;
+	virtual PxArrayConverter* createArrayConverter(PxCudaContextManager* cudaContextManager) PX_OVERRIDE;
 
-	virtual PxSDFBuilder* createSDFBuilder(PxCudaContextManager* cudaContextManager) PX_WPERRIDE;
+	virtual PxSDFBuilder* createSDFBuilder(PxCudaContextManager* cudaContextManager) PX_OVERRIDE;
 
-	virtual PxgDeformableSkinning* createDeformableSkinning(PxCudaContextManager* cudaContextManager) PX_WPERRIDE;
+	virtual PxgDeformableSkinning* createDeformableSkinning(PxCudaContextManager* cudaContextManager) PX_OVERRIDE;
 
-	virtual void release() PX_WPERRIDE;
+	virtual void release() PX_OVERRIDE;
 
 	virtual ~PxgPhysicsGpu() {}
 
@@ -448,12 +448,12 @@ PxSmoothedPositionGenerator* PxgPhysicsGpu::createSmoothedPositionGenerator(PxCu
 	return PX_NEW(PxgSmoothedPositionGenerator)(kernelLauncher, maxNumParticles, smoothingStrength);
 }
 
-PxParticleNeighborhoodPrwpider* PxgPhysicsGpu::createParticleNeighborhoodPrwpider(PxCudaContextManager* cudaContextManager, const PxU32 maxNumParticles, const PxReal particleContactOffset, const PxU32 maxNumSparseGridCells)
+PxParticleNeighborhoodProvider* PxgPhysicsGpu::createParticleNeighborhoodProvider(PxCudaContextManager* cudaContextManager, const PxU32 maxNumParticles, const PxReal particleContactOffset, const PxU32 maxNumSparseGridCells)
 {
-	PX_CHECK_AND_RETURN_NULL(cudaContextManager, "PxPhysicsGpu::createParticleNeighborhoodPrwpider, PxCudaContextManager is NULL!");
+	PX_CHECK_AND_RETURN_NULL(cudaContextManager, "PxPhysicsGpu::createParticleNeighborhoodProvider, PxCudaContextManager is NULL!");
 	PxgCudaKernelWranglerManager* wrangler = static_cast<PxgCudaKernelWranglerManager*>(PxCreatePhysXGpu()->getGpuKernelWranglerManager(cudaContextManager));
 	PxgKernelLauncher kernelLauncher(cudaContextManager, wrangler);
-	return PX_NEW(PxgParticleNeighborhoodPrwpider)(kernelLauncher, maxNumParticles, particleContactOffset, maxNumSparseGridCells);
+	return PX_NEW(PxgParticleNeighborhoodProvider)(kernelLauncher, maxNumParticles, particleContactOffset, maxNumSparseGridCells);
 }
 
 PxArrayConverter* PxgPhysicsGpu::createArrayConverter(PxCudaContextManager* cudaContextManager)

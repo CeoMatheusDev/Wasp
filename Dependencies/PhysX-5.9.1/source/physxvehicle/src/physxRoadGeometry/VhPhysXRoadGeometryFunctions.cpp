@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -151,15 +151,15 @@ void PxVehiclePhysXRoadGeometryQueryUpdate
 			//The sweep started inside scene geometry.
 			//We want to have another go but this time starting outside the hit geometry because this is the most reliable 
 			//way to get a hit plane.
-			//-buff.block.distance is the distance we need to mwpe along buff.block.normal to be outside the hit geometry.
-			//Note that buff.block.distance can be a vanishingly small number.  Mwping along the normal by a vanishingly 
-			//small number might not push us out of wperlap due to numeric precision of the wperlap test.
-			//We want to mwpe a numerically significant distance to guarantee that we change the wperlap status
+			//-buff.block.distance is the distance we need to move along buff.block.normal to be outside the hit geometry.
+			//Note that buff.block.distance can be a vanishingly small number.  Moving along the normal by a vanishingly 
+			//small number might not push us out of overlap due to numeric precision of the overlap test.
+			//We want to move a numerically significant distance to guarantee that we change the overlap status
 			//at the start pose of the sweep.
 			//We achieve this by choosing a minimum translation that is numerically significant.
 			//Any number will do but we choose the wheel radius because this ought to be a numerically significant value.  
 			//We're only sweeping against the hit shape and not against the scene
-			//so we don't risk hitting other stuff by mwping a numerically significant distance.
+			//so we don't risk hitting other stuff by moving a numerically significant distance.
 			const PxVec3 unitDir = -buff.block.normal;
 			const PxF32 maxDist = PxMax(wheelParams.radius, -buff.block.distance);
 			const PxGeometry& geom0 = convMeshGeom;

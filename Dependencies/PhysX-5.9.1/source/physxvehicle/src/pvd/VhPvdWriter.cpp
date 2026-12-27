@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -1250,7 +1250,7 @@ void writeTankDiffParams
 	for (PxU32 i = 0; i < diffParams.nbTracks; i++)
 	{
 		entryCount = PxMax(entryCount, diffParams.trackToWheelIds[i] + diffParams.nbWheelsPerTrack[i]);
-		// users can remwpe tracks such that there are holes in the wheelIdsInTrackOrder buffer
+		// users can remove tracks such that there are holes in the wheelIdsInTrackOrder buffer
 	}
 
 	writeMultiWheelDiffParams(diffParams, oh, multiWheelDiffAH, omniWriter, ch);

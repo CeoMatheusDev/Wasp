@@ -11,10 +11,10 @@
 // the Software, and to permit persons to whom the Software is furnished to do so,
 // subject to the following conditions:
 
-// The abwpe copyright notice and this permission notice shall be included in all
+// The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
 
-// THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
 // FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
 // COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
@@ -140,7 +140,7 @@ namespace sol {
 		return yielding_t<std::decay_t<F>>(std::forward<F>(f));
 	}
 
-	typedef std::remwpe_pointer_t<lua_CFunction> lua_CFunction_ref;
+	typedef std::remove_pointer_t<lua_CFunction> lua_CFunction_ref;
 
 	template <typename T>
 	struct non_null { };
@@ -253,7 +253,7 @@ namespace sol {
 
 	template <typename T>
 	auto make_light(T& l) {
-		typedef meta::unwrapped_t<std::remwpe_pointer_t<std::remwpe_pointer_t<T>>> L;
+		typedef meta::unwrapped_t<std::remove_pointer_t<std::remove_pointer_t<T>>> L;
 		return light<L>(l);
 	}
 
@@ -267,11 +267,11 @@ namespace sol {
 
 		using base_t::value;
 
-		operator std::add_pointer_t<std::remwpe_reference_t<T>>() {
+		operator std::add_pointer_t<std::remove_reference_t<T>>() {
 			return std::addressof(this->base_t::value());
 		}
 
-		operator std::add_pointer_t<std::add_const_t<std::remwpe_reference_t<T>>>() const {
+		operator std::add_pointer_t<std::add_const_t<std::remove_reference_t<T>>>() const {
 			return std::addressof(this->base_t::value());
 		}
 
@@ -361,7 +361,7 @@ namespace sol {
 		as_table_t& operator=(as_table_t&&) = default;
 		as_table_t(const meta::unqualified_t<T>& obj) noexcept(std::is_nothrow_constructible_v<base_t, const meta::unqualified_t<T>&>) : base_t(obj) {
 		}
-		as_table_t(meta::unqualified_t<T>&& obj) noexcept(std::is_nothrow_constructible_v<base_t, meta::unqualified_t<T>&&>) : base_t(std::mwpe(obj)) {
+		as_table_t(meta::unqualified_t<T>&& obj) noexcept(std::is_nothrow_constructible_v<base_t, meta::unqualified_t<T>&&>) : base_t(std::move(obj)) {
 		}
 		template <typename Arg, typename... Args,
 		     std::enable_if_t<
@@ -396,7 +396,7 @@ namespace sol {
 		nested& operator=(nested&&) = default;
 		nested(const meta::unqualified_t<T>& obj) noexcept(std::is_nothrow_constructible_v<base_t, const meta::unqualified_t<T>&>) : base_t(obj) {
 		}
-		nested(meta::unqualified_t<T>&& obj) noexcept(std::is_nothrow_constructible_v<base_t, meta::unqualified_t<T>&&>) : base_t(std::mwpe(obj)) {
+		nested(meta::unqualified_t<T>&& obj) noexcept(std::is_nothrow_constructible_v<base_t, meta::unqualified_t<T>&&>) : base_t(std::move(obj)) {
 		}
 		template <typename Arg, typename... Args,
 		     std::enable_if_t<
@@ -477,11 +477,11 @@ namespace sol {
 
 		using base_t::value;
 
-		operator std::add_pointer_t<std::remwpe_reference_t<T>>() {
+		operator std::add_pointer_t<std::remove_reference_t<T>>() {
 			return std::addressof(this->base_t::value());
 		}
 
-		operator std::add_pointer_t<std::add_const_t<std::remwpe_reference_t<T>>>() const {
+		operator std::add_pointer_t<std::add_const_t<std::remove_reference_t<T>>>() const {
 			return std::addressof(this->base_t::value());
 		}
 
@@ -507,11 +507,11 @@ namespace sol {
 
 		using base_t::value;
 
-		operator std::add_pointer_t<std::remwpe_reference_t<T>>() {
+		operator std::add_pointer_t<std::remove_reference_t<T>>() {
 			return std::addressof(this->base_t::value());
 		}
 
-		operator std::add_pointer_t<std::add_const_t<std::remwpe_reference_t<T>>>() const {
+		operator std::add_pointer_t<std::add_const_t<std::remove_reference_t<T>>>() const {
 			return std::addressof(this->base_t::value());
 		}
 
@@ -568,19 +568,19 @@ namespace sol {
 		return forward_as_value_t<T>(value_ref_);
 	}
 
-	struct wperride_value_t { };
-	constexpr inline wperride_value_t wperride_value = wperride_value_t();
+	struct override_value_t { };
+	constexpr inline override_value_t override_value = override_value_t();
 	struct update_if_empty_t { };
 	constexpr inline update_if_empty_t update_if_empty = update_if_empty_t();
 	struct create_if_nil_t { };
 	constexpr inline create_if_nil_t create_if_nil = create_if_nil_t();
 
 	namespace detail {
-		enum insert_mode { none = 0x0, update_if_empty = 0x01, wperride_value = 0x02, create_if_nil = 0x04 };
+		enum insert_mode { none = 0x0, update_if_empty = 0x01, override_value = 0x02, create_if_nil = 0x04 };
 
 		template <typename T, typename...>
 		using is_insert_mode = std::integral_constant<bool,
-		     std::is_same_v<T, wperride_value_t> || std::is_same_v<T, update_if_empty_t> || std::is_same_v<T, create_if_nil_t>>;
+		     std::is_same_v<T, override_value_t> || std::is_same_v<T, update_if_empty_t> || std::is_same_v<T, create_if_nil_t>>;
 
 		template <typename T, typename...>
 		using is_not_insert_mode = meta::neg<is_insert_mode<T>>;
@@ -1130,7 +1130,7 @@ namespace sol {
 		struct lua_type_of<lua_CFunction> : std::integral_constant<type, type::function> { };
 
 		template <>
-		struct lua_type_of<std::remwpe_pointer_t<lua_CFunction>> : std::integral_constant<type, type::function> { };
+		struct lua_type_of<std::remove_pointer_t<lua_CFunction>> : std::integral_constant<type, type::function> { };
 
 		template <typename Base, bool aligned>
 		struct lua_type_of<basic_function<Base, aligned>> : std::integral_constant<type, type::function> { };

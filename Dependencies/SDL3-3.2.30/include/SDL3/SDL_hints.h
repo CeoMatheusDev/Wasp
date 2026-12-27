@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 /**
@@ -26,10 +26,10 @@
  * listing each of them alphabetically.
  *
  * The convention for naming hints is SDL_HINT_X, where "SDL_X" is the
- * environment variable that can be used to wperride the default.
+ * environment variable that can be used to override the default.
  *
  * In general these hints are just that - they may or may not be supported or
- * applicable on any given platform, but they prwpide a way for an application
+ * applicable on any given platform, but they provide a way for an application
  * or user to give the library a hint as to how they would like the library to
  * work.
  */
@@ -104,7 +104,7 @@ extern "C" {
  * A variable to control whether low latency audio should be enabled.
  *
  * Some devices have poor quality output when this is enabled, but this is
- * usually an imprwpement in audio latency.
+ * usually an improvement in audio latency.
  *
  * The variable can be set to the following values:
  *
@@ -147,7 +147,7 @@ extern "C" {
  * together, as well as match applications with associated desktop settings
  * and icons.
  *
- * This will wperride SDL_PROP_APP_METADATA_IDENTIFIER_STRING, if set by the
+ * This will override SDL_PROP_APP_METADATA_IDENTIFIER_STRING, if set by the
  * application.
  *
  * This hint should be set before SDL is initialized.
@@ -165,7 +165,7 @@ extern "C" {
  * screensaver. You should use a string that describes your program ("My Game
  * 2: The Revenge")
  *
- * This will wperride SDL_PROP_APP_METADATA_NAME_STRING, if set by the
+ * This will override SDL_PROP_APP_METADATA_NAME_STRING, if set by the
  * application.
  *
  * This hint should be set before SDL is initialized.
@@ -381,7 +381,7 @@ extern "C" {
  *
  * This hints lets you transmit that information to the OS. The contents of
  * this hint are used while opening an audio device. You should use a string
- * that describes your what your program is playing (Game, Music, Mwpie,
+ * that describes your what your program is playing (Game, Music, Movie,
  * etc...).
  *
  * Setting this to "" or leaving it unset will have SDL use a reasonable
@@ -618,7 +618,7 @@ extern "C" {
  * - "lsx"
  * - "lasx"
  *
- * The items can be prefixed by '+'/'-' to add/remwpe features.
+ * The items can be prefixed by '+'/'-' to add/remove features.
  *
  * \since This hint is available since SDL 3.2.0.
  */
@@ -668,9 +668,9 @@ extern "C" {
 #define SDL_HINT_FILE_DIALOG_DRIVER "SDL_FILE_DIALOG_DRIVER"
 
 /**
- * Wperride for SDL_GetDisplayUsableBounds().
+ * Override for SDL_GetDisplayUsableBounds().
  *
- * If set, this hint will wperride the expected results for
+ * If set, this hint will override the expected results for
  * SDL_GetDisplayUsableBounds() for display index 0. Generally you don't want
  * to do this, but this allows an embedded system to request that some of the
  * screen be reserved for other uses when paired with a well-behaved
@@ -720,7 +720,7 @@ extern "C" {
 #define SDL_HINT_EMSCRIPTEN_CANVAS_SELECTOR "SDL_EMSCRIPTEN_CANVAS_SELECTOR"
 
 /**
- * Wperride the binding element for keyboard inputs for Emscripten builds.
+ * Override the binding element for keyboard inputs for Emscripten builds.
  *
  * This hint only applies to the emscripten platform.
  *
@@ -805,11 +805,11 @@ extern "C" {
  * The variable can be set to the following values:
  *
  * - "0": Honor the OS policy for raising windows. (default)
- * - "1": Force the window to be raised, wperriding any OS policy.
+ * - "1": Force the window to be raised, overriding any OS policy.
  *
  * At present, this is only an issue under MS Windows, which makes it nearly
- * impossible to programmatically mwpe a window to the foreground, for
- * "security" reasons. See http://stackwperflow.com/a/34414846 for a
+ * impossible to programmatically move a window to the foreground, for
+ * "security" reasons. See http://stackoverflow.com/a/34414846 for a
  * discussion.
  *
  * This hint can be set anytime.
@@ -855,7 +855,7 @@ extern "C" {
 #define SDL_HINT_GAMECONTROLLERCONFIG "SDL_GAMECONTROLLERCONFIG"
 
 /**
- * A variable that lets you prwpide a file with extra gamecontroller db
+ * A variable that lets you provide a file with extra gamecontroller db
  * entries.
  *
  * The file should contain lines of gamecontroller config data, see
@@ -871,7 +871,7 @@ extern "C" {
 #define SDL_HINT_GAMECONTROLLERCONFIG_FILE "SDL_GAMECONTROLLERCONFIG_FILE"
 
 /**
- * A variable that wperrides the automatic controller type detection.
+ * A variable that overrides the automatic controller type detection.
  *
  * The variable should be comma separated entries, in the form: VID/PID=type
  *
@@ -1150,7 +1150,7 @@ extern "C" {
  *
  * - "0": The indicator bar is not hidden. (default for windowed applications)
  * - "1": The indicator bar is hidden and is shown when the screen is touched
- *   (useful for mwpie playback applications).
+ *   (useful for movie playback applications).
  * - "2": The indicator bar is dim and the first swipe makes it visible and
  *   the second swipe performs the "home" action. (default for fullscreen
  *   applications)
@@ -1199,7 +1199,7 @@ extern "C" {
  * A variable containing a list of devices that are not arcade stick style
  * controllers.
  *
- * This will wperride SDL_HINT_JOYSTICK_ARCADESTICK_DEVICES and the built in
+ * This will override SDL_HINT_JOYSTICK_ARCADESTICK_DEVICES and the built in
  * device list.
  *
  * The format of the string is a comma separated list of USB VID/PID pairs in
@@ -1238,7 +1238,7 @@ extern "C" {
  * A variable containing a list of devices that should be considered
  * joysticks.
  *
- * This will wperride SDL_HINT_JOYSTICK_BLACKLIST_DEVICES and the built in
+ * This will override SDL_HINT_JOYSTICK_BLACKLIST_DEVICES and the built in
  * device list.
  *
  * The format of the string is a comma separated list of USB VID/PID pairs in
@@ -1311,7 +1311,7 @@ extern "C" {
  * A variable containing a list of devices that are not flightstick style
  * controllers.
  *
- * This will wperride SDL_HINT_JOYSTICK_FLIGHTSTICK_DEVICES and the built in
+ * This will override SDL_HINT_JOYSTICK_FLIGHTSTICK_DEVICES and the built in
  * device list.
  *
  * The format of the string is a comma separated list of USB VID/PID pairs in
@@ -1367,7 +1367,7 @@ extern "C" {
  * A variable containing a list of devices known not to have a GameCube form
  * factor.
  *
- * This will wperride SDL_HINT_JOYSTICK_GAMECUBE_DEVICES and the built in
+ * This will override SDL_HINT_JOYSTICK_GAMECUBE_DEVICES and the built in
  * device list.
  *
  * The format of the string is a comma separated list of USB VID/PID pairs in
@@ -1392,7 +1392,7 @@ extern "C" {
  * - "0": HIDAPI drivers are not used.
  * - "1": HIDAPI drivers are used. (default)
  *
- * This variable is the default for all drivers, but can be wperridden by the
+ * This variable is the default for all drivers, but can be overridden by the
  * hints for specific drivers below.
  *
  * This hint should be set before initializing joysticks and gamepads.
@@ -1583,10 +1583,10 @@ extern "C" {
 #define SDL_HINT_JOYSTICK_HIDAPI_PS4 "SDL_JOYSTICK_HIDAPI_PS4"
 
 /**
- * A variable controlling the update rate of the PS4 controller wper Bluetooth
+ * A variable controlling the update rate of the PS4 controller over Bluetooth
  * when using the HIDAPI driver.
  *
- * This defaults to 4 ms, to match the behavior wper USB, and to be more
+ * This defaults to 4 ms, to match the behavior over USB, and to be more
  * friendly to other Bluetooth devices and older Bluetooth hardware on the
  * computer. It can be set to "1" (1000Hz), "2" (500Hz) and "4" (250Hz)
  *
@@ -2043,7 +2043,7 @@ extern "C" {
  *
  * - "0": RAWINPUT driver will only use data from raw input APIs.
  * - "1": RAWINPUT driver will also pull data from XInput and
- *   Windows.Gaming.Input, prwpiding better trigger axes, guide button
+ *   Windows.Gaming.Input, providing better trigger axes, guide button
  *   presses, and rumble support for Xbox controllers. (default)
  *
  * This hint should be set before a gamepad is opened.
@@ -2103,7 +2103,7 @@ extern "C" {
  * A variable containing a list of devices that are not throttle style
  * controllers.
  *
- * This will wperride SDL_HINT_JOYSTICK_THROTTLE_DEVICES and the built in
+ * This will override SDL_HINT_JOYSTICK_THROTTLE_DEVICES and the built in
  * device list.
  *
  * The format of the string is a comma separated list of USB VID/PID pairs in
@@ -2156,7 +2156,7 @@ extern "C" {
  * A variable containing a list of devices that are not wheel style
  * controllers.
  *
- * This will wperride SDL_HINT_JOYSTICK_WHEEL_DEVICES and the built in device
+ * This will override SDL_HINT_JOYSTICK_WHEEL_DEVICES and the built in device
  * list.
  *
  * The format of the string is a comma separated list of USB VID/PID pairs in
@@ -2219,7 +2219,7 @@ extern "C" {
  * This variable is a comma separated set of options for translating keycodes
  * in events:
  *
- * - "none": Keycode options are cleared, this wperrides other options.
+ * - "none": Keycode options are cleared, this overrides other options.
  * - "hide_numpad": The numpad keysyms will be translated into their
  *   non-numpad versions based on the current NumLock state. For example,
  *   SDLK_KP_4 would become SDLK_4 if SDL_KMOD_NUM is set in the event
@@ -2234,7 +2234,7 @@ extern "C" {
  *
  * The default value for this hint is "french_numbers,latin_letters"
  *
- * Some platforms like Emscripten only prwpide modified keycodes and the
+ * Some platforms like Emscripten only provide modified keycodes and the
  * options are not used.
  *
  * These options do not affect the return value of SDL_GetKeyFromScancode() or
@@ -2274,8 +2274,8 @@ extern "C" {
  *
  * In some cases, it can be useful to have the KMSDRM backend even if it
  * cannot be used for rendering. An app may want to use SDL for input
- * processing while using another rendering API (such as an MMAL wperlay on
- * Raspberry Pi) or using its own code to render to DRM wperlays that SDL
+ * processing while using another rendering API (such as an MMAL overlay on
+ * Raspberry Pi) or using its own code to render to DRM overlays that SDL
  * doesn't support.
  *
  * The variable can be set to the following values:
@@ -2491,7 +2491,7 @@ extern "C" {
  *
  * When this hint is set, the mouse cursor is hidden, and multiple warps to
  * the window center occur within a short time period, SDL will emulate mouse
- * warps using relative mouse mode. This can prwpide smoother and more
+ * warps using relative mouse mode. This can provide smoother and more
  * reliable mouse motion for some older games, which continuously calculate
  * the distance travelled by the mouse pointer and warp it back to the center
  * of the window, rather than using relative mouse motion.
@@ -2546,7 +2546,7 @@ extern "C" {
  * the center of the window.
  *
  * Constraining to the center of the window works better for FPS games and
- * when the application is running wper RDP. Constraining to the whole window
+ * when the application is running over RDP. Constraining to the whole window
  * works better for 2D games and increases the chance that the mouse will be
  * in the correct position when using high DPI mice.
  *
@@ -2708,7 +2708,7 @@ extern "C" {
  * On some platforms, currently Windows and X11, OpenGL drivers may support
  * creating contexts with an OpenGL ES profile. By default SDL uses these
  * profiles, when available, otherwise it attempts to load an OpenGL ES
- * library, e.g. that prwpided by the ANGLE project. This variable controls
+ * library, e.g. that provided by the ANGLE project. This variable controls
  * whether SDL follows this default behaviour or will always load an OpenGL ES
  * library.
  *
@@ -2774,7 +2774,7 @@ extern "C" {
  * When polling for events, SDL_PumpEvents is used to gather new events from
  * devices. If a device keeps producing new events between calls to
  * SDL_PumpEvents, a poll loop will become stuck until the new events stop.
- * This is most noticeable when mwping a high frequency mouse.
+ * This is most noticeable when moving a high frequency mouse.
  *
  * The variable can be set to the following values:
  *
@@ -2788,9 +2788,9 @@ extern "C" {
 #define SDL_HINT_POLL_SENTINEL "SDL_POLL_SENTINEL"
 
 /**
- * Wperride for SDL_GetPreferredLocales().
+ * Override for SDL_GetPreferredLocales().
  *
- * If set, this will be favored wper anything the OS might report for the
+ * If set, this will be favored over anything the OS might report for the
  * user's preferred locales. Changing this hint at runtime will not generate a
  * SDL_EVENT_LOCALE_CHANGED event (but if you can change the hint, you can
  * push your own event, if you want).
@@ -2955,7 +2955,7 @@ extern "C" {
 
 /**
  * A variable controlling whether the Metal render driver select low power
- * device wper default one.
+ * device over default one.
  *
  * The variable can be set to the following values:
  *
@@ -2972,7 +2972,7 @@ extern "C" {
  * A variable controlling whether updates to the SDL screen surface should be
  * synchronized with the vertical refresh, to avoid tearing.
  *
- * This hint wperrides the application preference when creating a renderer.
+ * This hint overrides the application preference when creating a renderer.
  *
  * The variable can be set to the following values:
  *
@@ -3025,7 +3025,7 @@ extern "C" {
  * A variable containing a list of devices that are not ROG gamepad capable
  * mice.
  *
- * This will wperride SDL_HINT_ROG_GAMEPAD_MICE and the built in device list.
+ * This will override SDL_HINT_ROG_GAMEPAD_MICE and the built in device list.
  *
  * The format of the string is a comma separated list of USB VID/PID pairs in
  * hexadecimal form, e.g.
@@ -3159,7 +3159,7 @@ extern "C" {
  * changes in order to apply a thread priority. For example on systems using
  * pthreads the scheduler policy is changed automatically to a policy that
  * works well with a given priority. Code which has specific requirements can
- * wperride SDL's default behavior with this hint.
+ * override SDL's default behavior with this hint.
  *
  * pthread hint values are "current", "other", "fifo" and "rr". Currently no
  * other platform hint values are defined but may be in the future.
@@ -3393,7 +3393,7 @@ extern "C" {
  * The variable can be set to the following values:
  *
  * - "0": The menu will be hidden when the window is in a fullscreen space,
- *   and not accessible by mwping the mouse to the top of the screen.
+ *   and not accessible by moving the mouse to the top of the screen.
  * - "1": The menu will be accessible when the window is in a fullscreen
  *   space.
  * - "auto": The menu will be hidden if fullscreen mode was toggled on
@@ -3445,7 +3445,7 @@ extern "C" {
  * complete.
  *
  * Window systems that run asynchronously may not have the results of window
- * operations that resize or mwpe the window applied immediately upon the
+ * operations that resize or move the window applied immediately upon the
  * return of the requesting function. Setting this hint will cause such
  * operations to block after every call until the pending operation has
  * completed. Setting this to '1' is the equivalent of calling
@@ -3470,7 +3470,7 @@ extern "C" {
  * A variable controlling whether the libdecor Wayland backend is allowed to
  * be used.
  *
- * libdecor is used wper xdg-shell when xdg-decoration protocol is
+ * libdecor is used over xdg-shell when xdg-decoration protocol is
  * unavailable.
  *
  * The variable can be set to the following values:
@@ -3528,9 +3528,9 @@ extern "C" {
 
 /**
  * A variable controlling whether the libdecor Wayland backend is preferred
- * wper native decorations.
+ * over native decorations.
  *
- * When this hint is set, libdecor will be used to prwpide window decorations,
+ * When this hint is set, libdecor will be used to provide window decorations,
  * even if xdg-decoration is available. (Note that, by default, libdecor will
  * use xdg-decoration itself if available).
  *
@@ -3564,9 +3564,9 @@ extern "C" {
  * - Positioning the window may be imprecise due to unit conversions and
  *   rounding.
  * - The window may be unusably small on scaled desktops.
- * - The window may jump in size when mwping between displays of different
+ * - The window may jump in size when moving between displays of different
  *   scale factors.
- * - Displays may appear to wperlap when using a multi-monitor setup with
+ * - Displays may appear to overlap when using a multi-monitor setup with
  *   scaling enabled.
  * - Possible loss of cursor precision due to the logical size of the window
  *   being reduced.
@@ -3591,8 +3591,8 @@ extern "C" {
  *
  * SDL has EGL and OpenGL ES2 support on Windows via the ANGLE project. It can
  * use two different sets of binaries, those compiled by the user from source
- * or those prwpided by the Chrome browser. In the later case, these binaries
- * require that SDL loads a DLL prwpiding the shader compiler.
+ * or those provided by the Chrome browser. In the later case, these binaries
+ * require that SDL loads a DLL providing the shader compiler.
  *
  * The variable can be set to the following values:
  *
@@ -3769,7 +3769,7 @@ extern "C" {
 #define SDL_HINT_VITA_PVR_INIT "SDL_VITA_PVR_INIT"
 
 /**
- * A variable wperriding the resolution reported on the PlayStation Vita.
+ * A variable overriding the resolution reported on the PlayStation Vita.
  *
  * The variable can be set to the following values:
  *
@@ -3815,7 +3815,7 @@ extern "C" {
 #define SDL_HINT_VITA_TOUCH_MOUSE_DEVICE "SDL_VITA_TOUCH_MOUSE_DEVICE"
 
 /**
- * A variable wperriding the display index used in SDL_Vulkan_CreateSurface()
+ * A variable overriding the display index used in SDL_Vulkan_CreateSurface()
  *
  * The display index starts at 0, which is the default.
  *
@@ -3986,7 +3986,7 @@ extern "C" {
  * The variable can be set to the following values:
  *
  * - "0": The window frame is not interactive when the cursor is hidden (no
- *   mwpe, resize, etc).
+ *   move, resize, etc).
  * - "1": The window frame is interactive when the cursor is hidden. (default)
  *
  * This hint can be set anytime.
@@ -4138,7 +4138,7 @@ extern "C" {
  * For more information on Direct3D 9Ex, see:
  *
  * - https://docs.microsoft.com/en-us/windows/win32/direct3darticles/graphics-apis-in-windows-vista#direct3d-9ex
- * - https://docs.microsoft.com/en-us/windows/win32/direct3darticles/direct3d-9ex-imprwpements
+ * - https://docs.microsoft.com/en-us/windows/win32/direct3darticles/direct3d-9ex-improvements
  *
  * The variable can be set to the following values:
  *
@@ -4170,10 +4170,10 @@ extern "C" {
 #define SDL_HINT_WINDOWS_ERASE_BACKGROUND_MODE "SDL_WINDOWS_ERASE_BACKGROUND_MODE"
 
 /**
- * A variable controlling whether X11 windows are marked as wperride-redirect.
+ * A variable controlling whether X11 windows are marked as override-redirect.
  *
  * If set, this _might_ increase framerate at the expense of the desktop not
- * working as expected. Wperride-redirect windows aren't noticed by the window
+ * working as expected. Override-redirect windows aren't noticed by the window
  * manager at all.
  *
  * You should probably only use this for fullscreen windows, and you probably
@@ -4181,14 +4181,14 @@ extern "C" {
  *
  * The variable can be set to the following values:
  *
- * - "0": Do not mark the window as wperride-redirect. (default)
- * - "1": Mark the window as wperride-redirect.
+ * - "0": Do not mark the window as override-redirect. (default)
+ * - "1": Mark the window as override-redirect.
  *
  * This hint should be set before creating a window.
  *
  * \since This hint is available since SDL 3.2.0.
  */
-#define SDL_HINT_X11_FORCE_WPERRIDE_REDIRECT "SDL_X11_FORCE_WPERRIDE_REDIRECT"
+#define SDL_HINT_X11_FORCE_OVERRIDE_REDIRECT "SDL_X11_FORCE_OVERRIDE_REDIRECT"
 
 /**
  * A variable specifying the type of an X11 window.
@@ -4297,7 +4297,7 @@ typedef enum SDL_HintPriority
 {
     SDL_HINT_DEFAULT,
     SDL_HINT_NORMAL,
-    SDL_HINT_WPERRIDE
+    SDL_HINT_OVERRIDE
 } SDL_HintPriority;
 
 /**
@@ -4305,7 +4305,7 @@ typedef enum SDL_HintPriority
  *
  * The priority controls the behavior when setting a hint that already has a
  * value. Hints will replace existing hints of their priority and lower.
- * Environment variables are considered to have wperride priority.
+ * Environment variables are considered to have override priority.
  *
  * \param name the hint to set.
  * \param value the value of the hint variable.
@@ -4326,9 +4326,9 @@ extern SDL_DECLSPEC bool SDLCALL SDL_SetHintWithPriority(const char *name, const
 /**
  * Set a hint with normal priority.
  *
- * Hints will not be set if there is an existing wperride hint or environment
+ * Hints will not be set if there is an existing override hint or environment
  * variable that takes precedence. You can use SDL_SetHintWithPriority() to
- * set the hint with wperride priority instead.
+ * set the hint with override priority instead.
  *
  * \param name the hint to set.
  * \param value the value of the hint variable.
@@ -4405,7 +4405,7 @@ extern SDL_DECLSPEC const char * SDLCALL SDL_GetHint(const char *name);
  *
  * \param name the name of the hint to get the boolean value from.
  * \param default_value the value to return if the hint does not exist.
- * \returns the boolean value of a hint or the prwpided default value if the
+ * \returns the boolean value of a hint or the provided default value if the
  *          hint does not exist.
  *
  * \threadsafety It is safe to call this function from any thread.
@@ -4441,7 +4441,7 @@ typedef void(SDLCALL *SDL_HintCallback)(void *userdata, const char *name, const 
 /**
  * Add a function to watch a particular hint.
  *
- * The callback function is called _during_ this function, to prwpide it an
+ * The callback function is called _during_ this function, to provide it an
  * initial value, and again each time the hint's value changes.
  *
  * \param name the hint to watch.
@@ -4455,12 +4455,12 @@ typedef void(SDLCALL *SDL_HintCallback)(void *userdata, const char *name, const 
  *
  * \since This function is available since SDL 3.2.0.
  *
- * \sa SDL_RemwpeHintCallback
+ * \sa SDL_RemoveHintCallback
  */
 extern SDL_DECLSPEC bool SDLCALL SDL_AddHintCallback(const char *name, SDL_HintCallback callback, void *userdata);
 
 /**
- * Remwpe a function watching a particular hint.
+ * Remove a function watching a particular hint.
  *
  * \param name the hint being watched.
  * \param callback an SDL_HintCallback function that will be called when the
@@ -4473,7 +4473,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_AddHintCallback(const char *name, SDL_HintC
  *
  * \sa SDL_AddHintCallback
  */
-extern SDL_DECLSPEC void SDLCALL SDL_RemwpeHintCallback(const char *name,
+extern SDL_DECLSPEC void SDLCALL SDL_RemoveHintCallback(const char *name,
                                                      SDL_HintCallback callback,
                                                      void *userdata);
 

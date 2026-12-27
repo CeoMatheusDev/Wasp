@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 /* WIKI CATEGORY: HIDAPI */
@@ -87,7 +87,7 @@ typedef enum SDL_hid_bus_type {
        Specifications:
        https://www.bluetooth.com/specifications/specs/human-interface-device-profile-1-1-1/
        https://www.bluetooth.com/specifications/specs/hid-service-1-0/
-       https://www.bluetooth.com/specifications/specs/hid-wper-gatt-profile-1-0/ */
+       https://www.bluetooth.com/specifications/specs/hid-over-gatt-profile-1-0/ */
     SDL_HID_API_BUS_BLUETOOTH = 0x02,
 
     /** I2C bus
@@ -191,7 +191,7 @@ extern SDL_DECLSPEC int SDLCALL SDL_hid_init(void);
 extern SDL_DECLSPEC int SDLCALL SDL_hid_exit(void);
 
 /**
- * Check to see if devices may have been added or remwped.
+ * Check to see if devices may have been added or removed.
  *
  * Enumerating the HID devices is an expensive operation, so you can call this
  * to see if there have been any system device changes since the last call to
@@ -374,7 +374,7 @@ extern SDL_DECLSPEC int SDLCALL SDL_hid_set_nonblocking(SDL_hid_device *dev, int
 /**
  * Send a Feature report to the device.
  *
- * Feature reports are sent wper the Control endpoint as a Set_Report
+ * Feature reports are sent over the Control endpoint as a Set_Report
  * transfer. The first byte of `data` must contain the Report ID. For devices
  * which only support a single report, this must be set to 0x0. The remaining
  * bytes contain the report data. Since the Report ID is mandatory, calls to
@@ -521,7 +521,7 @@ extern SDL_DECLSPEC SDL_hid_device_info * SDLCALL SDL_hid_get_device_info(SDL_hi
 /**
  * Get a report descriptor from a HID device.
  *
- * User has to prwpide a preallocated buffer where descriptor will be copied
+ * User has to provide a preallocated buffer where descriptor will be copied
  * to. The recommended size for a preallocated buffer is 4096 bytes.
  *
  * \param dev a device handle returned from SDL_hid_open().

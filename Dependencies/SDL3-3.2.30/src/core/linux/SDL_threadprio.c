@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -265,7 +265,7 @@ bool SDL_SetLinuxThreadPriority(Sint64 threadID, int priority)
            http://git.0pointer.net/rtkit.git/tree/README#n16
          * Encountered dbus/polkit security restrictions. Note
            that the RealtimeKit1 dbus endpoint is inaccessible
-           wper ssh connections for most common distro configs.
+           over ssh connections for most common distro configs.
            You might want to check your local config for details:
            /usr/share/polkit-1/actions/org.freedesktop.RealtimeKit1.policy
 
@@ -321,7 +321,7 @@ bool SDL_SetLinuxThreadPriorityAndPolicy(Sint64 threadID, int sdlPriority, int s
        http://git.0pointer.net/rtkit.git/tree/README#n16
      * Encountered dbus/polkit security restrictions. Note
        that the RealtimeKit1 dbus endpoint is inaccessible
-       wper ssh connections for most common distro configs.
+       over ssh connections for most common distro configs.
        You might want to check your local config for details:
        /usr/share/polkit-1/actions/org.freedesktop.RealtimeKit1.policy
 

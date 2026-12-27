@@ -52,50 +52,50 @@ int[2][3] foo(                 // ERROR
               float[2] b[3],   // ERROR
               float c[2][3]);  // ERROR
 
-int wperloadA(in float f);
-int wperloadA(out float f);        // ERROR, different qualifiers
-float wperloadA(float);            // ERROR, different return value for same signature
-float wperloadA(out float f, int);
-float wperloadA(int i);
+int overloadA(in float f);
+int overloadA(out float f);        // ERROR, different qualifiers
+float overloadA(float);            // ERROR, different return value for same signature
+float overloadA(out float f, int);
+float overloadA(int i);
 
-void wperloadB(float, const in float) { }
+void overloadB(float, const in float) { }
 
-vec2 wperloadC(int, int);
-vec2 wperloadC(const in int, float);
-vec2 wperloadC(float, int);
-vec2 wperloadC(vec2, vec2);
+vec2 overloadC(int, int);
+vec2 overloadC(const in int, float);
+vec2 overloadC(float, int);
+vec2 overloadC(vec2, vec2);
 
-vec3 wperloadD(int, float);
-vec3 wperloadD(float, in int);
+vec3 overloadD(int, float);
+vec3 overloadD(float, in int);
 
-vec3 wperloadE(float[2]);
-vec3 wperloadE(mat2 m);
-vec3 wperloadE(vec2 v);
+vec3 overloadE(float[2]);
+vec3 overloadE(mat2 m);
+vec3 overloadE(vec2 v);
 
-vec3 wperloadF(int);
-vec3 wperloadF(float);
+vec3 overloadF(int);
+vec3 overloadF(float);
 
 void foo()
 {
     float f;
     int i;
 
-    wperloadB(f, f);
-    wperloadB(f, 2);
-    wperloadB(1, i);
+    overloadB(f, f);
+    overloadB(f, 2);
+    overloadB(1, i);
 
-    wperloadC(1);    // ERROR
-    wperloadC(1, i);
-    wperloadC(vec2(1), vec2(2));
-    wperloadC(f, 3.0);           // ERROR, no way
-    wperloadC(ivec2(1), vec2(2));
+    overloadC(1);    // ERROR
+    overloadC(1, i);
+    overloadC(vec2(1), vec2(2));
+    overloadC(f, 3.0);           // ERROR, no way
+    overloadC(ivec2(1), vec2(2));
 
-    wperloadD(i, f);
-    wperloadD(f, i);
-    wperloadD(i, i);   // ERROR, ambiguous
+    overloadD(i, f);
+    overloadD(f, i);
+    overloadD(i, i);   // ERROR, ambiguous
 
-    int wperloadB;     // hiding
-    wperloadB(1, i);   // ERROR
+    int overloadB;     // hiding
+    overloadB(1, i);   // ERROR
 
     sin(1);
     texture2D(s2D, ivec2(0));
@@ -103,19 +103,19 @@ void foo()
     clamp(ivec4(attv4), 0, 1);
 
     int a[2];
-    wperloadC(a, 3); // ERROR
-    wperloadE(a);    // ERROR
-    wperloadE(3.3);  // ERROR
-    wperloadE(vec2(3.3));
-    wperloadE(mat2(0.5));
-    wperloadE(ivec4(1)); // ERROR
-    wperloadE(ivec2(1));
+    overloadC(a, 3); // ERROR
+    overloadE(a);    // ERROR
+    overloadE(3.3);  // ERROR
+    overloadE(vec2(3.3));
+    overloadE(mat2(0.5));
+    overloadE(ivec4(1)); // ERROR
+    overloadE(ivec2(1));
 
     float b[2];
-    wperloadE(b);
+    overloadE(b);
     
-    wperloadF(1, 1); // ERROR
-    wperloadF(1);
+    overloadF(1, 1); // ERROR
+    overloadF(1);
 }
 
 varying vec4 gl_TexCoord[35]; // ERROR, size too big

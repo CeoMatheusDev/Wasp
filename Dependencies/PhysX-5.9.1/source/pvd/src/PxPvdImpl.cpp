@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -26,7 +26,7 @@ namespace physx
 namespace pvdsdk
 {
 
-class CmEventNamePrwpider : public physx::profile::PxProfileNamePrwpider
+class CmEventNameProvider : public physx::profile::PxProfileNameProvider
 {
 public:
 	physx::profile::PxProfileNames getProfileNames() const
@@ -37,7 +37,7 @@ public:
 	}
 };
 
-CmEventNamePrwpider gProfileNamePrwpider;
+CmEventNameProvider gProfileNameProvider;
 
 void initializeModelTypes(PvdDataStream& stream)
 {
@@ -59,7 +59,7 @@ uint32_t PvdImpl::sRefCount = 0;
 
 PvdImpl::PvdImpl()
 : mPvdTransport(NULL)
-, mSharedMetaPrwpider(NULL)
+, mSharedMetaProvider(NULL)
 , mMemClient(NULL)
 , mIsConnected(false)
 , mGPUProfilingWasConnected(false)
@@ -113,7 +113,7 @@ bool PvdImpl::connect(PxPvdTransport& transport, PxPvdInstrumentationFlags flags
 
 	if(mIsConnected)
 	{
-		mSharedMetaPrwpider = PVD_NEW(MetaDataPrwpider);
+		mSharedMetaProvider = PVD_NEW(MetaDataProvider);
 		sendTransportInitialization();
 
 		PvdDataStream* stream = PvdDataStream::create(this);
@@ -129,7 +129,7 @@ bool PvdImpl::connect(PxPvdTransport& transport, PxPvdInstrumentationFlags flags
 		if((mFlags & PxPvdInstrumentationFlag::ePROFILE) && mProfileZoneManager)
 		{
 			mPvdClients.pushBack(mProfileClient);
-			mProfileZone = &physx::profile::PxProfileZone::createProfileZone(PxGetBroadcastAllocator(),gSdkName,gProfileNamePrwpider.getProfileNames());
+			mProfileZone = &physx::profile::PxProfileZone::createProfileZone(PxGetBroadcastAllocator(),gSdkName,gProfileNameProvider.getProfileNames());
 		}
 
 		for(uint32_t i = 0; i < mPvdClients.size(); i++)
@@ -157,11 +157,11 @@ void PvdImpl::disconnect()
 {
 	if(mProfileZone)
 	{
-		mProfileZoneManager->remwpeProfileZoneHandler(*mProfileClient);		
-		mProfileZoneManager->remwpeProfileZone( *mProfileZone );				
+		mProfileZoneManager->removeProfileZoneHandler(*mProfileClient);		
+		mProfileZoneManager->removeProfileZone( *mProfileZone );				
 		mProfileZone->release();
 		mProfileZone=NULL;	
-		remwpeClient(mProfileClient);
+		removeClient(mProfileClient);
 	}
 
 	if(mIsConnected)
@@ -171,13 +171,13 @@ void PvdImpl::disconnect()
 
 		if(mMemClient)
 		{
-			remwpeClient(mMemClient);
+			removeClient(mMemClient);
 			PvdMemClient* tmp = mMemClient;  //avoid tracking deallocation itsself
 			mMemClient = NULL;
 			PVD_DELETE(tmp);	        
 		}
 		 
-		mSharedMetaPrwpider->release();
+		mSharedMetaProvider->release();
 		mPvdTransport->disconnect();
 		mObjectRegistrar.clear();
 		mIsConnected = false;
@@ -236,14 +236,14 @@ void PvdImpl::addClient(PvdClient* client)
 	}
 }
 
-void PvdImpl::remwpeClient(PvdClient* client)
+void PvdImpl::removeClient(PvdClient* client)
 {
 	for(uint32_t i = 0; i < mPvdClients.size(); i++)
 	{
 		if(client == mPvdClients[i])
 		{
 			client->onPvdDisconnected();
-			mPvdClients.remwpe(i);
+			mPvdClients.remove(i);
 		}
 	}
 }
@@ -260,9 +260,9 @@ void PvdImpl::onDeallocation(void* inAddr)
        mMemClient->onDeallocation(inAddr);
 }
 
-PvdOMMetaDataPrwpider& PvdImpl::getMetaDataPrwpider()
+PvdOMMetaDataProvider& PvdImpl::getMetaDataProvider()
 {
-	return *mSharedMetaPrwpider;
+	return *mSharedMetaProvider;
 }
 
 bool PvdImpl::registerObject(const void* inItem)

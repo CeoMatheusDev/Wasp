@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -20,7 +20,7 @@ namespace physx
 	/**
 	\brief Helper class containing the mapping of id to object, and type name.
 
-	\deprecated Xml serialization is deprecated. An alternative serialization system is prwpided through USD Physics.
+	\deprecated Xml serialization is deprecated. An alternative serialization system is provided through USD Physics.
 	*/
 	struct PX_DEPRECATED PxRepXObject
 	{
@@ -51,7 +51,7 @@ namespace physx
 	/**
 	\brief Arguments required to instantiate a serializable object from RepX.
 
-	\deprecated Xml serialization is deprecated. An alternative serialization system is prwpided through USD Physics.
+	\deprecated Xml serialization is deprecated. An alternative serialization system is provided through USD Physics.
 
 	Extra arguments can be added to the object map under special ids.
 

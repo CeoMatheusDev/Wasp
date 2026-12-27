@@ -7,8 +7,8 @@ ERROR: 0:34: 'redeclaration' : cannot change interpolation qualification of gl_P
 ERROR: 0:35: 'redeclaration' : cannot change the type of gl_Position
 ERROR: 0:38: 'gl_ClipVertex' : cannot redeclare after use 
 ERROR: 0:39: 'gl_FogFragCoord' : cannot redeclare after use 
-ERROR: 0:51: 'texelFetch' : no matching wperloaded function found 
-ERROR: 0:53: 'texture' : no matching wperloaded function found 
+ERROR: 0:51: 'texelFetch' : no matching overloaded function found 
+ERROR: 0:53: 'texture' : no matching overloaded function found 
 ERROR: 0:63: 'gl_DeviceIndex' : required extension not requested: GL_EXT_device_group
 ERROR: 0:64: 'gl_ViewIndex' : required extension not requested: GL_EXT_multiview
 ERROR: 12 compilation errors.  No code generated.
@@ -24,7 +24,7 @@ ERROR: node is still EOpNull!
 0:9    Function Parameters: 
 0:11    Sequence
 0:11      Sequence
-0:11        mwpe second child to first child ( temp int)
+0:11        move second child to first child ( temp int)
 0:11          'id' ( temp int)
 0:11          'gl_InstanceID' ( gl_InstanceId int InstanceId)
 0:12      add second child into first child ( temp int)
@@ -59,7 +59,7 @@ ERROR: node is still EOpNull!
 0:48    Function Parameters: 
 0:50    Sequence
 0:50      Sequence
-0:50        mwpe second child to first child ( temp 4-component vector of float)
+0:50        move second child to first child ( temp 4-component vector of float)
 0:50          'v' ( temp 4-component vector of float)
 0:50          textureFetch ( global 4-component vector of float)
 0:50            's2dr' ( uniform sampler2DRect)
@@ -163,7 +163,7 @@ ERROR: node is still EOpNull!
 0:9    Function Parameters: 
 0:11    Sequence
 0:11      Sequence
-0:11        mwpe second child to first child ( temp int)
+0:11        move second child to first child ( temp int)
 0:11          'id' ( temp int)
 0:11          'gl_InstanceID' ( gl_InstanceId int InstanceId)
 0:12      add second child into first child ( temp int)

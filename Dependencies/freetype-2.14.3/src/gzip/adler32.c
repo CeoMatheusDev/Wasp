@@ -81,7 +81,7 @@ uLong ZEXPORT adler32_z(uLong adler, const Bytef *buf, z_size_t len) {
     if (buf == Z_NULL)
         return 1L;
 
-    /* in case short lengths are prwpided, keep it somewhat fast */
+    /* in case short lengths are provided, keep it somewhat fast */
     if (len < 16) {
         while (len--) {
             adler += *buf++;

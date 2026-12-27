@@ -3,61 +3,61 @@ ERROR: 0:10: 'determinant' : ambiguous best function under implicit type convers
 ERROR: 0:25: 'normalize' : ambiguous best function under implicit type conversion 
 ERROR: 0:26: 'reflect' : ambiguous best function under implicit type conversion 
 ERROR: 0:27: 'refract' : ambiguous best function under implicit type conversion 
-ERROR: 0:28: 'refract' : no matching wperloaded function found 
+ERROR: 0:28: 'refract' : no matching overloaded function found 
 ERROR: 0:30: 'transpose' : ambiguous best function under implicit type conversion 
-ERROR: 0:39: 'GetRenderTargetSamplePosition' : no matching wperloaded function found 
+ERROR: 0:39: 'GetRenderTargetSamplePosition' : no matching overloaded function found 
 ERROR: 0:46: 'asdouble' : double2 conversion not implemented 
-ERROR: 0:47: 'CheckAccessFullyMapped' : no matching wperloaded function found 
-ERROR: 0:49: 'cross' : no matching wperloaded function found 
-ERROR: 0:50: 'D3DCOLORtoUBYTE4' : no matching wperloaded function found 
-ERROR: 0:51: 'determinant' : no matching wperloaded function found 
-ERROR: 0:57: 'transpose' : no matching wperloaded function found 
-ERROR: 0:64: 'CheckAccessFullyMapped' : no matching wperloaded function found 
-ERROR: 0:66: 'D3DCOLORtoUBYTE4' : no matching wperloaded function found 
-ERROR: 0:67: 'determinant' : no matching wperloaded function found 
-ERROR: 0:73: 'transpose' : no matching wperloaded function found 
-ERROR: 0:81: 'CheckAccessFullyMapped' : no matching wperloaded function found 
-ERROR: 0:84: 'determinant' : no matching wperloaded function found 
-ERROR: 0:90: 'transpose' : no matching wperloaded function found 
-ERROR: 0:117: 'countbits' : no matching wperloaded function found 
-ERROR: 0:117: 'D3DCOLORtoUBYTE4' : no matching wperloaded function found 
-ERROR: 0:117: 'cross' : no matching wperloaded function found 
-ERROR: 0:117: 'f16tof32' : no matching wperloaded function found 
-ERROR: 0:117: 'firstbithigh' : no matching wperloaded function found 
-ERROR: 0:117: 'firstbitlow' : no matching wperloaded function found 
-ERROR: 0:117: 'reversebits' : no matching wperloaded function found 
-ERROR: 0:117: 'length' : no matching wperloaded function found 
-ERROR: 0:117: 'noise' : no matching wperloaded function found 
-ERROR: 0:117: 'normalize' : no matching wperloaded function found 
-ERROR: 0:117: 'reflect' : no matching wperloaded function found 
-ERROR: 0:117: 'refract' : no matching wperloaded function found 
-ERROR: 0:117: 'reversebits' : no matching wperloaded function found 
-ERROR: 0:125: 'countbits' : no matching wperloaded function found 
-ERROR: 0:125: 'D3DCOLORtoUBYTE4' : no matching wperloaded function found 
-ERROR: 0:125: 'cross' : no matching wperloaded function found 
-ERROR: 0:125: 'f16tof32' : no matching wperloaded function found 
-ERROR: 0:125: 'firstbithigh' : no matching wperloaded function found 
-ERROR: 0:125: 'firstbitlow' : no matching wperloaded function found 
-ERROR: 0:125: 'reversebits' : no matching wperloaded function found 
-ERROR: 0:125: 'length' : no matching wperloaded function found 
-ERROR: 0:125: 'noise' : no matching wperloaded function found 
-ERROR: 0:125: 'normalize' : no matching wperloaded function found 
-ERROR: 0:125: 'reflect' : no matching wperloaded function found 
-ERROR: 0:125: 'refract' : no matching wperloaded function found 
-ERROR: 0:125: 'reversebits' : no matching wperloaded function found 
-ERROR: 0:133: 'countbits' : no matching wperloaded function found 
-ERROR: 0:133: 'D3DCOLORtoUBYTE4' : no matching wperloaded function found 
-ERROR: 0:133: 'cross' : no matching wperloaded function found 
-ERROR: 0:133: 'f16tof32' : no matching wperloaded function found 
-ERROR: 0:133: 'firstbithigh' : no matching wperloaded function found 
-ERROR: 0:133: 'firstbitlow' : no matching wperloaded function found 
-ERROR: 0:133: 'reversebits' : no matching wperloaded function found 
-ERROR: 0:133: 'length' : no matching wperloaded function found 
-ERROR: 0:133: 'noise' : no matching wperloaded function found 
-ERROR: 0:133: 'normalize' : no matching wperloaded function found 
-ERROR: 0:133: 'reflect' : no matching wperloaded function found 
-ERROR: 0:133: 'refract' : no matching wperloaded function found 
-ERROR: 0:133: 'reversebits' : no matching wperloaded function found 
+ERROR: 0:47: 'CheckAccessFullyMapped' : no matching overloaded function found 
+ERROR: 0:49: 'cross' : no matching overloaded function found 
+ERROR: 0:50: 'D3DCOLORtoUBYTE4' : no matching overloaded function found 
+ERROR: 0:51: 'determinant' : no matching overloaded function found 
+ERROR: 0:57: 'transpose' : no matching overloaded function found 
+ERROR: 0:64: 'CheckAccessFullyMapped' : no matching overloaded function found 
+ERROR: 0:66: 'D3DCOLORtoUBYTE4' : no matching overloaded function found 
+ERROR: 0:67: 'determinant' : no matching overloaded function found 
+ERROR: 0:73: 'transpose' : no matching overloaded function found 
+ERROR: 0:81: 'CheckAccessFullyMapped' : no matching overloaded function found 
+ERROR: 0:84: 'determinant' : no matching overloaded function found 
+ERROR: 0:90: 'transpose' : no matching overloaded function found 
+ERROR: 0:117: 'countbits' : no matching overloaded function found 
+ERROR: 0:117: 'D3DCOLORtoUBYTE4' : no matching overloaded function found 
+ERROR: 0:117: 'cross' : no matching overloaded function found 
+ERROR: 0:117: 'f16tof32' : no matching overloaded function found 
+ERROR: 0:117: 'firstbithigh' : no matching overloaded function found 
+ERROR: 0:117: 'firstbitlow' : no matching overloaded function found 
+ERROR: 0:117: 'reversebits' : no matching overloaded function found 
+ERROR: 0:117: 'length' : no matching overloaded function found 
+ERROR: 0:117: 'noise' : no matching overloaded function found 
+ERROR: 0:117: 'normalize' : no matching overloaded function found 
+ERROR: 0:117: 'reflect' : no matching overloaded function found 
+ERROR: 0:117: 'refract' : no matching overloaded function found 
+ERROR: 0:117: 'reversebits' : no matching overloaded function found 
+ERROR: 0:125: 'countbits' : no matching overloaded function found 
+ERROR: 0:125: 'D3DCOLORtoUBYTE4' : no matching overloaded function found 
+ERROR: 0:125: 'cross' : no matching overloaded function found 
+ERROR: 0:125: 'f16tof32' : no matching overloaded function found 
+ERROR: 0:125: 'firstbithigh' : no matching overloaded function found 
+ERROR: 0:125: 'firstbitlow' : no matching overloaded function found 
+ERROR: 0:125: 'reversebits' : no matching overloaded function found 
+ERROR: 0:125: 'length' : no matching overloaded function found 
+ERROR: 0:125: 'noise' : no matching overloaded function found 
+ERROR: 0:125: 'normalize' : no matching overloaded function found 
+ERROR: 0:125: 'reflect' : no matching overloaded function found 
+ERROR: 0:125: 'refract' : no matching overloaded function found 
+ERROR: 0:125: 'reversebits' : no matching overloaded function found 
+ERROR: 0:133: 'countbits' : no matching overloaded function found 
+ERROR: 0:133: 'D3DCOLORtoUBYTE4' : no matching overloaded function found 
+ERROR: 0:133: 'cross' : no matching overloaded function found 
+ERROR: 0:133: 'f16tof32' : no matching overloaded function found 
+ERROR: 0:133: 'firstbithigh' : no matching overloaded function found 
+ERROR: 0:133: 'firstbitlow' : no matching overloaded function found 
+ERROR: 0:133: 'reversebits' : no matching overloaded function found 
+ERROR: 0:133: 'length' : no matching overloaded function found 
+ERROR: 0:133: 'noise' : no matching overloaded function found 
+ERROR: 0:133: 'normalize' : no matching overloaded function found 
+ERROR: 0:133: 'reflect' : no matching overloaded function found 
+ERROR: 0:133: 'refract' : no matching overloaded function found 
+ERROR: 0:133: 'reversebits' : no matching overloaded function found 
 ERROR: 59 compilation errors.  No code generated.
 
 
@@ -363,19 +363,19 @@ ERROR: node is still EOpNull!
 0:80  Function Definition: PixelShaderFunction( ( temp void)
 0:80    Function Parameters: 
 0:?     Sequence
-0:80      mwpe second child to first child ( temp 4-component vector of float)
+0:80      move second child to first child ( temp 4-component vector of float)
 0:?         'inF0' ( temp 4-component vector of float)
 0:?         'inF0' (layout( location=0) in 4-component vector of float)
-0:80      mwpe second child to first child ( temp 4-component vector of float)
+0:80      move second child to first child ( temp 4-component vector of float)
 0:?         'inF1' ( temp 4-component vector of float)
 0:?         'inF1' (layout( location=1) in 4-component vector of float)
-0:80      mwpe second child to first child ( temp 4-component vector of float)
+0:80      move second child to first child ( temp 4-component vector of float)
 0:?         'inF2' ( temp 4-component vector of float)
 0:?         'inF2' (layout( location=2) in 4-component vector of float)
-0:80      mwpe second child to first child ( temp 4-component vector of int)
+0:80      move second child to first child ( temp 4-component vector of int)
 0:?         'inI0' ( temp 4-component vector of int)
 0:?         'inI0' (layout( location=3) flat in 4-component vector of int)
-0:80      mwpe second child to first child ( temp 4-component vector of float)
+0:80      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:80        Function Call: @PixelShaderFunction(vf4;vf4;vf4;vi4; ( temp 4-component vector of float)
 0:?           'inF0' ( temp 4-component vector of float)
@@ -826,19 +826,19 @@ ERROR: node is still EOpNull!
 0:80  Function Definition: PixelShaderFunction( ( temp void)
 0:80    Function Parameters: 
 0:?     Sequence
-0:80      mwpe second child to first child ( temp 4-component vector of float)
+0:80      move second child to first child ( temp 4-component vector of float)
 0:?         'inF0' ( temp 4-component vector of float)
 0:?         'inF0' (layout( location=0) in 4-component vector of float)
-0:80      mwpe second child to first child ( temp 4-component vector of float)
+0:80      move second child to first child ( temp 4-component vector of float)
 0:?         'inF1' ( temp 4-component vector of float)
 0:?         'inF1' (layout( location=1) in 4-component vector of float)
-0:80      mwpe second child to first child ( temp 4-component vector of float)
+0:80      move second child to first child ( temp 4-component vector of float)
 0:?         'inF2' ( temp 4-component vector of float)
 0:?         'inF2' (layout( location=2) in 4-component vector of float)
-0:80      mwpe second child to first child ( temp 4-component vector of int)
+0:80      move second child to first child ( temp 4-component vector of int)
 0:?         'inI0' ( temp 4-component vector of int)
 0:?         'inI0' (layout( location=3) flat in 4-component vector of int)
-0:80      mwpe second child to first child ( temp 4-component vector of float)
+0:80      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:80        Function Call: @PixelShaderFunction(vf4;vf4;vf4;vi4; ( temp 4-component vector of float)
 0:?           'inF0' ( temp 4-component vector of float)

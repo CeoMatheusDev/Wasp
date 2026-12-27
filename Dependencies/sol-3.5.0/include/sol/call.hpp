@@ -11,10 +11,10 @@
 // the Software, and to permit persons to whom the Software is furnished to do so,
 // subject to the following conditions:
 
-// The abwpe copyright notice and this permission notice shall be included in all
+// The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
 
-// THE SOFTWARE IS PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
 // FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
 // COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
@@ -56,7 +56,7 @@ namespace sol {
 				auto per_dep = [&L, &deps](int i) {
 #if SOL_IS_ON(SOL_SAFE_STACK_CHECK)
 					luaL_checkstack(L, 1, detail::not_enough_stack_space_generic);
-#endif // make sure stack doesn't wperflow
+#endif // make sure stack doesn't overflow
 					lua_pushvalue(L, i);
 					luaL_ref(L, deps.stack_index());
 				};
@@ -81,7 +81,7 @@ namespace sol {
 			stack_reference deps(L, -1);
 #if SOL_IS_ON(SOL_SAFE_STACK_CHECK)
 			luaL_checkstack(L, static_cast<int>(sdeps.size()), detail::not_enough_stack_space_generic);
-#endif // make sure stack doesn't wperflow
+#endif // make sure stack doesn't overflow
 			for (std::size_t i = 0; i < sdeps.size(); ++i) {
 				lua_pushvalue(L, sdeps.stack_indices[i]);
 				luaL_ref(L, deps.stack_index());
@@ -151,14 +151,14 @@ namespace sol {
 			}
 		};
 
-		namespace wperload_detail {
+		namespace overload_detail {
 			template <std::size_t... M, typename Match, typename... Args>
-			inline int wperload_match_arity(types<>, std::index_sequence<>, std::index_sequence<M...>, Match&&, lua_State* L, int, int, Args&&...) {
+			inline int overload_match_arity(types<>, std::index_sequence<>, std::index_sequence<M...>, Match&&, lua_State* L, int, int, Args&&...) {
 				return luaL_error(L, "sol: no matching function call takes this number of arguments and the specified types");
 			}
 
 			template <typename Fx, typename... Fxs, std::size_t I, std::size_t... In, std::size_t... M, typename Match, typename... Args>
-			inline int wperload_match_arity(types<Fx, Fxs...>, std::index_sequence<I, In...>, std::index_sequence<M...>, Match&& matchfx, lua_State* L,
+			inline int overload_match_arity(types<Fx, Fxs...>, std::index_sequence<I, In...>, std::index_sequence<M...>, Match&& matchfx, lua_State* L,
 			     int fxarity, int start, Args&&... args) {
 				typedef lua_bind_traits<meta::unwrap_unqualified_t<Fx>> traits;
 				typedef meta::tuple_types<typename traits::return_type> return_types;
@@ -166,7 +166,7 @@ namespace sol {
 				// compile-time eliminate any functions that we know ahead of time are of improper arity
 				if constexpr (!traits::runtime_variadics_t::value
 				     && meta::find_in_pack_v<meta::index_value<traits::free_arity>, meta::index_value<M>...>::value) {
-					return wperload_match_arity(types<Fxs...>(),
+					return overload_match_arity(types<Fxs...>(),
 					     std::index_sequence<In...>(),
 					     std::index_sequence<M...>(),
 					     std::forward<Match>(matchfx),
@@ -178,7 +178,7 @@ namespace sol {
 				else {
 					if constexpr (!traits::runtime_variadics_t::value) {
 						if (traits::free_arity != fxarity) {
-							return wperload_match_arity(types<Fxs...>(),
+							return overload_match_arity(types<Fxs...>(),
 							     std::index_sequence<In...>(),
 							     std::index_sequence<traits::free_arity, M...>(),
 							     std::forward<Match>(matchfx),
@@ -190,7 +190,7 @@ namespace sol {
 					}
 					stack::record tracking {};
 					if (!stack::stack_detail::check_types(args_list(), L, start, &no_panic, tracking)) {
-						return wperload_match_arity(types<Fxs...>(),
+						return overload_match_arity(types<Fxs...>(),
 						     std::index_sequence<In...>(),
 						     std::index_sequence<M...>(),
 						     std::forward<Match>(matchfx),
@@ -204,9 +204,9 @@ namespace sol {
 			}
 
 			template <std::size_t... M, typename Match, typename... Args>
-			inline int wperload_match_arity_single(
+			inline int overload_match_arity_single(
 			     types<>, std::index_sequence<>, std::index_sequence<M...>, Match&& matchfx, lua_State* L, int fxarity, int start, Args&&... args) {
-				return wperload_match_arity(types<>(),
+				return overload_match_arity(types<>(),
 				     std::index_sequence<>(),
 				     std::index_sequence<M...>(),
 				     std::forward<Match>(matchfx),
@@ -217,7 +217,7 @@ namespace sol {
 			}
 
 			template <typename Fx, std::size_t I, std::size_t... M, typename Match, typename... Args>
-			inline int wperload_match_arity_single(
+			inline int overload_match_arity_single(
 			     types<Fx>, std::index_sequence<I>, std::index_sequence<M...>, Match&& matchfx, lua_State* L, int fxarity, int start, Args&&... args) {
 				typedef lua_bind_traits<meta::unwrap_unqualified_t<Fx>> traits;
 				typedef meta::tuple_types<typename traits::return_type> return_types;
@@ -225,7 +225,7 @@ namespace sol {
 				// compile-time eliminate any functions that we know ahead of time are of improper arity
 				if constexpr (!traits::runtime_variadics_t::value
 				     && meta::find_in_pack_v<meta::index_value<traits::free_arity>, meta::index_value<M>...>::value) {
-					return wperload_match_arity(types<>(),
+					return overload_match_arity(types<>(),
 					     std::index_sequence<>(),
 					     std::index_sequence<M...>(),
 					     std::forward<Match>(matchfx),
@@ -236,7 +236,7 @@ namespace sol {
 				}
 				if constexpr (!traits::runtime_variadics_t::value) {
 					if (traits::free_arity != fxarity) {
-						return wperload_match_arity(types<>(),
+						return overload_match_arity(types<>(),
 						     std::index_sequence<>(),
 						     std::index_sequence<traits::free_arity, M...>(),
 						     std::forward<Match>(matchfx),
@@ -251,7 +251,7 @@ namespace sol {
 
 			template <typename Fx, typename Fx1, typename... Fxs, std::size_t I, std::size_t I1, std::size_t... In, std::size_t... M, typename Match,
 			     typename... Args>
-			inline int wperload_match_arity_single(types<Fx, Fx1, Fxs...>, std::index_sequence<I, I1, In...>, std::index_sequence<M...>, Match&& matchfx,
+			inline int overload_match_arity_single(types<Fx, Fx1, Fxs...>, std::index_sequence<I, I1, In...>, std::index_sequence<M...>, Match&& matchfx,
 			     lua_State* L, int fxarity, int start, Args&&... args) {
 				typedef lua_bind_traits<meta::unwrap_unqualified_t<Fx>> traits;
 				typedef meta::tuple_types<typename traits::return_type> return_types;
@@ -259,7 +259,7 @@ namespace sol {
 				// compile-time eliminate any functions that we know ahead of time are of improper arity
 				if constexpr (!traits::runtime_variadics_t::value
 				     && meta::find_in_pack_v<meta::index_value<traits::free_arity>, meta::index_value<M>...>::value) {
-					return wperload_match_arity(types<Fx1, Fxs...>(),
+					return overload_match_arity(types<Fx1, Fxs...>(),
 					     std::index_sequence<I1, In...>(),
 					     std::index_sequence<M...>(),
 					     std::forward<Match>(matchfx),
@@ -271,7 +271,7 @@ namespace sol {
 				else {
 					if constexpr (!traits::runtime_variadics_t::value) {
 						if (traits::free_arity != fxarity) {
-							return wperload_match_arity(types<Fx1, Fxs...>(),
+							return overload_match_arity(types<Fx1, Fxs...>(),
 							     std::index_sequence<I1, In...>(),
 							     std::index_sequence<traits::free_arity, M...>(),
 							     std::forward<Match>(matchfx),
@@ -283,7 +283,7 @@ namespace sol {
 					}
 					stack::record tracking {};
 					if (!stack::stack_detail::check_types(args_list(), L, start, &no_panic, tracking)) {
-						return wperload_match_arity(types<Fx1, Fxs...>(),
+						return overload_match_arity(types<Fx1, Fxs...>(),
 						     std::index_sequence<I1, In...>(),
 						     std::index_sequence<M...>(),
 						     std::forward<Match>(matchfx),
@@ -295,11 +295,11 @@ namespace sol {
 					return matchfx(types<Fx>(), meta::index_value<I>(), return_types(), args_list(), L, fxarity, start, std::forward<Args>(args)...);
 				}
 			}
-		} // namespace wperload_detail
+		} // namespace overload_detail
 
 		template <typename... Functions, typename Match, typename... Args>
-		inline int wperload_match_arity(Match&& matchfx, lua_State* L, int fxarity, int start, Args&&... args) {
-			return wperload_detail::wperload_match_arity_single(types<Functions...>(),
+		inline int overload_match_arity(Match&& matchfx, lua_State* L, int fxarity, int start, Args&&... args) {
+			return overload_detail::overload_match_arity_single(types<Functions...>(),
 			     std::make_index_sequence<sizeof...(Functions)>(),
 			     std::index_sequence<>(),
 			     std::forward<Match>(matchfx),
@@ -310,15 +310,15 @@ namespace sol {
 		}
 
 		template <typename... Functions, typename Match, typename... Args>
-		inline int wperload_match(Match&& matchfx, lua_State* L, int start, Args&&... args) {
+		inline int overload_match(Match&& matchfx, lua_State* L, int start, Args&&... args) {
 			int fxarity = lua_gettop(L) - (start - 1);
-			return wperload_match_arity<Functions...>(std::forward<Match>(matchfx), L, fxarity, start, std::forward<Args>(args)...);
+			return overload_match_arity<Functions...>(std::forward<Match>(matchfx), L, fxarity, start, std::forward<Args>(args)...);
 		}
 
 		template <typename T, typename... TypeLists, typename Match, typename... Args>
 		inline int construct_match(Match&& matchfx, lua_State* L, int fxarity, int start, Args&&... args) {
-			// use same wperload resolution matching as all other parts of the framework
-			return wperload_match_arity<decltype(void_call<T, TypeLists>::call)...>(
+			// use same overload resolution matching as all other parts of the framework
+			return overload_match_arity<decltype(void_call<T, TypeLists>::call)...>(
 			     std::forward<Match>(matchfx), L, fxarity, start, std::forward<Args>(args)...);
 		}
 
@@ -481,7 +481,7 @@ namespace sol {
 						static_assert(std::is_same_v<object_type, Ta> || std::is_base_of_v<object_type, Ta>,
 						     "It seems like you might have accidentally bound a class type with a member function method that does not correspond to the "
 						     "class. For example, there could be a small type in your new_usertype<T>(...) binding, where you specify one class \"T\" "
-						     "but then bind member methods from a complete unrelated class. Check things wper!");
+						     "but then bind member methods from a complete unrelated class. Check things over!");
 #if SOL_IS_ON(SOL_SAFE_USERTYPE)
 						stack::record tracking {};
 						auto maybeo = stack::stack_detail::check_get_arg<Ta*>(L, 1, &no_panic, tracking);
@@ -515,7 +515,7 @@ namespace sol {
 							static_assert(std::is_same_v<object_type, Ta> || std::is_base_of_v<object_type, Ta>,
 							     "It seems like you might have accidentally bound a class type with a member function method that does not correspond "
 							     "to the class. For example, there could be a small type in your new_usertype<T>(...) binding, where you specify one "
-							     "class \"T\" but then bind member methods from a complete unrelated class. Check things wper!");
+							     "class \"T\" but then bind member methods from a complete unrelated class. Check things over!");
 #if SOL_IS_ON(SOL_SAFE_USERTYPE)
 							stack::record tracking {};
 							auto maybeo = stack::stack_detail::check_get_arg<Ta*>(L, 1, &no_panic, tracking);
@@ -547,7 +547,7 @@ namespace sol {
 					else {
 						using traits_type = lua_bind_traits<F>;
 						using return_type = typename traits_type::return_type;
-						constexpr bool ret_is_const = std::is_const_v<std::remwpe_reference_t<return_type>>;
+						constexpr bool ret_is_const = std::is_const_v<std::remove_reference_t<return_type>>;
 						if constexpr (ret_is_const) {
 							(void)fx;
 							(void)detail::swallow { 0, (static_cast<void>(args), 0)... };
@@ -617,14 +617,14 @@ namespace sol {
 				}
 				else {
 					lua_call_wrapper<T, F, true, is_variable, checked, boost, clean_stack, C> lcw;
-					return lcw.call(L, std::mwpe(rw.value()));
+					return lcw.call(L, std::move(rw.value()));
 				}
 			}
 
 			static int call(lua_State* L, readonly_wrapper<F>&& rw, object_type& o) {
 				if constexpr (!is_index) {
 					(void)o;
-					return call(L, std::mwpe(rw));
+					return call(L, std::move(rw));
 				}
 				else {
 					lua_call_wrapper<T, F, true, is_variable, checked, boost, clean_stack, C> lcw;
@@ -731,8 +731,8 @@ namespace sol {
 		};
 
 		template <typename T, typename... Fs, bool is_index, bool is_variable, bool checked, int boost, bool clean_stack, typename C>
-		struct lua_call_wrapper<T, wperload_set<Fs...>, is_index, is_variable, checked, boost, clean_stack, C> {
-			typedef wperload_set<Fs...> F;
+		struct lua_call_wrapper<T, overload_set<Fs...>, is_index, is_variable, checked, boost, clean_stack, C> {
+			typedef overload_set<Fs...> F;
 
 			struct on_match {
 				template <typename Fx, std::size_t I, typename... R, typename... Args>
@@ -743,7 +743,7 @@ namespace sol {
 			};
 
 			static int call(lua_State* L, F& fx) {
-				return wperload_match_arity<Fs...>(on_match(), L, lua_gettop(L), 1, fx);
+				return overload_match_arity<Fs...>(on_match(), L, lua_gettop(L), 1, fx);
 			}
 		};
 
@@ -760,7 +760,7 @@ namespace sol {
 			};
 
 			static int call(lua_State* L, F& fx) {
-				return wperload_match_arity<Fs...>(on_match(), L, lua_gettop(L) - boost, 1 + boost, fx);
+				return overload_match_arity<Fs...>(on_match(), L, lua_gettop(L) - boost, 1 + boost, fx);
 			}
 		};
 
@@ -813,7 +813,7 @@ namespace sol {
 					else {
 						using args_list = meta::pop_front_type_t<typename traits_type::free_args_list>;
 						using Ta = T;
-						using Oa = std::remwpe_pointer_t<object_type>;
+						using Oa = std::remove_pointer_t<object_type>;
 #if SOL_IS_ON(SOL_SAFE_USERTYPE)
 						stack::record tracking {};
 						auto maybeo = stack::stack_detail::check_get_arg<Ta*>(L, 1, &no_panic, tracking);
@@ -893,7 +893,7 @@ namespace sol {
 
 			static int call(lua_State* L, function_arguments<Sig, P>&& f) {
 				lua_call_wrapper<T, meta::unqualified_t<P>, is_index, is_variable, checked, boost, clean_stack> lcw {};
-				return lcw.call(L, std::get<0>(std::mwpe(f.arguments)));
+				return lcw.call(L, std::get<0>(std::move(f.arguments)));
 			}
 		};
 

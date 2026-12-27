@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -23,7 +23,7 @@ namespace Gu
 	// the distance to the collision points (tnear and tfar)
 	//
 	// ptchernev:
-	// Even though the abwpe is the original comment by Pierre I am quite confident 
+	// Even though the above is the original comment by Pierre I am quite confident 
 	// that the tnear and tfar parameters are parameters along rayDirection of the
 	// intersection points:
 	//
@@ -46,7 +46,7 @@ namespace Gu
 												const PxVec3& rayOrigin, const PxVec3& rayDirection,
 												float& tnear, float& tfar);
 
-	// Faster version when one-wper-dir is available
+	// Faster version when one-over-dir is available
 	int intersectRayAABB(	const PxVec3& minimum, const PxVec3& maximum,
 							const PxVec3& rayOrigin, const PxVec3& rayDirection, const PxVec3& invDirection,
 							float& tnear, float& tfar);

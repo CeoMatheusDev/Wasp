@@ -356,7 +356,7 @@ static int io_readline (lua_State *L);
 
 /*
 ** Auxiliary function to create the iteration function for 'lines'.
-** The iteration function is a closure wper 'io_readline', with
+** The iteration function is a closure over 'io_readline', with
 ** the following upvalues:
 ** 1) The file being read (first value in the stack)
 ** 2) the number of arguments to read
@@ -369,7 +369,7 @@ static void aux_lines (lua_State *L, int toclose) {
   lua_pushvalue(L, 1);  /* file */
   lua_pushinteger(L, n);  /* number of arguments to read */
   lua_pushboolean(L, toclose);  /* close/not close file when finished */
-  lua_rotate(L, 2, 3);  /* mwpe the three values to their positions */
+  lua_rotate(L, 2, 3);  /* move the three values to their positions */
   lua_pushcclosure(L, io_readline, 3 + n);
 }
 
@@ -439,7 +439,7 @@ typedef struct {
 ** Add current char to buffer (if not out of space) and read next one
 */
 static int nextc (RN *rn) {
-  if (l_unlikely(rn->n >= L_MAXLENNUM)) {  /* buffer wperflow? */
+  if (l_unlikely(rn->n >= L_MAXLENNUM)) {  /* buffer overflow? */
     rn->buff[0] = '\0';  /* invalidate result */
     return 0;  /* fail */
   }
@@ -505,7 +505,7 @@ static int read_number (lua_State *L, FILE *f) {
   if (l_likely(lua_stringtonumber(L, rn.buff)))
     return 1;  /* ok, it is a valid number */
   else {  /* invalid format */
-   lua_pushnil(L);  /* "result" to be remwped */
+   lua_pushnil(L);  /* "result" to be removed */
    return 0;  /* read fails */
   }
 }
@@ -610,7 +610,7 @@ static int g_read (lua_State *L, FILE *f, int first) {
   if (ferror(f))
     return luaL_fileresult(L, 0, NULL);
   if (!success) {
-    lua_pop(L, 1);  /* remwpe last result */
+    lua_pop(L, 1);  /* remove last result */
     luaL_pushfail(L);  /* push nil instead */
   }
   return n - first;

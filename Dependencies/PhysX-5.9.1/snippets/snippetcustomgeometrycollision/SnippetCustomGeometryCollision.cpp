@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -24,7 +24,7 @@
 using namespace physx;
 
 /*
-	10x10 grid of boxes with even boxes remwped.
+	10x10 grid of boxes with even boxes removed.
 */
 struct CheckerBoard : PxCustomGeometry::Callbacks
 {
@@ -114,7 +114,7 @@ struct CheckerBoard : PxCustomGeometry::Callbacks
 	{
 		return 0;
 	}
-	virtual bool wperlap(const PxGeometry&, const PxTransform&, const PxGeometry&, const PxTransform&, PxWperlapThreadContext*) const
+	virtual bool overlap(const PxGeometry&, const PxTransform&, const PxGeometry&, const PxTransform&, PxOverlapThreadContext*) const
 	{
 		return false;
 	}

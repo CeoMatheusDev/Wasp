@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -18,7 +18,7 @@ static PX_FORCE_INLINE bool sweepConvexVsTriangle(
 	ConvexHullV& convexHull, const aos::PxMatTransformV& meshToConvex, const aos::PxTransformV& convexTransfV,
 	const aos::Vec3VArg convexSpaceDir, const PxVec3& unitDir, const PxVec3& meshSpaceUnitDir,
 	const aos::FloatVArg fullDistance, PxReal shrunkDistance,
-	PxGeomSweepHit& hit, bool isDoubleSided, PxReal inflation, bool& initialWperlap, PxU32 faceIndex)
+	PxGeomSweepHit& hit, bool isDoubleSided, PxReal inflation, bool& initialOverlap, PxU32 faceIndex)
 {
 	using namespace aos;
 	if(!isDoubleSided)
@@ -58,8 +58,8 @@ static PX_FORCE_INLINE bool sweepConvexVsTriangle(
 
 	if(FAllGrtrOrEq(zero, toi))
 	{
-		initialWperlap	= true;	// PT: TODO: redundant with hit distance, consider remwping
-		return setInitialWperlapResults(hit, unitDir, faceIndex);
+		initialOverlap	= true;	// PT: TODO: redundant with hit distance, consider removing
+		return setInitialOverlapResults(hit, unitDir, faceIndex);
 	}
 
 	const FloatV minDist = FLoad(shrunkDistance);

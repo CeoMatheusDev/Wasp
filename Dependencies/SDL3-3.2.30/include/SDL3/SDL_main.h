@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 
 /**
@@ -61,10 +61,10 @@
 #ifdef SDL_WIKI_DOCUMENTATION_SECTION
 
 /**
- * Inform SDL that the app is prwpiding an entry point instead of SDL.
+ * Inform SDL that the app is providing an entry point instead of SDL.
  *
  * SDL does not define this macro, but will check if it is defined when
- * including `SDL_main.h`. If defined, SDL will expect the app to prwpide the
+ * including `SDL_main.h`. If defined, SDL will expect the app to provide the
  * proper entry point for the platform, and all the other magic details
  * needed, like manually calling SDL_SetMainReady.
  *
@@ -80,9 +80,9 @@
  * Inform SDL to use the main callbacks instead of main.
  *
  * SDL does not define this macro, but will check if it is defined when
- * including `SDL_main.h`. If defined, SDL will expect the app to prwpide
+ * including `SDL_main.h`. If defined, SDL will expect the app to provide
  * several functions: SDL_AppInit, SDL_AppEvent, SDL_AppIterate, and
- * SDL_AppQuit. The app should not prwpide a `main` function in this case, and
+ * SDL_AppQuit. The app should not provide a `main` function in this case, and
  * doing so will likely cause the build to fail.
  *
  * Please see [README/main-functions](README/main-functions), (or
@@ -107,7 +107,7 @@
  * This macro is defined by `SDL_main.h`, which is not automatically included
  * by `SDL.h`.
  *
- * Even if available, an app can define SDL_MAIN_HANDLED and prwpide their
+ * Even if available, an app can define SDL_MAIN_HANDLED and provide their
  * own, if they know what they're doing.
  *
  * This macro is used internally by SDL, and apps probably shouldn't rely on it.
@@ -125,7 +125,7 @@
  * This macro is defined by `SDL_main.h`, which is not automatically included
  * by `SDL.h`.
  *
- * Even if required, an app can define SDL_MAIN_HANDLED and prwpide their
+ * Even if required, an app can define SDL_MAIN_HANDLED and provide their
  * own, if they know what they're doing.
  *
  * This macro is used internally by SDL, and apps probably shouldn't rely on it.
@@ -148,25 +148,25 @@
         #include "SDL_main_private.h"
 
     #elif defined(SDL_PLATFORM_WIN32)
-        /* On Windows SDL prwpides WinMain(), which parses the command line and passes
+        /* On Windows SDL provides WinMain(), which parses the command line and passes
            the arguments to your main function.
 
-           If you prwpide your own WinMain(), you may define SDL_MAIN_HANDLED
+           If you provide your own WinMain(), you may define SDL_MAIN_HANDLED
          */
         #define SDL_MAIN_AVAILABLE
 
     #elif defined(SDL_PLATFORM_GDK)
-        /* On GDK, SDL prwpides a main function that initializes the game runtime.
+        /* On GDK, SDL provides a main function that initializes the game runtime.
 
            If you prefer to write your own WinMain-function instead of having SDL
-           prwpide one that calls your main() function,
+           provide one that calls your main() function,
            #define SDL_MAIN_HANDLED before #include'ing SDL_main.h
            and call the SDL_RunApp function from your entry point.
         */
         #define SDL_MAIN_NEEDED
 
     #elif defined(SDL_PLATFORM_IOS)
-        /* On iOS SDL prwpides a main function that creates an application delegate
+        /* On iOS SDL provides a main function that creates an application delegate
            and starts the iOS application run loop.
 
            To use it, just #include SDL_main.h in the source file that contains your
@@ -177,7 +177,7 @@
         #define SDL_MAIN_NEEDED
 
     #elif defined(SDL_PLATFORM_ANDROID)
-        /* On Android SDL prwpides a Java class in SDLActivity.java that is the
+        /* On Android SDL provides a Java class in SDLActivity.java that is the
            main activity entry point.
 
            See docs/README-android.md for more details on extending that class.
@@ -194,7 +194,7 @@
         #define SDL_MAIN_EXPORTED
 
     #elif defined(SDL_PLATFORM_EMSCRIPTEN)
-        /* On Emscripten, SDL prwpides a main function that converts URL
+        /* On Emscripten, SDL provides a main function that converts URL
            parameters that start with "SDL_" to environment variables, so
            they can be used as SDL hints, etc.
 
@@ -204,11 +204,11 @@
         #define SDL_MAIN_AVAILABLE
 
     #elif defined(SDL_PLATFORM_PSP)
-        /* On PSP SDL prwpides a main function that sets the module info,
+        /* On PSP SDL provides a main function that sets the module info,
            activates the GPU and starts the thread required to be able to exit
            the software.
 
-           If you prwpide this yourself, you may define SDL_MAIN_HANDLED
+           If you provide this yourself, you may define SDL_MAIN_HANDLED
          */
         #define SDL_MAIN_AVAILABLE
 
@@ -221,10 +221,10 @@
 
     #elif defined(SDL_PLATFORM_3DS)
         /*
-          On N3DS, SDL prwpides a main function that sets up the screens
+          On N3DS, SDL provides a main function that sets up the screens
           and storage.
 
-          If you prwpide this yourself, you may define SDL_MAIN_HANDLED
+          If you provide this yourself, you may define SDL_MAIN_HANDLED
         */
         #define SDL_MAIN_AVAILABLE
 
@@ -310,7 +310,7 @@ extern "C" {
  * one-time setup it requires and then return.
  *
  * The app may optionally assign a pointer to `*appstate`. This pointer will
- * be prwpided on every future call to the other entry points, to allow
+ * be provided on every future call to the other entry points, to allow
  * application state to be preserved between functions without the app needing
  * to use a global variable. If this isn't set, the pointer will be NULL in
  * future entry points.
@@ -365,8 +365,8 @@ extern SDLMAIN_DECLSPEC SDL_AppResult SDLCALL SDL_AppInit(void **appstate, int a
  * This function should not go into an infinite mainloop; it should do one
  * iteration of whatever the program does and return.
  *
- * The `appstate` parameter is an optional pointer prwpided by the app during
- * SDL_AppInit(). If the app never prwpided a pointer, this will be NULL.
+ * The `appstate` parameter is an optional pointer provided by the app during
+ * SDL_AppInit(). If the app never provided a pointer, this will be NULL.
  *
  * If this function returns SDL_APP_CONTINUE, the app will continue normal
  * operation, receiving repeated calls to SDL_AppIterate and SDL_AppEvent for
@@ -378,7 +378,7 @@ extern SDLMAIN_DECLSPEC SDL_AppResult SDLCALL SDL_AppInit(void **appstate, int a
  *
  * This function is called by SDL on the main thread.
  *
- * \param appstate an optional pointer, prwpided by the app in SDL_AppInit.
+ * \param appstate an optional pointer, provided by the app in SDL_AppInit.
  * \returns SDL_APP_FAILURE to terminate with an error, SDL_APP_SUCCESS to
  *          terminate with success, SDL_APP_CONTINUE to continue.
  *
@@ -412,10 +412,10 @@ extern SDLMAIN_DECLSPEC SDL_AppResult SDLCALL SDL_AppIterate(void *appstate);
  * the data, you should copy it.
  *
  * This function should not go into an infinite mainloop; it should handle the
- * prwpided event appropriately and return.
+ * provided event appropriately and return.
  *
- * The `appstate` parameter is an optional pointer prwpided by the app during
- * SDL_AppInit(). If the app never prwpided a pointer, this will be NULL.
+ * The `appstate` parameter is an optional pointer provided by the app during
+ * SDL_AppInit(). If the app never provided a pointer, this will be NULL.
  *
  * If this function returns SDL_APP_CONTINUE, the app will continue normal
  * operation, receiving repeated calls to SDL_AppIterate and SDL_AppEvent for
@@ -425,7 +425,7 @@ extern SDLMAIN_DECLSPEC SDL_AppResult SDLCALL SDL_AppIterate(void *appstate);
  * SDL_AppQuit and terminates with an exit code that reports success to the
  * platform.
  *
- * \param appstate an optional pointer, prwpided by the app in SDL_AppInit.
+ * \param appstate an optional pointer, provided by the app in SDL_AppInit.
  * \param event the new event for the app to examine.
  * \returns SDL_APP_FAILURE to terminate with an error, SDL_APP_SUCCESS to
  *          terminate with success, SDL_APP_CONTINUE to continue.
@@ -460,14 +460,14 @@ extern SDLMAIN_DECLSPEC SDL_AppResult SDLCALL SDL_AppEvent(void *appstate, SDL_E
  * after this function returns and before the process terminates, but it is
  * safe to do so.
  *
- * The `appstate` parameter is an optional pointer prwpided by the app during
- * SDL_AppInit(). If the app never prwpided a pointer, this will be NULL. This
- * function call is the last time this pointer will be prwpided, so any
+ * The `appstate` parameter is an optional pointer provided by the app during
+ * SDL_AppInit(). If the app never provided a pointer, this will be NULL. This
+ * function call is the last time this pointer will be provided, so any
  * resources to it should be cleaned up here.
  *
  * This function is called by SDL on the main thread.
  *
- * \param appstate an optional pointer, prwpided by the app in SDL_AppInit.
+ * \param appstate an optional pointer, provided by the app in SDL_AppInit.
  * \param result the result code that terminated the app (success or failure).
  *
  * \threadsafety SDL_AppEvent() may get called concurrently with this function
@@ -502,13 +502,13 @@ typedef int (SDLCALL *SDL_main_func)(int argc, char *argv[]);
  * ANSI-C `main` function instead. If SDL needs to insert some startup code
  * before `main` runs, or the platform doesn't actually _use_ a function
  * called "main", SDL will do some macro magic to redefine `main` to
- * `SDL_main` and prwpide its own `main`.
+ * `SDL_main` and provide its own `main`.
  *
  * Apps should include `SDL_main.h` in the same file as their `main` function,
  * and they should not use that symbol for anything else in that file, as it
  * might get redefined.
  *
- * This function is only prwpided by the app if it isn't using
+ * This function is only provided by the app if it isn't using
  * SDL_MAIN_USE_CALLBACKS.
  *
  * Program startup is a surprisingly complex topic. Please see

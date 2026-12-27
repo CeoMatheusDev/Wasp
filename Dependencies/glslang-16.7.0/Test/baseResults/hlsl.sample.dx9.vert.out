@@ -5,7 +5,7 @@ Shader version: 500
 0:11    Function Parameters: 
 0:?     Sequence
 0:14      Sequence
-0:14        mwpe second child to first child ( temp 4-component vector of float)
+0:14        move second child to first child ( temp 4-component vector of float)
 0:14          'PosOut' ( temp 4-component vector of float)
 0:14          Constant:
 0:14            0.000000
@@ -48,7 +48,7 @@ Shader version: 500
 0:17              1.000000
 0:17            Constant:
 0:17              3 (const int)
-0:19      mwpe second child to first child ( temp 4-component vector of float)
+0:19      move second child to first child ( temp 4-component vector of float)
 0:19        Pos: direct index for structure ( temp 4-component vector of float)
 0:19          'vsout' ( temp structure{ temp 4-component vector of float Pos})
 0:19          Constant:
@@ -63,7 +63,7 @@ Shader version: 500
 0:11    Function Parameters: 
 0:?     Sequence
 0:11      Sequence
-0:11        mwpe second child to first child ( temp 4-component vector of float)
+0:11        move second child to first child ( temp 4-component vector of float)
 0:?           '@entryPointOutput.Pos' ( out 4-component vector of float Position)
 0:11          Pos: direct index for structure ( temp 4-component vector of float)
 0:11            Function Call: @main( ( temp structure{ temp 4-component vector of float Pos})
@@ -84,7 +84,7 @@ Shader version: 500
 0:11    Function Parameters: 
 0:?     Sequence
 0:14      Sequence
-0:14        mwpe second child to first child ( temp 4-component vector of float)
+0:14        move second child to first child ( temp 4-component vector of float)
 0:14          'PosOut' ( temp 4-component vector of float)
 0:14          Constant:
 0:14            0.000000
@@ -127,7 +127,7 @@ Shader version: 500
 0:17              1.000000
 0:17            Constant:
 0:17              3 (const int)
-0:19      mwpe second child to first child ( temp 4-component vector of float)
+0:19      move second child to first child ( temp 4-component vector of float)
 0:19        Pos: direct index for structure ( temp 4-component vector of float)
 0:19          'vsout' ( temp structure{ temp 4-component vector of float Pos})
 0:19          Constant:
@@ -142,7 +142,7 @@ Shader version: 500
 0:11    Function Parameters: 
 0:?     Sequence
 0:11      Sequence
-0:11        mwpe second child to first child ( temp 4-component vector of float)
+0:11        move second child to first child ( temp 4-component vector of float)
 0:?           '@entryPointOutput.Pos' ( out 4-component vector of float Position)
 0:11          Pos: direct index for structure ( temp 4-component vector of float)
 0:11            Function Call: @main( ( temp structure{ temp 4-component vector of float Pos})

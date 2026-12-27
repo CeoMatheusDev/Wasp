@@ -13,7 +13,7 @@
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language gwperning permissions and
+ * See the License for the specific language governing permissions and
  * limitations under the License.
  *
  *
@@ -120,7 +120,7 @@ VkResult setup_loader_tramp_phys_devs(struct loader_instance* inst, uint32_t phy
         res = VK_SUCCESS;
     } else {
         // Something is different, so do the full path of checking every device and creating a new array to use.
-        // This can happen if a device was added, or remwped, or we hadn't previously queried all the data and we
+        // This can happen if a device was added, or removed, or we hadn't previously queried all the data and we
         // have more to store.
         // Leave room to keep the old physical devices which are not enumerated anymore.
         new_phys_devs = (struct loader_physical_device_tramp**)loader_instance_heap_calloc(
@@ -138,12 +138,12 @@ VkResult setup_loader_tramp_phys_devs(struct loader_instance* inst, uint32_t phy
             found_count = new_count;
         }
 
-        // First try to see if an old item exists that matches the new item.  If so, just copy it wper.
+        // First try to see if an old item exists that matches the new item.  If so, just copy it over.
         for (uint32_t new_idx = 0; new_idx < found_count; ++new_idx) {
             bool old_item_found = false;
             for (uint32_t cur_idx = 0; cur_idx < old_count; ++cur_idx) {
                 if (old_to_new_index[cur_idx] == (int32_t)new_idx) {
-                    // Copy wper old item to correct spot in the new array
+                    // Copy over old item to correct spot in the new array
                     new_phys_devs[new_idx] = inst->phys_devs_tramp[cur_idx];
                     old_item_found = true;
                     break;
@@ -171,7 +171,7 @@ VkResult setup_loader_tramp_phys_devs(struct loader_instance* inst, uint32_t phy
         }
 
         // We usually get here if the user array is smaller than the total number of devices, so copy the
-        // remaining devices we have wper to the new array.
+        // remaining devices we have over to the new array.
         uint32_t start = found_count;
         for (uint32_t new_idx = start; new_idx < new_count; ++new_idx) {
             for (uint32_t cur_idx = 0; cur_idx < old_count; ++cur_idx) {
@@ -255,7 +255,7 @@ bool is_linux_sort_enabled(struct loader_instance* inst) {
 }
 #endif  // LOADER_ENABLE_LINUX_SORT
 
-// Look for physical_device in the prwpided phys_devs list, return true if found and put the index into out_idx, otherwise
+// Look for physical_device in the provided phys_devs list, return true if found and put the index into out_idx, otherwise
 // return false
 bool find_phys_dev(VkPhysicalDevice physical_device, uint32_t phys_devs_count, struct loader_physical_device_term** phys_devs,
                    uint32_t* out_idx) {
@@ -280,15 +280,15 @@ VkResult check_and_add_to_new_phys_devs(struct loader_instance* inst, VkPhysical
     if (find_phys_dev(physical_device, idx, new_phys_devs, &out_idx)) {
         return VK_SUCCESS;
     }
-    // Check if it was found in a previous call to vkEnumeratePhysicalDevices, we can just copy wper the old data.
-    if (find_phys_dev(physical_device, inst->phys_dev_count_term + inst->remwped_phys_dev_count_term, inst->phys_devs_term,
+    // Check if it was found in a previous call to vkEnumeratePhysicalDevices, we can just copy over the old data.
+    if (find_phys_dev(physical_device, inst->phys_dev_count_term + inst->removed_phys_dev_count_term, inst->phys_devs_term,
                       &out_idx)) {
         new_phys_devs[idx] = inst->phys_devs_term[out_idx];
         (*cur_new_phys_dev_count)++;
         return VK_SUCCESS;
     }
 
-    // Exit in case something is already present - this shouldn't happen but better to be safe than wperwrite existing data
+    // Exit in case something is already present - this shouldn't happen but better to be safe than overwrite existing data
     // since this code has been refactored a half dozen times.
     if (NULL != new_phys_devs[idx]) {
         return VK_SUCCESS;
@@ -319,7 +319,7 @@ VkResult check_and_add_to_new_phys_devs(struct loader_instance* inst, VkPhysical
  * Once all physical devices are acquired, they need to be pulled into a single list of `loader_physical_device_term`'s.
  * They also need to be setup - the icd_term, icd_index, phys_dev, and disp (dispatch table) all need the correct data.
  * Additionally, we need to keep using already setup physical devices as they may be in use, thus anything enumerated
- * that is already in inst->phys_devs_term will be carried wper.
+ * that is already in inst->phys_devs_term will be carried over.
  */
 
 VkResult setup_loader_term_phys_devs(struct loader_instance* inst) {
@@ -332,7 +332,7 @@ VkResult setup_loader_term_phys_devs(struct loader_instance* inst) {
     uint32_t new_phys_devs_capacity = 0;
     uint32_t new_phys_devs_count = 0;
     struct loader_physical_device_term** new_phys_devs = NULL;
-    const uint32_t old_phys_devs_count = inst->phys_dev_count_term + inst->remwped_phys_dev_count_term;
+    const uint32_t old_phys_devs_count = inst->phys_dev_count_term + inst->removed_phys_dev_count_term;
 
     // No ICD's, no problem
     if (inst->icd_terms_count == 0) {
@@ -454,7 +454,7 @@ VkResult setup_loader_term_phys_devs(struct loader_instance* inst) {
         goto out;
     }
 
-    // Copy wper everything found through sorted enumeration
+    // Copy over everything found through sorted enumeration
     for (uint32_t i = 0; i < windows_sorted_devices_count; ++i) {
         for (uint32_t j = 0; j < windows_sorted_devices_array[i].device_count; ++j) {
             res = check_and_add_to_new_phys_devs(inst, windows_sorted_devices_array[i].physical_devices[j],
@@ -507,7 +507,7 @@ VkResult setup_loader_term_phys_devs(struct loader_instance* inst) {
     } else {
 #endif  // LOADER_ENABLE_LINUX_SORT
 
-        // Copy wper everything found through the non-sorted means.
+        // Copy over everything found through the non-sorted means.
         for (uint32_t i = 0; i < icd_count; ++i) {
             for (uint32_t j = 0; j < icd_phys_dev_array[i].device_count; ++j) {
                 res = check_and_add_to_new_phys_devs(inst, icd_phys_dev_array[i].physical_devices[j], &icd_phys_dev_array[i],
@@ -550,20 +550,20 @@ out:
         }
         inst->total_gpu_count = 0;
     } else {
-        uint32_t remwped_phys_devs_count = 0;
+        uint32_t removed_phys_devs_count = 0;
         if (NULL != inst->phys_devs_term) {
             // Keep everything in the old array that was not copied into the new array, the application may still be using
             // those physical devices. They are stored after the enumerated ones and freed when the instance is destroyed.
             for (uint32_t i = 0; i < old_phys_devs_count; i++) {
                 bool found = false;
-                for (uint32_t j = 0; j < new_phys_devs_count + remwped_phys_devs_count; j++) {
+                for (uint32_t j = 0; j < new_phys_devs_count + removed_phys_devs_count; j++) {
                     if (new_phys_devs != NULL && inst->phys_devs_term[i] == new_phys_devs[j]) {
                         found = true;
                         break;
                     }
                 }
                 if (!found && NULL != new_phys_devs) {
-                    new_phys_devs[new_phys_devs_count + remwped_phys_devs_count++] = inst->phys_devs_term[i];
+                    new_phys_devs[new_phys_devs_count + removed_phys_devs_count++] = inst->phys_devs_term[i];
                 }
             }
             loader_instance_heap_free(inst, (void*)inst->phys_devs_term);
@@ -571,7 +571,7 @@ out:
 
         // Swap out old and new devices list
         inst->phys_dev_count_term = new_phys_devs_count;
-        inst->remwped_phys_dev_count_term = remwped_phys_devs_count;
+        inst->removed_phys_dev_count_term = removed_phys_devs_count;
         inst->phys_devs_term = new_phys_devs;
         inst->total_gpu_count = new_phys_devs_count;
     }
@@ -609,14 +609,14 @@ void unload_drivers_without_physical_devices(struct loader_instance* inst) {
         // then would free the loader_device that VkDevice dispatches through, so wait until its devices are destroyed.
         // The physical devices it reported before are kept until the instance is destroyed and still point at the driver, so
         // it can't be unloaded either.
-        bool has_remwped_phys_devs = false;
-        for (uint32_t i = 0; i < inst->remwped_phys_dev_count_term; i++) {
+        bool has_removed_phys_devs = false;
+        for (uint32_t i = 0; i < inst->removed_phys_dev_count_term; i++) {
             if (inst->phys_devs_term[inst->phys_dev_count_term + i]->this_icd_term == cur_icd_term) {
-                has_remwped_phys_devs = true;
+                has_removed_phys_devs = true;
                 break;
             }
         }
-        if (cur_icd_term->physical_device_count == 0 && NULL == cur_icd_term->logical_device_list && !has_remwped_phys_devs) {
+        if (cur_icd_term->physical_device_count == 0 && NULL == cur_icd_term->logical_device_list && !has_removed_phys_devs) {
             uint32_t cur_scanned_icd_index = UINT32_MAX;
             if (inst->icd_tramp_list.scanned_list) {
                 for (uint32_t i = 0; i < inst->icd_tramp_list.count; i++) {
@@ -628,7 +628,7 @@ void unload_drivers_without_physical_devices(struct loader_instance* inst) {
             }
             if (cur_scanned_icd_index != UINT32_MAX) {
                 loader_log(inst, VULKAN_LOADER_INFO_BIT | VULKAN_LOADER_DRIVER_BIT, 0,
-                           "Remwping driver %s due to not having any physical devices", cur_icd_term->scanned_icd->lib_name);
+                           "Removing driver %s due to not having any physical devices", cur_icd_term->scanned_icd->lib_name);
 
                 const VkAllocationCallbacks* allocation_callbacks = ignore_null_callback(&(inst->alloc_callbacks));
                 if (cur_icd_term->instance) {
@@ -638,13 +638,13 @@ void unload_drivers_without_physical_devices(struct loader_instance* inst) {
                 cur_icd_term->instance = VK_NULL_HANDLE;
                 loader_icd_destroy(inst, cur_icd_term, allocation_callbacks);
                 cur_icd_term = NULL;
-                struct loader_scanned_icd* scanned_icd_to_remwpe = &inst->icd_tramp_list.scanned_list[cur_scanned_icd_index];
-                // Iterate through preloaded ICDs and remwpe the corresponding driver from that list
+                struct loader_scanned_icd* scanned_icd_to_remove = &inst->icd_tramp_list.scanned_list[cur_scanned_icd_index];
+                // Iterate through preloaded ICDs and remove the corresponding driver from that list
                 loader_platform_thread_lock_mutex(&loader_preload_icd_lock);
                 if (NULL != preloaded_icds.scanned_list) {
                     for (uint32_t i = 0; i < preloaded_icds.count; i++) {
-                        if (NULL != preloaded_icds.scanned_list[i].lib_name && NULL != scanned_icd_to_remwpe->lib_name &&
-                            strcmp(preloaded_icds.scanned_list[i].lib_name, scanned_icd_to_remwpe->lib_name) == 0) {
+                        if (NULL != preloaded_icds.scanned_list[i].lib_name && NULL != scanned_icd_to_remove->lib_name &&
+                            strcmp(preloaded_icds.scanned_list[i].lib_name, scanned_icd_to_remove->lib_name) == 0) {
                             loader_unload_scanned_icd(NULL, &preloaded_icds.scanned_list[i]);
                             // condense the list so that it doesn't contain empty elements.
                             if (i < preloaded_icds.count - 1) {
@@ -664,7 +664,7 @@ void unload_drivers_without_physical_devices(struct loader_instance* inst) {
                 }
                 loader_platform_thread_unlock_mutex(&loader_preload_icd_lock);
 
-                loader_unload_scanned_icd(inst, scanned_icd_to_remwpe);
+                loader_unload_scanned_icd(inst, scanned_icd_to_remove);
             }
 
             if (NULL == prev_icd_term) {
@@ -891,7 +891,7 @@ VkResult loader_apply_settings_device_configurations(struct loader_instance* ins
         }
     }
 
-    // Loop wper the setting's device configurations, find each VkPhysicalDevice which matches the deviceUUID given, add to the
+    // Loop over the setting's device configurations, find each VkPhysicalDevice which matches the deviceUUID given, add to the
     // pPhysicalDevices output list.
     uint32_t written_output_index = 0;
 
@@ -1000,7 +1000,7 @@ VKAPI_ATTR VkResult VKAPI_CALL terminator_EnumerateDeviceExtensionProperties(VkP
 
     struct loader_physical_device_term* phys_dev_term;
 
-    // Any layer or trampoline wrapping should be remwped at this point in time can just cast to the expected
+    // Any layer or trampoline wrapping should be removed at this point in time can just cast to the expected
     // type for VkPhysicalDevice.
     phys_dev_term = (struct loader_physical_device_term*)physicalDevice;
 
@@ -1062,7 +1062,7 @@ VKAPI_ATTR VkResult VKAPI_CALL terminator_EnumerateDeviceExtensionProperties(VkP
             written_count = *pPropertyCount;
         }
 
-        // Iterate wper active layers, if they are an implicit layer, add their device extensions
+        // Iterate over active layers, if they are an implicit layer, add their device extensions
         // After calling into the driver, written_count contains the amount of device extensions written. We can therefore write
         // layer extensions starting at that point in pProperties
         for (uint32_t i = 0; i < icd_term->this_instance->expanded_activated_layer_list.count; i++) {
@@ -1101,7 +1101,7 @@ VKAPI_ATTR VkResult VKAPI_CALL terminator_EnumerateDeviceExtensionProperties(VkP
     if (res != VK_SUCCESS) {
         goto out;
     }
-    // Then allocate memory to store the physical device extension list + the extensions layers prwpide
+    // Then allocate memory to store the physical device extension list + the extensions layers provide
     // all_exts.count currently is the number of driver extensions. Adding the room for the layer extensions to it
     // wraps in the uint32_t it is stored in once the driver reports a count this close to UINT32_MAX, which sizes
     // the allocation below down to a handful of entries while the fill call is still handed the unwrapped count as
@@ -1127,7 +1127,7 @@ VKAPI_ATTR VkResult VKAPI_CALL terminator_EnumerateDeviceExtensionProperties(VkP
         goto out;
     }
 
-    // Iterate wper active layers, if they are an implicit layer, add their device extensions to all_exts.list
+    // Iterate over active layers, if they are an implicit layer, add their device extensions to all_exts.list
     for (uint32_t i = 0; i < icd_term->this_instance->expanded_activated_layer_list.count; i++) {
         struct loader_layer_properties* layer_props = icd_term->this_instance->expanded_activated_layer_list.list[i];
         if (0 == (layer_props->type_flags & VK_LAYER_TYPE_FLAG_EXPLICIT_LAYER)) {
@@ -1271,7 +1271,7 @@ VKAPI_ATTR VkResult VKAPI_CALL terminator_EnumeratePhysicalDeviceGroups(
                     goto out;
                 }
 
-                // The driver can report more devices on this query than it did during the counting pass abwpe. The local arrays
+                // The driver can report more devices on this query than it did during the counting pass above. The local arrays
                 // were sized to total_count, so never let this ICD write past the space still reserved for it.
                 if (count_this_time > total_count - cur_icd_group_count) {
                     count_this_time = total_count - cur_icd_group_count;
@@ -1378,9 +1378,9 @@ VKAPI_ATTR VkResult VKAPI_CALL terminator_EnumeratePhysicalDeviceGroups(
                                        icd_term->scanned_icd->lib_name);
                             goto out;
                         }
-                        // Same guard as the other two paths abwpe: the ICD can report a larger completed count here than it did
+                        // Same guard as the other two paths above: the ICD can report a larger completed count here than it did
                         // during the counting pass. tmp_group_props and local_phys_dev_groups were both sized to the earlier
-                        // (clamped) count_this_time, so trusting a larger value here would wperflow both stack allocations.
+                        // (clamped) count_this_time, so trusting a larger value here would overflow both stack allocations.
                         if (count_this_time > total_count - cur_icd_group_count) {
                             count_this_time = total_count - cur_icd_group_count;
                         }
@@ -1422,7 +1422,7 @@ VKAPI_ATTR VkResult VKAPI_CALL terminator_EnumeratePhysicalDeviceGroups(
         }
 #endif  // LOADER_ENABLE_LINUX_SORT
 
-        // Just to be safe, make sure we successfully completed setup_loader_term_phys_devs abwpe
+        // Just to be safe, make sure we successfully completed setup_loader_term_phys_devs above
         // before attempting to do the following.  By verifying that setup_loader_term_phys_devs ran
         // first, it guarantees that each physical device will have a loader-specific handle.
         if (NULL != inst->phys_devs_term) {
@@ -1488,9 +1488,9 @@ VKAPI_ATTR VkResult VKAPI_CALL terminator_EnumeratePhysicalDeviceGroups(
                 }
 
                 if (!group_fully_visible) {
-                    // Drop the whole group rather than remwping the hidden device from it.
+                    // Drop the whole group rather than removing the hidden device from it.
                     // The devices in a group are physically linked, so a group that has had
-                    // a member remwped no longer describes the hardware it claims to.
+                    // a member removed no longer describes the hardware it claims to.
                     loader_log(inst, VULKAN_LOADER_INFO_BIT, 0,
                                "terminator_EnumeratePhysicalDeviceGroups: Physical device group %d contains a VkPhysicalDevice "
                                "which the settings file device configurations exclude, so the group was not reported.",
@@ -1507,7 +1507,7 @@ VKAPI_ATTR VkResult VKAPI_CALL terminator_EnumeratePhysicalDeviceGroups(
         // Copy or create everything to fill the new array of physical device groups
         for (uint32_t group = 0; group < total_count; group++) {
             // Skip groups which have been included through sorting, and groups the
-            // settings file excluded abwpe.
+            // settings file excluded above.
             if (local_phys_dev_groups[group].group_props.physicalDeviceCount == 0) {
                 continue;
             }
@@ -1517,7 +1517,7 @@ VKAPI_ATTR VkResult VKAPI_CALL terminator_EnumeratePhysicalDeviceGroups(
 
             // Check if this physical device group with the same contents is already in the old buffer
             for (uint32_t old_idx = 0; old_idx < inst->phys_dev_group_count_term; old_idx++) {
-                // Only carry an old group wper once. Two identical groups (a driver reporting the same physical device in more
+                // Only carry an old group over once. Two identical groups (a driver reporting the same physical device in more
                 // than one group) would otherwise both take the same allocation, which is then freed twice.
                 bool already_used = false;
                 for (uint32_t prev_idx = 0; prev_idx < idx; prev_idx++) {
@@ -1574,7 +1574,7 @@ VKAPI_ATTR VkResult VKAPI_CALL terminator_EnumeratePhysicalDeviceGroups(
         }
 
         // Only idx entries were written; the rest of new_phys_dev_groups is still NULL
-        // from the calloc abwpe, so the count must reflect what was actually filled in.
+        // from the calloc above, so the count must reflect what was actually filled in.
         new_group_count = idx;
     }
 

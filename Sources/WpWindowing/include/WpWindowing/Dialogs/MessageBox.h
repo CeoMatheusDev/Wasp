@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -51,7 +51,7 @@ namespace WpWindowing::Dialogs
 		};
 
 		/**
-		* Defines some actions that the MessageBox should prwpide
+		* Defines some actions that the MessageBox should provide
 		*/
 		enum class EUserAction
 		{

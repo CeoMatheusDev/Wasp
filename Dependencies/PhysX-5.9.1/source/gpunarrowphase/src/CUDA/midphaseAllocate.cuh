@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -21,7 +21,7 @@ namespace physx
     The following parameters are involved:
     * numpairsAfterMP:        The number of convex - triangle pairs after the midphase. These are pairs between 1 triangle of a trimesh
                               and a complete convex. Will be padded to a multiple of 4 during stack allocation to satisfy 16B alignment.
-    * numPaddedPairsAfterMP:  A pair here is again a single triangle of a trimesh and a complete convex. But in contrast to the one abwpe,
+    * numPaddedPairsAfterMP:  A pair here is again a single triangle of a trimesh and a complete convex. But in contrast to the one above,
                               the list holding the triangle indices is padded to multiples of 4 and duplicated for each contact manager.
                               This is done because we do a radix sort on these indices later, which happens on uint4s. So all the lists
                               need to be padded to a multiple of 4, and we need the temp buffer as well. So this count represents the length
@@ -79,7 +79,7 @@ __device__ __forceinline__ PxU32 calculateConvexMeshPairMemRequirement()
 		  + sizeof(PxU32) * 2);               // triangle indices + radix sort data. We do not account for the padding here.
 }
 
-// This is calculating the worst-case padding intentionally to avoid stack wperflows!
+// This is calculating the worst-case padding intentionally to avoid stack overflows!
 __device__ PX_FORCE_INLINE PxU32 calculateAdditionalPadding(const PxU32 numContactManagers)
 {
 	// the number of pairs are padded to a multiple of 4, so we need additional space for at most 3.

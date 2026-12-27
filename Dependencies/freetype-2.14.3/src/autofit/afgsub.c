@@ -38,7 +38,7 @@
 
 
   static FT_Bool
-  af_validate_cwperage( FT_Byte*  table,
+  af_validate_coverage( FT_Byte*  table,
                         FT_Byte*  table_limit,
                         FT_UInt  *num_glyphs )
   {
@@ -83,7 +83,7 @@
 
         count += endGlyphID - startGlyphID + 1;
 
-        /* We don't validate cwperage indices. */
+        /* We don't validate coverage indices. */
         p += 2;
       }
     }
@@ -101,15 +101,15 @@
   af_validate_single_subst1( FT_Byte*  table,
                              FT_Byte*  table_limit )
   {
-    FT_Byte*  cwperage;
+    FT_Byte*  coverage;
 
 
     /* Subtable format is already checked. */
 
-    /* The four bytes for the cwperage table offset */
+    /* The four bytes for the coverage table offset */
     /* and the glyph ID delta are already checked.  */
-    cwperage = table + FT_PEEK_USHORT( table + 2 );
-    if ( !af_validate_cwperage( cwperage, table_limit, NULL ) )
+    coverage = table + FT_PEEK_USHORT( table + 2 );
+    if ( !af_validate_coverage( coverage, table_limit, NULL ) )
       return FALSE;
 
     /* We don't validate glyph IDs. */
@@ -122,7 +122,7 @@
   af_validate_single_subst2( FT_Byte*  table,
                              FT_Byte*  table_limit )
   {
-    FT_Byte*  cwperage;
+    FT_Byte*  coverage;
     FT_UInt   glyphCount;
     FT_UInt   num_glyphs;
 
@@ -130,10 +130,10 @@
     FT_Byte*  p = table + 2;
 
 
-    /* The four bytes for the cwperage table offset */
+    /* The four bytes for the coverage table offset */
     /* and `glyphCount` are already checked.        */
-    cwperage = table + FT_NEXT_USHORT( p );
-    if ( !af_validate_cwperage( cwperage, table_limit, &num_glyphs ) )
+    coverage = table + FT_NEXT_USHORT( p );
+    if ( !af_validate_coverage( coverage, table_limit, &num_glyphs ) )
       return FALSE;
 
     glyphCount = FT_NEXT_USHORT( p );
@@ -152,7 +152,7 @@
   af_validate_alternate( FT_Byte*  table,
                          FT_Byte*  table_limit )
   {
-    FT_Byte*  cwperage;
+    FT_Byte*  coverage;
     FT_UInt   alternateSetCount;
     FT_UInt   num_glyphs;
 
@@ -161,10 +161,10 @@
     FT_Byte*  limit;
 
 
-    /* The four bytes for the cwperage table offset */
+    /* The four bytes for the coverage table offset */
     /* and `alternateSetCount` are already checked. */
-    cwperage = table + FT_NEXT_USHORT( p );
-    if ( !af_validate_cwperage( cwperage, table_limit, &num_glyphs ) )
+    coverage = table + FT_NEXT_USHORT( p );
+    if ( !af_validate_coverage( coverage, table_limit, &num_glyphs ) )
       return FALSE;
 
     alternateSetCount = FT_NEXT_USHORT( p );
@@ -384,42 +384,42 @@
 
 
   static FT_UInt
-  af_cwperage_format( FT_Byte*  cwperage )
+  af_coverage_format( FT_Byte*  coverage )
   {
-    return FT_PEEK_USHORT( cwperage );
+    return FT_PEEK_USHORT( coverage );
   }
 
 
   static FT_Byte*
-  af_cwperage_start( FT_Byte*  cwperage )
+  af_coverage_start( FT_Byte*  coverage )
   {
-    return cwperage + 4;
+    return coverage + 4;
   }
 
 
   static FT_Byte*
-  af_cwperage_limit( FT_Byte*  cwperage )
+  af_coverage_limit( FT_Byte*  coverage )
   {
-    if ( af_cwperage_format( cwperage ) == 1 )
+    if ( af_coverage_format( coverage ) == 1 )
     {
-      FT_UInt  glyphCount = FT_PEEK_USHORT( cwperage + 2 );
+      FT_UInt  glyphCount = FT_PEEK_USHORT( coverage + 2 );
 
 
-      return af_cwperage_start( cwperage ) + glyphCount * 2;
+      return af_coverage_start( coverage ) + glyphCount * 2;
     }
     else
     {
-      FT_UInt  rangeCount = FT_PEEK_USHORT( cwperage + 2 );
+      FT_UInt  rangeCount = FT_PEEK_USHORT( coverage + 2 );
 
 
-      return af_cwperage_start( cwperage ) + rangeCount * 6;
+      return af_coverage_start( coverage ) + rangeCount * 6;
     }
   }
 
 
-  typedef struct AF_CwperageIteratorRec_*  AF_CwperageIterator;
+  typedef struct AF_CoverageIteratorRec_*  AF_CoverageIterator;
 
-  typedef struct  AF_CwperageIteratorRec_
+  typedef struct  AF_CoverageIteratorRec_
   {
     FT_UInt  format;
 
@@ -429,11 +429,11 @@
     FT_UInt16  glyph;
     FT_UInt16  glyph_limit;
 
-  } AF_CwperageIteratorRec;
+  } AF_CoverageIteratorRec;
 
 
   static FT_Bool
-  af_cwperage_iterator( AF_CwperageIterator  iter,
+  af_coverage_iterator( AF_CoverageIterator  iter,
                         FT_UInt16*           glyph )
   {
     if ( iter->p >= iter->limit )
@@ -458,15 +458,15 @@
   }
 
 
-  static AF_CwperageIteratorRec
-  af_cwperage_iterator_init( FT_Byte*  cwperage )
+  static AF_CoverageIteratorRec
+  af_coverage_iterator_init( FT_Byte*  coverage )
   {
-    AF_CwperageIteratorRec  iterator;
+    AF_CoverageIteratorRec  iterator;
 
 
-    iterator.format      = af_cwperage_format( cwperage );
-    iterator.p           = af_cwperage_start( cwperage );
-    iterator.limit       = af_cwperage_limit( cwperage );
+    iterator.format      = af_coverage_format( coverage );
+    iterator.p           = af_coverage_start( coverage );
+    iterator.limit       = af_coverage_limit( coverage );
     iterator.glyph       = 1;
     iterator.glyph_limit = 0;
 
@@ -538,15 +538,15 @@
   {
     FT_Error  error;
 
-    FT_Byte*  cwperage     = table + FT_PEEK_USHORT( table + 2 );
+    FT_Byte*  coverage     = table + FT_PEEK_USHORT( table + 2 );
     FT_UInt   deltaGlyphID = FT_PEEK_USHORT( table + 4 );
 
-    AF_CwperageIteratorRec  iterator = af_cwperage_iterator_init( cwperage );
+    AF_CoverageIteratorRec  iterator = af_coverage_iterator_init( coverage );
 
     FT_UInt16  glyph;
 
 
-    while ( af_cwperage_iterator( &iterator, &glyph ) )
+    while ( af_coverage_iterator( &iterator, &glyph ) )
     {
       /* `deltaGlyphID` requires modulo 65536 arithmetic. */
       FT_UInt16  subst = (FT_UInt16)( ( glyph + deltaGlyphID ) % 0x10000U );
@@ -568,15 +568,15 @@
   {
     FT_Error  error;
 
-    FT_Byte*  cwperage = table + FT_PEEK_USHORT( table + 2 );
+    FT_Byte*  coverage = table + FT_PEEK_USHORT( table + 2 );
 
-    AF_CwperageIteratorRec  iterator = af_cwperage_iterator_init( cwperage );
+    AF_CoverageIteratorRec  iterator = af_coverage_iterator_init( coverage );
 
     FT_UInt16  glyph;
     FT_Byte*   p = table + 6;
 
 
-    while ( af_cwperage_iterator( &iterator, &glyph ) )
+    while ( af_coverage_iterator( &iterator, &glyph ) )
     {
       FT_UInt16  subst = FT_NEXT_USHORT( p );
 
@@ -597,15 +597,15 @@
   {
     FT_Error  error;
 
-    FT_Byte*  cwperage = table + FT_PEEK_USHORT( table + 2 );
+    FT_Byte*  coverage = table + FT_PEEK_USHORT( table + 2 );
 
-    AF_CwperageIteratorRec  iterator = af_cwperage_iterator_init( cwperage );
+    AF_CoverageIteratorRec  iterator = af_coverage_iterator_init( coverage );
 
     FT_UInt16  glyph;
     FT_Byte*   p = table + 6;
 
 
-    while ( af_cwperage_iterator( &iterator, &glyph ) )
+    while ( af_coverage_iterator( &iterator, &glyph ) )
     {
       FT_Byte*  alternate_set = table + FT_NEXT_USHORT( p );
 

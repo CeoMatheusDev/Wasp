@@ -19,7 +19,7 @@ gl_FragCoord origin is upper left
 0:8              2 (const int)
 0:8        Constant:
 0:8          1 (const int)
-0:9      mwpe second child to first child ( temp uint)
+0:9      move second child to first child ( temp uint)
 0:9        'u' ( temp uint)
 0:9        AtomicAdd ( temp uint)
 0:9          indirect index (layout( row_major std430) buffer uint)
@@ -47,7 +47,7 @@ gl_FragCoord origin is upper left
 0:10              2 (const int)
 0:10        Constant:
 0:10          1 (const int)
-0:11      mwpe second child to first child ( temp uint)
+0:11      move second child to first child ( temp uint)
 0:11        'u' ( temp uint)
 0:11        AtomicAnd ( temp uint)
 0:11          indirect index (layout( row_major std430) buffer uint)
@@ -62,7 +62,7 @@ gl_FragCoord origin is upper left
 0:11                2 (const int)
 0:11          Constant:
 0:11            1 (const int)
-0:12      mwpe second child to first child ( temp uint)
+0:12      move second child to first child ( temp uint)
 0:12        'u' ( temp uint)
 0:12        Convert int to uint ( temp uint)
 0:12          AtomicCompSwap ( temp int)
@@ -80,7 +80,7 @@ gl_FragCoord origin is upper left
 0:12              1 (const int)
 0:12            Constant:
 0:12              2 (const int)
-0:14      mwpe second child to first child ( temp uint)
+0:14      move second child to first child ( temp uint)
 0:14        'u' ( temp uint)
 0:14        AtomicExchange ( temp uint)
 0:14          indirect index (layout( row_major std430) buffer uint)
@@ -108,7 +108,7 @@ gl_FragCoord origin is upper left
 0:15              2 (const int)
 0:15        Constant:
 0:15          1 (const int)
-0:16      mwpe second child to first child ( temp uint)
+0:16      move second child to first child ( temp uint)
 0:16        'u' ( temp uint)
 0:16        AtomicMax ( temp uint)
 0:16          indirect index (layout( row_major std430) buffer uint)
@@ -136,7 +136,7 @@ gl_FragCoord origin is upper left
 0:17              2 (const int)
 0:17        Constant:
 0:17          1 (const int)
-0:18      mwpe second child to first child ( temp uint)
+0:18      move second child to first child ( temp uint)
 0:18        'u' ( temp uint)
 0:18        AtomicMin ( temp uint)
 0:18          indirect index (layout( row_major std430) buffer uint)
@@ -164,7 +164,7 @@ gl_FragCoord origin is upper left
 0:19              2 (const int)
 0:19        Constant:
 0:19          1 (const int)
-0:20      mwpe second child to first child ( temp uint)
+0:20      move second child to first child ( temp uint)
 0:20        'u' ( temp uint)
 0:20        AtomicOr ( temp uint)
 0:20          indirect index (layout( row_major std430) buffer uint)
@@ -192,7 +192,7 @@ gl_FragCoord origin is upper left
 0:21              2 (const int)
 0:21        Constant:
 0:21          1 (const int)
-0:22      mwpe second child to first child ( temp uint)
+0:22      move second child to first child ( temp uint)
 0:22        'u' ( temp uint)
 0:22        AtomicXor ( temp uint)
 0:22          indirect index (layout( row_major std430) buffer uint)
@@ -222,10 +222,10 @@ gl_FragCoord origin is upper left
 0:5  Function Definition: main( ( temp void)
 0:5    Function Parameters: 
 0:?     Sequence
-0:5      mwpe second child to first child ( temp uint)
+0:5      move second child to first child ( temp uint)
 0:?         'pos' ( temp uint)
 0:?         'pos' (layout( location=0) flat in uint)
-0:5      mwpe second child to first child ( temp 4-component vector of float)
+0:5      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:5        Function Call: @main(u1; ( temp 4-component vector of float)
 0:?           'pos' ( temp uint)
@@ -258,7 +258,7 @@ gl_FragCoord origin is upper left
 0:8              2 (const int)
 0:8        Constant:
 0:8          1 (const int)
-0:9      mwpe second child to first child ( temp uint)
+0:9      move second child to first child ( temp uint)
 0:9        'u' ( temp uint)
 0:9        AtomicAdd ( temp uint)
 0:9          indirect index (layout( row_major std430) buffer uint)
@@ -286,7 +286,7 @@ gl_FragCoord origin is upper left
 0:10              2 (const int)
 0:10        Constant:
 0:10          1 (const int)
-0:11      mwpe second child to first child ( temp uint)
+0:11      move second child to first child ( temp uint)
 0:11        'u' ( temp uint)
 0:11        AtomicAnd ( temp uint)
 0:11          indirect index (layout( row_major std430) buffer uint)
@@ -301,7 +301,7 @@ gl_FragCoord origin is upper left
 0:11                2 (const int)
 0:11          Constant:
 0:11            1 (const int)
-0:12      mwpe second child to first child ( temp uint)
+0:12      move second child to first child ( temp uint)
 0:12        'u' ( temp uint)
 0:12        Convert int to uint ( temp uint)
 0:12          AtomicCompSwap ( temp int)
@@ -319,7 +319,7 @@ gl_FragCoord origin is upper left
 0:12              1 (const int)
 0:12            Constant:
 0:12              2 (const int)
-0:14      mwpe second child to first child ( temp uint)
+0:14      move second child to first child ( temp uint)
 0:14        'u' ( temp uint)
 0:14        AtomicExchange ( temp uint)
 0:14          indirect index (layout( row_major std430) buffer uint)
@@ -347,7 +347,7 @@ gl_FragCoord origin is upper left
 0:15              2 (const int)
 0:15        Constant:
 0:15          1 (const int)
-0:16      mwpe second child to first child ( temp uint)
+0:16      move second child to first child ( temp uint)
 0:16        'u' ( temp uint)
 0:16        AtomicMax ( temp uint)
 0:16          indirect index (layout( row_major std430) buffer uint)
@@ -375,7 +375,7 @@ gl_FragCoord origin is upper left
 0:17              2 (const int)
 0:17        Constant:
 0:17          1 (const int)
-0:18      mwpe second child to first child ( temp uint)
+0:18      move second child to first child ( temp uint)
 0:18        'u' ( temp uint)
 0:18        AtomicMin ( temp uint)
 0:18          indirect index (layout( row_major std430) buffer uint)
@@ -403,7 +403,7 @@ gl_FragCoord origin is upper left
 0:19              2 (const int)
 0:19        Constant:
 0:19          1 (const int)
-0:20      mwpe second child to first child ( temp uint)
+0:20      move second child to first child ( temp uint)
 0:20        'u' ( temp uint)
 0:20        AtomicOr ( temp uint)
 0:20          indirect index (layout( row_major std430) buffer uint)
@@ -431,7 +431,7 @@ gl_FragCoord origin is upper left
 0:21              2 (const int)
 0:21        Constant:
 0:21          1 (const int)
-0:22      mwpe second child to first child ( temp uint)
+0:22      move second child to first child ( temp uint)
 0:22        'u' ( temp uint)
 0:22        AtomicXor ( temp uint)
 0:22          indirect index (layout( row_major std430) buffer uint)
@@ -461,10 +461,10 @@ gl_FragCoord origin is upper left
 0:5  Function Definition: main( ( temp void)
 0:5    Function Parameters: 
 0:?     Sequence
-0:5      mwpe second child to first child ( temp uint)
+0:5      move second child to first child ( temp uint)
 0:?         'pos' ( temp uint)
 0:?         'pos' (layout( location=0) flat in uint)
-0:5      mwpe second child to first child ( temp 4-component vector of float)
+0:5      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:5        Function Call: @main(u1; ( temp 4-component vector of float)
 0:?           'pos' ( temp uint)

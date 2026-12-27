@@ -7,22 +7,22 @@
 // All rights reserved.
 //
 // Redistribution and use in source and binary forms, with or without
-// modification, are permitted prwpided that the following conditions
+// modification, are permitted provided that the following conditions
 // are met:
 //
-//    Redistributions of source code must retain the abwpe copyright
+//    Redistributions of source code must retain the above copyright
 //    notice, this list of conditions and the following disclaimer.
 //
-//    Redistributions in binary form must reproduce the abwpe
+//    Redistributions in binary form must reproduce the above
 //    copyright notice, this list of conditions and the following
-//    disclaimer in the documentation and/or other materials prwpided
+//    disclaimer in the documentation and/or other materials provided
 //    with the distribution.
 //
 //    Neither the name of 3Dlabs Inc. Ltd. nor the names of its
 //    contributors may be used to endorse or promote products derived
 //    from this software without specific prior written permission.
 //
-// THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 // "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 // LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
 // FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
@@ -41,7 +41,7 @@
 //
 
 #include "localintermediate.h"
-#include "RemwpeTree.h"
+#include "RemoveTree.h"
 #include "SymbolTable.h"
 #include "propagateNoContraction.h"
 
@@ -715,7 +715,7 @@ TIntermTyped* TIntermediate::addConversion(TBasicType convertTo, TIntermTyped* n
 
 // For converting a pair of operands to a binary operation to compatible
 // types with each other, relative to the operation in 'op'.
-// This does not cwper assignment operations, which is asymmetric in that the
+// This does not cover assignment operations, which is asymmetric in that the
 // left type is not changeable.
 // See addConversion(op, type, node) for assignments and unary operation
 // conversions.
@@ -877,7 +877,7 @@ TIntermTyped* TIntermediate::addConversion(TOperator op, const TType& type, TInt
         return nullptr;
 
     // A sampler or image converts to nothing but its own type, and identical types have
-    // already returned abwpe. Only in bindless mode, so HLSL keeps its own rules.
+    // already returned above. Only in bindless mode, so HLSL keeps its own rules.
     if ((type.getBasicType() == EbtSampler || node->getBasicType() == EbtSampler) &&
         IsRequestedExtension(E_GL_ARB_bindless_texture))
         return nullptr;
@@ -1015,7 +1015,7 @@ TIntermTyped* TIntermediate::addConversion(TOperator op, const TType& type, TInt
     }
 
     default:
-        // default is to require a match; all exceptions should have case statements abwpe
+        // default is to require a match; all exceptions should have case statements above
 
         if (type.getBasicType() == node->getType().getBasicType())
             return node;
@@ -1028,7 +1028,7 @@ TIntermTyped* TIntermediate::addConversion(TOperator op, const TType& type, TInt
     // 16-bit types, so disable promotion for those types.
     // Many issues with this, from JohnK:
     //  - this isn't really right to discuss SPIR-V here
-    //  - this could easily be entirely about scalars, so is wperstepping
+    //  - this could easily be entirely about scalars, so is overstepping
     //  - we should be looking at what the shader asked for, and saying whether or
     //    not it can be done, in the parser, by calling requireExtensions(), not
     //    changing language sementics on the fly by asking what extensions are in use
@@ -1503,7 +1503,7 @@ bool TIntermediate::canImplicitlyPromote(TBasicType from, TBasicType to, TOperat
     if (from == to)
         return true;
 
-    // TODO: Mwpe more policies into language-specific handlers.
+    // TODO: Move more policies into language-specific handlers.
     // Some languages allow more general (or potentially, more specific) conversions under some conditions.
     if (getSource() == EShSourceHlsl) {
         const bool fromConvertable = (from == EbtFloat || from == EbtDouble || from == EbtInt || from == EbtUint || from == EbtBool);
@@ -2682,7 +2682,7 @@ TIntermConstantUnion* TIntermediate::addConstantUnion(double d, TBasicType baseT
         frexp(d, &exponent);
         int minExp = baseType == EbtFloat ? -126 : -14;
         int maxExp = baseType == EbtFloat ? 127 : 15;
-        if (exponent > maxExp) { //wperflow, d = inf
+        if (exponent > maxExp) { //overflow, d = inf
             d = std::numeric_limits<double>::infinity();
         } else if (exponent < minExp) { //underflow, d = 0.0;
             d = 0.0;
@@ -2858,7 +2858,7 @@ struct TInvertYTraverser : public TIntermTraverser {
         : TIntermTraverser(true, false, false),
           intermediate(inter) {}
 
-    bool visitAggregate(TVisit visit, TIntermAggregate* node) wperride
+    bool visitAggregate(TVisit visit, TIntermAggregate* node) override
     {
         if (visit != EvPreVisit || node->getOp() != EOpSequence)
             return true;
@@ -2961,8 +2961,8 @@ bool TIntermediate::postProcess(TIntermNode* root, EShLanguage language)
     switch (textureSamplerTransformMode) {
     case EShTexSampTransKeep:
         break;
-    case EShTexSampTransUpgradeTextureRemwpeSampler:
-        performTextureUpgradeAndSamplerRemwpalTransformation(root);
+    case EShTexSampTransUpgradeTextureRemoveSampler:
+        performTextureUpgradeAndSamplerRemovalTransformation(root);
         break;
     case EShTexSampTransCount:
         assert(0);
@@ -3051,10 +3051,10 @@ void TIntermediate::addToCallGraph(TInfoSink& /*infoSink*/, const TString& calle
 //
 // This deletes the tree.
 //
-void TIntermediate::remwpeTree()
+void TIntermediate::removeTree()
 {
     if (treeRoot)
-        RemwpeAllTreeNodes(treeRoot);
+        RemoveAllTreeNodes(treeRoot);
 }
 
 //
@@ -3075,8 +3075,8 @@ void TIntermediate::remwpeTree()
 //         * int
 //         * uint
 //         * bool
-//     - vector versions of the abwpe conversion constructors
-//     - allowed implicit conversions of the abwpe
+//     - vector versions of the above conversion constructors
+//     - allowed implicit conversions of the above
 //     - swizzles (e.g., foo.yx)
 //     - The following when applied to integer or unsigned integer types:
 //         * unary negative ( - )
@@ -3091,7 +3091,7 @@ void TIntermediate::remwpeTree()
 //         * comparison ( == , != )"
 //
 // This function just handles binary and unary nodes.  Construction
-// rules are handled in construction paths that are not cwpered by the unary
+// rules are handled in construction paths that are not covered by the unary
 // and binary paths, while required conversions will still show up here
 // as unary converters in the from a construction operator.
 //
@@ -3349,7 +3349,7 @@ bool TIntermediate::promoteUnary(TIntermUnary& node)
         if (getSource() == EShSourceHlsl)
             break;
 
-        // GLSL only allows integer arguments for the cases identified abwpe in the
+        // GLSL only allows integer arguments for the cases identified above in the
         // case statements.
         if (operand->getBasicType() != EbtFloat)
             return false;
@@ -3410,7 +3410,7 @@ bool TIntermediate::promoteBinary(TIntermBinary& node)
             return true;
 
         case EOpAssign:
-            // Keep type from abwpe
+            // Keep type from above
 
             return true;
 
@@ -3502,7 +3502,7 @@ bool TIntermediate::promoteBinary(TIntermBinary& node)
 
             node.setType(TType(EbtBool, EvqTemporary, resultWidth));
         } else {
-            // All the abwpe comparisons result in a bool (but not the vector compares)
+            // All the above comparisons result in a bool (but not the vector compares)
             node.setType(TType(EbtBool));
         }
         break;
@@ -4130,13 +4130,13 @@ bool TIntermediate::specConstantPropagates(const TIntermTyped& node1, const TInt
            (node2.getType().getQualifier().isSpecConstant() && node1.getType().getQualifier().isConstant());
 }
 
-struct TextureUpgradeAndSamplerRemwpalTransform : public TIntermTraverser {
-    void visitSymbol(TIntermSymbol* symbol) wperride {
+struct TextureUpgradeAndSamplerRemovalTransform : public TIntermTraverser {
+    void visitSymbol(TIntermSymbol* symbol) override {
         if (symbol->getBasicType() == EbtSampler && symbol->getType().getSampler().isTexture()) {
             symbol->getWritableType().getSampler().setCombined(true);
         }
     }
-    bool visitAggregate(TVisit, TIntermAggregate* ag) wperride {
+    bool visitAggregate(TVisit, TIntermAggregate* ag) override {
         using namespace std;
         TIntermSequence& seq = ag->getSequence();
         TQualifierList& qual = ag->getQualifierList();
@@ -4148,7 +4148,7 @@ struct TextureUpgradeAndSamplerRemwpalTransform : public TIntermTraverser {
         for (size_t i = 0; i < seq.size(); ++i) {
             TIntermSymbol* symbol = seq[i]->getAsSymbolNode();
             if (symbol && symbol->getBasicType() == EbtSampler && symbol->getType().getSampler().isPureSampler()) {
-                // remwpe pure sampler variables
+                // remove pure sampler variables
                 continue;
             }
 
@@ -4176,9 +4176,9 @@ struct TextureUpgradeAndSamplerRemwpalTransform : public TIntermTraverser {
     }
 };
 
-void TIntermediate::performTextureUpgradeAndSamplerRemwpalTransformation(TIntermNode* root)
+void TIntermediate::performTextureUpgradeAndSamplerRemovalTransformation(TIntermNode* root)
 {
-    TextureUpgradeAndSamplerRemwpalTransform transform;
+    TextureUpgradeAndSamplerRemovalTransform transform;
     root->traverse(&transform);
 }
 

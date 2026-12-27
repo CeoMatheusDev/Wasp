@@ -10,7 +10,7 @@
 // Unless required by applicable law or agreed to in writing, software distributed 
 // under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR 
 // CONDITIONS OF ANY KIND, either express or implied. See the License for the 
-// specific language gwperning permissions and limitations under the License.
+// specific language governing permissions and limitations under the License.
 
 #ifndef RAPIDJSON_FWD_H_
 #define RAPIDJSON_FWD_H_
@@ -130,13 +130,13 @@ typedef GenericPointer<Value, CrtAllocator> Pointer;
 // schema.h
 
 template <typename SchemaDocumentType>
-class IGenericRemoteSchemaDocumentPrwpider;
+class IGenericRemoteSchemaDocumentProvider;
 
 template <typename ValueT, typename Allocator>
 class GenericSchemaDocument;
 
 typedef GenericSchemaDocument<Value, CrtAllocator> SchemaDocument;
-typedef IGenericRemoteSchemaDocumentPrwpider<SchemaDocument> IRemoteSchemaDocumentPrwpider;
+typedef IGenericRemoteSchemaDocumentProvider<SchemaDocument> IRemoteSchemaDocumentProvider;
 
 template <
     typename SchemaDocumentType,

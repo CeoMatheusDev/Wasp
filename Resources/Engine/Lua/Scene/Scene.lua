@@ -25,14 +25,14 @@ function Scene:FindActorsByName(name) end
 function Scene:FindActorsByTag(tag) end
 
 --- Creates an actor
----@wperload fun(self: Scene): Actor
+---@overload fun(self: Scene): Actor
 --- Creates an actor with a name and a tag
----@wperload fun(self: Scene, name: string, tag: string): Actor
+---@overload fun(self: Scene, name: string, tag: string): Actor
 ---@return Actor
 function Scene:CreateActor(...) end
 
 --- Instantiates a prefab in the scene
----@wperload fun(self: Scene, prefab: Prefab): Actor|nil
----@wperload fun(self: Scene, prefab: Prefab, parent: Actor): Actor|nil
+---@overload fun(self: Scene, prefab: Prefab): Actor|nil
+---@overload fun(self: Scene, prefab: Prefab, parent: Actor): Actor|nil
 ---@return Actor|nil
 function Scene:InstantiatePrefab(...) end

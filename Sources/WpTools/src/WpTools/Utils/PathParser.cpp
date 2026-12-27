@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -133,7 +133,7 @@ WpTools::Utils::PathParser::EFileType WpTools::Utils::PathParser::GetFileType(co
 	else if (ext == "wav" || ext == "mp3" || ext == "ogg") return EFileType::SOUND;
 	else if (ext == "wpscene") return EFileType::SCENE;
 	else if (ext == "wpprefab") return EFileType::PREFAB;
-	else if (ext == "lua" || ext == "wpscript") return EFileType::SCRIPT;
+	else if (ext == "lua" || ext == "ovscript") return EFileType::SCRIPT;
 	else if (ext == "ttf") return EFileType::FONT;
 
 	return EFileType::UNKNOWN;

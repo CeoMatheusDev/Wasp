@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -1463,8 +1463,8 @@ inline PxU32 getPxSceneLimitsMaxNbConstraints( const PxSceneLimits* inOwner ) { 
 inline void setPxSceneLimitsMaxNbConstraints( PxSceneLimits* inOwner, PxU32 inData) { inOwner->maxNbConstraints = inData; }
 inline PxU32 getPxSceneLimitsMaxNbRegions( const PxSceneLimits* inOwner ) { return inOwner->maxNbRegions; }
 inline void setPxSceneLimitsMaxNbRegions( PxSceneLimits* inOwner, PxU32 inData) { inOwner->maxNbRegions = inData; }
-inline PxU32 getPxSceneLimitsMaxNbBroadPhaseWperlaps( const PxSceneLimits* inOwner ) { return inOwner->maxNbBroadPhaseWperlaps; }
-inline void setPxSceneLimitsMaxNbBroadPhaseWperlaps( PxSceneLimits* inOwner, PxU32 inData) { inOwner->maxNbBroadPhaseWperlaps = inData; }
+inline PxU32 getPxSceneLimitsMaxNbBroadPhaseOverlaps( const PxSceneLimits* inOwner ) { return inOwner->maxNbBroadPhaseOverlaps; }
+inline void setPxSceneLimitsMaxNbBroadPhaseOverlaps( PxSceneLimits* inOwner, PxU32 inData) { inOwner->maxNbBroadPhaseOverlaps = inData; }
 PX_PHYSX_CORE_API PxSceneLimitsGeneratedInfo::PxSceneLimitsGeneratedInfo()
 	: MaxNbActors( "MaxNbActors", setPxSceneLimitsMaxNbActors, getPxSceneLimitsMaxNbActors )
 	, MaxNbBodies( "MaxNbBodies", setPxSceneLimitsMaxNbBodies, getPxSceneLimitsMaxNbBodies )
@@ -1473,7 +1473,7 @@ PX_PHYSX_CORE_API PxSceneLimitsGeneratedInfo::PxSceneLimitsGeneratedInfo()
 	, MaxNbAggregates( "MaxNbAggregates", setPxSceneLimitsMaxNbAggregates, getPxSceneLimitsMaxNbAggregates )
 	, MaxNbConstraints( "MaxNbConstraints", setPxSceneLimitsMaxNbConstraints, getPxSceneLimitsMaxNbConstraints )
 	, MaxNbRegions( "MaxNbRegions", setPxSceneLimitsMaxNbRegions, getPxSceneLimitsMaxNbRegions )
-	, MaxNbBroadPhaseWperlaps( "MaxNbBroadPhaseWperlaps", setPxSceneLimitsMaxNbBroadPhaseWperlaps, getPxSceneLimitsMaxNbBroadPhaseWperlaps )
+	, MaxNbBroadPhaseOverlaps( "MaxNbBroadPhaseOverlaps", setPxSceneLimitsMaxNbBroadPhaseOverlaps, getPxSceneLimitsMaxNbBroadPhaseOverlaps )
 {}
 PX_PHYSX_CORE_API PxSceneLimitsGeneratedValues::PxSceneLimitsGeneratedValues( const PxSceneLimits* inSource )
 		:MaxNbActors( inSource->maxNbActors )
@@ -1483,7 +1483,7 @@ PX_PHYSX_CORE_API PxSceneLimitsGeneratedValues::PxSceneLimitsGeneratedValues( co
 		,MaxNbAggregates( inSource->maxNbAggregates )
 		,MaxNbConstraints( inSource->maxNbConstraints )
 		,MaxNbRegions( inSource->maxNbRegions )
-		,MaxNbBroadPhaseWperlaps( inSource->maxNbBroadPhaseWperlaps )
+		,MaxNbBroadPhaseOverlaps( inSource->maxNbBroadPhaseOverlaps )
 {
 	PX_UNUSED(inSource);
 }
@@ -1668,8 +1668,8 @@ inline PxGpuDynamicsMemoryConfigStatistics getPxSimulationStatisticsGpuDynamicsM
 inline void setPxSimulationStatisticsGpuDynamicsMemoryConfigStatistics( PxSimulationStatistics* inOwner, PxGpuDynamicsMemoryConfigStatistics inData) { inOwner->gpuDynamicsMemoryConfigStatistics = inData; }
 inline PxU32 getPxSimulationStatisticsNbBroadPhaseAdds( const PxSimulationStatistics* inOwner ) { return inOwner->nbBroadPhaseAdds; }
 inline void setPxSimulationStatisticsNbBroadPhaseAdds( PxSimulationStatistics* inOwner, PxU32 inData) { inOwner->nbBroadPhaseAdds = inData; }
-inline PxU32 getPxSimulationStatisticsNbBroadPhaseRemwpes( const PxSimulationStatistics* inOwner ) { return inOwner->nbBroadPhaseRemwpes; }
-inline void setPxSimulationStatisticsNbBroadPhaseRemwpes( PxSimulationStatistics* inOwner, PxU32 inData) { inOwner->nbBroadPhaseRemwpes = inData; }
+inline PxU32 getPxSimulationStatisticsNbBroadPhaseRemoves( const PxSimulationStatistics* inOwner ) { return inOwner->nbBroadPhaseRemoves; }
+inline void setPxSimulationStatisticsNbBroadPhaseRemoves( PxSimulationStatistics* inOwner, PxU32 inData) { inOwner->nbBroadPhaseRemoves = inData; }
 PX_PHYSX_CORE_API PxSimulationStatisticsGeneratedInfo::PxSimulationStatisticsGeneratedInfo()
 	: NbActiveConstraints( "NbActiveConstraints", setPxSimulationStatisticsNbActiveConstraints, getPxSimulationStatisticsNbActiveConstraints )
 	, NbActiveDynamicBodies( "NbActiveDynamicBodies", setPxSimulationStatisticsNbActiveDynamicBodies, getPxSimulationStatisticsNbActiveDynamicBodies )
@@ -1710,7 +1710,7 @@ PX_PHYSX_CORE_API PxSimulationStatisticsGeneratedInfo::PxSimulationStatisticsGen
 	, GpuMemHeapOther( "GpuMemHeapOther", setPxSimulationStatisticsGpuMemHeapOther, getPxSimulationStatisticsGpuMemHeapOther )
 	, GpuDynamicsMemoryConfigStatistics( "GpuDynamicsMemoryConfigStatistics", setPxSimulationStatisticsGpuDynamicsMemoryConfigStatistics, getPxSimulationStatisticsGpuDynamicsMemoryConfigStatistics )
 	, NbBroadPhaseAdds( "NbBroadPhaseAdds", setPxSimulationStatisticsNbBroadPhaseAdds, getPxSimulationStatisticsNbBroadPhaseAdds )
-	, NbBroadPhaseRemwpes( "NbBroadPhaseRemwpes", setPxSimulationStatisticsNbBroadPhaseRemwpes, getPxSimulationStatisticsNbBroadPhaseRemwpes )
+	, NbBroadPhaseRemoves( "NbBroadPhaseRemoves", setPxSimulationStatisticsNbBroadPhaseRemoves, getPxSimulationStatisticsNbBroadPhaseRemoves )
 {}
 PX_PHYSX_CORE_API PxSimulationStatisticsGeneratedValues::PxSimulationStatisticsGeneratedValues( const PxSimulationStatistics* inSource )
 		:NbActiveConstraints( inSource->nbActiveConstraints )
@@ -1752,7 +1752,7 @@ PX_PHYSX_CORE_API PxSimulationStatisticsGeneratedValues::PxSimulationStatisticsG
 		,GpuMemHeapOther( inSource->gpuMemHeapOther )
 		,GpuDynamicsMemoryConfigStatistics( inSource->gpuDynamicsMemoryConfigStatistics )
 		,NbBroadPhaseAdds( inSource->nbBroadPhaseAdds )
-		,NbBroadPhaseRemwpes( inSource->nbBroadPhaseRemwpes )
+		,NbBroadPhaseRemoves( inSource->nbBroadPhaseRemoves )
 {
 	PX_UNUSED(inSource);
 	PxMemCopy( NbDiscreteContactPairs, inSource->nbDiscreteContactPairs, sizeof( NbDiscreteContactPairs ) );

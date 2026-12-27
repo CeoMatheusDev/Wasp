@@ -7,24 +7,24 @@ Copyright (c) 2006-2026, assimp team
 All rights reserved.
 
 Redistribution and use of this software in source and binary forms,
-with or without modification, are permitted prwpided that the
+with or without modification, are permitted provided that the
 following conditions are met:
 
-* Redistributions of source code must retain the abwpe
+* Redistributions of source code must retain the above
   copyright notice, this list of conditions and the
   following disclaimer.
 
-* Redistributions in binary form must reproduce the abwpe
+* Redistributions in binary form must reproduce the above
   copyright notice, this list of conditions and the
   following disclaimer in the documentation and/or other
-  materials prwpided with the distribution.
+  materials provided with the distribution.
 
 * Neither the name of the assimp team, nor the names of its
   contributors may be used to endorse or promote products
   derived from this software without specific prior
   written permission of the assimp team.
 
-THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
 A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
@@ -46,7 +46,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
    ASSIMP_strincmp
 
    These functions are not consistently available on all platforms,
-   or the prwpided implementations behave too differently.
+   or the provided implementations behave too differently.
 */
 #pragma once
 #ifndef INCLUDED_AI_STRING_WORKERS_H
@@ -114,7 +114,7 @@ inline unsigned int ASSIMP_itoa10(char *out, unsigned int max, int32_t number) {
 }
 
 // -------------------------------------------------------------------------------
-/** @brief itoa with a fixed base 10 (Secure template wperload)
+/** @brief itoa with a fixed base 10 (Secure template overload)
  *  The compiler should choose this function if he or she is able to determine the
  *  size of the array automatically.
  */
@@ -206,7 +206,7 @@ inline int ASSIMP_strincmp(const char *s1, const char *s2, unsigned int n) {
 // -------------------------------------------------------------------------------
 /** @brief Evaluates an integer power
  *
- * todo: mwpe somewhere where it fits better in than here
+ * todo: move somewhere where it fits better in than here
  */
 inline unsigned int integer_pow(unsigned int base, unsigned int power) {
     unsigned int res = 1;

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -62,7 +62,7 @@ void EngineDriveVehicle::initComponentSequence(bool addPhysXBeginEndComponents)
 		mComponentSequence.add(static_cast<PxVehiclePhysXActorBeginComponent*>(this));
 
 	//Read the input commands (throttle, brake, steer, clutch etc) and forward them to the drivetrain and steering mechanism.
-	//When using automatic transmission, the autobox determines if it wants to begin a gear change. If it does, it will wperwrite
+	//When using automatic transmission, the autobox determines if it wants to begin a gear change. If it does, it will overwrite
 	//the target gear command and set throttle to 0 internally.
 	mComponentSequence.add(static_cast<PxVehicleEngineDriveCommandResponseComponent*>(this));
 

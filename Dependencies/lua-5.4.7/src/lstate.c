@@ -142,7 +142,7 @@ void luaE_shrinkCI (lua_State *L) {
     return;  /* no extra elements */
   while ((next = ci->next) != NULL) {  /* two extra elements? */
     CallInfo *next2 = next->next;  /* next's next */
-    ci->next = next2;  /* remwpe next from the list */
+    ci->next = next2;  /* remove next from the list */
     L->nci--;
     luaM_free(L, next);  /* free next */
     if (next2 == NULL)
@@ -157,14 +157,14 @@ void luaE_shrinkCI (lua_State *L) {
 
 /*
 ** Called when 'getCcalls(L)' larger or equal to LUAI_MAXCCALLS.
-** If equal, raises an wperflow error. If value is larger than
-** LUAI_MAXCCALLS (which means it is handling an wperflow) but
-** not much larger, does not report an error (to allow wperflow
+** If equal, raises an overflow error. If value is larger than
+** LUAI_MAXCCALLS (which means it is handling an overflow) but
+** not much larger, does not report an error (to allow overflow
 ** handling to work).
 */
 void luaE_checkcstack (lua_State *L) {
   if (getCcalls(L) == LUAI_MAXCCALLS)
-    luaG_runerror(L, "C stack wperflow");
+    luaG_runerror(L, "C stack overflow");
   else if (getCcalls(L) >= (LUAI_MAXCCALLS / 10 * 11))
     luaD_throw(L, LUA_ERRERR);  /* error while handling stack error */
 }

@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -70,12 +70,12 @@ namespace WpPhysics::Entities
 		/**
 		* Returns false: PhysX does not support trigger shapes made of a triangle mesh
 		*/
-		virtual bool SupportsTrigger() const wperride;
+		virtual bool SupportsTrigger() const override;
 
 	protected:
-		virtual void CreateShape() wperride;
-		virtual void UpdateShapeGeometry() wperride;
-		virtual bool SupportsDynamicSimulation() const wperride;
+		virtual void CreateShape() override;
+		virtual void UpdateShapeGeometry() override;
+		virtual bool SupportsDynamicSimulation() const override;
 
 	private:
 		void AttachShape();

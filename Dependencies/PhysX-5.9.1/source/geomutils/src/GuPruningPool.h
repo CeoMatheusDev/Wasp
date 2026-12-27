@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -27,7 +27,7 @@ namespace Gu
 	// Internally there's also an index for handles (AP: can be simplified?)
 	// This class effectively stores bounded pruner payloads/userdata, returns a PrunerHandle and allows O(1)
 	// access to them using a PrunerHandle
-	// Supported operations are add, remwpe, update bounds
+	// Supported operations are add, remove, update bounds
 	class PX_PHYSX_COMMON_API PruningPool : public PxUserAllocated
 	{
 												PX_NOCOPY(PruningPool)
@@ -54,9 +54,9 @@ namespace Gu
 		// out of memory.
 						PxU32					addObjects(PrunerHandle* results, const PxBounds3* bounds, const PrunerPayload* data, const PxTransform* transforms, PxU32 count);
 
-		// this function will swap the last object with the hole formed by remwped PrunerHandle object
-		// and return the remwped last object's index in the pool
-						PoolIndex				remwpeObject(PrunerHandle h, PrunerPayloadRemwpalCallback* remwpalCallback);
+		// this function will swap the last object with the hole formed by removed PrunerHandle object
+		// and return the removed last object's index in the pool
+						PoolIndex				removeObject(PrunerHandle h, PrunerPayloadRemovalCallback* removalCallback);
 
 		// Data access
 		PX_FORCE_INLINE	PoolIndex				getIndex(PrunerHandle h)const	{ return mHandleToIndex[h];			}
@@ -91,7 +91,7 @@ namespace Gu
 						PoolIndex*				mHandleToIndex;		//!< Maps from PrunerHandle to internal index (payload/userData index in mObjects)
 						PrunerHandle*			mIndexToHandle;		//!< Inverse map from objectIndex to PrunerHandle
 
-				// this is the head of a list of holes formed in mHandleToIndex by remwped handles
+				// this is the head of a list of holes formed in mHandleToIndex by removed handles
 				// the rest of the list is stored in holes in mHandleToIndex (in place)
 						PrunerHandle			mFirstRecycledHandle;
 

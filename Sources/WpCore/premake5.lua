@@ -21,17 +21,17 @@ project "WpCore"
 
 	includedirs {
 		-- Dependencies
-		dependdir .. "Vulkan-Headers/include",
-		dependdir .. "SDL3/include",
-		dependdir .. "glslang",
+		dependdir .. "Vulkan-Headers-1.4.372/include",
+		dependdir .. "SDL3-3.2.30/include",
+		dependdir .. "glslang-16.7.0",
 		premakedir .. "glslang/include",
-		dependdir .. "ImGui/include",
-		dependdir .. "lua/include",
-		dependdir .. "sol/include",
-		dependdir .. "tinyxml2/include",
-		dependdir .. "tracy",
-		dependdir .. "PhysX/physx/include",
-		dependdir .. "PhysX/physx/source/common/include",
+		dependdir .. "ImGui-1.92.7/include",
+		dependdir .. "lua-5.4.7/include",
+		dependdir .. "sol-3.5.0/include",
+		dependdir .. "tinyxml2-7.0.1/include",
+		dependdir .. "tracy-0.11.1",
+		dependdir .. "PhysX-5.9.1/include",
+		dependdir .. "PhysX-5.9.1/source/common/include",
 
 		-- WaspEngine SDK
 		"%{wks.location}/Sources/WpAudio/include",

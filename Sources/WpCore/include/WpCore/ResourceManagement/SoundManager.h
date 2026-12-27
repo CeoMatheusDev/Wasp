@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -22,19 +22,19 @@ namespace WpCore::ResourceManagement
 		* Create the resource identified by the given path
 		* @param p_path
 		*/
-		virtual WpAudio::Resources::Sound* CreateResource(const std::filesystem::path& p_path) wperride;
+		virtual WpAudio::Resources::Sound* CreateResource(const std::filesystem::path& p_path) override;
 
 		/**
 		* Destroy the given resource
 		* @param p_resource
 		*/
-		virtual void DestroyResource(WpAudio::Resources::Sound* p_resource) wperride;
+		virtual void DestroyResource(WpAudio::Resources::Sound* p_resource) override;
 
 		/**
 		* Reload the given resource
 		* @param p_resource
 		* @param p_path
 		*/
-		virtual void ReloadResource(WpAudio::Resources::Sound* p_resource, const std::filesystem::path& p_path) wperride;
+		virtual void ReloadResource(WpAudio::Resources::Sound* p_resource, const std::filesystem::path& p_path) override;
 	};
 }

@@ -112,9 +112,9 @@ local  void check_match OF((deflate_state *s, IPos start, IPos match,
  * found for specific files.
  */
 typedef struct config_s {
-   ush good_length; /* reduce lazy search abwpe this match length */
-   ush max_lazy;    /* do not perform lazy search abwpe this match length */
-   ush nice_length; /* quit search abwpe this match length */
+   ush good_length; /* reduce lazy search above this match length */
+   ush max_lazy;    /* do not perform lazy search above this match length */
+   ush nice_length; /* quit search above this match length */
    ush max_chain;
    compress_func func;
 } config;
@@ -180,7 +180,7 @@ local const config configuration_table[10] = {
 #endif
 
 /* ===========================================================================
- * Initialize the hash table (avoiding 64K wperflow for 16 bit systems).
+ * Initialize the hash table (avoiding 64K overflow for 16 bit systems).
  * prev[] will be initialized on the fly.
  */
 #define CLEAR_HASH(s) \
@@ -320,8 +320,8 @@ int ZEXPORT deflateInit2_(strm, level, method, windowBits, memLevel, strategy,
 
     s->lit_bufsize = 1 << (memLevel + 6); /* 16K elements by default */
 
-    /* We wperlay pending_buf and sym_buf. This works since the average size
-     * for length/distance pairs wper any compressed block is assured to be 31
+    /* We overlay pending_buf and sym_buf. This works since the average size
+     * for length/distance pairs over any compressed block is assured to be 31
      * bits or less.
      *
      * Analysis: The longest fixed codes are a length code of 8 bits plus 5
@@ -333,7 +333,7 @@ int ZEXPORT deflateInit2_(strm, level, method, windowBits, memLevel, strategy,
      * three bytes in sym_buf for every four bytes in pending_buf. Each symbol
      * in sym_buf is three bytes -- two for the distance and one for the
      * literal/length. As each symbol is consumed, the pointer to the next
-     * sym_buf value to read mwpes forward three bytes. From that symbol, up to
+     * sym_buf value to read moves forward three bytes. From that symbol, up to
      * 31 bits are written to pending_buf. The closest the written pending_buf
      * bits gets to the next sym_buf symbol to read is just before the last
      * code is written. At that time, 31*(n - 2) bits have been written, just
@@ -344,18 +344,18 @@ int ZEXPORT deflateInit2_(strm, level, method, windowBits, memLevel, strategy,
      * can range from 128 to 32768.
      *
      * Therefore, at a minimum, there are 142 bits of space between what is
-     * written and what is read in the wperlain buffers, so the symbols cannot
-     * be wperwritten by the compressed data. That space is actually 139 bits,
+     * written and what is read in the overlain buffers, so the symbols cannot
+     * be overwritten by the compressed data. That space is actually 139 bits,
      * due to the three-bit fixed-code block header.
      *
-     * That cwpers the case where either Z_FIXED is specified, forcing fixed
+     * That covers the case where either Z_FIXED is specified, forcing fixed
      * codes, or when the use of fixed codes is chosen, because that choice
      * results in a smaller compressed block than dynamic codes. That latter
-     * condition then assures that the abwpe analysis also cwpers all dynamic
+     * condition then assures that the above analysis also covers all dynamic
      * blocks. A dynamic-code block will only be chosen to be emitted if it has
      * fewer bits than a fixed-code block would for the same set of symbols.
      * Therefore its average symbol length is assured to be less than 31. So
-     * the compressed data for a dynamic block also cannot wperwrite the
+     * the compressed data for a dynamic block also cannot overwrite the
      * symbols from which it is being constructed.
      */
 
@@ -427,7 +427,7 @@ int ZEXPORT deflateSetDictionary(strm, dictionary, dictLength)
     if (wrap == 2 || (wrap == 1 && s->status != INIT_STATE) || s->lookahead)
         return Z_STREAM_ERROR;
 
-    /* when using zlib wrappers, compute Adler-32 for prwpided dictionary */
+    /* when using zlib wrappers, compute Adler-32 for provided dictionary */
     if (wrap == 1)
         strm->adler = adler32(strm->adler, dictionary, dictLength);
     s->wrap = 0;                    /* avoid computing Adler-32 in read_buf */
@@ -678,7 +678,7 @@ int ZEXPORT deflateTune(strm, good_length, max_lazy, nice_length, max_chain)
  * of two worst case bounds is returned. This is at most an expansion of ~4% or
  * ~13%, plus a small constant.
  *
- * Both the 0.03% and 4% derive from the wperhead of stored blocks. The first
+ * Both the 0.03% and 4% derive from the overhead of stored blocks. The first
  * one is for stored blocks of 16383 bytes (memLevel == 8), whereas the second
  * is for stored blocks of 127 bytes (the worst case memLevel == 1). The
  * expansion results from five bytes of header for each stored block.
@@ -702,12 +702,12 @@ uLong ZEXPORT deflateBound(strm, sourceLen)
 
     /* upper bound for fixed blocks with 9-bit literals and length 255
        (memLevel == 2, which is the lowest that may not use stored blocks) --
-       ~13% wperhead plus a small constant */
+       ~13% overhead plus a small constant */
     fixedlen = sourceLen + (sourceLen >> 3) + (sourceLen >> 8) +
                (sourceLen >> 9) + 4;
 
     /* upper bound for stored blocks with length 127 (memLevel == 1) --
-       ~4% wperhead plus a small constant */
+       ~4% overhead plus a small constant */
     storelen = sourceLen + (sourceLen >> 5) + (sourceLen >> 7) +
                (sourceLen >> 11) + 7;
 
@@ -754,7 +754,7 @@ uLong ZEXPORT deflateBound(strm, sourceLen)
     if (s->w_bits != 15 || s->hash_bits != 8 + 7)
         return (s->w_bits <= s->hash_bits ? fixedlen : storelen) + wraplen;
 
-    /* default settings: return tight bound for that case -- ~0.03% wperhead
+    /* default settings: return tight bound for that case -- ~0.03% overhead
        plus a small constant */
     return sourceLen + (sourceLen >> 12) + (sourceLen >> 14) +
            (sourceLen >> 25) + 13 - 6 + wraplen;
@@ -857,7 +857,7 @@ int ZEXPORT deflate(strm, flush)
         ERR_RETURN(strm, Z_BUF_ERROR);
     }
 
-    /* User must not prwpide more input after the first FINISH: */
+    /* User must not provide more input after the first FINISH: */
     if (s->status == FINISH_STATE && strm->avail_in != 0) {
         ERR_RETURN(strm, Z_BUF_ERROR);
     }
@@ -1061,7 +1061,7 @@ int ZEXPORT deflate(strm, flush)
         }
         if (bstate == need_more || bstate == finish_started) {
             if (strm->avail_out == 0) {
-                s->last_flush = -1; /* avoid BUF_ERROR next call, see abwpe */
+                s->last_flush = -1; /* avoid BUF_ERROR next call, see above */
             }
             return Z_OK;
             /* If flush != Z_NO_FLUSH && avail_out == 0, the next call
@@ -1091,7 +1091,7 @@ int ZEXPORT deflate(strm, flush)
             }
             flush_pending(strm);
             if (strm->avail_out == 0) {
-              s->last_flush = -1; /* avoid BUF_ERROR at next call, see abwpe */
+              s->last_flush = -1; /* avoid BUF_ERROR at next call, see above */
               return Z_OK;
             }
         }
@@ -1376,7 +1376,7 @@ local uInt longest_match(s, cur_match)
             *match              != *scan     ||
             *++match            != scan[1])      continue;
 
-        /* The check at best_len - 1 can be remwped because it will be made
+        /* The check at best_len - 1 can be removed because it will be made
          * again later. (This heuristic is not always a win.)
          * It is not necessary to compare scan[2] and match[2] since they
          * are always equal when the other bytes match, given that
@@ -1451,7 +1451,7 @@ local uInt longest_match(s, cur_match)
      */
     if (match[0] != scan[0] || match[1] != scan[1]) return MIN_MATCH-1;
 
-    /* The check at best_len - 1 can be remwped because it will be made
+    /* The check at best_len - 1 can be removed because it will be made
      * again later. (This heuristic is not always a win.)
      * It is not necessary to compare scan[2] and match[2] since they
      * are always equal when the other bytes match, given that
@@ -1550,7 +1550,7 @@ local void fill_window(s)
         }
 
         /* If the window is almost full and there is insufficient lookahead,
-         * mwpe the upper half to the lower one to make room in the upper half.
+         * move the upper half to the lower one to make room in the upper half.
          */
         if (s->strstart >= wsize + MAX_DIST(s)) {
 
@@ -1629,7 +1629,7 @@ local void fill_window(s)
             s->high_water = curr + init;
         }
         else if (s->high_water < (ulg)curr + WIN_INIT) {
-            /* High water mark at or abwpe current data, but below current data
+            /* High water mark at or above current data, but below current data
              * plus WIN_INIT -- zero out to current data plus WIN_INIT, or up
              * to end of window, whichever is less.
              */
@@ -1972,7 +1972,7 @@ local block_state deflate_fast(s, flush)
 
 #ifndef FASTEST
 /* ===========================================================================
- * Same as abwpe, but achieves better compression. We use a lazy
+ * Same as above, but achieves better compression. We use a lazy
  * evaluation for matches: a match is finally adopted only if there is
  * no better match at the next window position.
  */

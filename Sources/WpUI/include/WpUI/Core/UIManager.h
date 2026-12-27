@@ -1,6 +1,6 @@
 /**
-* @project: Wperload
-* @author: Wperload Tech.
+* @project: WaspEngine
+* @author: WaspEngine Tech.
 * @licence: MIT
 */
 
@@ -148,7 +148,7 @@ namespace WpUI::Core
 		/**
 		* Stop considering the current canvas (if any)
 		*/
-		void RemwpeCanvas();
+		void RemoveCanvas();
 
 		/**
 		* Render ImGui current frane

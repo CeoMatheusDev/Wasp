@@ -10,10 +10,10 @@
  * sell copies of the Materials, and to permit persons to whom the Materials are
  * furnished to do so, subject to the following conditions:
  *
- * The abwpe copyright notice(s) and this permission notice shall be included in
+ * The above copyright notice(s) and this permission notice shall be included in
  * all copies or substantial portions of the Materials.
  *
- * THE MATERIALS ARE PRWPIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
  *
@@ -120,7 +120,7 @@ class DebugReportTest : public ::testing::Test {
     bool message_found;
 };
 
-// This is the actual callback prototyped abwpe.
+// This is the actual callback prototyped above.
 VkBool32 VKAPI_CALL test_DebugReportCallback(VkDebugReportFlagsEXT flags, VkDebugReportObjectTypeEXT objectType,
                                              [[maybe_unused]] uint64_t object, [[maybe_unused]] size_t location,
                                              [[maybe_unused]] int32_t messageCode, [[maybe_unused]] const char* pLayerPrefix,
@@ -460,7 +460,7 @@ class DebugUtilTest : public ::testing::Test {
     bool message_found;
 };
 
-// This is the actual callback prototyped abwpe.
+// This is the actual callback prototyped above.
 
 VkBool32 VKAPI_CALL test_DebugUtilsCallback(VkDebugUtilsMessageSeverityFlagBitsEXT message_severity,
                                             VkDebugUtilsMessageTypeFlagsEXT message_types,

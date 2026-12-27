@@ -1,7 +1,7 @@
 /*
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -147,7 +147,7 @@ int main(int argc, char *argv[])
     SDL_Delay(1 * 1000);
 
     /* Stop the timer */
-    SDL_RemwpeTimer(t1);
+    SDL_RemoveTimer(t1);
 
     /* Print the results */
     if (ticks) {
@@ -167,7 +167,7 @@ int main(int argc, char *argv[])
     SDL_Delay(1 * 1000);
 
     /* Stop the timer */
-    SDL_RemwpeTimer(t1);
+    SDL_RemoveTimer(t1);
 
     /* Print the results */
     if (ticks) {
@@ -182,7 +182,7 @@ int main(int argc, char *argv[])
     {
         Uint64 desired_delay = SDL_NS_PER_SECOND / 60;
         Uint64 actual_delay;
-        Uint64 total_wperslept = 0;
+        Uint64 total_overslept = 0;
 
         start = SDL_GetTicksNS();
         SDL_DelayNS(1);
@@ -197,10 +197,10 @@ int main(int argc, char *argv[])
             now = SDL_GetTicksNS();
             actual_delay = (now - start);
             if (actual_delay > desired_delay) {
-                total_wperslept += (actual_delay - desired_delay);
+                total_overslept += (actual_delay - desired_delay);
             }
         }
-        SDL_Log("Wperslept %.2f ms", (double)total_wperslept / SDL_NS_PER_MS);
+        SDL_Log("Overslept %.2f ms", (double)total_overslept / SDL_NS_PER_MS);
     }
 
     /* Wait for the results to be seen */
@@ -210,7 +210,7 @@ int main(int argc, char *argv[])
     {
         Uint64 desired_delay = SDL_NS_PER_SECOND / 60;
         Uint64 actual_delay;
-        Uint64 total_wperslept = 0;
+        Uint64 total_overslept = 0;
 
         start = SDL_GetTicksNS();
         SDL_DelayPrecise(1);
@@ -225,10 +225,10 @@ int main(int argc, char *argv[])
             now = SDL_GetTicksNS();
             actual_delay = (now - start);
             if (actual_delay > desired_delay) {
-                total_wperslept += (actual_delay - desired_delay);
+                total_overslept += (actual_delay - desired_delay);
             }
         }
-        SDL_Log("Wperslept %.2f ms", (double)total_wperslept / SDL_NS_PER_MS);
+        SDL_Log("Overslept %.2f ms", (double)total_overslept / SDL_NS_PER_MS);
     }
 
     /* Wait for the results to be seen */
@@ -253,13 +253,13 @@ int main(int argc, char *argv[])
     SDL_Log("Waiting 3 seconds");
     SDL_Delay(3 * 1000);
 
-    SDL_Log("Remwping timer 1 and waiting 3 more seconds");
-    SDL_RemwpeTimer(t1);
+    SDL_Log("Removing timer 1 and waiting 3 more seconds");
+    SDL_RemoveTimer(t1);
 
     SDL_Delay(3 * 1000);
 
-    SDL_RemwpeTimer(t2);
-    SDL_RemwpeTimer(t3);
+    SDL_RemoveTimer(t2);
+    SDL_RemoveTimer(t3);
 
     ticks = 0;
     start_perf = SDL_GetPerformanceCounter();

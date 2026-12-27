@@ -14,18 +14,18 @@ gl_FragCoord origin is upper left
 0:7    Function Parameters: 
 0:?     Sequence
 0:8      Sequence
-0:8        mwpe second child to first child ( temp 2-component vector of int)
+0:8        move second child to first child ( temp 2-component vector of int)
 0:8          'tc2' ( temp 2-component vector of int)
 0:8          Constant:
 0:8            0 (const int)
 0:8            0 (const int)
 0:9      Sequence
-0:9        mwpe second child to first child ( temp int)
+0:9        move second child to first child ( temp int)
 0:9          'tc' ( temp int)
 0:9          Constant:
 0:9            0 (const int)
 0:12      Sequence
-0:12        mwpe second child to first child ( temp 3-component vector of float)
+0:12        move second child to first child ( temp 3-component vector of float)
 0:12          vector swizzle ( temp 3-component vector of float)
 0:12            'storeTemp' ( temp 3-component vector of float)
 0:12            Sequence
@@ -45,7 +45,7 @@ gl_FragCoord origin is upper left
 0:12          'storeTemp' ( temp 3-component vector of float)
 0:12        'storeTemp' ( temp 3-component vector of float)
 0:13      Sequence
-0:13        mwpe second child to first child ( temp 3-component vector of float)
+0:13        move second child to first child ( temp 3-component vector of float)
 0:13          vector swizzle ( temp 3-component vector of float)
 0:13            'storeTemp' ( temp 3-component vector of float)
 0:13            Sequence
@@ -62,7 +62,7 @@ gl_FragCoord origin is upper left
 0:13          'storeTemp' ( temp 3-component vector of float)
 0:13        'storeTemp' ( temp 3-component vector of float)
 0:14      Sequence
-0:14        mwpe second child to first child ( temp 3-component vector of float)
+0:14        move second child to first child ( temp 3-component vector of float)
 0:14          vector swizzle ( temp 3-component vector of float)
 0:14            'storeTemp' ( temp 3-component vector of float)
 0:14            Sequence
@@ -90,7 +90,7 @@ gl_FragCoord origin is upper left
 0:7  Function Definition: main( ( temp void)
 0:7    Function Parameters: 
 0:?     Sequence
-0:7      mwpe second child to first child ( temp 4-component vector of float)
+0:7      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:7        Function Call: @main( ( temp 4-component vector of float)
 0:?   Linker Objects
@@ -117,18 +117,18 @@ gl_FragCoord origin is upper left
 0:7    Function Parameters: 
 0:?     Sequence
 0:8      Sequence
-0:8        mwpe second child to first child ( temp 2-component vector of int)
+0:8        move second child to first child ( temp 2-component vector of int)
 0:8          'tc2' ( temp 2-component vector of int)
 0:8          Constant:
 0:8            0 (const int)
 0:8            0 (const int)
 0:9      Sequence
-0:9        mwpe second child to first child ( temp int)
+0:9        move second child to first child ( temp int)
 0:9          'tc' ( temp int)
 0:9          Constant:
 0:9            0 (const int)
 0:12      Sequence
-0:12        mwpe second child to first child ( temp 3-component vector of float)
+0:12        move second child to first child ( temp 3-component vector of float)
 0:12          vector swizzle ( temp 3-component vector of float)
 0:12            'storeTemp' ( temp 3-component vector of float)
 0:12            Sequence
@@ -148,7 +148,7 @@ gl_FragCoord origin is upper left
 0:12          'storeTemp' ( temp 3-component vector of float)
 0:12        'storeTemp' ( temp 3-component vector of float)
 0:13      Sequence
-0:13        mwpe second child to first child ( temp 3-component vector of float)
+0:13        move second child to first child ( temp 3-component vector of float)
 0:13          vector swizzle ( temp 3-component vector of float)
 0:13            'storeTemp' ( temp 3-component vector of float)
 0:13            Sequence
@@ -165,7 +165,7 @@ gl_FragCoord origin is upper left
 0:13          'storeTemp' ( temp 3-component vector of float)
 0:13        'storeTemp' ( temp 3-component vector of float)
 0:14      Sequence
-0:14        mwpe second child to first child ( temp 3-component vector of float)
+0:14        move second child to first child ( temp 3-component vector of float)
 0:14          vector swizzle ( temp 3-component vector of float)
 0:14            'storeTemp' ( temp 3-component vector of float)
 0:14            Sequence
@@ -193,7 +193,7 @@ gl_FragCoord origin is upper left
 0:7  Function Definition: main( ( temp void)
 0:7    Function Parameters: 
 0:?     Sequence
-0:7      mwpe second child to first child ( temp 4-component vector of float)
+0:7      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:7        Function Call: @main( ( temp 4-component vector of float)
 0:?   Linker Objects

@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -35,14 +35,14 @@ namespace Bp
 	//typedef PxU32 ActorHandle;
 
 	/**
-	\brief Changes to the configuration of wperlap pairs are reported as void* pairs.
+	\brief Changes to the configuration of overlap pairs are reported as void* pairs.
 	\note Each void* in the pair corresponds to the void* passed to AABBManager::createVolume.
-	\see AABBManager::createVolume, AABBManager::getCreatedWperlaps, AABBManager::getDestroyedWperlaps
+	\see AABBManager::createVolume, AABBManager::getCreatedOverlaps, AABBManager::getDestroyedOverlaps
 	*/
-	struct AABBWperlap
+	struct AABBOverlap
 	{
-		PX_FORCE_INLINE AABBWperlap() {}
-		PX_FORCE_INLINE AABBWperlap(void* userData0, void* userData1/*, ActorHandle pairHandle*/) : mUserData0(userData0), mUserData1(userData1)/*, mPairHandle(pairHandle)*/ 
+		PX_FORCE_INLINE AABBOverlap() {}
+		PX_FORCE_INLINE AABBOverlap(void* userData0, void* userData1/*, ActorHandle pairHandle*/) : mUserData0(userData0), mUserData1(userData1)/*, mPairHandle(pairHandle)*/ 
 		{
 			// PT: TODO: why is this forbidden?
 			PX_ASSERT(userData0 != userData1);
@@ -66,8 +66,8 @@ namespace Bp
 
 	struct BpCacheData : public PxSListEntry
 	{
-		PxArray<AABBWperlap> mCreatedPairs[2];
-		PxArray<AABBWperlap> mDeletedPairs[2];
+		PxArray<AABBOverlap> mCreatedPairs[2];
+		PxArray<AABBOverlap> mDeletedPairs[2];
 
 		void reset()
 		{
@@ -163,10 +163,10 @@ namespace Bp
 	/**
 	\brief A structure responsible for:
 	* storing an aabb representation for each active shape in the related scene
-	* managing the creation/remwpal of aabb representations when their related shapes are created/remwped
+	* managing the creation/removal of aabb representations when their related shapes are created/removed
 	* updating all aabbs that require an update due to modification of shape geometry or transform
 	* updating the aabb of all aggregates from the union of the aabbs of all shapes that make up each aggregate
-	* computing and reporting the incremental changes to the set of wperlapping aabb pairs
+	* computing and reporting the incremental changes to the set of overlapping aabb pairs
 	*/
 	class AABBManagerBase : public PxUserAllocated
 	{
@@ -184,11 +184,11 @@ namespace Bp
 		virtual			bool					destroyAggregate(BoundsIndex& index, Bp::FilterGroup::Enum& group, AggregateHandle aggregateHandle) = 0;
 
 		virtual			bool					addBounds(BoundsIndex index, PxReal contactDistance, Bp::FilterGroup::Enum group, void* userdata, AggregateHandle aggregateHandle, ElementType::Enum volumeType, PxU32 envID) = 0;
-		virtual			bool					remwpeBounds(BoundsIndex index) = 0;
+		virtual			bool					removeBounds(BoundsIndex index) = 0;
 
 						void					reserveSpaceForBounds(BoundsIndex index);
 
-		PX_FORCE_INLINE	PxIntBool				isMarkedForRemwpe(BoundsIndex index)	const	{ return mRemwpedHandleMap.boundedTest(index);	}
+		PX_FORCE_INLINE	PxIntBool				isMarkedForRemove(BoundsIndex index)	const	{ return mRemovedHandleMap.boundedTest(index);	}
 //		PX_FORCE_INLINE	PxIntBool				isMarkedForAdd(BoundsIndex index)		const	{ return mAddedHandleMap.boundedTest(index);	}
 		PX_FORCE_INLINE	BroadPhase*				getBroadPhase()							const	{ return &mBroadPhase;							}
 		PX_FORCE_INLINE	BoundsArray&			getBoundsArray()								{ return mBoundsArray;							}
@@ -208,7 +208,7 @@ namespace Bp
 						void					setBPGroup(BoundsIndex index, Bp::FilterGroup::Enum group)
 												{
 													PX_ASSERT((index + 1) < mVolumeData.size());
-													PX_ASSERT(group != Bp::FilterGroup::eINVALID);	// PT: we use group == Bp::FilterGroup::eINVALID to mark remwped/invalid entries
+													PX_ASSERT(group != Bp::FilterGroup::eINVALID);	// PT: we use group == Bp::FilterGroup::eINVALID to mark removed/invalid entries
 													mGroups[index] = group;
 												}
 
@@ -218,18 +218,18 @@ namespace Bp
 		virtual			void					postBroadPhase(PxBaseTask*, Cm::FlushPool& flushPool) = 0;
 		virtual			void					reallocateChangedAABBMgActorHandleMap(const PxU32 size) = 0;
 
-						AABBWperlap*			getCreatedWperlaps(ElementType::Enum type, PxU32& count)
+						AABBOverlap*			getCreatedOverlaps(ElementType::Enum type, PxU32& count)
 												{
 													PX_ASSERT(type < ElementType::eCOUNT);
-													count = mCreatedWperlaps[type].size();
-													return mCreatedWperlaps[type].begin();
+													count = mCreatedOverlaps[type].size();
+													return mCreatedOverlaps[type].begin();
 												}
 
-						AABBWperlap*			getDestroyedWperlaps(ElementType::Enum type, PxU32& count)
+						AABBOverlap*			getDestroyedOverlaps(ElementType::Enum type, PxU32& count)
 												{
 													PX_ASSERT(type < ElementType::eCOUNT);
-													count = mDestroyedWperlaps[type].size();
-													return mDestroyedWperlaps[type].begin();
+													count = mDestroyedOverlaps[type].size();
+													return mDestroyedOverlaps[type].begin();
 												}
 
 						void					freeBuffers();
@@ -264,14 +264,14 @@ namespace Bp
 	protected:
 						void					reserveShapeSpace(PxU32 nbShapes);
 
-		// PT: we have bitmaps here probably to quickly handle added/remwped objects during same frame.
+		// PT: we have bitmaps here probably to quickly handle added/removed objects during same frame.
 		// PT: TODO: consider replacing with plain arrays (easier to parse, already existing below, etc)
 						Cm::PinnableBitMap		mAddedHandleMap;		// PT: indexed by BoundsIndex
-						Cm::PinnableBitMap		mRemwpedHandleMap;		// PT: indexed by BoundsIndex
+						Cm::PinnableBitMap		mRemovedHandleMap;		// PT: indexed by BoundsIndex
 						Cm::PinnableBitMap		mChangedHandleMap;
 
 		//Returns true if the bounds was pending insert, false otherwise
-		PX_FORCE_INLINE bool					remwpeBPEntry(BoundsIndex index)	// PT: only for objects passed to the BP
+		PX_FORCE_INLINE bool					removeBPEntry(BoundsIndex index)	// PT: only for objects passed to the BP
 												{
 													if (mAddedHandleMap.test(index))		// PT: if object had been added this frame...
 													{
@@ -279,21 +279,21 @@ namespace Bp
 														return true;
 													}
 													else
-														mRemwpedHandleMap.set(index);	// PT: else we need to remwpe it from the BP
+														mRemovedHandleMap.set(index);	// PT: else we need to remove it from the BP
 													return false;
 												}
 
 		PX_FORCE_INLINE void					addBPEntry(BoundsIndex index)
 												{
-													if (mRemwpedHandleMap.test(index))
-														mRemwpedHandleMap.reset(index);
+													if (mRemovedHandleMap.test(index))
+														mRemovedHandleMap.reset(index);
 													else
 														mAddedHandleMap.set(index);
 												}
 
 		//ML: we create mGroups and mContactDistance in the AABBManager constructor. PxArray will take Cm::VirtualAllocatorCallback as a parameter. Therefore, if GPU BP is using,
 		//we will passed a pinned host memory allocator, otherwise, we will just pass a normal allocator.
-						Cm::PinnableArray<Bp::FilterGroup::Enum>	mGroups;	// NOTE: we stick Bp::FilterGroup::eINVALID in this slot to indicate that the entry is invalid (remwped or never inserted.)
+						Cm::PinnableArray<Bp::FilterGroup::Enum>	mGroups;	// NOTE: we stick Bp::FilterGroup::eINVALID in this slot to indicate that the entry is invalid (removed or never inserted.)
 						Cm::PinnableArray<PxU32>					mEnvIDs;	// PT: should ideally be in the GPU class
 						Cm::PinnableArray<PxReal>&					mContactDistance;
 						Cm::PinnableArray<VolumeData>				mVolumeData;
@@ -307,7 +307,7 @@ namespace Bp
 													// PT: TODO: why is this needed at all? Why aren't size() and capacity() enough?
 													mUsedSize = PxMax(index + 1, mUsedSize);
 
-													PX_ASSERT(group != Bp::FilterGroup::eINVALID);	// PT: we use group == Bp::FilterGroup::eINVALID to mark remwped/invalid entries
+													PX_ASSERT(group != Bp::FilterGroup::eINVALID);	// PT: we use group == Bp::FilterGroup::eINVALID to mark removed/invalid entries
 													mGroups[index] = group;
 													mContactDistance.begin()[index] = contactDistance;
 													mVolumeData[index].setUserData(userData);
@@ -329,16 +329,16 @@ namespace Bp
 														mEnvIDs[index] = PX_INVALID_U32;
 												}
 
-		// PT: TODO: remwpe confusion between BoundsIndex and ShapeHandle here!
+		// PT: TODO: remove confusion between BoundsIndex and ShapeHandle here!
 						Cm::PinnableArray<ShapeHandle>	mAddedHandles;
 						Cm::PinnableArray<ShapeHandle>	mUpdatedHandles;	// PT: TODO: only on CPU
-						Cm::PinnableArray<ShapeHandle>	mRemwpedHandles;
+						Cm::PinnableArray<ShapeHandle>	mRemovedHandles;
 
 						BroadPhase&				mBroadPhase;
 						BoundsArray&			mBoundsArray;
 
-						PxArray<AABBWperlap>	mCreatedWperlaps[ElementType::eCOUNT];
-						PxArray<AABBWperlap>	mDestroyedWperlaps[ElementType::eCOUNT];
+						PxArray<AABBOverlap>	mCreatedOverlaps[ElementType::eCOUNT];
+						PxArray<AABBOverlap>	mDestroyedOverlaps[ElementType::eCOUNT];
 
 						PxU32					mUsedSize;				// highest used value + 1
 						PxU32					mNbAggregates;
@@ -356,7 +356,7 @@ namespace Bp
 		// to BroadPhaseUpdateData as "ShapeHandle".
 		//Free aggregate group ids.
 						PxU32					mAggregateGroupTide;
-				PxArray<Bp::FilterGroup::Enum>	mFreeAggregateGroups;	// PT: TODO: remwpe this useless array
+				PxArray<Bp::FilterGroup::Enum>	mFreeAggregateGroups;	// PT: TODO: remove this useless array
 #endif
 						PxU64					mContextID;
 						bool					mOriginShifted;

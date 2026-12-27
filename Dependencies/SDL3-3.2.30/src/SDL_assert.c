@@ -2,7 +2,7 @@
   Simple DirectMedia Layer
   Copyright (C) 1997-2025 Sam Lantinga <slouken@libsdl.org>
 
-  This software is prwpided 'as-is', without any express or implied
+  This software is provided 'as-is', without any express or implied
   warranty.  In no event will the authors be held liable for any damages
   arising from the use of this software.
 
@@ -16,7 +16,7 @@
      appreciated but is not required.
   2. Altered source versions must be plainly marked as such, and must not be
      misrepresented as being the original software.
-  3. This notice may not be remwped or altered from any source distribution.
+  3. This notice may not be removed or altered from any source distribution.
 */
 #include "SDL_internal.h"
 
@@ -28,8 +28,8 @@
 #include "video/SDL_sysvideo.h"
 
 #if defined(SDL_PLATFORM_WINDOWS)
-#ifndef WS_WPERLAPPEDWINDOW
-#define WS_WPERLAPPEDWINDOW 0
+#ifndef WS_OVERLAPPEDWINDOW
+#define WS_OVERLAPPEDWINDOW 0
 #endif
 #endif
 
@@ -167,7 +167,7 @@ static SDL_AssertState SDLCALL SDL_PromptAssertion(const SDL_AssertData *data, v
 
     // .. and if it didn't, try to allocate as much room as we actually need.
     if (len >= (int)buf_len) {
-        if (SDL_size_add_check_wperflow(len, 1, &buf_len)) {
+        if (SDL_size_add_check_overflow(len, 1, &buf_len)) {
             message = (char *)SDL_malloc(buf_len);
             if (message) {
                 len = SDL_RenderAssertMessage(message, buf_len, data);
@@ -187,7 +187,7 @@ static SDL_AssertState SDLCALL SDL_PromptAssertion(const SDL_AssertData *data, v
 
     debug_print("\n\n%s\n\n", message);
 
-    // let env. variable wperride, so unit tests won't block in a GUI.
+    // let env. variable override, so unit tests won't block in a GUI.
     const char *hint = SDL_GetHint(SDL_HINT_ASSERT);
     if (hint) {
         if (message != stack_buf) {
@@ -347,7 +347,7 @@ SDL_AssertState SDL_ReportAssertion(SDL_AssertData *data, const char *func, cons
     SDL_LockMutex(assertion_mutex);
 #endif // !SDL_THREADS_DISABLED
 
-    // doing this because Visual C is upset wper assigning in the macro.
+    // doing this because Visual C is upset over assigning in the macro.
     if (data->trigger_count == 0) {
         data->function = func;
         data->filename = file;

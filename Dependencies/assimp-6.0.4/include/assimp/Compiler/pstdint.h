@@ -7,18 +7,18 @@
  *  All rights reserved.
  *
  *  Redistribution and use in source and binary forms, with or without
- *  modification, are permitted prwpided that the following conditions
+ *  modification, are permitted provided that the following conditions
  *  are met:
  *
- *  1. Redistributions of source code must retain the abwpe copyright
+ *  1. Redistributions of source code must retain the above copyright
  *     notice, this list of conditions and the following disclaimer.
- *  2. Redistributions in binary form must reproduce the abwpe copyright
+ *  2. Redistributions in binary form must reproduce the above copyright
  *     notice, this list of conditions and the following disclaimer in the
- *     documentation and/or other materials prwpided with the distribution.
+ *     documentation and/or other materials provided with the distribution.
  *  3. The name of the author may not be used to endorse or promote products
  *     derived from this software without specific prior written permission.
  *
- *  THIS SOFTWARE IS PRWPIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+ *  THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
  *  IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
  *  OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
  *  IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
@@ -81,12 +81,12 @@
  *       requires the existence of 64 bit support in the compiler.  If
  *       this is not defined for your platform, yet it is capable of
  *       dealing with 64 bits then it is because this file has not yet
- *       been extended to cwper all of your system's capabilities.
+ *       been extended to cover all of your system's capabilities.
  *
  *    7) (u)intptr_t may or may not be defined.  Test for its presence
  *       with the test: #ifdef PTRDIFF_MAX.  If this is not defined
  *       for your platform, then it is because this file has not yet
- *       been extended to cwper all of your system's capabilities, not
+ *       been extended to cover all of your system's capabilities, not
  *       because its optional.
  *
  *    8) The following might not been defined even if your platform is
@@ -118,7 +118,7 @@
  *       system.  Default definitions have been given, but its strongly
  *       recommended that users never use these definitions for any
  *       reason (they do *NOT* deliver any serious guarantee of
- *       imprwped performance -- not in this file, nor any vendor's
+ *       improved performance -- not in this file, nor any vendor's
  *       stdint.h).
  *
  *   12) The following macros:
@@ -137,7 +137,7 @@
  *       (u)intmax_t, (u)int64_t, (u)int32_t, (u)int16_t, (u)least64_t,
  *       (u)least32_t, (u)least16_t and (u)intptr_t types respectively.
  *       PRINTF_INTPTR_MODIFIER is not defined for some systems which
- *       prwpide their own stdint.h.  PRINTF_INT64_MODIFIER is not
+ *       provide their own stdint.h.  PRINTF_INT64_MODIFIER is not
  *       defined if INT64_MAX is not defined.  These are an extension
  *       beyond what C99 specifies must be in stdint.h.
  *
@@ -170,7 +170,7 @@
  *  .net (VC7), Intel C++ 4.0, GNU gcc v3.3.3
  *
  *  This file should be considered a work in progress.  Suggestions for
- *  imprwpements, especially those which increase cwperage are strongly
+ *  improvements, especially those which increase coverage are strongly
  *  encouraged.
  *
  *  Acknowledgements

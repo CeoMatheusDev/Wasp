@@ -77,7 +77,7 @@ gl_FragCoord origin is upper left
 0:36              Function Call: osCall1(struct-os-p11; ( temp 4-component vector of float)
 0:36                Comma ( temp structure{ temp sampler s2D})
 0:36                  Sequence
-0:36                    mwpe second child to first child ( temp sampler)
+0:36                    move second child to first child ( temp sampler)
 0:36                      s2D: direct index for structure ( temp sampler)
 0:36                        'aggShadow' ( temp structure{ temp sampler s2D})
 0:36                        Constant:
@@ -87,7 +87,7 @@ gl_FragCoord origin is upper left
 0:37              Function Call: osCall2(struct-os-p11;vf2; ( temp 4-component vector of float)
 0:37                Comma ( temp structure{ temp sampler s2D})
 0:37                  Sequence
-0:37                    mwpe second child to first child ( temp sampler)
+0:37                    move second child to first child ( temp sampler)
 0:37                      s2D: direct index for structure ( temp sampler)
 0:37                        'aggShadow' ( temp structure{ temp sampler s2D})
 0:37                        Constant:
@@ -100,13 +100,13 @@ gl_FragCoord origin is upper left
 0:38            Function Call: os2Call1(struct-os2-p1-t211; ( temp 4-component vector of float)
 0:38              Comma ( temp structure{ temp sampler s2D,  temp texture2D tex})
 0:38                Sequence
-0:38                  mwpe second child to first child ( temp sampler)
+0:38                  move second child to first child ( temp sampler)
 0:38                    s2D: direct index for structure ( temp sampler)
 0:38                      'aggShadow' ( temp structure{ temp sampler s2D,  temp texture2D tex})
 0:38                      Constant:
 0:38                        0 (const int)
 0:?                     's2.s2D' ( uniform sampler)
-0:38                  mwpe second child to first child ( temp texture2D)
+0:38                  move second child to first child ( temp texture2D)
 0:38                    tex: direct index for structure ( temp texture2D)
 0:38                      'aggShadow' ( temp structure{ temp sampler s2D,  temp texture2D tex})
 0:38                      Constant:
@@ -116,13 +116,13 @@ gl_FragCoord origin is upper left
 0:39          Function Call: os2Call2(struct-os2-p1-t211;vf2; ( temp 4-component vector of float)
 0:39            Comma ( temp structure{ temp sampler s2D,  temp texture2D tex})
 0:39              Sequence
-0:39                mwpe second child to first child ( temp sampler)
+0:39                move second child to first child ( temp sampler)
 0:39                  s2D: direct index for structure ( temp sampler)
 0:39                    'aggShadow' ( temp structure{ temp sampler s2D,  temp texture2D tex})
 0:39                    Constant:
 0:39                      0 (const int)
 0:?                   's2.s2D' ( uniform sampler)
-0:39                mwpe second child to first child ( temp texture2D)
+0:39                move second child to first child ( temp texture2D)
 0:39                  tex: direct index for structure ( temp texture2D)
 0:39                    'aggShadow' ( temp structure{ temp sampler s2D,  temp texture2D tex})
 0:39                    Constant:
@@ -135,7 +135,7 @@ gl_FragCoord origin is upper left
 0:35  Function Definition: main( ( temp void)
 0:35    Function Parameters: 
 0:?     Sequence
-0:35      mwpe second child to first child ( temp 4-component vector of float)
+0:35      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:35        Function Call: @main( ( temp 4-component vector of float)
 0:?   Linker Objects
@@ -226,7 +226,7 @@ gl_FragCoord origin is upper left
 0:36              Function Call: osCall1(struct-os-p11; ( temp 4-component vector of float)
 0:36                Comma ( temp structure{ temp sampler s2D})
 0:36                  Sequence
-0:36                    mwpe second child to first child ( temp sampler)
+0:36                    move second child to first child ( temp sampler)
 0:36                      s2D: direct index for structure ( temp sampler)
 0:36                        'aggShadow' ( temp structure{ temp sampler s2D})
 0:36                        Constant:
@@ -236,7 +236,7 @@ gl_FragCoord origin is upper left
 0:37              Function Call: osCall2(struct-os-p11;vf2; ( temp 4-component vector of float)
 0:37                Comma ( temp structure{ temp sampler s2D})
 0:37                  Sequence
-0:37                    mwpe second child to first child ( temp sampler)
+0:37                    move second child to first child ( temp sampler)
 0:37                      s2D: direct index for structure ( temp sampler)
 0:37                        'aggShadow' ( temp structure{ temp sampler s2D})
 0:37                        Constant:
@@ -249,13 +249,13 @@ gl_FragCoord origin is upper left
 0:38            Function Call: os2Call1(struct-os2-p1-t211; ( temp 4-component vector of float)
 0:38              Comma ( temp structure{ temp sampler s2D,  temp texture2D tex})
 0:38                Sequence
-0:38                  mwpe second child to first child ( temp sampler)
+0:38                  move second child to first child ( temp sampler)
 0:38                    s2D: direct index for structure ( temp sampler)
 0:38                      'aggShadow' ( temp structure{ temp sampler s2D,  temp texture2D tex})
 0:38                      Constant:
 0:38                        0 (const int)
 0:?                     's2.s2D' ( uniform sampler)
-0:38                  mwpe second child to first child ( temp texture2D)
+0:38                  move second child to first child ( temp texture2D)
 0:38                    tex: direct index for structure ( temp texture2D)
 0:38                      'aggShadow' ( temp structure{ temp sampler s2D,  temp texture2D tex})
 0:38                      Constant:
@@ -265,13 +265,13 @@ gl_FragCoord origin is upper left
 0:39          Function Call: os2Call2(struct-os2-p1-t211;vf2; ( temp 4-component vector of float)
 0:39            Comma ( temp structure{ temp sampler s2D,  temp texture2D tex})
 0:39              Sequence
-0:39                mwpe second child to first child ( temp sampler)
+0:39                move second child to first child ( temp sampler)
 0:39                  s2D: direct index for structure ( temp sampler)
 0:39                    'aggShadow' ( temp structure{ temp sampler s2D,  temp texture2D tex})
 0:39                    Constant:
 0:39                      0 (const int)
 0:?                   's2.s2D' ( uniform sampler)
-0:39                mwpe second child to first child ( temp texture2D)
+0:39                move second child to first child ( temp texture2D)
 0:39                  tex: direct index for structure ( temp texture2D)
 0:39                    'aggShadow' ( temp structure{ temp sampler s2D,  temp texture2D tex})
 0:39                    Constant:
@@ -284,7 +284,7 @@ gl_FragCoord origin is upper left
 0:35  Function Definition: main( ( temp void)
 0:35    Function Parameters: 
 0:?     Sequence
-0:35      mwpe second child to first child ( temp 4-component vector of float)
+0:35      move second child to first child ( temp 4-component vector of float)
 0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
 0:35        Function Call: @main( ( temp 4-component vector of float)
 0:?   Linker Objects

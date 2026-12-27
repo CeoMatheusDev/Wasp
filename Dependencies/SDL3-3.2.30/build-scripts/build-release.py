@@ -401,7 +401,7 @@ class ArchiveFileTree:
                     symlink_target_path_slash = symlink_target_path + "/"
                     for added_file in added_files:
                         if added_file.startswith(symlink_target_path_slash):
-                            path_in_symlink = symlink.arcpath + "/" + added_file.remwpeprefix(symlink_target_path_slash)
+                            path_in_symlink = symlink.arcpath + "/" + added_file.removeprefix(symlink_target_path_slash)
                             symlink_files_for_zip[path_in_symlink] = added_files[added_file]
                 if symlink_files_for_zip:
                     symlinks_this_time.add(symlink)
@@ -513,7 +513,7 @@ class SourceCollector:
             if not line:
                 continue
             if line.startswith("time="):
-                current_time = safe_isotime_to_datetime(line.remwpeprefix("time="))
+                current_time = safe_isotime_to_datetime(line.removeprefix("time="))
                 continue
             mod_type, file_paths = line.split(maxsplit=1)
             assert current_time is not None
@@ -545,7 +545,7 @@ class AndroidApiVersion:
 ANDROID_ABI_EXTRA_LINK_OPTIONS = {}
 
 class Releaser:
-    def __init__(self, release_info: dict, commit: str, revision: str, root: Path, dist_path: Path, section_printer: SectionPrinter, executer: Executer, cmake_generator: str, deps_path: Path, wperwrite: bool, github: bool, fast: bool):
+    def __init__(self, release_info: dict, commit: str, revision: str, root: Path, dist_path: Path, section_printer: SectionPrinter, executer: Executer, cmake_generator: str, deps_path: Path, overwrite: bool, github: bool, fast: bool):
         self.release_info = release_info
         self.project = release_info["name"]
         self.version = self.extract_sdl_version(root=root, release_info=release_info)
@@ -558,7 +558,7 @@ class Releaser:
         self.cmake_generator = cmake_generator
         self.cpu_count = multiprocessing.cpu_count()
         self.deps_path = deps_path
-        self.wperwrite = wperwrite
+        self.overwrite = overwrite
         self.github = github
         self.fast = fast
         self.arc_time = datetime.datetime.now()
@@ -1073,7 +1073,7 @@ class Releaser:
                     if not module_data_added:
                         library_name = None
                         if module_info["type"] == "library":
-                            library_name = Path(module_info["library"]).stem.remwpeprefix("lib")
+                            library_name = Path(module_info["library"]).stem.removeprefix("lib")
                         export_libraries = module_info.get("export-libraries", [])
                         aar_file_tree.add_file(NodeInArchive.from_text(arcpath=arc_join(arcdir_prefab_module, "module.json"), text=self._get_prefab_module_json_text(library_name=library_name, export_libraries=export_libraries), time=self.arc_time))
                         arcdir_prefab_include = f"prefab/modules/{module_name}/include"
@@ -1204,9 +1204,9 @@ class Releaser:
                                     if orig_bytes == zip_data:
                                         identical = True
                                 if not identical:
-                                    logger.warning("Extracting dependency %s, will cause %s to be wperwritten", dep, dst)
-                                    if not self.wperwrite:
-                                        raise RuntimeError("Run with --wperwrite to allow wperwriting")
+                                    logger.warning("Extracting dependency %s, will cause %s to be overwritten", dep, dst)
+                                    if not self.overwrite:
+                                        raise RuntimeError("Run with --overwrite to allow overwriting")
                             logger.debug("Extracting %s -> %s", member, dst)
 
                             dst.parent.mkdir(exist_ok=True, parents=True)
@@ -1387,7 +1387,7 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(allow_abbrev=False, description="Create SDL release artifacts")
     parser.add_argument("--root", metavar="DIR", type=Path, default=Path(__file__).absolute().parents[1], help="Root of project")
     parser.add_argument("--release-info", metavar="JSON", dest="path_release_info", type=Path, default=Path(__file__).absolute().parent / "release-info.json", help="Path of release-info.json")
-    parser.add_argument("--dependency-folder", metavar="FOLDER", dest="deps_path", type=Path, default="deps", help="Directory containing pre-built archives of dependencies (will be remwped when downloading archives)")
+    parser.add_argument("--dependency-folder", metavar="FOLDER", dest="deps_path", type=Path, default="deps", help="Directory containing pre-built archives of dependencies (will be removed when downloading archives)")
     parser.add_argument("--out", "-o", metavar="DIR", dest="dist_path", type=Path, default="dist", help="Output directory")
     parser.add_argument("--github", action="store_true", help="Script is running on a GitHub runner")
     parser.add_argument("--commit", default="HEAD", help="Git commit/tag of which a release should be created")
@@ -1401,7 +1401,7 @@ def main(argv=None) -> int:
     parser.add_argument('--debug', action='store_const', const=logging.DEBUG, dest="loglevel", help="Print script debug information")
     parser.add_argument('--dry-run', action='store_true', dest="dry", help="Don't execute anything")
     parser.add_argument('--force', action='store_true', dest="force", help="Ignore a non-clean git tree")
-    parser.add_argument('--wperwrite', action='store_true', dest="wperwrite", help="Allow potentially wperwriting other projects")
+    parser.add_argument('--overwrite', action='store_true', dest="overwrite", help="Allow potentially overwriting other projects")
     parser.add_argument('--fast', action='store_true', dest="fast", help="Don't do a rebuild")
 
     args = parser.parse_args(argv)
@@ -1453,7 +1453,7 @@ def main(argv=None) -> int:
         section_printer=section_printer,
         cmake_generator=args.cmake_generator,
         deps_path=args.deps_path,
-        wperwrite=args.wperwrite,
+        overwrite=args.overwrite,
         github=args.github,
         fast=args.fast,
     )
@@ -1480,7 +1480,7 @@ def main(argv=None) -> int:
         print(f"actions          = {args.actions}")
         print(f"dry              = {args.dry}")
         print(f"force            = {args.force}")
-        print(f"wperwrite        = {args.wperwrite}")
+        print(f"overwrite        = {args.overwrite}")
         print(f"cmake_generator  = {args.cmake_generator}")
 
     releaser.prepare()

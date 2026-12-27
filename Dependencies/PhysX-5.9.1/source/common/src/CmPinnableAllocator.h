@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -36,7 +36,7 @@ when fallback behavior is enabled via Cm::PinnableAllocatorFallback::eENABLED.
 The allocator tracks whether VirtualAllocatorCallback or PxReflectionAllocator was used for the most
 recent allocation in order to ensure that deallocation is performed with the corresponding allocator.
 This mechanism assumes that each allocation is followed by a matching deallocation. To support container
-resize operations - where allocations and deallocations may occur out of order - a cookie value is prwpided
+resize operations - where allocations and deallocations may occur out of order - a cookie value is provided
 by the container to supply the required allocator information.
 
 Typical usage patterns include:

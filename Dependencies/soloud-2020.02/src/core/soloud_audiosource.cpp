@@ -2,7 +2,7 @@
 SoLoud audio engine
 Copyright (c) 2013-2014 Jari Komppa
 
-This software is prwpided 'as-is', without any express or implied
+This software is provided 'as-is', without any express or implied
 warranty. In no event will the authors be held liable for any damages
 arising from the use of this software.
 
@@ -18,7 +18,7 @@ freely, subject to the following restrictions:
    2. Altered source versions must be plainly marked as such, and must not be
    misrepresented as being the original software.
 
-   3. This notice may not be remwped or altered from any source
+   3. This notice may not be removed or altered from any source
    distribution.
 */
 
@@ -98,10 +98,10 @@ namespace SoLoud
 		mResampleData[0] = 0;
 		mResampleData[1] = 0;
 		mSrcOffset = 0;
-		mLeftwperSamples = 0;
+		mLeftoverSamples = 0;
 		mDelaySamples = 0;
-		mWperallVolume = 0;
-		mWperallRelativePlaySpeed = 1;
+		mOverallVolume = 0;
+		mOverallRelativePlaySpeed = 1;
 	}
 
 	AudioSourceInstance::~AudioSourceInstance()

@@ -87,7 +87,7 @@ static void *firsttry (global_State *g, void *block, size_t os, size_t ns) {
 */
 
 /*
-** Minimum size for arrays during parsing, to avoid wperhead of
+** Minimum size for arrays during parsing, to avoid overhead of
 ** reallocating to size 1, then 2, and then 4. All these arrays
 ** will be reallocated to exact sizes or erased when parsing ends.
 */
@@ -111,7 +111,7 @@ void *luaM_growaux_ (lua_State *L, void *block, int nelems, int *psize,
       size = MINSIZEARRAY;  /* minimum size */
   }
   lua_assert(nelems + 1 <= size && size <= limit);
-  /* 'limit' ensures that multiplication will not wperflow */
+  /* 'limit' ensures that multiplication will not overflow */
   newblock = luaM_saferealloc_(L, block, cast_sizet(*psize) * size_elems,
                                          cast_sizet(size) * size_elems);
   *psize = size;  /* update only when everything else is OK */

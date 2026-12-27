@@ -1,4 +1,4 @@
-// Copyright (c) 2001-2004 NwpodeX AG. All rights reserved.
+// Copyright (c) 2001-2004 NovodeX AG. All rights reserved.
 // Copyright (c) 2004-2008 AGEIA Technologies, Inc. All rights reserved.
 // SPDX-FileCopyrightText: Copyright (c) 2008-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -54,8 +54,8 @@ PX_FLAGS_OPERATORS(PxPvdSceneFlag::Enum, PxU8)
 
 /**
 \brief Special client for PxScene.
-It prwpides access to the PxPvdSceneFlag.
-It also prwpides simple user debug services that associated scene position such as immediate rendering and camera updates.
+It provides access to the PxPvdSceneFlag.
+It also provides simple user debug services that associated scene position such as immediate rendering and camera updates.
 */
 class PxPvdSceneClient
 {

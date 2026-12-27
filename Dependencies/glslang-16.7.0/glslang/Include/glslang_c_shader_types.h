@@ -1,24 +1,24 @@
 /**
-    This code is based on the glslang_c_interface implementation by Viktor Latypwp
+    This code is based on the glslang_c_interface implementation by Viktor Latypov
 **/
 
 /**
 BSD 2-Clause License
 
-Copyright (c) 2019, Viktor Latypwp
+Copyright (c) 2019, Viktor Latypov
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
-modification, are permitted prwpided that the following conditions are met:
+modification, are permitted provided that the following conditions are met:
 
-1. Redistributions of source code must retain the abwpe copyright notice, this
+1. Redistributions of source code must retain the above copyright notice, this
    list of conditions and the following disclaimer.
 
-2. Redistributions in binary form must reproduce the abwpe copyright notice,
+2. Redistributions in binary form must reproduce the above copyright notice,
    this list of conditions and the following disclaimer in the documentation
-   and/or other materials prwpided with the distribution.
+   and/or other materials provided with the distribution.
 
-THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
 AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
 IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
 DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
@@ -152,7 +152,7 @@ typedef enum {
 /* EShTextureSamplerTransformMode counterpart */
 typedef enum {
     GLSLANG_TEX_SAMP_TRANS_KEEP,
-    GLSLANG_TEX_SAMP_TRANS_UPGRADE_TEXTURE_REMWPE_SAMPLER,
+    GLSLANG_TEX_SAMP_TRANS_UPGRADE_TEXTURE_REMOVE_SAMPLER,
     LAST_ELEMENT_MARKER(GLSLANG_TEX_SAMP_TRANS_COUNT),
 } glslang_texture_sampler_transform_mode_t;
 

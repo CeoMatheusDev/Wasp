@@ -566,7 +566,7 @@
 
 #ifdef FT_CONFIG_OPTION_INCREMENTAL
 
-    /* Incremental fonts can optionally wperride the metrics. */
+    /* Incremental fonts can optionally override the metrics. */
     if ( !error                                                               &&
          face->root.internal->incremental_interface                           &&
          face->root.internal->incremental_interface->funcs->get_glyph_metrics )

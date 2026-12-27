@@ -8,22 +8,22 @@
 // All rights reserved.
 //
 // Redistribution and use in source and binary forms, with or without
-// modification, are permitted prwpided that the following conditions
+// modification, are permitted provided that the following conditions
 // are met:
 //
-//    Redistributions of source code must retain the abwpe copyright
+//    Redistributions of source code must retain the above copyright
 //    notice, this list of conditions and the following disclaimer.
 //
-//    Redistributions in binary form must reproduce the abwpe
+//    Redistributions in binary form must reproduce the above
 //    copyright notice, this list of conditions and the following
-//    disclaimer in the documentation and/or other materials prwpided
+//    disclaimer in the documentation and/or other materials provided
 //    with the distribution.
 //
 //    Neither the name of 3Dlabs Inc. Ltd. nor the names of its
 //    contributors may be used to endorse or promote products derived
 //    from this software without specific prior written permission.
 //
-// THIS SOFTWARE IS PRWPIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
 // "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
 // LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
 // FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
@@ -51,7 +51,7 @@ subject to these terms, NVIDIA grants you a personal, non-exclusive
 license, under NVIDIA's copyrights in this original NVIDIA software (the
 "NVIDIA Software"), to use, reproduce, modify and redistribute the
 NVIDIA Software, with or without modifications, in source and/or binary
-forms; prwpided that if you redistribute the NVIDIA Software, you must
+forms; provided that if you redistribute the NVIDIA Software, you must
 retain the copyright notice of NVIDIA, this notice and the following
 text and disclaimers in all such redistributions of the NVIDIA Software.
 Neither the name, trademarks, service marks nor logos of NVIDIA
@@ -63,7 +63,7 @@ limited to any patent rights that may be infringed by your derivative
 works or by other works in which the NVIDIA Software may be
 incorporated. No hardware is licensed hereunder.
 
-THE NVIDIA SOFTWARE IS BEING PRWPIDED ON AN "AS IS" BASIS, WITHOUT
+THE NVIDIA SOFTWARE IS BEING PROVIDED ON AN "AS IS" BASIS, WITHOUT
 WARRANTIES OR CONDITIONS OF ANY KIND, EITHER EXPRESS OR IMPLIED,
 INCLUDING WITHOUT LIMITATION, WARRANTIES OR CONDITIONS OF TITLE,
 NON-INFRINGEMENT, MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, OR
@@ -354,7 +354,7 @@ int TPpContext::lFloatConst(int len, int ch, TPpToken* ppToken)
     } else
         ungetChar();
 
-    // Patch up the name and length for wperflow
+    // Patch up the name and length for overflow
 
     if (len > MaxTokenLength) {
         len = MaxTokenLength;
@@ -375,7 +375,7 @@ int TPpContext::lFloatConst(int len, int ch, TPpToken* ppToken)
         // slow path
         ppToken->dval = 0.0;
 
-        // remwpe suffix
+        // remove suffix
         TString numstr(ppToken->name);
         if (numstr.back() == 'f' || numstr.back() == 'F')
             numstr.pop_back();
@@ -389,11 +389,11 @@ int TPpContext::lFloatConst(int len, int ch, TPpToken* ppToken)
         strtodStream.str(numstr.c_str());
         strtodStream >> ppToken->dval;
         if (strtodStream.fail()) {
-            // Assume failure combined with a large exponent was wperflow, in
+            // Assume failure combined with a large exponent was overflow, in
             // an attempt to set INF.
             if (!negativeExponent && exponent + numWholeNumberDigits > 300)
                 ppToken->i64val = 0x7ff0000000000000; // +Infinity
-            // Assume failure combined with a small exponent was wperflow.
+            // Assume failure combined with a small exponent was overflow.
             if (negativeExponent && exponent + numWholeNumberDigits > 300)
                 ppToken->dval = 0.0;
             // Unknown reason for failure. Theory is that either
@@ -474,7 +474,7 @@ int TPpContext::characterLiteral(TPpToken* ppToken)
         default:
             // This catches '\'', '\"', '\?', etc.
             // Also, things like '\C' mean the same thing as 'C'
-            // (after the abwpe cases are filtered out).
+            // (after the above cases are filtered out).
             ppToken->ival = ch;
             break;
         }
@@ -577,7 +577,7 @@ int TPpContext::tStringInput::scan(TPpToken* ppToken)
                      (ch >= '0' && ch <= '9') ||
                      ch == '_');
 
-            // line continuation with no token before or after makes len == 0, and need to start wper skipping white space, etc.
+            // line continuation with no token before or after makes len == 0, and need to start over skipping white space, etc.
             if (len == 0)
                 continue;
 
@@ -797,7 +797,7 @@ int TPpContext::tStringInput::scan(TPpToken* ppToken)
                 bool isUnsigned = false;
                 bool isInt64 = false;
                 bool isInt16 = false;
-                bool octalWperflow = false;
+                bool octalOverflow = false;
                 bool nonOctal = false;
                 ival = 0;
 
@@ -813,7 +813,7 @@ int TPpContext::tStringInput::scan(TPpToken* ppToken)
                         ii = ch - '0';
                         ival = (ival << 3) | ii;
                     } else
-                        octalWperflow = true;
+                        octalOverflow = true;
                     ch = getch();
                 }
 
@@ -872,9 +872,9 @@ int TPpContext::tStringInput::scan(TPpToken* ppToken)
                 ppToken->name[len] = '\0';
 
                 if (!isInt64 && ival > 0xffffffffu)
-                    octalWperflow = true;
+                    octalOverflow = true;
 
-                if (octalWperflow)
+                if (octalOverflow)
                     pp->parseContext.ppError(ppToken->loc, "octal literal too big", "", "");
 
                 if (isInt64 && pp->parseContext.intermediate.getSource() == EShSourceGlsl) {
@@ -967,14 +967,14 @@ int TPpContext::tStringInput::scan(TPpToken* ppToken)
                 const unsigned short remainderMaxInt16 = 0xFFFFu - 10 * oneTenthMaxInt16;
                 for (int i = 0; i < numericLen; i++) {
                     ch = ppToken->name[i] - '0';
-                    bool wperflow = false;
+                    bool overflow = false;
                     if (isInt64)
-                        wperflow = (ival > oneTenthMaxInt64 || (ival == oneTenthMaxInt64 && (unsigned long long)ch > remainderMaxInt64));
+                        overflow = (ival > oneTenthMaxInt64 || (ival == oneTenthMaxInt64 && (unsigned long long)ch > remainderMaxInt64));
                     else if (isInt16)
-                        wperflow = (ival > oneTenthMaxInt16 || (ival == oneTenthMaxInt16 && (unsigned short)ch > remainderMaxInt16));
+                        overflow = (ival > oneTenthMaxInt16 || (ival == oneTenthMaxInt16 && (unsigned short)ch > remainderMaxInt16));
                     else
-                        wperflow = (ival > oneTenthMaxInt || (ival == oneTenthMaxInt && (unsigned)ch > remainderMaxInt));
-                    if (wperflow) {
+                        overflow = (ival > oneTenthMaxInt || (ival == oneTenthMaxInt && (unsigned)ch > remainderMaxInt));
+                    if (overflow) {
                         pp->parseContext.ppError(ppToken->loc, "numeric literal too big", "", "");
                         ival = 0xFFFFFFFFFFFFFFFFull;
                         break;
@@ -1415,7 +1415,7 @@ int TPpContext::tokenPaste(int token, TPpToken& ppToken)
         token = scanToken(&pastedPpToken);
         assert(token == PpAtomPaste);
 
-        // This cwpers end of macro expansion
+        // This covers end of macro expansion
         if (endOfReplacementList()) {
             // this should be unreachable, incomplete #/## sequences are caught at macro parsing time.
             parseContext.ppError(ppToken.loc, "unexpected location; end of replacement list", "##", "");
@@ -1431,7 +1431,7 @@ int TPpContext::tokenPaste(int token, TPpToken& ppToken)
         do {
             token = scanToken(&pastedPpToken);
 
-            // This cwpers end of argument expansion
+            // This covers end of argument expansion
             if (token == tMarkerInput::marker) {
                 parseContext.ppError(ppToken.loc, "unexpected location; end of argument", "##", "");
                 return resultToken;
