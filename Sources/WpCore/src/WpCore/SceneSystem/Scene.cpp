@@ -118,16 +118,71 @@ void WpCore::SceneSystem::Scene::AddDefaultAtmosphere()
 
 void WpCore::SceneSystem::Scene::Play()
 {
+	if (m_isPlaying)
+	{
+		return;
+	}
+
 	m_isPlaying = true;
+	m_paused = false;
 
 	/* Wake up actors to allow them to react to OnEnable, OnDisable and OnDestroy, */
-	std::for_each(m_actors.begin(), m_actors.end(), [](ECS::Actor * p_element) { p_element->SetSleeping(false); });
-
 	/* Iterate over a copy to prevent iterator invalidation if CreateActor is called during callbacks */
 	auto actors = m_actors;
-	std::for_each(actors.begin(), actors.end(), [](ECS::Actor * p_element) { if (p_element->IsActive()) p_element->OnAwake(); });
-	std::for_each(actors.begin(), actors.end(), [](ECS::Actor * p_element) { if (p_element->IsActive()) p_element->OnEnable(); });
-	std::for_each(actors.begin(), actors.end(), [](ECS::Actor * p_element) { if (p_element->IsActive()) p_element->OnStart(); });
+
+	for (auto* actor : actors)
+	{
+		if (actor && actor->IsAlive())
+		{
+			actor->SetSleeping(false);
+		}
+	}
+
+	std::for_each(actors.begin(), actors.end(), [](ECS::Actor * p_element) { if (p_element && p_element->IsAlive() && p_element->IsActive()) p_element->OnAwake(); });
+	std::for_each(actors.begin(), actors.end(), [](ECS::Actor * p_element) { if (p_element && p_element->IsAlive() && p_element->IsActive()) p_element->OnEnable(); });
+	std::for_each(actors.begin(), actors.end(), [](ECS::Actor * p_element) { if (p_element && p_element->IsAlive() && p_element->IsActive()) p_element->OnStart(); });
+}
+
+void WpCore::SceneSystem::Scene::Stop()
+{
+	if (!m_isPlaying && !m_paused)
+	{
+		return;
+	}
+
+	m_isPlaying = false;
+	m_paused = false;
+
+	/* Actors are not deleted: leaving play mode restores the scene the host authored. The
+	 * lifecycle has to be closed properly though, disable before sleeping, so the next
+	 * Play() can enable them again */
+	auto actors = m_actors;
+
+	for (auto* actor : actors)
+	{
+		if (actor && actor->IsAlive())
+		{
+			actor->OnDisable();
+		}
+	}
+
+	for (auto* actor : actors)
+	{
+		if (actor && actor->IsAlive())
+		{
+			actor->SetSleeping(true);
+		}
+	}
+}
+
+void WpCore::SceneSystem::Scene::Pause()
+{
+	m_paused = m_isPlaying;
+}
+
+void WpCore::SceneSystem::Scene::Resume()
+{
+	m_paused = false;
 }
 
 bool WpCore::SceneSystem::Scene::IsPlaying() const
@@ -135,9 +190,21 @@ bool WpCore::SceneSystem::Scene::IsPlaying() const
 	return m_isPlaying;
 }
 
+bool WpCore::SceneSystem::Scene::IsPaused() const
+{
+	return m_paused;
+}
+
 void WpCore::SceneSystem::Scene::Update(float p_deltaTime)
 {
 	ZoneScoped;
+
+	/* A paused scene does not tick, and neither does one that was never played: the host
+	 * decides when the scene is running (Play/Stop/Pause), the dispatches only obey */
+	if (!m_isPlaying || m_paused)
+	{
+		return;
+	}
 
 	/* Iterating a copy keeps the loop valid if a callback creates an actor; actors marked
 	 * for destruction are skipped so the ones already on their way out do not get one more
@@ -156,6 +223,13 @@ void WpCore::SceneSystem::Scene::FixedUpdate(float p_deltaTime)
 {
 	ZoneScoped;
 
+	/* A paused scene does not tick, and neither does one that was never played: the host
+	 * decides when the scene is running (Play/Stop/Pause), the dispatches only obey */
+	if (!m_isPlaying || m_paused)
+	{
+		return;
+	}
+
 	/* Iterating a copy keeps the loop valid if a callback creates an actor; actors marked
 	 * for destruction are skipped so the ones already on their way out do not get one more
 	 * tick than the frame they were destroyed in */
@@ -172,6 +246,13 @@ void WpCore::SceneSystem::Scene::FixedUpdate(float p_deltaTime)
 void WpCore::SceneSystem::Scene::LateUpdate(float p_deltaTime)
 {
 	ZoneScoped;
+
+	/* A paused scene does not tick, and neither does one that was never played: the host
+	 * decides when the scene is running (Play/Stop/Pause), the dispatches only obey */
+	if (!m_isPlaying || m_paused)
+	{
+		return;
+	}
 
 	/* Iterating a copy keeps the loop valid if a callback creates an actor; actors marked
 	 * for destruction are skipped so the ones already on their way out do not get one more

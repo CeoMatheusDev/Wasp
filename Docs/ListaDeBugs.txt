@@ -1583,7 +1583,62 @@ servidor grafico: nao houve medicao de desempenho.
      continua estavel (o GC so percorre a lista).
 
 ============================================================
-23. COMANDOS DE BUILD USADOS NESTE AMBIENTE
+23. ESTADO DE PLAY DA CENA (ESTA SESSAO)
+============================================================
+
+23.1. O que estava errado / faltando
+- Scene tinha Play() e IsPlaying(), mas NENHUM Stop() nem Pause(): a
+  unica forma de sair do play era destruir a cena. Quem hospedasse a
+  cena fora do editor (um jogo com menu, uma ferramenta) nao conseguia
+  desliga-la nem congela-la.
+- Nada impedia o dispatch de frame de rodar numa cena que nunca deu
+  play: Scene::Update/FixedUpdate/LateUpdate iteravam sempre.
+- Play() chamado duas vezes refazia o SetSleeping(false) e a cadeia de
+  OnEnable em todos os actors (OnAwake/OnStart ja nao repetiam por
+  causa das flags).
+- No editor: StartPlaying() usava GetCurrentScene() sem null-check
+  (crash se nao houver cena), o snapshot era tirado DEPOIS de
+  PlayEvent.Invoke() (um listener que mexesse na cena entrava no
+  snapshot e era descartado no Stop), e StopPlaying() tambem
+  desreferenciava a cena sem checar.
+- Correcao de uma afirmacao errada do relatorio anterior: o play mode
+  do editor NAO era destrutivo. O snapshot em XML + LoadSceneFromMemory
+  no Stop ja existia desde antes; o que faltava era o estado de play no
+  proprio Scene.
+
+23.2. Implementado
+- Scene::Stop(): sai do play sem deletar nada - OnDisable em todos os
+  actors vivos e depois SetSleeping(true), para que um Play() novo
+  reabilite (OnEnable pareado; OnAwake/OnStart continuam uma vez por
+  instancia de componente, documentado).
+- Scene::Pause()/Resume()/IsPaused(): m_paused novo; Update,
+  FixedUpdate e LateUpdate retornam cedo quando !IsPlaying || IsPaused.
+- Scene::Play(): idempotente (return se ja esta tocando) e ignora
+  actors mortos ao acordar.
+- Editor: StartPlaying/StopPlaying com null-check, snapshot antes do
+  PlayEvent, PauseGame -> Scene::Pause(), retomada -> Scene::Resume(),
+  NextFrame -> Resume() (o passo de um frame simula de verdade e o
+  Editor::UpdatePlayMode pausa de novo no fim).
+- Docs: RuntimeSystems.md secao "Play state"; Scene.h documentado.
+
+23.3. Verificacao
+- Scripts/check_syntax.sh: Scene.cpp, SceneManager.cpp, EditorActions.cpp,
+  Editor.cpp, Game.cpp - 0 erros (warnings pre-existentes em
+  EditorActions).
+- Falta, no editor:
+  1. F5 play -> F5/pause -> retomar: atores continuam de onde pararam,
+     OnEnable roda de novo ao retomar;
+  2. pause -> passo a passo (frame by frame): cada passo simula UM
+     frame (fisica inclusa) e volta a pausar;
+  3. ESC/stop: cena volta ao estado autorado (snapshot), inspector
+     volta focado no mesmo actor;
+  4. tool/script que mexe na cena antes do play: o snapshot tem o
+     estado anterior ao PlayEvent;
+  5. no jogo (WpGame): Play() chamado no load; Update/FixedUpdate/
+     LateUpdate nao rodam se a cena nao esta tocando.
+
+============================================================
+24. COMANDOS DE BUILD USADOS NESTE AMBIENTE
 ============================================================
 
 # Gerar projetos (se necessario)
@@ -1601,7 +1656,7 @@ Observacao: o CPATH apontava para os headers X11 extraidos localmente em
 /tmp/opencode/sysroot porque os pacotes -devel do sistema nao estavam instalados.
 Em uma maquina com os pacotes instalados, o CPATH nao e necessario.
 
-Checagem sem build completo (usada nas secoes 21 e 22):
+Checagem sem build completo (usada nas secoes 21, 22 e 23):
 
   Scripts/check_syntax.sh                                   # tudo em Sources
   Scripts/check_syntax.sh Sources/WpCore/src/WpCore/ECS    # um diretorio

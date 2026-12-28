@@ -58,6 +58,15 @@ Each serialized component carries an `enabled` flag next to its type, so a compo
 - **`GetParentID()` reads the live parent** and falls back to the stored value only when there is none. The stored ID is therefore just what the file said; it cannot go stale when an ID is reassigned after the attach (clone, editor duplication).
 - **Read children through `GetChildren()` const or `GetChildrenCount()`.** The mutable overload still exists for the editor, but inserting or dropping entries there desynchronizes the two sides of the link that `SetParent`/`DetachFromParent` maintain.
 
+### Play state
+
+A scene knows whether it is running, and that state belongs to the scene rather than to the host that drives it.
+
+- `Scene::Play()` wakes every live actor and runs `OnAwake`/`OnEnable`/`OnStart` on the active ones. Calling it twice does nothing.
+- `Scene::Pause()` / `Resume()` / `IsPaused()` freeze the per frame dispatches: `Update`, `FixedUpdate` and `LateUpdate` return immediately while paused, so callbacks, physics and audio stay in the same state whichever host is running the frame. A frame-by-frame editor step resumes the scene for exactly the frame it simulates.
+- `Scene::Stop()` leaves play mode without deleting anything: every live actor is disabled (`OnDisable`) and put back to sleep, so the scene content is what it was before `Play()`. `OnAwake`/`OnStart` are once per component *instance*, so playing the same scene again re-runs the `OnEnable`/`OnDisable` pair but not Awake/Start — that is why the editor restores the authored state by reloading its own snapshot instead of relying on `Stop`.
+- The dispatches also refuse to run when the scene was never played, so a tool that just builds a scene cannot tick it by accident.
+
 ### Destruction
 
 There is a single destruction route, and it is deferred.

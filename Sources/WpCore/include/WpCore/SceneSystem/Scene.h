@@ -86,14 +86,43 @@ namespace WpCore::SceneSystem
 		void AddDefaultAtmosphere();
 
 		/**
-		* Play the scene
+		* Enters play mode: wakes every actor and runs OnAwake, OnEnable and OnStart on the
+		* active ones. Calling it on a scene that is already playing does nothing.
 		*/
 		void Play();
+
+		/**
+		* Leaves play mode without deleting anything: every live actor is disabled (OnDisable)
+		* and put back to sleep, so its content is exactly what the scene had before Play().
+		*
+		* Awake and Start are once per component, per instance: playing the scene again runs
+		* OnEnable again (paired with the OnDisable that Stop() produced) but not OnAwake and
+		* OnStart. A host that wants the authored state back, components included, has to
+		* reload the scene (what the editor does on Stop, from its own snapshot).
+		*/
+		void Stop();
+
+		/**
+		* Freezes the per frame dispatches (Update, FixedUpdate, LateUpdate) without leaving
+		* play mode. Doing it at scene level keeps physics, audio and the callbacks in the same
+		* state, no matter which host drives the frame.
+		*/
+		void Pause();
+
+		/**
+		* Resumes the per frame dispatches after Pause()
+		*/
+		void Resume();
 
 		/**
 		* Returns true if the scene is playing
 		*/
 		bool IsPlaying() const;
+
+		/**
+		* Returns true if the scene is playing but paused
+		*/
+		bool IsPaused() const;
 
 		/**
 		* Update every actors
@@ -287,6 +316,7 @@ namespace WpCore::SceneSystem
 
 		int64_t m_availableID = 1;
 		bool m_isPlaying = false;
+		bool m_paused = false;
 		bool m_batchActorCreation = false;
 		std::vector<ECS::Actor*> m_actors;
 

@@ -968,23 +968,41 @@ void WpEditor::Core::EditorActions::StartPlaying()
 {
 	if (m_editorMode == EEditorMode::EDIT)
 	{
+		auto* currentScene = m_context.sceneManager.GetCurrentScene();
+
+		if (!currentScene)
+		{
+			return;
+		}
+
 		m_context.scriptEngine->Reload();
 		EDITOR_PANEL(Panels::Inspector, "Inspector").Refresh();
 
 		if (m_context.scriptEngine->IsOk())
 		{
-			PlayEvent.Invoke();
+			/* Snapshot of the authored scene, taken BEFORE anything reacts to PlayEvent:
+			 * stopping play reloads it, so everything that happened during play (moved
+			 * actors, spawned actors, edited components, run behaviours) is discarded */
 			m_sceneBackup = std::make_unique<tinyxml2::XMLDocument>();
 			tinyxml2::XMLNode* node = m_sceneBackup->NewElement("root");
 			m_sceneBackup->InsertFirstChild(node);
-			m_context.sceneManager.GetCurrentScene()->OnSerialize(*m_sceneBackup, node);
+			currentScene->OnSerialize(*m_sceneBackup, node);
+
+			PlayEvent.Invoke();
+
 			m_panelsManager.GetPanelAs<WpEditor::Panels::GameView>("Game View").Focus();
-			m_context.sceneManager.GetCurrentScene()->Play();
+			currentScene->Play();
 			SetEditorMode(EEditorMode::PLAY);
 		}
 	}
 	else
 	{
+		/* Coming back from PAUSE: the scene was paused, not reloaded */
+		if (auto* currentScene = m_context.sceneManager.GetCurrentScene())
+		{
+			currentScene->Resume();
+		}
+
 		m_context.audioEngine->Unsuspend();
 		SetEditorMode(EEditorMode::PLAY);
 	}
@@ -992,6 +1010,13 @@ void WpEditor::Core::EditorActions::StartPlaying()
 
 void WpEditor::Core::EditorActions::PauseGame()
 {
+	/* Paused at the scene level too: the editor stops driving the frame in PAUSE mode, but
+	 * the scene state has to say the same thing for anything else that reads it */
+	if (auto* currentScene = m_context.sceneManager.GetCurrentScene())
+	{
+		currentScene->Pause();
+	}
+
 	SetEditorMode(EEditorMode::PAUSE);
 	m_context.audioEngine->Suspend();
 }
@@ -1012,20 +1037,38 @@ void WpEditor::Core::EditorActions::StopPlaying()
 
 		WPASSERT(m_sceneBackup.operator bool(), "No scene backup to restore");
 
+		if (!m_sceneBackup)
+		{
+			return;
+		}
+
 		m_context.sceneManager.LoadSceneFromMemory(*m_sceneBackup);
 		if (loadedFromDisk)
 			m_context.sceneManager.StoreCurrentSceneSourcePath(sceneSourcePath); // To bo able to save or reload the scene whereas the scene is loaded from memory (Supposed to have no path)
 		m_sceneBackup.reset();
 		EDITOR_PANEL(Panels::SceneView, "Scene View").Focus();
-		if (auto actorInstance = m_context.sceneManager.GetCurrentScene()->FindActorByID(focusedActorID))
-			EDITOR_PANEL(Panels::Inspector, "Inspector").FocusActor(*actorInstance);
+
+		if (auto* currentScene = m_context.sceneManager.GetCurrentScene())
+		{
+			if (auto actorInstance = currentScene->FindActorByID(focusedActorID))
+				EDITOR_PANEL(Panels::Inspector, "Inspector").FocusActor(*actorInstance);
+		}
 	}
 }
 
 void WpEditor::Core::EditorActions::NextFrame()
 {
 	if (m_editorMode == EEditorMode::PLAY || m_editorMode == EEditorMode::PAUSE)
+	{
+		/* The paused scene has to be resumed for the frame that is about to be simulated;
+		 * Editor::UpdatePlayMode pauses it again when the frame is over */
+		if (auto* currentScene = m_context.sceneManager.GetCurrentScene())
+		{
+			currentScene->Resume();
+		}
+
 		SetEditorMode(EEditorMode::FRAME_BY_FRAME);
+	}
 }
 
 void WpEditor::Core::EditorActions::SetGizmoOperation(WpEditor::Core::EGizmoOperation p_operation)
