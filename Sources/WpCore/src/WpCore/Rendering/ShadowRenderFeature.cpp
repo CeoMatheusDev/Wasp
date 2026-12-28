@@ -11,8 +11,6 @@
 #include <WpDebug/Logger.h>
 #include <WpRendering/Features/LightingRenderFeature.h>
 
-constexpr uint8_t kMaxShadowMaps = 1;
-
 WpCore::Rendering::ShadowRenderFeature::ShadowRenderFeature(
 	WpRendering::Core::CompositeRenderer& p_renderer,
 	WpRendering::Features::EFeatureExecutionPolicy p_executionPolicy
@@ -37,33 +35,25 @@ void WpCore::Rendering::ShadowRenderFeature::OnBeforeDraw(WpRendering::Data::Pip
 
 	auto& lightDescriptor = m_renderer.GetDescriptor<WpRendering::Features::LightingRenderFeature::LightingDescriptor>();
 
-	uint8_t lightIndex = 0;
+	/* The same light the shadow pass rendered and the one flagged as a shadow caster
+	 * in the light SSBO. Picking it here with a rule of its own is exactly how the
+	 * material ended up sampling a map that belonged to another light. */
+	const auto shadowMapOwner = WpRendering::Features::FindShadowMapOwner(lightDescriptor.lights);
 
-	for (auto lightReference : lightDescriptor.lights)
+	if (!shadowMapOwner)
 	{
-		const auto& light = lightReference.get();
-
-		if (!light.castShadows) continue;
-
-		if (lightIndex >= kMaxShadowMaps)
-		{
-			WPLOG_WARNING("ShadowRenderFeature does not support more than one shadow casting directional light at the moment");
-			continue;
-		}
-
-		if (light.type == WpRendering::Settings::ELightType::DIRECTIONAL)
-		{
-			WPASSERT(light.IsSetupForShadowRendering(), "This light isn't setup for shadow rendering");
-
-			const auto shadowTex = light.shadowBuffer->GetAttachment<WpRendering::Graphics::Texture>(
-				WpRendering::Types::EFramebufferAttachment::DEPTH
-			);
-
-			material.SetProperty("_ShadowMap", shadowTex, true);
-			material.SetProperty("_LightSpaceMatrix", light.lightSpaceMatrix.value(), true);
-
-			++lightIndex;
-		}
+		return;
 	}
+
+	auto& light = shadowMapOwner.value();
+
+	WPASSERT(light.IsSetupForShadowRendering(), "This light isn't setup for shadow rendering");
+
+	const auto shadowTex = light.shadowBuffer->GetAttachment<WpRendering::Graphics::Texture>(
+		WpRendering::Types::EFramebufferAttachment::DEPTH
+	);
+
+	material.SetProperty("_ShadowMap", shadowTex, true);
+	material.SetProperty("_LightSpaceMatrix", light.lightSpaceMatrix.value(), true);
 }
 

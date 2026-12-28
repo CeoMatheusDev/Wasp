@@ -13,6 +13,7 @@
 #include <WpTools/Eventing/Event.h>
 
 #include <WpWindowing/Context/Device.h>
+#include <WpWindowing/Inputs/TouchFinger.h>
 #include <WpWindowing/Cursor/ECursorShape.h>
 #include <WpWindowing/Cursor/ECursorMode.h>
 #include <WpWindowing/Settings/WindowSettings.h>
@@ -37,6 +38,14 @@ namespace WpWindowing
 		WpTools::Eventing::Event<int> MouseButtonPressedEvent;
 		WpTools::Eventing::Event<int> MouseButtonReleasedEvent;
 		WpTools::Eventing::Event<double, double> MouseScrollEvent;
+
+		/* Touch events (sent as WpWindowing::Inputs::TouchFinger: id, normalized
+		 * position, movement and pressure). SDL only reports a window for them when
+		 * the touch happens over it. */
+		WpTools::Eventing::Event<Inputs::TouchFinger> TouchDownEvent;
+		WpTools::Eventing::Event<Inputs::TouchFinger> TouchMotionEvent;
+		WpTools::Eventing::Event<Inputs::TouchFinger> TouchUpEvent;
+		WpTools::Eventing::Event<Inputs::TouchFinger> TouchCanceledEvent;
 
 		/* Window events */
 		WpTools::Eventing::Event<uint16_t, uint16_t> ResizeEvent;

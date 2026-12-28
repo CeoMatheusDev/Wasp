@@ -11,6 +11,7 @@
 #include <WpCore/SceneSystem/PrefabOperations.h>
 #include <WpCore/Scripting/ScriptEngine.h>
 #include <WpDebug/Assertion.h>
+#include <WpDebug/Logger.h>
 #include <WpEditor/Core/Context.h>
 #include <WpEditor/Utils/FileSystem.h>
 #include <WpEditor/Utils/ProjectManagement.h>
@@ -109,6 +110,27 @@ WpEditor::Core::Context::Context(const std::filesystem::path& p_projectFolder) :
 	const auto fallbackWindowIconPath = engineAssetsPath / "Textures" / "WaspEngine.png";
 	window->SetIcon(fallbackWindowIconPath.string());
 	inputManager = std::make_unique<WpWindowing::Inputs::InputManager>(*window);
+	inputActionMap = std::make_unique<WpWindowing::Inputs::InputActionMap>(*inputManager);
+
+	/* Controls can be declared in Data/User/Input.ini (see InputMapFormat for
+	 * the format). The file is optional: without it the game runs with the
+	 * actions the code/scripts bind, and a bad line only costs that line */
+	const auto inputMapPath = std::filesystem::current_path() / "Data" / "User" / "Input.ini";
+	if (std::filesystem::exists(inputMapPath))
+	{
+		const auto inputMapReport = inputActionMap->LoadFromFile(inputMapPath.string());
+
+		for (const auto& issue : inputMapReport.issues)
+			WPLOG_WARNING("Input map " + inputMapPath.string() + ": " + issue);
+
+		if (inputMapReport.success)
+			WPLOG_INFO(
+				"Input map loaded from " + inputMapPath.string() + " (" + std::to_string(inputMapReport.actions)
+				+ " action(s), " + std::to_string(inputMapReport.bindings) + " binding(s))"
+			);
+		else
+			WPLOG_ERROR("Input map " + inputMapPath.string() + " was ignored (see the warnings above)");
+	}
 	window->MakeCurrentContext();
 	device->SetVsync(true);
 
@@ -116,6 +138,9 @@ WpEditor::Core::Context::Context(const std::filesystem::path& p_projectFolder) :
 	WpRendering::Settings::DriverSettings driverSettings;
 	driverSettings.debugMode = true;
 	driverSettings.window = window.get();
+	/* Pipelines compiled at runtime are cached on disk, so the next startup
+	 * does not pay for them again (the blob is validated by the driver) */
+	driverSettings.pipelineCachePath = WpEditor::Utils::FileSystem::kPipelineCacheFilePath.string();
 	driver = std::make_unique<WpRendering::Context::Driver>(driverSettings);
 
 	std::filesystem::create_directories(Utils::FileSystem::kEditorDataPath);
@@ -206,6 +231,7 @@ WpEditor::Core::Context::Context(const std::filesystem::path& p_projectFolder) :
 	ServiceLocator::Provide<MaterialManager>(materialManager);
 	ServiceLocator::Provide<SoundManager>(soundManager);
 	ServiceLocator::Provide<WpWindowing::Inputs::InputManager>(*inputManager);
+	ServiceLocator::Provide<WpWindowing::Inputs::InputActionMap>(*inputActionMap);
 	ServiceLocator::Provide<WpWindowing::Window>(*window);
 	ServiceLocator::Provide<WpCore::SceneSystem::SceneManager>(sceneManager);
 	ServiceLocator::Provide<WpAudio::Core::AudioEngine>(*audioEngine);

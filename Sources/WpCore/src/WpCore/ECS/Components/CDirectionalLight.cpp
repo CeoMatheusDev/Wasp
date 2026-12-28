@@ -81,10 +81,16 @@ void WpCore::ECS::Components::CDirectionalLight::OnSerialize(tinyxml2::XMLDocume
 void WpCore::ECS::Components::CDirectionalLight::OnDeserialize(tinyxml2::XMLDocument & p_doc, tinyxml2::XMLNode * p_node)
 {
 	CLight::OnDeserialize(p_doc, p_node);
-	m_data.castShadows = WpCore::Helpers::Serializer::DeserializeBoolean(p_doc, p_node, "cast_shadows");
-	m_data.shadowAreaSize = WpCore::Helpers::Serializer::DeserializeFloat(p_doc, p_node, "shadow_area_size");
-	m_data.shadowFollowCamera = WpCore::Helpers::Serializer::DeserializeBoolean(p_doc, p_node, "shadow_follow_camera");
-	m_data.shadowMapResolution = WpCore::Helpers::Serializer::DeserializeInt(p_doc, p_node, "shadow_map_resolution");
+	/* Out-parameter overloads: the value is only written when the node exists, so a
+	 * scene saved before a field was added keeps the default instead of reading an
+	 * uninitialised local from the returning overload (which is UB) */
+	WpCore::Helpers::Serializer::DeserializeBoolean(p_doc, p_node, "cast_shadows", m_data.castShadows);
+	WpCore::Helpers::Serializer::DeserializeFloat(p_doc, p_node, "shadow_area_size", m_data.shadowAreaSize);
+	WpCore::Helpers::Serializer::DeserializeBoolean(p_doc, p_node, "shadow_follow_camera", m_data.shadowFollowCamera);
+
+	int shadowMapResolution = m_data.shadowMapResolution;
+	WpCore::Helpers::Serializer::DeserializeInt(p_doc, p_node, "shadow_map_resolution", shadowMapResolution);
+	m_data.shadowMapResolution = static_cast<int16_t>(shadowMapResolution);
 }
 
 void WpCore::ECS::Components::CDirectionalLight::OnInspector(WpUI::Internal::WidgetContainer& p_root)

@@ -17,6 +17,7 @@
 
 #include <WpRendering/Data/TextureDesc.h>
 #include <WpRendering/Types/ETextureType.h>
+#include <WpRendering/Types/MemoryAllocation.h>
 
 namespace WpRendering::Graphics
 {
@@ -150,7 +151,7 @@ namespace WpRendering::Graphics
 		struct StagingBuffer
 		{
 			VkBuffer buffer = VK_NULL_HANDLE;
-			VkDeviceMemory memory = VK_NULL_HANDLE;
+			Types::MemoryAllocation allocation;
 		};
 
 		VkImageView GetMipLayerView(uint32_t p_mip, uint32_t p_layer, uint32_t p_aspectMask);
@@ -169,7 +170,8 @@ namespace WpRendering::Graphics
 		uint32_t m_id;
 
 		VkImage m_image = VK_NULL_HANDLE;
-		VkDeviceMemory m_memory = VK_NULL_HANDLE;
+		/* Range of a block shared with other images (Context::DeviceMemoryPool) */
+		Types::MemoryAllocation m_allocation;
 		VkImageView m_imageView = VK_NULL_HANDLE;
 		VkSampler m_sampler = VK_NULL_HANDLE;
 		VkFormat m_format = VK_FORMAT_UNDEFINED;

@@ -22,9 +22,17 @@ uniform sampler2D _InputTexture;
 uniform sampler2D _BloomTexture;
 uniform float _BloomStrength;
 
+// Adds the glow to the image instead of mixing towards it.
+//
+// The bloom texture only contains the pixels above the bright-pass threshold
+// (see BloomDownsampling, BRIGHT_PASS feature), so adding it is what light
+// scattering looks like: the bright areas bleed into their surroundings while
+// the rest of the image keeps its own value. Mixing (mix(hdr, bloom, s)) would
+// replace the image with a blurred copy - it desaturates highlights and dims
+// the whole frame, because it also pulls the dark pixels towards the glow.
 void main()
 {
     const vec3 hdrColor = texture(_InputTexture, TexCoords).rgb;
     const vec3 bloomColor = texture(_BloomTexture, TexCoords).rgb;
-    FRAGMENT_COLOR = vec4(mix(hdrColor, bloomColor, _BloomStrength), 1.0);
+    FRAGMENT_COLOR = vec4(hdrColor + bloomColor * _BloomStrength, 1.0);
 }

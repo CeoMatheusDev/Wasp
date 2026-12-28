@@ -155,6 +155,67 @@ namespace WpCore::ECS::Components
 		*/
 		bool IsEnabled() const;
 
+		/**
+		* Returns true if this component has already received its OnDestroy call.
+		* A destroyed component keeps that state until it is deleted: the lifecycle never runs twice.
+		*/
+		bool IsDestroyed() const;
+
+		/**
+		* Returns true while the component is between OnEnable and OnDisable
+		* (it received OnEnable and did not receive OnDisable yet).
+		*/
+		bool IsLive() const;
+
+		/**
+		* Returns true if the component already received OnAwake. A component added while
+		* its actor is dispatching a callback is queued and only awakes when the dispatch
+		* ends, so it is not updated before it exists for the scripts.
+		*/
+		bool IsAwaked() const;
+
+		/**
+		* Returns true when the component asked to be removed while its actor was
+		* dispatching a callback. It is still owned by the actor and still valid until the
+		* end of that dispatch (see Actor::FlushPendingChanges), but it no longer receives
+		* callbacks.
+		*/
+		bool IsPendingRemoval() const;
+
+		/* The four methods below are the lifecycle transitions of a component. They are
+		 * driven by the owner actor (Actor::AddComponent, Actor::SetComponentEnabled,
+		 * Actor::OnEnable and Actor::RemoveComponent) and each of them is idempotent, so
+		 * an existing callback can never be called twice by two different code paths.
+		 * A component that wants to react to those transitions overrides OnAwake,
+		 * OnEnable, OnStart, OnDisable and OnDestroy, never these. */
+
+		/**
+		* Runs OnAwake, at most once per component
+		*/
+		void NotifyAwaked();
+
+		/**
+		* Runs the ordered triple OnAwake -> OnEnable -> OnStart.
+		* OnAwake and OnStart run at most once, OnEnable runs on every transition.
+		*/
+		void NotifyEnabled();
+
+		/**
+		* Runs OnStart, at most once per component
+		*/
+		void NotifyStarted();
+
+		/**
+		* Runs OnDisable when the component is live (between OnEnable and OnDisable)
+		*/
+		void NotifyDisabled();
+
+		/**
+		* Runs OnDisable (when needed) then OnDestroy, at most once per component.
+		* Called by the destructor: removing a component always ends its lifecycle exactly once.
+		*/
+		void NotifyDestroyed();
+
 	public:
 		ECS::Actor& owner;
 
@@ -163,6 +224,15 @@ namespace WpCore::ECS::Components
 		* Enabled state of the component (Managed by the owner actor)
 		*/
 		bool m_enabled = true;
+
+		/**
+		* Lifecycle bookkeeping (Managed by the lifecycle transitions above)
+		*/
+		bool m_awaked = false;
+		bool m_started = false;
+		bool m_live = false;
+		bool m_destroyed = false;
+		bool m_pendingRemoval = false;
 
 		friend class ECS::Actor;
 	};

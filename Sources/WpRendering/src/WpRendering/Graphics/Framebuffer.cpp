@@ -286,10 +286,17 @@ namespace WpRendering::Graphics
 		const uint64_t stagingSize = static_cast<uint64_t>(width) * height * srcBytesPerTexel;
 
 		VkBuffer stagingBuffer = VK_NULL_HANDLE;
-		VkDeviceMemory stagingMemory = VK_NULL_HANDLE;
-		void* mapped = nullptr;
+		Types::MemoryAllocation stagingAllocation;
 		driver->CreateHostVisibleBuffer(stagingSize, VK_BUFFER_USAGE_TRANSFER_DST_BIT,
-			stagingBuffer, stagingMemory, mapped);
+			stagingBuffer, stagingAllocation);
+
+		if (stagingBuffer == VK_NULL_HANDLE || stagingAllocation.mapped == nullptr)
+		{
+			// The driver already logged the failing call
+			return result;
+		}
+
+		void* mapped = stagingAllocation.mapped;
 
 		// If this framebuffer is the current render target, close its render pass first
 		driver->ClearRenderTarget(const_cast<Framebuffer*>(this));
@@ -431,9 +438,8 @@ namespace WpRendering::Graphics
 			(void)dstIsFloat;
 		}
 
-		vkUnmapMemory(device, stagingMemory);
 		vkDestroyBuffer(device, stagingBuffer, nullptr);
-		vkFreeMemory(device, stagingMemory, nullptr);
+		driver->FreeMemory(stagingAllocation);
 
 		return result;
 	}

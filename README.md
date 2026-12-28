@@ -33,7 +33,9 @@ See the [implementation roadmap](Docs/ImplementationRoadmap.md) for scope, seque
 
 - C++20 SDK split into reusable libraries.
 - Vulkan rendering and SDL3 window/input integration (active implementation priorities).
-- Physically based rendering (PBR), image-based lighting, reflection probes, shadows, and post-processing.
+- Keyboard, mouse, gamepad and touch input with named actions: one game verb ("Jump") bound to keys, mouse buttons and controller buttons or sticks at the same time, loadable from `Data/User/Input.ini`; touch fingers are polled by id through `InputManager`.
+- Physically based rendering (PBR), image-based lighting, reflection probes, shadows, anisotropic filtering, and post-processing.
+- Linear HDR pipeline: every render target is 32-bit float and the frame is converted to display values exactly once (tone mapping, or the gamma encode fallback), so highlights survive into bloom and the tone mapper instead of being clipped.
 - Component-based actors and hierarchical scenes.
 - Lua scripting through sol2 (LuaJIT migration is planned after the Vulkan/SDL3 milestone).
 - Asset database with persistent GUID metadata and dependency tracking.
@@ -178,7 +180,11 @@ Open the generated solution in Visual Studio 2022 and select `Debug`, `Release`,
 
 ### Linux display server
 
-The SDL3 build used by the repository disables native Wayland, KMSDRM, and HIDAPI on purpose. On a Wayland session the editor therefore runs through XWayland; a native Wayland backend is not supported yet. If the editor cannot create a surface, start it from an X11 session or an XWayland-enabled terminal.
+The SDL3 build used by the repository disables native Wayland and KMSDRM on purpose. On a Wayland session the editor therefore runs through XWayland; a native Wayland backend is not supported yet. If the editor cannot create a surface, start it from an X11 session or an XWayland-enabled terminal.
+
+### Controllers
+
+The joystick HIDAPI backend (`SDL_JOYSTICK_HIDAPI`) is disabled in the generated SDL build configuration (the HIDAPI library itself is enabled), so gamepads are read through SDL's platform drivers: `SDL_JOYSTICK_LINUX` (evdev) on Linux and XInput/DirectInput/RAWINPUT/WGI on Windows. Controllers that SDL knows in its gamepad database work, but the features that only the HIDAPI drivers provide (vendor-specific reports, some LED/gyro paths, and pads that need a HIDAPI driver to be recognised) are not available yet. Re-enabling that backend requires the hidapi sources and their build-time headers; it is tracked in [the bug and limitation list](Docs/ListaDeBugs.txt).
 
 ### Plugins
 

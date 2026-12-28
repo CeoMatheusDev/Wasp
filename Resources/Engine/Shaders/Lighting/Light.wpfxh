@@ -38,6 +38,9 @@ struct SpotLight
     float constant;
     float linear;
     float quadratic;
+    // True only for the light that owns the shadow map of this frame (the engine
+    // renders one map, see ShadowRenderPass/FindShadowMapOwner)
+    bool hasShadow;
 };
 
 struct AmbientBoxLight
@@ -100,6 +103,9 @@ SpotLight ExtractSpotLight(Light light)
     spotLight.constant = light.data[0][3];
     spotLight.linear = light.data[1][3];
     spotLight.quadratic = light.data[2][3];
+    // The packed shadow flag lives in the w of the packed color (data[2][1]), same as
+    // the directional light reads it
+    spotLight.hasShadow = light.data[2][1] > 0.0;
     return spotLight;
 }
 
@@ -215,7 +221,7 @@ LightContribution CalculateDirectionalLightContribution(DirectionalLight light, 
     return LightContribution(radiance, L);
 }
 
-LightContribution CalculateSpotLightContribution(SpotLight light, vec3 fragPos)
+LightContribution CalculateSpotLightContribution(SpotLight light, vec3 fragPos, vec3 N, sampler2D shadowMap, mat4 lightSpaceMatrix)
 {
     const vec3 toLight = light.position - fragPos;
     const float distanceToLight = max(length(toLight), 1e-5);
@@ -243,7 +249,19 @@ LightContribution CalculateSpotLightContribution(SpotLight light, vec3 fragPos)
         ? smoothstep(cosOuter, cosInner, theta)
         : step(cosOuter, theta);
 
-    const vec3 radiance = light.color * light.intensity * attenuation * window * spotIntensity;
+    float lightCoeff = light.intensity * attenuation * window * spotIntensity;
+
+    // A spot light owns a perspective shadow map: the cone is projected through the
+    // light's own view-projection, so the same PCF path as the directional light
+    // applies (normal and receiver-plane biases are both computed in that space).
+    if (light.hasShadow)
+    {
+        const vec4 fragPosLightSpace = lightSpaceMatrix * vec4(fragPos, 1.0);
+        const float shadow = CalculateShadow(fragPosLightSpace, shadowMap, N, L);
+        lightCoeff *= (1.0 - shadow);
+    }
+
+    const vec3 radiance = light.color * lightCoeff;
 
     return LightContribution(radiance, L);
 }

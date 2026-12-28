@@ -177,6 +177,27 @@ namespace
 
 			report.AddInfo("Runtime settings written to Data/User/Game.ini.");
 
+			/* The input map lives next to the project assets (Data/User/Input.ini)
+			 * and is optional: without it the built game runs with the actions its
+			 * scripts bind. Copying it is what makes a designer-edited control layout
+			 * survive the build. */
+			const auto inputMapSource = settings.projectAssetsPath.parent_path() / "Input.ini";
+			const auto inputMapTarget = output / "Data" / "User" / "Input.ini";
+
+			std::error_code inputMapError;
+
+			if (std::filesystem::exists(inputMapSource, inputMapError))
+			{
+				if (std::filesystem::copy_file(inputMapSource, inputMapTarget, std::filesystem::copy_options::overwrite_existing, inputMapError))
+				{
+					report.AddInfo("Input map copied to Data/User/Input.ini.");
+				}
+				else
+				{
+					report.AddError("Failed to copy the input map \"" + inputMapSource.string() + "\".");
+				}
+			}
+
 			return true;
 		}
 	};

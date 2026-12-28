@@ -9,6 +9,7 @@
 #include <filesystem>
 #include <functional>
 #include <string>
+#include <unordered_map>
 #include <vector>
 
 #include <WpCore/API/ISerializable.h>
@@ -182,6 +183,8 @@ namespace WpCore::SceneSystem
 
 		/**
 		* Return the actor identified by the given GUID (Returns nullptr on fail)
+		* @note O(1): the scene keeps a GUID -> actor index, rebuilt only when actors are
+		* added/removed or when any GUID was reassigned (Actor::GetGUIDGeneration)
 		* @param p_guid
 		*/
 		ECS::Actor* FindActorByGUID(uint64_t p_guid) const;
@@ -245,11 +248,31 @@ namespace WpCore::SceneSystem
 		void EndBatchActorCreation(bool p_startCreatedActors);
 		ECS::Actor* InstantiatePrefabInternal(const std::string& p_prefabPath, WpTools::Utils::OptRef<ECS::Actor> p_parent);
 
+		/**
+		* Rebuilds m_actorsByGUID from m_actors. Mutable members: the index is a cache, and
+		* building it from a const lookup is an implementation detail
+		*/
+		void RebuildGUIDIndex() const;
+
+		/**
+		* Marks the GUID index as stale (an actor was added or removed)
+		*/
+		void InvalidateGUIDIndex() const;
+
 		int64_t m_availableID = 1;
 		bool m_isPlaying = false;
 		bool m_batchActorCreation = false;
 		std::vector<ECS::Actor*> m_actors;
-		std::vector<std::reference_wrapper<ECS::Actor>> m_batchCreatedActors;
+
+		/* GUID -> actor cache (see FindActorByGUID) */
+		mutable std::unordered_map<uint64_t, ECS::Actor*> m_actorsByGUID;
+		mutable bool m_guidIndexDirty = true;
+		mutable uint64_t m_guidIndexGeneration = 0;
+		mutable bool m_warnedAboutDuplicateGUIDs = false;
+		/* GUIDs, not references: an actor created inside a batch can be destroyed before the
+		 * batch ends (a component that destroys its own actor, a prefab that spawns and kills
+		 * something), and a stored reference would dangle at EndBatchActorCreation */
+		std::vector<uint64_t> m_batchCreatedActors;
 
 		FastAccessComponents m_fastAccessComponents;
 		std::filesystem::path m_projectAssetsPath;

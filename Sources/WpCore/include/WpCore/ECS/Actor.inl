@@ -6,6 +6,8 @@
 
 #pragma once
 
+#include <utility>
+
 #include "WpCore/ECS/Actor.h"
 
 namespace WpCore::ECS
@@ -17,16 +19,33 @@ namespace WpCore::ECS
 
 		if (auto found = GetComponent<T>(); !found)
 		{
-			m_components.push_back(std::make_shared<T>(*this, p_args...));
-			T& instance = *dynamic_cast<T*>(m_components.back().get());
+			/* The component is constructed in place and its base reference is taken from the
+			 * shared_ptr that owns it: the dynamic_cast/reinterpret_cast pair around it was
+			 * pointless (T is known to derive from AComponent, see the static_assert above) */
+			m_components.push_back(std::make_shared<T>(*this, std::forward<Args>(p_args)...));
+
+			Components::AComponent& instance = *m_components.back();
 			ComponentAddedEvent.Invoke(instance);
+
 			if (m_playing && !m_sleeping && IsActive())
 			{
-				reinterpret_cast<WpCore::ECS::Components::AComponent&>(instance).OnAwake();
-				reinterpret_cast<WpCore::ECS::Components::AComponent&>(instance).OnEnable();
-				reinterpret_cast<WpCore::ECS::Components::AComponent&>(instance).OnStart();
+				if (IsDispatching())
+				{
+					/* The actor is walking over its components right now: the new one is
+					 * already in the list (GetComponent finds it, the caller keeps its
+					 * reference), but it only awakes when the outermost dispatch ends, so it
+					 * cannot receive OnUpdate before OnAwake nor re-enter the actor from
+					 * inside its own loop */
+					m_pendingComponentWake.push_back(m_components.back());
+				}
+				else
+				{
+					/* OnAwake -> OnEnable -> OnStart, each of them at most once */
+					instance.NotifyEnabled();
+				}
 			}
-			return instance;
+
+			return static_cast<T&>(instance);
 		}
 		else
 		{
@@ -40,16 +59,14 @@ namespace WpCore::ECS
 		static_assert(std::is_base_of<Components::AComponent, T>::value, "T should derive from AComponent");
 		static_assert(!std::is_same<Components::CTransform, T>::value, "You can't remove a CTransform from an actor");
 
-		std::shared_ptr<T> result(nullptr);
-
-		for (auto it = m_components.begin(); it != m_components.end(); ++it)
+		for (const auto& component : m_components)
 		{
-			result = std::dynamic_pointer_cast<T>(*it);
-			if (result)
+			if (auto* casted = dynamic_cast<T*>(component.get()); casted)
 			{
-				ComponentRemovedEvent.Invoke(*result.get());
-				m_components.erase(it);
-				return true;
+				/* One removal path for both overloads: the lifecycle (OnDisable then
+				 * OnDestroy), the removal event, the transform guard and the erase all live
+				 * in the AComponent& overload */
+				return RemoveComponent(*casted);
 			}
 		}
 
@@ -57,18 +74,21 @@ namespace WpCore::ECS
 	}
 
 	template<typename T>
+	inline bool WpCore::ECS::Actor::HasComponent() const
+	{
+		return GetComponent<T>() != nullptr;
+	}
+
+	template<typename T>
 	inline T* Actor::GetComponent() const
 	{
 		static_assert(std::is_base_of<Components::AComponent, T>::value, "T should derive from AComponent");
 
-		std::shared_ptr<T> result(nullptr);
-
-		for (auto it = m_components.begin(); it != m_components.end(); ++it)
+		for (const auto& component : m_components)
 		{
-			result = std::dynamic_pointer_cast<T>(*it);
-			if (result)
+			if (auto* casted = dynamic_cast<T*>(component.get()); casted)
 			{
-				return result.get();
+				return casted;
 			}
 		}
 

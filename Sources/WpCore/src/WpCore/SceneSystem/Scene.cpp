@@ -5,6 +5,7 @@
 */
 
 #include <algorithm>
+#include <format>
 #include <functional>
 #include <optional>
 #include <string>
@@ -164,11 +165,12 @@ WpCore::ECS::Actor& WpCore::SceneSystem::Scene::CreateActor(const std::string& p
 {
 	m_actors.push_back(new WpCore::ECS::Actor(m_availableID++, p_name, p_tag, m_isPlaying));
 	ECS::Actor& instance = *m_actors.back();
+	InvalidateGUIDIndex();
 	instance.ComponentAddedEvent	+= std::bind(&Scene::OnComponentAdded, this, std::placeholders::_1);
 	instance.ComponentRemovedEvent	+= std::bind(&Scene::OnComponentRemoved, this, std::placeholders::_1);
 	if (m_batchActorCreation)
 	{
-		m_batchCreatedActors.push_back(std::ref(instance));
+		m_batchCreatedActors.push_back(instance.GetGUID());
 	}
 	else if (m_isPlaying)
 	{
@@ -203,39 +205,54 @@ void WpCore::SceneSystem::Scene::EndBatchActorCreation(bool p_startCreatedActors
 {
 	WPASSERT(m_batchActorCreation, "No active actor creation batch to end.");
 
-	std::vector<std::reference_wrapper<ECS::Actor>> actors;
-	actors.swap(m_batchCreatedActors);
+	std::vector<uint64_t> actorGuids;
+	actorGuids.swap(m_batchCreatedActors);
 	m_batchActorCreation = false;
 
-	if (p_startCreatedActors && m_isPlaying)
+	if (!p_startCreatedActors || !m_isPlaying)
 	{
-		for (auto actor : actors)
-		{
-			actor.get().SetSleeping(false);
-		}
+		return;
+	}
 
-		for (auto actor : actors)
-		{
-			if (actor.get().IsActive())
-			{
-				actor.get().OnAwake();
-			}
-		}
+	/* Resolve once, dropping the actors that no longer exist: a scene actor created during
+	 * the batch can be marked as destroyed (and collected) before the batch closes */
+	std::vector<ECS::Actor*> actors;
+	actors.reserve(actorGuids.size());
 
-		for (auto actor : actors)
+	for (auto guid : actorGuids)
+	{
+		if (auto* actor = FindActorByGUID(guid))
 		{
-			if (actor.get().IsActive())
-			{
-				actor.get().OnEnable();
-			}
+			actors.push_back(actor);
 		}
+	}
 
-		for (auto actor : actors)
+	for (auto* actor : actors)
+	{
+		actor->SetSleeping(false);
+	}
+
+	for (auto* actor : actors)
+	{
+		if (actor->IsActive())
 		{
-			if (actor.get().IsActive())
-			{
-				actor.get().OnStart();
-			}
+			actor->OnAwake();
+		}
+	}
+
+	for (auto* actor : actors)
+	{
+		if (actor->IsActive())
+		{
+			actor->OnEnable();
+		}
+	}
+
+	for (auto* actor : actors)
+	{
+		if (actor->IsActive())
+		{
+			actor->OnStart();
 		}
 	}
 }
@@ -285,6 +302,10 @@ WpCore::ECS::Actor* WpCore::SceneSystem::Scene::InstantiatePrefabInternal(
 		WPLOG_ERROR("Failed to instantiate prefab from: " + realPath.string());
 		return nullptr;
 	}
+	/* The batch (and any lifecycle callback it runs) is allowed to destroy the root it just
+	 * created, so the pointer is resolved again by GUID when the batch closes, instead of
+	 * being returned while the actor is no longer part of the scene */
+	const uint64_t rootGuid = instantiatedRoot->GetGUID();
 
 	PrefabOperations::SetRootPrefabSourceAndNormalizeChildren(
 		*instantiatedRoot,
@@ -304,7 +325,7 @@ WpCore::ECS::Actor* WpCore::SceneSystem::Scene::InstantiatePrefabInternal(
 
 	EndBatchActorCreation(true);
 
-	return instantiatedRoot;
+	return FindActorByGUID(rootGuid);
 }
 
 WpCore::ECS::Actor* WpCore::SceneSystem::Scene::DuplicateActor(ECS::Actor& p_source)
@@ -351,6 +372,7 @@ bool WpCore::SceneSystem::Scene::DestroyActor(ECS::Actor& p_target)
 	{
 		delete *found;
 		m_actors.erase(found);
+		InvalidateGUIDIndex();
 		return true;
 	}
 	else
@@ -377,6 +399,7 @@ void WpCore::SceneSystem::Scene::CollectGarbages()
 		if (isGarbage)
 		{
 			delete element;
+			InvalidateGUIDIndex();
 		}
 		return isGarbage;
 	}), m_actors.end());
@@ -421,14 +444,69 @@ WpCore::ECS::Actor* WpCore::SceneSystem::Scene::FindActorByID(int64_t p_id) cons
 		return nullptr;
 }
 
+void WpCore::SceneSystem::Scene::InvalidateGUIDIndex() const
+{
+	m_guidIndexDirty = true;
+}
+
+void WpCore::SceneSystem::Scene::RebuildGUIDIndex() const
+{
+	m_actorsByGUID.clear();
+	m_actorsByGUID.reserve(m_actors.size());
+
+	for (auto* actor : m_actors)
+	{
+		if (!actor)
+		{
+			continue;
+		}
+
+		const uint64_t guid = actor->GetGUID();
+
+		/* 0 is not an identity: an actor without a GUID is simply not resolvable */
+		if (guid == 0)
+		{
+			continue;
+		}
+
+		if (!m_actorsByGUID.try_emplace(guid, actor).second && !m_warnedAboutDuplicateGUIDs)
+		{
+			/* Duplicated GUIDs (a hand edited scene, a copy pasted file) used to be resolved
+			 * silently by the first actor in the list; the index does the same, but it is
+			 * worth one warning because the rest of the engine assumes GUIDs are unique */
+			WPLOG_WARNING(std::format(
+				"Scene contains more than one actor with the GUID {}: references to it resolve to the first one",
+				guid
+			));
+
+			m_warnedAboutDuplicateGUIDs = true;
+		}
+	}
+
+	m_guidIndexDirty = false;
+	m_guidIndexGeneration = WpCore::ECS::Actor::GetGUIDGeneration();
+}
+
 WpCore::ECS::Actor* WpCore::SceneSystem::Scene::FindActorByGUID(uint64_t p_guid) const
 {
-	auto result = std::find_if(m_actors.begin(), m_actors.end(), [p_guid](WpCore::ECS::Actor* element)
+	if (p_guid == 0)
 	{
-		return element->GetGUID() == p_guid;
-	});
+		return nullptr;
+	}
 
-	return result != m_actors.end() ? *result : nullptr;
+	/* The index is rebuilt when the scene changed (an actor was added or removed) or when
+	 * any GUID was reassigned anywhere (deserialization, duplication) */
+	if (m_guidIndexDirty || m_guidIndexGeneration != WpCore::ECS::Actor::GetGUIDGeneration())
+	{
+		RebuildGUIDIndex();
+	}
+
+	if (auto it = m_actorsByGUID.find(p_guid); it != m_actorsByGUID.end())
+	{
+		return it->second;
+	}
+
+	return nullptr;
 }
 
 std::vector<std::reference_wrapper<WpCore::ECS::Actor>> WpCore::SceneSystem::Scene::FindActorsByName(const std::string & p_name) const

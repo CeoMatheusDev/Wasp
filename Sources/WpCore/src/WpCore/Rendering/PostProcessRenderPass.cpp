@@ -28,6 +28,7 @@ WpCore::Rendering::PostProcessRenderPass::PostProcessRenderPass(WpRendering::Cor
 	}
 
 	m_blitMaterial.SetShader(WPSERVICE(WpCore::ResourceManagement::ShaderManager)[":Shaders\\PostProcess\\Blit.wpfx"]);
+	m_gammaMaterial.SetShader(WPSERVICE(WpCore::ResourceManagement::ShaderManager)[":Shaders\\PostProcess\\GammaEncode.wpfx"]);
 
 	// Instantiate available effects
 	m_effects.reserve(4);
@@ -89,5 +90,16 @@ void WpCore::Rendering::PostProcessRenderPass::Draw(WpRendering::Data::PipelineS
 		}
 
 		m_renderer.Blit(p_pso, m_pingPongBuffers[0], framebuffer, m_blitMaterial);
+	}
+	else
+	{
+		/* No stack: the scene target is linear, so nothing applied the display
+		 * curve yet. Encode it through the ping-pong buffer (a framebuffer
+		 * cannot sample itself), which keeps the output buffer display-referred
+		 * for every scene - the present blit only copies values. */
+		auto& framebuffer = m_renderer.GetFrameDescriptor().outputBuffer.value();
+
+		m_renderer.Blit(p_pso, framebuffer, m_pingPongBuffers[0], m_blitMaterial);
+		m_renderer.Blit(p_pso, m_pingPongBuffers[0], framebuffer, m_gammaMaterial);
 	}
 }

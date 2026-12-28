@@ -143,7 +143,7 @@ vec3 PBRLightingModel(
             case 2: // Spot Light
             {
                 const SpotLight spotLight = ExtractSpotLight(light);
-                const LightContribution contrib = CalculateSpotLightContribution(spotLight, fragPos);
+                const LightContribution contrib = CalculateSpotLightContribution(spotLight, fragPos, N, shadowMap, lightSpaceMatrix);
                 Lo += CalculateBRDF(contrib, V, N, albedo, metallic, roughness, F0);
                 break;
             }

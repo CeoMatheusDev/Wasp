@@ -72,10 +72,17 @@ namespace WpCore::Rendering::FramebufferUtil
 			.height = p_height,
 			.minFilter = p_useMipMaps ? ETextureFilteringMode::LINEAR_MIPMAP_LINEAR : ETextureFilteringMode::LINEAR,
 			.magFilter = ETextureFilteringMode::LINEAR,
-			.horizontalWrap = ETextureWrapMode::CLAMP_TO_BORDER,
-			.verticalWrap = ETextureWrapMode::CLAMP_TO_BORDER,
-			/* Display framebuffers use an sRGB color attachment so the hardware
-			 * encodes linear shader output once (no manual gamma in shaders) */
+			/* Edge clamp, not border: the post-process effects (FXAA, bloom) read
+			 * slightly outside the [0,1] range at the screen border, and a black
+			 * border makes those pixels darker than the rest of the image */
+			.horizontalWrap = ETextureWrapMode::CLAMP_TO_EDGE,
+			.verticalWrap = ETextureWrapMode::CLAMP_TO_EDGE,
+			/* false (default) is what the render chain uses: RGBA32F, linear and
+			 * HDR-capable, so lighting/bloom/tone mapping work on unbounded
+			 * values. true is an 8-bit SRGB8_ALPHA8 attachment, where the
+			 * hardware converts linear shader output to sRGB on write: it can
+			 * neither hold HDR nor be sampled as linear by another pass, so it
+			 * is only for final LDR targets whose shader outputs linear. */
 			.internalFormat = p_srgbColor ? EInternalFormat::SRGB8_ALPHA8 : EInternalFormat::RGBA32F,
 			.useMipMaps = p_useMipMaps,
 			.mutableDesc = MutableTextureDesc{

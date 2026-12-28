@@ -33,12 +33,13 @@ namespace WpRendering::Graphics
 			vkDestroyImageView(driver->GetVkDevice(), m_imageView, nullptr);
 		if (m_image != VK_NULL_HANDLE)
 			vkDestroyImage(driver->GetVkDevice(), m_image, nullptr);
-		if (m_memory != VK_NULL_HANDLE)
-			vkFreeMemory(driver->GetVkDevice(), m_memory, nullptr);
+
+		/* The range goes back to the pool; the block itself stays reserved */
+		driver->FreeMemory(m_allocation);
 
 		m_imageView = VK_NULL_HANDLE;
 		m_image = VK_NULL_HANDLE;
-		m_memory = VK_NULL_HANDLE;
+		m_allocation = Types::MemoryAllocation{};
 		m_allocated = false;
 	}
 
@@ -84,24 +85,24 @@ namespace WpRendering::Graphics
 		VkMemoryRequirements memReq{};
 		vkGetImageMemoryRequirements(device, m_image, &memReq);
 
-		VkMemoryAllocateInfo allocInfo{};
-		allocInfo.sType = VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO;
-		allocInfo.allocationSize = memReq.size;
-		allocInfo.memoryTypeIndex = driver->FindMemoryType(memReq.memoryTypeBits, VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT);
+		m_allocation = driver->AllocateMemory(memReq, VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT, Types::EMemoryKind::IMAGE);
 
-		if (!Utils::VulkanResult::Check(
-			vkAllocateMemory(device, &allocInfo, nullptr, &m_memory),
-			"vkAllocateMemory",
-			std::format("renderbuffer ({} bytes)", memReq.size)))
+		if (!m_allocation.IsValid())
 		{
 			vkDestroyImage(device, m_image, nullptr);
 			m_image = VK_NULL_HANDLE;
 			return;
 		}
 
-		if (!Utils::VulkanResult::Check(vkBindImageMemory(device, m_image, m_memory, 0), "vkBindImageMemory",
-			"renderbuffer"))
+		if (!Utils::VulkanResult::Check(
+			vkBindImageMemory(device, m_image, m_allocation.memory, m_allocation.offset),
+			"vkBindImageMemory",
+			std::format("renderbuffer ({} bytes at offset {})", memReq.size, m_allocation.offset)))
 		{
+			driver->FreeMemory(m_allocation);
+			m_allocation = Types::MemoryAllocation{};
+			vkDestroyImage(device, m_image, nullptr);
+			m_image = VK_NULL_HANDLE;
 			return;
 		}
 

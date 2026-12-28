@@ -204,7 +204,1264 @@ Branch: arena/3e5dbb74-wasp (plugins)
   no Linux (ver Docs/Plugins.md, "Limitations").
 
 ============================================================
-3. COMANDOS DE BUILD USADOS NESTE AMBIENTE
+3. ANALISE DO MOTOR (VULKAN / PHYSX / SDL3) - CORRIGIDA
+============================================================
+Data: 2026-12-28
+Base: main em 1fbefd52 (branch arena/d7cf874a-wasp)
+Metodo: leitura e busca no codigo. O ambiente nao tem GPU, controle nem
+servidor grafico: nao houve medicao de desempenho.
+
+3.1. Corrigido em relacao a lista anterior
+- "Atrito fixo em 0.5" estava ERRADO. 0.5 e apenas o default de
+  BodySettings::friction; o valor e aplicado por corpo
+  (PhysicalObject), serializado (chave "friction"), editavel no inspector
+  e exposto no Lua (GetFriction/SetFriction). O que esta fixo e o material
+  do CharacterController (CharacterController.cpp: createMaterial(0.5f,
+  0.5f, 0.0f)), sem nenhum campo de settings.
+- HIDAPI nao esta desativado: SDL_HIDAPI_DISABLED esta #undef nas duas
+  configs. O que esta desligado e o backend de joystick por HIDAPI
+  (SDL_JOYSTICK_HIDAPI). Wayland e KMSDRM estao desativados, como dito.
+- Pipelines: existe cache em memoria (m_pipelines; chave = programa +
+  render pass + PSO + layout de vertices). O VkPipelineCache persistente
+  que faltava (vkCreateGraphicsPipelines recebia VK_NULL_HANDLE) foi
+  implementado na secao 6; a chave continua sendo uma std::string montada
+  a cada draw.
+- Texturas: o vkDeviceWaitIdle so ocorre no caminho de re-upload
+  (Texture::Upload -> libertar as staging anteriores). Upload unico no
+  load nao trava o frame. O que bloqueia sempre fora de um frame em
+  gravacao e o ExecuteOneTimeCommands (vkQueueSubmit +
+  vkWaitForFences(UINT64_MAX)).
+- Sombras: kMaxShadowMaps = 1 e, alem disso, lightIndex nunca e
+  incrementado: duas luzes direcionais que projetam sombra escrevem no
+  mesmo mapa (a ultima vence). Point e spot sao ignorados explicitamente
+  ("Other light types not supported!").
+
+3.2. Confirmado
+- Buffers: todos host-visible (Buffer::Allocate -> CreateHostVisibleBuffer
+  com HOST_VISIBLE|HOST_COHERENT + vkMapMemory), inclusive malhas
+  estaticas. As flags de uso sao uma mascara unica (TRANSFER_SRC|DST|
+  VERTEX|INDEX|UNIFORM|STORAGE) e EAccessSpecifier e ignorado.
+- Memoria: uma vkAllocateMemory por recurso (buffer ou imagem); nao ha
+  VMA.
+- MSAA fixo em 1 amostra (render passes, framebuffers e pipelines). O
+  helper ToVkSamples existe e nao e usado; nao ha anexo de resolve.
+- Sem compute: nenhum vkCreateComputePipelines e nenhum estagio compute
+  nos shaders.
+- Instancing simples existe (vkCmdDrawIndexed com instanceCount);
+  instancing indireto nao.
+- Sem medicao de tempo de GPU: TracyGpuZone e um alias para zona de CPU
+  (Profiling.h) e nao ha TracyVkContext nem timestamp query.
+- PhysX: apenas Raycast e publico (nem sweep nem overlap); o raycast usa
+  PxQueryFilterData() default, sem filtro por camada; sem interpolacao
+  visual entre passos fixos; as threads sao todos os nucleos; PVD
+  desligado na compilacao (PX_SUPPORT_PVD=0); sem heightfield, D6,
+  veiculos ou articulacoes (Cooking so faz triangulo e convexo e
+  EJointType tem 5 valores).
+- Raycast descarta o ponto de impacto: RaycastHit so carrega objetos e o
+  wrapper joga fora posicao/normal/distancia ja calculadas pelo PhysX.
+- SDL3: sem gamepad e sem toque no motor (o roteamento de eventos so lia
+  key/motion/button/wheel/drop) e sem mapa de acoes.
+- Ja existiam: CCD, triggers, character controller, 5 joints, camadas de
+  validacao, V-Sync, tela cheia e arrastar arquivos.
+
+3.3. Pendencias desta analise
+- Validacao em execucao (sem GPU e sem controle no ambiente).
+- Os itens de desempenho do Vulkan que dependiam de mudanca de codigo
+  foram atacados nesta sessao: buffers DEVICE_LOCAL + staging (secao 5),
+  VkPipelineCache persistente (secao 6) e sub-alocador de memoria (secao
+  7). Continua sem solucao o anel de UBOs com 2048 regioes por binding, que
+  e um redesenho de descriptor set e nao um ajuste pontual, e o VMA como
+  biblioteca externa (o pool proprio cobre o problema pratico).
+- Medicao de tempo de GPU: implementada na secao 8 (zonas reais no Tracy).
+- O anel de UBOs/SSBOs por binding: refeito na secao 9 (alocacao por bump e
+  crescimento no inicio do frame, em vez de 2048/256 regioes fixas).
+
+============================================================
+4. INPUT: GAMEPAD E MAPA DE ACOES (ESTA SESSAO)
+============================================================
+
+4.1. Implementado
+- Device: SDL_InitSubSystem(SDL_INIT_GAMEPAD) - se falhar, o motor segue
+  com teclado e mouse - e tres eventos de dispositivo:
+  GamepadConnectedEvent, GamepadDisconnectedEvent e GamepadButtonEvent.
+  Eles nao passam por janela, porque gamepads nao sao recursos de janela
+  (continuam funcionando com a janela sem foco).
+- Novos tipos em WpWindowing/Inputs: EGamepadButton, EGamepadAxis,
+  Gamepad (wrapper do SDL_Gamepad: nome, estado atual, pressed/released do
+  frame, HasButton/HasAxis e vibracao), InputBinding (tecla, botao de
+  mouse, botao e eixo de gamepad com direcao e dead zone) e
+  InputActionMap (Bind/Unbind/IsActionDown/IsActionPressed/
+  IsActionReleased/GetActionValue).
+- InputManager: abre e fecha gamepads por hot-plug, mantem o gamepad ativo
+  (o primeiro conectado, trocavel por SetActiveGamepad), expoe contagem,
+  ids, nome, botoes, eixos e vibracao. ClearEvents limpa o estado de frame
+  dos gamepads e invoca FrameClearedEvent, que o InputActionMap usa para
+  detectar as transicoes (isso faz pressed/released funcionar tambem para
+  bindings de eixo).
+- Editor e jogo criam o InputActionMap e o publicam no ServiceLocator.
+- Lua: enums GamepadButton/GamepadAxis e, na tabela Inputs, GetGamepad*,
+  SetGamepadVibration, BindKeyAction, BindMouseAction,
+  BindGamepadButtonAction, BindGamepadAxisAction (com sobrecargas para
+  direcao e dead zone), UnbindAction, IsActionBound,
+  GetActionDown/GetActionPressed/GetActionReleased/GetActionValue.
+- Documentado em Docs/RuntimeSystems.md (secao 6, com exemplo de binding
+  teclado + controle) e no README (Features e Known limitations >
+  Controllers).
+
+4.2. Pendencias
+- SDL_JOYSTICK_HIDAPI continua desligado. Para ligar e preciso incluir as
+  fontes de src/hidapi e os headers de build (libusb/hidraw no Linux) no
+  premake/SDL3 e nas duas copias de SDL_build_config.h. Nao foi feito por
+  nao haver esses headers neste ambiente nem como compilar o SDL para
+  validar. Sem ele, os controles funcionam pelos drivers de plataforma
+  (evdev no Linux; XInput/RAWINPUT/WGI no Windows).
+- Toque (SDL_EVENT_FINGER_*) nao e despachado.
+- O mapa de acoes nao tem arquivo de configuracao: bindings ficam em
+  codigo ou em script.
+- Validacao em execucao: o que foi feito foi compilacao de sintaxe
+  (g++-12, -std=c++20 -Wall -Wextra -Werror -fsyntax-only) dos arquivos
+  novos e alterados. Falta, em uma maquina com controle:
+  1. hot-plug (conectar e desconectar durante o jogo);
+  2. GetGamepadButton/GetGamepadButtonDown/GetGamepadButtonUp e eixos;
+  3. um action com teclado e controle ao mesmo tempo;
+  4. vibracao nos controles que suportam.
+- Os Makefiles sao gerados: Gamepad.o e InputActionMap.o foram
+  adicionados a mao em Sources/WpWindowing/Makefile, porque o Premake
+  vendorizado exige glibc 2.38 e nao roda neste ambiente. Rodar
+  ./gen_proj.sh gmake em uma maquina compativel deve reproduzir
+  exatamente essas entradas.
+
+============================================================
+5. RENDERER: BUFFERS NA MEMORIA DA GPU (ESTA SESSAO)
+============================================================
+
+5.1. Implementado
+- Novo Types::EBufferMemory (HOST_VISIBLE / DEVICE_LOCAL). O dominio e
+  escolhido na alocacao, recurso por recurso, e nao por um chaveamento
+  global.
+- Driver::CreateDeviceLocalBuffer: aloca memoria DEVICE_LOCAL (sem
+  vkMapMemory) e Driver::UploadToDeviceLocalBuffer: staging host-visible
+  (TRANSFER_SRC) + vkCmdCopyBuffer + VkBufferMemoryBarrier de
+  TRANSFER_WRITE para VERTEX_ATTRIBUTE/INDEX/UNIFORM/SHADER/TRANSFER.
+  Fora de um frame a copia roda em ExecuteOneTimeCommands (submete e
+  espera a fence); dentro de um frame ela e gravada no command buffer do
+  frame e a staging e liberada por RetireResource (kFramesInFlight + 1).
+- Graphics::Buffer: Allocate() ganhou o dominio e uma sobrecarga de flags
+  Vulkan; Upload() usa memcpy em HOST_VISIBLE e staging em DEVICE_LOCAL;
+  GetMemory() reporta o dominio. A destruicao agora so chama
+  vkUnmapMemory quando a memoria foi realmente mapeada (antes chamava
+  sempre, o que e erro de validacao para memoria device-local).
+- Resources::Mesh: vertex e index buffers passaram a DEVICE_LOCAL com
+  flags explicitas (VERTEX_BUFFER/INDEX_BUFFER + TRANSFER_DST), no lugar
+  da mascara "tudo ligado" (TRANSFER_SRC|DST|VERTEX|INDEX|UNIFORM|
+  STORAGE) que todo buffer recebia antes.
+- Data::Material: UBOs por slot continuam host-visiveis, agora com flags
+  explicitas (UNIFORM_BUFFER | TRANSFER_DST).
+- Documentado em Docs/Rendering.md ("Buffer memory"), incluindo o
+  criterio de escolha e o que ainda falta.
+
+5.2. O que nao mudou (de proposito)
+- UploadGlobalBuffer (anel de UBOs por frame) ja era preciso nas flags e
+  continua host-visible: e escrito a cada draw.
+- Buffers de debug do editor (DebugSceneRenderer) seguem host-visible.
+- A mascara "tudo ligado" continua sendo o padrao quando o chamador nao
+  passa flags (compatibilidade com os chamadores antigos).
+
+5.3. Pendencias
+- Sub-alocador de memoria: resolvido na secao 7 (DeviceMemoryPool). O VMA
+  em si continua fora: o pool e do engine, sem orcamento de VRAM nem
+  integracao com VK_EXT_memory_budget.
+- VkPipelineCache persistente: resolvido na secao 6 (GetOrCreatePipeline
+  passou a receber o cache do driver). O que sobra ali e a chave de busca
+  em std::string, listada em 6.3.
+- Medicao de tempo de GPU (TracyGpuZone e zona de CPU; sem timestamp
+  query).
+- Validacao em execucao: sem GPU neste ambiente, a validacao foi
+  compilacao de sintaxe (g++-12 -std=c++20 -Wall -Wextra -Werror
+  -fsyntax-only) de Buffer.cpp, Mesh.cpp, Material.cpp e Driver.cpp.
+  Driver.cpp e Material.cpp usam std::format, que o g++-12 nao tem: a
+  checagem usou um std::format minimo em /tmp/fmtshim so para o
+  compilador ver o resto da unidade de traducao. Falta, em uma maquina
+  com GPU e validation layers:
+  1. carregar modelo estatico e conferir geometria (staging + barreira);
+  2. conferir que nao ha erro de validacao ao destruir buffers
+     device-local (vkUnmapMemory);
+  3. medir o ganho com captura de frame antes de afirmar desempenho.
+
+============================================================
+6. RENDERER: VKPIPELINECACHE PERSISTENTE (ESTA SESSAO)
+============================================================
+
+6.1. Implementado
+- Driver possui um VkPipelineCache criado logo apos o dispositivo logico
+  (antes da swapchain) e o passa em todo vkCreateGraphicsPipelines (antes
+  era VK_NULL_HANDLE).
+- DriverSettings::pipelineCachePath define o arquivo. Se existir, o
+  conteudo entra como initialData do vkCreatePipelineCache. O driver
+  valida o cabecalho do blob e ignora dados de outro driver/GPU/versao,
+  portanto um arquivo velho nao quebra nada.
+- Arquivo rejeitado nao e erro de programacao: e registrado como warning e
+  a criacao e repetida com cache vazio (sem WPASSERT). Se ate isso falhar,
+  o driver segue com VK_NULL_HANDLE (pipelines sem cache) em vez de abortar
+  a inicializacao.
+- Driver::~Driver() aguarda o dispositivo e grava o cache
+  (vkGetPipelineCacheData + arquivo, criando as pastas). A API publica
+  SavePipelineCache()/SavePipelineCache(path) continua disponivel para
+  gravar antes (ex.: depois de carregar um nivel).
+- Caminhos: editor e Project Hub usam
+  kEditorDataPath/Cache/pipeline_cache.bin; o runtime usa
+  appdata/WaspEngine/WaspGame/Cache/pipeline_cache.bin. Fica fora dos dados
+  empacotados porque o cache e estado da maquina (driver/GPU).
+- Documentado em Docs/Rendering.md ("Pipeline cache").
+
+6.2. Verificacoes feitas durante a implementacao
+- O medo de pipeline orfao depois de redimensionar a janela nao se
+  confirma: DestroySwapchain() chama DestroyPipelines() antes de destruir o
+  render pass do backbuffer.
+- Render passes de framebuffer offscreen sao cacheados por par de formatos
+  (CreateFramebufferRenderPass) e vivem ate o fim do driver, entao as
+  chaves de pipeline que os referenciam continuam validas.
+
+6.3. Pendencias
+- A chave de busca continua sendo uma std::string montada a cada draw
+  (programa + render pass + bytes da PSO + modo primitivo + atributos).
+  Trocar por uma struct de tamanho fixo (ou um hash por VertexArray) remove
+  a alocacao; nao muda o cache.
+- O blob nao e gravado periodicamente: um encerramento abrupto perde o que
+  foi compilado naquela execucao.
+- Validacao em execucao: sem GPU aqui, o que foi feito foi compilacao de
+  sintaxe (g++-12, -Wall -Wextra -Werror, -fsyntax-only) de Driver.cpp,
+  dos Context.cpp do editor e do jogo e de ProjectHub.cpp (com o shim de
+  std::format e -Wno-unused-parameter, que sao limitacoes do g++-12 e de
+  avisos pre-existentes, nao do codigo alterado). Falta, em uma maquina com
+  GPU:
+  1. rodar o editor duas vezes e conferir no log "Pipeline cache => ...
+     (N bytes)" na segunda;
+  2. conferir o arquivo em appdata e o log "Pipeline cache saved";
+  3. corromper o arquivo de proposito e confirmar o warning + retry (sem
+     assert);
+  4. comparar o tempo de abertura/first-frame antes e depois.
+
+============================================================
+7. RENDERER: SUB-ALOCADOR DE MEMORIA (ESTA SESSAO)
+============================================================
+
+7.1. Implementado
+- Context::DeviceMemoryPool (Sources/WpRendering/{include,src}/.../
+  Context/DeviceMemoryPool.h/.cpp): reserva blocos grandes de VkDeviceMemory
+  por tipo de memoria e entrega faixas dentro deles. Antes era uma
+  vkAllocateMemory por recurso (limite pratico maxMemoryAllocationCount =
+  4096 na maioria dos drivers).
+- Types::MemoryAllocation = { memory, offset, size, mapped, typeIndex }.
+  Tudo passa a bindar com esse offset (vkBindBufferMemory /
+  vkBindImageMemory); nenhum codigo fora do pool chama vkAllocateMemory ou
+  vkFreeMemory.
+- Blocos sao separados por tipo de memoria E por Types::EMemoryKind
+  (BUFFER ou IMAGE). bufferImageGranularity so vale entre vizinhos de
+  naturezas diferentes; separando as naturezas, o padding de granularidade
+  deixa de ser necessario.
+- Alinhamento = VkMemoryRequirements::alignment, elevado para
+  minUniformBufferOffsetAlignment quando o buffer tem uso UNIFORM_BUFFER ou
+  STORAGE_BUFFER (ele e enderecado por descritor e o hardware pede mais que
+  os 4/16 bytes informados pelo driver).
+- Pedidos acima de 2 MiB (buffer) ou 8 MiB (imagem) ganham bloco dedicado;
+  o resto compartilha bloco de 8 MiB (host-visible) ou 32 MiB
+  (device-local).
+- Blocos host-visible sao mapeados uma vez, na criacao, e ficam mapeados: a
+  alocacao ja entrega o ponteiro com o offset somado, entao Upload()
+  continua um memcpy e nao existe vkMapMemory/vkUnmapMemory por buffer.
+  Isso assume HOST_COHERENT (o que o engine sempre pediu); tipo nao
+  coerente gera um warning unico no log.
+- Driver ganhou AllocateMemory/FreeMemory publicos, e
+  CreateHostVisibleBuffer/CreateDeviceLocalBuffer passaram a devolver
+  Types::MemoryAllocation em vez de (VkDeviceMemory, void*).
+- Convertidos: Graphics::Buffer, Graphics::Texture (inclusive staging de
+  upload e as staging pendentes), Graphics::Renderbuffer,
+  Graphics::Framebuffer (leitura de pixels) e o anel de UBO/SSBO por frame
+  do Driver (slotMemories/slotMapped -> slotAllocations).
+- O pool e criado logo apos o dispositivo logico (CreateMemoryPool) e
+  destruido no fim do ~Driver, depois dos destroys adiados e antes de
+  vkDestroyDevice. O driver loga as estatisticas finais (blocos,
+  alocacoes, usado x reservado).
+- Documentado em Docs/Rendering.md ("Device memory").
+
+7.2. Correcoes de robustez que vieram junto
+- Texture::Upload fazia memcpy no ponteiro mapeado sem checar se a staging
+  foi criada (crash em falha de alocacao); agora checa e reporta.
+- O mesmo tipo de checagem foi adicionado em Framebuffer (leitura de
+  pixels) e em UploadGlobalBuffer (se o ring buffer falha, o descriptor set
+  nao fica apontando para um buffer destruido).
+- Buffer::Destroy nao chama mais vkUnmapMemory (a memoria e do bloco e
+  continua mapeada; desmapear era erro de validacao para device-local).
+
+7.3. Pendencias
+- O pool nao encolhe e nao desfragmenta: bloco vazio continua reservado,
+  pedido que nao cabe em nenhuma faixa livre cria bloco novo.
+- Nao ha orcamento de VRAM nem VK_EXT_memory_budget; os limiares (2/8 MiB,
+  8/32 MiB) sao fixos no codigo.
+- Nao e thread-safe (mesma regra do driver: thread de render).
+- A medicao de tempo de GPU que estava pendente foi feita na secao 8.
+- O anel de UBOs/SSBOs por binding foi refeito na secao 9.
+- Validacao em execucao: sem GPU aqui, a validacao foi compilacao de
+  sintaxe (g++-12 -std=c++20 -Wall -Wextra -Werror -fsyntax-only, com o
+  shim de std::format em /tmp/fmtshim) de DeviceMemoryPool.cpp, Driver.cpp,
+  Buffer.cpp, Texture.cpp, Renderbuffer.cpp, Framebuffer.cpp, Mesh.cpp,
+  Material.cpp e DebugSceneRenderer.cpp (do editor). A varredura completa
+  de WpRendering/src continua com apenas as 5 falhas pre-existentes de
+  ambiente/avisos antigos (Image.cpp e AssimpParser.cpp sem as pastas de
+  stb_image/assimp no include passado, Camera.cpp variavel nao usada,
+  ShaderLoader.cpp pessimizing-move, Model.cpp destrutor nao virtual).
+  Falta, em uma maquina com GPU e validation layers:
+  1. carregar uma cena e conferir que nao aparece erro de validacao nos
+     binds com offset;
+  2. conferir no log de encerramento quantos blocos o pool reservou;
+  3. redimensionar a janela varias vezes e abrir/fechar um nivel para ver
+     se o numero de alocacoes vivas volta ao patamar inicial;
+  4. teste de estresse (muitos materiais/malhas pequenas) para confirmar
+     que nao ha vazamento de faixa (FreeMemory com par offset/size errado
+     loga warning "unknown allocation").
+
+============================================================
+8. PROFILING: ZONAS DE GPU REAIS NO TRACY (ESTA SESSAO)
+============================================================
+
+8.1. Situacao anterior
+- TracyGpuZone (Sources/WpRendering/include/WpRendering/Utils/Profiling.h)
+  expandia para ZoneNamedN, ou seja, uma zona de CPU disfarcada de GPU. Os
+  ~20 pontos de chamada (render passes do jogo, do editor e
+  CompositeRenderer) apareciam na linha do tempo errada e nao mediam nada
+  da GPU.
+
+8.2. Implementado
+- Profiling.h agora inclui TracyVulkan.hpp (com pragma de warnings
+  desligados, porque o build usa -Werror) e o macro virou
+  TracyVkNamedZone(ctx, ..., cmd, nome, ativo). Os pontos de chamada nao
+  mudaram.
+- O contexto e o command buffer vem de Utils::GetTracyVkContext() e
+  Utils::GetGpuProfilingCommandBuffer() (Profiling.cpp). O segundo consulta
+  o driver via GetRecordingCommandBuffer(), um acessor novo que, ao
+  contrario de GetCommandBuffer(), nao inicia um frame como efeito
+  colateral.
+- "ativo" = Utils::IsGpuProfilingAvailable(): sem contexto ou sem command
+  buffer gravando, o objeto da zona nao faz nada. Isso tambem garante que um
+  contexto nulo nunca seja desreferenciado (o VkCtxScope do Tracy so acessa
+  o contexto quando esta ativo).
+- Driver::CreateGpuProfiler() roda depois de CreateCommandRecorders(): valida
+  o timestampValidBits da familia de fila grafica, aloca um command buffer
+  avulso do pool one-time (o Tracy calibra o relogio da GPU com submissoes
+  proprias na criacao) e registra o contexto. Nao e fatal: se falhar, loga
+  warning e o engine segue sem linha do tempo de GPU.
+- Driver::DestroyGpuProfiler() no ~Driver (depois do vkDeviceWaitIdle e dos
+  destroys adiados, antes de vkDestroyDevice): esquece o contexto primeiro,
+  depois TracyVkDestroy.
+- Driver chama Utils::CollectGpuProfiling(cmd) imediatamente antes de
+  vkEndCommandBuffer, nos dois caminhos de submissao (OnFrameCompleted e o
+  SubmitAndWait do meio de frame). E ali que o Tracy le os resultados e
+  grava o reset da faixa de queries no proprio command buffer.
+- DriverSettings::gpuProfiling (padrao true) desliga tudo; em Publish o
+  TRACY_ENABLE nao existe e a instrumentacao some na compilacao.
+
+8.3. Detalhes de API verificados na especificacao
+- Conferido no registry/validusage.json vendorizado (nao de memoria):
+  vkCmdWriteTimestamp PODE ser chamado dentro de um render pass (o unico
+  VUID sobre isso e o 00831, sobre a soma de query com o view mask do
+  subpasso, e o engine nao usa multiview), mas vkCmdResetQueryPool NAO pode
+  (VUID-vkCmdResetQueryPool-renderpass). Por isso o Collect vem sempre
+  depois de EndCurrentRenderPass(), tanto em OnFrameCompleted quanto em
+  SubmitAndWait. Reset com contagem 0 e valido (o VUID 09437 e uma
+  desigualdade), que e o caso quando nenhum resultado esta pronto.
+- Os resultados atrasam um frame: o Tracy le com
+  VK_QUERY_RESULT_WITH_AVAILABILITY_BIT e guarda o resto para o proximo
+  Collect, entao nao existe espera na CPU.
+- O reset gravado no command buffer so cobre a faixa que ja foi lida com
+  disponibilidade confirmada, ou seja, queries que ja foram escritas e
+  concluidas: nao ha corrida com os frames ainda em voo.
+
+8.4. Pendencias
+- Validacao em execucao: sem GPU aqui, nao foi possivel abrir o Tracy e ver
+  a linha do tempo. A validacao foi compilacao de sintaxe (g++-12,
+  -Wall -Wextra -Werror -fsyntax-only) de Profiling.cpp, Driver.cpp,
+  CompositeRenderer.cpp, SceneRenderer.cpp, ShadowRenderPass.cpp,
+  BloomEffect.cpp, DebugSceneRenderer.cpp, GridRenderPass.cpp,
+  PickingRenderPass.cpp e os Application.cpp do editor e do jogo, nos dois
+  modos: com TRACY_ENABLE/TRACY_ON_DEMAND (Debug/Release) e sem (Publish).
+  A varredura de WpRendering/src continua com as mesmas 5 falhas
+  pre-existentes de ambiente/avisos antigos do relatorio anterior.
+  Falta, em uma maquina com GPU e Tracy conectado:
+  1. confirmar que as zonas aparecem na timeline de GPU com nomes corretos;
+  2. rodar com validation layers e confirmar que nao ha VUID de
+     vkCmdResetQueryPool/vkCmdWriteTimestamp;
+  3. conferir calibracao (os tempos de GPU nao devem divergir dos de CPU em
+     mais que alguns microssegundos);
+  4. medir um render pass real e comparar com a zona de CPU vizinha para
+     confirmar se a GPU e o gargalo naquele caso.
+- O contexto usa o dominio DEVICE sem calibrated timestamps: usar
+  TracyVkContextCalibrated exigiria habilitar VK_EXT_calibrated_timestamps e
+  passar as funcoes de consulta, e a correlacao CPU/GPU fica com a
+  calibracao interna do Tracy (documentado em Docs/Rendering.md).
+
+============================================================
+9. RENDERER: ANEL DE UBOs/SSBOs POR BINDING (ESTA SESSAO)
+============================================================
+
+9.1. Como estava
+- O set 1 (bindings 0 UBO do engine, 1 UBO de reflexao, 8 SSBO de luzes,
+  9 SSBO de skinning) usa descritores *_DYNAMIC, com um ring buffer
+  host-visible por slot de frame. UploadGlobalBuffer reservava uma regiao
+  fixa por upload: 2048 regioes para UBO e 256 para SSBO.
+- Dois problemas reais:
+  1. Desperdicio grande, porque o ring era regionSize * 2048 (ou * 256).
+     Com payloads grandes (luzes, paletas de skinning) isso vira dezenas de
+     MB host-visible por binding.
+  2. Estouro silencioso: passando de 2048 uploads de UBO no mesmo frame, o
+     indice voltava para 0 e sobrescrevia uma regiao que draws ja gravados
+     ainda iam ler - os primeiros desenhos do frame recebiam a matriz do
+     ultimo. Nao havia aviso nenhum.
+
+9.2. Implementado
+- Alocacao por bump: cada upload vai para o cursor do slot, alinhado a
+  minUniformBufferOffsetAlignment (UBO) ou minStorageBufferOffsetAlignment
+  (SSBO), e o cursor avanca o tamanho exato do payload. Acabou a regiao
+  fixa: o frame paga so os bytes que escreve.
+- O "range" do descritor passou a ser o maior payload ja visto do binding
+  (alinhado), nao o tamanho do ring: e a janela que o draw le a partir do
+  offset dinamico. A condicao "offset + range <= tamanho do buffer" e
+  verificada antes de cada upload, que e exatamente o VUID dos descritores
+  dinamicos.
+- O cursor e zerado no inicio do frame e BindDescriptorSets passa o offset
+  do upload mais recente do binding (offset 0 para buffers persistentes de
+  RegisterGlobalBuffer).
+- Crescimento SO no inicio do frame: o ring comeca com 256 KiB por slot;
+  quando o frame estoura, o driver dobra o tamanho (ate 64 MiB) e recria o
+  buffer no inicio do frame seguinte, quando a fence daquele slot acabou de
+  ser esperada e nenhum draw do frame novo foi gravado. Recriar no meio do
+  frame reescreveria o descriptor set e mudaria o que draws ja gravados
+  leem - era exatamente o risco do codigo anterior.
+- Politica de estouro: se o frame ainda estourar (ou se um payload maior
+  que o range atual chegar depois que o binding ja foi usado no frame), o
+  driver loga UM warning por frame com os numeros (bytes usados, tamanho do
+  ring, uploads, tamanho que sera alocado) e os uploads restantes daquele
+  frame reutilizam o dado mais recente do binding. O frame fica
+  visualmente desatualizado naquele binding, nao corrompido, e o frame
+  seguinte ja tem o ring/range maior.
+- Novo membro m_minStorageBufferOffsetAlignment (alinhamento de SSBO lido
+  dos limites do dispositivo; antes so o de UBO era lido).
+- Helpers novos no Driver: GetGlobalBindingAlignment, CreateGlobalRing,
+  DestroyGlobalRing (o destrutor e o reset de frame passaram a usar).
+
+9.3. Numeros concretos do antes/depois
+- UBO do engine (128 bytes, alinhamento 256): antes 2048 * 256 = 512 KiB
+  por slot (1.5 MiB nos 3 slots) independentemente do numero de draws;
+  agora o ring comeca em 256 KiB por slot e so cresce se passar de 1024
+  uploads no mesmo frame.
+- Luzes SSBO (ex.: 100 luzes = 6.4 KB): antes 256 * 6.4 KB = 1.6 MB por
+  slot (4.9 MB nos 3), mesmo com o upload de uma vez por frame; agora cabe
+  no ring inicial de 256 KiB (40 uploads de reserva).
+- Skinning SSBO (paleta de 100 ossos = 6.4 KB): mesmo caso das luzes.
+
+9.4. Pendencias
+- O caso patologico (milhares de uploads grandes no mesmo frame) so cresce
+  ate 64 MiB e depois loga/reutiliza: a solucao de verdade e um descriptor
+  set por draw, push constants ou um SSBO indexado por draw, que e
+  redesenho do modelo de dados.
+- Validacao em execucao: sem GPU aqui, a validacao foi compilacao de
+  sintaxe (g++-12 -std=c++20 -Wall -Wextra -Werror -fsyntax-only) de
+  Driver.cpp, LightingRenderFeature.cpp, EngineBufferRenderFeature.cpp,
+  ReflectionRenderFeature.cpp e SkinningRenderFeature.cpp, mais a
+  varredura de WpRendering/src (que continua com as mesmas 5 falhas
+  pre-existentes) e de WpCore/src/WpCore/Rendering (1 falha pre-existente:
+  variavel nao usada em ReflectionRenderPass.cpp:45, arquivo nao alterado).
+  Falta, em uma maquina com GPU:
+  1. rodar com validation layers e confirmar que nao ha VUID de descritor
+     dinamico (offset+range dentro do buffer);
+  2. cena com muitos drawables (cada um com UBO de engine) e conferir que
+     as matrizes por objeto continuam corretas - era o bug de estouro que
+     este trabalho remove;
+  3. cena com > 1024 drawables para ver o warning de crescimento uma unica
+     vez e o ring maior no frame seguinte;
+  4. conferir com Tracy (secao 8) se o upload de UBO ainda aparece como
+     custo relevante por frame.
+
+============================================================
+10. INPUT: EVENTOS DE TOQUE (ESTA SESSAO)
+============================================================
+
+10.1. Como estava
+- Nenhum evento de toque chegava ao motor, em duas camadas:
+  1. Device::PollEvents resolvia o windowID por evento com um switch
+     explicito (tecla, movimento/botao/roda de mouse, drop de arquivo e a
+     faixa SDL_EVENT_WINDOW_FIRST..LAST). Finger event caia no default com
+     windowID = 0, entao Window::HandleSdlEvent nunca era chamado.
+  2. Window::HandleSdlEvent nao tinha case para SDL_EVENT_FINGER_* e
+     Window.h nao tinha evento nenhum para eles: mesmo com o windowID
+     correto nao havia para onde despachar.
+- Resultado pratico: jogo em tela sensivel ao toque (Android, iOS, tablet
+  ou trackpad) nao recebia nada - nem toque, nem arrasto. Em desktop
+  ninguem percebia porque o mouse continua funcionando por cima do dedo.
+
+10.2. Implementado
+- Device.cpp: SDL_EVENT_FINGER_DOWN/MOTION/UP/CANCELED agora resolvem o
+  windowID por event.tfinger.windowID (o campo muda de uniao, era o motivo
+  de o switch existir).
+- Window: novo tipo WpWindowing/Inputs/TouchFinger (fingerId, touchId, x,
+  y, dx, dy, pressure) e quatro eventos - TouchDownEvent,
+  TouchMotionEvent, TouchUpEvent e TouchCanceledEvent. HandleSdlEvent
+  monta o TouchFinger a partir de event.tfinger e invoca o evento certo.
+- Decisao sobre coordenadas: a posicao vai normalizada (0..1), como o SDL
+  entrega. Nao existe coordenada em pixel para toque, e converter para
+  pixel dentro da janela exigiria saber qual area (janela, viewport, painel
+  do editor) o dedo esta tocando - quem sabe disso e a UI/camera, nao a
+  camada de janela. O comentario no header documenta isso.
+- InputManager: quatro listeners nos eventos acima e estado de toque -
+  IsTouchAvailable (consulta SDL_GetTouchDevices, com cache; um evento de
+  dedo invalida o cache para hot-plug), GetTouchDeviceCount,
+  GetActiveTouchCount, GetActiveTouches, GetTouch(fingerId) (std::optional)
+  e as transicoes IsFingerPressed/IsFingerReleased do frame.
+  ClearEvents limpa so as transicoes: um dedo pode ficar na tela por
+  varios frames, entao o mapa de dedos ativos sobrevive ao frame.
+- Toque cancelado conta como solto: para o gameplay o dedo sumiu. Um toque
+  que comeca e termina dentro do mesmo frame aparece nas duas transicoes,
+  igual a uma tecla pressionada e solta no mesmo frame.
+- Lua (tabela Inputs): IsTouchAvailable, GetTouchCount, GetTouchPos(index),
+  GetTouchDelta(index) e GetTouchPressure(index). O indice (0..N-1) e o que
+  um script precisar iterar; os finger ids crus ficam no C++.
+
+10.3. O que muda na pratica
+- Antes: 0 eventos de toque por frame, sempre.
+- Agora: cada dedo na tela gera um TouchDown, um TouchMotion por movimento
+  e um TouchUp (ou Canceled) ao sair, e InputManager mantem a lista de
+  dedos ativos. Multitouch funciona porque cada dedo tem id proprio.
+- Custo novo por frame: zero alem dos eventos que o SDL ja entregava (o
+  count de dispositivos e cacheado e so e reconsultado quando chega um
+  evento de dedo).
+
+10.4. Checklist em maquina com touch
+- Validacao aqui: g++-12 -std=c++20 -fsyntax-only em Window.cpp,
+  Device.cpp, InputManager.cpp e LuaGlobalBindings.cpp, e a varredura
+  completa de Sources/WpWindowing/src (sem nenhuma falha).
+- Falta, em um dispositivo com toque:
+  1. confirmar que down/motion/up chegam com x/y em 0..1 (SDL_LOG ou
+     Debug.Log do script) e que multiplar por GetViewportSize() acerta o
+     pixel tocado;
+  2. multitouch com dois dedos: GetTouchCount() == 2 e cada um mantendo a
+     propria posicao;
+  3. arrastar o dedo para fora da janela e voltar: o id continua o mesmo e
+     o ultimo motion antes da saida nao fica preso (up ou canceled chega);
+  4. minimizar a janela com o dedo na tela: o Canceled deve limpar o dedo
+     ativo, senao ele fica "pressionado" para sempre.
+
+============================================================
+11. INPUT: MAPA DE ACOES EM DISCO (ESTA SESSAO)
+============================================================
+
+11.1. Como estava
+- O InputActionMap (secao 4) so existia em memoria: as bindings eram
+  declaradas em C++ (Bind dentro do jogo) ou em Lua (BindKeyAction etc.).
+  Nao havia arquivo de controles, entao:
+  1. trocar uma tecla exigia recompilar ou editar script;
+  2. um build empacotado nao tinha como receber um layout feito pelo
+     designer;
+  3. nenhum lugar para um menu de opcoes salvar rebindings.
+
+11.2. Implementado
+- Formato texto, uma binding por linha (sem secoes), o que faz o arquivo
+  ser legivel e o diff do git mostrar so a linha alterada:
+
+    ; WaspEngine input map - version 1
+    ; <Action> = <Type>:<Name>[:<direction>:<threshold>]
+    Jump = Key:SPACE
+    Jump = GamepadButton:SOUTH
+    MoveRight = GamepadAxis:LEFT_X:1:0.2
+    MoveLeft = GamepadAxis:LEFT_X:-1:0.2
+    Fire = MouseButton:LEFT
+
+- Novos arquivos em WpWindowing/Inputs:
+  InputNames (tabelas nome <-> enum de EKey, EMouseButton, EGamepadButton e
+  EGamepadAxis, geradas a partir dos headers, com os apelidos aceitos:
+  MouseButton:1 == MouseButton:LEFT) e InputMapFormat
+  (ToString/ParseBinding/Write/Read). Os dois nao dependem de SDL nem de
+  filesystem, entao o formato e testavel sem janela - foi assim que ele foi
+  validado aqui.
+- InputActionMap ganhou GetActions (ordenado, para o arquivo sair sempre na
+  mesma ordem - o map interno e unordered_map), LoadFromFile(path,
+  clearExisting = true) e SaveToFile(path) (cria diretorios).
+- Parser tolerante de proposito: linha invalida vira issue com numero de
+  linha e motivo, e o resto do arquivo continua carregando - um erro de
+  digitacao nao deixa o jogo sem controles. Ja uma Version maior que a
+  suportada (arquivo de um build mais novo) faz o arquivo inteiro ser
+  ignorado, sem limpar o mapa que veio do codigo.
+- Editor e jogo leem Data/User/Input.ini no startup, se existir, e logam
+  quantas acoes/bindings entraram e cada issue como warning.
+- BuildPipeline copia Data/User/Input.ini do projeto para o build (o
+  diretorio Data/User ja era criado para o Game.ini): sem isso o layout
+  editado a mao nao chegava no jogo empacotado.
+- Lua: Inputs.LoadInputMap(path), Inputs.SaveInputMap(path) e
+  Inputs.GetActions().
+
+11.3. O que muda na pratica
+- Antes: 0 arquivos de controles; toda binding em codigo/script.
+- Agora: o projeto pode declarar tudo em Data/User/Input.ini, o jogo le no
+  startup e o mesmo arquivo vai para o build. Um rebind em runtime pode ser
+  salvo por Inputs.SaveInputMap e recarregado no proximo boot.
+- Exemplo de arquivo com todas as formas: 5 linhas de binding, 3 tipos
+  diferentes, 1 eixo com direcao negativa.
+
+11.4. Checklist em maquina com build completo
+- Validacao aqui: compilacao de sintaxe dos TUs novos
+  (InputNames.cpp, InputBinding.cpp, InputMapFormat.cpp) com -Wall -Wextra
+  -Werror, e um programa de teste separado que linka só esses três TUs
+  (nenhum simbolo de SDL) e roda:
+  1. nomes nos dois sentidos (Key(EKey::KEY_SPACE) == "SPACE",
+     ParseKey("space"), alias de mouse, COUNT recusado no eixo);
+  2. leitura de um arquivo realista com comentarios, apelido, codigo
+     numerico (Key:256 -> ESCAPE) e quatro linhas invalidas (nome
+     desconhecido, tipo desconhecido, sem '=', campo extra em Key);
+  3. round trip Write -> Read identico, sem issues;
+  4. Version = 2 recusada com success = false e lista vazia.
+  Tudo passou (o binario de teste fica fora do repo, em /tmp).
+- Falta, em uma maquina com build:
+  1. criar Data/User/Input.ini num projeto e confirmar no log
+     "Input map loaded from ... (N action(s), M binding(s))";
+  2. apertar as teclas do arquivo e ver Inputs.GetActionDown responder;
+  3. apagar o arquivo e confirmar que o jogo continua rodando com as
+     bindings de codigo (nenhum warning de erro);
+  4. rodar o build e conferir Data/User/Input.ini na pasta de saida;
+  5. escribir um rebind em Lua com Inputs.SaveInputMap e reabrir o jogo.
+
+============================================================
+12. GRAFICOS: PIPELINE DE COR (ESTA SESSAO)
+============================================================
+
+12.1. Como estava
+- O framebuffer principal (jogo) e o framebuffer da view (editor) eram
+  criados com SRGB8_ALPHA8 (8 bits, "display framebuffer"), e o swapchain
+  era escolhido em VK_FORMAT_B8G8R8A8_SRGB. O comentario no codigo dizia
+  "o hardware codifica a saida linear do shader uma vez".
+- Efeito real disso:
+  1. HDR destruido antes do tone mapping: a luz (PBR) escreve valores
+     acima de 1.0 no attachment SRGB8, que trunca em 1.0 e quantiza em 8
+     bits. Bloom, auto exposure e tone mapping recebiam uma imagem ja
+     clampada - nao havia high dynamic range de fato, apesar dos buffers
+     intermediarios serem RGBA32F.
+  2. FXAA rodava em dados lineares (a correcao de gamma do tone mapping
+     vem desligada por padrao - gammaCorrection = false), onde a deteccao
+     de borda por luma e pior.
+  3. UI do editor lavada: o ImGui desenha direto no backbuffer sRGB com
+     cores autorais em sRGB, entao o hardware codificava de novo.
+  4. CLAMP_TO_BORDER preto nos alvos de cor: FXAA/bloom leem um texel
+     fora da borda da tela e escureciam a borda da imagem.
+
+12.2. Implementado
+- Alvos de render lineares: o framebuffer do jogo (WpGame/Context) e o da
+  view do editor (AView) passam a usar p_srgbColor = false, ou seja
+  RGBA32F. HDR sobrevive ate o tone mapping.
+- O encode acontece em um lugar so:
+  * com post-process: Tonemapping.wpfx aplica exposicao + operador +
+    gamma, e TonemappingEffect SEMPRE liga a correcao (_GammaCorrection =
+    1). O campo do componente continua serializado (compatibilidade com
+    cenas antigas) mas nao decide mais nada - com alvo linear, nao
+    codificar significa apresentar imagem escura. Checkbox removido do
+    inspetor.
+  * sem post-process (cena sem CPostProcessStack): o PostProcessRenderPass
+    ganhou o caminho else, que copia o buffer para o ping-pong e volta com
+    o novo shader PostProcess/GammaEncode.wpfx (um framebuffer nao pode
+    amostrar a si mesmo). As duas rotas deixam o output buffer em valores
+    de display.
+- Swapchain UNORM por padrao (DriverSettings::srgbSwapchain = false): o
+  backbuffer e o ultimo passo, entao nao pode aplicar transfer function. O
+  blit de apresentacao (vkCmdBlitImage) copia valores sem conversao - a
+  spec do Vulkan so aplica a transfer function quando o DESTINO e sRGB.
+  Isso tambem corrige as cores da UI do ImGui.
+- Passes de debug do editor (DebugCameras/DebugReflectionProbes usam o
+  shader Standard) rodam DEPOIS do post-process: passaram a ligar
+  u_BuiltInGammaCorrection junto de u_BuiltInToneMapping, senao ficariam
+  escuros em cima de um buffer ja display-referred.
+- FramebufferUtil: wrap dos alvos de cor trocado de CLAMP_TO_BORDER para
+  CLAMP_TO_EDGE (a borda preta escurecia o ultimo pixel da tela nos efeitos
+  que leem fora de [0,1]).
+
+12.3. O que muda na pratica
+- Antes: imagem do jogo com HDR truncado em 1.0 e 8 bits por canal em todo
+  o chain; bloom praticamente inutil (nada acima de 1.0 para extrair); UI
+  do editor com encode duplo.
+- Agora: luz acumula sem clamp em RGBA32F (32 bits por canal), bloom e
+  auto exposure recebem valores reais, tone mapping comprime o HDR de
+  verdade, FXAA roda em gamma space, UI do editor com uma codificacao so.
+- Nenhum shader novo precisa de define: os existentes continuam iguais;
+  a unica adicao e o GammaEncode.wpfx (47 linhas, caminho sem stack).
+
+12.4. Checklist em maquina com GPU
+- Validacao aqui: compilacao de sintaxe de Driver.cpp, FramebufferUtil.cpp,
+  PostProcessRenderPass.cpp, TonemappingEffect.cpp, CPostProcessStack.cpp,
+  WpGame/Context.cpp, AView.cpp, DebugSceneRenderer.cpp e UIManager.cpp.
+  Os shaders NAO puderam ser compilados aqui (o glslang do repositorio e
+  source-only e nao ha cmake/cmake-toolchain no sandbox); a mudanca em
+  GLSL foi apenas a adicao de um arquivo novo, sem tocar nos existentes.
+  Falta, com GPU:
+  1. cinza 0.5 escrito por um shader deve aparecer como cinza medio (0.5),
+     nao 0.73 - e o teste de encode unico;
+  2. luz emissiva com intensidade 10 deve virar bloom visivel e ser
+     comprimida pelo tone mapping (antes era cortada em 1.0);
+  3. banda/degrada em gradiente escuro (ceu/atmosfera) deve sumir com o
+     alvo de 32 bits;
+  4. comparar UI do editor com e sem post-process stack: o painel de UI
+     nao pode mudar de brilho entre as duas rotas;
+  5. rodar com validation layers e conferir que nenhum render pass espera
+     formato sRGB no backbuffer (o swapchain agora e UNORM);
+  6. se DriverSettings::srgbSwapchain = true for ligado, a imagem deve
+     ficar clara/lavada de proposito - serve so para testes de comparacao.
+
+============================================================
+13. GRAFICOS: BLOOM COM BRIGHT-PASS E COMPOSICAO ADITIVA (ESTA SESSAO)
+============================================================
+
+13.1. Como estava
+- O BloomEffect copiava o HDR inteiro para o seu buffer de saida
+  (Blit inicial) e a cadeia de down/upsampling somava o blur EM CIMA dessa
+  copia. O resultado final era "imagem + glow" e o shader Bloom.wpfx fazia
+  mix(hdr, imagem + glow, s) = hdr + glow * s.
+- Nao havia bright-pass: TODO pixel entrava no glow, inclusive os escuros.
+  Sem threshold, "bloom" virava um desfoque do frame inteiro - a imagem
+  ficava leitosa e os realces nao se destacavam (justamente o efeito que o
+  bloom deveria dar). Isso ficou mais visivel agora que o HDR chega de
+  verdade ao pos-processamento (secao 12).
+
+13.2. Implementado
+- Bright-pass com soft knee no primeiro downsample
+  (BloomDownsampling.wpfx, feature BRIGHT_PASS, uniforms _Threshold e
+  _SoftKnee):
+    brightness = max(canal); knee = threshold * softKnee
+    soft = clamp(brightness - threshold + knee, 0, 2*knee)
+    peso = max(soft*soft / (4*knee), brightness - threshold) / brightness
+  O peso so muda a contribuicao, a cor original e preservada. Valores logo
+  abaixo do threshold entram suavemente; com softKnee = 0 o corte e duro e
+  aparece um anel visivel em volta do glow.
+- O peso e aplicado nos 13 taps do downsample (nao so no texel central),
+  entao a transicao claro/escuro nao vira serrilhado no glow.
+- Composicao aditiva: Bloom.wpfx passou de mix para
+  FRAGMENT_COLOR = vec4(hdrColor + bloomColor * _BloomStrength, 1.0). Como
+  agora a textura de bloom contem SO o brilho (nada de copia da imagem), a
+  matematica continua equivalente ao comportamento anterior no caso sem
+  threshold, mas sem puxar os pixels escuros para o valor do glow.
+- O Blit de copia full-resolution foi removido: o primeiro downsample le o
+  framebuffer de entrada direto. Ganho de uma passada full-screen por frame
+  (e de uma alocacao de resolucao cheia).
+- Como nao existe mais a copia que preenchia o buffer de saida, o ultimo
+  upsample roda com blending desligado (SetBlendable(false) numa chamada) -
+  senao ele somaria em cima do brilho do frame anterior (loop de feedback).
+  O buffer tambem passou a ser redimensionado explicitamente.
+- Novos campos em BloomSettings (defaults 1.0 e 0.5), serializados como
+  bloom_threshold / bloom_soft_knee (cenas antigas caem no default),
+  expostos no inspetor (Bloom Threshold, Bloom Soft Knee) e no Lua
+  (BloomSettings.Threshold / SoftKnee).
+
+13.3. O que muda na pratica
+- Antes: 100% dos pixels contribuiam para o glow; nenhum controle sobre o
+  que "brilha". Bloom forte = imagem leitosa.
+- Agora: so o que passa do threshold gera glow, com transicao suave, e o
+  glow e somado (nao substitui a imagem). Um emissivo com intensidade 10
+  vira um halo visivel em volta do objeto, enquanto o chao escuro em volta
+  mantem o proprio valor.
+- Custo: uma passada full-screen a menos por frame.
+
+13.4. Checklist em maquina com GPU
+- Validacao aqui: compilacao de sintaxe de BloomEffect.cpp,
+  CPostProcessStack.cpp e LuaComponentsBindings.cpp (limpos, com -Wall
+  -Wextra). Os shaders nao podem ser compilados neste sandbox (glslang e
+  source-only, sem cmake): a mudanca foi em BloomDownsampling.wpfx
+  (uniformes + Prefilter envolvendo os 13 taps) e Bloom.wpfx (uma linha da
+  composicao). Falta, com GPU:
+  1. cena com um objeto emissivo forte (intensidade 10): halo em volta,
+     sem cortar em branco chapado;
+  2. mesma cena com threshold 0.5 e 3.0: o halo deve aparecer/desaparecer
+     de forma previsivel e nao pode "lavar" o frame inteiro em nenhum dos
+     dois;
+  3. softKnee 0 vs 1: com 0 deve aparecer o anel do corte duro, com 1 a
+     transicao fica invisivel;
+  4. girar a camera com bloom forte: nao pode haver acumulo entre frames
+     (sintoma de blending no ultimo upsample);
+  5. comparar com a secao 12: o brilho do glow tem que vir dos realces, nao
+     de um frame inteiro desfocado.
+
+============================================================
+14. GRAFICOS: FILTRO ANISOTROPICO (ESTA SESSAO)
+============================================================
+
+14.1. Como estava
+- Todo sampler era criado com anisotropyEnable = VK_FALSE e
+  maxAnisotropy = 1.0 (Texture.cpp), e a feature samplerAnisotropy nem era
+  pedida na criacao do device (Driver::CreateDevice so ligava
+  fillModeNonSolid e wideLines).
+- Resultado pratico: qualquer textura com tiling vista em angulo (chao,
+  parede, estrada) ficava borrada a poucos metros da camera, porque a
+  minificacao isotropica escolhe o mip pela MAIOR derivada - a mais larga
+  do footprint. Nao havia como pedir anisotropia nem por descritor.
+
+14.2. Implementado
+- Driver::CreateDevice liga features.samplerAnisotropy quando o physical
+  device reporta suporte, e guarda o limite em m_maxSamplerAnisotropy
+  (limits.maxSamplerAnisotropy, ou 1.0 quando nao ha a feature).
+  Getters publicos: IsAnisotropicFilteringAvailable() e
+  GetMaxSamplerAnisotropy(). O flag nunca e ligado no sampler sem a feature
+  (VUID-VkSamplerCreateInfo-anisotropyEnable-01070).
+- TextureDesc ganhou anisotropyLevel (default 0 = automatico):
+  * 0 -> 8x para texturas com mipmap, 1x para as demais;
+  * 1 -> desliga (pixel art, UI, picking);
+  * 2..16 -> level pedido, limitado ao maximo do device;
+  * formatos de profundidade ficam SEMPRE em 1x (shadow map e lido com tap
+    simples e um gradiente de profundidade filtrado nao e o que o kernel
+    PCF espera).
+- Texture::CreateSampler calcula o level, faz o clamp e so entao liga
+  anisotropyEnable.
+
+14.3. O que muda na pratica
+- Antes: 1 tap isotropico em tudo, 8 bits de mip escolhidos pela derivada
+  maior.
+- Agora: chao/parede em angulo mantem detalhe ate o horizonte (8x em
+  texturas com mip); nada muda para render targets, depth e texturas sem
+  mip.
+- Custo: um atributo de sampler, sem custo mensuravel em shader; o
+  requisito de formato (SAMPLED_IMAGE_FILTER_LINEAR) ja era usado.
+
+14.4. Bonus da mesma sessao
+- Driver::FindMemoryType reconsultava vkGetPhysicalDeviceMemoryProperties a
+  cada chamada (uma por alocacao). As propriedades passaram a ser
+  consultadas uma unica vez, no CreateDevice, e ficam em
+  m_memoryProperties. O DeviceMemoryPool ja fazia isso.
+
+14.5. Checklist em maquina com GPU
+- Validacao aqui: compilacao de sintaxe de Driver.cpp e Texture.cpp
+  (limpos, com -Wall -Wextra) e varredura de WpRendering/src sem erros
+  novos (as 3 falhas de include de stb/glslang/assimp sao do sandbox, nao
+  do codigo).
+- Falta, com GPU:
+  1. olhar um chao/estrada com textura tiling em angulo: deve manter
+     detalhe no horizonte, sem borrao a poucos metros;
+  2. conferir no log/inspetor que IsAnisotropicFilteringAvailable()
+     devolve true e que o pico de maxSamplerAnisotropy e 16 numa GPU
+     moderna;
+  3. comparar com anisotropyLevel = 1 num material: o borrao tem que
+     voltar (prova de que o caminho esta ativo);
+  4. sombras: nada pode mudar (depth continua 1x) - se aparecer acne ou
+     borda estranha, o guard de formato foi furado;
+  5. rodar com validation layers e confirmar zero VUID de sampler.
+
+============================================================
+15. GRAFICOS: UM DONO PARA O MAPA DE SOMBRA (ESTA SESSAO)
+============================================================
+
+15.1. O que estava errado
+- So existe UM mapa de sombra por frame, mas ninguem garantia que o
+  mapa, a matriz de luz e a flag "tem sombra" do SSBO descrevessem a
+  MESMA luz:
+  * ShadowRenderPass percorria TODAS as luzes com castShadows e, para
+    cada direcional, renderizava no mesmo depth buffer (a variavel
+    lightIndex nunca era incrementada) -> o buffer ficava com a
+    profundidade da ULTIMA luz;
+  * ShadowRenderFeature escolhia a PRIMEIRA luz direcional e mandava a
+    textura + a lightSpaceMatrix DELA para os materiais;
+  * Light::GenerateMatrix empacotava hasShadow = castShadows para TODAS
+    as luzes, entao o shader aplicava esse mapa+matriz em toda luz
+    direcional que tivesse castShadows.
+- Resultado com duas direcionais marcadas para sombra: o mapa continha a
+  profundidade da luz B e era amostrado com a matriz da luz A, e as duas
+  luzes usavam esse resultado. Sombra errada, e dependendo do caso um
+  "peter-panning"/acne impossivel de corrigir por bias.
+- O aviso de limitacao era emitido dentro de OnBeforeDraw, ou seja uma
+  vez por drawable por frame: enchia o log.
+
+15.2. Implementado
+- Nova fonte unica de verdade:
+  WpRendering::Features::FindShadowMapOwner(const LightSet&) em
+  LightingRenderFeature.h/.cpp. Devolve a primeira luz DIRECTIONAL com
+  castShadows (ou vazio). A ordem e a mesma do upload das luzes, entao a
+  resposta nao depende de qual feature pergunta primeiro.
+- ShadowRenderPass: renderiza exatamente a luz dona (PrepareForShadow-
+  Rendering + viewport + clear + _DrawShadows). Sem dono, apenas
+  restaura o output buffer e o viewport. Aviso de "mais de um caster"
+  virou uma vez por instancia da pass (flag m_warnedAboutExtraShadowCasters),
+  com contagem de casters.
+- ShadowRenderFeature: usa o dono para _ShadowMap/_LightSpaceMatrix;
+  sem dono, nao toca no material. O loop e o warn por drawable sumiram.
+- Light::GenerateMatrix(bool p_ownsShadowMap = true) empacota
+  hasShadow = castShadows && p_ownsShadowMap. LightingRenderFeature passa
+  o resultado de FindShadowMapOwner; o default true preserva o
+  comportamento de quem nunca compartilha mapa (editor/DebugSceneRenderer).
+- kMaxShadowMaps (que existia duplicado em dois arquivos, um deles sem
+  uso real) deixou de existir como constante: a regra agora e o dono.
+
+15.3. Bloom: um NaN deixava de se espalhar
+- No BloomDownsampling.wpfx, KarisAverage aplicava ToSRGB (pow 1/2.2)
+  sem abs(); pow de base negativa com expoente fracionario e indefinido.
+  Um unico pixel NaN entrava no max() da cadeia e, com a composicao
+  aditiva, contaminava o glow inteiro.
+- ToSRGB agora usa abs(v) (como no sample original da CoD) e o luma usa
+  pesos Rec.709 (a linha estava comentada no codigo).
+
+15.4. Checklist em maquina com GPU
+- Compilacao aqui: ShadowRenderPass.cpp, ShadowRenderFeature.cpp,
+  LightingRenderFeature.cpp e Light.cpp limpos com -Wall -Wextra.
+  Shaders: revisao manual (sem glslang/glslc no sandbox).
+- Falta, com GPU:
+  1. cena com UMA direcional com sombra: identico ao de antes (regressao
+     zero);
+  2. cena com DUAS direcionais com castShadows: so a primeira projeta
+     sombra, a segunda ilumina sem sombra, e aparece UM aviso no log (nao
+     um por drawable);
+  3. desmarcar castShadows da primeira: o mapa passa para a segunda luz
+     no frame seguinte, sem sombra "fantasma" da matriz antiga;
+  4. nenhuma luz com sombra: cena sem sombra, sem erro de validacao;
+  5. bloom: objeto emissivo muito forte continua com halo limpo, sem
+     manchas/faixas (prova de que o NaN nao esta mais se espalhando).
+
+============================================================
+16. GRAFICOS: SOMBRA DE SPOT LIGHT (ESTA SESSAO)
+============================================================
+
+16.1. Como estava
+- Somente luz DIRECTIONAL projetava sombra. Spot light (lanterna, cone de
+  teto, farol de veiculo) iluminava mas nao projetava nada, e o
+  PrepareForShadowRendering tinha WPASSERT de tipo DIRECTIONAL.
+- O componente CSpotLight nao expunha castShadows nem resolucao de mapa:
+  nao havia como o usuario pedir sombra de spot nem pela cena nem pelo
+  inspector.
+
+16.2. Implementado
+- Light::PrepareForShadowRendering aceita DIRECTIONAL e SPOT. Para spot,
+  CreateCamera monta camera PERSPECTIVE na posicao/rotacao da luz:
+  * fov = 2 * outerCutoff + 10 (limitado a 170). O cutoff e meio-angulo
+    em graus; a margem de 10 graus existe para os taps do PCF nao sairem
+    do mapa na borda do cone (sem ela a sombra termina numa linha dura);
+  * near = 0.1, far = CalculateEffectRange() da luz (o alcance do
+    falloff quadratico), com fallback para shadowAreaSize;
+  * Caster para o mesmo shadowBuffer/shadowMapResolution do caminho
+    direcional; nada muda em ShadowRenderPass nem no ShadowFallback.
+- FindShadowMapOwner passa a aceitar SPOT (point continua de fora: exigiria
+  cube map). O dono unico do mapa continua valendo - so uma luz projeta
+  sombra por frame.
+- Shader: SpotLight ganhou hasShadow, lido do mesmo bit empacotado
+  (data[2][1]) que a directional ja usava; CalculateSpotLightContribution
+  agora recebe (light, fragPos, N, shadowMap, lightSpaceMatrix) e
+  multiplica o coeficiente por (1 - CalculateShadow(...)). Ou seja, a spot
+  usa exatamente o mesmo PCF de 16 taps, os mesmos dois biases e os mesmos
+  fades da directional - nada de caminho novo em Shadow.wpfxh.
+- CSpotLight: SetCastShadows/GetCastShadows,
+  SetShadowMapResolution/GetShadowMapResolution, serializacao
+  (cast_shadows, shadow_map_resolution) e inspector (checkbox + combo de
+  resolucao, mostrado so quando a sombra esta ligada). Bindings Lua
+  GetCastShadow/SetCastShadow/GetShadowMapResolution/SetShadowMapResolution.
+- Scenes antigas: sem a chave cast_shadows, o spot continua sem sombra
+  (default do componente), sem mudanca de comportamento em cena existente.
+  Para isso foi preciso corrigir um bug latente de deserializacao: a
+  sobrecarga de Serializer::DeserializeBoolean/Int/Float que DEVOLVE o
+  valor comeca de um local NAO INICIALIZADO quando o node nao existe
+  (leitura indefinida). O caminho de spot e o de directional passaram a
+  usar as sobrecargas com parametro de saida, que so escrevem quando a
+  chave esta presente - antes, uma cena salva por uma versao anterior
+  podia carregar cast_shadows/shadow_map_resolution aleatorios.
+
+16.3. O que esperar na pratica
+- Antes: cone iluminado, sem sombra nenhuma.
+- Agora: objetos entre a luz e o receptor projetam sombra dentro do cone,
+  com a mesma suavidade da directional; a sombra desaparece suavemente nas
+  bordas do cone (edge fade) e com a distancia (falloff).
+- Custo: um depth pass extra por frame, so quando ha um spot com
+  castShadows e ele e o dono do mapa. Baixar shadow_map_resolution desse
+  spot (1024/2048) costuma ser suficiente: o cone cobre muito menos area
+  que a directional.
+
+16.4. Checklist em maquina com GPU
+- Compilacao aqui: Light.cpp, LightingRenderFeature.cpp, CSpotLight.cpp e
+  LuaComponentsBindings.cpp limpos com -Wall -Wextra. Shaders: revisao
+  manual (sem glslang/glslc no sandbox):
+  Light.wpfxh (struct + ExtractSpotLight + funcao) e PBR.wpfxh (call site).
+- Falta, com GPU:
+  1. spot com castShadows ligado e um objeto entre luz e chao: sombra
+     aparece dentro do cone, sem acne (bias normal/receiver-plane) e sem
+     linha dura na borda do cone;
+  2. girar a luz: a sombra acompanha o cone (matriz perspectiva
+     reconstruida por frame);
+  3. spot com outerCutoff muito pequeno (2-3 graus): sem artefato de
+     borda, sem sombra "quadrada";
+  4. cena com directional E spot com sombra: so o primeiro (ordem do upload)
+     projeta, o aviso unico aparece uma vez, e a outra luz ilumina sem
+     sombra;
+  5. validation layers: zero VUID (o mapa de spot usa o mesmo path de
+     depth attachment da directional).
+
+============================================================
+17. ECS: ACTOR / COMPONENT PROFISSIONALIZADO (ESTA SESSAO)
+============================================================
+
+17.1. Ciclo de vida: callbacks repetidos e sem par
+- AComponent nao tinha estado de ciclo de vida. Consequencias reais:
+  * SetComponentEnabled(true) chamava OnEnable e, se o actor ja tinha
+    iniciado, OnStart DE NOVO - cada toggle no inspector reiniciava o
+    script do behaviour;
+  * RemoveComponent nao chamava OnDisable/OnDestroy: o componente saia do
+    actor sem encerrar nada (e o ~AComponent fazia essa chamada, mas
+    chamada virtual em destrutor so alcanca AComponent::OnDestroy, ou
+    seja, nunca o override do derivado);
+  * ~AComponent disparava OnDisable/OnDestroy em modo edicao, para
+    componentes que nunca tinham recebido OnAwake.
+- Implementado: cinco transicoes idempotentes em AComponent
+  (NotifyAwaked, NotifyEnabled, NotifyStarted, NotifyDisabled,
+  NotifyDestroyed) com flags m_awaked/m_started/m_live/m_destroyed.
+  OnAwake e OnStart rodam no maximo UMA vez por componente; OnEnable e
+  OnDisable ficam pareados; OnDestroy roda uma vez, depois do OnDisable.
+  Componente que nunca acordou nunca recebe OnDestroy. O actor dirige
+  tudo (AddComponent, SetComponentEnabled, OnEnable/OnDisable/OnDestroy,
+  RemoveComponent, AddBehaviour/RemoveBehaviour).
+
+17.2. Iteracao invalidada (undefined behaviour)
+- Todos os dispatches usavam std::for_each direto em m_components (vetor)
+  e em m_behaviours (unordered_map). Um callback que adiciona/remove
+  componente - coisa que scripts fazem - invalidava o iterador do loop em
+  andamento: UB, podendo chamar callback num componente ja liberado.
+- Implementado: componentes despachados por indice com copia do
+  shared_ptr por passo (barato, seguro contra realocacao) e ciclo de vida
+  sobre um snapshot; behaviours despachados na ordem de serializacao
+  (m_behavioursOrder) e por uma lista retornada por valor (a ordem do
+  hash nao era deterministica e a lista nao podia ser invalidada).
+
+17.3. Remocao e posse
+- RemoveComponent(AComponent&) nao checava CTransform (o overload
+  template checava, o outro nao): dava para remover o transform em
+  runtime.
+- RemoveComponent<T>() reimplementava a remocao; agora delega para o
+  overload por referencia (uma unica sequencia: lifecycle, evento, erase).
+- ~Actor tinha um std::for_each(m_children, delete) que nunca rodava
+  (os filhos ja tinham sido desanexados antes) e que, se rodasse,
+  liberaria duas vezes actors da cena. Removido, com a posse documentada:
+  actors sao da cena, filhos inclusive.
+- MarkAsDestroy agora e idempotente.
+
+17.4. Serializacao do estado enabled
+- O flag "enabled" de componente nao era serializado: desabilitar um
+  componente no editor e salvar/carregar a cena reabilitava tudo.
+- Agora cada <component> carrega <enabled>; cena antiga (sem o no) mantem
+  o componente habilitado (sobrecarga com parametro de saida, sem ler
+  valor indefinido). Clone() herda o estado, porque passa por
+  serialize/deserialize.
+
+17.5. Behaviours
+- RenameBehaviour para um nome ja existente destruia um dos dois
+  behaviours e deixava o nome duplicado na lista de ordem; nome vazio
+  tambem passava. Ambos recusados com aviso.
+- RemoveBehaviour nao encerrava o ciclo de vida do behaviour (OnDisable/
+  OnDestroy) antes de apagar a entrada.
+- Renomear continua recriando a instancia, e agora esta documentado o
+  porque: o nome do behaviour E o caminho do script e o ScriptEngine
+  registra por ele, entao recriar e o que compila o script novo e libera
+  o antigo.
+
+17.6. API
+- GetComponents() ganhou overload const; ForEachComponent usa snapshot e
+  ignora callback vazio; novo HasComponent<T>(); AddComponent usa
+  static_cast/std::forward em vez de dynamic_cast+reinterpret_cast;
+  IsComponentEnabled responde false para componente de outro actor (antes
+  respondia o flag cru, contradizendo SetComponentEnabled).
+
+17.7. Verificacao
+- Compilado com -Wall -Wextra (sem warnings) aqui: Actor.cpp,
+  AComponent.cpp, Behaviour.cpp, e varredura de 50 TUs de WpCore/WpEditor/
+  WpGame que usam Actor/AddComponent/GetComponent - sem erro novo. As
+  duas falhas de Scripting/Lua* sao pre-existentes do sandbox (backend de
+  scripting), em arquivos nao tocados.
+- Falta, no editor:
+  1. desabilitar um componente, salvar a cena, reabrir: continua
+     desabilitado e nao recebe OnUpdate;
+  2. alternar o componente 3x em play mode: OnEnable/OnDisable pareados,
+     OnStart uma vez so (log/print no script);
+  3. script que faz AddComponent/RemoveComponent durante OnUpdate: sem
+     crash e sem "salto" de componente;
+  4. destruir um actor pai com filhos: filhos continuam na cena, sem
+     parent, sem crash ao salvar;
+  5. renomear behaviour para nome existente: aviso no log, nada destruido.
+
+============================================================
+18. ECS: REMOCAO ADIADA DURANTE O DISPATCH (ESTA SESSAO)
+============================================================
+
+18.1. O que estava errado
+- A iteracao em si ja era segura (secao 17), mas a remocao continuava
+  sendo APLICADA na hora: um script que fazia RemoveComponent(this) ou
+  RemoveBehaviour dentro de OnUpdate destruia o objeto no meio da
+  propria callback. O shared_ptr da iteracao mantinha o objeto vivo,
+  mas:
+  * qualquer referencia guardada depois disso virava dangling;
+  * o elemento saia do vetor no meio do laco, entao o laco pulava um
+    componente do mesmo frame (comportamento nao deterministico);
+  * um behaviour removido ainda recebia OnUpdate no mesmo frame, se
+    viesse depois na ordem.
+
+18.2. Implementado
+- Actor ganhou um guard de dispatch (classe DispatchScope) que sobe e
+  desce m_dispatchDepth em todas as callbacks: ciclo de vida
+  (OnAwake/OnStart/OnEnable/OnDisable/OnDestroy) e por frame
+  (OnUpdate/OnFixedUpdate/OnLateUpdate, colisao, contato, trigger).
+  17 pontos de dispatch no total.
+- RemoveComponent e RemoveBehaviour consultam IsDispatching():
+  * dentro de um dispatch: a remocao e enfileirada
+    (m_pendingComponentRemoval / m_pendingBehaviourRemoval), o alvo
+    recebe a flag IsPendingRemoval() e para de receber callbacks na hora
+    (filtrada nos lacos por frame e de ciclo de vida), mas continua vivo
+    ate o fim do dispatch mais externo;
+  * fora de um dispatch (inspector, carregamento de cena, editor):
+    aplica imediatamente, como antes.
+- Quando o dispatch mais externo termina, o Destrutor do DispatchScope
+  chama FlushPendingChanges(), que aplica a fila (OnDisable/OnDestroy +
+  evento + erase) e e reentrante: as filas sao movidas para locais antes
+  de aplicar, porque o proprio codigo do usuario pode pedir outra
+  remocao durante o flush.
+- Remocao de behaviour e enfileirada por nome e nao duplica: dois pedidos
+  do mesmo nome no mesmo frame viram um. Um behaviour com remocao
+  pendente tambem sai de BehaviourDispatchList().
+
+18.3. Semantica resultante (documentada em Docs/RuntimeSystems.md)
+- Removeu dentro de callback: o componente/comportamento para de rodar
+  imediatamente e e destruido no fim do dispatch. A referencia continua
+  valida ate la.
+- Removeu fora de callback: comportamento identico ao de antes.
+- Nada precisa ser chamado pela cena: o ponto de aplicacao e o proprio
+  actor (nao existe "flush" manual obrigatorio). FlushPendingChanges e
+  publico e idempotente para quem quiser forcar o ponto.
+
+18.4. Verificacao
+- Compilado com -Wall -Wextra, sem warnings: Actor.cpp, AComponent.cpp
+  e Behaviour.cpp (nenhum consumidor mudou de assinatura).
+- Falta, no editor:
+  1. script que remove o proprio componente no OnUpdate: para de rodar no
+     mesmo frame, sem crash, e o "Remove Component" do inspector (fora de
+     callback) continua imediato;
+  2. script que remove um behaviour e depois usa a referencia: sem crash
+     no restante da callback;
+  3. dois scripts removendo o mesmo behaviour no mesmo frame: um unico
+     OnDisable/OnDestroy no log;
+  4. remover componente durante OnDisable/OnDestroy: sem recursao
+     infinita e sem uso depois do free (ver com ASan);
+  5. play/stop/play repetido: nenhum componente "fantasma" aparece no
+     inspector.
+
+============================================================
+19. ECS: ADICAO ADIADA E BATCH DE CENA SEM REFERENCIA MORTA
+============================================================
+
+19.1. Adicao durante o dispatch (o outro lado da secao 18)
+- AddComponent/AddBehaviour chamavam NotifyEnabled na hora, mesmo
+  dentro de OnUpdate. Efeitos:
+  * o componente novo recebia OnUpdate NO MESMO frame (o laco por indice
+    alcancava o elemento recem-inserido), antes mesmo do OnAwake de
+    outros componentes que ainda estavam na fila;
+  * reentrada: OnAwake/OnEnable/OnStart do componente novo rodavam DENTRO
+    do laco de OnUpdate dos outros, podendo mexer no actor no meio do
+    dispatch.
+- Implementado: se o actor esta despachando, o componente/behaviour e
+  enfileirado (m_pendingComponentWake / m_pendingBehaviourWake) e entra
+  no ciclo de vida quando o dispatch mais externo termina. Ele ja existe
+  na lista (GetComponent acha, a referencia do chamador e valida), mas:
+  * os lacos por frame pulam componente ainda nao acordado
+    (AComponent::IsAwaked), entao nunca ha OnUpdate antes de OnAwake;
+  * BehaviourDispatchList(bool p_onlyAwaked) faz o mesmo para behaviours
+    nos despachos por frame; os despachos de ciclo de vida NAO filtram
+    (sao eles que acordam o behaviour novo);
+  * componente criado e removido no MESMO dispatch e pulado no wake:
+    nunca entra no ciclo de vida (nem OnAwake nem OnDestroy).
+
+19.2. Batch de criacao de cena com referencia morta
+- Scene::m_batchCreatedActors era std::vector<std::reference_wrapper<Actor>>.
+  Um actor criado dentro do batch pode ser destruido antes do batch
+  fechar (MarkAsDestroy + CollectGarbages, um componente que destroi o
+  proprio actor). EndBatchActorCreation entao chamava OnAwake/OnEnable/
+  OnStart em referencia pendurada.
+- Implementado: a lista guarda GUIDs (uint64_t) e e resolvida uma unica
+  vez em EndBatchActorCreation via FindActorByGUID, descartando quem nao
+  existe mais.
+- InstantiatePrefabInternal: depois de EndBatchActorCreation(true) ele
+  devolvia o ponteiro capturado antes do batch. Agora o GUID do root e
+  capturado logo apos a instanciacao e o retorno e FindActorByGUID(...),
+  ou seja nullptr se o root nao existe mais - em vez de um ponteiro para
+  um actor que saiu da cena.
+
+19.3. Verificacao
+- Compilado com -Wall -Wextra sem warnings: Actor.cpp, AComponent.cpp,
+  Scene.cpp.
+- Falta, no editor:
+  1. script que faz AddComponent durante OnUpdate: o componente novo
+     aparece no inspector no mesmo frame, mas so recebe OnAwake/OnStart/
+     OnUpdate no frame seguinte (log);
+  2. script que adiciona e remove o mesmo componente no mesmo callback:
+     nenhum OnAwake/OnDestroy no log, sem crash;
+  3. adicionar componente a um actor inativo: nada roda ate o actor ser
+     ativado;
+  4. instanciar prefab cujo script destruye o proprio root no OnStart:
+     InstantiatePrefab devolve nullptr, sem crash;
+  5. batch de prefab com muitos actors: ordem OnAwake -> OnEnable ->
+     OnStart preservada para todos.
+
+============================================================
+20. CENA: INDICE GUID -> ACTOR (ESTA SESSAO)
+============================================================
+
+20.1. O que estava errado
+- FindActorByGUID era uma varredura linear de m_actors. O proprio
+  RuntimeSystems.md ja dizia que "a cena mantem um indice de GUID", o
+  que nao era verdade.
+- Custo pratico apareceu na secao 19: EndBatchActorCreation resolve cada
+  actor criado no batch por GUID. Com N actors no batch e M na cena,
+  virou O(N*M) justo no caminho de instanciar prefab (o mais usado do
+  editor e do jogo).
+
+20.2. Implementado
+- Scene mantem unordered_map<uint64_t, Actor*> m_actorsByGUID com
+  invalidation em duas frentes:
+  * estrutural: CreateActor, DestroyActor e CollectGarbages marcam o
+    indice como sujo;
+  * de identidade: Actor::SetGUID incrementa um contador global
+    (Actor::GetGUIDGeneration) e a cena compara com a geracao usada para
+    construir o indice. Isso cobre deserializacao e Clone, que atribuem
+    GUID DEPOIS do actor existir - notificacao por evento nao cobriria
+    esse caso sem espalhar chamadas por todo mundo.
+- FindActorByGUID: GUID 0 -> nullptr (nao e identidade); reconstroi o
+  indice somente quando sujo ou quando a geracao mudou; consulta O(1).
+- GUIDs duplicados (cena editada a mao): o indice resolve para o
+  primeiro, igual ao comportamento antigo, com UM aviso no log (o resto
+  do engine assume unicidade).
+- Actor::OnDeserialize passa pelo SetGUID em vez de escrever m_guid
+  direto; GUID ausente/0 no arquivo gera um novo (antes ficava 0 e o
+  actor era irreferenciavel).
+- FindActorByID continua varredura linear, documentado: IDs tambem sao
+  reatribuidos na deserializacao e o unico caminho quente e o passe de
+  parenting do load da cena.
+
+20.3. Verificacao
+- Compilado com -Wall -Wextra sem warnings: Actor.cpp e Scene.cpp.
+- Falta, no editor:
+  1. carregar uma cena grande e usar "find by GUID" (referencia de
+     prefab / campo de actor): lookup imediato, sem varredura (perfil com
+     Tracy na zona se quiser medir);
+  2. instanciar um prefab com muitos actors: tempo de
+     EndBatchActorCreation cai (era O(N*M));
+  3. duplicar um actor (Clone) e procurar o clone pelo GUID novo:
+     encontra; procurar o antigo: nao encontra o clone;
+  4. apagar um actor e procurar o GUID dele: nullptr, sem ponteiro
+     pendurado (o indice e invalidado no erase);
+  5. cena com GUID duplicado a mao: um aviso, resolve para o primeiro.
+
+20.4. Decisoes conscientes (nao sao bugs pendentes)
+- GetComponent<T>() const devolve T* (mutavel). Documentado no header:
+  a constancia do Actor descreve o estado do proprio actor (transform,
+  nome, GUID), nao o dos componentes que ele possui; sistemas recebem
+  actor const e ainda assim tickam componentes. Trocar por const T*
+  quebraria todo call site sem ganho real de seguranca.
+- GetComponents() mutavel e GetActors() mutavel continuam existindo
+  (uso legitimo no editor). O header avisa que reordenar/remover pelo
+  vector pula o ciclo de vida; o caminho oficial e DestroyComponent /
+  RemoveComponent.
+- FindActorByID continua O(n) (ver 20.2).
+
+============================================================
+21. COMANDOS DE BUILD USADOS NESTE AMBIENTE
 ============================================================
 
 # Gerar projetos (se necessario)

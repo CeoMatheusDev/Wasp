@@ -462,6 +462,31 @@ void WpWindowing::Window::HandleSdlEvent(const SDL_Event& p_event)
 		);
 		break;
 
+	case SDL_EVENT_FINGER_DOWN:
+	case SDL_EVENT_FINGER_MOTION:
+	case SDL_EVENT_FINGER_UP:
+	case SDL_EVENT_FINGER_CANCELED:
+	{
+		/* Touches carry no pixel coordinates: x/y are normalized to the window */
+		Inputs::TouchFinger finger;
+		finger.fingerId = p_event.tfinger.fingerID;
+		finger.touchId = p_event.tfinger.touchID;
+		finger.x = p_event.tfinger.x;
+		finger.y = p_event.tfinger.y;
+		finger.dx = p_event.tfinger.dx;
+		finger.dy = p_event.tfinger.dy;
+		finger.pressure = p_event.tfinger.pressure;
+
+		switch (p_event.type)
+		{
+		case SDL_EVENT_FINGER_DOWN:   TouchDownEvent.Invoke(finger);     break;
+		case SDL_EVENT_FINGER_MOTION: TouchMotionEvent.Invoke(finger);   break;
+		case SDL_EVENT_FINGER_UP:     TouchUpEvent.Invoke(finger);       break;
+		default:                      TouchCanceledEvent.Invoke(finger); break;
+		}
+		break;
+	}
+
 	case SDL_EVENT_WINDOW_RESIZED:
 		ResizeEvent.Invoke(
 			static_cast<uint16_t>(std::max(p_event.window.data1, 0)),

@@ -98,31 +98,33 @@ namespace WpRendering::Graphics
 		const VkSampler sampler = m_sampler;
 		const VkImageView imageView = m_imageView;
 		const VkImage image = m_image;
-		const VkDeviceMemory memory = m_memory;
+		/* The image lives in a block shared with other images: the range goes
+		 * back to the pool instead of being freed on its own */
+		const Types::MemoryAllocation allocation = m_allocation;
 		auto pendingStaging = std::move(m_pendingStaging);
 		auto layerViews = std::move(m_layerViews);
 
 		m_sampler = VK_NULL_HANDLE;
 		m_imageView = VK_NULL_HANDLE;
 		m_image = VK_NULL_HANDLE;
-		m_memory = VK_NULL_HANDLE;
+		m_allocation = Types::MemoryAllocation{};
 		m_allocated = false;
 		m_layout = VK_IMAGE_LAYOUT_UNDEFINED;
 
 		if (sampler == VK_NULL_HANDLE && imageView == VK_NULL_HANDLE &&
-			image == VK_NULL_HANDLE && memory == VK_NULL_HANDLE &&
+			image == VK_NULL_HANDLE && !allocation.IsValid() &&
 			pendingStaging.empty() && layerViews.empty())
 			return;
 
-		driver->RetireResource([device, sampler, imageView, image, memory,
+		driver->RetireResource([device, sampler, imageView, image, allocation,
 			pendingStaging = std::move(pendingStaging), layerViews = std::move(layerViews)]() mutable
 		{
 			for (auto& pending : pendingStaging)
 			{
 				if (pending.buffer != VK_NULL_HANDLE)
 					vkDestroyBuffer(device, pending.buffer, nullptr);
-				if (pending.memory != VK_NULL_HANDLE)
-					vkFreeMemory(device, pending.memory, nullptr);
+				if (auto* currentDriver = Context::Driver::GetInstance())
+					currentDriver->FreeMemory(pending.allocation);
 			}
 
 			for (auto& [key, view] : layerViews)
@@ -138,8 +140,9 @@ namespace WpRendering::Graphics
 				vkDestroyImageView(device, imageView, nullptr);
 			if (image != VK_NULL_HANDLE)
 				vkDestroyImage(device, image, nullptr);
-			if (memory != VK_NULL_HANDLE)
-				vkFreeMemory(device, memory, nullptr);
+
+			if (auto* currentDriver = Context::Driver::GetInstance())
+				currentDriver->FreeMemory(allocation);
 		});
 	}
 
@@ -195,24 +198,24 @@ namespace WpRendering::Graphics
 		VkMemoryRequirements memReq{};
 		vkGetImageMemoryRequirements(device, m_image, &memReq);
 
-		VkMemoryAllocateInfo allocInfo{};
-		allocInfo.sType = VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO;
-		allocInfo.allocationSize = memReq.size;
-		allocInfo.memoryTypeIndex = driver->FindMemoryType(memReq.memoryTypeBits, VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT);
+		m_allocation = driver->AllocateMemory(memReq, VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT, Types::EMemoryKind::IMAGE);
 
-		if (!Utils::VulkanResult::Check(
-			vkAllocateMemory(device, &allocInfo, nullptr, &m_memory),
-			"vkAllocateMemory",
-			std::format("texture '{}' ({} bytes)", m_debugName, memReq.size)))
+		if (!m_allocation.IsValid())
 		{
 			vkDestroyImage(device, m_image, nullptr);
 			m_image = VK_NULL_HANDLE;
 			return;
 		}
 
-		if (!Utils::VulkanResult::Check(vkBindImageMemory(device, m_image, m_memory, 0), "vkBindImageMemory",
-			std::format("texture '{}'", m_debugName)))
+		if (!Utils::VulkanResult::Check(
+			vkBindImageMemory(device, m_image, m_allocation.memory, m_allocation.offset),
+			"vkBindImageMemory",
+			std::format("texture '{}' ({} bytes at offset {})", m_debugName, memReq.size, m_allocation.offset)))
 		{
+			driver->FreeMemory(m_allocation);
+			m_allocation = Types::MemoryAllocation{};
+			vkDestroyImage(device, m_image, nullptr);
+			m_image = VK_NULL_HANDLE;
 			return;
 		}
 
@@ -276,8 +279,33 @@ namespace WpRendering::Graphics
 		samplerInfo.addressModeV = Utils::ToVkAddressMode(m_desc.verticalWrap);
 		samplerInfo.addressModeW = Utils::ToVkAddressMode(m_desc.verticalWrap);
 		samplerInfo.mipLodBias = 0.0f;
-		samplerInfo.anisotropyEnable = VK_FALSE;
-		samplerInfo.maxAnisotropy = 1.0f;
+
+		/* Automatic level: 8x for mipmapped textures (that is where the
+		 * anisotropic footprint shows - a floor blurred towards the horizon) and
+		 * off for the rest. Clamped to the device limit and only enabled when the
+		 * device was created with samplerAnisotropy (see Driver::CreateDevice). */
+		const uint32_t requestedAnisotropy = m_desc.anisotropyLevel == 0
+				? (m_desc.useMipMaps ? 8u : 1u)
+				: m_desc.anisotropyLevel;
+		const float anisotropy = std::min(
+				static_cast<float>(requestedAnisotropy),
+				driver->GetMaxSamplerAnisotropy()
+		);
+
+		/* Depth formats keep it off: shadow maps are read with a plain texture()
+		 * tap and anisotropic filtering of a depth gradient is not what the PCF
+		 * kernel expects (and not every depth format advertises linear filtering) */
+		const bool isDepthFormat =
+				m_desc.internalFormat == Types::EInternalFormat::DEPTH_COMPONENT ||
+				m_desc.internalFormat == Types::EInternalFormat::DEPTH_COMPONENT32F ||
+				m_desc.internalFormat == Types::EInternalFormat::DEPTH_STENCIL ||
+				m_desc.internalFormat == Types::EInternalFormat::DEPTH24_STENCIL8;
+
+		samplerInfo.anisotropyEnable =
+				(!isDepthFormat && driver->IsAnisotropicFilteringAvailable() && anisotropy > 1.0f)
+						? VK_TRUE
+						: VK_FALSE;
+		samplerInfo.maxAnisotropy = samplerInfo.anisotropyEnable == VK_TRUE ? anisotropy : 1.0f;
 		samplerInfo.compareEnable = VK_FALSE;
 		samplerInfo.minLod = 0.0f;
 		samplerInfo.maxLod = static_cast<float>(ComputeMipLevels());
@@ -330,20 +358,27 @@ namespace WpRendering::Graphics
 			{
 				if (pending.buffer != VK_NULL_HANDLE)
 					vkDestroyBuffer(device, pending.buffer, nullptr);
-				if (pending.memory != VK_NULL_HANDLE)
-					vkFreeMemory(device, pending.memory, nullptr);
+				driver->FreeMemory(pending.allocation);
 			}
 			m_pendingStaging.clear();
 		}
 
 		VkBuffer stagingBuffer = VK_NULL_HANDLE;
-		VkDeviceMemory stagingMemory = VK_NULL_HANDLE;
-		void* mapped = nullptr;
+		Types::MemoryAllocation stagingAllocation;
 		driver->CreateHostVisibleBuffer(imageSize * layerCount, VK_BUFFER_USAGE_TRANSFER_SRC_BIT,
-			stagingBuffer, stagingMemory, mapped);
-		std::memcpy(mapped, p_data, static_cast<size_t>(imageSize * layerCount));
+			stagingBuffer, stagingAllocation);
 
-		m_pendingStaging.push_back(StagingBuffer{ stagingBuffer, stagingMemory });
+		if (stagingBuffer == VK_NULL_HANDLE || stagingAllocation.mapped == nullptr)
+		{
+			// The driver already logged the failing call (no staging, no copy)
+			WPLOG_ERROR(std::format("Texture '{}' could not allocate an upload buffer ({})",
+				m_debugName, imageSize * layerCount));
+			return;
+		}
+
+		std::memcpy(stagingAllocation.mapped, p_data, static_cast<size_t>(imageSize * layerCount));
+
+		m_pendingStaging.push_back(StagingBuffer{ stagingBuffer, stagingAllocation });
 
 		// Cube textures: p_data holds 6 faces back-to-back
 		driver->ExecuteOneTimeCommands([&](VkCommandBuffer p_cmd) {
@@ -375,7 +410,7 @@ namespace WpRendering::Graphics
 		{
 			// One-time submission already waited: staging can be freed now.
 			vkDestroyBuffer(device, stagingBuffer, nullptr);
-			vkFreeMemory(device, stagingMemory, nullptr);
+			driver->FreeMemory(stagingAllocation);
 			m_pendingStaging.pop_back();
 		}
 	}

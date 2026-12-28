@@ -11,6 +11,7 @@
 #include <cstdint>
 
 #include <WpRendering/Types/EInternalFormat.h>
+#include <WpRendering/Types/MemoryAllocation.h>
 
 namespace WpRendering::Graphics
 {
@@ -74,7 +75,8 @@ namespace WpRendering::Graphics
 		Types::EInternalFormat m_format = Types::EInternalFormat::DEPTH24_STENCIL8;
 		VkFormat m_vkFormat = VK_FORMAT_D24_UNORM_S8_UINT;
 		VkImage m_image = VK_NULL_HANDLE;
-		VkDeviceMemory m_memory = VK_NULL_HANDLE;
+		/* Range of a block shared with other images (Context::DeviceMemoryPool) */
+		Types::MemoryAllocation m_allocation;
 		VkImageView m_imageView = VK_NULL_HANDLE;
 		bool m_allocated = false;
 	};

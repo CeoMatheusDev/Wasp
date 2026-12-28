@@ -350,7 +350,11 @@ void BindLuaComponents(sol::state& p_luaState)
 		"SetLinear", &CSpotLight::SetLinear,
 		"SetQuadratic", &CSpotLight::SetQuadratic,
 		"SetCutOff", &CSpotLight::SetCutoff,
-		"SetOuterCutOff", &CSpotLight::SetOuterCutoff
+		"SetOuterCutOff", &CSpotLight::SetOuterCutoff,
+		"GetCastShadow", &CSpotLight::GetCastShadows,
+		"SetCastShadow", &CSpotLight::SetCastShadows,
+		"GetShadowMapResolution", &CSpotLight::GetShadowMapResolution,
+		"SetShadowMapResolution", &CSpotLight::SetShadowMapResolution
 	);
 
 	p_luaState.new_usertype<CAmbientBoxLight>("AmbientBoxLight",
@@ -411,7 +415,9 @@ void BindLuaComponents(sol::state& p_luaState)
 	p_luaState.new_usertype<WpCore::Rendering::PostProcess::BloomSettings>("BloomSettings",
 		sol::base_classes, sol::bases<WpCore::Rendering::PostProcess::EffectSettings>(),
 		"Intensity", &WpCore::Rendering::PostProcess::BloomSettings::intensity,
-		"Passes", &WpCore::Rendering::PostProcess::BloomSettings::passes
+		"Passes", &WpCore::Rendering::PostProcess::BloomSettings::passes,
+		"Threshold", &WpCore::Rendering::PostProcess::BloomSettings::threshold,
+		"SoftKnee", &WpCore::Rendering::PostProcess::BloomSettings::softKnee
 	);
 
 	p_luaState.new_usertype<WpCore::Rendering::PostProcess::AutoExposureSettings>("AutoExposureSettings",
