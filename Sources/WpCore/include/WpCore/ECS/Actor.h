@@ -198,13 +198,25 @@ namespace WpCore::ECS
 		void UnpackPrefab(bool p_recursive = true);
 
 		/**
-		* Set an actor as the parent of this actor
+		* Set an actor as the parent of this actor.
+		*
+		* The actor keeps its current world transform (the local transform is recomputed
+		* against the new parent) and its parent ID is refreshed, so serialization stays
+		* correct even if the parent ID was reassigned after it was loaded.
+		*
+		* A call that would create a cycle in the hierarchy (parenting an actor to itself or
+		* to one of its own descendants) is refused with an error and leaves the hierarchy
+		* untouched: a cycle would make the recursive traversals (ForEachChildRecursive,
+		* destruction, transforms) never terminate.
+		*
+		* Parenting an actor to the parent it already has does nothing: it must not fire the
+		* detach/attach events nor move the actor to the end of the parent's children.
 		* @param p_parent
 		*/
 		void SetParent(Actor& p_parent);
 
 		/**
-		* Detach from the parent
+		* Detach from the parent (No-op, and no event, when the actor has no parent)
 		*/
 		void DetachFromParent();
 
@@ -225,14 +237,32 @@ namespace WpCore::ECS
 		Actor* GetParent() const;
 
 		/**
-		* Returns the ID of the parent of this actor
+		* Returns the ID of the parent of this actor (0 when it has none).
+		*
+		* While a parent is attached this is read from the live parent, so it cannot go stale
+		* when an ID is reassigned (Clone, editor duplication, deserialization). The stored
+		* value is only the identity read from, or to be written to, a file.
 		*/
 		int64_t GetParentID() const;
 
 		/**
 		* Returns the children of this actor
+		* @note Prefer the const overload for read only access: the mutable one lets a caller
+		* insert or drop entries behind the actor's back, leaving children that believe they
+		* have a parent that does not list them. SetParent/DetachFromParent keep both sides
+		* consistent.
 		*/
 		std::vector<Actor*>& GetChildren();
+
+		/**
+		* Returns a const reference to the children of this actor
+		*/
+		const std::vector<Actor*>& GetChildren() const;
+
+		/**
+		* Returns the number of direct children of this actor
+		*/
+		uint32_t GetChildrenCount() const;
 
 		/**
 		* Finds a child actor by name
@@ -603,8 +633,11 @@ namespace WpCore::ECS
 		/* Some events that are triggered when an action occur on any actor */
 		static WpTools::Eventing::Event<Actor&>				DestroyedEvent;
 		static WpTools::Eventing::Event<Actor&>				CreatedEvent;
+		/* Fired with (child, parent) once the link exists */
 		static WpTools::Eventing::Event<Actor&, Actor&>		AttachEvent;
-		static WpTools::Eventing::Event<Actor&>				DettachEvent;
+
+		/* Fired with the child once its link to the parent is about to be removed */
+		static WpTools::Eventing::Event<Actor&>				DetachEvent;
 
 	private:
 		/* Settings */

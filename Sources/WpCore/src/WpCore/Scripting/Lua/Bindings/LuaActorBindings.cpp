@@ -43,7 +43,12 @@ void BindLuaActor(sol::state& p_luaState)
 		"GetName", &Actor::GetName,
 		"SetName", &Actor::SetName,
 		"GetTag", &Actor::GetTag,
-		"GetChildren", &Actor::GetChildren,
+		/* Return the mutable list on purpose: scripts that reparent actors go through
+		 * SetParent/DetachFromParent, but reading the children is what this is for. The lambda
+		 * also disambiguates the const and mutable overloads. */
+		"GetChildren", [](Actor& p_actor) -> std::vector<Actor*>& { return p_actor.GetChildren(); },
+		"GetChildrenCount", &Actor::GetChildrenCount,
+		"HasParent", &Actor::HasParent,
 		"FindChild", &Actor::FindChild,
 		"SetTag", &Actor::SetTag,
 		"GetID", &Actor::GetID,

@@ -60,7 +60,7 @@ namespace
 WpTools::Eventing::Event<WpCore::ECS::Actor&> WpCore::ECS::Actor::DestroyedEvent;
 WpTools::Eventing::Event<WpCore::ECS::Actor&> WpCore::ECS::Actor::CreatedEvent;
 WpTools::Eventing::Event<WpCore::ECS::Actor&, WpCore::ECS::Actor&> WpCore::ECS::Actor::AttachEvent;
-WpTools::Eventing::Event<WpCore::ECS::Actor&> WpCore::ECS::Actor::DettachEvent;
+WpTools::Eventing::Event<WpCore::ECS::Actor&> WpCore::ECS::Actor::DetachEvent;
 
 namespace
 {
@@ -298,6 +298,14 @@ void WpCore::ECS::Actor::SetParent(Actor& p_parent)
 		return;
 	}
 
+	/* Already there: re-attaching would fire the two events again, recompute the transform
+	 * and move the actor to the end of the parent's children, which reorders the hierarchy
+	 * of every caller that reparents on a drag&drop that did not change anything */
+	if (m_parent == &p_parent)
+	{
+		return;
+	}
+
 	DetachFromParent();
 
 	/* Define the given parent as the new parent */
@@ -313,16 +321,22 @@ void WpCore::ECS::Actor::SetParent(Actor& p_parent)
 
 void WpCore::ECS::Actor::DetachFromParent()
 {
-	DettachEvent.Invoke(*this);
+	/* No parent, nothing to break: firing the event here would tell every listener that an
+	 * actor lost a parent it never had (the destructor of every root actor does this) */
+	if (!m_parent)
+	{
+		m_parentID = 0;
+
+		return;
+	}
+
+	DetachEvent.Invoke(*this);
 
 	/* Remove the actor from the parent children list */
-	if (m_parent)
+	m_parent->m_children.erase(std::remove_if(m_parent->m_children.begin(), m_parent->m_children.end(), [this](Actor* p_element)
 	{
-		m_parent->m_children.erase(std::remove_if(m_parent->m_children.begin(), m_parent->m_children.end(), [this](Actor* p_element)
-		{
-			return p_element == this;
-		}));
-	}
+		return p_element == this;
+	}));
 
 	m_parent = nullptr;
 	m_parentID = 0;
@@ -358,7 +372,10 @@ WpCore::ECS::Actor * WpCore::ECS::Actor::GetParent() const
 
 int64_t WpCore::ECS::Actor::GetParentID() const
 {
-	return m_parentID;
+	/* The live link wins over the stored identity: the stored one is what a file said, the
+	 * live one is what the hierarchy is. Reading it from the parent keeps serialization
+	 * correct when an ID is reassigned (Clone, editor duplication) after the attach */
+	return m_parent ? m_parent->m_actorID : m_parentID;
 }
 
 std::vector<WpCore::ECS::Actor*>& WpCore::ECS::Actor::GetChildren()
@@ -366,11 +383,23 @@ std::vector<WpCore::ECS::Actor*>& WpCore::ECS::Actor::GetChildren()
 	return m_children;
 }
 
+const std::vector<WpCore::ECS::Actor*>& WpCore::ECS::Actor::GetChildren() const
+{
+	return m_children;
+}
+
+uint32_t WpCore::ECS::Actor::GetChildrenCount() const
+{
+	return static_cast<uint32_t>(m_children.size());
+}
+
 WpCore::ECS::Actor* WpCore::ECS::Actor::FindChild(const std::string& p_name, bool p_recursive) const
 {
 	for (auto child : m_children)
 	{
-		if (child->GetName() == p_name)
+		/* The mutable GetChildren() lets a caller insert anything; a null entry must not
+		 * take the whole lookup down with it */
+		if (child && child->GetName() == p_name)
 		{
 			return child;
 		}
@@ -380,9 +409,12 @@ WpCore::ECS::Actor* WpCore::ECS::Actor::FindChild(const std::string& p_name, boo
 	{
 		for (auto child : m_children)
 		{
-			if (auto found = child->FindChild(p_name, true); found)
+			if (child)
 			{
-				return found;
+				if (auto found = child->FindChild(p_name, true); found)
+				{
+					return found;
+				}
 			}
 		}
 	}

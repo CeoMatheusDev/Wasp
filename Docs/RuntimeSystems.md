@@ -47,6 +47,17 @@ A behaviour name is the path of its script, and the script engine keeps its own 
 
 Each serialized component carries an `enabled` flag next to its type, so a component disabled in the editor stays disabled after a save/load round trip (scenes written before the flag existed keep the component enabled). Component data itself is still serialized by the component, through `ComponentRegistry`.
 
+### Hierarchy
+
+`Actor::SetParent` and `Actor::DetachFromParent` are the only supported ways to change the hierarchy: they update both sides of the link (the parent's children list and the child's parent pointer and ID) and fire `AttachEvent(root, parent)` / `DetachEvent(child)`.
+
+- **Cycles are refused.** Parenting an actor to itself or to one of its own descendants logs an error and leaves the hierarchy untouched. Every recursive walk in the engine (`ForEachChildRecursive`, destruction, transform propagation) assumes a tree, and a cycle would hang it. The check also protects scene loading, where parents are re-linked after all actors exist.
+- **Re-parenting to the current parent is a no-op.** It must not fire the events again nor move the actor to the end of the parent's children, which would silently reorder the hierarchy on a drag-and-drop that changed nothing.
+- **The detach event means "lost a parent".** `DetachFromParent` on an actor that has none does nothing and fires nothing, so listeners do not see phantom detaches (the destructor of every root actor used to produce one).
+- **Reparenting keeps the actor's local transform**, not its world transform: the actor lands where its local position says inside the new parent. Prefab instantiation and actor creation rely on that (a child created with an identity local transform stays at its parent's origin). Use the transform explicitly when an editor drag-and-drop should preserve the world placement.
+- **`GetParentID()` reads the live parent** and falls back to the stored value only when there is none. The stored ID is therefore just what the file said; it cannot go stale when an ID is reassigned after the attach (clone, editor duplication).
+- **Read children through `GetChildren()` const or `GetChildrenCount()`.** The mutable overload still exists for the editor, but inserting or dropping entries there desynchronizes the two sides of the link that `SetParent`/`DetachFromParent` maintain.
+
 ### Ownership
 
 Actors are owned by the scene (`Scene::CreateActor`, `Scene::DestroyActor`, `Scene::CollectGarbages`, `Scene::~Scene`), children included. An actor never deletes its children: it detaches them, so a destroyed parent leaves its children in the scene with no dangling parent pointer.
