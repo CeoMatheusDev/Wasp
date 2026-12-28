@@ -38,6 +38,14 @@ void WpCore::SceneSystem::SceneManager::Update()
 		m_delayedLoadCall();
 		m_delayedLoadCall = 0;
 	}
+
+	/* Single point of the frame where actors marked for destruction are really deleted,
+	 * shared by the editor and by the game. Collecting here instead of leaving it to each
+	 * entry point is what makes Actor::Destroy() work outside the editor too. */
+	if (m_currentScene)
+	{
+		m_currentScene->CollectGarbages();
+	}
 }
 
 void WpCore::SceneSystem::SceneManager::LoadAndPlayDelayed(const std::string& p_path, bool p_absolute)

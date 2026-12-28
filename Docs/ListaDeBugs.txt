@@ -1461,7 +1461,184 @@ servidor grafico: nao houve medicao de desempenho.
 - FindActorByID continua O(n) (ver 20.2).
 
 ============================================================
-21. COMANDOS DE BUILD USADOS NESTE AMBIENTE
+21. PARENTESCO DE ACTORES (ESTA SESSAO)
+============================================================
+
+21.1. O que estava errado
+- DetachFromParent disparava DetachEvent SEMPRE, tivesse o actor pai
+  ou nao. Todo actor raiz destruido (e todo SetParent, que desanexa
+  antes) anunciava ao editor uma perda de pai que nunca existiu. O
+  Hierarchy escuta esse evento e re-considera o widget no root.
+- SetParent sem checagem de "ja e o pai": reparentar para o MESMO pai
+  desanexava e reanexava, o que disparava os dois eventos, recalculava
+  o transform e mandava o actor para o fim da lista de filhos -
+  reordenando a hierarquia num drag&drop que nao mudou nada.
+- GetParentID devolvia m_parentID, um espelho do arquivo. Quando o ID do
+  pai era reatribuido depois do attach (Clone, duplicacao no editor),
+  o filho ficava com um parent ID que nao correspondia a ninguem:
+  o proximo save gravava a hierarquia errada.
+- GetChildren() so existia mutavel; FindChild desreferenciava sem
+  checar null (o vector mutavel aceita qualquer coisa).
+- Typo publico: DettachEvent.
+
+21.2. Implementado
+- DetachFromParent: sai cedo quando nao ha pai (e zera m_parentID);
+  so dispara o evento quando havia link de verdade.
+- SetParent: no-op quando o pai passado ja e o pai atual; o resto
+  (checagem de ciclo por IsDescendantOf, erro logado e hierarquia
+  intacta) continua como estava e agora esta documentado no header.
+- GetParentID(): deriva do pai vivo (m_parent->GetID()) e usa o valor
+  armazenado so quando nao ha pai. Assim o ID serializado nunca fica
+  defasado depois de uma reatribuicao.
+- GetChildren() const + GetChildrenCount(); FindChild ignora entradas
+  nulas (recursivo inclusive).
+- DettachEvent renomeado para DetachEvent (definicao, header,
+  Hierarchy.cpp).
+- Bindings Lua: GetChildren virou lambda (desambigua as duas
+  sobrecargas), mais GetChildrenCount e HasParent.
+
+21.3. Verificacao
+- -Wall -Wextra limpo em Actor.cpp, Scene.cpp, PrefabOperations.cpp,
+  Hierarchy.cpp, EditorActions.cpp, OutlineRenderFeature.cpp,
+  CameraController.cpp.
+- LuaActorBindings.cpp continua com o erro PRE-EXISTENTE de
+  static_cast (linha 118 apos a edicao), ja registrado na secao 17.
+- Falta, no editor:
+  1. arrastar um actor para o mesmo pai (ou clicar em "reparent" sem
+     mudar nada): hierarquia nao reordena, inspector nao pisca;
+  2. criar um actor filho: ele nasce na origem do pai (transform local
+     preservado) - comportamento intencional, documentado;
+  3. tentar arrastar um pai para dentro de um proprio descendente:
+     erro no console, arvore intacta, editor continua respondendo;
+  4. deletar um actor raiz com filhos: filhos sobem para o root, sem
+     evento de detach fantasma e sem ponteiro pendurado;
+  5. salvar, duplicar um filho (Clone reatribui ID) e salvar de novo:
+     o campo "parent" gravado aponta para o ID novo do pai;
+  6. script Lua: GetChildren/GetChildrenCount/HasParent respondendo.
+
+============================================================
+22. DESTRUICAO DE ACTORES: UMA ROTA SO (ESTA SESSAO)
+============================================================
+
+22.1. O que estava errado
+- Havia DUAS rotas de destruicao com garantias diferentes:
+  Scene::DestroyActor apagava na hora (delete + erase), e
+  Actor::MarkAsDestroy so marcava, esperando o GC. A primeira nao tinha
+  nenhum chamador, mas era API publica: quem a usasse de dentro de um
+  loop sobre GetActors() invalidava o proprio loop, e quem a usasse de
+  dentro de um callback de componente apagava o objeto cujo metodo
+  estava rodando.
+- O GC so era chamado pelo EDITOR (Editor::UpdateCurrentEditorMode).
+  No jogo (WpGame::Core::Game::Update) ninguem chamava
+  CollectGarbages: Actor:Destroy() em Lua, ou MarkAsDestroy() em C++,
+  marcava o actor e ele NUNCA era apagado - continuava na cena, sendo
+  atualizado, renderizado e serializado. Vazamento com sintoma de
+  "destroy nao funciona no build".
+- CollectGarbages apagava dentro do remove_if: o actor ja estava sendo
+  destruido (OnDisable/OnDestroy, DestroyedEvent) enquanto ainda
+  constava em m_actors. Qualquer listener que fizesse uma busca por
+  nome/tag/ID/GUID encontrava um actor meio morto.
+- Scene::Update/FixedUpdate/LateUpdate iteravam TODOS os actors,
+  inclusive os marcados: um actor destruido no frame N recebia mais um
+  tick.
+- EditorActions::DestroyActor marcava o actor sem validar que ele
+  pertencia a cena atual.
+
+22.2. Implementado
+- Scene::DestroyActor -> deferred: valida que o actor e da cena e
+  chama MarkAsDestroy (subarvore inclusa). Retorna false se o actor nao
+  pertence a cena.
+- Scene::DestroyActorImmediate -> a rota antiga (unlink + delete),
+  documentada como exclusiva de teardown.
+- Scene::CollectGarbages -> duas passadas: primeiro tira os condenados
+  de m_actors (e os nulos), depois apaga. Invalida o indice de GUID uma
+  vez. ZoneScoped para aparecer no Tracy.
+- Scene::Update/FixedUpdate/LateUpdate pulam !IsAlive().
+- SceneManager::Update chama CollectGarbages: um ponto unico por frame,
+  compartilhado por editor e jogo. O editor deixou de ter a chamada
+  propria (o bloco virou "Scene manager update").
+- EditorActions::DestroyActor passa pela cena (DestroyActor) em vez de
+  marcar direto.
+- Docs: RuntimeSystems.md secao "Destruction"; Actor::MarkAsDestroy e
+  IsAlive documentados no header.
+
+22.3. Verificacao
+- Scripts/check_syntax.sh (novo, ver secao 23) em WpCore/WpEditor/
+  WpGame/WpMaths: 145 arquivos, 0 erros. Restam apenas warnings
+  pre-existentes em arquivos nao tocados (deprecated-copy de
+  FQuaternion, unused variable em CameraController/Toolbar, catch por
+  valor em EditorActions, sign-compare em TextureDebugger).
+- Removeu-se um warning de verdade no caminho: Editor.cpp declarava
+  "hardwareInfo" sem usar.
+- Falta, no editor:
+  1. PLAY e destruir um actor por script (Actor:Destroy()): ele some,
+     para de tickar no mesmo frame e o console/OnDestroy roda;
+  2. destruir um actor que tem filhos: subarvore inteira sai junto,
+     filhos nao ficam orfaos na cena;
+  3. destruir um actor dentro de um loop de OnUpdate de outro actor:
+     nada explode, o GC do fim do frame apaga;
+  4. destruir do Inspector/Hierarchy: selecao limpa, widget sai, sem
+     item fantasma;
+  5. numa cena grande, o pico do "Scene manager update" no Tracy
+     continua estavel (o GC so percorre a lista).
+
+============================================================
+23. ESTADO DE PLAY DA CENA (ESTA SESSAO)
+============================================================
+
+23.1. O que estava errado / faltando
+- Scene tinha Play() e IsPlaying(), mas NENHUM Stop() nem Pause(): a
+  unica forma de sair do play era destruir a cena. Quem hospedasse a
+  cena fora do editor (um jogo com menu, uma ferramenta) nao conseguia
+  desliga-la nem congela-la.
+- Nada impedia o dispatch de frame de rodar numa cena que nunca deu
+  play: Scene::Update/FixedUpdate/LateUpdate iteravam sempre.
+- Play() chamado duas vezes refazia o SetSleeping(false) e a cadeia de
+  OnEnable em todos os actors (OnAwake/OnStart ja nao repetiam por
+  causa das flags).
+- No editor: StartPlaying() usava GetCurrentScene() sem null-check
+  (crash se nao houver cena), o snapshot era tirado DEPOIS de
+  PlayEvent.Invoke() (um listener que mexesse na cena entrava no
+  snapshot e era descartado no Stop), e StopPlaying() tambem
+  desreferenciava a cena sem checar.
+- Correcao de uma afirmacao errada do relatorio anterior: o play mode
+  do editor NAO era destrutivo. O snapshot em XML + LoadSceneFromMemory
+  no Stop ja existia desde antes; o que faltava era o estado de play no
+  proprio Scene.
+
+23.2. Implementado
+- Scene::Stop(): sai do play sem deletar nada - OnDisable em todos os
+  actors vivos e depois SetSleeping(true), para que um Play() novo
+  reabilite (OnEnable pareado; OnAwake/OnStart continuam uma vez por
+  instancia de componente, documentado).
+- Scene::Pause()/Resume()/IsPaused(): m_paused novo; Update,
+  FixedUpdate e LateUpdate retornam cedo quando !IsPlaying || IsPaused.
+- Scene::Play(): idempotente (return se ja esta tocando) e ignora
+  actors mortos ao acordar.
+- Editor: StartPlaying/StopPlaying com null-check, snapshot antes do
+  PlayEvent, PauseGame -> Scene::Pause(), retomada -> Scene::Resume(),
+  NextFrame -> Resume() (o passo de um frame simula de verdade e o
+  Editor::UpdatePlayMode pausa de novo no fim).
+- Docs: RuntimeSystems.md secao "Play state"; Scene.h documentado.
+
+23.3. Verificacao
+- Scripts/check_syntax.sh: Scene.cpp, SceneManager.cpp, EditorActions.cpp,
+  Editor.cpp, Game.cpp - 0 erros (warnings pre-existentes em
+  EditorActions).
+- Falta, no editor:
+  1. F5 play -> F5/pause -> retomar: atores continuam de onde pararam,
+     OnEnable roda de novo ao retomar;
+  2. pause -> passo a passo (frame by frame): cada passo simula UM
+     frame (fisica inclusa) e volta a pausar;
+  3. ESC/stop: cena volta ao estado autorado (snapshot), inspector
+     volta focado no mesmo actor;
+  4. tool/script que mexe na cena antes do play: o snapshot tem o
+     estado anterior ao PlayEvent;
+  5. no jogo (WpGame): Play() chamado no load; Update/FixedUpdate/
+     LateUpdate nao rodam se a cena nao esta tocando.
+
+============================================================
+24. COMANDOS DE BUILD USADOS NESTE AMBIENTE
 ============================================================
 
 # Gerar projetos (se necessario)
@@ -1478,3 +1655,28 @@ CPATH=/tmp/opencode/sysroot/usr/include make config=release_x64 \
 Observacao: o CPATH apontava para os headers X11 extraidos localmente em
 /tmp/opencode/sysroot porque os pacotes -devel do sistema nao estavam instalados.
 Em uma maquina com os pacotes instalados, o CPATH nao e necessario.
+
+Checagem sem build completo (usada nas secoes 21, 22 e 23):
+
+  Scripts/check_syntax.sh                                   # tudo em Sources
+  Scripts/check_syntax.sh Sources/WpCore/src/WpCore/ECS    # um diretorio
+  Scripts/check_syntax.sh caminho/Arquivo.cpp              # um arquivo
+
+O script resolve as duas limitacoes deste ambiente:
+- o premake de Dependencies/ precisa de GLIBC_2.38 e nao roda;
+- o GCC 12 nao tem <format>, entao ele gera um shim minimo de
+  std::format em $TMPDIR/wasp-syntax-shim (so concatenacao de
+  argumentos, serve apenas para type-check) com as duas sobrecargas que
+  o engine usa: format(fmt, args...) e format(locale, fmt, args...).
+Os -I vem de Sources/*/include, Sources/*/*/include, Dependencies/*/include
+e Dependencies/tracy-0.11.1 (que expoe <tracy/Tracy.hpp>).
+
+Saida: FAIL para arquivo com erro (o script retorna != 0) e WARN para
+arquivo so com warnings. Estado atual do sweep (145 arquivos de
+WpCore/WpEditor/WpGame/WpMaths): 0 erros; restam erros PRE-EXISTENTES em
+LuaActorBindings.cpp e LuaScriptEngine.cpp (static_cast de TScript, ver
+secao 17) e MenuBar.cpp (WASPENGINE_VERSION, gerado pelo premake a partir
+de VERSION.txt). Os WARN sao pre-existentes e ficam em arquivos fora do
+escopo das secoes 21/22 (deprecated-copy de FQuaternion, unused variable
+em CameraController/Toolbar, catch por valor em EditorActions,
+sign-compare em TextureDebugger).

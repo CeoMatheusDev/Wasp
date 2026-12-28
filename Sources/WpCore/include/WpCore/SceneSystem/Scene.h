@@ -86,14 +86,43 @@ namespace WpCore::SceneSystem
 		void AddDefaultAtmosphere();
 
 		/**
-		* Play the scene
+		* Enters play mode: wakes every actor and runs OnAwake, OnEnable and OnStart on the
+		* active ones. Calling it on a scene that is already playing does nothing.
 		*/
 		void Play();
+
+		/**
+		* Leaves play mode without deleting anything: every live actor is disabled (OnDisable)
+		* and put back to sleep, so its content is exactly what the scene had before Play().
+		*
+		* Awake and Start are once per component, per instance: playing the scene again runs
+		* OnEnable again (paired with the OnDisable that Stop() produced) but not OnAwake and
+		* OnStart. A host that wants the authored state back, components included, has to
+		* reload the scene (what the editor does on Stop, from its own snapshot).
+		*/
+		void Stop();
+
+		/**
+		* Freezes the per frame dispatches (Update, FixedUpdate, LateUpdate) without leaving
+		* play mode. Doing it at scene level keeps physics, audio and the callbacks in the same
+		* state, no matter which host drives the frame.
+		*/
+		void Pause();
+
+		/**
+		* Resumes the per frame dispatches after Pause()
+		*/
+		void Resume();
 
 		/**
 		* Returns true if the scene is playing
 		*/
 		bool IsPlaying() const;
+
+		/**
+		* Returns true if the scene is playing but paused
+		*/
+		bool IsPaused() const;
 
 		/**
 		* Update every actors
@@ -146,10 +175,30 @@ namespace WpCore::SceneSystem
 		ECS::Actor* DuplicateActor(ECS::Actor& p_source);
 
 		/**
-		* Destroy and actor and return true on success
+		* Marks the actor (and its subtree) for destruction and returns true if it belongs to
+		* this scene.
+		*
+		* This is the route scripts, editor actions and gameplay code are expected to use: it
+		* does not deallocate anything, so it is safe from inside a callback or from inside a
+		* loop over the actors of the scene. The actor stops receiving per frame callbacks
+		* right away and is deleted by CollectGarbages at the end of the frame, where its
+		* destruction callbacks run.
 		* @param p_target (The actor to remove from the scene)
 		*/
 		bool DestroyActor(ECS::Actor& p_target);
+
+		/**
+		* Destroys the actor right now: unlinks it from the scene and deletes it, running its
+		* destruction callbacks on the spot.
+		*
+		* Only for teardown paths that cannot wait for the end of the frame (and that are not
+		* iterating over the scene). Everything else should go through DestroyActor, which is
+		* the same operation deferred: deleting an actor in the middle of a loop over
+		* GetActors() invalidates the loop, and deleting it from inside one of its own
+		* callbacks deletes the object whose method is running.
+		* @param p_target (The actor to remove from the scene)
+		*/
+		bool DestroyActorImmediate(ECS::Actor& p_target);
 
 		/**
 		* Move the given actor at the end of the actor list, which defines the order in which
@@ -159,7 +208,13 @@ namespace WpCore::SceneSystem
 		void MoveActorToBack(ECS::Actor& p_actor);
 
 		/**
-		* Collect garbages by removing Destroyed-marked actors
+		* Deletes the actors marked for destruction.
+		*
+		* The doomed actors are first unlinked from the scene and only then deleted, so a
+		* listener of the destruction events cannot find a half destroyed actor by name, tag,
+		* ID or GUID while the actor is being released. Called once per frame by
+		* SceneManager::Update, which is the point of the frame where destruction really
+		* happens.
 		*/
 		void CollectGarbages();
 
@@ -261,6 +316,7 @@ namespace WpCore::SceneSystem
 
 		int64_t m_availableID = 1;
 		bool m_isPlaying = false;
+		bool m_paused = false;
 		bool m_batchActorCreation = false;
 		std::vector<ECS::Actor*> m_actors;
 
