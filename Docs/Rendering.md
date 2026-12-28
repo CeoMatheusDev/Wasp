@@ -35,6 +35,8 @@ The documented shadow path includes:
 - Texel-grid snapping for camera-following directional-light shadows to reduce temporal shimmering.
 - Early rejection of fragments outside the shadow volume.
 
+Current limitation: the shadow pass supports a **single** shadow-casting directional light (`kMaxShadowMaps = 1` in `ShadowRenderPass`). Additional shadow-casting directional lights are skipped with a warning, and point/spot lights do not cast shadows at all (the shadow pass ignores them). Supporting more casters requires parallel/sequenced shadow-map rendering plus a second shadow slot in the material bindings.
+
 The quality/performance trade-off depends on shadow-map resolution, tap count, filtering, and the number of shadow-casting lights. Profile representative scenes before changing these parameters.
 
 ## Reflections and transmission
@@ -78,4 +80,4 @@ A shader change should be checked at several levels:
 4. Inspect representative materials, lights, shadows, probes, and post-processing settings.
 5. Capture a GPU frame and profile affected passes before claiming a performance improvement.
 
-The previous version of this document referenced `Tests/Shaders/check_shaders.py`, but that script is not present in the tracked source tree. Do not rely on that command until a validation script is added and maintained.
+Run `python3 Tests/Shaders/check_shaders.py` to verify that every `#include` in the engine/editor shader sources resolves and that each `.wpfx` declares vertex and fragment stages. The script validates the source tree only; GLSL compilation happens in-engine (glslang) at load time, and shader behavior still needs a graphical run with validation enabled.

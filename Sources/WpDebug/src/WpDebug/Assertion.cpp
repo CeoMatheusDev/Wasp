@@ -29,3 +29,14 @@ void WpDebug::_Assert(const char* p_expression, const std::string_view p_message
 		p_location.file_name(), p_location.line()));
 	WP_DEBUG_BREAK();
 }
+
+void WpDebug::_LogAssertFailure(const char* p_expression, const std::string_view p_message, const std::source_location& p_location)
+{
+	WPLOG_ERROR(std::format(
+		"Assertion failed (release): {}\n"
+		"  Expression: {}\n"
+		"  Function: {}\n"
+		"  Location: {}:{}",
+		p_message, p_expression, p_location.function_name(),
+		p_location.file_name(), p_location.line()));
+}

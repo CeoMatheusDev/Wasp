@@ -13,6 +13,8 @@
 #else
 #include <climits>
 #include <cstdlib>
+#include <fcntl.h>
+#include <spawn.h>
 #include <unistd.h>
 #include <pwd.h>
 #include <sys/types.h>
@@ -25,31 +27,139 @@
 #include <memory>
 #include <vector>
 
+#ifndef _WIN32
 namespace
 {
-	bool CommandExists(const std::string_view p_cmd)
-	{
-#ifdef _WIN32
+	// Child-process helpers. Programs are always started with an argv vector
+	// through execvp(), never through a shell, so file paths and user text
+	// are passed verbatim and cannot inject shell syntax.
 
-		const std::string cmd{ p_cmd.substr(0, p_cmd.find(' ')) };
-		const std::string query{ "where /q " + cmd + " 2>NUL" };
-		return std::system(query.c_str()) == 0;
-#else
-		std::string checkCmd = std::format("command -v {} > /dev/null 2>&1", p_cmd);
-		FILE* pipe = popen(checkCmd.c_str(), "r");
-		if (!pipe) return false;
-		return WEXITSTATUS(pclose(pipe)) == 0;
-#endif
+	void RedirectToDevNull(int p_fd)
+	{
+		const int devNull = ::open("/dev/null", O_RDWR);
+		if (devNull >= 0)
+		{
+			::dup2(devNull, p_fd);
+			if (devNull > STDERR_FILENO)
+				::close(devNull);
+		}
+	}
+
+	// Runs a program synchronously. When p_capturedStdout is not null, the
+	// child's stdout is piped back into it; stderr is always discarded.
+	// Returns the exit code, or -1 when the process could not be started.
+	int RunProcess(const std::string& p_program, const std::vector<std::string>& p_args,
+		const std::string& p_workingDir, std::string* p_capturedStdout)
+	{
+		int pipeFds[2] = { -1, -1 };
+		if (p_capturedStdout != nullptr && ::pipe(pipeFds) != 0)
+			return -1;
+
+		const pid_t pid = ::fork();
+		if (pid < 0)
+		{
+			if (pipeFds[0] >= 0)
+			{
+				::close(pipeFds[0]);
+				::close(pipeFds[1]);
+			}
+			return -1;
+		}
+
+		if (pid == 0)
+		{
+			if (!p_workingDir.empty())
+				::chdir(p_workingDir.c_str());
+
+			RedirectToDevNull(STDIN_FILENO);
+			RedirectToDevNull(STDERR_FILENO);
+			if (p_capturedStdout != nullptr)
+			{
+				::close(pipeFds[0]);
+				::dup2(pipeFds[1], STDOUT_FILENO);
+				::close(pipeFds[1]);
+			}
+
+			std::vector<std::string> storage;
+			storage.reserve(p_args.size() + 1);
+			storage.push_back(p_program);
+			storage.insert(storage.end(), p_args.begin(), p_args.end());
+
+			std::vector<char*> argv;
+			argv.reserve(storage.size() + 1);
+			for (auto& arg : storage)
+				argv.push_back(arg.data());
+			argv.push_back(nullptr);
+
+			::execvp(p_program.c_str(), argv.data());
+			::_exit(127);
+		}
+
+		if (p_capturedStdout != nullptr)
+		{
+			::close(pipeFds[1]);
+			char buffer[4096];
+			ssize_t count = 0;
+			while ((count = ::read(pipeFds[0], buffer, sizeof(buffer))) > 0)
+				p_capturedStdout->append(buffer, static_cast<size_t>(count));
+			::close(pipeFds[0]);
+		}
+
+		int status = 0;
+		if (::waitpid(pid, &status, 0) < 0)
+			return -1;
+		return WIFEXITED(status) ? WEXITSTATUS(status) : -1;
+	}
+
+	// Starts a program detached from the caller using a double fork, so the
+	// grandchild is reparented to init and never becomes a zombie.
+	bool SpawnDetachedProcess(const std::string& p_program, const std::vector<std::string>& p_args,
+		const std::string& p_workingDir)
+	{
+		const pid_t pid = ::fork();
+		if (pid < 0)
+			return false;
+
+		if (pid > 0)
+		{
+			int status = 0;
+			::waitpid(pid, &status, 0);
+			return true;
+		}
+
+		if (::fork() > 0)
+			::_exit(0);
+
+		::setsid();
+		if (!p_workingDir.empty())
+			::chdir(p_workingDir.c_str());
+		RedirectToDevNull(STDIN_FILENO);
+		RedirectToDevNull(STDOUT_FILENO);
+		RedirectToDevNull(STDERR_FILENO);
+
+		std::vector<std::string> storage;
+		storage.reserve(p_args.size() + 1);
+		storage.push_back(p_program);
+		storage.insert(storage.end(), p_args.begin(), p_args.end());
+
+		std::vector<char*> argv;
+		argv.reserve(storage.size() + 1);
+		for (auto& arg : storage)
+			argv.push_back(arg.data());
+		argv.push_back(nullptr);
+
+		::execvp(p_program.c_str(), argv.data());
+		::_exit(127);
 	}
 }
+#endif
 
 void WpTools::Utils::SystemCalls::ShowInExplorer(const std::string & p_path)
 {
 #ifdef _WIN32
 	ShellExecuteA(NULL, "open", WpTools::Utils::PathParser::MakeWindowsStyle(p_path).c_str(), NULL, NULL, SW_SHOWNORMAL);
 #else
-	std::string command = "xdg-open \"" + p_path + "\" &";
-	std::system(command.c_str());
+	SpawnDetached("xdg-open", { p_path });
 #endif
 }
 
@@ -60,12 +170,7 @@ void WpTools::Utils::SystemCalls::OpenFile(const std::string & p_file, const std
 		p_workingDir.empty() ? NULL : WpTools::Utils::PathParser::MakeWindowsStyle(p_workingDir).c_str(),
 		SW_SHOWNORMAL);
 #else
-	std::string command = "xdg-open \"" + p_file + "\" &";
-	if (!p_workingDir.empty())
-	{
-		command = "cd \"" + p_workingDir + "\" && " + command;
-	}
-	std::system(command.c_str());
+	SpawnDetached("xdg-open", { p_file }, p_workingDir);
 #endif
 }
 
@@ -74,12 +179,7 @@ void WpTools::Utils::SystemCalls::RunProgram(const std::string& p_file, const st
 #ifdef _WIN32
 	OpenFile(p_file, p_workingDir);
 #else
-	std::string command = "\"" + p_file + "\" &";
-	if (!p_workingDir.empty())
-	{
-		command = "cd \"" + p_workingDir + "\" && " + command;
-	}
-	std::system(command.c_str());
+	SpawnDetached(p_file, {}, p_workingDir);
 #endif
 }
 
@@ -228,8 +328,7 @@ void WpTools::Utils::SystemCalls::EditFile(const std::string & p_file)
 #ifdef _WIN32
 	ShellExecuteW(NULL, NULL, std::wstring(p_file.begin(), p_file.end()).c_str(), NULL, NULL, SW_NORMAL);
 #else
-	std::string command = "xdg-open \"" + p_file + "\" &";
-	std::system(command.c_str());
+	SpawnDetached("xdg-open", { p_file });
 #endif
 }
 
@@ -238,8 +337,7 @@ void WpTools::Utils::SystemCalls::OpenURL(const std::string& p_url)
 #ifdef _WIN32
 	ShellExecute(0, 0, p_url.c_str(), 0, 0, SW_SHOW);
 #else
-	std::string command = "xdg-open \"" + p_url + "\" &";
-	std::system(command.c_str());
+	SpawnDetached("xdg-open", { p_url });
 #endif
 }
 
@@ -312,6 +410,163 @@ std::filesystem::path WpTools::Utils::SystemCalls::GetExecutablePath()
 #endif
 }
 
+bool WpTools::Utils::SystemCalls::CommandExists(const std::string& p_program)
+{
+	if (p_program.empty())
+		return false;
+
+#ifdef _WIN32
+	const bool hasPathSeparator = p_program.find_first_of("/\\") != std::string::npos;
+	if (hasPathSeparator)
+	{
+		const DWORD attributes = GetFileAttributesA(p_program.c_str());
+		return attributes != INVALID_FILE_ATTRIBUTES && !(attributes & FILE_ATTRIBUTE_DIRECTORY);
+	}
+
+	char buffer[MAX_PATH] = {};
+	return SearchPathA(nullptr, p_program.c_str(), ".exe", MAX_PATH, buffer, nullptr) > 0;
+#else
+	if (p_program.find('/') != std::string::npos)
+		return ::access(p_program.c_str(), X_OK) == 0;
+
+	const char* pathEnv = std::getenv("PATH");
+	if (pathEnv == nullptr)
+		return false;
+
+	const std::string path{ pathEnv };
+	size_t start = 0;
+	while (start <= path.size())
+	{
+		const size_t separator = path.find(':', start);
+		std::string entry = path.substr(start, separator == std::string::npos ? std::string::npos : separator - start);
+		if (entry.empty())
+			entry = ".";
+		if (::access((entry + "/" + p_program).c_str(), X_OK) == 0)
+			return true;
+		if (separator == std::string::npos)
+			break;
+		start = separator + 1;
+	}
+	return false;
+#endif
+}
+
+int WpTools::Utils::SystemCalls::RunAndWait(const std::string& p_program, const std::vector<std::string>& p_args)
+{
+#ifdef _WIN32
+	return ExecuteProgram(p_program, p_args) ? 0 : -1;
+#else
+	return RunProcess(p_program, p_args, "", nullptr);
+#endif
+}
+
+int WpTools::Utils::SystemCalls::RunAndCapture(const std::string& p_program, const std::vector<std::string>& p_args, std::string& p_stdout)
+{
+	p_stdout.clear();
+
+#ifdef _WIN32
+	// Redirect the child's output to a temporary file: simple and safe for
+	// the small outputs this API is used for (dialogs and similar tools).
+	const std::filesystem::path tempFile = std::filesystem::temp_directory_path() /
+		std::format("wasp_capture_{}.tmp", static_cast<unsigned long>(GetCurrentProcessId()));
+
+	HANDLE fileHandle = CreateFileA(tempFile.string().c_str(), GENERIC_WRITE, FILE_SHARE_READ,
+		nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_TEMPORARY, nullptr);
+	if (fileHandle == INVALID_HANDLE_VALUE)
+		return -1;
+
+	STARTUPINFOA startupInfo{};
+	startupInfo.cb = sizeof(startupInfo);
+	startupInfo.dwFlags = STARTF_USESTDHANDLES;
+	startupInfo.hStdInput = GetStdHandle(STD_INPUT_HANDLE);
+	startupInfo.hStdOutput = fileHandle;
+	startupInfo.hStdError = fileHandle;
+
+	std::string commandLine = "\"" + p_program + "\"";
+	for (const auto& arg : p_args)
+		commandLine += " \"" + arg + "\"";
+
+	PROCESS_INFORMATION processInfo{};
+	const bool created = CreateProcessA(nullptr, commandLine.data(), nullptr, nullptr, TRUE,
+		CREATE_NO_WINDOW, nullptr, nullptr, &startupInfo, &processInfo);
+	CloseHandle(fileHandle);
+	if (!created)
+		return -1;
+
+	WaitForSingleObject(processInfo.hProcess, INFINITE);
+	DWORD exitCode = 0;
+	GetExitCodeProcess(processInfo.hProcess, &exitCode);
+	CloseHandle(processInfo.hProcess);
+	CloseHandle(processInfo.hThread);
+
+	std::error_code errorCode;
+	if (std::filesystem::exists(tempFile))
+	{
+		if (auto stream = std::fopen(tempFile.string().c_str(), "rb"))
+		{
+			char buffer[4096];
+			size_t count = 0;
+			while ((count = std::fread(buffer, 1, sizeof(buffer), stream)) > 0)
+				p_stdout.append(buffer, count);
+			std::fclose(stream);
+		}
+	}
+	std::filesystem::remove(tempFile, errorCode);
+	return static_cast<int>(exitCode);
+#else
+	return RunProcess(p_program, p_args, "", &p_stdout);
+#endif
+}
+
+bool WpTools::Utils::SystemCalls::ExecuteProgram(const std::string& p_program, const std::vector<std::string>& p_args, const std::string& p_workingDir)
+{
+#ifdef _WIN32
+	std::string commandLine = "\"" + p_program + "\"";
+	for (const auto& arg : p_args)
+		commandLine += " \"" + arg + "\"";
+
+	STARTUPINFOA startupInfo{};
+	startupInfo.cb = sizeof(startupInfo);
+	PROCESS_INFORMATION processInfo{};
+	const bool created = CreateProcessA(nullptr, commandLine.data(), nullptr, nullptr, FALSE,
+		CREATE_NO_WINDOW, nullptr, p_workingDir.empty() ? nullptr : p_workingDir.c_str(),
+		&startupInfo, &processInfo);
+	if (!created)
+		return false;
+
+	WaitForSingleObject(processInfo.hProcess, INFINITE);
+	DWORD exitCode = 0;
+	GetExitCodeProcess(processInfo.hProcess, &exitCode);
+	CloseHandle(processInfo.hProcess);
+	CloseHandle(processInfo.hThread);
+	return exitCode == 0;
+#else
+	return RunProcess(p_program, p_args, p_workingDir, nullptr) == 0;
+#endif
+}
+
+void WpTools::Utils::SystemCalls::SpawnDetached(const std::string& p_program, const std::vector<std::string>& p_args, const std::string& p_workingDir)
+{
+#ifdef _WIN32
+	std::string commandLine = "\"" + p_program + "\"";
+	for (const auto& arg : p_args)
+		commandLine += " \"" + arg + "\"";
+
+	STARTUPINFOA startupInfo{};
+	startupInfo.cb = sizeof(startupInfo);
+	PROCESS_INFORMATION processInfo{};
+	if (CreateProcessA(nullptr, commandLine.data(), nullptr, nullptr, FALSE,
+		DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP, nullptr,
+		p_workingDir.empty() ? nullptr : p_workingDir.c_str(), &startupInfo, &processInfo))
+	{
+		CloseHandle(processInfo.hProcess);
+		CloseHandle(processInfo.hThread);
+	}
+#else
+	SpawnDetachedProcess(p_program, p_args, p_workingDir);
+#endif
+}
+
 bool WpTools::Utils::SystemCalls::ExecuteCommand(const std::string_view p_command)
 {
 #if defined(_WIN32)
@@ -353,15 +608,25 @@ bool WpTools::Utils::SystemCalls::ExecuteCommand(const std::string_view p_comman
 
 	return exitCode == 0;
 #else
-	// Best way I found to reliably check if the command is going to succeed on UNIX.
-	// Running the command detached doesn't give us enough information on the exit code.
-	if (!CommandExists(p_command))
-	{
-		return false;
-	}
+	// Legacy trusted-command path (see the header note): the string is run
+	// synchronously through /bin/sh so the real exit code can be reported.
+	// Unlike the previous implementation, the command is NOT detached with
+	// " &", which made std::system() report success almost unconditionally.
+	const std::string command{ p_command };
+	char* const argv[] = {
+		const_cast<char*>("sh"),
+		const_cast<char*>("-c"),
+		const_cast<char*>(command.c_str()),
+		nullptr
+	};
 
-	std::string command{ p_command };
-	command += " &"; // Ensures the command is run detached on UNIX
-	return std::system(command.c_str()) == 0;
+	pid_t pid = 0;
+	if (::posix_spawn(&pid, "/bin/sh", nullptr, nullptr, argv, ::environ) != 0)
+		return false;
+
+	int status = 0;
+	if (::waitpid(pid, &status, 0) < 0)
+		return false;
+	return WIFEXITED(status) && WEXITSTATUS(status) == 0;
 #endif
 }

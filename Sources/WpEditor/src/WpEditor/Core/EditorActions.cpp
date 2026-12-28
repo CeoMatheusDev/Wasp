@@ -1434,14 +1434,49 @@ bool WpEditor::Core::EditorActions::OpenInCodeEditor(const std::filesystem::path
 		auto preferredWorkdir = p_workdir ? p_workdir.value() : m_context.projectFolder;
 		preferredWorkdir.make_preferred();
 
-		const std::string quotedWorkdir = std::format("\"{}\"", preferredWorkdir.string());
-		const std::string quotedPath = std::format("\"{}\"", preferredPath.string());
+		// Tokenise the configured command into an argv vector (double quotes
+		// group words and are removed) and substitute {path}/{workdir}
+		// inside each token. The program is then executed directly, without
+		// a shell, so paths containing spaces or shell metacharacters are
+		// passed verbatim instead of being interpreted by cmd.exe/sh.
+		std::vector<std::string> tokens;
+		{
+			std::string token;
+			bool inQuotes = false;
+			bool tokenStarted = false;
+			const auto flush = [&]()
+			{
+				if (!tokenStarted)
+					return;
+				WpTools::Utils::String::ReplaceAll(token, "{workdir}", preferredWorkdir.string());
+				WpTools::Utils::String::ReplaceAll(token, "{path}", preferredPath.string());
+				tokens.push_back(std::move(token));
+				token.clear();
+				tokenStarted = false;
+			};
 
-		WpTools::Utils::String::ReplaceAll(command, "\"{workdir}\"", "{workdir}");
-		WpTools::Utils::String::ReplaceAll(command, "\"{path}\"", "{path}");
-		WpTools::Utils::String::ReplaceAll(command, "{workdir}", quotedWorkdir);
-		WpTools::Utils::String::ReplaceAll(command, "{path}", quotedPath);
-		if (!WpTools::Utils::SystemCalls::ExecuteCommand(command))
+			for (const char c : command)
+			{
+				if (c == '"')
+				{
+					inQuotes = !inQuotes;
+					tokenStarted = true;
+				}
+				else if ((c == ' ' || c == '\t') && !inQuotes)
+				{
+					flush();
+				}
+				else
+				{
+					token += c;
+					tokenStarted = true;
+				}
+			}
+			flush();
+		}
+
+		if (tokens.empty() || !WpTools::Utils::SystemCalls::ExecuteProgram(tokens.front(),
+			std::vector<std::string>(tokens.begin() + 1, tokens.end())))
 		{
 			WPLOG_ERROR(std::format("Failed to open in code editor using command: \"{}\"", command));
 			return false;

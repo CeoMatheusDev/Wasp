@@ -7,6 +7,7 @@
 #pragma once
 
 #include <WpAudio/Entities/AudioSource.h>
+#include <WpAudio/Settings/EAttenuationModel.h>
 #include <WpTools/Eventing/Event.h>
 
 #include "WpCore/ECS/Components/AComponent.h"
@@ -85,6 +86,13 @@ namespace WpCore::ECS::Components
 		void SetAttenuationThreshold(float p_distance);
 
 		/**
+		* Defines the spatial attenuation model applied beyond the attenuation threshold
+		* @param p_model
+		* @param p_factor Model-specific factor (default 1.0)
+		*/
+		void SetAttenuationModel(WpAudio::Settings::EAttenuationModel p_model, float p_factor = 1.0f);
+
+		/**
 		* Returns the sound attached to the audio source
 		*/
 		WpAudio::Resources::Sound* GetSound() const;
@@ -130,6 +138,16 @@ namespace WpCore::ECS::Components
 		float GetAttenuationThreshold() const;
 
 		/**
+		* Returns the spatial attenuation model applied beyond the attenuation threshold
+		*/
+		WpAudio::Settings::EAttenuationModel GetAttenuationModel() const;
+
+		/**
+		* Returns the factor of the spatial attenuation model
+		*/
+		float GetAttenuationFactor() const;
+
+		/**
 		* Play the audio source attached sound
 		*/
 		void Play();
@@ -170,6 +188,7 @@ namespace WpCore::ECS::Components
 		virtual void OnInspector(WpUI::Internal::WidgetContainer& p_root) override;
 
 	private:
+		virtual void OnUpdate(float p_deltaTime) override;
 		virtual void OnEnable() override;
 		virtual void OnDisable() override;
 
@@ -177,6 +196,11 @@ namespace WpCore::ECS::Components
 		WpAudio::Resources::Sound* m_sound = nullptr;
 		WpAudio::Entities::AudioSource m_audioSource;
 		bool m_autoPlay = false;
+
+		// Used to derive the world-space velocity fed to the audio source
+		// (Doppler effect) from the frame-to-frame position delta.
+		WpMaths::FVector3 m_previousPosition = WpMaths::FVector3::Zero;
+		bool m_hasPreviousPosition = false;
 	};
 
 	template<>

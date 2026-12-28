@@ -13,6 +13,7 @@
 
 #include <WpUI/Widgets/Plots/PlotLines.h>
 #include <WpUI/Widgets/Drags/DragFloat.h>
+#include <WpUI/Widgets/Selection/ComboBox.h>
 
 WpCore::ECS::Components::CAudioSource::CAudioSource(ECS::Actor& p_owner) :
 	AComponent(p_owner),
@@ -70,6 +71,11 @@ void WpCore::ECS::Components::CAudioSource::SetAttenuationThreshold(float p_dist
 	m_audioSource.SetAttenuationThreshold(p_distance);
 }
 
+void WpCore::ECS::Components::CAudioSource::SetAttenuationModel(WpAudio::Settings::EAttenuationModel p_model, float p_factor)
+{
+	m_audioSource.SetAttenuationModel(p_model, p_factor);
+}
+
 WpAudio::Resources::Sound* WpCore::ECS::Components::CAudioSource::GetSound() const
 {
 	return m_sound;
@@ -115,6 +121,16 @@ float WpCore::ECS::Components::CAudioSource::GetAttenuationThreshold() const
 	return m_audioSource.GetAttenuationThreshold();
 }
 
+WpAudio::Settings::EAttenuationModel WpCore::ECS::Components::CAudioSource::GetAttenuationModel() const
+{
+	return m_audioSource.GetAttenuationModel();
+}
+
+float WpCore::ECS::Components::CAudioSource::GetAttenuationFactor() const
+{
+	return m_audioSource.GetAttenuationFactor();
+}
+
 void WpCore::ECS::Components::CAudioSource::Play()
 {
 	if (owner.IsActive() && m_sound)
@@ -150,6 +166,8 @@ void WpCore::ECS::Components::CAudioSource::OnSerialize(tinyxml2::XMLDocument& p
 	Serializer::SerializeBoolean(p_doc, p_node, "looped", IsLooped());
 	Serializer::SerializeFloat(p_doc, p_node, "pitch", GetPitch());
 	Serializer::SerializeFloat(p_doc, p_node, "attenuation_threshold", GetAttenuationThreshold());
+	Serializer::SerializeInt(p_doc, p_node, "attenuation_model", static_cast<int>(GetAttenuationModel()));
+	Serializer::SerializeFloat(p_doc, p_node, "attenuation_factor", GetAttenuationFactor());
 	Serializer::SerializeSound(p_doc, p_node, "audio_clip", m_sound);
 }
 
@@ -164,6 +182,18 @@ void WpCore::ECS::Components::CAudioSource::OnDeserialize(tinyxml2::XMLDocument&
 	SetLooped(Serializer::DeserializeBoolean(p_doc, p_node, "looped"));
 	SetPitch(Serializer::DeserializeFloat(p_doc, p_node, "pitch"));
 	SetAttenuationThreshold(Serializer::DeserializeFloat(p_doc, p_node, "attenuation_threshold"));
+
+	// Absent in scenes saved before the attenuation model was exposed: the
+	// reference overloads keep the current (exponential) defaults then.
+	int attenuationModel = static_cast<int>(GetAttenuationModel());
+	Serializer::DeserializeInt(p_doc, p_node, "attenuation_model", attenuationModel);
+	float attenuationFactor = GetAttenuationFactor();
+	Serializer::DeserializeFloat(p_doc, p_node, "attenuation_factor", attenuationFactor);
+	if (attenuationModel >= static_cast<int>(WpAudio::Settings::EAttenuationModel::NONE) &&
+		attenuationModel <= static_cast<int>(WpAudio::Settings::EAttenuationModel::EXPONENTIAL_DISTANCE))
+	{
+		SetAttenuationModel(static_cast<WpAudio::Settings::EAttenuationModel>(attenuationModel), attenuationFactor);
+	}
 	Serializer::DeserializeSound(p_doc, p_node, "audio_clip", m_sound);
 }
 
@@ -180,6 +210,17 @@ void WpCore::ECS::Components::CAudioSource::OnInspector(WpUI::Internal::WidgetCo
 	GUIDrawer::DrawScalar<float>(p_root, "Pitch", std::bind(&CAudioSource::GetPitch, this), std::bind(&CAudioSource::SetPitch, this, std::placeholders::_1), 0.01f, 0.01f, 10000.0f);
 	GUIDrawer::DrawBoolean(p_root, "Spatial", std::bind(&CAudioSource::IsSpatial, this), std::bind(&CAudioSource::SetSpatial, this, std::placeholders::_1));
 	GUIDrawer::DrawScalar<float>(p_root, "Attenuation threshold", std::bind(&CAudioSource::GetAttenuationThreshold, this), std::bind(&CAudioSource::SetAttenuationThreshold, this, std::placeholders::_1), 0.5f);
+
+	GUIDrawer::CreateTitle(p_root, "Attenuation model");
+	auto& attenuationModel = p_root.CreateWidget<WpUI::Widgets::Selection::ComboBox>(static_cast<int>(GetAttenuationModel()));
+	attenuationModel.choices.emplace(static_cast<int>(WpAudio::Settings::EAttenuationModel::NONE), "None");
+	attenuationModel.choices.emplace(static_cast<int>(WpAudio::Settings::EAttenuationModel::INVERSE_DISTANCE), "Inverse distance");
+	attenuationModel.choices.emplace(static_cast<int>(WpAudio::Settings::EAttenuationModel::LINEAR_DISTANCE), "Linear distance");
+	attenuationModel.choices.emplace(static_cast<int>(WpAudio::Settings::EAttenuationModel::EXPONENTIAL_DISTANCE), "Exponential distance");
+	attenuationModel.ValueChangedEvent += [this](int p_choice)
+	{
+		SetAttenuationModel(static_cast<WpAudio::Settings::EAttenuationModel>(p_choice), GetAttenuationFactor());
+	};
 
 	GUIDrawer::CreateTitle(p_root, "Spatial graph");
 	auto& graph = p_root.CreateWidget<WpUI::Widgets::Plots::PlotLines>(std::vector<float>(), -0.1f, 1.1f);
@@ -218,6 +259,28 @@ void WpCore::ECS::Components::CAudioSource::OnInspector(WpUI::Internal::WidgetCo
 
 		return result;
 	});
+}
+
+void WpCore::ECS::Components::CAudioSource::OnUpdate(float p_deltaTime)
+{
+	const auto position = owner.transform.GetWorldPosition();
+
+	// Derive the world-space velocity from the frame-to-frame delta so the
+	// audio backend can apply the Doppler effect to spatialized sounds.
+	if (m_hasPreviousPosition && p_deltaTime > 0.0f)
+	{
+		auto velocity = (position - m_previousPosition) / p_deltaTime;
+
+		// Guard against teleports/hierarchy jumps producing huge spikes.
+		const float speed = WpMaths::FVector3::Length(velocity);
+		if (speed > 100.0f)
+			velocity = velocity * (100.0f / speed);
+
+		m_audioSource.SetVelocity(velocity);
+	}
+
+	m_previousPosition = position;
+	m_hasPreviousPosition = true;
 }
 
 void WpCore::ECS::Components::CAudioSource::OnEnable()

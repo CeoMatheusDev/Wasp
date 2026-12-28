@@ -26,6 +26,10 @@ project "WpWindowing"
 		"include"
 	}
 
+	links {
+		"WpTools"
+	}
+
 	filter { "system:windows" }
 		includedirs { premakedir .. "SDL3/windows" }
 	filter { "system:linux" }

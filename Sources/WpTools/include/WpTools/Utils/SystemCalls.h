@@ -10,6 +10,7 @@
 #include <filesystem>
 #include <span>
 #include <string>
+#include <vector>
 
 
 namespace WpTools::Utils
@@ -83,7 +84,57 @@ namespace WpTools::Utils
 		static std::filesystem::path GetExecutablePath();
 
 		/**
+		* Returns true if the given program can be found in PATH (or exists as
+		* given, when it contains a path separator). Never invokes a shell.
+		* @param p_program Program name or path to look up
+		*/
+		static bool CommandExists(const std::string& p_program);
+
+		/**
+		* Executes a program synchronously, without a shell: every argument is
+		* passed to the program verbatim, so paths and user text cannot be
+		* interpreted as shell syntax. Returns the process exit code, or -1
+		* when the program could not be started.
+		* @param p_program Program name (PATH lookup) or path
+		* @param p_args Arguments (excluding the program name)
+		*/
+		static int RunAndWait(const std::string& p_program, const std::vector<std::string>& p_args);
+
+		/**
+		* Executes a program synchronously without a shell and captures its
+		* standard output. Standard error is discarded.
+		* @return The process exit code, or -1 when the program could not be started
+		* @param p_program Program name (PATH lookup) or path
+		* @param p_args Arguments (excluding the program name)
+		* @param p_stdout Receives everything the program wrote to stdout
+		*/
+		static int RunAndCapture(const std::string& p_program, const std::vector<std::string>& p_args, std::string& p_stdout);
+
+		/**
+		* Executes a program synchronously without a shell and returns true when
+		* it exited with code 0. Prefer this over ExecuteCommand() whenever the
+		* command is built from known parts instead of a single trusted string.
+		* @param p_program Program name (PATH lookup) or path
+		* @param p_args Arguments (excluding the program name)
+		* @param p_workingDir Optional working directory for the child process
+		*/
+		static bool ExecuteProgram(const std::string& p_program, const std::vector<std::string>& p_args, const std::string& p_workingDir = "");
+
+		/**
+		* Starts a program detached (the caller does not wait for it), without
+		* a shell. Used to open files/URLs with the desktop's default handler.
+		* @param p_program Program name (PATH lookup) or path
+		* @param p_args Arguments (excluding the program name)
+		* @param p_workingDir Optional working directory for the child process
+		*/
+		static void SpawnDetached(const std::string& p_program, const std::vector<std::string>& p_args, const std::string& p_workingDir = "");
+
+		/**
 		* Execute a custom command. Returns true if the command invocation succeeded
+		* @note Legacy API: the string is interpreted by a shell (cmd.exe on
+		* Windows, /bin/sh on Linux), so it must only ever receive trusted,
+		* user-configured commands - never file paths or user text. Prefer
+		* ExecuteProgram()/RunAndWait() with an argument vector.
 		* @param p_command
 		*/
 		static bool ExecuteCommand(const std::string_view p_command);

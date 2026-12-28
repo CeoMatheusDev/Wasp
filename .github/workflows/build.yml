@@ -1,0 +1,50 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  shader-sources:
+    name: Shader sources
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate shader includes and stage markers
+        run: python3 Tests/Shaders/check_shaders.py
+
+      - name: Configure CMake checks
+        run: cmake -S . -B build-check
+
+      - name: Run CMake tests
+        working-directory: build-check
+        run: ctest --output-on-failure
+
+  build-linux:
+    name: Build (${{ matrix.config }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        config: [debug, release]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential \
+            libx11-dev \
+            libxcb1-dev \
+            libxcb-keysyms1-dev \
+            libxkbcommon-dev \
+            zenity
+
+      - name: Generate projects
+        run: ./gen_proj.sh gmake
+
+      - name: Build ${{ matrix.config }}
+        run: make -j"$(nproc)" config=${{ matrix.config }}_x64

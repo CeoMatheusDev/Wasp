@@ -18,6 +18,8 @@
 
 #include "WpWindowing/Dialogs/FileDialog.h"
 
+#include <WpTools/Utils/SystemCalls.h>
+
 WpWindowing::Dialogs::FileDialog::FileDialog(std::function<int(tagOFNA*)> p_callback, const std::string & p_dialogTitle) :
 	m_callback(p_callback),
 	m_dialogTitle(p_dialogTitle),
@@ -71,63 +73,57 @@ void WpWindowing::Dialogs::FileDialog::Show(EExplorerFlags p_flags)
 		m_filename += *it;
 	std::reverse(m_filename.begin(), m_filename.end());
 #else
-	// Linux implementation using zenity
-	std::string command = "zenity --file-selection --title=\"" + m_dialogTitle + "\"";
-	
+	// Linux implementation using zenity. Arguments are passed as an argv
+	// vector (no shell), so titles, paths and filters are taken verbatim.
+	std::vector<std::string> arguments = {
+		"--file-selection",
+		"--title=" + m_dialogTitle
+	};
+
 	if (m_isSaveDialog)
-		command += " --save";
-	
+		arguments.push_back("--save");
+
 	if (!m_initialFilename.empty())
 	{
-		command += " --filename=\"" + (std::filesystem::path{ m_initialDirectory } / m_initialFilename).string() + "\"";
+		arguments.push_back("--filename=" + (std::filesystem::path{ m_initialDirectory } / m_initialFilename).string());
 	}
 	else if (!m_initialDirectory.empty())
 	{
 		// Add trailing slash to indicate directory for zenity
-		command += " --filename=\"" + m_initialDirectory;
-		if (m_initialDirectory.back() != '/')
-			command += "/";
-		command += "\"";
+		std::string initialPath = m_initialDirectory;
+		if (initialPath.back() != '/')
+			initialPath += "/";
+		arguments.push_back("--filename=" + initialPath);
 	}
-	
+
 	// Add file filters if present
 	if (!m_filter.empty())
 	{
 		std::istringstream stream(m_filter);
 		std::string label, pattern;
-		
+
 		while (std::getline(stream, label, '\0') && std::getline(stream, pattern, '\0'))
 		{
 			std::ranges::replace(pattern, ';', ' ');
 			if (pattern.ends_with(' ')) pattern.pop_back();
-			command += " --file-filter=\"" + label + " | " + pattern + "\"";
+			arguments.push_back("--file-filter=" + label + " | " + pattern);
 		}
 	}
-	
-	command += " 2>/dev/null"; // Suppress GTK warnings
-	
-	// Execute zenity and capture output
-	std::array<char, 2048> buffer;
+
+	// Execute zenity and capture the selected path from its stdout.
 	std::string result;
-	std::unique_ptr<FILE, decltype(&pclose)> pipe(popen(command.c_str(), "r"), pclose);
-	
-	if (!pipe)
+	if (WpTools::Utils::SystemCalls::RunAndCapture("zenity", arguments, result) < 0)
 	{
 		m_succeeded = false;
-		m_error = "Failed to open zenity";
+		m_error = "Failed to run zenity";
 		return;
 	}
-	
-	while (fgets(buffer.data(), buffer.size(), pipe.get()) != nullptr)
-	{
-		result += buffer.data();
-	}
-	
+
 	// Remove trailing newline
 	if (!result.empty() && result.back() == '\n')
 		result.pop_back();
-	
-	m_succeeded = !result.empty();
+
+		m_succeeded = !result.empty();
 	
 	if (m_succeeded)
 	{
