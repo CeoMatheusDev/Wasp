@@ -31,10 +31,43 @@
 
 #include <iostream>
 
+namespace
+{
+	/* Lifecycle calls are dispatched over a snapshot of the component list: a callback
+	 * is allowed to add or remove components (or to destroy the actor), and iterating
+	 * the live vector while a callback changes it would invalidate the iterator and
+	 * destroy the object being called. The snapshot also keeps every component alive
+	 * until the end of the dispatch. */
+	std::vector<std::shared_ptr<WpCore::ECS::Components::AComponent>> ComponentsSnapshot(
+		const std::vector<std::shared_ptr<WpCore::ECS::Components::AComponent>>& p_components
+	)
+	{
+		std::vector<std::shared_ptr<WpCore::ECS::Components::AComponent>> snapshot;
+		snapshot.reserve(p_components.size());
+
+		for (const auto& component : p_components)
+		{
+			if (component)
+			{
+				snapshot.push_back(component);
+			}
+		}
+
+		return snapshot;
+	}
+}
+
 WpTools::Eventing::Event<WpCore::ECS::Actor&> WpCore::ECS::Actor::DestroyedEvent;
 WpTools::Eventing::Event<WpCore::ECS::Actor&> WpCore::ECS::Actor::CreatedEvent;
 WpTools::Eventing::Event<WpCore::ECS::Actor&, WpCore::ECS::Actor&> WpCore::ECS::Actor::AttachEvent;
 WpTools::Eventing::Event<WpCore::ECS::Actor&> WpCore::ECS::Actor::DettachEvent;
+
+namespace
+{
+	/* Incremented on every GUID assignment, so indexes keyed by GUID can tell whether they
+	 * are still valid without being notified by every caller of SetGUID */
+	uint64_t g_guidGeneration = 0;
+}
 
 WpCore::ECS::Actor::Actor(int64_t p_actorID, const std::string & p_name, const std::string & p_tag, bool& p_playing) :
 	m_name(p_name),
@@ -71,7 +104,16 @@ WpCore::ECS::Actor::~Actor()
 
 	std::for_each(m_components.begin(), m_components.end(), [&](std::shared_ptr<Components::AComponent> p_component) { ComponentRemovedEvent.Invoke(*p_component); });
 	std::for_each(m_behaviours.begin(), m_behaviours.end(), [&](auto& p_behaviour) { BehaviourRemovedEvent.Invoke(std::ref(p_behaviour.second)); });
-	std::for_each(m_children.begin(), m_children.end(),		[](Actor* p_element) { delete p_element; });
+
+	/* Children are not owned by their parent: every actor is created by the scene and
+	 * deleted by the scene (Scene::DestroyActor, Scene::CollectGarbages, Scene::~Scene),
+	 * children included. They were detached above so none of them keeps a dangling
+	 * parent pointer. The components and behaviours are released by their own
+	 * shared_ptr / map entry when this destructor body ends; deleting them here as well
+	 * (what the removed line did) would be a double free the moment a parent still had
+	 * a child. */
+	m_components.clear();
+	m_children.clear();
 }
 
 const std::string & WpCore::ECS::Actor::GetName() const
@@ -121,7 +163,18 @@ void WpCore::ECS::Actor::SetID(int64_t p_id)
 
 void WpCore::ECS::Actor::SetGUID(uint64_t p_guid)
 {
+	if (m_guid == p_guid)
+	{
+		return;
+	}
+
 	m_guid = p_guid;
+	++g_guidGeneration;
+}
+
+uint64_t WpCore::ECS::Actor::GetGUIDGeneration()
+{
+	return g_guidGeneration;
 }
 
 int64_t WpCore::ECS::Actor::GetID() const
@@ -339,6 +392,11 @@ WpCore::ECS::Actor* WpCore::ECS::Actor::FindChild(const std::string& p_name, boo
 
 void WpCore::ECS::Actor::MarkAsDestroy()
 {
+	if (m_destroyed)
+	{
+		return;
+	}
+
 	m_destroyed = true;
 
 	for (auto child : m_children)
@@ -355,125 +413,548 @@ void WpCore::ECS::Actor::SetSleeping(bool p_sleeping)
 	m_sleeping = p_sleeping;
 }
 
+WpCore::ECS::Actor::DispatchScope::DispatchScope(Actor& p_actor) :
+	m_actor(p_actor)
+{
+	++m_actor.m_dispatchDepth;
+}
+
+WpCore::ECS::Actor::DispatchScope::~DispatchScope()
+{
+	if (--m_actor.m_dispatchDepth == 0)
+	{
+		m_actor.FlushPendingChanges();
+	}
+}
+
+bool WpCore::ECS::Actor::IsDispatching() const
+{
+	return m_dispatchDepth > 0;
+}
+
+void WpCore::ECS::Actor::FlushPendingChanges()
+{
+	if (m_dispatchDepth > 0)
+	{
+		/* Still inside a dispatch: the queue is applied when the outermost one ends */
+		return;
+	}
+
+	/* Additions are applied first. A component created and removed inside the same dispatch
+	 * ends up in both queues: it is skipped here, so it never enters the lifecycle at all
+	 * (its removal is a no-op for a component that never awaked), which is what a
+	 * component that lived for less than one dispatch deserves: no OnAwake, no OnDestroy */
+	auto componentsToWake = std::move(m_pendingComponentWake);
+	m_pendingComponentWake.clear();
+
+	for (auto& component : componentsToWake)
+	{
+		if (component && !component->m_pendingRemoval && OwnsComponent(*component) && component->m_enabled)
+		{
+			component->NotifyEnabled();
+		}
+	}
+
+	auto behavioursToWake = std::move(m_pendingBehaviourWake);
+	m_pendingBehaviourWake.clear();
+
+	for (const auto& name : behavioursToWake)
+	{
+		if (std::find(m_pendingBehaviourRemoval.begin(), m_pendingBehaviourRemoval.end(), name) != m_pendingBehaviourRemoval.end())
+		{
+			continue;
+		}
+
+		if (auto* behaviour = GetBehaviour(name))
+		{
+			behaviour->NotifyEnabled();
+		}
+	}
+
+	/* The queues are taken by value: applying a removal runs user code (OnDisable,
+	 * OnDestroy, scripts) which is allowed to ask for another removal */
+	auto components = std::move(m_pendingComponentRemoval);
+	m_pendingComponentRemoval.clear();
+
+	for (auto& component : components)
+	{
+		if (component)
+		{
+			RemoveComponentNow(*component);
+		}
+	}
+
+	auto behaviours = std::move(m_pendingBehaviourRemoval);
+	m_pendingBehaviourRemoval.clear();
+
+	for (const auto& name : behaviours)
+	{
+		RemoveBehaviourNow(name);
+	}
+}
+
+std::vector<WpCore::ECS::Components::Behaviour*> WpCore::ECS::Actor::BehaviourDispatchList(bool p_onlyAwaked)
+{
+	std::vector<Components::Behaviour*> dispatch;
+	dispatch.reserve(m_behaviours.size());
+
+	for (const auto& name : m_behavioursOrder)
+	{
+		/* A behaviour queued for removal no longer receives callbacks, and a behaviour that
+		 * has not awaked yet (it was added during this dispatch) must not be updated before
+		 * its OnAwake */
+		if (std::find(m_pendingBehaviourRemoval.begin(), m_pendingBehaviourRemoval.end(), name) != m_pendingBehaviourRemoval.end())
+		{
+			continue;
+		}
+
+		if (auto it = m_behaviours.find(name); it != m_behaviours.end())
+		{
+			/* Per frame callbacks only reach behaviours that already awaked: a behaviour
+			 * added during this dispatch enters its lifecycle when the dispatch ends.
+			 * The lifecycle dispatches themselves must not filter, otherwise the very
+			 * call that awakes a new behaviour would skip it. */
+			if (!p_onlyAwaked || it->second.IsAwaked())
+			{
+				dispatch.push_back(&it->second);
+			}
+		}
+	}
+
+	/* A behaviour missing from the order list (it would be a bug, but the order list is
+	 * exposed as a reference) is still dispatched, at the end, instead of being skipped */
+	if (dispatch.size() != m_behaviours.size())
+	{
+		for (auto& [name, behaviour] : m_behaviours)
+		{
+			if (std::find(m_behavioursOrder.begin(), m_behavioursOrder.end(), name) == m_behavioursOrder.end())
+			{
+				dispatch.push_back(&behaviour);
+			}
+		}
+	}
+
+	return dispatch;
+}
+
 void WpCore::ECS::Actor::OnAwake()
 {
+	/* Removals asked for by a callback are queued and applied when this ends */
+	DispatchScope dispatchScope(*this);
+
 	m_awaked = true;
-	std::for_each(m_components.begin(), m_components.end(), [](auto element) { if (element->IsEnabled()) element->OnAwake(); });
-	std::for_each(m_behaviours.begin(), m_behaviours.end(), [](auto & element) { element.second.OnAwake(); });
+
+	for (auto& component : ComponentsSnapshot(m_components))
+	{
+		if (component->IsEnabled() && !component->IsPendingRemoval())
+		{
+			component->NotifyAwaked();
+		}
+	}
+
+	for (auto* behaviour : BehaviourDispatchList(false))
+	{
+		behaviour->NotifyAwaked();
+	}
 }
 
 void WpCore::ECS::Actor::OnStart()
 {
+	/* Removals asked for by a callback are queued and applied when this ends */
+	DispatchScope dispatchScope(*this);
+
 	m_started = true;
-	std::for_each(m_components.begin(), m_components.end(), [](auto element) { if (element->IsEnabled()) element->OnStart(); });
-	std::for_each(m_behaviours.begin(), m_behaviours.end(), [](auto & element) { element.second.OnStart(); });
+
+	for (auto& component : ComponentsSnapshot(m_components))
+	{
+		if (component->IsEnabled() && !component->IsPendingRemoval())
+		{
+			component->NotifyStarted();
+		}
+	}
+
+	for (auto* behaviour : BehaviourDispatchList(false))
+	{
+		behaviour->NotifyStarted();
+	}
 }
 
 void WpCore::ECS::Actor::OnEnable()
 {
-	std::for_each(m_components.begin(), m_components.end(), [](auto element) { if (element->IsEnabled()) element->OnEnable(); });
-	std::for_each(m_behaviours.begin(), m_behaviours.end(), [](auto & element) { element.second.OnEnable(); });
+	/* Removals asked for by a callback are queued and applied when this ends */
+	DispatchScope dispatchScope(*this);
+
+	for (auto& component : ComponentsSnapshot(m_components))
+	{
+		if (component->IsEnabled() && !component->IsPendingRemoval())
+		{
+			component->NotifyEnabled();
+		}
+	}
+
+	for (auto* behaviour : BehaviourDispatchList(false))
+	{
+		behaviour->NotifyEnabled();
+	}
 }
 
 void WpCore::ECS::Actor::OnDisable()
 {
-	std::for_each(m_components.begin(), m_components.end(), [](auto element) { if (element->IsEnabled()) element->OnDisable(); });
-	std::for_each(m_behaviours.begin(), m_behaviours.end(), [](auto & element) { element.second.OnDisable(); });
+	/* Removals asked for by a callback are queued and applied when this ends */
+	DispatchScope dispatchScope(*this);
+
+	for (auto& component : ComponentsSnapshot(m_components))
+	{
+		component->NotifyDisabled();
+	}
+
+	for (auto* behaviour : BehaviourDispatchList(false))
+	{
+		behaviour->NotifyDisabled();
+	}
 }
 
 void WpCore::ECS::Actor::OnDestroy()
 {
-	std::for_each(m_components.begin(), m_components.end(), [](auto element) { if (element->IsEnabled()) element->OnDestroy(); });
-	std::for_each(m_behaviours.begin(), m_behaviours.end(), [](auto & element) { element.second.OnDestroy(); });
+	/* Removals asked for by a callback are queued and applied when this ends */
+	DispatchScope dispatchScope(*this);
+
+	for (auto& component : ComponentsSnapshot(m_components))
+	{
+		component->NotifyDestroyed();
+	}
+
+	for (auto* behaviour : BehaviourDispatchList(false))
+	{
+		behaviour->NotifyDestroyed();
+	}
 }
 
+/* The per frame dispatches are index based instead of iterator based, and take a
+ * shared_ptr copy of the component before calling it: a callback is allowed to add
+ * or remove components, which would invalidate an iterator and destroy the object
+ * being called. Removing a component during the loop may skip one element of this
+ * same frame (the vector shrinks under the index), which is preferable to undefined
+ * behaviour and self corrects on the next frame. */
 void WpCore::ECS::Actor::OnUpdate(float p_deltaTime)
 {
-	if (IsActive())
+	if (!IsActive())
 	{
-		std::for_each(m_components.begin(), m_components.end(), [&](auto element) { if (element->IsEnabled()) element->OnUpdate(p_deltaTime); });
-		std::for_each(m_behaviours.begin(), m_behaviours.end(), [&](auto & element) { element.second.OnUpdate(p_deltaTime); });
+		return;
+	}
+
+	/* Removals asked for by a callback are queued and applied when this ends */
+	DispatchScope dispatchScope(*this);
+
+	for (std::size_t i = 0; i < m_components.size(); ++i)
+	{
+		const auto component = m_components[i];
+
+		if (component && component->IsEnabled() && !component->IsPendingRemoval() && component->IsAwaked())
+		{
+			component->OnUpdate(p_deltaTime);
+		}
+	}
+
+	for (auto* behaviour : BehaviourDispatchList(true))
+	{
+		behaviour->OnUpdate(p_deltaTime);
 	}
 }
 
 void WpCore::ECS::Actor::OnFixedUpdate(float p_deltaTime)
 {
-	if (IsActive())
+	if (!IsActive())
 	{
-		std::for_each(m_components.begin(), m_components.end(), [&](auto element) { if (element->IsEnabled()) element->OnFixedUpdate(p_deltaTime); });
-		std::for_each(m_behaviours.begin(), m_behaviours.end(), [&](auto & element) { element.second.OnFixedUpdate(p_deltaTime); });
+		return;
+	}
+
+	/* Removals asked for by a callback are queued and applied when this ends */
+	DispatchScope dispatchScope(*this);
+
+	for (std::size_t i = 0; i < m_components.size(); ++i)
+	{
+		const auto component = m_components[i];
+
+		if (component && component->IsEnabled() && !component->IsPendingRemoval() && component->IsAwaked())
+		{
+			component->OnFixedUpdate(p_deltaTime);
+		}
+	}
+
+	for (auto* behaviour : BehaviourDispatchList(true))
+	{
+		behaviour->OnFixedUpdate(p_deltaTime);
 	}
 }
 
 void WpCore::ECS::Actor::OnLateUpdate(float p_deltaTime)
 {
-	if (IsActive())
+	if (!IsActive())
 	{
-		std::for_each(m_components.begin(), m_components.end(), [&](auto element) { if (element->IsEnabled()) element->OnLateUpdate(p_deltaTime); });
-		std::for_each(m_behaviours.begin(), m_behaviours.end(), [&](auto & element) { element.second.OnLateUpdate(p_deltaTime); });
+		return;
+	}
+
+	/* Removals asked for by a callback are queued and applied when this ends */
+	DispatchScope dispatchScope(*this);
+
+	for (std::size_t i = 0; i < m_components.size(); ++i)
+	{
+		const auto component = m_components[i];
+
+		if (component && component->IsEnabled() && !component->IsPendingRemoval() && component->IsAwaked())
+		{
+			component->OnLateUpdate(p_deltaTime);
+		}
+	}
+
+	for (auto* behaviour : BehaviourDispatchList(true))
+	{
+		behaviour->OnLateUpdate(p_deltaTime);
 	}
 }
 
 void WpCore::ECS::Actor::OnCollisionEnter(Components::CPhysicalObject& p_otherObject)
 {
-	std::for_each(m_components.begin(), m_components.end(), [&](auto element) { if (element->IsEnabled()) element->OnCollisionEnter(p_otherObject); });
-	std::for_each(m_behaviours.begin(), m_behaviours.end(), [&](auto & element) { element.second.OnCollisionEnter(p_otherObject); });
+	/* Removals asked for by a callback are queued and applied when this ends */
+	DispatchScope dispatchScope(*this);
+
+	for (std::size_t i = 0; i < m_components.size(); ++i)
+	{
+		const auto component = m_components[i];
+
+		if (component && component->IsEnabled() && !component->IsPendingRemoval() && component->IsAwaked())
+		{
+			component->OnCollisionEnter(p_otherObject);
+		}
+	}
+
+	for (auto* behaviour : BehaviourDispatchList(true))
+	{
+		behaviour->OnCollisionEnter(p_otherObject);
+	}
 }
 
 void WpCore::ECS::Actor::OnCollisionStay(Components::CPhysicalObject& p_otherObject)
 {
-	std::for_each(m_components.begin(), m_components.end(), [&](auto element) { if (element->IsEnabled()) element->OnCollisionStay(p_otherObject); });
-	std::for_each(m_behaviours.begin(), m_behaviours.end(), [&](auto & element) { element.second.OnCollisionStay(p_otherObject); });
+	/* Removals asked for by a callback are queued and applied when this ends */
+	DispatchScope dispatchScope(*this);
+
+	for (std::size_t i = 0; i < m_components.size(); ++i)
+	{
+		const auto component = m_components[i];
+
+		if (component && component->IsEnabled() && !component->IsPendingRemoval() && component->IsAwaked())
+		{
+			component->OnCollisionStay(p_otherObject);
+		}
+	}
+
+	for (auto* behaviour : BehaviourDispatchList(true))
+	{
+		behaviour->OnCollisionStay(p_otherObject);
+	}
 }
 
 void WpCore::ECS::Actor::OnCollisionExit(Components::CPhysicalObject& p_otherObject)
 {
-	std::for_each(m_components.begin(), m_components.end(), [&](auto element) { if (element->IsEnabled()) element->OnCollisionExit(p_otherObject); });
-	std::for_each(m_behaviours.begin(), m_behaviours.end(), [&](auto & element) { element.second.OnCollisionExit(p_otherObject); });
+	/* Removals asked for by a callback are queued and applied when this ends */
+	DispatchScope dispatchScope(*this);
+
+	for (std::size_t i = 0; i < m_components.size(); ++i)
+	{
+		const auto component = m_components[i];
+
+		if (component && component->IsEnabled() && !component->IsPendingRemoval() && component->IsAwaked())
+		{
+			component->OnCollisionExit(p_otherObject);
+		}
+	}
+
+	for (auto* behaviour : BehaviourDispatchList(true))
+	{
+		behaviour->OnCollisionExit(p_otherObject);
+	}
 }
 
 void WpCore::ECS::Actor::OnContactEnter(Components::CPhysicalObject& p_otherObject, const WpPhysics::Entities::ContactInfo& p_contact)
 {
-	std::for_each(m_components.begin(), m_components.end(), [&](auto element) { if (element->IsEnabled()) element->OnContactEnter(p_otherObject, p_contact); });
-	std::for_each(m_behaviours.begin(), m_behaviours.end(), [&](auto & element) { element.second.OnContactEnter(p_otherObject, p_contact); });
+	/* Removals asked for by a callback are queued and applied when this ends */
+	DispatchScope dispatchScope(*this);
+
+	for (std::size_t i = 0; i < m_components.size(); ++i)
+	{
+		const auto component = m_components[i];
+
+		if (component && component->IsEnabled() && !component->IsPendingRemoval() && component->IsAwaked())
+		{
+			component->OnContactEnter(p_otherObject, p_contact);
+		}
+	}
+
+	for (auto* behaviour : BehaviourDispatchList(true))
+	{
+		behaviour->OnContactEnter(p_otherObject, p_contact);
+	}
 }
 
 void WpCore::ECS::Actor::OnContactStay(Components::CPhysicalObject& p_otherObject, const WpPhysics::Entities::ContactInfo& p_contact)
 {
-	std::for_each(m_components.begin(), m_components.end(), [&](auto element) { if (element->IsEnabled()) element->OnContactStay(p_otherObject, p_contact); });
-	std::for_each(m_behaviours.begin(), m_behaviours.end(), [&](auto & element) { element.second.OnContactStay(p_otherObject, p_contact); });
+	/* Removals asked for by a callback are queued and applied when this ends */
+	DispatchScope dispatchScope(*this);
+
+	for (std::size_t i = 0; i < m_components.size(); ++i)
+	{
+		const auto component = m_components[i];
+
+		if (component && component->IsEnabled() && !component->IsPendingRemoval() && component->IsAwaked())
+		{
+			component->OnContactStay(p_otherObject, p_contact);
+		}
+	}
+
+	for (auto* behaviour : BehaviourDispatchList(true))
+	{
+		behaviour->OnContactStay(p_otherObject, p_contact);
+	}
 }
 
 void WpCore::ECS::Actor::OnContactExit(Components::CPhysicalObject& p_otherObject, const WpPhysics::Entities::ContactInfo& p_contact)
 {
-	std::for_each(m_components.begin(), m_components.end(), [&](auto element) { if (element->IsEnabled()) element->OnContactExit(p_otherObject, p_contact); });
-	std::for_each(m_behaviours.begin(), m_behaviours.end(), [&](auto & element) { element.second.OnContactExit(p_otherObject, p_contact); });
+	/* Removals asked for by a callback are queued and applied when this ends */
+	DispatchScope dispatchScope(*this);
+
+	for (std::size_t i = 0; i < m_components.size(); ++i)
+	{
+		const auto component = m_components[i];
+
+		if (component && component->IsEnabled() && !component->IsPendingRemoval() && component->IsAwaked())
+		{
+			component->OnContactExit(p_otherObject, p_contact);
+		}
+	}
+
+	for (auto* behaviour : BehaviourDispatchList(true))
+	{
+		behaviour->OnContactExit(p_otherObject, p_contact);
+	}
 }
 
 void WpCore::ECS::Actor::OnTriggerEnter(Components::CPhysicalObject& p_otherObject)
 {
-	std::for_each(m_components.begin(), m_components.end(), [&](auto element) { if (element->IsEnabled()) element->OnTriggerEnter(p_otherObject); });
-	std::for_each(m_behaviours.begin(), m_behaviours.end(), [&](auto & element) { element.second.OnTriggerEnter(p_otherObject); });
+	/* Removals asked for by a callback are queued and applied when this ends */
+	DispatchScope dispatchScope(*this);
+
+	for (std::size_t i = 0; i < m_components.size(); ++i)
+	{
+		const auto component = m_components[i];
+
+		if (component && component->IsEnabled() && !component->IsPendingRemoval() && component->IsAwaked())
+		{
+			component->OnTriggerEnter(p_otherObject);
+		}
+	}
+
+	for (auto* behaviour : BehaviourDispatchList(true))
+	{
+		behaviour->OnTriggerEnter(p_otherObject);
+	}
 }
 
 void WpCore::ECS::Actor::OnTriggerStay(Components::CPhysicalObject& p_otherObject)
 {
-	std::for_each(m_components.begin(), m_components.end(), [&](auto element) { if (element->IsEnabled()) element->OnTriggerStay(p_otherObject); });
-	std::for_each(m_behaviours.begin(), m_behaviours.end(), [&](auto & element) { element.second.OnTriggerStay(p_otherObject); });
+	/* Removals asked for by a callback are queued and applied when this ends */
+	DispatchScope dispatchScope(*this);
+
+	for (std::size_t i = 0; i < m_components.size(); ++i)
+	{
+		const auto component = m_components[i];
+
+		if (component && component->IsEnabled() && !component->IsPendingRemoval() && component->IsAwaked())
+		{
+			component->OnTriggerStay(p_otherObject);
+		}
+	}
+
+	for (auto* behaviour : BehaviourDispatchList(true))
+	{
+		behaviour->OnTriggerStay(p_otherObject);
+	}
 }
 
 void WpCore::ECS::Actor::OnTriggerExit(Components::CPhysicalObject& p_otherObject)
 {
-	std::for_each(m_components.begin(), m_components.end(), [&](auto element) { if (element->IsEnabled()) element->OnTriggerExit(p_otherObject); });
-	std::for_each(m_behaviours.begin(), m_behaviours.end(), [&](auto & element) { element.second.OnTriggerExit(p_otherObject); });
+	/* Removals asked for by a callback are queued and applied when this ends */
+	DispatchScope dispatchScope(*this);
+
+	for (std::size_t i = 0; i < m_components.size(); ++i)
+	{
+		const auto component = m_components[i];
+
+		if (component && component->IsEnabled() && !component->IsPendingRemoval() && component->IsAwaked())
+		{
+			component->OnTriggerExit(p_otherObject);
+		}
+	}
+
+	for (auto* behaviour : BehaviourDispatchList(true))
+	{
+		behaviour->OnTriggerExit(p_otherObject);
+	}
 }
 
 bool WpCore::ECS::Actor::RemoveComponent(WpCore::ECS::Components::AComponent& p_component)
 {
+	if (m_dispatchDepth > 0)
+	{
+		/* The actor is walking over its own components (or behaviours) right now:
+		 * destroying one of them here would pull the object out from under the dispatch.
+		 * The removal is queued, the component stops receiving callbacks immediately and
+		 * is removed when the outermost dispatch ends (see FlushPendingChanges). */
+		for (auto& component : m_components)
+		{
+			if (component.get() != &p_component)
+			{
+				continue;
+			}
+
+			if (!component->m_pendingRemoval)
+			{
+				component->m_pendingRemoval = true;
+				m_pendingComponentRemoval.push_back(component);
+			}
+
+			return true;
+		}
+
+		WPLOG_WARNING("Actor \"" + m_name + "\": cannot remove a component that does not belong to this actor.");
+		return false;
+	}
+
+	return RemoveComponentNow(p_component);
+}
+
+bool WpCore::ECS::Actor::RemoveComponentNow(WpCore::ECS::Components::AComponent& p_component)
+{
+	/* The transform is the anchor of the actor: every actor has exactly one and the
+	 * whole hierarchy (parenting, world transform, renderer descriptors) is built on
+	 * top of it. Removing it is refused here as well as in the typed overload. */
+	if (&p_component == &transform)
+	{
+		WPLOG_WARNING("Actor \"" + m_name + "\": the CTransform component cannot be removed.");
+		return false;
+	}
+
 	for (auto it = m_components.begin(); it != m_components.end(); ++it)
 	{
 		if (it->get() == &p_component)
 		{
+			/* End the lifecycle before the component leaves the actor: OnDisable and
+			 * OnDestroy, exactly once (the destructor is idempotent). The event fires
+			 * while the component is still valid, which is what the scene needs to drop
+			 * it from its fast access lists. */
+			p_component.NotifyDestroyed();
+
 			ComponentRemovedEvent.Invoke(p_component);
 			m_components.erase(it);
 			return true;
@@ -503,46 +984,43 @@ WpCore::ECS::Components::AComponent* WpCore::ECS::Actor::GetComponentByTypeName(
 
 void WpCore::ECS::Actor::SetComponentEnabled(Components::AComponent& p_component, bool p_enabled)
 {
-	for (auto& component : m_components)
+	if (!OwnsComponent(p_component))
 	{
-		if (component.get() != &p_component)
-		{
-			continue;
-		}
-
-		if (component->m_enabled == p_enabled)
-		{
-			return;
-		}
-
-		component->m_enabled = p_enabled;
-
-		if (m_playing && !m_sleeping && IsActive())
-		{
-			if (p_enabled)
-			{
-				component->OnEnable();
-
-				if (m_started)
-				{
-					component->OnStart();
-				}
-			}
-			else
-			{
-				component->OnDisable();
-			}
-		}
-
+		WPLOG_WARNING("Actor \"" + m_name + "\": cannot toggle a component that does not belong to this actor.");
 		return;
 	}
 
-	WPLOG_WARNING("Actor \"" + m_name + "\": cannot toggle a component that does not belong to this actor.");
+	if (p_component.m_enabled == p_enabled)
+	{
+		return;
+	}
+
+	p_component.m_enabled = p_enabled;
+
+	if (!m_playing || m_sleeping || !IsActive())
+	{
+		/* Outside of play mode the flag is only stored: the component enters (or leaves)
+		 * its lifecycle when the actor is started or enabled again */
+		return;
+	}
+
+	if (p_enabled)
+	{
+		/* OnAwake and OnStart run at most once, OnEnable on every transition */
+		p_component.NotifyEnabled();
+	}
+	else
+	{
+		p_component.NotifyDisabled();
+	}
 }
 
 bool WpCore::ECS::Actor::IsComponentEnabled(const Components::AComponent& p_component) const
 {
-	return p_component.m_enabled;
+	/* Asking an actor about a component that is not its own used to answer with the raw
+	 * flag of that component, which made the ownership check of SetComponentEnabled look
+	 * inconsistent (get said yes, set said "not mine") */
+	return OwnsComponent(p_component) && p_component.m_enabled;
 }
 
 size_t WpCore::ECS::Actor::GetComponentCount() const
@@ -552,13 +1030,28 @@ size_t WpCore::ECS::Actor::GetComponentCount() const
 
 void WpCore::ECS::Actor::ForEachComponent(const std::function<void(Components::AComponent&)>& p_callback) const
 {
-	for (const auto& component : m_components)
+	if (!p_callback)
 	{
-		if (component && p_callback)
-		{
-			p_callback(*component);
-		}
+		return;
 	}
+
+	for (auto& component : ComponentsSnapshot(m_components))
+	{
+		p_callback(*component);
+	}
+}
+
+const std::vector<std::shared_ptr<WpCore::ECS::Components::AComponent>>& WpCore::ECS::Actor::GetComponents() const
+{
+	return m_components;
+}
+
+bool WpCore::ECS::Actor::OwnsComponent(const Components::AComponent& p_component) const
+{
+	return std::any_of(m_components.begin(), m_components.end(), [&p_component](const std::shared_ptr<Components::AComponent>& p_element)
+	{
+		return p_element.get() == &p_component;
+	});
 }
 
 void WpCore::ECS::Actor::ForEachChildRecursive(const std::function<void(Actor&)>& p_callback)
@@ -619,9 +1112,17 @@ WpCore::ECS::Components::Behaviour & WpCore::ECS::Actor::AddBehaviour(const std:
 
 		if (m_playing && !m_sleeping && IsActive())
 		{
-			newInstance.OnAwake();
-			newInstance.OnEnable();
-			newInstance.OnStart();
+			if (IsDispatching())
+			{
+				/* Same as a component added from inside a callback: it exists and can be used,
+				 * but it enters its lifecycle when the dispatch ends */
+				m_pendingBehaviourWake.push_back(p_name);
+			}
+			else
+			{
+				/* OnAwake -> OnEnable -> OnStart, each of them at most once */
+				newInstance.NotifyEnabled();
+			}
 		}
 	}
 
@@ -649,10 +1150,39 @@ bool WpCore::ECS::Actor::RemoveBehaviour(Components::Behaviour& p_behaviour)
 
 bool WpCore::ECS::Actor::RemoveBehaviour(const std::string & p_name)
 {
+	if (m_dispatchDepth > 0)
+	{
+		/* Same reason as RemoveComponent: the behaviour list is being walked. The name is
+		 * queued, the behaviour stops receiving callbacks immediately and the removal
+		 * (OnDisable, OnDestroy, script release) runs when the dispatch ends. */
+		if (!GetBehaviour(p_name))
+		{
+			return false;
+		}
+
+		if (std::find(m_pendingBehaviourRemoval.begin(), m_pendingBehaviourRemoval.end(), p_name) == m_pendingBehaviourRemoval.end())
+		{
+			m_pendingBehaviourRemoval.push_back(p_name);
+		}
+
+		return true;
+	}
+
+	return RemoveBehaviourNow(p_name);
+}
+
+bool WpCore::ECS::Actor::RemoveBehaviourNow(const std::string & p_name)
+{
 	Components::Behaviour* found = GetBehaviour(p_name);
 	if (found)
 	{
 		const std::string nameCopy = p_name;
+
+		/* A behaviour is a component: it leaves its lifecycle (OnDisable, then
+		 * OnDestroy) before it disappears. Without this a removed behaviour kept its
+		 * script loaded until the destructor of the map entry ran. */
+		found->NotifyDestroyed();
+
 		BehaviourRemovedEvent.Invoke(*found);
 		m_behaviours.erase(p_name);
 		auto it = std::find(m_behavioursOrder.begin(), m_behavioursOrder.end(), nameCopy);
@@ -668,28 +1198,62 @@ bool WpCore::ECS::Actor::RemoveBehaviour(const std::string & p_name)
 
 bool WpCore::ECS::Actor::RenameBehaviour(const std::string& p_previousName, const std::string& p_newName)
 {
+	if (p_previousName == p_newName)
+	{
+		return true;
+	}
+
+	if (p_newName.empty())
+	{
+		WPLOG_WARNING("Actor \"" + m_name + "\": a behaviour cannot be renamed to an empty name.");
+		return false;
+	}
+
+	if (m_behaviours.find(p_newName) != m_behaviours.end())
+	{
+		/* Two behaviours with the same name would collide in the map: one of them would
+		 * be destroyed and the order list would end with the name twice */
+		WPLOG_WARNING("Actor \"" + m_name + "\": a behaviour named \"" + p_newName + "\" already exists.");
+		return false;
+	}
+
 	auto orderIt = std::find(m_behavioursOrder.begin(), m_behavioursOrder.end(), p_previousName);
 	if (orderIt == m_behavioursOrder.end())
+	{
 		return false;
+	}
 
-	Components::Behaviour* found = GetBehaviour(p_previousName);
-	if (!found)
+	Components::Behaviour* previous = GetBehaviour(p_previousName);
+	if (!previous)
+	{
 		return false;
+	}
 
-	BehaviourRemovedEvent.Invoke(*found);
+	/* A behaviour name is the path of its script, and the script engine keys its
+	 * behaviours by it (Behaviour::Behaviour registers itself, ~Behaviour unregisters):
+	 * renaming therefore has to build a new Behaviour so the new script is compiled and
+	 * the old one is released, it is not a cosmetic label change. What the old code got
+	 * wrong was only the bookkeeping around it, handled above: renaming onto an existing
+	 * name used to silently destroy one of the two and leave the order list with the name
+	 * twice. What must survive the recreation is the lifecycle: the new instance enters it
+	 * through the same transition as any other component. */
+	BehaviourRemovedEvent.Invoke(*previous);
 	m_behaviours.erase(p_previousName);
 
 	*orderIt = p_newName;
 
+	/* Built in place instead of through AddBehaviour: the name is already in the order
+	 * list (same position), which is exactly what the rename must preserve */
 	m_behaviours.try_emplace(p_newName, *this, p_newName);
+
 	Components::Behaviour& newInstance = m_behaviours.at(p_newName);
 	BehaviourAddedEvent.Invoke(newInstance);
+
 	if (m_playing && !m_sleeping && IsActive())
 	{
-		newInstance.OnAwake();
-		newInstance.OnEnable();
-		newInstance.OnStart();
+		newInstance.NotifyEnabled();
 	}
+
 	return true;
 }
 
@@ -739,6 +1303,10 @@ void WpCore::ECS::Actor::OnSerialize(tinyxml2::XMLDocument & p_doc, tinyxml2::XM
 		/* Component type */
 		WpCore::Helpers::Serializer::SerializeString(p_doc, componentNode, "type", component->GetTypeName());
 
+		/* Enabled state: a component disabled in the editor has to still be disabled
+		 * after the scene is saved and loaded again */
+		WpCore::Helpers::Serializer::SerializeBoolean(p_doc, componentNode, "enabled", component->IsEnabled());
+
 		/* Data node (Will be passed to the component) */
 		tinyxml2::XMLElement* data = p_doc.NewElement("data");
 		componentNode->InsertEndChild(data);
@@ -778,7 +1346,16 @@ void WpCore::ECS::Actor::OnDeserialize(tinyxml2::XMLDocument & p_doc, tinyxml2::
 	WpCore::Helpers::Serializer::DeserializeString(p_doc, p_actorsRoot, "tag", m_tag);
 	WpCore::Helpers::Serializer::DeserializeBoolean(p_doc, p_actorsRoot, "active", m_active);
 	WpCore::Helpers::Serializer::DeserializeInt64(p_doc, p_actorsRoot, "id", m_actorID);
-	WpCore::Helpers::Serializer::DeserializeUInt64(p_doc, p_actorsRoot, "guid", m_guid);
+	uint64_t deserializedGUID = m_guid;
+	WpCore::Helpers::Serializer::DeserializeUInt64(p_doc, p_actorsRoot, "guid", deserializedGUID);
+
+	/* Through SetGUID: the scene index that resolves actors by GUID has to know that a
+	 * fresh actor just received the GUID stored in the file. A scene that does not carry
+	 * one (0) keeps the GUID the actor was created with instead of losing its identity. */
+	if (deserializedGUID != 0)
+	{
+		SetGUID(deserializedGUID);
+	}
 	std::string prefabSource;
 	WpCore::Helpers::Serializer::DeserializeString(p_doc, p_actorsRoot, "prefab_source", prefabSource);
 	SetPrefabSource(prefabSource);
@@ -834,6 +1411,12 @@ void WpCore::ECS::Actor::OnDeserialize(tinyxml2::XMLDocument & p_doc, tinyxml2::
 				{
 					component->OnDeserialize(p_doc, const_cast<tinyxml2::XMLElement*>(data));
 				}
+
+				/* Scenes saved before the flag existed keep the component enabled: the
+				 * out-parameter overload only writes when the node is present */
+				bool enabled = component->IsEnabled();
+				WpCore::Helpers::Serializer::DeserializeBoolean(p_doc, currentComponent, "enabled", enabled);
+				component->m_enabled = enabled;
 			}
 		}
 	}

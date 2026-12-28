@@ -267,7 +267,14 @@ WpRendering::Data::Material::MaterialProgramState& WpRendering::Data::Material::
 
 		for (uint32_t i = 0; i < 2; ++i)
 		{
-			state.uniformBuffers[i].Allocate(state.uboSize);
+			/* Per-frame slot buffer, written on every Bind: host-visible, and only
+			 * usable as a uniform buffer (the material set writes it as UBO) */
+			state.uniformBuffers[i].Allocate(
+				state.uboSize,
+				Types::EAccessSpecifier::DYNAMIC_DRAW,
+				Types::EBufferMemory::HOST_VISIBLE,
+				VK_BUFFER_USAGE_UNIFORM_BUFFER_BIT | VK_BUFFER_USAGE_TRANSFER_DST_BIT
+			);
 
 			if (p_program.GetMaterialSetLayout() != VK_NULL_HANDLE)
 			{

@@ -29,6 +29,10 @@
 #include <WpPhysics/Entities/PhysicalObject.h>
 
 #include <WpWindowing/Cursor/ECursorShape.h>
+#include <WpWindowing/Inputs/EGamepadAxis.h>
+#include <WpWindowing/Inputs/EGamepadButton.h>
+#include <WpWindowing/Inputs/InputActionMap.h>
+#include <WpWindowing/Inputs/InputBinding.h>
 #include <WpWindowing/Inputs/InputManager.h>
 
 #include <sol/sol.hpp>
@@ -237,12 +241,52 @@ void BindLuaGlobal(sol::state& p_luaState)
 		{"VRESIZE",		Cursor::ECursorShape::VRESIZE}
 	});
 
+	p_luaState.new_enum<EGamepadButton>("GamepadButton", {
+		{"SOUTH",			EGamepadButton::SOUTH},
+		{"EAST",			EGamepadButton::EAST},
+		{"WEST",			EGamepadButton::WEST},
+		{"NORTH",			EGamepadButton::NORTH},
+		{"BACK",			EGamepadButton::BACK},
+		{"GUIDE",			EGamepadButton::GUIDE},
+		{"START",			EGamepadButton::START},
+		{"LEFT_STICK",		EGamepadButton::LEFT_STICK},
+		{"RIGHT_STICK",		EGamepadButton::RIGHT_STICK},
+		{"LEFT_SHOULDER",	EGamepadButton::LEFT_SHOULDER},
+		{"RIGHT_SHOULDER",	EGamepadButton::RIGHT_SHOULDER},
+		{"DPAD_UP",			EGamepadButton::DPAD_UP},
+		{"DPAD_DOWN",		EGamepadButton::DPAD_DOWN},
+		{"DPAD_LEFT",		EGamepadButton::DPAD_LEFT},
+		{"DPAD_RIGHT",		EGamepadButton::DPAD_RIGHT},
+		{"MISC1",			EGamepadButton::MISC1},
+		{"RIGHT_PADDLE_1",	EGamepadButton::RIGHT_PADDLE_1},
+		{"LEFT_PADDLE_1",	EGamepadButton::LEFT_PADDLE_1},
+		{"RIGHT_PADDLE_2",	EGamepadButton::RIGHT_PADDLE_2},
+		{"LEFT_PADDLE_2",	EGamepadButton::LEFT_PADDLE_2},
+		{"TOUCHPAD",		EGamepadButton::TOUCHPAD}
+	});
+
+	p_luaState.new_enum<EGamepadAxis>("GamepadAxis", {
+		{"LEFT_X",			EGamepadAxis::LEFT_X},
+		{"LEFT_Y",			EGamepadAxis::LEFT_Y},
+		{"RIGHT_X",			EGamepadAxis::RIGHT_X},
+		{"RIGHT_Y",			EGamepadAxis::RIGHT_Y},
+		{"LEFT_TRIGGER",		EGamepadAxis::LEFT_TRIGGER},
+		{"RIGHT_TRIGGER",	EGamepadAxis::RIGHT_TRIGGER}
+	});
+
 	p_luaState.create_named_table("Debug",
 		"Log", [](const std::string& p_message) { WPLOG(p_message); },
 		"LogInfo", [](const std::string& p_message) { WPLOG_INFO(p_message); },
 		"LogWarning", [](const std::string& p_message) { WPLOG_WARNING(p_message); },
 		"LogError", [](const std::string& p_message) { WPLOG_ERROR(p_message); }
 	);
+
+	/* The action map is optional (it is provided by the editor/game contexts): the
+	 * action helpers degrade to "no action" instead of failing when it is absent */
+	const auto getActionMap = []() -> InputActionMap*
+	{
+		return WpCore::Global::ServiceLocator::TryGet<InputActionMap>();
+	};
 
 	p_luaState.create_named_table("Inputs",
 		"GetKeyDown", [](EKey p_key) { return WPSERVICE(InputManager).IsKeyPressed(p_key); },
@@ -257,9 +301,116 @@ void BindLuaGlobal(sol::state& p_luaState)
 			const auto scroll = WPSERVICE(InputManager).GetMouseScroll();
 			return FVector2(static_cast<float>(scroll.first), static_cast<float>(scroll.second));
 		},
+		/* Touch: the position is normalized to the window (0..1 on both axes),
+		 * exactly like SDL reports it. Multiply by Inputs.GetViewportSize() to get
+		 * pixels. Fingers are addressed by index (0..GetTouchCount()-1), which is
+		 * what a script iterating over the active touches needs; the raw finger ids
+		 * stay in C++ (Inputs.IsFingerPressed/GetTouch) */
+		"IsTouchAvailable", []() { return WPSERVICE(InputManager).IsTouchAvailable(); },
+		"GetTouchCount", []() { return WPSERVICE(InputManager).GetActiveTouchCount(); },
+		"GetTouchPos", [](int p_index) {
+			const auto touches = WPSERVICE(InputManager).GetActiveTouches();
+			if (p_index < 0 || static_cast<size_t>(p_index) >= touches.size())
+				return FVector2(0.0f, 0.0f);
+			const auto& touch = touches[static_cast<size_t>(p_index)];
+			return FVector2(touch.x, touch.y);
+		},
+		"GetTouchDelta", [](int p_index) {
+			const auto touches = WPSERVICE(InputManager).GetActiveTouches();
+			if (p_index < 0 || static_cast<size_t>(p_index) >= touches.size())
+				return FVector2(0.0f, 0.0f);
+			const auto& touch = touches[static_cast<size_t>(p_index)];
+			return FVector2(touch.dx, touch.dy);
+		},
+		"GetTouchPressure", [](int p_index) {
+			const auto touches = WPSERVICE(InputManager).GetActiveTouches();
+			if (p_index < 0 || static_cast<size_t>(p_index) >= touches.size())
+				return 0.0f;
+			return touches[static_cast<size_t>(p_index)].pressure;
+		},
 		"LockMouse", []() { return WPSERVICE(Window).SetCursorMode(Cursor::ECursorMode::DISABLED); },
 		"UnlockMouse", []() { return WPSERVICE(Window).SetCursorMode(Cursor::ECursorMode::NORMAL); },
-		"SetCursorShape", [](Cursor::ECursorShape p_shape) { WPSERVICE(Window).SetCursorShape(p_shape); }
+		"SetCursorShape", [](Cursor::ECursorShape p_shape) { WPSERVICE(Window).SetCursorShape(p_shape); },
+		"IsGamepadConnected", []() { return WPSERVICE(InputManager).IsGamepadConnected(); },
+		"GetGamepadCount", []() { return WPSERVICE(InputManager).GetGamepadCount(); },
+		"GetGamepadName", []() { return WPSERVICE(InputManager).GetGamepadName(); },
+		"GetGamepadButton", [](EGamepadButton p_button) { return WPSERVICE(InputManager).GetGamepadButtonState(p_button); },
+		"GetGamepadButtonDown", [](EGamepadButton p_button) { return WPSERVICE(InputManager).IsGamepadButtonPressed(p_button); },
+		"GetGamepadButtonUp", [](EGamepadButton p_button) { return WPSERVICE(InputManager).IsGamepadButtonReleased(p_button); },
+		"GetGamepadAxis", [](EGamepadAxis p_axis) { return WPSERVICE(InputManager).GetGamepadAxisValue(p_axis); },
+		"SetGamepadVibration", [](float p_lowFrequency, float p_highFrequency, int p_durationMs) {
+			return WPSERVICE(InputManager).SetGamepadVibration(
+				p_lowFrequency,
+				p_highFrequency,
+				p_durationMs < 0 ? 0u : static_cast<uint32_t>(p_durationMs)
+			);
+		},
+		/* The input map can be read/written from a script, which is what a mod or a
+		 * settings screen needs; the format is documented in InputMapFormat */
+		"LoadInputMap", [getActionMap](const std::string& p_path) {
+			auto* actionMap = getActionMap();
+			if (!actionMap)
+				return false;
+
+			const auto report = actionMap->LoadFromFile(p_path);
+
+			for (const auto& issue : report.issues)
+				WPLOG_WARNING("Input map " + p_path + ": " + issue);
+
+			return report.success;
+		},
+		"SaveInputMap", [getActionMap](const std::string& p_path) {
+			auto* actionMap = getActionMap();
+			return actionMap != nullptr && actionMap->SaveToFile(p_path);
+		},
+		"GetActions", [getActionMap]() {
+			auto* actionMap = getActionMap();
+			return actionMap ? actionMap->GetActions() : std::vector<std::string>{};
+		},
+		"BindKeyAction", [getActionMap](const std::string& p_action, EKey p_key) {
+			if (auto* actionMap = getActionMap())
+				actionMap->Bind(p_action, InputBinding::Key(p_key));
+		},
+		"BindMouseAction", [getActionMap](const std::string& p_action, EMouseButton p_button) {
+			if (auto* actionMap = getActionMap())
+				actionMap->Bind(p_action, InputBinding::MouseButton(p_button));
+		},
+		"BindGamepadButtonAction", [getActionMap](const std::string& p_action, EGamepadButton p_button) {
+			if (auto* actionMap = getActionMap())
+				actionMap->Bind(p_action, InputBinding::GamepadButton(p_button));
+		},
+		"BindGamepadAxisAction", sol::overload(
+			[getActionMap](const std::string& p_action, EGamepadAxis p_axis) {
+				if (auto* actionMap = getActionMap())
+					actionMap->Bind(p_action, InputBinding::GamepadAxis(p_axis));
+			},
+			[getActionMap](const std::string& p_action, EGamepadAxis p_axis, float p_direction) {
+				if (auto* actionMap = getActionMap())
+					actionMap->Bind(p_action, InputBinding::GamepadAxis(p_axis, p_direction));
+			},
+			[getActionMap](const std::string& p_action, EGamepadAxis p_axis, float p_direction, float p_threshold) {
+				if (auto* actionMap = getActionMap())
+					actionMap->Bind(p_action, InputBinding::GamepadAxis(p_axis, p_direction, p_threshold));
+			}
+		),
+		"UnbindAction", [getActionMap](const std::string& p_action) {
+			return getActionMap() ? getActionMap()->UnbindAll(p_action) : false;
+		},
+		"IsActionBound", [getActionMap](const std::string& p_action) {
+			return getActionMap() ? getActionMap()->IsBound(p_action) : false;
+		},
+		"GetActionDown", [getActionMap](const std::string& p_action) {
+			return getActionMap() ? getActionMap()->IsActionDown(p_action) : false;
+		},
+		"GetActionPressed", [getActionMap](const std::string& p_action) {
+			return getActionMap() ? getActionMap()->IsActionPressed(p_action) : false;
+		},
+		"GetActionReleased", [getActionMap](const std::string& p_action) {
+			return getActionMap() ? getActionMap()->IsActionReleased(p_action) : false;
+		},
+		"GetActionValue", [getActionMap](const std::string& p_action) {
+			return getActionMap() ? getActionMap()->GetActionValue(p_action) : 0.0f;
+		}
 	);
 
 	p_luaState.create_named_table("Scenes",

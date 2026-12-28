@@ -58,4 +58,24 @@ namespace WpRendering::Features
 		uint32_t m_bufferBindingPoint;
 		std::unique_ptr<Graphics::Buffer> m_lightBuffer;
 	};
+
+	/**
+	* Returns the light that owns the shadow map of the current frame, or an empty
+	* optional when no light casts shadows.
+	*
+	* There is a single shadow map for the whole frame: the shadow pass renders one
+	* light into it, the shadow feature hands that same light's texture and
+	* light-space matrix to the receiving materials, and the light SSBO tells the
+	* shader which light is allowed to read it. Those three have to describe the
+	* same light, so the choice is made here, once, and every one of them asks for
+	* it instead of re-deriving a rule of its own (which is how the map used to end
+	* up containing one light's depth while being sampled with another light's
+	* matrix).
+	*
+	* The first light with castShadows set wins, in the order the lights are uploaded
+	* in, so the answer does not depend on which feature asks first. Directional and
+	* spot lights can own it (a spot light renders its cone through a perspective
+	* projection); point lights cannot, because they would need a cube map.
+	*/
+	WpTools::Utils::OptRef<WpRendering::Entities::Light> FindShadowMapOwner(const LightingRenderFeature::LightSet& p_lights);
 }

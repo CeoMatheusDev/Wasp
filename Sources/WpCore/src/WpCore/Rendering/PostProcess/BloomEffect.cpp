@@ -78,7 +78,6 @@ WpCore::Rendering::PostProcess::BloomEffect::BloomEffect(WpRendering::Core::Comp
 	m_downsamplingMaterial.SetShader(shaderManager[":Shaders\\PostProcess\\BloomDownsampling.wpfx"]);
 	m_upsamplingMaterial.SetShader(shaderManager[":Shaders\\PostProcess\\BloomUpsampling.wpfx"]);
 	m_bloomMaterial.SetShader(shaderManager[":Shaders\\PostProcess\\Bloom.wpfx"]);
-	m_blitMaterial.SetShader(shaderManager[":Shaders\\PostProcess\\Blit.wpfx"]);
 
 	// Since we want to use blending during the upsampling pass, we need to set up the material
 	// manually. The EBlitFlag::USE_MATERIAL_STATE_MASK will be used to enforce these settings.
@@ -132,6 +131,12 @@ void WpCore::Rendering::PostProcess::BloomEffect::Draw(
 
 	const auto passCount = std::min(preferredPassCount, maxPassCount);
 
+	/* The output buffer is the target of the last upsampling pass, and that pass
+	 * does not resize its destination (the mip sizes are explicit), so it has to
+	 * be sized here - it used to be resized by the full-resolution copy that the
+	 * effect no longer does. */
+	m_bloomOutputBuffer.Resize(refX, refY);
+
 	std::vector<BloomPass> bloomMips;
 	bloomMips.reserve(passCount);
 
@@ -146,9 +151,12 @@ void WpCore::Rendering::PostProcess::BloomEffect::Draw(
 		bloomMips.emplace_back(width, height, target);
 	}
 
-	// First we want to copy the input image to another buffer to avoid modifying the original image.
-	// This could also be made into a filtering pass, so we can exclude low luminance pixels.
-	m_renderer.Blit(p_pso, p_src, m_bloomOutputBuffer, m_blitMaterial);
+	/* The downsampling reads the source directly: the effect never writes to it,
+	 * and skipping the full-resolution copy saves one blit per frame. The
+	 * bright-pass threshold is applied by the first downsample (BRIGHT_PASS),
+	 * so the blur only ever carries the bright pixels. */
+	m_downsamplingMaterial.SetProperty("_Threshold", bloomSettings.threshold, true);
+	m_downsamplingMaterial.SetProperty("_SoftKnee", bloomSettings.softKnee, true);
 
 	auto downsamplingPass = [&](
 		WpRendering::Graphics::Framebuffer& p_src,
@@ -159,9 +167,11 @@ void WpCore::Rendering::PostProcess::BloomEffect::Draw(
 		m_renderer.Blit(p_pso, p_src, p_dst, m_downsamplingMaterial, DEFAULT & ~RESIZE_DST_TO_MATCH_SRC);
 	};
 
-	// First downsample pass, using karis average filter
-	m_downsamplingMaterial.SetFeatures({ "KARIS_AVERAGE" });
-	downsamplingPass(m_bloomOutputBuffer, bloomMips[0].target, {
+	// First downsample pass: bright-pass + karis average (the karis average
+	// weights each 2x2 block by luminance, which is what kills the fireflies the
+	// bright-pass would otherwise amplify)
+	m_downsamplingMaterial.SetFeatures({ "KARIS_AVERAGE", "BRIGHT_PASS" });
+	downsamplingPass(p_src, bloomMips[0].target, {
 		static_cast<float>(refX),
 		static_cast<float>(refY)
 	});
@@ -202,9 +212,16 @@ void WpCore::Rendering::PostProcess::BloomEffect::Draw(
 		upsamplingPass(bloomMips[i].target, bloomMips[i - 1].target);
 	}
 
+	/* The last upsample produces the glow itself, so it must replace the
+	 * content of the output buffer instead of accumulating on it: there is no
+	 * full-resolution copy filling it anymore, and blending would add the
+	 * leftover of the previous frame (a feedback loop). */
+	m_upsamplingMaterial.SetBlendable(false);
 	upsamplingPass(bloomMips[0].target, m_bloomOutputBuffer);
+	m_upsamplingMaterial.SetBlendable(true);
 
-	// Final pass, interpolate bloom result with the input image
+	// Final pass, add the blurred bright pixels on top of the input image
+	// (see Bloom.wpfx: the strength is an additive factor, not a mix factor)
 	const auto bloomTex = m_bloomOutputBuffer.GetAttachment<WpRendering::Graphics::Texture>(WpRendering::Types::EFramebufferAttachment::COLOR);
 	m_bloomMaterial.SetProperty("_BloomTexture", bloomTex);
 	m_bloomMaterial.SetProperty("_BloomStrength", std::min(bloomSettings.intensity * 0.04f, 1.0f));

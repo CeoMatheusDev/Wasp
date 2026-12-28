@@ -13,16 +13,22 @@
 
 #include <WpRendering/Data/BufferMemoryRange.h>
 #include <WpRendering/Types/EAccessSpecifier.h>
+#include <WpRendering/Types/EBufferMemory.h>
 #include <WpRendering/Types/EBufferType.h>
+#include <WpRendering/Types/MemoryAllocation.h>
 
 namespace WpRendering::Graphics
 {
 	/**
 	* Represents a buffer, used to store data on the GPU.
 	* @note Vulkan-backed replacement for the former Graphics::Buffer (OpenGL).
-	* Buffers are host-visible and host-coherent: Upload() is a memcpy into
-	* mapped memory, safe because the driver synchronizes frames (see
-	* WpRendering::Context::Driver::OnFrameCompleted).
+	* The memory domain is chosen at allocation time (see Types::EBufferMemory):
+	* HOST_VISIBLE buffers are host-coherent and mapped for their whole
+	* lifetime, so Upload() is a memcpy into mapped memory (safe because the
+	* driver synchronizes frames); DEVICE_LOCAL buffers live in VRAM and
+	* Upload() copies through a staging buffer (see
+	* WpRendering::Context::Driver::UploadToDeviceLocalBuffer), which is meant
+	* for data uploaded once, such as mesh geometry.
 	* Binding a buffer as UNIFORM/SHADER_STORAGE with an index registers it
 	* in the driver's global descriptor set (set = 1).
 	*/
@@ -47,13 +53,24 @@ namespace WpRendering::Graphics
 		/**
 		* Allocates memory for the buffer (re-allocates if already allocated)
 		* @param p_size
-		* @param p_usage
+		* @param p_usage (Access hint; kept from the OpenGL era and still unused)
+		* @param p_memory (Where the buffer lives; see Types::EBufferMemory)
+		* @param p_vkUsage (Vulkan usage flags; 0 lets the hint choose the legacy
+		* "every usage" set, callers that know what they need should pass it)
 		* @return The size of the allocated memory in bytes
 		*/
-		uint64_t Allocate(uint64_t p_size, Types::EAccessSpecifier p_usage = Types::EAccessSpecifier::STATIC_DRAW);
+		uint64_t Allocate(
+			uint64_t p_size,
+			Types::EAccessSpecifier p_usage = Types::EAccessSpecifier::STATIC_DRAW,
+			Types::EBufferMemory p_memory = Types::EBufferMemory::HOST_VISIBLE,
+			VkBufferUsageFlags p_vkUsage = 0
+		);
 
 		/**
 		* Uploads data to the buffer
+		* @note Host-visible buffers take a memcpy; device-local buffers copy
+		* through a staging buffer, so they should only be written when the
+		* contents really change (the whole upload is a GPU copy per call)
 		* @param p_data
 		* @param p_range
 		*/
@@ -73,6 +90,12 @@ namespace WpRendering::Graphics
 		* Returns the size of the allocated buffer in bytes
 		*/
 		uint64_t GetSize() const;
+
+		/**
+		* Returns the memory domain requested at allocation time (Host-visible
+		* when the buffer was never allocated)
+		*/
+		Types::EBufferMemory GetMemory() const;
 
 		/**
 		* Binds the buffer as a global shader resource
@@ -101,9 +124,12 @@ namespace WpRendering::Graphics
 
 	private:
 		VkBuffer m_buffer = VK_NULL_HANDLE;
-		VkDeviceMemory m_memory = VK_NULL_HANDLE;
-		void* m_mapped = nullptr;
+		/* Range of a block shared with other buffers (see
+		 * Context::DeviceMemoryPool); m_allocation.mapped is where Upload()
+		 * writes for host-visible buffers */
+		Types::MemoryAllocation m_allocation;
 		uint64_t m_allocatedBytes = 0;
+		Types::EBufferMemory m_memoryDomain = Types::EBufferMemory::HOST_VISIBLE;
 		std::optional<Types::EBufferType> m_boundAs = std::nullopt;
 		std::optional<uint32_t> m_bindIndex = std::nullopt;
 	};

@@ -45,6 +45,10 @@ namespace WpRendering::Entities
 
 		/**
 		* Generate and cache light space matrix for the light
+		* @note Directional lights get an orthographic camera covering shadowAreaSize
+		* around the view camera (optionally following and snapping to the texel grid);
+		* spot lights get a perspective camera covering the cone, from the light
+		* position, up to the light's effect range
 		*/
 		void PrepareForShadowRendering(const WpRendering::Data::FrameDescriptor& p_frameDescriptor);
 
@@ -55,8 +59,13 @@ namespace WpRendering::Entities
 
 		/**
 		* Generate the light matrix, ready to send to the GPU
+		* @param p_ownsShadowMap Tells whether this light owns the (single) shadow map
+		* of the frame. The "has shadow" flag packed for the shader is
+		* castShadows && p_ownsShadowMap: a light may be flagged as a caster and still
+		* not own the map, and it must not sample a map that was rendered from another
+		* light's point of view. Set to true by callers that never share a shadow map.
 		*/
-		WpMaths::FMatrix4 GenerateMatrix() const;
+		WpMaths::FMatrix4 GenerateMatrix(bool p_ownsShadowMap = true) const;
 
 		/**
 		* Calculate the light effect range from the quadratic falloff equation

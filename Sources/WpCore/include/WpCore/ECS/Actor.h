@@ -108,6 +108,16 @@ namespace WpCore::ECS
 		uint64_t GetGUID() const;
 
 		/**
+		* Returns a counter that is incremented every time any actor GUID is assigned.
+		*
+		* GUIDs are not immutable in practice: deserialization and duplication assign them
+		* after the actor exists. Anything that indexes actors by GUID (Scene, asset
+		* references) can compare this value with the one it built its index with instead of
+		* being notified by every path that writes a GUID.
+		*/
+		static uint64_t GetGUIDGeneration();
+
+		/**
 		* Defines the prefab source path for this actor.
 		* An empty path means this actor is not linked to a prefab source.
 		* @param p_prefabSource
@@ -415,6 +425,25 @@ namespace WpCore::ECS
 		size_t GetComponentCount() const;
 
 		/**
+		* Applies the structural changes (components and behaviours added or removed) that
+		* were requested while this actor was dispatching a callback.
+		*
+		* Removing a component from inside a callback (OnUpdate, a collision, OnEnable) is a
+		* normal thing for a script to do, but doing it immediately would destroy the object
+		* the dispatch is walking over. Those calls are queued instead: the component keeps
+		* living (and stops receiving callbacks) until the outermost dispatch of this actor
+		* ends, and this method applies the queue at that point. It is called automatically;
+		* calling it from outside a dispatch is harmless and does nothing.
+		*/
+		void FlushPendingChanges();
+
+		/**
+		* Returns true while this actor is dispatching a callback to its components or
+		* behaviours (inside that window removals are queued, not applied)
+		*/
+		bool IsDispatching() const;
+
+		/**
 		* Calls the given callback for every component of this actor
 		* @param p_callback
 		*/
@@ -435,14 +464,33 @@ namespace WpCore::ECS
 
 		/**
 		* Try to get the given component (Returns nullptr on failure)
+		* @note Deliberately returns a mutable pointer from a const actor: the actor's
+		* constness describes the actor's own state (transform, name, GUID), not the state of
+		* the components it owns, and systems routinely receive a const actor and still tick
+		* its components. Read only access is expressed by the component type, not by this
+		* pointer.
 		*/
 		template<typename T>
 		T* GetComponent() const;
 
 		/**
 		* Returns a reference to the vector of components
+		* @note Prefer the const overload (or ForEachComponent) for read only access: the
+		* mutable one lets any caller reorder or drop components behind the actor's back,
+		* skipping the lifecycle (OnDestroy, ComponentRemovedEvent) of what it removes
 		*/
 		std::vector<std::shared_ptr<Components::AComponent>>& GetComponents();
+
+		/**
+		* Returns a const reference to the vector of components
+		*/
+		const std::vector<std::shared_ptr<Components::AComponent>>& GetComponents() const;
+
+		/**
+		* Returns true if the actor has (at least) one component of the given type
+		*/
+		template<typename T>
+		bool HasComponent() const;
 
 		/**
 		* Add a behaviour to the actor
@@ -505,6 +553,46 @@ namespace WpCore::ECS
 		void RecursiveActiveUpdate();
 		void RecursiveWasActiveUpdate();
 
+		/**
+		* Returns the list of behaviours to dispatch a callback to, in the same order as
+		* serialization (m_behavioursOrder) instead of the hash order of the map.
+		* The list is taken by pointer and returned by value: a callback is allowed to add
+		* or remove behaviours (or to re-enter the actor lifecycle), which would invalidate
+		* both an iterator into the map and a shared buffer.
+		*/
+		std::vector<Components::Behaviour*> BehaviourDispatchList(bool p_onlyAwaked);
+
+		/**
+		* Returns true if the given component is owned by this actor
+		* @param p_component
+		*/
+		bool OwnsComponent(const Components::AComponent& p_component) const;
+
+		/**
+		* Raises the dispatch depth for its lifetime and applies the pending removals when
+		* the outermost dispatch ends. Nested dispatches (a behaviour calling OnEnable on
+		* its own actor, for example) only apply them once, at the end of the last one.
+		*/
+		class DispatchScope
+		{
+		public:
+			explicit DispatchScope(Actor& p_actor);
+			~DispatchScope();
+
+			DispatchScope(const DispatchScope&) = delete;
+			DispatchScope& operator=(const DispatchScope&) = delete;
+
+		private:
+			Actor& m_actor;
+		};
+
+		/**
+		* Removal paths used by FlushPendingChanges: they apply the removal directly,
+		* without going through the queue again
+		*/
+		bool RemoveComponentNow(Components::AComponent& p_component);
+		bool RemoveBehaviourNow(const std::string& p_name);
+
 	public:
 		/* Some events that are triggered when an action occur on the actor instance */
 		WpTools::Eventing::Event<Components::AComponent&>	ComponentAddedEvent;
@@ -547,6 +635,13 @@ namespace WpCore::ECS
 		std::vector<std::shared_ptr<Components::AComponent>> m_components;
 		std::unordered_map<std::string, Components::Behaviour> m_behaviours;
 		std::vector<std::string> m_behavioursOrder;
+
+		/* Deferred structural changes (see FlushPendingChanges) */
+		uint32_t m_dispatchDepth = 0;
+		std::vector<std::shared_ptr<Components::AComponent>> m_pendingComponentRemoval;
+		std::vector<std::string> m_pendingBehaviourRemoval;
+		std::vector<std::shared_ptr<Components::AComponent>> m_pendingComponentWake;
+		std::vector<std::string> m_pendingBehaviourWake;
 
 	public:
 		Components::CTransform& transform;

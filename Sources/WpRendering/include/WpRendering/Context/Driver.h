@@ -23,7 +23,9 @@
 #include <WpRendering/Graphics/VertexArray.h>
 #include <WpRendering/Resources/IMesh.h>
 #include <WpRendering/Settings/DriverSettings.h>
+#include <WpRendering/Types/EMemoryKind.h>
 #include <WpRendering/Types/EPrimitiveMode.h>
+#include <WpRendering/Types/MemoryAllocation.h>
 
 namespace WpRendering::Graphics
 {
@@ -35,6 +37,8 @@ namespace WpRendering::Graphics
 
 namespace WpRendering::Context
 {
+	class DeviceMemoryPool;
+
 	/**
 	* Handles the lifecycle of the underlying graphics context
 	* @note Vulkan implementation (replaces the former OpenGL/BareGL driver).
@@ -138,6 +142,26 @@ namespace WpRendering::Context
 		std::string_view GetHardware() const;
 
 		/**
+		* Writes the pipeline cache to the file configured in
+		* DriverSettings::pipelineCachePath
+		* @note The destructor calls it automatically after awaiting the device,
+		* so this overload is only needed to persist the cache earlier (for
+		* example once a level load has compiled many pipelines). Writing it is
+		* what makes the next run skip that compilation. Does nothing (returns
+		* false) when no path was configured or when vkGetPipelineCacheData
+		* fails.
+		* @return true when the file was written
+		*/
+		bool SavePipelineCache() const;
+
+		/**
+		* Writes the pipeline cache to the given file (parent folders are created)
+		* @param p_filePath
+		* @return true when the file was written
+		*/
+		bool SavePipelineCache(const std::string& p_filePath) const;
+
+		/**
 		* Returns the current graphics API version
 		*/
 		std::string_view GetVersion() const;
@@ -162,7 +186,27 @@ namespace WpRendering::Context
 		VkExtent2D GetSwapchainExtent() const;
 		uint32_t GetSwapchainImageCount() const;
 		uint32_t GetCurrentFrameIndex() const;
+
+		/**
+		* Returns true when the device exposes and was created with the
+		* samplerAnisotropy feature
+		*/
+		bool IsAnisotropicFilteringAvailable() const;
+
+		/**
+		* Returns the maximum anisotropy the device accepts (1 when the feature
+		* is not available), the upper bound for TextureDesc::anisotropyLevel
+		*/
+		float GetMaxSamplerAnisotropy() const;
 		bool IsFrameRecording() const;
+
+		/**
+		* Returns the command buffer of the frame being recorded
+		* @note Unlike GetCommandBuffer() it never begins a frame: it is what the
+		* GPU profiling zones need, and they must not have that side effect
+		* @return VK_NULL_HANDLE when no frame is being recorded
+		*/
+		VkCommandBuffer GetRecordingCommandBuffer() const;
 
 		/**
 		* Returns a valid command buffer, beginning the frame lazily if needed.
@@ -243,19 +287,77 @@ namespace WpRendering::Context
 		uint32_t FindMemoryType(uint32_t p_typeFilter, VkMemoryPropertyFlags p_properties) const;
 
 		/**
+		* Reserves device memory for a resource
+		* @note The memory comes from a block shared with other resources (see
+		* DeviceMemoryPool), so bind with the returned offset and release it
+		* through FreeMemory instead of calling vkFreeMemory.
+		* @param p_requirements (From vkGetBufferMemoryRequirements/vkGetImageMemoryRequirements)
+		* @param p_properties
+		* @param p_kind
+		* @param p_alignment (Minimum alignment of the range, on top of the one
+		* in p_requirements; 0 uses only the one the driver asked for)
+		* @return The sub-allocation, invalid when the driver refused a new block
+		*/
+		Types::MemoryAllocation AllocateMemory(
+			const VkMemoryRequirements& p_requirements,
+			VkMemoryPropertyFlags p_properties,
+			Types::EMemoryKind p_kind,
+			VkDeviceSize p_alignment = 0
+		);
+
+		/**
+		* Releases a sub-allocation obtained through AllocateMemory
+		* @param p_allocation
+		*/
+		void FreeMemory(const Types::MemoryAllocation& p_allocation);
+
+		/**
 		* Creates a host-visible buffer (mapped for its whole lifetime)
 		* @param p_size
 		* @param p_usage
 		* @param p_buffer Out buffer handle
-		* @param p_memory Out memory handle
-		* @param p_mapped Out mapped pointer
+		* @param p_allocation Out memory sub-allocation (its @ref
+		* Types::MemoryAllocation::mapped pointer is where the data goes)
 		*/
 		void CreateHostVisibleBuffer(
 			VkDeviceSize p_size,
 			VkBufferUsageFlags p_usage,
 			VkBuffer& p_buffer,
-			VkDeviceMemory& p_memory,
-			void*& p_mapped
+			Types::MemoryAllocation& p_allocation
+		);
+
+		/**
+		* Creates a device-local (VRAM) buffer
+		* @note Device-local memory cannot be mapped: write to it through
+		* UploadToDeviceLocalBuffer, which copies from a staging buffer
+		* @param p_size
+		* @param p_usage (Must contain VK_BUFFER_USAGE_TRANSFER_DST_BIT to be writable)
+		* @param p_buffer Out buffer handle
+		* @param p_allocation Out memory sub-allocation
+		*/
+		void CreateDeviceLocalBuffer(
+			VkDeviceSize p_size,
+			VkBufferUsageFlags p_usage,
+			VkBuffer& p_buffer,
+			Types::MemoryAllocation& p_allocation
+		);
+
+		/**
+		* Copies CPU data into a device-local buffer through a staging buffer,
+		* recording the copy and the barrier that makes it visible
+		* @note Outside a frame the copy is submitted in a one-time command buffer
+		* and waited on. Inside a frame it is recorded into the frame command
+		* buffer, and the staging buffer is retired once that frame is done.
+		* @param p_target (Device-local buffer, created with TRANSFER_DST usage)
+		* @param p_data
+		* @param p_size
+		* @param p_offset
+		*/
+		void UploadToDeviceLocalBuffer(
+			VkBuffer p_target,
+			const void* p_data,
+			VkDeviceSize p_size,
+			VkDeviceSize p_offset = 0
 		);
 
 		/**
@@ -350,6 +452,13 @@ namespace WpRendering::Context
 		bool CreateDescriptorPools();
 		bool CreateGlobalDescriptorSets();
 		void DestroyPipelines();
+		bool CreatePipelineCache();
+		void DestroyPipelineCache();
+		bool CreateMemoryPool();
+		void DestroyMemoryPool();
+		bool CreateGpuProfiler();
+		void DestroyGpuProfiler();
+		VkDeviceSize GetDescriptorAlignment(VkBufferUsageFlags p_usage) const;
 		bool BeginFrameIfNeeded();
 		void RecreateSwapchainIfNeeded();
 		VkPipeline GetOrCreatePipeline(
@@ -376,19 +485,38 @@ namespace WpRendering::Context
 		struct GlobalBinding
 		{
 			VkDescriptorType type = VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER;
-			// Per-slot ring buffers used by UploadGlobalBuffer: each upload
-			// occupies one aligned region, selected through dynamic offsets
+
+			// Per-slot ring buffers used by UploadGlobalBuffer. Uploads are
+			// packed back to back (bump allocator, each one aligned to the
+			// descriptor alignment) and selected through dynamic offsets, so a
+			// frame only pays for the bytes it actually uploads instead of for
+			// a fixed number of regions per slot
 			std::array<VkBuffer, kFramesInFlight> slotBuffers{};
-			std::array<VkDeviceMemory, kFramesInFlight> slotMemories{};
-			std::array<void*, kFramesInFlight> slotMapped{};
-			std::array<VkDeviceSize, kFramesInFlight> slotSizes{}; // total ring size per slot
-			std::array<VkDeviceSize, kFramesInFlight> slotRegionSizes{}; // region size per slot
-			// Dynamic-offset ring state (reset when a frame begins recording)
-			uint32_t nextDynamicIndex = 0;
-			uint32_t dynamicIndex = 0;
+			std::array<Types::MemoryAllocation, kFramesInFlight> slotAllocations{};
+			std::array<VkDeviceSize, kFramesInFlight> slotSizes{}; // bytes reserved per slot
+			std::array<VkDeviceSize, kFramesInFlight> slotCursors{}; // bytes used by the current frame
+			std::array<uint32_t, kFramesInFlight> slotUploads{}; // uploads placed in the current frame
+			// Offset of the most recent upload: what BindDescriptorSets passes
+			// as the dynamic offset of this binding
+			std::array<VkDeviceSize, kFramesInFlight> currentOffsets{};
+			// Window every draw reads through its dynamic offset (biggest
+			// payload of this binding so far, aligned)
+			VkDeviceSize range = 0;
+			// Slot size to allocate next (grows when a frame runs out of room)
+			VkDeviceSize requestedSize = 0;
+			// Growth requested mid-frame, applied when the next frame starts
+			VkDeviceSize requestedRange = 0;
+			// One warning per frame, not one per skipped upload
+			bool exhaustedThisFrame = false;
+
 			// Persistent buffer registered through RegisterGlobalBuffer
 			Graphics::Buffer* persistentBuffer = nullptr;
 		};
+
+		/* Ring helpers (declared here because they take GlobalBinding) */
+		VkDeviceSize GetGlobalBindingAlignment(VkDescriptorType p_type) const;
+		bool CreateGlobalRing(uint32_t p_binding, GlobalBinding& p_globalBinding, uint32_t p_slot, VkDescriptorType p_type);
+		void DestroyGlobalRing(GlobalBinding& p_globalBinding, uint32_t p_slot);
 
 		struct PendingDestroy
 		{
@@ -408,7 +536,10 @@ namespace WpRendering::Context
 		VkSurfaceKHR m_surface = VK_NULL_HANDLE;
 
 		VkSwapchainKHR m_swapchain = VK_NULL_HANDLE;
-		VkFormat m_swapchainFormat = VK_FORMAT_B8G8R8A8_SRGB;
+		/* UNORM by default: the render chain encodes the frame itself (the tone
+		 * mapping pass / the gamma encode fallback), so the backbuffer must not
+		 * convert. See Driver::CreateSwapchain and DriverSettings::srgbSwapchain. */
+		VkFormat m_swapchainFormat = VK_FORMAT_B8G8R8A8_UNORM;
 		VkExtent2D m_swapchainExtent{};
 		std::vector<VkImage> m_swapchainImages;
 		std::vector<VkImageView> m_swapchainImageViews;
@@ -443,6 +574,12 @@ namespace WpRendering::Context
 		std::unordered_map<uint32_t, Graphics::Texture*> m_texturesById;
 		std::vector<PendingDestroy> m_pendingDestroys;
 		VkDeviceSize m_minUniformBufferOffsetAlignment = 256;
+		VkDeviceSize m_minStorageBufferOffsetAlignment = 32;
+		bool m_anisotropicFilteringEnabled = false;
+		float m_maxSamplerAnisotropy = 1.0f;
+		/* Queried once at init: vkGetPhysicalDeviceMemoryProperties is not free
+		 * and FindMemoryType used to call it for every allocation */
+		VkPhysicalDeviceMemoryProperties m_memoryProperties{};
 		bool m_wideLinesEnabled = false;
 
 		void ProcessPendingDestroys();
@@ -464,6 +601,9 @@ namespace WpRendering::Context
 		uint32_t m_viewportHeight = 0;
 
 		std::unordered_map<std::string, VkPipeline> m_pipelines;
+		VkPipelineCache m_pipelineCache = VK_NULL_HANDLE;
+		std::string m_pipelineCachePath;
+		std::unique_ptr<DeviceMemoryPool> m_memoryPool;
 		std::unordered_map<uint64_t, VkRenderPass> m_framebufferRenderPasses;
 
 		std::string m_vendor;

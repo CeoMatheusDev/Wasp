@@ -34,6 +34,9 @@ namespace WpWindowing::Context
 	* to create a window.
 	* @note Backed by SDL3: initializing the device calls SDL_Init(SDL_INIT_VIDEO)
 	* and PollEvents() pumps the SDL event queue, dispatching events to windows.
+	* The gamepad subsystem is initialized as well (SDL_INIT_GAMEPAD), and its
+	* events are exposed here instead of on a window: gamepads are device
+	* resources that keep working while the window is unfocused.
 	*/
 	class Device
 	{
@@ -42,6 +45,22 @@ namespace WpWindowing::Context
 		* Bind a listener to this event to receive device errors
 		*/
 		static WpTools::Eventing::Event<EDeviceError, std::string> ErrorEvent;
+
+		/**
+		* Invoked with the instance id of a gamepad that was connected (including
+		* the ones already plugged in when the device was created)
+		*/
+		WpTools::Eventing::Event<uint32_t> GamepadConnectedEvent;
+
+		/**
+		* Invoked with the instance id of a gamepad that was disconnected
+		*/
+		WpTools::Eventing::Event<uint32_t> GamepadDisconnectedEvent;
+
+		/**
+		* Invoked with (instance id, gamepad button, is down) on button transitions
+		*/
+		WpTools::Eventing::Event<uint32_t, int, bool> GamepadButtonEvent;
 
 		/**
 		* The constructor of the device will take care about SDL initialization
@@ -77,6 +96,14 @@ namespace WpWindowing::Context
 		* VK_PRESENT_MODE_IMMEDIATE_KHR otherwise).
 		*/
 		bool HasVsync() const;
+
+		/**
+		* Returns true if the gamepad subsystem could be initialized
+		* @note Controllers are optional: when SDL cannot start that subsystem the
+		* engine keeps running with keyboard and mouse only, and every gamepad
+		* query reports "no controller connected"
+		*/
+		bool IsGamepadSubsystemAvailable() const;
 
 		/**
 		* Enable or disable the vsync
@@ -124,6 +151,7 @@ namespace WpWindowing::Context
 	private:
 		bool m_vsync = true;
 		bool m_isAlive = false;
+		bool m_isGamepadSubsystemAlive = false;
 		bool m_debugProfile = false;
 		std::unordered_map<Cursor::ECursorShape, SDL_Cursor*> m_cursors;
 		std::unordered_map<SDL_WindowID, Window*> m_windows;

@@ -41,5 +41,6 @@ namespace WpCore::Rendering
 
 	private:
 		WpCore::Resources::Material m_shadowMaterial;
+		bool m_warnedAboutExtraShadowCasters = false;
 	};
 }

@@ -29,6 +29,11 @@ void WpCore::Rendering::PostProcess::TonemappingEffect::Draw(
 	// Tonemapping
 	m_tonemappingMaterial.SetProperty("_Exposure", tonemappingSettings.exposure, true);
 	m_tonemappingMaterial.SetProperty("_Mode", static_cast<int>(tonemappingSettings.mode), true);
-	m_tonemappingMaterial.SetProperty("_GammaCorrection", static_cast<int>(tonemappingSettings.gammaCorrection), true);
+	/* Always encode here: the render targets are linear (the scene target is
+	 * RGBA32F and the swapchain is UNORM), so this pass is the frame's single
+	 * conversion to display values. The setting is kept in the file format
+	 * only for compatibility - with a linear target, not encoding here means
+	 * presenting a dark, unencoded image. */
+	m_tonemappingMaterial.SetProperty("_GammaCorrection", 1, true);
 	m_renderer.Blit(p_pso, p_src, p_dst, m_tonemappingMaterial);
 }

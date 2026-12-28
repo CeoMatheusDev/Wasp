@@ -1,4 +1,5 @@
 #feature KARIS_AVERAGE
+#feature BRIGHT_PASS
 
 #shader vertex
 #version 450 core
@@ -23,20 +24,64 @@ out vec4 FRAGMENT_COLOR;
 uniform sampler2D _InputTexture;
 uniform vec2 _InputResolution;
 
+// Bright-pass (only with the BRIGHT_PASS feature, which the effect enables on
+// the first downsample): keeps the pixels above the threshold and fades the
+// ones just below it, so the glow starts smoothly instead of with a visible
+// edge. Both the threshold and the knee are expressed in the same linear HDR
+// units the scene is rendered in (1.0 = white before the exposure).
+// (no initializer on purpose: not every GLSL version accepts one on a uniform,
+// and the effect always sets both properties before drawing)
+uniform float _Threshold;
+uniform float _SoftKnee;
+
+#if defined(BRIGHT_PASS)
+float BrightPassWeight(vec3 color)
+{
+    const float brightness = max(color.r, max(color.g, color.b));
+    const float knee = max(_Threshold * _SoftKnee, 1e-5);
+    const float soft = clamp(brightness - _Threshold + knee, 0.0, 2.0 * knee);
+    const float softWeight = soft * soft / (4.0 * knee + 1e-5);
+
+    // The soft part below the threshold and the hard part above it: the
+    // division keeps the original colour, only its weight changes.
+    return max(softWeight, brightness - _Threshold) / max(brightness, 1e-5);
+}
+
+vec3 Prefilter(vec3 color)
+{
+    return color * clamp(BrightPassWeight(color), 0.0, 1.0);
+}
+#else
+vec3 Prefilter(vec3 color)
+{
+    return color;
+}
+#endif
+
 vec3 PowVec3(vec3 v, float p)
 {
     return vec3(pow(v.x, p), pow(v.y, p), pow(v.z, p));
 }
 
 const float invGamma = 1.0 / 2.2;
-vec3 ToSRGB(vec3 v)   { return PowVec3(v, invGamma); }
+// abs() before the power: pow() of a negative base with a fractional exponent is
+// undefined, and the input here is the raw HDR buffer. A single NaN would be
+// picked up by the max() in the downsampling chain and then spread over the whole
+// glow by the blur, so the frame would be lost to one bad pixel.
+vec3 ToSRGB(vec3 v)   { return PowVec3(abs(v), invGamma); }
 
 float sRGBToLuma(vec3 col)
 {
-    //return dot(col, vec3(0.2126f, 0.7152f, 0.0722f));
-    return dot(col, vec3(0.299f, 0.587f, 0.114f));
+    // Rec.709 weights, like the reference Karis average (the perceptual weight is
+    // compared against a linear value on purpose here, see KarisAverage)
+    return dot(col, vec3(0.2126, 0.7152, 0.0722));
 }
 
+// Karis average: weights each 2x2 group by 1 / (1 + luma), so a single very bright
+// pixel (a firefly) cannot dominate the group it belongs to. The sRGB transfer
+// function is applied before the luma so the weight saturates on bright values
+// instead of scaling linearly with them - that is what the original CoD sample
+// does, even though the input is linear.
 float KarisAverage(vec3 col)
 {
     // Formula is 1 / (1 + luma)
@@ -57,22 +102,22 @@ void main()
     // - l - m -
     // g - h - i
     // === ('e' is the current texel) ===
-    vec3 a = texture(_InputTexture, vec2(TexCoords.x - 2*x, TexCoords.y + 2*y)).rgb;
-    vec3 b = texture(_InputTexture, vec2(TexCoords.x,       TexCoords.y + 2*y)).rgb;
-    vec3 c = texture(_InputTexture, vec2(TexCoords.x + 2*x, TexCoords.y + 2*y)).rgb;
+    vec3 a = Prefilter(texture(_InputTexture, vec2(TexCoords.x - 2*x, TexCoords.y + 2*y)).rgb);
+    vec3 b = Prefilter(texture(_InputTexture, vec2(TexCoords.x,       TexCoords.y + 2*y)).rgb);
+    vec3 c = Prefilter(texture(_InputTexture, vec2(TexCoords.x + 2*x, TexCoords.y + 2*y)).rgb);
 
-    vec3 d = texture(_InputTexture, vec2(TexCoords.x - 2*x, TexCoords.y)).rgb;
-    vec3 e = texture(_InputTexture, vec2(TexCoords.x,       TexCoords.y)).rgb;
-    vec3 f = texture(_InputTexture, vec2(TexCoords.x + 2*x, TexCoords.y)).rgb;
+    vec3 d = Prefilter(texture(_InputTexture, vec2(TexCoords.x - 2*x, TexCoords.y)).rgb);
+    vec3 e = Prefilter(texture(_InputTexture, vec2(TexCoords.x,       TexCoords.y)).rgb);
+    vec3 f = Prefilter(texture(_InputTexture, vec2(TexCoords.x + 2*x, TexCoords.y)).rgb);
 
-    vec3 g = texture(_InputTexture, vec2(TexCoords.x - 2*x, TexCoords.y - 2*y)).rgb;
-    vec3 h = texture(_InputTexture, vec2(TexCoords.x,       TexCoords.y - 2*y)).rgb;
-    vec3 i = texture(_InputTexture, vec2(TexCoords.x + 2*x, TexCoords.y - 2*y)).rgb;
+    vec3 g = Prefilter(texture(_InputTexture, vec2(TexCoords.x - 2*x, TexCoords.y - 2*y)).rgb);
+    vec3 h = Prefilter(texture(_InputTexture, vec2(TexCoords.x,       TexCoords.y - 2*y)).rgb);
+    vec3 i = Prefilter(texture(_InputTexture, vec2(TexCoords.x + 2*x, TexCoords.y - 2*y)).rgb);
 
-    vec3 j = texture(_InputTexture, vec2(TexCoords.x - x, TexCoords.y + y)).rgb;
-    vec3 k = texture(_InputTexture, vec2(TexCoords.x + x, TexCoords.y + y)).rgb;
-    vec3 l = texture(_InputTexture, vec2(TexCoords.x - x, TexCoords.y - y)).rgb;
-    vec3 m = texture(_InputTexture, vec2(TexCoords.x + x, TexCoords.y - y)).rgb;
+    vec3 j = Prefilter(texture(_InputTexture, vec2(TexCoords.x - x, TexCoords.y + y)).rgb);
+    vec3 k = Prefilter(texture(_InputTexture, vec2(TexCoords.x + x, TexCoords.y + y)).rgb);
+    vec3 l = Prefilter(texture(_InputTexture, vec2(TexCoords.x - x, TexCoords.y - y)).rgb);
+    vec3 m = Prefilter(texture(_InputTexture, vec2(TexCoords.x + x, TexCoords.y - y)).rgb);
 
     // Apply weighted distribution:
     // 0.5 + 0.125 + 0.125 + 0.125 + 0.125 = 1

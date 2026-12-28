@@ -39,6 +39,15 @@ namespace WpRendering::Data
 		Types::ETextureWrapMode verticalWrap = Types::ETextureWrapMode::REPEAT;
 		Types::EInternalFormat internalFormat = Types::EInternalFormat::RGBA;
 		bool useMipMaps = true;
+		/**
+		* Anisotropic filtering level of the sampler.
+		* @note 0 means "automatic": 8x for mipmapped textures (where the
+		* anisotropic footprint is what makes a floor blurry towards the
+		* horizon) and 1x (off) for the rest. The value is clamped to the
+		* device limit and ignored when the device does not support
+		* samplerAnisotropy. Use 1 to force it off (pixel art, UI, picking).
+		*/
+		uint32_t anisotropyLevel = 0;
 		std::optional<MutableTextureDesc> mutableDesc = std::nullopt;
 	};
 }

@@ -295,6 +295,9 @@ void WpEditor::Core::ProjectHub::SetupContext()
 	WpRendering::Settings::DriverSettings driverSettings;
 	driverSettings.debugMode = false;
 	driverSettings.window = m_window.get();
+	/* The hub and the editor share the cache file: the pipelines compiled here
+	 * are the same ones the editor reuses */
+	driverSettings.pipelineCachePath = WpEditor::Utils::FileSystem::kPipelineCacheFilePath.string();
 	m_driver = std::make_unique<WpRendering::Context::Driver>(driverSettings);
 
 	// DPI awareness BETA option

@@ -4,6 +4,7 @@
 * @licence: MIT
 */
 
+#include <algorithm>
 #include <bit>
 #include <cmath>
 #include <format>
@@ -81,6 +82,30 @@ namespace
 			"Cannot create a camera for the light, no camera found in the frame descriptor!"
 		);
 
+		/* A spot light is not an area over the world, it is a cone with an apex: the
+		 * shadow camera sits on the light itself and looks along the cone. The field of
+		 * view has to cover the cone (outer cutoff, a half angle in degrees) plus a
+		 * margin, otherwise the PCF taps near the cone edge read outside the map and
+		 * the shadow ends with a hard edge exactly where the light fades out. */
+		if (p_light.type == Settings::ELightType::SPOT)
+		{
+			const float outerAngle = std::max(std::min(p_light.cutoff, p_light.outerCutoff), 0.5f);
+			const float effectRange = p_light.CalculateEffectRange();
+			const float range = std::isfinite(effectRange) ? effectRange : p_light.shadowAreaSize;
+
+			WpRendering::Entities::Camera spotCamera;
+
+			spotCamera.SetProjectionMode(Settings::EProjectionMode::PERSPECTIVE);
+			spotCamera.SetFov(std::min(2.0f * outerAngle + 10.0f, 170.0f));
+			spotCamera.SetNear(0.1f);
+			spotCamera.SetFar(std::max(range, 1.0f));
+			spotCamera.SetPosition(p_light.transform->GetWorldPosition());
+			spotCamera.SetRotation(p_light.transform->GetWorldRotation());
+			spotCamera.CacheMatrices(p_light.shadowMapResolution, p_light.shadowMapResolution);
+
+			return spotCamera;
+		}
+
 		const auto lightPosition =
 			p_light.shadowFollowCamera ?
 			p_frameDescriptor.camera->transform->GetWorldPosition() + WpMaths::FVector3::Up * p_light.shadowAreaSize :  // offsets the camera position be positioned on the top plane of the effect area
@@ -134,7 +159,10 @@ namespace
 
 void WpRendering::Entities::Light::PrepareForShadowRendering(const WpRendering::Data::FrameDescriptor& p_frameDescriptor)
 {
-	WPASSERT(type == Settings::ELightType::DIRECTIONAL, "Cannot prepare shadow buffer for a non directional light! (not supported yet)");
+	WPASSERT(
+		type == Settings::ELightType::DIRECTIONAL || type == Settings::ELightType::SPOT,
+		"Cannot prepare shadow buffer for this light type! (only directional and spot shadows are supported)"
+	);
 
 	shadowCamera = CreateCamera(*this, p_frameDescriptor);
 
@@ -163,7 +191,7 @@ bool WpRendering::Entities::Light::IsSetupForShadowRendering() const
 		lightSpaceMatrix.has_value();
 }
 
-WpMaths::FMatrix4 WpRendering::Entities::Light::GenerateMatrix() const
+WpMaths::FMatrix4 WpRendering::Entities::Light::GenerateMatrix(bool p_ownsShadowMap) const
 {
 	WpMaths::FMatrix4 result;
 
@@ -185,7 +213,9 @@ WpMaths::FMatrix4 WpRendering::Entities::Light::GenerateMatrix() const
 
 	result.data[3] = constant;
 	result.data[7] = linear;
-	result.data[9] = castShadows ? 1.0f : 0.0f;
+	/* The shader shadows a light only when this flag is set, and it only has one
+	 * map to sample: a caster that does not own that map must not set it. */
+	result.data[9] = (castShadows && p_ownsShadowMap) ? 1.0f : 0.0f;
 	result.data[11] = quadratic;
 	result.data[15] = intensity;
 

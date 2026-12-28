@@ -81,6 +81,11 @@ OBJECTS :=
 
 GENERATED += $(OBJDIR)/Device.o
 GENERATED += $(OBJDIR)/FileDialog.o
+GENERATED += $(OBJDIR)/Gamepad.o
+GENERATED += $(OBJDIR)/InputBinding.o
+GENERATED += $(OBJDIR)/InputMapFormat.o
+GENERATED += $(OBJDIR)/InputNames.o
+GENERATED += $(OBJDIR)/InputActionMap.o
 GENERATED += $(OBJDIR)/InputManager.o
 GENERATED += $(OBJDIR)/MessageBox.o
 GENERATED += $(OBJDIR)/OpenFileDialog.o
@@ -88,6 +93,11 @@ GENERATED += $(OBJDIR)/SaveFileDialog.o
 GENERATED += $(OBJDIR)/Window.o
 OBJECTS += $(OBJDIR)/Device.o
 OBJECTS += $(OBJDIR)/FileDialog.o
+OBJECTS += $(OBJDIR)/Gamepad.o
+OBJECTS += $(OBJDIR)/InputBinding.o
+OBJECTS += $(OBJDIR)/InputMapFormat.o
+OBJECTS += $(OBJDIR)/InputNames.o
+OBJECTS += $(OBJDIR)/InputActionMap.o
 OBJECTS += $(OBJDIR)/InputManager.o
 OBJECTS += $(OBJDIR)/MessageBox.o
 OBJECTS += $(OBJDIR)/OpenFileDialog.o
@@ -160,6 +170,21 @@ $(OBJDIR)/Device.o: src/WpWindowing/Context/Device.cpp
 	@echo "$(notdir $<)"
 	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
 $(OBJDIR)/FileDialog.o: src/WpWindowing/Dialogs/FileDialog.cpp
+	@echo "$(notdir $<)"
+	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
+$(OBJDIR)/Gamepad.o: src/WpWindowing/Inputs/Gamepad.cpp
+	@echo "$(notdir $<)"
+	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
+$(OBJDIR)/InputBinding.o: src/WpWindowing/Inputs/InputBinding.cpp
+	@echo "$(notdir $<)"
+	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
+$(OBJDIR)/InputMapFormat.o: src/WpWindowing/Inputs/InputMapFormat.cpp
+	@echo "$(notdir $<)"
+	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
+$(OBJDIR)/InputNames.o: src/WpWindowing/Inputs/InputNames.cpp
+	@echo "$(notdir $<)"
+	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
+$(OBJDIR)/InputActionMap.o: src/WpWindowing/Inputs/InputActionMap.cpp
 	@echo "$(notdir $<)"
 	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
 $(OBJDIR)/InputManager.o: src/WpWindowing/Inputs/InputManager.cpp

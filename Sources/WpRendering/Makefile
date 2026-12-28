@@ -89,6 +89,7 @@ GENERATED += $(OBJDIR)/CompositeRenderer.o
 GENERATED += $(OBJDIR)/Conversions.o
 GENERATED += $(OBJDIR)/DebugShapeRenderFeature.o
 GENERATED += $(OBJDIR)/Describable.o
+GENERATED += $(OBJDIR)/DeviceMemoryPool.o
 GENERATED += $(OBJDIR)/Drawable.o
 GENERATED += $(OBJDIR)/Driver.o
 GENERATED += $(OBJDIR)/Entity.o
@@ -104,6 +105,7 @@ GENERATED += $(OBJDIR)/Mesh.o
 GENERATED += $(OBJDIR)/Model.o
 GENERATED += $(OBJDIR)/ModelLoader.o
 GENERATED += $(OBJDIR)/PipelineState.o
+GENERATED += $(OBJDIR)/Profiling.o
 GENERATED += $(OBJDIR)/Renderbuffer.o
 GENERATED += $(OBJDIR)/ResourceTracking.o
 GENERATED += $(OBJDIR)/Shader.o
@@ -125,6 +127,7 @@ OBJECTS += $(OBJDIR)/CompositeRenderer.o
 OBJECTS += $(OBJDIR)/Conversions.o
 OBJECTS += $(OBJDIR)/DebugShapeRenderFeature.o
 OBJECTS += $(OBJDIR)/Describable.o
+OBJECTS += $(OBJDIR)/DeviceMemoryPool.o
 OBJECTS += $(OBJDIR)/Drawable.o
 OBJECTS += $(OBJDIR)/Driver.o
 OBJECTS += $(OBJDIR)/Entity.o
@@ -140,6 +143,7 @@ OBJECTS += $(OBJDIR)/Mesh.o
 OBJECTS += $(OBJDIR)/Model.o
 OBJECTS += $(OBJDIR)/ModelLoader.o
 OBJECTS += $(OBJDIR)/PipelineState.o
+OBJECTS += $(OBJDIR)/Profiling.o
 OBJECTS += $(OBJDIR)/Renderbuffer.o
 OBJECTS += $(OBJDIR)/ResourceTracking.o
 OBJECTS += $(OBJDIR)/Shader.o
@@ -244,6 +248,9 @@ $(OBJDIR)/DebugShapeRenderFeature.o: src/WpRendering/Features/DebugShapeRenderFe
 $(OBJDIR)/Describable.o: src/WpRendering/Data/Describable.cpp
 	@echo "$(notdir $<)"
 	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
+$(OBJDIR)/DeviceMemoryPool.o: src/WpRendering/Context/DeviceMemoryPool.cpp
+	@echo "$(notdir $<)"
+	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
 $(OBJDIR)/Drawable.o: src/WpRendering/Entities/Drawable.cpp
 	@echo "$(notdir $<)"
 	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
@@ -287,6 +294,9 @@ $(OBJDIR)/ModelLoader.o: src/WpRendering/Resources/Loaders/ModelLoader.cpp
 	@echo "$(notdir $<)"
 	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
 $(OBJDIR)/PipelineState.o: src/WpRendering/Data/PipelineState.cpp
+	@echo "$(notdir $<)"
+	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
+$(OBJDIR)/Profiling.o: src/WpRendering/Utils/Profiling.cpp
 	@echo "$(notdir $<)"
 	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
 $(OBJDIR)/Renderbuffer.o: src/WpRendering/Graphics/Renderbuffer.cpp

@@ -45,6 +45,27 @@ uint32_t WpRendering::Features::LightingRenderFeature::GetBufferBindingPoint() c
 	return m_bufferBindingPoint;
 }
 
+WpTools::Utils::OptRef<WpRendering::Entities::Light> WpRendering::Features::FindShadowMapOwner(
+	const LightingRenderFeature::LightSet& p_lights
+)
+{
+	for (auto lightReference : p_lights)
+	{
+		auto& light = lightReference.get();
+
+		const bool supportedCaster =
+			light.type == Settings::ELightType::DIRECTIONAL ||
+			light.type == Settings::ELightType::SPOT;
+
+		if (light.castShadows && supportedCaster)
+		{
+			return light;
+		}
+	}
+
+	return std::nullopt;
+}
+
 void WpRendering::Features::LightingRenderFeature::OnBeginFrame(const Data::FrameDescriptor& p_frameDescriptor)
 {
 	WPASSERT(m_renderer.HasDescriptor<LightingDescriptor>(), "Cannot find LightingDescriptor attached to this renderer");
@@ -59,11 +80,15 @@ void WpRendering::Features::LightingRenderFeature::OnBeginFrame(const Data::Fram
 		lightDescriptor.frustumOverride :
 		frameDescriptor.camera->GetLightFrustum();
 
+	const auto shadowMapOwner = FindShadowMapOwner(lightDescriptor.lights);
+
 	for (auto light : lightDescriptor.lights)
 	{
 		if (!frustum || IsLightInFrustum(light.get(), frustum.value()))
 		{
-			lightMatrices.push_back(light.get().GenerateMatrix());
+			const bool ownsShadowMap = shadowMapOwner && &shadowMapOwner.value() == &light.get();
+
+			lightMatrices.push_back(light.get().GenerateMatrix(ownsShadowMap));
 		}
 	}
 

@@ -26,6 +26,7 @@
 #include <WpWindowing/Window.h>
 #include <WpUI/Core/UIManager.h>
 #include <WpWindowing/Context/Device.h>
+#include <WpWindowing/Inputs/InputActionMap.h>
 #include <WpWindowing/Inputs/InputManager.h>
 
 #include <WpCore/AssetSystem/AssetDatabase.h>
@@ -82,6 +83,7 @@ namespace WpEditor::Core
 		std::unique_ptr<WpWindowing::Context::Device> device;
 		std::unique_ptr<WpWindowing::Window> window;
 		std::unique_ptr<WpWindowing::Inputs::InputManager> inputManager;
+		std::unique_ptr<WpWindowing::Inputs::InputActionMap> inputActionMap;
 		std::unique_ptr<WpRendering::Context::Driver> driver;
 		std::unique_ptr<WpUI::Core::UIManager> uiManager;
 		std::unique_ptr<WpPhysics::Core::PhysicsEngine> physicsEngine;

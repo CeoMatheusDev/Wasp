@@ -143,11 +143,21 @@ void WpRendering::Resources::Mesh::Upload(std::span<const Geometry::Vertex> p_ve
 
 	m_indices.assign(p_indices.begin(), p_indices.end());
 
-	if (m_vertexBuffer.Allocate(p_vertices.size_bytes()))
+	if (m_vertexBuffer.Allocate(
+		p_vertices.size_bytes(),
+		Types::EAccessSpecifier::STATIC_DRAW,
+		Types::EBufferMemory::DEVICE_LOCAL,
+		VK_BUFFER_USAGE_VERTEX_BUFFER_BIT | VK_BUFFER_USAGE_TRANSFER_DST_BIT
+	))
 	{
 		m_vertexBuffer.Upload(p_vertices.data());
 
-		if (m_indexBuffer.Allocate(p_indices.size_bytes()))
+		if (m_indexBuffer.Allocate(
+			p_indices.size_bytes(),
+			Types::EAccessSpecifier::STATIC_DRAW,
+			Types::EBufferMemory::DEVICE_LOCAL,
+			VK_BUFFER_USAGE_INDEX_BUFFER_BIT | VK_BUFFER_USAGE_TRANSFER_DST_BIT
+		))
 		{
 			m_indexBuffer.Upload(p_indices.data());
 			m_vertexArray.SetLayout({
@@ -179,11 +189,21 @@ void WpRendering::Resources::Mesh::Upload(std::span<const Geometry::SkinnedVerte
 
 	m_indices.assign(p_indices.begin(), p_indices.end());
 
-	if (m_vertexBuffer.Allocate(p_vertices.size_bytes()))
+	if (m_vertexBuffer.Allocate(
+		p_vertices.size_bytes(),
+		Types::EAccessSpecifier::STATIC_DRAW,
+		Types::EBufferMemory::DEVICE_LOCAL,
+		VK_BUFFER_USAGE_VERTEX_BUFFER_BIT | VK_BUFFER_USAGE_TRANSFER_DST_BIT
+	))
 	{
 		m_vertexBuffer.Upload(p_vertices.data());
 
-		if (m_indexBuffer.Allocate(p_indices.size_bytes()))
+		if (m_indexBuffer.Allocate(
+			p_indices.size_bytes(),
+			Types::EAccessSpecifier::STATIC_DRAW,
+			Types::EBufferMemory::DEVICE_LOCAL,
+			VK_BUFFER_USAGE_INDEX_BUFFER_BIT | VK_BUFFER_USAGE_TRANSFER_DST_BIT
+		))
 		{
 			m_indexBuffer.Upload(p_indices.data());
 			m_vertexArray.SetLayout({

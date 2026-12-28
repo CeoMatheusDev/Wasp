@@ -40,6 +40,12 @@ WpWindowing::Context::Device::Device(const Settings::DeviceSettings& p_deviceSet
 		throw std::runtime_error(std::string{ "Failed to initialize SDL3: " } + SDL_GetError());
 	}
 
+	/* Controllers are optional: a failure here must not take the editor down.
+	 * The subsystem also queues the GAMEPAD_ADDED events of the controllers
+	 * that are already plugged in, which PollEvents() dispatches later (so no
+	 * event is lost when nobody is listening yet). */
+	m_isGamepadSubsystemAlive = SDL_InitSubSystem(SDL_INIT_GAMEPAD) == true;
+
 	CreateCursors();
 	m_isAlive = true;
 }
@@ -89,6 +95,11 @@ bool WpWindowing::Context::Device::HasVsync() const
 	return m_vsync;
 }
 
+bool WpWindowing::Context::Device::IsGamepadSubsystemAvailable() const
+{
+	return m_isGamepadSubsystemAlive;
+}
+
 void WpWindowing::Context::Device::SetVsync(bool p_value)
 {
 	// Vulkan has no swap interval: the flag is read by the rendering driver
@@ -120,6 +131,20 @@ void WpWindowing::Context::Device::PollEvents()
 			}
 			break;
 		}
+		case SDL_EVENT_GAMEPAD_ADDED:
+			GamepadConnectedEvent.Invoke(static_cast<uint32_t>(event.gdevice.which));
+			break;
+		case SDL_EVENT_GAMEPAD_REMOVED:
+			GamepadDisconnectedEvent.Invoke(static_cast<uint32_t>(event.gdevice.which));
+			break;
+		case SDL_EVENT_GAMEPAD_BUTTON_DOWN:
+		case SDL_EVENT_GAMEPAD_BUTTON_UP:
+			GamepadButtonEvent.Invoke(
+				static_cast<uint32_t>(event.gbutton.which),
+				static_cast<int>(event.gbutton.button),
+				event.gbutton.down
+			);
+			break;
 		default:
 		{
 			/* SDL_Event is a union. Read windowID from the member that matches
@@ -151,6 +176,14 @@ void WpWindowing::Context::Device::PollEvents()
 					break;
 				case SDL_EVENT_DROP_FILE:
 					windowID = event.drop.windowID;
+					break;
+				/* Touch is per window as well: without this the event never reaches
+				 * Window::HandleSdlEvent (its windowID lives in another union member) */
+				case SDL_EVENT_FINGER_DOWN:
+				case SDL_EVENT_FINGER_MOTION:
+				case SDL_EVENT_FINGER_UP:
+				case SDL_EVENT_FINGER_CANCELED:
+					windowID = event.tfinger.windowID;
 					break;
 				default:
 					break;

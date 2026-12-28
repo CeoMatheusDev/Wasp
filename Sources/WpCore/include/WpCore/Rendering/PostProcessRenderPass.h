@@ -30,6 +30,9 @@ namespace WpCore::Rendering
 
 	private:
 		WpRendering::Data::Material m_blitMaterial;
+		/* Applies the display curve when no post-process stack is active (the
+		 * scene target is linear, so something has to encode the frame) */
+		WpRendering::Data::Material m_gammaMaterial;
 		std::vector<std::unique_ptr<PostProcess::AEffect>> m_effects;
 		PingPongFramebuffer m_pingPongBuffers;
 	};

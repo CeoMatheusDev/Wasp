@@ -14,6 +14,7 @@
 
 #include <WpGame/Core/Context.h>
 #include <WpTools/Utils/PathParser.h>
+#include <WpTools/Utils/SystemCalls.h>
 
 using namespace WpCore::Global;
 using namespace WpCore::ResourceManagement;
@@ -114,6 +115,27 @@ WpGame::Core::Context::Context() :
 		}
 	}
 	inputManager = std::make_unique<WpWindowing::Inputs::InputManager>(*window);
+	inputActionMap = std::make_unique<WpWindowing::Inputs::InputActionMap>(*inputManager);
+
+	/* Controls can be declared in Data/User/Input.ini (see InputMapFormat for
+	 * the format). The file is optional: without it the game runs with the
+	 * actions the code/scripts bind, and a bad line only costs that line */
+	const auto inputMapPath = std::filesystem::current_path() / "Data" / "User" / "Input.ini";
+	if (std::filesystem::exists(inputMapPath))
+	{
+		const auto inputMapReport = inputActionMap->LoadFromFile(inputMapPath.string());
+
+		for (const auto& issue : inputMapReport.issues)
+			WPLOG_WARNING("Input map " + inputMapPath.string() + ": " + issue);
+
+		if (inputMapReport.success)
+			WPLOG_INFO(
+				"Input map loaded from " + inputMapPath.string() + " (" + std::to_string(inputMapReport.actions)
+				+ " action(s), " + std::to_string(inputMapReport.bindings) + " binding(s))"
+			);
+		else
+			WPLOG_ERROR("Input map " + inputMapPath.string() + " was ignored (see the warnings above)");
+	}
 	window->MakeCurrentContext();
 
 	device->SetVsync(projectSettings.GetOrDefault<bool>("vsync", true));
@@ -130,6 +152,12 @@ WpGame::Core::Context::Context() :
 #endif
 	driverSettings.defaultPipelineState = basePSO;
 	driverSettings.window = window.get();
+	/* Machine-local state (the blob is driver/GPU specific), kept out of the
+	 * packaged data folder so a read-only install still works */
+	driverSettings.pipelineCachePath = (
+		std::filesystem::path{ WpTools::Utils::SystemCalls::GetPathToAppdata() } /
+		"WaspEngine" / "WaspGame" / "Cache" / "pipeline_cache.bin"
+	).string();
 	driver = std::make_unique<WpRendering::Context::Driver>(driverSettings);
 
 	uiManager = std::make_unique<WpUI::Core::UIManager>(
@@ -172,6 +200,7 @@ WpGame::Core::Context::Context() :
 	ServiceLocator::Provide<MaterialManager>(materialManager);
 	ServiceLocator::Provide<SoundManager>(soundManager);
 	ServiceLocator::Provide<WpWindowing::Inputs::InputManager>(*inputManager);
+	ServiceLocator::Provide<WpWindowing::Inputs::InputActionMap>(*inputActionMap);
 	ServiceLocator::Provide<WpWindowing::Window>(*window);
 	ServiceLocator::Provide<WpCore::SceneSystem::SceneManager>(sceneManager);
 	ServiceLocator::Provide<WpAudio::Core::AudioEngine>(*audioEngine);
@@ -179,11 +208,16 @@ WpGame::Core::Context::Context() :
 
 	framebuffer = std::make_unique<WpRendering::Graphics::Framebuffer>("Main");
 
-	WpCore::Rendering::FramebufferUtil::SetupFramebuffer(
+	/* The scene target is linear and HDR: lighting accumulates unbounded values,
+	 * the bloom and the tone mapping read them, and the gamma curve is applied
+	 * once at the end of the post-process stack. An 8-bit sRGB attachment here
+	 * would clamp everything to 1.0 before tone mapping and quantize the whole
+	 * chain to 8 bits (see the colour pipeline notes in Docs/Rendering.md). */
+WpCore::Rendering::FramebufferUtil::SetupFramebuffer(
 		*framebuffer,
 		windowSettings.width,
 		windowSettings.height,
-		true, false, false, true
+		true, false, false, false
 	);
 
 	window->FramebufferResizeEvent.AddListener([this](unsigned short width, unsigned short height) {

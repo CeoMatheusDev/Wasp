@@ -19,6 +19,7 @@ namespace WpEditor::Utils::FileSystem
 	const std::filesystem::path kLayoutsFolderPath = kEditorDataPath / "Layouts";
 	const std::filesystem::path kSettingsFilePath = kEditorDataPath / "settings.ini";
 	const std::filesystem::path kProjectRegistryFilePath = kEditorDataPath / "projects.ini";
+	const std::filesystem::path kPipelineCacheFilePath = kEditorDataPath / "Cache" / "pipeline_cache.bin";
 
 	/**
 	* Returns the folder scanned for plugin libraries (Next to the executable, so a plugin build can

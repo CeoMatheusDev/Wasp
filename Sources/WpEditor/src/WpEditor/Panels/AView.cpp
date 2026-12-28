@@ -20,11 +20,14 @@ WpEditor::Panels::AView::AView
 ) : PanelWindow(p_title, p_opened, p_windowSettings),
 	m_framebuffer(p_title)
 {
-	WpCore::Rendering::FramebufferUtil::SetupFramebuffer(
+	/* Same target layout as the game (linear HDR + depth/stencil): the panel
+	 * shows the result of the same render chain, and ImGui draws the texture
+	 * into the backbuffer, where the gamma curve is applied */
+WpCore::Rendering::FramebufferUtil::SetupFramebuffer(
 		m_framebuffer,
 		static_cast<uint32_t>(GetSize().x),
 		static_cast<uint32_t>(GetSize().y),
-		true, true, false, true
+		true, true, false, false
 	);
 
 	const auto tex = m_framebuffer.GetAttachment<WpRendering::Graphics::Texture>(WpRendering::Types::EFramebufferAttachment::COLOR);

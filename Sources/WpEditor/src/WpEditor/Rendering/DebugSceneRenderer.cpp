@@ -127,6 +127,9 @@ public:
 		m_cameraMaterial.SetProperty("u_Metallic", 0.0f);
 		m_cameraMaterial.SetProperty("u_Roughness", 0.25f);
 		m_cameraMaterial.SetProperty("u_BuiltInToneMapping", true);
+		/* This pass runs after post-processing, on a display-referred buffer, so
+		 * the material has to reach display values itself (ACES + gamma) */
+		m_cameraMaterial.SetProperty("u_BuiltInGammaCorrection", true);
 	}
 
 protected:
@@ -192,6 +195,9 @@ public:
 		m_reflectiveMaterial.SetProperty("u_Metallic", 1.0f);
 		m_reflectiveMaterial.SetProperty("u_Roughness", 0.0f);
 		m_reflectiveMaterial.SetProperty("u_BuiltInToneMapping", true);
+		/* This pass runs after post-processing, on a display-referred buffer, so
+		 * the material has to reach display values itself (ACES + gamma) */
+		m_reflectiveMaterial.SetProperty("u_BuiltInGammaCorrection", true);
 	}
 
 protected:

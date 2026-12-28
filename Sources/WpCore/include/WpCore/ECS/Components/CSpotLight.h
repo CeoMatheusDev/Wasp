@@ -90,6 +90,28 @@ namespace WpCore::ECS::Components
 		void SetOuterCutoff(float p_outerCutoff);
 
 		/**
+		* Defines if the light should cast shadows
+		* @param p_enabled
+		*/
+		void SetCastShadows(bool p_enabled);
+
+		/**
+		* Returns true if the light casts shadows
+		*/
+		bool GetCastShadows() const;
+
+		/**
+		* Defines the resolution of the shadow map
+		* @param p_resolution
+		*/
+		void SetShadowMapResolution(uint32_t p_resolution);
+
+		/**
+		* Returns the resolution of the shadow map
+		*/
+		uint32_t GetShadowMapResolution() const;
+
+		/**
 		* Serialize the component
 		* @param p_doc
 		* @param p_node

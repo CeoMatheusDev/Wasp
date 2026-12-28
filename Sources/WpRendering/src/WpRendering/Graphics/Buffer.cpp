@@ -38,9 +38,9 @@ namespace WpRendering::Graphics
 		if (!driver || m_buffer == VK_NULL_HANDLE)
 		{
 			m_buffer = VK_NULL_HANDLE;
-			m_memory = VK_NULL_HANDLE;
-			m_mapped = nullptr;
+			m_allocation = Types::MemoryAllocation{};
 			m_allocatedBytes = 0;
+			m_memoryDomain = Types::EBufferMemory::HOST_VISIBLE;
 			return;
 		}
 
@@ -48,24 +48,31 @@ namespace WpRendering::Graphics
 		 * reading from this buffer */
 		const VkDevice device = driver->GetVkDevice();
 		const VkBuffer buffer = m_buffer;
-		const VkDeviceMemory memory = m_memory;
+		/* The memory belongs to a block shared with other buffers: giving the
+		 * range back is all this object can do, the block stays alive and
+		 * mapped */
+		const Types::MemoryAllocation allocation = m_allocation;
 		m_buffer = VK_NULL_HANDLE;
-		m_memory = VK_NULL_HANDLE;
-		m_mapped = nullptr;
+		m_allocation = Types::MemoryAllocation{};
 		m_allocatedBytes = 0;
+		m_memoryDomain = Types::EBufferMemory::HOST_VISIBLE;
 
-		driver->RetireResource([device, buffer, memory]()
+		driver->RetireResource([device, buffer, allocation]()
 		{
-			if (memory != VK_NULL_HANDLE)
-				vkUnmapMemory(device, memory);
 			if (buffer != VK_NULL_HANDLE)
 				vkDestroyBuffer(device, buffer, nullptr);
-			if (memory != VK_NULL_HANDLE)
-				vkFreeMemory(device, memory, nullptr);
+
+			if (auto* currentDriver = Context::Driver::GetInstance())
+				currentDriver->FreeMemory(allocation);
 		});
 	}
 
-	uint64_t Buffer::Allocate(uint64_t p_size, Types::EAccessSpecifier p_usage)
+	uint64_t Buffer::Allocate(
+		uint64_t p_size,
+		Types::EAccessSpecifier p_usage,
+		Types::EBufferMemory p_memory,
+		VkBufferUsageFlags p_vkUsage
+	)
 	{
 		Destroy();
 
@@ -75,8 +82,14 @@ namespace WpRendering::Graphics
 		auto* driver = Context::Driver::GetInstance();
 		WPASSERT(driver != nullptr, "Graphics::Buffer used without a driver");
 
-		driver->CreateHostVisibleBuffer(p_size, Utils::ToVkBufferUsage(p_usage),
-			m_buffer, m_memory, m_mapped);
+		const VkBufferUsageFlags usage = p_vkUsage != 0 ? p_vkUsage : Utils::ToVkBufferUsage(p_usage);
+
+		if (p_memory == Types::EBufferMemory::DEVICE_LOCAL)
+			driver->CreateDeviceLocalBuffer(p_size, usage, m_buffer, m_allocation);
+		else
+			driver->CreateHostVisibleBuffer(p_size, usage, m_buffer, m_allocation);
+
+		m_memoryDomain = p_memory;
 		m_allocatedBytes = p_size;
 
 		// Re-register in the global descriptor set if this buffer was bound
@@ -93,7 +106,7 @@ namespace WpRendering::Graphics
 
 	void Buffer::Upload(const void* p_data, std::optional<Data::BufferMemoryRange> p_range)
 	{
-		if (!m_mapped || !p_data)
+		if (!p_data || m_buffer == VK_NULL_HANDLE)
 			return;
 
 		const uint64_t offset = p_range ? p_range->offset : 0;
@@ -102,7 +115,19 @@ namespace WpRendering::Graphics
 		if (offset + size > m_allocatedBytes)
 			return;
 
-		std::memcpy(static_cast<char*>(m_mapped) + offset, p_data, static_cast<size_t>(size));
+		if (m_memoryDomain == Types::EBufferMemory::DEVICE_LOCAL)
+		{
+			/* There is no CPU pointer to write to: the data goes through a
+			 * staging buffer (see Driver::UploadToDeviceLocalBuffer) */
+			if (auto* driver = Context::Driver::GetInstance())
+				driver->UploadToDeviceLocalBuffer(m_buffer, p_data, size, offset);
+			return;
+		}
+
+		if (m_allocation.mapped == nullptr)
+			return;
+
+		std::memcpy(static_cast<char*>(m_allocation.mapped) + offset, p_data, static_cast<size_t>(size));
 	}
 
 	bool Buffer::IsValid() const
@@ -118,6 +143,11 @@ namespace WpRendering::Graphics
 	uint64_t Buffer::GetSize() const
 	{
 		return m_allocatedBytes;
+	}
+
+	WpRendering::Types::EBufferMemory Buffer::GetMemory() const
+	{
+		return m_memoryDomain;
 	}
 
 	void Buffer::Bind(Types::EBufferType p_type, std::optional<uint32_t> p_index)

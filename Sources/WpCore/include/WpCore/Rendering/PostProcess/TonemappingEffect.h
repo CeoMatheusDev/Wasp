@@ -33,9 +33,11 @@ namespace WpCore::Rendering::PostProcess
 	{
 		float exposure = 1.0f;
 		ETonemappingMode mode = ETonemappingMode::NEUTRAL;
-		/* Off by default: display framebuffers are sRGB, so the hardware
-		 * applies the gamma encode when the final image is stored */
-		bool gammaCorrection = false;
+		/* Kept so old scene files still load: the pass always applies the gamma
+		 * curve now, because the render targets are linear and the swapchain is
+		 * UNORM - this effect is what turns HDR into display values. See the
+		 * colour pipeline section of Docs/Rendering.md. */
+		bool gammaCorrection = true;
 	};
 
 	/**

@@ -5,6 +5,7 @@
 */
 
 #include <cstdint>
+#include <format>
 #include <string>
 
 #include <WpCore/ECS/Components/CMaterialRenderer.h>
@@ -16,10 +17,10 @@
 #include <WpCore/Rendering/SkinningUtils.h>
 #include <WpCore/ResourceManagement/ShaderManager.h>
 
+#include <WpDebug/Logger.h>
 #include <WpRendering/Features/LightingRenderFeature.h>
 #include <WpRendering/Utils/Profiling.h>
 
-constexpr uint8_t kMaxShadowMaps = 1;
 const std::string kShadowPassName = "SHADOW_PASS";
 const std::string kSkinningFeatureName = std::string{ WpCore::Rendering::SkinningUtils::kFeatureName };
 
@@ -53,37 +54,59 @@ void WpCore::Rendering::ShadowRenderPass::Draw(WpRendering::Data::PipelineState 
 
 	auto pso = m_renderer.CreatePipelineState();
 
-	uint8_t lightIndex = 0;
+	/* One shadow map per frame, so exactly one light is rendered into it: the one
+	 * FindShadowMapOwner picks. Rendering every caster into the same depth buffer
+	 * (what happened before) left it holding the last caster's depth while the
+	 * receiving materials were given the first caster's light-space matrix. */
+	const auto shadowMapOwner = WpRendering::Features::FindShadowMapOwner(lightingDescriptor.lights);
 
-	for (auto lightReference : lightingDescriptor.lights)
+	if (!shadowMapOwner)
 	{
-		auto& light = lightReference.get();
-
-		if (light.castShadows)
+		if (auto output = frameDescriptor.outputBuffer)
 		{
-			if (lightIndex < kMaxShadowMaps)
+			output.value().Bind();
+		}
+
+		m_renderer.SetViewport(0, 0, frameDescriptor.renderWidth, frameDescriptor.renderHeight);
+		return;
+	}
+
+	if (!m_warnedAboutExtraShadowCasters)
+	{
+		uint32_t casterCount = 0;
+
+		for (auto lightReference : lightingDescriptor.lights)
+		{
+			if (lightReference.get().castShadows)
 			{
-				if (light.type == WpRendering::Settings::ELightType::DIRECTIONAL)
-				{
-					light.PrepareForShadowRendering(frameDescriptor);
-
-					engineBufferRenderFeature.SetCamera(light.shadowCamera.value());
-
-					light.shadowBuffer->Bind();
-					m_renderer.SetViewport(0, 0, light.shadowMapResolution, light.shadowMapResolution);
-					m_renderer.Clear(true, true, true);
-					_DrawShadows(pso, scene);
-					light.shadowBuffer->Unbind();
-
-					engineBufferRenderFeature.SetCamera(frameDescriptor.camera.value());
-				}
-				else
-				{
-					// Other light types not supported!
-				}
+				++casterCount;
 			}
 		}
+
+		if (casterCount > 1)
+		{
+			WPLOG_WARNING(std::format(
+				"{} lights cast shadows but only one shadow map is supported: the first directional caster is used, the others are lit without shadows",
+				casterCount
+			));
+
+			m_warnedAboutExtraShadowCasters = true;
+		}
 	}
+
+	auto& light = shadowMapOwner.value();
+
+	light.PrepareForShadowRendering(frameDescriptor);
+
+	engineBufferRenderFeature.SetCamera(light.shadowCamera.value());
+
+	light.shadowBuffer->Bind();
+	m_renderer.SetViewport(0, 0, light.shadowMapResolution, light.shadowMapResolution);
+	m_renderer.Clear(true, true, true);
+	_DrawShadows(pso, scene);
+	light.shadowBuffer->Unbind();
+
+	engineBufferRenderFeature.SetCamera(frameDescriptor.camera.value());
 
 	if (auto output = frameDescriptor.outputBuffer)
 	{

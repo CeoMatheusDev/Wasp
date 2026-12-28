@@ -33,6 +33,8 @@ void WpCore::ECS::Components::CPostProcessStack::OnSerialize(tinyxml2::XMLDocume
 	Helpers::Serializer::SerializeBoolean(p_doc, p_node, "bloom_enabled", bloomSettings.enabled);
 	Helpers::Serializer::SerializeFloat(p_doc, p_node, "bloom_intensity", bloomSettings.intensity);
 	Helpers::Serializer::SerializeInt(p_doc, p_node, "bloom_passes", bloomSettings.passes);
+	Helpers::Serializer::SerializeFloat(p_doc, p_node, "bloom_threshold", bloomSettings.threshold);
+	Helpers::Serializer::SerializeFloat(p_doc, p_node, "bloom_soft_knee", bloomSettings.softKnee);
 
 	Helpers::Serializer::SerializeBoolean(p_doc, p_node, "auto_exposure_enabled", autoExposureSettings.enabled);
 	Helpers::Serializer::SerializeFloat(p_doc, p_node, "auto_exposure_center_weight_bias", autoExposureSettings.centerWeightBias);
@@ -61,6 +63,8 @@ void WpCore::ECS::Components::CPostProcessStack::OnDeserialize(tinyxml2::XMLDocu
 	Helpers::Serializer::DeserializeBoolean(p_doc, p_node, "bloom_enabled", bloomSettings.enabled);
 	Helpers::Serializer::DeserializeFloat(p_doc, p_node, "bloom_intensity", bloomSettings.intensity);
 	Helpers::Serializer::DeserializeInt(p_doc, p_node, "bloom_passes", bloomSettings.passes);
+	Helpers::Serializer::DeserializeFloat(p_doc, p_node, "bloom_threshold", bloomSettings.threshold);
+	Helpers::Serializer::DeserializeFloat(p_doc, p_node, "bloom_soft_knee", bloomSettings.softKnee);
 
 	Helpers::Serializer::DeserializeBoolean(p_doc, p_node, "auto_exposure_enabled", autoExposureSettings.enabled);
 	Helpers::Serializer::DeserializeFloat(p_doc, p_node, "auto_exposure_center_weight_bias", autoExposureSettings.centerWeightBias);
@@ -99,6 +103,8 @@ void WpCore::ECS::Components::CPostProcessStack::OnInspector(WpUI::Internal::Wid
 
 	WpCore::Helpers::GUIDrawer::DrawBoolean(p_root, "Bloom Enabled", bloomSettings.enabled);
 	WpCore::Helpers::GUIDrawer::DrawScalar<float>(p_root, "Bloom Intensity", bloomSettings.intensity, 0.1f, 0.0f, Rendering::PostProcess::BloomConstants::kMaxBloomIntensity);
+	WpCore::Helpers::GUIDrawer::DrawScalar<float>(p_root, "Bloom Threshold", bloomSettings.threshold, 0.01f, Rendering::PostProcess::BloomConstants::kMinBloomThreshold, Rendering::PostProcess::BloomConstants::kMaxBloomThreshold);
+	WpCore::Helpers::GUIDrawer::DrawScalar<float>(p_root, "Bloom Soft Knee", bloomSettings.softKnee, 0.01f, 0.0f, 1.0f);
 	WpCore::Helpers::GUIDrawer::DrawScalar<int>(p_root, "Bloom Passes", bloomSettings.passes, 1, Rendering::PostProcess::BloomConstants::kMinPassCount, Rendering::PostProcess::BloomConstants::kMaxPassCount);
 
 	p_root.CreateWidget<WpUI::Widgets::Visual::Separator>();
@@ -119,7 +125,11 @@ void WpCore::ECS::Components::CPostProcessStack::OnInspector(WpUI::Internal::Wid
 		auto& tonemappingSettings = m_settings.Get<Rendering::PostProcess::TonemappingEffect, Rendering::PostProcess::TonemappingSettings>();
 		tonemappingSettings.mode = static_cast<WpCore::Rendering::PostProcess::ETonemappingMode>(p_choice);
 	};
-	WpCore::Helpers::GUIDrawer::DrawBoolean(p_root, "Tonemapping Gamma Correction", tonemappingSettings.gammaCorrection);
+	/* The gamma correction of the tone mapping pass is no longer a choice: the
+	 * render targets are linear and the swapchain is UNORM, so that pass is
+	 * the single place where the frame becomes display values. The field is
+	 * still serialized to keep old scene files loadable. */
+	static_cast<void>(tonemappingSettings);
 
 	p_root.CreateWidget<WpUI::Widgets::Visual::Separator>();
 

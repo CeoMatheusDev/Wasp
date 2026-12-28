@@ -16,7 +16,11 @@ namespace WpCore::Rendering::PostProcess
 	{
 		constexpr uint32_t kMinPassCount = 1;
 		constexpr uint32_t kMaxPassCount = 10;
-		constexpr float kMaxBloomIntensity = 1.0f / 0.04f; // 0.04f being the default internal interpolation factor.
+		/* 0.04f is the internal factor applied to the intensity to get the additive
+		 * strength, so 25 is where the strength saturates at 1.0 */
+		constexpr float kMaxBloomIntensity = 1.0f / 0.04f;
+		constexpr float kMinBloomThreshold = 0.0f;
+		constexpr float kMaxBloomThreshold = 20.0f;
 	}
 
 	/**
@@ -26,6 +30,18 @@ namespace WpCore::Rendering::PostProcess
 	{
 		float intensity = 1.0f;
 		int passes = 6;
+		/**
+		* Bright-pass threshold, in the linear HDR units the scene is rendered in
+		* (1.0 = white before the exposure): only pixels brighter than this glow
+		*@note Lower values make almost the whole frame bloom, which looks hazy
+		*/
+		float threshold = 1.0f;
+		/**
+		* Width of the soft knee of the bright-pass (fraction of the threshold).
+		* 0 cuts every pixel with a hard edge; higher values fade the pixels just
+		* below the threshold in, which hides the transition
+		*/
+		float softKnee = 0.5f;
 	};
 
 	/**
@@ -69,6 +85,5 @@ namespace WpCore::Rendering::PostProcess
 		WpRendering::Data::Material m_downsamplingMaterial;
 		WpRendering::Data::Material m_upsamplingMaterial;
 		WpRendering::Data::Material m_bloomMaterial;
-		WpRendering::Data::Material m_blitMaterial;
 	};
 }
