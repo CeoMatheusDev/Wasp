@@ -1100,8 +1100,11 @@ WpCore::ECS::Actor & WpEditor::Core::EditorActions::CreateActorWithModel(const s
 
 bool WpEditor::Core::EditorActions::DestroyActor(WpCore::ECS::Actor & p_actor)
 {
-	p_actor.MarkAsDestroy();
-	return true;
+	/* Through the scene, not MarkAsDestroy directly: the scene validates that the actor is
+	 * really one of its own and owns the single destruction route */
+	auto currentScene = m_context.sceneManager.GetCurrentScene();
+
+	return currentScene && currentScene->DestroyActor(p_actor);
 }
 
 std::string FindDuplicatedActorUniqueName(WpCore::ECS::Actor& p_duplicated, WpCore::ECS::Actor& p_newActor, WpCore::SceneSystem::Scene& p_scene)

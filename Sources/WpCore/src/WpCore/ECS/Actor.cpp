@@ -106,7 +106,7 @@ WpCore::ECS::Actor::~Actor()
 	std::for_each(m_behaviours.begin(), m_behaviours.end(), [&](auto& p_behaviour) { BehaviourRemovedEvent.Invoke(std::ref(p_behaviour.second)); });
 
 	/* Children are not owned by their parent: every actor is created by the scene and
-	 * deleted by the scene (Scene::DestroyActor, Scene::CollectGarbages, Scene::~Scene),
+	 * deleted by the scene (Scene::CollectGarbages, Scene::DestroyActorImmediate, Scene::~Scene),
 	 * children included. They were detached above so none of them keeps a dangling
 	 * parent pointer. The components and behaviours are released by their own
 	 * shared_ptr / map entry when this destructor body ends; deleting them here as well

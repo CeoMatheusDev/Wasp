@@ -272,12 +272,24 @@ namespace WpCore::ECS
 		Actor* FindChild(const std::string& p_name, bool p_recursive) const;
 
 		/**
-		* Mark the Actor as "Destroyed". A "Destroyed" actor will be removed from the scene by the scene itself
+		* Mark the actor (and its whole subtree) as destroyed.
+		*
+		* Deferred on purpose: nothing is deallocated here, so this is safe from inside a
+		* component or behaviour callback and from inside a loop over the actors of the
+		* scene. The scene deletes the actor later, in Scene::CollectGarbages, and that is
+		* where the destruction callbacks run. Calling it twice is harmless.
+		* @note For the immediate variant see Scene::DestroyActorImmediate
 		*/
 		void MarkAsDestroy();
 
 		/**
-		* Returns true if the actor is not marked as destroyed
+		* Returns true if the actor is not marked as destroyed.
+		*
+		* A marked actor stops receiving per frame callbacks immediately (Scene::Update and
+		* friends skip it) but is only deleted by Scene::CollectGarbages, at the end of the
+		* frame: its OnDisable/OnDestroy, its DestroyedEvent and the release of its components
+		* all happen there. Until then IsAlive() is the way for a caller to tell "this actor
+		* is on its way out" from "this actor is fine".
 		*/
 		bool IsAlive() const;
 

@@ -440,8 +440,9 @@ void WpEditor::Core::Editor::UpdateCurrentEditorMode(float p_deltaTime)
 		UpdateEditMode(p_deltaTime);
 
 	{
-		ZoneScopedN("Scene garbage collection");
-		m_context.sceneManager.GetCurrentScene()->CollectGarbages();
+		/* SceneManager::Update collects the actors marked for destruction, so the editor and
+		 * the game share the same point of the frame for it */
+		ZoneScopedN("Scene manager update");
 		m_context.sceneManager.Update();
 	}
 }
@@ -500,7 +501,6 @@ void WpEditor::Core::Editor::UpdateEditorPanels(float p_deltaTime)
 {
 	auto& menuBar = m_panelsManager.GetPanelAs<WpEditor::Panels::MenuBar>("Menu Bar");
 	auto& frameInfo = m_panelsManager.GetPanelAs<WpEditor::Panels::FrameInfo>("Frame Info");
-	auto& hardwareInfo = m_panelsManager.GetPanelAs<WpEditor::Panels::HardwareInfo>("Hardware Info");
 	auto& sceneView = m_panelsManager.GetPanelAs<WpEditor::Panels::SceneView>("Scene View");
 	auto& gameView = m_panelsManager.GetPanelAs<WpEditor::Panels::GameView>("Game View");
 	auto& assetView = m_panelsManager.GetPanelAs<WpEditor::Panels::AssetView>("Asset View");

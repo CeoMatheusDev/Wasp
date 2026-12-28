@@ -138,22 +138,52 @@ bool WpCore::SceneSystem::Scene::IsPlaying() const
 void WpCore::SceneSystem::Scene::Update(float p_deltaTime)
 {
 	ZoneScoped;
+
+	/* Iterating a copy keeps the loop valid if a callback creates an actor; actors marked
+	 * for destruction are skipped so the ones already on their way out do not get one more
+	 * tick than the frame they were destroyed in */
 	auto actors = m_actors;
-	std::for_each(actors.begin(), actors.end(), std::bind(std::mem_fn(&ECS::Actor::OnUpdate), std::placeholders::_1, p_deltaTime));
+	std::for_each(actors.begin(), actors.end(), [p_deltaTime](ECS::Actor* p_actor)
+	{
+		if (p_actor && p_actor->IsAlive())
+		{
+			p_actor->OnUpdate(p_deltaTime);
+		}
+	});
 }
 
 void WpCore::SceneSystem::Scene::FixedUpdate(float p_deltaTime)
 {
 	ZoneScoped;
+
+	/* Iterating a copy keeps the loop valid if a callback creates an actor; actors marked
+	 * for destruction are skipped so the ones already on their way out do not get one more
+	 * tick than the frame they were destroyed in */
 	auto actors = m_actors;
-	std::for_each(actors.begin(), actors.end(), std::bind(std::mem_fn(&ECS::Actor::OnFixedUpdate), std::placeholders::_1, p_deltaTime));
+	std::for_each(actors.begin(), actors.end(), [p_deltaTime](ECS::Actor* p_actor)
+	{
+		if (p_actor && p_actor->IsAlive())
+		{
+			p_actor->OnFixedUpdate(p_deltaTime);
+		}
+	});
 }
 
 void WpCore::SceneSystem::Scene::LateUpdate(float p_deltaTime)
 {
 	ZoneScoped;
+
+	/* Iterating a copy keeps the loop valid if a callback creates an actor; actors marked
+	 * for destruction are skipped so the ones already on their way out do not get one more
+	 * tick than the frame they were destroyed in */
 	auto actors = m_actors;
-	std::for_each(actors.begin(), actors.end(), std::bind(std::mem_fn(&ECS::Actor::OnLateUpdate), std::placeholders::_1, p_deltaTime));
+	std::for_each(actors.begin(), actors.end(), [p_deltaTime](ECS::Actor* p_actor)
+	{
+		if (p_actor && p_actor->IsAlive())
+		{
+			p_actor->OnLateUpdate(p_deltaTime);
+		}
+	});
 }
 
 WpCore::ECS::Actor& WpCore::SceneSystem::Scene::CreateActor()
@@ -363,22 +393,36 @@ WpCore::ECS::Actor* WpCore::SceneSystem::Scene::DuplicateActor(ECS::Actor& p_sou
 
 bool WpCore::SceneSystem::Scene::DestroyActor(ECS::Actor& p_target)
 {
-	auto found = std::find_if(m_actors.begin(), m_actors.end(), [&p_target](WpCore::ECS::Actor* element)
-	{
-		return element == &p_target;
-	});
-
-	if (found != m_actors.end())
-	{
-		delete *found;
-		m_actors.erase(found);
-		InvalidateGUIDIndex();
-		return true;
-	}
-	else
+	if (std::find(m_actors.begin(), m_actors.end(), &p_target) == m_actors.end())
 	{
 		return false;
 	}
+
+	/* Deferred: the actor (and its subtree) is deleted by CollectGarbages, at the end of
+	 * the frame. Doing it here would invalidate any loop over the actors of the scene and
+	 * would delete the object whose callback asked for the destruction */
+	p_target.MarkAsDestroy();
+
+	return true;
+}
+
+bool WpCore::SceneSystem::Scene::DestroyActorImmediate(ECS::Actor& p_target)
+{
+	auto found = std::find(m_actors.begin(), m_actors.end(), &p_target);
+
+	if (found == m_actors.end())
+	{
+		return false;
+	}
+
+	/* Unlink first: the destructor fires the destruction events, and a listener that looks
+	 * for an actor by name/tag/ID/GUID must not find this one half destroyed */
+	m_actors.erase(found);
+	InvalidateGUIDIndex();
+
+	delete &p_target;
+
+	return true;
 }
 
 void WpCore::SceneSystem::Scene::MoveActorToBack(ECS::Actor& p_actor)
@@ -393,16 +437,45 @@ void WpCore::SceneSystem::Scene::MoveActorToBack(ECS::Actor& p_actor)
 
 void WpCore::SceneSystem::Scene::CollectGarbages()
 {
-	m_actors.erase(std::remove_if(m_actors.begin(), m_actors.end(), [this](ECS::Actor* element)
-	{ 
-		bool isGarbage = !element->IsAlive();
-		if (isGarbage)
+	ZoneScoped;
+
+	/* Two passes on purpose. Deleting inside remove_if would leave the doomed actor in
+	 * m_actors while its destructor runs: a listener of DestroyedEvent doing a lookup would
+	 * find an actor that is already being released. Unlinking the whole batch first also
+	 * makes the destructors free to create actors (a respawn) without touching the vector
+	 * this pass iterates over. */
+	std::vector<ECS::Actor*> garbages;
+
+	for (auto it = m_actors.begin(); it != m_actors.end();)
+	{
+		auto* actor = *it;
+
+		if (!actor || !actor->IsAlive())
 		{
-			delete element;
-			InvalidateGUIDIndex();
+			if (actor)
+			{
+				garbages.push_back(actor);
+			}
+
+			it = m_actors.erase(it);
 		}
-		return isGarbage;
-	}), m_actors.end());
+		else
+		{
+			++it;
+		}
+	}
+
+	if (garbages.empty())
+	{
+		return;
+	}
+
+	InvalidateGUIDIndex();
+
+	for (auto* actor : garbages)
+	{
+		delete actor;
+	}
 }
 
 WpCore::ECS::Actor* WpCore::SceneSystem::Scene::FindActorByName(const std::string& p_name) const

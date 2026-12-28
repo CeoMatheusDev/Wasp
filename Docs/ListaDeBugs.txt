@@ -1517,7 +1517,73 @@ servidor grafico: nao houve medicao de desempenho.
   6. script Lua: GetChildren/GetChildrenCount/HasParent respondendo.
 
 ============================================================
-22. COMANDOS DE BUILD USADOS NESTE AMBIENTE
+22. DESTRUICAO DE ACTORES: UMA ROTA SO (ESTA SESSAO)
+============================================================
+
+22.1. O que estava errado
+- Havia DUAS rotas de destruicao com garantias diferentes:
+  Scene::DestroyActor apagava na hora (delete + erase), e
+  Actor::MarkAsDestroy so marcava, esperando o GC. A primeira nao tinha
+  nenhum chamador, mas era API publica: quem a usasse de dentro de um
+  loop sobre GetActors() invalidava o proprio loop, e quem a usasse de
+  dentro de um callback de componente apagava o objeto cujo metodo
+  estava rodando.
+- O GC so era chamado pelo EDITOR (Editor::UpdateCurrentEditorMode).
+  No jogo (WpGame::Core::Game::Update) ninguem chamava
+  CollectGarbages: Actor:Destroy() em Lua, ou MarkAsDestroy() em C++,
+  marcava o actor e ele NUNCA era apagado - continuava na cena, sendo
+  atualizado, renderizado e serializado. Vazamento com sintoma de
+  "destroy nao funciona no build".
+- CollectGarbages apagava dentro do remove_if: o actor ja estava sendo
+  destruido (OnDisable/OnDestroy, DestroyedEvent) enquanto ainda
+  constava em m_actors. Qualquer listener que fizesse uma busca por
+  nome/tag/ID/GUID encontrava um actor meio morto.
+- Scene::Update/FixedUpdate/LateUpdate iteravam TODOS os actors,
+  inclusive os marcados: um actor destruido no frame N recebia mais um
+  tick.
+- EditorActions::DestroyActor marcava o actor sem validar que ele
+  pertencia a cena atual.
+
+22.2. Implementado
+- Scene::DestroyActor -> deferred: valida que o actor e da cena e
+  chama MarkAsDestroy (subarvore inclusa). Retorna false se o actor nao
+  pertence a cena.
+- Scene::DestroyActorImmediate -> a rota antiga (unlink + delete),
+  documentada como exclusiva de teardown.
+- Scene::CollectGarbages -> duas passadas: primeiro tira os condenados
+  de m_actors (e os nulos), depois apaga. Invalida o indice de GUID uma
+  vez. ZoneScoped para aparecer no Tracy.
+- Scene::Update/FixedUpdate/LateUpdate pulam !IsAlive().
+- SceneManager::Update chama CollectGarbages: um ponto unico por frame,
+  compartilhado por editor e jogo. O editor deixou de ter a chamada
+  propria (o bloco virou "Scene manager update").
+- EditorActions::DestroyActor passa pela cena (DestroyActor) em vez de
+  marcar direto.
+- Docs: RuntimeSystems.md secao "Destruction"; Actor::MarkAsDestroy e
+  IsAlive documentados no header.
+
+22.3. Verificacao
+- Scripts/check_syntax.sh (novo, ver secao 23) em WpCore/WpEditor/
+  WpGame/WpMaths: 145 arquivos, 0 erros. Restam apenas warnings
+  pre-existentes em arquivos nao tocados (deprecated-copy de
+  FQuaternion, unused variable em CameraController/Toolbar, catch por
+  valor em EditorActions, sign-compare em TextureDebugger).
+- Removeu-se um warning de verdade no caminho: Editor.cpp declarava
+  "hardwareInfo" sem usar.
+- Falta, no editor:
+  1. PLAY e destruir um actor por script (Actor:Destroy()): ele some,
+     para de tickar no mesmo frame e o console/OnDestroy roda;
+  2. destruir um actor que tem filhos: subarvore inteira sai junto,
+     filhos nao ficam orfaos na cena;
+  3. destruir um actor dentro de um loop de OnUpdate de outro actor:
+     nada explode, o GC do fim do frame apaga;
+  4. destruir do Inspector/Hierarchy: selecao limpa, widget sai, sem
+     item fantasma;
+  5. numa cena grande, o pico do "Scene manager update" no Tracy
+     continua estavel (o GC so percorre a lista).
+
+============================================================
+23. COMANDOS DE BUILD USADOS NESTE AMBIENTE
 ============================================================
 
 # Gerar projetos (se necessario)
@@ -1535,22 +1601,27 @@ Observacao: o CPATH apontava para os headers X11 extraidos localmente em
 /tmp/opencode/sysroot porque os pacotes -devel do sistema nao estavam instalados.
 Em uma maquina com os pacotes instalados, o CPATH nao e necessario.
 
-Verificacao usada nas secoes 21 (esta sessao). Nao ha premake funcional
-neste ambiente (precisa de GLIBC_2.38) e o GCC 12 nao tem <format>, entao
-a checagem e por TU:
+Checagem sem build completo (usada nas secoes 21 e 22):
 
-g++ -std=c++20 -fsyntax-only -DWP_DEBUG -Wall -Wextra \
-  -Wno-reorder -Wno-missing-field-initializers -Wno-unused-parameter \
-  -Wno-unknown-pragmas -I/tmp/fmtshim $(cat /tmp/inc.txt) <arquivo>.cpp
+  Scripts/check_syntax.sh                                   # tudo em Sources
+  Scripts/check_syntax.sh Sources/WpCore/src/WpCore/ECS    # um diretorio
+  Scripts/check_syntax.sh caminho/Arquivo.cpp              # um arquivo
 
-- /tmp/inc.txt: -I de Sources/*/include, Sources/*/*/include e
-  Dependencies/*/include (+ Dependencies/tracy-0.11.1, que expoe
-  <tracy/Tracy.hpp>).
-- /tmp/fmtshim/format: shim minimo de std::format (concatena os
-  argumentos) APENAS para type-check. Precisa das duas sobrecargas
-  usadas pelo engine: format(fmt, args...) e format(locale, fmt, args...)
-  - sem a segunda, FrameInfo.cpp falha por limitacao do shim, nao do repo.
-- Sweep completo de WpCore/WpEditor/WpMaths/WpGame: restam apenas
-  LuaActorBindings.cpp, LuaScriptEngine.cpp (erros de static_cast
-  PRE-EXISTENTES, ver secao 17) e MenuBar.cpp (WASPENGINE_VERSION, que o
-  premake gera a partir de VERSION.txt).
+O script resolve as duas limitacoes deste ambiente:
+- o premake de Dependencies/ precisa de GLIBC_2.38 e nao roda;
+- o GCC 12 nao tem <format>, entao ele gera um shim minimo de
+  std::format em $TMPDIR/wasp-syntax-shim (so concatenacao de
+  argumentos, serve apenas para type-check) com as duas sobrecargas que
+  o engine usa: format(fmt, args...) e format(locale, fmt, args...).
+Os -I vem de Sources/*/include, Sources/*/*/include, Dependencies/*/include
+e Dependencies/tracy-0.11.1 (que expoe <tracy/Tracy.hpp>).
+
+Saida: FAIL para arquivo com erro (o script retorna != 0) e WARN para
+arquivo so com warnings. Estado atual do sweep (145 arquivos de
+WpCore/WpEditor/WpGame/WpMaths): 0 erros; restam erros PRE-EXISTENTES em
+LuaActorBindings.cpp e LuaScriptEngine.cpp (static_cast de TScript, ver
+secao 17) e MenuBar.cpp (WASPENGINE_VERSION, gerado pelo premake a partir
+de VERSION.txt). Os WARN sao pre-existentes e ficam em arquivos fora do
+escopo das secoes 21/22 (deprecated-copy de FQuaternion, unused variable
+em CameraController/Toolbar, catch por valor em EditorActions,
+sign-compare em TextureDebugger).

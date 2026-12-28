@@ -58,6 +58,17 @@ Each serialized component carries an `enabled` flag next to its type, so a compo
 - **`GetParentID()` reads the live parent** and falls back to the stored value only when there is none. The stored ID is therefore just what the file said; it cannot go stale when an ID is reassigned after the attach (clone, editor duplication).
 - **Read children through `GetChildren()` const or `GetChildrenCount()`.** The mutable overload still exists for the editor, but inserting or dropping entries there desynchronizes the two sides of the link that `SetParent`/`DetachFromParent` maintain.
 
+### Destruction
+
+There is a single destruction route, and it is deferred.
+
+- `Scene::DestroyActor(actor)` (and `Actor::MarkAsDestroy`, which it calls) only marks the actor and its whole subtree. Nothing is deallocated, so it is safe from inside a component or behaviour callback and from inside a loop over `GetActors()`.
+- The marked actor stops receiving per frame callbacks immediately: `Scene::Update`, `FixedUpdate` and `LateUpdate` skip actors whose `IsAlive()` is false. It is still in the scene until the end of the frame, so a caller can tell "on its way out" (`!IsAlive()`) from "gone".
+- `Scene::CollectGarbages` is the only place that deletes actors. `SceneManager::Update` calls it once per frame for both the editor and the game — that shared point is what makes `Actor:Destroy()` from a Lua script work in a built game, not only in the editor, which used to be the only loop collecting garbage.
+- Collection unlinks the doomed actors from the scene **before** deleting any of them, so a listener of `DestroyedEvent` cannot find a half-destroyed actor by name, tag, ID or GUID, and a destructor is free to create actors (a respawn) without touching the vector being collected.
+- `Scene::DestroyActorImmediate(actor)` exists for teardown paths that cannot wait for the end of the frame. It is not a shortcut for gameplay code: deleting an actor inside a loop over the scene invalidates the loop, and deleting it from inside one of its own callbacks deletes the object whose method is running.
+- `OnDisable`/`OnDestroy`, `DestroyedEvent` and the release of the components all run at collection time, in that order, through the same idempotent lifecycle as everything else.
+
 ### Ownership
 
 Actors are owned by the scene (`Scene::CreateActor`, `Scene::DestroyActor`, `Scene::CollectGarbages`, `Scene::~Scene`), children included. An actor never deletes its children: it detaches them, so a destroyed parent leaves its children in the scene with no dangling parent pointer.

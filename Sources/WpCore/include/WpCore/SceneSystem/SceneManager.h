@@ -37,7 +37,11 @@ namespace WpCore::SceneSystem
 		~SceneManager();
 
 		/**
-		* Update
+		* End of frame bookkeeping, called by both the editor and the game loop: runs a
+		* pending delayed scene load, then collects the actors of the current scene that were
+		* marked for destruction (Scene::CollectGarbages). Being the only place that deletes
+		* actors, it is where destruction callbacks run, so do not call it from inside a
+		* scene iteration.
 		*/
 		void Update();
 
